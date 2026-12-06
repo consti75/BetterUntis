@@ -23,6 +23,7 @@ import com.sapuseven.untis.core.domain.timetable.isIrregular
 import com.sapuseven.untis.core.domain.timetable.isTeacherAbsent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import com.sapuseven.untis.core.ui.timetable.TimetableColors
 import com.sapuseven.untis.feature.timetable.weekview.WeekViewEvent
 import javax.inject.Inject
 
@@ -50,24 +51,30 @@ class TimetableMapper @Inject constructor(
 				period.rooms.toShortAnnotatedString(includeReplacements)
 			),
 		//eventStyle = getColorScheme(userSettings, period),
-		eventStyle = statusEventStyle(period),
+		eventStyle = eventStyleFor(period),
 		start = period.startDateTime,
 		end = period.endDateTime,
 		data = period
 	)
 
 	/**
-	 * Farbe einer Stunde je nach Status (wie in der offiziellen Untis-Ansicht).
+	 * Farbe einer Stunde je nach Status und Design-Einstellungen.
 	 * Reihenfolge = Priorität: Ausfall > Prüfung > Lehrkraft fehlt > Änderung > normal.
 	 */
-	private fun statusEventStyle(period: Period): EventStyle = when {
-		period.isCancelled() -> EventStyle.Custom(COLOR_CANCELLED)
-			.withTextStyle(TextStyle(textDecoration = TextDecoration.LineThrough))
-		period.isExam() -> EventStyle.Custom(COLOR_EXAM)
-		period.isTeacherAbsent() -> EventStyle.Custom(COLOR_TEACHER_ABSENT)
-		period.isIrregular() -> EventStyle.Custom(COLOR_IRREGULAR)
-		else -> EventStyle.ThemePrimary
+	fun eventStyleFor(period: Period, colors: TimetableColors = TimetableColors.from(null)): EventStyle = when {
+		period.isCancelled() -> EventStyle.Custom(Color(colors.cancelled)).let {
+			if (colors.strikeCancelled) it.withTextStyle(TextStyle(textDecoration = TextDecoration.LineThrough)) else it
+		}
+		period.isExam() -> EventStyle.Custom(Color(colors.exam))
+		period.isTeacherAbsent() -> EventStyle.Custom(Color(colors.teacherAbsent))
+		period.isIrregular() -> EventStyle.Custom(Color(colors.irregular))
+		else -> colors.regularColorFor(period.mainSubjectShortName())
+			?.let { EventStyle.Custom(Color(it)) }
+			?: EventStyle.ThemePrimary
 	}
+
+	private fun Period.mainSubjectShortName(): String? =
+		(subjects.firstOrNull { !it.replaced } ?: subjects.firstOrNull())?.shortName
 
 	/**
 	 * Prepares periods for further processing or displaying.
@@ -281,8 +288,3 @@ private fun List<Element>.toShortAnnotatedString(showReplacements: Boolean): Ann
 	}
 }
 
-// Farben für besondere Stunden (Phase 3: an Material You anpassen)
-private val COLOR_EXAM = Color(0xFFF59E0B)            // Prüfung: orange
-private val COLOR_CANCELLED = Color(0xFFE53935)       // Ausfall: rot (zusätzlich durchgestrichen)
-private val COLOR_TEACHER_ABSENT = Color(0xFF43A047)  // Lehrkraft fehlt, keine Vertretung: grün
-private val COLOR_IRREGULAR = Color(0xFF8E24AA)       // Vertretung/Raumänderung/Zusatzstunde: lila

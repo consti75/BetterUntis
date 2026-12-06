@@ -326,7 +326,7 @@
 	<string name="feature_settings_preferences_notifications">Notifications</string>
 	<string name="feature_settings_preferences_notifications_summary">Break notifications, visible fields</string>
 	<string name="feature_settings_preferences_styling">Theme</string>
-	<string name="feature_settings_preferences_styling_summary">Colors, dark mode</string>
+	<string name="feature_settings_preferences_styling_summary">Colors, subject colors, size, dark mode</string>
 	<string name="feature_settings_preferences_timetable">Timetable</string>
 	<string name="feature_settings_preferences_timetable_summary">Display options, item appearance</string>
 	<string name="feature_settings_preferences_theme_color">Theme color</string>
@@ -436,4 +436,42 @@
 	<string name="feature_settings_preference_info_based_on">Based on BetterUntis</string>
 	<string name="feature_settings_preference_info_based_on_desc">This app is based on BetterUntis by SapuSeven (GPL-3.0)</string>
 	<string name="feature_settings_preference_info_debug_taps">%d more taps to open the API diagnostics</string>
+
+    <!-- MEGA Untis: Design-Einstellungen -->
+    <string name="feature_settings_mega_standard">Default</string>
+    <string name="feature_settings_mega_preview">Preview</string>
+    <string name="feature_settings_mega_category_regular">Regular lessons</string>
+    <string name="feature_settings_mega_regular_mode">Color of regular lessons</string>
+    <string name="feature_settings_mega_regular_custom">Custom color</string>
+    <string name="feature_settings_mega_subject_colors">Customize subject colors</string>
+    <string name="feature_settings_mega_subject_colors_desc">Give every subject its own color</string>
+    <string name="feature_settings_mega_subject_colors_title">Subject colors</string>
+    <string name="feature_settings_mega_subject_colors_hint">Tap a subject to choose a color. Subject colors are used when \"Color of regular lessons\" is set to \"Automatic per subject\".</string>
+    <string name="feature_settings_mega_subject_colors_empty">No subjects loaded yet. Open the timetable once first.</string>
+    <string name="feature_settings_mega_subject_auto">Automatic</string>
+    <string name="feature_settings_mega_subject_custom">Custom color</string>
+    <string name="feature_settings_mega_cancel">Cancel</string>
+    <string name="feature_settings_mega_category_status">Colors for changes</string>
+    <string name="feature_settings_mega_background_irregular">Substitution / room change</string>
+    <string name="feature_settings_mega_background_irregular_desc">Also additional lessons and other changes</string>
+    <string name="feature_settings_mega_background_teacher_absent">Teacher absent</string>
+    <string name="feature_settings_mega_background_teacher_absent_desc">No substitution yet</string>
+    <string name="feature_settings_mega_background_exam">Exam / test</string>
+    <string name="feature_settings_mega_background_cancelled">Cancelled</string>
+    <string name="feature_settings_mega_strike_cancelled">Strike through cancelled lessons</string>
+    <string name="feature_settings_mega_colors_reset_desc">Reset all lesson and subject colors to default</string>
+    <string name="feature_settings_mega_colors_reset_dialog">All lesson colors and subject colors will be reset to the defaults.</string>
+    <string name="feature_settings_mega_category_background">Background &amp; time line</string>
+    <string name="feature_settings_mega_marker">Line for the current time</string>
+    <string name="feature_settings_mega_theme_color_desc">Color of buttons and menus</string>
+    <string name="feature_settings_mega_status_regular">Normal</string>
+    <string name="feature_settings_mega_status_irregular">Change</string>
+    <string name="feature_settings_mega_status_teacher_absent">Teacher absent</string>
+    <string name="feature_settings_mega_status_exam">Exam</string>
+    <string name="feature_settings_mega_status_cancelled">Cancelled</string>
+    <string-array name="feature_settings_mega_regular_mode_entries">
+        <item>Automatic per subject</item>
+        <item>App theme color (Material You)</item>
+        <item>One custom color</item>
+    </string-array>
 </resources>

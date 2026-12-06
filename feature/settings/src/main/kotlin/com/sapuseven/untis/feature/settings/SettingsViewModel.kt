@@ -92,6 +92,17 @@ class SettingsViewModel @AssistedInject constructor(
 			clearBackgroundIrregularPast()
 			clearBackgroundCancelled()
 			clearBackgroundCancelledPast()
+			clearBackgroundTeacherAbsent()
+			clearTimetableRegularColorMode()
+			clearTimetableStrikeCancelled()
+			clearSubjectColors()
+		}
+	}
+
+	/** Eigene Farbe für ein Fach setzen; `null` = wieder automatisch */
+	fun setSubjectColor(subject: String, color: Int?) = viewModelScope.launch {
+		userSettingsDataSource.updateSettings {
+			if (color == null) removeSubjectColors(subject) else putSubjectColors(subject, color)
 		}
 	}
 

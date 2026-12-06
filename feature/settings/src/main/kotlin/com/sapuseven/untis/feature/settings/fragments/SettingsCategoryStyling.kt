@@ -1,45 +1,184 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.sapuseven.compose.protostore.ui.preferences.ColorPreference
 import com.sapuseven.compose.protostore.ui.preferences.ConfirmDialogPreference
 import com.sapuseven.compose.protostore.ui.preferences.ListPreference
-import com.sapuseven.compose.protostore.ui.preferences.MultiSelectListPreference
+import com.sapuseven.compose.protostore.ui.preferences.NumericInputPreference
+import com.sapuseven.compose.protostore.ui.preferences.Preference
 import com.sapuseven.compose.protostore.ui.preferences.PreferenceGroup
 import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
 import com.sapuseven.untis.core.datastore.model.DarkTheme
+import com.sapuseven.untis.core.datastore.model.RegularColorMode
+import com.sapuseven.untis.core.datastore.model.UserSettings
+import com.sapuseven.untis.core.ui.timetable.TimetableColorDefaults
+import com.sapuseven.untis.core.ui.timetable.TimetableColors
 import com.sapuseven.untis.feature.settings.R
 import com.sapuseven.untis.feature.settings.SettingsViewModel
 import com.sapuseven.untis.feature.settings.util.withDefault
 
+/**
+ * Design-Einstellungen (MEGA Untis).
+ *
+ * Oben eine Live-Vorschau, darunter: Farben normaler Stunden, Farben für Änderungen,
+ * Größe & Schrift der Stunden, Hintergrund und App-Design.
+ */
 @Composable
-fun SettingsCategoryStyling(viewModel: SettingsViewModel) {
-	// *past colors are currently disabled as an "experiment" to simplify color preferences
-
+fun SettingsCategoryStyling(
+	viewModel: SettingsViewModel,
+	onOpenSubjectColors: () -> Unit = {},
+) {
 	val defaultThemeColor = MaterialTheme.colorScheme.primary
-	val defaultBackgroundRegular = MaterialTheme.colorScheme.primary // TODO EventStyle.ThemePrimary.color()
-	//val defaultBackgroundRegularPast = EventColor.ThemePrimary.pastColor()
-	val defaultBackgroundExam = MaterialTheme.colorScheme.error // TODO EventStyle.ThemeError.color()
-	//val defaultBackgroundExamPast = EventColor.ThemeError.pastColor()
-	val defaultBackgroundIrregular = MaterialTheme.colorScheme.tertiary // TODO EventStyle.ThemeTertiary.color()
-	//val defaultBackgroundIrregularPast = EventColor.ThemeTertiary.pastColor()
-	val defaultBackgroundCancelled = MaterialTheme.colorScheme.secondary // TODO EventStyle.ThemeSecondary.color()
-	//val defaultBackgroundCancelledPast = EventColor.ThemeSecondary.pastColor()
+	val standardLabel = stringResource(R.string.feature_settings_mega_standard)
 
-	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_category_styling_colors)) {
+	val settings by viewModel.userSettingsDataSource.getSettings().collectAsState(initial = null)
+
+	TimetablePreview(settings)
+
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_regular)) {
+		ListPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_regular_mode)) },
+			supportingContent = { value, _ -> Text(value.second) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_timetable_format_paint),
+					contentDescription = null
+				)
+			},
+			entries = arrayOf("0", "1", "2"),
+			entryLabels = stringArrayResource(R.array.feature_settings_mega_regular_mode_entries),
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.timetableRegularColorModeValue.toString() },
+			onValueChange = {
+				timetableRegularColorMode = RegularColorMode.forNumber(it.toInt()) ?: RegularColorMode.COLOR_MODE_SUBJECT
+			}
+		)
+
+		Preference(
+			title = { Text(stringResource(R.string.feature_settings_mega_subject_colors)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_subject_colors_desc)) },
+			enabledCondition = { it.timetableRegularColorMode == RegularColorMode.COLOR_MODE_SUBJECT },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.subjectColorsCount },
+			onClick = { onOpenSubjectColors() },
+		)
+
+		ColorPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_regular_custom)) },
+			enabledCondition = { it.timetableRegularColorMode == RegularColorMode.COLOR_MODE_CUSTOM },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.backgroundRegular.withDefault(it.hasBackgroundRegular(), TimetableColorDefaults.REGULAR) },
+			onValueChange = { backgroundRegular = it ?: run { clearBackgroundRegular(); return@ColorPreference } },
+			defaultColor = Color(TimetableColorDefaults.REGULAR),
+			defaultColorLabel = standardLabel
+		)
+	}
+
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_status)) {
+		ColorPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_background_irregular)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_background_irregular_desc)) },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.backgroundIrregular.withDefault(it.hasBackgroundIrregular(), TimetableColorDefaults.IRREGULAR) },
+			onValueChange = { backgroundIrregular = it ?: run { clearBackgroundIrregular(); return@ColorPreference } },
+			defaultColor = Color(TimetableColorDefaults.IRREGULAR),
+			defaultColorLabel = standardLabel
+		)
+
+		ColorPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_background_teacher_absent)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_background_teacher_absent_desc)) },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.backgroundTeacherAbsent.withDefault(it.hasBackgroundTeacherAbsent(), TimetableColorDefaults.TEACHER_ABSENT) },
+			onValueChange = { backgroundTeacherAbsent = it ?: run { clearBackgroundTeacherAbsent(); return@ColorPreference } },
+			defaultColor = Color(TimetableColorDefaults.TEACHER_ABSENT),
+			defaultColorLabel = standardLabel
+		)
+
+		ColorPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_background_exam)) },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.backgroundExam.withDefault(it.hasBackgroundExam(), TimetableColorDefaults.EXAM) },
+			onValueChange = { backgroundExam = it ?: run { clearBackgroundExam(); return@ColorPreference } },
+			defaultColor = Color(TimetableColorDefaults.EXAM),
+			defaultColorLabel = standardLabel
+		)
+
+		ColorPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_background_cancelled)) },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.backgroundCancelled.withDefault(it.hasBackgroundCancelled(), TimetableColorDefaults.CANCELLED) },
+			onValueChange = { backgroundCancelled = it ?: run { clearBackgroundCancelled(); return@ColorPreference } },
+			defaultColor = Color(TimetableColorDefaults.CANCELLED),
+			defaultColorLabel = standardLabel
+		)
+
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_strike_cancelled)) },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.timetableStrikeCancelled },
+			onValueChange = { timetableStrikeCancelled = it }
+		)
+
+		ConfirmDialogPreference(
+			title = { Text(stringResource(R.string.feature_settings_preference_timetable_colors_reset)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_colors_reset_desc)) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_reset),
+					contentDescription = null
+				)
+			},
+			dialogTitle = { Text(stringResource(R.string.feature_settings_preference_dialog_colors_reset_title)) },
+			dialogText = { Text(stringResource(R.string.feature_settings_mega_colors_reset_dialog)) },
+			onConfirm = {
+				viewModel.resetColors()
+			}
+		)
+	}
+
+	LayoutPreferences(viewModel)
+
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_background)) {
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_background_future)) },
 			showAlphaSlider = true,
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundFuture.withDefault(it.hasBackgroundFuture(), it.defaultInstanceForType.backgroundFuture) },
-			onValueChange = { backgroundFuture = it ?: run { clearBackgroundFuture(); return@ColorPreference }},
+			onValueChange = { backgroundFuture = it ?: run { clearBackgroundFuture(); return@ColorPreference } },
 			defaultColorLabel = stringResource(R.string.feature_settings_preferences_default_color)
 		)
 
@@ -48,157 +187,23 @@ fun SettingsCategoryStyling(viewModel: SettingsViewModel) {
 			showAlphaSlider = true,
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundPast.withDefault(it.hasBackgroundPast(), it.defaultInstanceForType.backgroundPast) },
-			onValueChange = { backgroundPast = it ?: run { clearBackgroundPast(); return@ColorPreference }},
+			onValueChange = { backgroundPast = it ?: run { clearBackgroundPast(); return@ColorPreference } },
 			defaultColorLabel = stringResource(R.string.feature_settings_preferences_default_color)
 		)
 
 		ColorPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_marker)) },
+			title = { Text(stringResource(R.string.feature_settings_mega_marker)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.marker.withDefault(it.hasMarker(), it.defaultInstanceForType.marker) },
-			onValueChange = { marker = it ?: run { clearMarker(); return@ColorPreference }},
+			onValueChange = { marker = it ?: run { clearMarker(); return@ColorPreference } },
 			defaultColorLabel = stringResource(R.string.feature_settings_preferences_default_color)
-		)
-	}
-
-	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_category_styling_backgrounds)) {
-		MultiSelectListPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_school_background)) },
-			summary = { Text(stringResource(R.string.feature_settings_preference_school_background_desc)) },
-			entries = stringArrayResource(id = R.array.feature_settings_preference_schoolcolors_values),
-			entryLabels = stringArrayResource(id = R.array.feature_settings_preference_schoolcolors),
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.schoolBackgroundList.toSet() },
-			onValueChange = {
-				clearSchoolBackground()
-				addAllSchoolBackground(it)
-			}
-		)
-
-		ColorPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_background_regular)) },
-			enabledCondition = {
-				!it.schoolBackgroundList.contains("regular")
-			},
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.backgroundRegular.withDefault(it.hasBackgroundRegular(), defaultBackgroundRegular.toArgb()) },
-			onValueChange = { backgroundRegular = it ?: run { clearBackgroundRegular(); return@ColorPreference }  },
-			showAlphaSlider = true,
-			defaultColor = defaultBackgroundRegular,
-			defaultColorLabel = stringResource(id = R.string.feature_settings_preferences_theme_color)
-		)
-
-		/*ColorPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_background_regular_past)) },
-			enabledCondition = {
-				!it.schoolBackgroundList.contains("regular")
-			},
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.backgroundRegularPast.withDefault(it.hasBackgroundRegularPast(), defaultBackgroundRegularPast.toArgb()) },
-			onValueChange = { backgroundRegularPast = it ?: run { clearBackgroundRegularPast(); return@ColorPreference }  },
-			showAlphaSlider = true,
-			defaultColor = defaultBackgroundRegularPast,
-			defaultColorLabel = stringResource(id = R.string.feature_settings_preferences_theme_color)
-		)*/
-
-		ColorPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_background_exam)) },
-			enabledCondition = {
-				!it.schoolBackgroundList.contains("exam")
-			},
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.backgroundExam.withDefault(it.hasBackgroundExam(), defaultBackgroundExam.toArgb()) },
-			onValueChange = { backgroundExam = it ?: run { clearBackgroundExam(); return@ColorPreference }  },
-			showAlphaSlider = true,
-			defaultColor = defaultBackgroundExam,
-			defaultColorLabel = stringResource(id = R.string.feature_settings_preferences_theme_color)
-		)
-
-		/*ColorPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_background_exam_past)) },
-			enabledCondition = {
-				!it.schoolBackgroundList.contains("exam")
-			},
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.backgroundExamPast.withDefault(it.hasBackgroundExamPast(), defaultBackgroundExamPast.toArgb()) },
-			onValueChange = { backgroundExamPast = it ?: run { clearBackgroundExamPast(); return@ColorPreference }  },
-			showAlphaSlider = true,
-			defaultColor = defaultBackgroundExamPast,
-			defaultColorLabel = stringResource(id = R.string.feature_settings_preferences_theme_color)
-		)*/
-
-		ColorPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_background_irregular)) },
-			enabledCondition = {
-				!it.schoolBackgroundList.contains("irregular")
-			},
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.backgroundIrregular.withDefault(it.hasBackgroundIrregular(), defaultBackgroundIrregular.toArgb()) },
-			onValueChange = { backgroundIrregular = it ?: run { clearBackgroundIrregular(); return@ColorPreference }  },
-			showAlphaSlider = true,
-			defaultColor = defaultBackgroundIrregular,
-			defaultColorLabel = stringResource(id = R.string.feature_settings_preferences_theme_color)
-		)
-
-		/*ColorPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_background_irregular_past)) },
-			enabledCondition = {
-				!it.schoolBackgroundList.contains("irregular")
-			},
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.backgroundIrregularPast.withDefault(it.hasBackgroundIrregularPast(), defaultBackgroundIrregularPast.toArgb()) },
-			onValueChange = { backgroundIrregularPast = it ?: run { clearBackgroundIrregularPast(); return@ColorPreference }  },
-			showAlphaSlider = true,
-			defaultColor = defaultBackgroundIrregularPast,
-			defaultColorLabel = stringResource(id = R.string.feature_settings_preferences_theme_color)
-		)*/
-
-		ColorPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_background_cancelled)) },
-			enabledCondition = {
-				!it.schoolBackgroundList.contains("cancelled")
-			},
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.backgroundCancelled.withDefault(it.hasBackgroundCancelled(), defaultBackgroundCancelled.toArgb()) },
-			onValueChange = { backgroundCancelled = it ?: run { clearBackgroundCancelled(); return@ColorPreference }  },
-			showAlphaSlider = true,
-			defaultColor = defaultBackgroundCancelled,
-			defaultColorLabel = stringResource(id = R.string.feature_settings_preferences_theme_color)
-		)
-
-		/*ColorPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_background_cancelled_past)) },
-			enabledCondition = {
-				!it.schoolBackgroundList.contains("cancelled")
-			},
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.backgroundCancelledPast.withDefault(it.hasBackgroundCancelledPast(), defaultBackgroundCancelledPast.toArgb()) },
-			onValueChange = { backgroundCancelledPast = it ?: run { clearBackgroundCancelledPast(); return@ColorPreference }  },
-			showAlphaSlider = true,
-			defaultColor = defaultBackgroundCancelledPast,
-			defaultColorLabel = stringResource(id = R.string.feature_settings_preferences_theme_color)
-		)*/
-
-		ConfirmDialogPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_timetable_colors_reset)) },
-			summary = { Text(stringResource(R.string.feature_settings_preference_timetable_colors_reset_desc)) },
-			leadingContent = {
-				Icon(
-					painter = painterResource(R.drawable.settings_reset),
-					contentDescription = null
-				)
-			},
-			dialogTitle = { Text(stringResource(R.string.feature_settings_preference_dialog_colors_reset_title)) },
-			dialogText = { Text(stringResource(R.string.feature_settings_preference_dialog_colors_reset_text)) },
-			onConfirm = {
-				viewModel.resetColors()
-			}
 		)
 	}
 
 	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_category_styling_themes)) {
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_preferences_theme_color)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_theme_color_desc)) },
 			leadingContent = {
 				Icon(
 					painter = painterResource(R.drawable.settings_timetable_format_paint),
@@ -243,6 +248,196 @@ fun SettingsCategoryStyling(viewModel: SettingsViewModel) {
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.darkThemeOled },
 			onValueChange = { darkThemeOled = it }
+		)
+	}
+}
+
+/** Live-Vorschau: fünf Beispielstunden, die sofort die aktuellen Einstellungen zeigen. */
+@Composable
+private fun TimetablePreview(settings: UserSettings?) {
+	val s = settings ?: UserSettings.getDefaultInstance()
+	val colors = TimetableColors.from(s)
+
+	data class Sample(val subject: String, val top: String, val bottom: String, val color: Color?, val label: Int, val cancelled: Boolean = false)
+
+	val samples = listOf(
+		Sample("M", "MÜL", "A104", colors.regularColorFor("M")?.let { Color(it) }, R.string.feature_settings_mega_status_regular),
+		Sample("D", "SCH", "B12", Color(colors.irregular), R.string.feature_settings_mega_status_irregular),
+		Sample("E", "WEB", "A201", Color(colors.teacherAbsent), R.string.feature_settings_mega_status_teacher_absent),
+		Sample("BIO", "KLE", "NW1", Color(colors.exam), R.string.feature_settings_mega_status_exam),
+		Sample("GE", "HOF", "A003", Color(colors.cancelled), R.string.feature_settings_mega_status_cancelled, cancelled = true),
+	)
+
+	Card(
+		modifier = Modifier
+			.fillMaxWidth()
+			.padding(horizontal = 16.dp, vertical = 8.dp),
+		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)
+	) {
+		Column(modifier = Modifier.padding(12.dp)) {
+			Text(
+				stringResource(R.string.feature_settings_mega_preview),
+				style = MaterialTheme.typography.titleSmall,
+				color = MaterialTheme.colorScheme.primary,
+				modifier = Modifier.padding(bottom = 8.dp)
+			)
+			Row(horizontalArrangement = Arrangement.spacedBy(0.dp), modifier = Modifier.fillMaxWidth()) {
+				samples.forEach { sample ->
+					Column(
+						horizontalAlignment = Alignment.CenterHorizontally,
+						modifier = Modifier.weight(1f)
+					) {
+						PreviewTile(sample.subject, sample.top, sample.bottom, sample.color, sample.cancelled && colors.strikeCancelled, s)
+						Text(
+							stringResource(sample.label),
+							style = MaterialTheme.typography.labelSmall,
+							textAlign = TextAlign.Center,
+							maxLines = 2,
+							modifier = Modifier.padding(top = 4.dp)
+						)
+					}
+				}
+			}
+		}
+	}
+}
+
+@Composable
+private fun PreviewTile(
+	subject: String,
+	top: String,
+	bottom: String,
+	color: Color?,
+	strike: Boolean,
+	s: UserSettings,
+) {
+	val background = color ?: MaterialTheme.colorScheme.primary
+	val textColor = when {
+		color == null -> MaterialTheme.colorScheme.onPrimary
+		background.luminance() > 0.4f -> Color.Black
+		else -> Color.White
+	}
+	val decoration = if (strike) TextDecoration.LineThrough else TextDecoration.None
+	val infoStyle = TextStyle(fontSize = s.timetableLessonInfoFontSize.sp, color = textColor, textDecoration = decoration)
+	val nameStyle = TextStyle(
+		fontSize = s.timetableLessonNameFontSize.sp,
+		fontWeight = if (s.timetableBoldLessonName) FontWeight.Bold else FontWeight.Normal,
+		color = textColor,
+		textDecoration = decoration
+	)
+
+	Box(
+		modifier = Modifier
+			.width(64.dp)
+			.height(72.dp)
+			.padding(s.timetableItemPadding.coerceAtMost(12).dp)
+			.clip(RoundedCornerShape(s.timetableItemCornerRadius.coerceAtMost(32).dp))
+			.background(background)
+			.padding(horizontal = 2.dp)
+	) {
+		Text(
+			top, style = infoStyle, maxLines = 1, overflow = TextOverflow.Ellipsis,
+			textAlign = if (s.timetableCenteredLessonInfo) TextAlign.Center else TextAlign.Start,
+			modifier = Modifier.fillMaxWidth().align(Alignment.TopCenter)
+		)
+		Text(
+			subject, style = nameStyle, maxLines = 1, overflow = TextOverflow.Ellipsis,
+			modifier = Modifier.align(Alignment.Center)
+		)
+		Text(
+			bottom, style = infoStyle, maxLines = 1, overflow = TextOverflow.Ellipsis,
+			textAlign = if (s.timetableCenteredLessonInfo) TextAlign.Center else TextAlign.End,
+			modifier = Modifier.fillMaxWidth().align(Alignment.BottomCenter)
+		)
+	}
+}
+
+/** Größe, Abstände und Schrift der Stunden (früher unter „Stundenplan“). */
+@Composable
+private fun LayoutPreferences(viewModel: SettingsViewModel) {
+	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_category_timetable_item_appearance)) {
+		NumericInputPreference(
+			title = { Text(stringResource(R.string.feature_settings_preference_timetable_item_padding)) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_timetable_padding),
+					contentDescription = null
+				)
+			},
+			unit = "dp",
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.timetableItemPadding },
+			onValueChange = { timetableItemPadding = it }
+		)
+
+		NumericInputPreference(
+			title = { Text(stringResource(R.string.feature_settings_preference_timetable_item_corner_radius)) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_timetable_rounded_corner),
+					contentDescription = null
+				)
+			},
+			unit = "dp",
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.timetableItemCornerRadius },
+			onValueChange = { timetableItemCornerRadius = it }
+		)
+	}
+
+	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_category_timetable_lesson_text)) {
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_preference_timetable_centered_lesson_info)) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_timetable_align_center),
+					contentDescription = null
+				)
+			},
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.timetableCenteredLessonInfo },
+			onValueChange = { timetableCenteredLessonInfo = it }
+		)
+
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_preference_timetable_bold_lesson_name)) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_timetable_format_bold),
+					contentDescription = null
+				)
+			},
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.timetableBoldLessonName },
+			onValueChange = { timetableBoldLessonName = it }
+		)
+
+		NumericInputPreference(
+			title = { Text(stringResource(R.string.feature_settings_preference_timetable_lesson_name_font_size)) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_timetable_font_size),
+					contentDescription = null
+				)
+			},
+			unit = "sp",
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.timetableLessonNameFontSize },
+			onValueChange = { timetableLessonNameFontSize = it }
+		)
+
+		NumericInputPreference(
+			title = { Text(stringResource(R.string.feature_settings_preference_timetable_lesson_info_font_size)) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_timetable_font_size),
+					contentDescription = null
+				)
+			},
+			unit = "sp",
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.timetableLessonInfoFontSize },
+			onValueChange = { timetableLessonInfoFontSize = it }
 		)
 	}
 }

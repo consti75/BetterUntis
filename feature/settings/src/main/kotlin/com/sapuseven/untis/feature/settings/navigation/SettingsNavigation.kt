@@ -20,6 +20,7 @@ import com.sapuseven.untis.feature.settings.fragments.SettingsCategoryAboutLibra
 import com.sapuseven.untis.feature.settings.fragments.SettingsCategoryGeneral
 import com.sapuseven.untis.feature.settings.fragments.SettingsCategoryNotifications
 import com.sapuseven.untis.feature.settings.fragments.SettingsCategoryStyling
+import com.sapuseven.untis.feature.settings.fragments.SettingsSubjectColors
 import com.sapuseven.untis.feature.settings.fragments.SettingsCategoryTimetable
 import kotlinx.serialization.Serializable
 
@@ -33,6 +34,10 @@ data object SettingsRoute {
 
 	@Serializable
 	data object Styling
+
+	/** Eigene Farben pro Fach */
+	@Serializable
+	data object SubjectColors
 
 	@Serializable
 	data class Timetable(@StringRes val highlightTitle: Int = -1)
@@ -84,7 +89,19 @@ fun NavGraphBuilder.settingsScreen(
 				navController = navController,
 				title = stringResource(id = R.string.feature_settings_preferences_styling)
 			) { viewModel ->
-				SettingsCategoryStyling(viewModel)
+				SettingsCategoryStyling(
+					viewModel,
+					onOpenSubjectColors = { navController.navigate(SettingsRoute.SubjectColors) }
+				)
+			}
+		}
+
+		composable<SettingsRoute.SubjectColors> {
+			SettingsCategoryScreen(
+				navController = navController,
+				title = stringResource(id = R.string.feature_settings_mega_subject_colors_title)
+			) { viewModel ->
+				SettingsSubjectColors(viewModel)
 			}
 		}
 

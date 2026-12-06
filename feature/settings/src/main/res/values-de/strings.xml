@@ -403,7 +403,7 @@
     <string name="feature_settings_notifications_channel_firstlesson_desc">Informationen über die erste Stunde und tägliche Nachrichten anzeigen</string>
     <string name="feature_settings_preferences_info_summary">Version, Lizenz, Mitwirkende</string>
     <string name="feature_settings_preferences_notifications_summary">Pausenbenachrichtigungen, sichtbare Felder</string>
-    <string name="feature_settings_preferences_styling_summary">Farben, Dunkler Modus</string>
+    <string name="feature_settings_preferences_styling_summary">Farben, Fächerfarben, Größe, Dunkler Modus</string>
     <string name="feature_settings_preferences_timetable_summary">Anzeigeoptionen, Aussehen der Elemente</string>
     <string name="feature_settings_preferences_general_summary">Automatische Stummschaltung, Fehlermeldungen</string>
     <string name="feature_settings_errormessagedictionary_second_factor_requried">2FA-Token erforderlich.</string>
@@ -411,4 +411,42 @@
 	<string name="feature_settings_preference_info_based_on">Basiert auf BetterUntis</string>
 	<string name="feature_settings_preference_info_based_on_desc">Diese App basiert auf BetterUntis von SapuSeven (GPL-3.0)</string>
 	<string name="feature_settings_preference_info_debug_taps">Noch %d× tippen für die API-Diagnose</string>
+
+    <!-- MEGA Untis: Design-Einstellungen -->
+    <string name="feature_settings_mega_standard">Standard</string>
+    <string name="feature_settings_mega_preview">Vorschau</string>
+    <string name="feature_settings_mega_category_regular">Normale Stunden</string>
+    <string name="feature_settings_mega_regular_mode">Farbe normaler Stunden</string>
+    <string name="feature_settings_mega_regular_custom">Eigene Farbe</string>
+    <string name="feature_settings_mega_subject_colors">Fächerfarben anpassen</string>
+    <string name="feature_settings_mega_subject_colors_desc">Jedem Fach eine eigene Farbe geben</string>
+    <string name="feature_settings_mega_subject_colors_title">Fächerfarben</string>
+    <string name="feature_settings_mega_subject_colors_hint">Tippe auf ein Fach, um eine Farbe auszuwählen. Fächerfarben werden benutzt, wenn bei „Farbe normaler Stunden“ „Automatisch pro Fach“ eingestellt ist.</string>
+    <string name="feature_settings_mega_subject_colors_empty">Noch keine Fächer geladen. Öffne zuerst einmal den Stundenplan.</string>
+    <string name="feature_settings_mega_subject_auto">Automatisch</string>
+    <string name="feature_settings_mega_subject_custom">Eigene Farbe</string>
+    <string name="feature_settings_mega_cancel">Abbrechen</string>
+    <string name="feature_settings_mega_category_status">Farben für Änderungen</string>
+    <string name="feature_settings_mega_background_irregular">Vertretung / Raumänderung</string>
+    <string name="feature_settings_mega_background_irregular_desc">Auch Zusatzstunden und andere Änderungen</string>
+    <string name="feature_settings_mega_background_teacher_absent">Lehrkraft fehlt</string>
+    <string name="feature_settings_mega_background_teacher_absent_desc">Noch keine Vertretung eingetragen</string>
+    <string name="feature_settings_mega_background_exam">Prüfung / Klassenarbeit</string>
+    <string name="feature_settings_mega_background_cancelled">Ausfall</string>
+    <string name="feature_settings_mega_strike_cancelled">Ausfall durchstreichen</string>
+    <string name="feature_settings_mega_colors_reset_desc">Alle Stunden- und Fächerfarben auf Standard zurücksetzen</string>
+    <string name="feature_settings_mega_colors_reset_dialog">Alle Stundenfarben und Fächerfarben werden auf die Standardwerte zurückgesetzt.</string>
+    <string name="feature_settings_mega_category_background">Hintergrund &amp; Zeitlinie</string>
+    <string name="feature_settings_mega_marker">Linie für die aktuelle Uhrzeit</string>
+    <string name="feature_settings_mega_theme_color_desc">Farbe von Knöpfen und Menüs</string>
+    <string name="feature_settings_mega_status_regular">Normal</string>
+    <string name="feature_settings_mega_status_irregular">Änderung</string>
+    <string name="feature_settings_mega_status_teacher_absent">Lehrkraft fehlt</string>
+    <string name="feature_settings_mega_status_exam">Prüfung</string>
+    <string name="feature_settings_mega_status_cancelled">Ausfall</string>
+    <string-array name="feature_settings_mega_regular_mode_entries">
+        <item>Automatisch pro Fach</item>
+        <item>Designfarbe der App (Material You)</item>
+        <item>Eine eigene Farbe</item>
+    </string-array>
 </resources>

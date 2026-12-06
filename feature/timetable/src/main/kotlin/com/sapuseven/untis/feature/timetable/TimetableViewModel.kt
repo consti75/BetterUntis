@@ -17,6 +17,10 @@ import com.sapuseven.untis.core.model.timetable.ElementType
 import com.sapuseven.untis.core.model.timetable.TimeGridUnit
 import com.sapuseven.untis.core.model.user.User
 import com.sapuseven.untis.feature.timetable.mapper.TimetableMapper
+import com.sapuseven.untis.core.ui.timetable.TimetableColors
+import androidx.compose.ui.graphics.Color
+import com.sapuseven.untis.core.domain.timetable.isCancelled
+import kotlinx.coroutines.flow.distinctUntilChanged
 import com.sapuseven.untis.feature.timetable.weekview.WeekViewColorScheme
 import com.sapuseven.untis.feature.timetable.weekview.WeekViewEventStyle
 import com.sapuseven.untis.feature.timetable.weekview.WeekViewHoliday
@@ -84,10 +88,25 @@ class TimetableViewModel @AssistedInject constructor(
 			)
 		}
 		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+	// Design-Einstellungen: Farben werden hier auf die geladenen Stunden angewendet,
+	// damit Änderungen in den Einstellungen sofort ohne Neuladen sichtbar sind.
+	private val timetableColors = userSettings
+		.map { TimetableColors.from(it) to (it?.timetableHideCancelled == true) }
+		.distinctUntilChanged()
+
 	private val pagerState = pageManager
 		.filterNotNull()
 		.flatMapLatest { it.pagerState }
 		.onStart { emit(TimetablePageManager.PagerState()) }
+		.combine(timetableColors) { state, (colors, hideCancelled) ->
+			state.copy(events = state.events.mapValues { (_, events) ->
+				events
+					.filter { !(hideCancelled && it.data?.isCancelled() == true) }
+					.map { event ->
+						event.data?.let { event.copy(eventStyle = timetableMapper.eventStyleFor(it, colors)) } ?: event
+					}
+			})
+		}
 
 	private val _uiState = MutableStateFlow(
 		TimetableUiState(
@@ -106,6 +125,13 @@ class TimetableViewModel @AssistedInject constructor(
 			user = user,
 			userList = users,
 			hourList = hours,
+			colorScheme = userSettings?.let {
+				WeekViewColorScheme(
+					pastBackgroundColor = Color(it.backgroundPast),
+					futureBackgroundColor = Color(it.backgroundFuture),
+					indicatorColor = Color(it.marker),
+				)
+			} ?: WeekViewColorScheme.default(),
 			pagerState = pagerState,
 			title = baseState.currentElement?.longName ?: "",
 			eventStyle = userSettings?.let {

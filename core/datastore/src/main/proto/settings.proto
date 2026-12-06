@@ -15,6 +15,13 @@ enum NotificationVisibility {
   LONG = 2;
 }
 
+// MEGA Untis: Woher die Farbe normaler (unveränderter) Stunden kommt
+enum RegularColorMode {
+  COLOR_MODE_SUBJECT = 0; // automatisch pro Fach (eigene Fächerfarben haben Vorrang)
+  COLOR_MODE_THEME = 1;   // Designfarbe der App (Material You)
+  COLOR_MODE_CUSTOM = 2;  // eine einzige eigene Farbe (backgroundRegular)
+}
+
 enum AbsencesTimeRange {
   CURRENT_SCHOOLYEAR = 0;
   SEVEN_DAYS = 1;
@@ -79,6 +86,11 @@ message UserSettings {
   AbsencesTimeRange infocenterAbsencesTimeRange = 52;
   repeated TimetableElement bookmarks = 57;
   bool enableSharedTransitions = 58 [default = true];
+  // MEGA Untis
+  uint32 backgroundTeacherAbsent = 59;
+  RegularColorMode timetableRegularColorMode = 60;
+  map<string, uint32> subjectColors = 61; // Kürzel des Fachs -> ARGB
+  bool timetableStrikeCancelled = 62 [default = true];
 }
 
 message GlobalSettings {

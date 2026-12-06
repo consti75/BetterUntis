@@ -449,4 +449,20 @@
         <item>Designfarbe der App (Material You)</item>
         <item>Eine eigene Farbe</item>
     </string-array>
+
+    <!-- MEGA Untis: Echtzeit-Modus -->
+    <string name="feature_settings_mega_changes_category">Änderungen im Stundenplan</string>
+    <string name="feature_settings_mega_changes_enable">Echtzeit-Modus</string>
+    <string name="feature_settings_mega_changes_enable_desc">Benachrichtigt bei Ausfall, Vertretung, Raumänderung und Prüfungen (heute + 7 Tage). Prüft 6–8 Uhr jede Minute, 8–22 Uhr alle 2 Minuten, nachts alle 15 Minuten.</string>
+    <string name="feature_settings_mega_changes_battery">Akku-Optimierung ausschalten</string>
+    <string name="feature_settings_mega_changes_battery_desc">Wichtig: sonst kann das System den Echtzeit-Modus beenden. Antippen und „Zulassen“ / „Keine Einschränkungen“ wählen.</string>
+    <string name="feature_settings_mega_changes_battery_ok">Erledigt – die App darf im Hintergrund laufen ✓</string>
+    <string name="feature_settings_mega_changes_autostart">Autostart erlauben (Xiaomi / HyperOS)</string>
+    <string name="feature_settings_mega_changes_autostart_desc">Auf Xiaomi-Handys nötig, damit der Echtzeit-Modus nach einem Neustart weiterläuft</string>
+    <string name="feature_settings_mega_changes_autostart_toast">„MEGA Untis“ in der Liste einschalten (falls keine Liste kommt: App-Info → Autostart)</string>
+    <string name="feature_settings_mega_changes_check_now">Jetzt prüfen</string>
+    <string name="feature_settings_mega_changes_check_now_desc">Stundenplan sofort laden und vergleichen</string>
+    <string name="feature_settings_mega_changes_checking">Prüfe …</string>
+    <string name="feature_settings_mega_changes_test">Test-Benachrichtigung senden</string>
+    <string name="feature_settings_mega_changes_test_desc">Zeigt, wie eine Änderungs-Benachrichtigung aussieht</string>
 </resources>

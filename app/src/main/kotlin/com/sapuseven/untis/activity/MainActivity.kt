@@ -30,11 +30,16 @@ import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+	@javax.inject.Inject
+	lateinit var changeWatchController: com.sapuseven.untis.core.domain.changes.ChangeWatchController
+
 	private val viewModel: MainActivityViewModel by viewModels()
 
 	override fun onCreate(savedInstanceState: Bundle?) {
 		val splashScreen = installSplashScreen()
 		super.onCreate(savedInstanceState)
+		// Echtzeit-Modus (Änderungs-Benachrichtigungen) wieder starten, falls das System ihn beendet hat
+		changeWatchController.refresh()
 
 		// We keep this as a mutable state, so that we can track changes inside the composition.
 		// This allows us to react to dark/light mode changes.

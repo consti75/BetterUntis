@@ -91,6 +91,7 @@ message UserSettings {
   RegularColorMode timetableRegularColorMode = 60;
   map<string, uint32> subjectColors = 61; // Kürzel des Fachs -> ARGB
   bool timetableStrikeCancelled = 62 [default = true];
+  bool changeWatchEnable = 63; // Echtzeit-Modus: Benachrichtigung bei Stundenplan-Änderungen
 }
 
 message GlobalSettings {

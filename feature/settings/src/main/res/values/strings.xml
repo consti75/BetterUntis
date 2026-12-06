@@ -474,4 +474,20 @@
         <item>App theme color (Material You)</item>
         <item>One custom color</item>
     </string-array>
+
+    <!-- MEGA Untis: Echtzeit-Modus -->
+    <string name="feature_settings_mega_changes_category">Timetable changes</string>
+    <string name="feature_settings_mega_changes_enable">Real-time mode</string>
+    <string name="feature_settings_mega_changes_enable_desc">Notifies you about cancellations, substitutions, room changes and exams (today + 7 days). Checks every minute from 6–8, every 2 minutes from 8–22, every 15 minutes at night.</string>
+    <string name="feature_settings_mega_changes_battery">Disable battery optimization</string>
+    <string name="feature_settings_mega_changes_battery_desc">Important: otherwise the system may stop real-time mode. Tap and choose \"Allow\" / \"No restrictions\".</string>
+    <string name="feature_settings_mega_changes_battery_ok">Done – the app may run in the background ✓</string>
+    <string name="feature_settings_mega_changes_autostart">Allow autostart (Xiaomi / HyperOS)</string>
+    <string name="feature_settings_mega_changes_autostart_desc">Required on Xiaomi phones so real-time mode keeps running after a restart</string>
+    <string name="feature_settings_mega_changes_autostart_toast">Enable \"MEGA Untis\" in the list (if the list does not open: App info → Autostart)</string>
+    <string name="feature_settings_mega_changes_check_now">Check now</string>
+    <string name="feature_settings_mega_changes_check_now_desc">Load timetable immediately and compare</string>
+    <string name="feature_settings_mega_changes_checking">Checking …</string>
+    <string name="feature_settings_mega_changes_test">Send test notification</string>
+    <string name="feature_settings_mega_changes_test_desc">Shows what a change notification looks like</string>
 </resources>

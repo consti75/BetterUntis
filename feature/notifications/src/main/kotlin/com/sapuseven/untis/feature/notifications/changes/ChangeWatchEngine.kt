@@ -1,0 +1,116 @@
+package com.sapuseven.untis.feature.notifications.changes
+
+import android.content.Context
+import android.util.Log
+import com.sapuseven.untis.core.datastore.UserSettingsDataSource
+import com.sapuseven.untis.core.domain.cache.FromCache
+import com.sapuseven.untis.core.domain.repository.TimetableRepository
+import com.sapuseven.untis.core.domain.repository.UserRepository
+import com.sapuseven.untis.core.model.user.User
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.datetime.Clock
+import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.plus
+import kotlinx.datetime.toLocalDateTime
+import kotlinx.serialization.json.Json
+import java.io.File
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * Eine Prüfung: Stundenplan (heute + 7 Tage) laden, mit dem letzten Stand vergleichen,
+ * bei Änderungen benachrichtigen und den neuen Stand speichern.
+ */
+@Singleton
+class ChangeWatchEngine @Inject constructor(
+	@ApplicationContext private val context: Context,
+	private val userRepository: UserRepository,
+	private val userSettingsDataSource: UserSettingsDataSource,
+	private val timetableRepository: TimetableRepository,
+) {
+	companion object {
+		private const val TAG = "ChangeWatch"
+		const val DAYS_AHEAD = 7
+	}
+
+	data class Result(val ok: Boolean, val changes: Int, val message: String)
+
+	private val mutex = Mutex()
+	private val json = Json { ignoreUnknownKeys = true }
+	private val dir get() = File(context.filesDir, "change_watch").apply { mkdirs() }
+
+	/** Nutzer, für die der Echtzeit-Modus eingeschaltet ist und deren eigener Plan abgefragt werden kann */
+	suspend fun enabledUsers(): List<User> = userRepository.observeAllUsers().first().filter { user ->
+		!user.isAnonymous && user.element != null &&
+			userSettingsDataSource.getSettings(user.id).first().changeWatchEnable
+	}
+
+	suspend fun check(): Result = mutex.withLock {
+		val users = enabledUsers()
+		if (users.isEmpty()) return Result(true, 0, "Echtzeit-Modus ist aus")
+
+		var total = 0
+		val errors = mutableListOf<String>()
+		users.forEach { user ->
+			try {
+				total += checkUser(user)
+			} catch (e: Exception) {
+				Log.w(TAG, "Prüfung fehlgeschlagen für Nutzer ${user.id}", e)
+				errors += (e.message ?: e::class.simpleName.orEmpty())
+			}
+		}
+
+		if (errors.isEmpty())
+			Result(true, total, if (total == 0) "Keine Änderungen" else "$total Änderung(en) gefunden")
+		else
+			Result(false, total, "Fehler: ${errors.first().take(120)}")
+	}
+
+	private suspend fun checkUser(user: User): Int {
+		val element = user.element ?: return 0
+		val zone = TimeZone.currentSystemDefault()
+		val now = Clock.System.now().toLocalDateTime(zone)
+		val start = now.date
+		val end = start.plus(DatePeriod(days = DAYS_AHEAD))
+
+		val timetable = timetableRepository.getTimetable(
+			user,
+			TimetableRepository.TimetableParams(
+				elementId = element.id,
+				elementType = element.type,
+				startDate = start,
+				endDate = end,
+			),
+			FromCache.NEVER
+		).firstOrNull() ?: throw IllegalStateException("Keine Antwort vom Server")
+
+		val newSnapshot = TimetableChangeDetector.snapshot(timetable.periods, start, end)
+		val file = File(dir, "${user.id}.json")
+		val oldSnapshot = file.takeIf { it.exists() }?.let {
+			runCatching { json.decodeFromString(TimetableSnapshot.serializer(), it.readText()) }.getOrNull()
+		}
+
+		val changes = oldSnapshot?.let { TimetableChangeDetector.diff(it, newSnapshot, now) }.orEmpty()
+
+		// Erst speichern, dann benachrichtigen: so gibt es keine doppelten Meldungen
+		val tmp = File(dir, "${user.id}.json.tmp")
+		tmp.writeText(json.encodeToString(TimetableSnapshot.serializer(), newSnapshot))
+		tmp.renameTo(file)
+
+		if (changes.isNotEmpty()) {
+			Log.i(TAG, "${changes.size} Änderung(en) für Nutzer ${user.id}")
+			ChangeNotifier.notifyChanges(context, user.id, changes, user.timeGrid, now)
+		}
+		return changes.size
+	}
+
+	/** Vergisst den gespeicherten Stand (z. B. beim Einschalten), damit keine alten Änderungen gemeldet werden */
+	fun resetSnapshots() {
+		dir.listFiles()?.forEach { it.delete() }
+	}
+}

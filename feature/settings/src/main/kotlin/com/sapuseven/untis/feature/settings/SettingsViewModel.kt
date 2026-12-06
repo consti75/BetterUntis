@@ -38,6 +38,7 @@ class SettingsViewModel @AssistedInject constructor(
 	@Assisted val colorScheme: ColorScheme,
 	private val timetableActionService: TimetableActionService,
 	private val userRepository: UserRepository,
+	private val changeWatchController: com.sapuseven.untis.core.domain.changes.ChangeWatchController,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -71,6 +72,16 @@ class SettingsViewModel @AssistedInject constructor(
 			clearNotifications()
 		}
 	}
+
+	/** Echtzeit-Modus (Änderungs-Benachrichtigungen) ein-/ausschalten */
+	suspend fun setChangeWatch(enabled: Boolean) {
+		userSettingsDataSource.updateSettings { changeWatchEnable = enabled }
+		changeWatchController.refresh()
+	}
+
+	suspend fun checkChangesNow(): String = changeWatchController.checkNow()
+
+	fun sendTestChangeNotification() = changeWatchController.sendTestNotification()
 
 	fun clearNotifications() {
 		(context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager)?.cancelAll()

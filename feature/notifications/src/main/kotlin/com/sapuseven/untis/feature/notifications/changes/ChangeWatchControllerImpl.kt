@@ -1,0 +1,59 @@
+package com.sapuseven.untis.feature.notifications.changes
+
+import android.content.Context
+import com.sapuseven.untis.core.domain.changes.ChangeWatchController
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.datetime.Clock
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.plus
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import javax.inject.Inject
+import javax.inject.Singleton
+
+@Singleton
+class ChangeWatchControllerImpl @Inject constructor(
+	@ApplicationContext private val context: Context,
+	private val engine: ChangeWatchEngine,
+) : ChangeWatchController {
+	private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
+	override fun refresh() {
+		scope.launch {
+			if (engine.enabledUsers().isNotEmpty()) {
+				ChangeNotifier.setupChannels(context)
+				ChangeWatchService.start(context)
+			} else {
+				ChangeWatchService.stop(context)
+				engine.resetSnapshots()
+			}
+		}
+	}
+
+	override suspend fun checkNow(): String = withContext(Dispatchers.IO) {
+		val result = engine.check()
+		if (result.ok) "${result.message} (heute + ${ChangeWatchEngine.DAYS_AHEAD} Tage geprüft)" else result.message
+	}
+
+	override fun sendTestNotification() {
+		val now = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+		val tomorrow = LocalDateTime(now.date.plus(DatePeriod(days = 1)), LocalTime(9, 40))
+		val lesson = LessonState(
+			key = "test", start = tomorrow, end = tomorrow,
+			subject = "GE", subjectLong = "Geschichte", teachers = emptyList(), rooms = listOf("A104"),
+			cancelled = true, exam = false, teacherAbsent = false, irregular = false, info = emptyList()
+		)
+		ChangeNotifier.notifyChanges(
+			context, 0L,
+			listOf(LessonChange(lesson, "fällt aus (Test)", listOf("So sieht eine Änderungs-Benachrichtigung aus"), LessonChange.Kind.CANCELLED)),
+			null, now
+		)
+	}
+}

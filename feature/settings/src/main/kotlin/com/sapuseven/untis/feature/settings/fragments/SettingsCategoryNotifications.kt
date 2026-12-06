@@ -64,6 +64,8 @@ fun SettingsCategoryNotifications(viewModel: SettingsViewModel) {
 		NotificationsInfoMessage(visible = !notificationsEnabled && notificationsMessageVisible)
 	}
 
+	SettingsChangeWatch(viewModel)
+
 	PreferenceGroup(
 		title = stringResource(R.string.feature_settings_preference_category_notifications_break)
 	) {

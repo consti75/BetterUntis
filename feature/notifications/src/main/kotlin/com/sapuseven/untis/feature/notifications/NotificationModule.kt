@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.notifications
 
+import com.sapuseven.untis.core.domain.changes.ChangeWatchController
+import com.sapuseven.untis.feature.notifications.changes.ChangeWatchControllerImpl
 import com.sapuseven.untis.core.domain.worker.TimetableHandler
 import dagger.Binds
 import dagger.Module
@@ -13,4 +15,7 @@ interface NotificationModule {
 	@Binds
 	@IntoSet
 	fun bindNotificationScheduler(impl: NotificationScheduler): TimetableHandler
+
+	@Binds
+	fun bindChangeWatchController(impl: ChangeWatchControllerImpl): ChangeWatchController
 }

@@ -24,6 +24,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.dialog
 import androidx.navigation.compose.navigation
 import androidx.navigation.toRoute
+import androidx.navigation.NavDestination.Companion.hasRoute
+import com.sapuseven.untis.core.datastore.model.PeriodTransition
 import com.sapuseven.untis.core.domain.navigation.FeatureRoute
 import com.sapuseven.untis.core.domain.navigation.FeatureRouteItem
 import com.sapuseven.untis.core.model.timetable.ElementType
@@ -104,6 +106,7 @@ fun NavGraphBuilder.timetableScreen(
 	featureRoutes: @Composable FeatureRoute.() -> List<FeatureRouteItem>,
 	userListDestination: NavGraphBuilder.() -> Unit,
 	periodDetailsDestination: NavGraphBuilder.() -> Unit,
+	periodTransition: () -> PeriodTransition = { PeriodTransition.TRANSITION_SHEET },
 ) {
 	navigation<TimetableBaseRoute>(startDestination = TimetableRoute()) {
 		composable<TimetableRoute>(
@@ -112,10 +115,16 @@ fun NavGraphBuilder.timetableScreen(
 				fadeIn(animationSpec = tween(500))
 			},
 			exitTransition = {
-				fadeOut(animationSpec = tween(500))
+				if (targetState.destination.hasRoute(PeriodDetailsRoute::class))
+					PeriodTransitions.timetableExit(periodTransition())
+				else
+					fadeOut(animationSpec = tween(500))
 			},
 			popEnterTransition = {
-				fadeIn(animationSpec = tween(500))
+				if (initialState.destination.hasRoute(PeriodDetailsRoute::class))
+					PeriodTransitions.timetablePopEnter(periodTransition())
+				else
+					fadeIn(animationSpec = tween(500))
 			},
 			popExitTransition = {
 				fadeOut(animationSpec = tween(500))
@@ -190,13 +199,14 @@ fun NavGraphBuilder.periodDetailsScreen(
 	onBackClick: () -> Unit,
 	onElementClick: (id: Long?, type: ElementType?) -> Unit,
 	sharedTransitionScope: SharedTransitionScope,
+	periodTransition: () -> PeriodTransition = { PeriodTransition.TRANSITION_SHEET },
 ) {
 	composable<PeriodDetailsRoute>(
 		typeMap = mapOf(typeOf<ElementType>() to NavType.EnumType(ElementType::class.java)),
-		enterTransition = { EnterTransition.None },
+		enterTransition = { PeriodTransitions.detailsEnter(periodTransition()) },
 		exitTransition  = { ExitTransition.None },
 		popEnterTransition = { EnterTransition.None },
-		popExitTransition  = { ExitTransition.None }
+		popExitTransition  = { PeriodTransitions.detailsPopExit(periodTransition()) }
 	) { backStackEntry ->
 		val route = backStackEntry.toRoute<PeriodDetailsRoute>()
 		val viewModel = hiltViewModel<PeriodDetailsViewModel, PeriodDetailsViewModel.Factory>(
@@ -215,6 +225,7 @@ fun NavGraphBuilder.periodDetailsScreen(
 			viewModel = viewModel,
 			sharedTransitionScope = sharedTransitionScope,
 			animatedVisibilityScope = this,
+			useSharedBounds = periodTransition() == PeriodTransition.TRANSITION_ZOOM,
 			initialPeriodId = route.periodIds[route.initialPeriod],
 			onBackClick = onBackClick,
 			onElementClick = onElementClick

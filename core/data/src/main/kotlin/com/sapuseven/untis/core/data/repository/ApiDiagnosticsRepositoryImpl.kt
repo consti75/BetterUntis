@@ -194,7 +194,14 @@ class ApiDiagnosticsRepositoryImpl @Inject constructor(
 		val json = parseOrNull(text) ?: return text
 		val shortened = if (json is JsonObject && shorten.isNotEmpty()) {
 			JsonObject(json.mapValues { (key, value) ->
-				if (key in shorten) JsonPrimitive("… gekürzt (${(value as? JsonArray)?.size ?: "?"} Einträge)") else value
+				when {
+					key !in shorten -> value
+					// Bei Listen die ersten zwei Einträge zeigen, damit das Format erkennbar ist
+					value is JsonArray && value.size > 2 ->
+						JsonArray(value.take(2) + JsonPrimitive("… gekürzt (${value.size} Einträge insgesamt)"))
+					value is JsonArray -> value
+					else -> JsonPrimitive("… gekürzt")
+				}
 			})
 		} else json
 		return prettyJson.encodeToString(JsonElement.serializer(), shortened)

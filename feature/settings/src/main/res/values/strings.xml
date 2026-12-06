@@ -490,4 +490,13 @@
     <string name="feature_settings_mega_changes_checking">Checking …</string>
     <string name="feature_settings_mega_changes_test">Send test notification</string>
     <string name="feature_settings_mega_changes_test_desc">Shows what a change notification looks like</string>
+    <string name="feature_settings_mega_category_animations">Animations</string>
+    <string name="feature_settings_mega_period_transition">Transition when opening a lesson</string>
+    <string-array name="feature_settings_mega_period_transition_entries">
+        <item>Slide up from bottom</item>
+        <item>Fade in gently</item>
+        <item>Slide in from the right</item>
+        <item>Zoom out of the lesson (old)</item>
+        <item>No animation</item>
+    </string-array>
 </resources>

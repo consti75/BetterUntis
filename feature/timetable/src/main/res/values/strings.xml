@@ -432,4 +432,6 @@
 	<string name="feature_timetable_preference_automute_preferences">Auto-mute preferences</string>
 	<string name="feature_timetable_infocenter_messages_details_error">Error loading message details</string>
 	<string name="feature_timetable_lesson_teacher_absent">%1$s (teacher absent)</string>
+    <string name="feature_timetable_lesson_projected">%1$s (preview)</string>
+    <string name="feature_timetable_projected_hint">Preview: Untis has not published this week yet. This is the regular timetable from previous weeks – substitutions and cancellations will appear as soon as the week is published.</string>
 </resources>

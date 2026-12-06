@@ -8,6 +8,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
+import com.sapuseven.untis.core.datastore.model.PeriodTransition
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -33,8 +36,10 @@ import com.sapuseven.untis.feature.timetable.navigation.userListScreen
 fun AppNavHost(
 	modifier: Modifier = Modifier,
 	navController: NavHostController = rememberNavController(),
-	startDestination: Any
+	startDestination: Any,
+	periodTransition: PeriodTransition = PeriodTransition.TRANSITION_SHEET,
 ) {
+	val currentPeriodTransition by rememberUpdatedState(periodTransition)
 	SharedTransitionLayout {
 		NavHost(
 			modifier = modifier,
@@ -84,8 +89,10 @@ fun AppNavHost(
 						onBackClick = navController::popBackStack,
 						onElementClick = navController::navigateToTimetable,
 						sharedTransitionScope = this@SharedTransitionLayout,
+						periodTransition = { currentPeriodTransition },
 					)
-				}
+				},
+				periodTransition = { currentPeriodTransition },
 			)
 
 			infoCenterScreen(

@@ -465,4 +465,13 @@
     <string name="feature_settings_mega_changes_checking">Prüfe …</string>
     <string name="feature_settings_mega_changes_test">Test-Benachrichtigung senden</string>
     <string name="feature_settings_mega_changes_test_desc">Zeigt, wie eine Änderungs-Benachrichtigung aussieht</string>
+    <string name="feature_settings_mega_category_animations">Animationen</string>
+    <string name="feature_settings_mega_period_transition">Übergang beim Öffnen einer Stunde</string>
+    <string-array name="feature_settings_mega_period_transition_entries">
+        <item>Von unten hochschieben</item>
+        <item>Sanft einblenden</item>
+        <item>Von rechts hereinschieben</item>
+        <item>Aus der Stunde vergrößern (bisher)</item>
+        <item>Ohne Animation</item>
+    </string-array>
 </resources>

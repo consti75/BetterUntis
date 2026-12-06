@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.timetable.weekview
 
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.text.font.FontStyle
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -63,6 +66,24 @@ sealed class EventStyle(
 		}
 	)
 
+	/**
+	 * Blasse Variante einer Farbe (für Vorschau-Stunden): mit der Hintergrundfarbe gemischt,
+	 * damit die Farbe deckend bleibt und der Kontrast berechnet werden kann.
+	 */
+	class Dimmed(private val base: (ColorScheme) -> Color) : EventStyle(
+		colorForScheme = { scheme -> lerp(base(scheme), scheme.surface, DIM_FRACTION) },
+		textStyleForScheme = { scheme ->
+			val c = lerp(base(scheme), scheme.surface, DIM_FRACTION)
+			TextStyle(
+				color = if (
+					ColorUtils.calculateContrast(Color.Black.toArgb(), c.toArgb()) >
+					ColorUtils.calculateContrast(Color.White.toArgb(), c.toArgb())
+				) Color.Black else Color.White,
+				fontStyle = FontStyle.Italic
+			)
+		}
+	)
+
 	fun withTextStyle(textStyle: TextStyle): EventStyle {
 		textStyleOverride = textStyle
 		return this
@@ -70,6 +91,10 @@ sealed class EventStyle(
 
 	@Composable
 	fun color() = colorForScheme(MaterialTheme.colorScheme)
+
+	companion object {
+		private const val DIM_FRACTION = 0.55f
+	}
 
 	@Composable
 	fun pastColor() = color().copy(alpha = color().alpha * .7f)

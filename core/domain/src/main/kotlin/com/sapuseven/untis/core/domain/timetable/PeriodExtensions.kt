@@ -71,3 +71,4 @@ fun List<Period>.merged(): List<Period> = groupBy { it.startDateTime }
 fun <E> List<Pair<E, E?>>.withLast(): List<Pair<E, E?>> =
 	if (this.isEmpty() || this.last().second == null) this
 	else this.toMutableList().apply { add(Pair(this.last().second!!, null)) }.toList()
+fun Period.isProjected(): Boolean = states.contains(PeriodState.PROJECTED)

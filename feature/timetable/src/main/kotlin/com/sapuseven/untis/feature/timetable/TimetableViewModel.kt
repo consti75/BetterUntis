@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import com.sapuseven.untis.feature.timetable.weekview.WeekViewColorScheme
 import com.sapuseven.untis.feature.timetable.weekview.WeekViewEventStyle
 import com.sapuseven.untis.feature.timetable.weekview.WeekViewHoliday
+import com.sapuseven.untis.feature.timetable.weekview.EventStyle
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
@@ -51,6 +52,7 @@ class TimetableViewModel @AssistedInject constructor(
 	private val userSettingsDataSource: UserSettingsDataSource,
 	private val userRepository: UserRepository,
 	private val timetableMapper: TimetableMapper,
+	private val holidayRepository: com.sapuseven.untis.core.domain.holiday.HolidayRepository,
 	private val getTimetable: GetTimetableUseCase,
 	internal val weekLogicService: WeekLogicService,
 	clock: Clock,
@@ -156,6 +158,20 @@ class TimetableViewModel @AssistedInject constructor(
 		_uiState.value
 	)
 
+	/** Ferien und Feiertage (Untis + Hessen) im Stundenplan anzeigen */
+	private fun setupHolidays() {
+		viewModelScope.launch {
+			activeUser.filterNotNull().collect { user ->
+				val holidays = runCatching { holidayRepository.getHolidays(user) }.getOrDefault(emptyList())
+				_uiState.update { state ->
+					state.copy(holidays = holidays.map {
+						WeekViewHoliday(title = it.name, colorScheme = EventStyle.Transparent, start = it.start, end = it.end)
+					})
+				}
+			}
+		}
+	}
+
 	init {
 		viewModelScope.launch {
 			activeUser.filterNotNull().collect { user ->
@@ -163,6 +179,7 @@ class TimetableViewModel @AssistedInject constructor(
 			}
 		}
 		setupTimeUpdates(clock)
+		setupHolidays()
 		setupInitialLoading()
 	}
 

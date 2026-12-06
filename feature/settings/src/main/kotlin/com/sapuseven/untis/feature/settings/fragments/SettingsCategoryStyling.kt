@@ -42,6 +42,7 @@ import com.sapuseven.compose.protostore.ui.preferences.Preference
 import com.sapuseven.compose.protostore.ui.preferences.PreferenceGroup
 import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
 import com.sapuseven.untis.core.datastore.model.DarkTheme
+import com.sapuseven.untis.core.datastore.model.PeriodTransition
 import com.sapuseven.untis.core.datastore.model.RegularColorMode
 import com.sapuseven.untis.core.datastore.model.UserSettings
 import com.sapuseven.untis.core.ui.timetable.TimetableColorDefaults
@@ -171,6 +172,20 @@ fun SettingsCategoryStyling(
 	}
 
 	LayoutPreferences(viewModel)
+
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_animations)) {
+		ListPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_period_transition)) },
+			supportingContent = { value, _ -> Text(value.second) },
+			entries = arrayOf("0", "1", "2", "3", "4"),
+			entryLabels = stringArrayResource(R.array.feature_settings_mega_period_transition_entries),
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.periodDetailsTransitionValue.toString() },
+			onValueChange = {
+				periodDetailsTransition = PeriodTransition.forNumber(it.toInt()) ?: PeriodTransition.TRANSITION_SHEET
+			}
+		)
+	}
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_background)) {
 		ColorPreference(

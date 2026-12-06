@@ -409,4 +409,6 @@
     <string name="feature_timetable_errormessagedictionary_second_factor_requried">2FA-Token erforderlich.</string>
     <string name="feature_timetable_infocenter_messages_details_error">Fehler beim Laden der Nachrichtendetails</string>
 	<string name="feature_timetable_lesson_teacher_absent">%1$s (Lehrkraft fehlt)</string>
+    <string name="feature_timetable_lesson_projected">%1$s (Vorschau)</string>
+    <string name="feature_timetable_projected_hint">Vorschau: Untis gibt diese Woche noch nicht frei. Das ist der reguläre Plan aus den Vorwochen – Vertretungen und Ausfälle erscheinen, sobald die Woche freigegeben ist.</string>
 </resources>

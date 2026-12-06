@@ -772,16 +772,16 @@ fun <T> WeekView(
 							}
 						}
 
-						val holidayEvents = remember {
+						val holidayEvents = remember(holidays, visibleStartDate) {
 							holidays.filter { holiday ->
-								visibleStartDate.isBefore(holiday.end.toJavaLocalDate()) && visibleStartDate.plusDays(
+								!visibleStartDate.isAfter(holiday.end.toJavaLocalDate()) && visibleStartDate.plusDays(
 									numDays.toLong()
 								)
 									.isAfter(holiday.start.toJavaLocalDate())
 							}.flatMap {
 								(it.start..it.end).map { date ->
 									WeekViewEvent<T>(
-										id = 0, // TODO Good idea?
+										id = HOLIDAY_ID_BASE + date.toEpochDays(), // eindeutig, damit sich Übergänge nicht vermischen
 										title = it.title,
 										eventStyle = it.colorScheme,
 										start = date.atTime(startTime),
@@ -900,3 +900,7 @@ fun WeekViewPreview() {
 		loadItems = { _, _, _ -> }
 	)
 }*/
+
+
+/** IDs für Ferien-Einträge (weit weg von echten und Vorschau-IDs) */
+private const val HOLIDAY_ID_BASE = Long.MIN_VALUE / 2

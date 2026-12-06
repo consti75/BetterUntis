@@ -22,6 +22,15 @@ enum RegularColorMode {
   COLOR_MODE_CUSTOM = 2;  // eine einzige eigene Farbe (backgroundRegular)
 }
 
+// MEGA Untis: Übergang beim Öffnen der Stundendetails
+enum PeriodTransition {
+  TRANSITION_SHEET = 0; // von unten hochschieben
+  TRANSITION_FADE = 1;  // sanft einblenden
+  TRANSITION_SLIDE = 2; // von rechts hereinschieben
+  TRANSITION_ZOOM = 3;  // aus der Stunde heraus vergrößern (bisher)
+  TRANSITION_NONE = 4;  // ohne Animation
+}
+
 enum AbsencesTimeRange {
   CURRENT_SCHOOLYEAR = 0;
   SEVEN_DAYS = 1;
@@ -92,6 +101,7 @@ message UserSettings {
   map<string, uint32> subjectColors = 61; // Kürzel des Fachs -> ARGB
   bool timetableStrikeCancelled = 62 [default = true];
   bool changeWatchEnable = 63; // Echtzeit-Modus: Benachrichtigung bei Stundenplan-Änderungen
+  PeriodTransition periodDetailsTransition = 64;
 }
 
 message GlobalSettings {

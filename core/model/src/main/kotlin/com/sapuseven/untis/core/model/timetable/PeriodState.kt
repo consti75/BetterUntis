@@ -11,4 +11,10 @@ enum class PeriodState {
 
 	/** Lehrkraft fehlt, aber (noch) keine Vertretung eingetragen – nur über die neue REST-API. */
 	TEACHER_ABSENT,
+
+	/**
+	 * Vorschau: Untis gibt diese Woche noch nicht frei, deshalb wurde die Stunde aus
+	 * früheren Wochen übernommen (regulärer Plan, ohne Vertretungen).
+	 */
+	PROJECTED,
 }

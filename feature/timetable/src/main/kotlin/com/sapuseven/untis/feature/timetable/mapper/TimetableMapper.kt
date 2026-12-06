@@ -21,6 +21,7 @@ import com.sapuseven.untis.core.domain.timetable.isCancelled
 import com.sapuseven.untis.core.domain.timetable.isExam
 import com.sapuseven.untis.core.domain.timetable.isIrregular
 import com.sapuseven.untis.core.domain.timetable.isTeacherAbsent
+import com.sapuseven.untis.core.domain.timetable.isProjected
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import com.sapuseven.untis.core.ui.timetable.TimetableColors
@@ -62,6 +63,9 @@ class TimetableMapper @Inject constructor(
 	 * Reihenfolge = Priorität: Ausfall > Prüfung > Lehrkraft fehlt > Änderung > normal.
 	 */
 	fun eventStyleFor(period: Period, colors: TimetableColors = TimetableColors.from(null)): EventStyle = when {
+		period.isProjected() -> colors.regularColorFor(period.mainSubjectShortName())
+			?.let { argb -> EventStyle.Dimmed { Color(argb) } }
+			?: EventStyle.Dimmed { it.primary }
 		period.isCancelled() -> EventStyle.Custom(Color(colors.cancelled)).let {
 			if (colors.strikeCancelled) it.withTextStyle(TextStyle(textDecoration = TextDecoration.LineThrough)) else it
 		}

@@ -51,6 +51,7 @@ import com.sapuseven.untis.core.domain.timetable.classes
 import com.sapuseven.untis.core.domain.timetable.isCancelled
 import com.sapuseven.untis.core.domain.timetable.isExam
 import com.sapuseven.untis.core.domain.timetable.isTeacherAbsent
+import com.sapuseven.untis.core.domain.timetable.isProjected
 import com.sapuseven.untis.core.domain.timetable.isIrregular
 import com.sapuseven.untis.core.domain.timetable.rooms
 import com.sapuseven.untis.core.domain.timetable.subjects
@@ -76,6 +77,7 @@ internal fun PeriodDetailsScreen(
 	viewModel: PeriodDetailsViewModel = hiltViewModel(),
 	sharedTransitionScope: SharedTransitionScope,
 	animatedVisibilityScope: AnimatedVisibilityScope,
+	useSharedBounds: Boolean = true,
 	initialPeriodId: Long,
 	onBackClick: () -> Unit,
 	onElementClick: (id: Long?, type: ElementType?) -> Unit,
@@ -115,11 +117,11 @@ internal fun PeriodDetailsScreen(
 			)
 		},
 		contentWindowInsets = WindowInsets.None,
-		modifier = Modifier
+		modifier = if (useSharedBounds) Modifier
 			.sharedBounds(
 				sharedContentState = rememberSharedContentState(key = "period-${uiState.periods[pagerState.currentPage]?.id ?: initialPeriodId}"),
 				animatedVisibilityScope = animatedVisibilityScope
-			)
+			) else Modifier
 	) { paddingValues ->
 		Surface(
 			modifier = Modifier
@@ -178,7 +180,9 @@ private fun TimetableItemDetailsDialogPage(
 ) {
 	val uriHandler = LocalUriHandler.current
 	val title = period.subjects.toLongString().let { title ->
-		if (period.isCancelled())
+		if (period.isProjected())
+			stringResource(R.string.feature_timetable_lesson_projected, title)
+		else if (period.isCancelled())
 			stringResource(R.string.feature_timetable_lesson_cancelled, title)
 		else if (period.isExam())
 			stringResource(R.string.feature_timetable_lesson_exam, title)
@@ -242,6 +246,16 @@ private fun TimetableItemDetailsDialogPage(
 			style = MaterialTheme.typography.labelLarge,
 			modifier = Modifier.padding(top = 8.dp)
 		)
+
+		if (period.isProjected()) {
+			Text(
+				text = stringResource(R.string.feature_timetable_projected_hint),
+				style = MaterialTheme.typography.bodyMedium,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				textAlign = TextAlign.Center,
+				modifier = Modifier.padding(top = 12.dp, start = 24.dp, end = 24.dp)
+			)
+		}
 
 		HorizontalDivider(
 			color = MaterialTheme.colorScheme.outline,

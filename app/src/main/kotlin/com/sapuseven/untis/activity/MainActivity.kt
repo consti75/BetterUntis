@@ -109,7 +109,12 @@ class MainActivity : ComponentActivity() {
 					darkThemeOled = themeSettings.darkThemeOled,
 					themeColor = themeSettings.themeColor,
 				) {
-					MainApp(startDestination = startDestination)
+					MainApp(
+						startDestination = startDestination,
+						periodTransition = (uiState as? MainActivityUiState.Success)?.userSettings?.periodDetailsTransition
+							?.takeIf { it != com.sapuseven.untis.core.datastore.model.PeriodTransition.UNRECOGNIZED }
+							?: com.sapuseven.untis.core.datastore.model.PeriodTransition.TRANSITION_SHEET,
+					)
 				}
 			}
 

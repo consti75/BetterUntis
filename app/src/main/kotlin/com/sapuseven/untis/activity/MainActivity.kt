@@ -8,6 +8,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import com.sapuseven.untis.core.ui.report.ErrorReport
+import com.sapuseven.untis.core.ui.report.ErrorReportDialog
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
@@ -32,6 +35,9 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
 	@javax.inject.Inject
 	lateinit var changeWatchController: com.sapuseven.untis.core.domain.changes.ChangeWatchController
+
+	@javax.inject.Inject
+	lateinit var globalSettings: com.sapuseven.untis.core.datastore.GlobalSettingsDataSource
 
 	private val viewModel: MainActivityViewModel by viewModels()
 
@@ -115,6 +121,14 @@ class MainActivity : ComponentActivity() {
 							?.takeIf { it != com.sapuseven.untis.core.datastore.model.PeriodTransition.UNRECOGNIZED }
 							?: com.sapuseven.untis.core.datastore.model.PeriodTransition.TRANSITION_SHEET,
 					)
+
+					// Nach einem Absturz: Fehlerbericht anbieten (abschaltbar in den Einstellungen)
+					val reportingEnabled by remember { globalSettings.getSettings().map { it.errorReportingEnable } }
+						.collectAsStateWithLifecycle(initialValue = false)
+					var pendingCrash by remember { mutableStateOf(ErrorReport.pendingCrash(this@MainActivity) != null) }
+					if (pendingCrash && reportingEnabled) {
+						ErrorReportDialog(afterCrash = true, onDismiss = { pendingCrash = false })
+					}
 				}
 			}
 

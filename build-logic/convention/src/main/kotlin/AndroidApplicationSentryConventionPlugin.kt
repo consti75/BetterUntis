@@ -21,6 +21,8 @@ class AndroidApplicationSentryConventionPlugin : Plugin<Project> {
 				// Fork: Keine Absturzberichte an den Sentry-Server des Original-Projekts senden.
 				// Optional kann über die Umgebungsvariable SENTRY_DSN ein eigener Sentry-Server eingetragen werden.
 				defaultConfig.buildConfigField("String", "SENTRY_DSN", "\"${System.getenv("SENTRY_DSN") ?: ""}\"")
+				// Optional: E-Mail-Adresse, an die "Fehler melden" Berichte direkt schicken kann (GitHub-Secret REPORT_EMAIL).
+				defaultConfig.buildConfigField("String", "REPORT_EMAIL", "\"${(System.getenv("REPORT_EMAIL") ?: "").replace("\"", "")}\"")
 			}
 
 			extensions.configure<SentryPluginExtension> {

@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.report.ErrorReportDialog
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
@@ -163,22 +167,22 @@ fun SettingsCategoryGeneral(viewModel: SettingsViewModel) {
 			leadingContent = { Icon(painterResource(R.drawable.feature_settings_info), null) }
 		)
 
+		var showReportDialog by remember { mutableStateOf(false) }
+		Preference(
+			title = { Text(stringResource(R.string.feature_settings_mega_report_now)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_report_now_desc)) },
+			leadingContent = { Icon(painterResource(R.drawable.feature_settings_general_reports_breadcrumbs), null) },
+			onClick = { showReportDialog = true }
+		)
+		if (showReportDialog) ErrorReportDialog(afterCrash = false, onDismiss = { showReportDialog = false })
+
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_reports_enable)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_reports_enable_desc)) },
 			leadingContent = { Icon(painterResource(R.drawable.feature_settings_general_reports), null) },
 			settingsDataSource = viewModel.globalSettingsDataSource,
 			value = { it.errorReportingEnable },
 			onValueChange = { errorReportingEnable = it }
-		)
-
-		SwitchPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_reports_breadcrumbs)) },
-			summary = { Text(stringResource(R.string.feature_settings_preference_reports_breadcrumbs_desc)) },
-			leadingContent = { Icon(painterResource(R.drawable.feature_settings_general_reports_breadcrumbs), null) },
-			settingsDataSource = viewModel.globalSettingsDataSource,
-			value = { it.errorReportingEnableBreadcrumbs },
-			onValueChange = { errorReportingEnableBreadcrumbs = it },
-			enabledCondition = { it.errorReportingEnable }
 		)
 
 		/*if (BuildConfig.DEBUG) {

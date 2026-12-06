@@ -49,6 +49,7 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+          REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
         run: ./gradlew assembleFossRelease --stacktrace
 
       - name: APK umbenennen

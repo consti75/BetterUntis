@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="core_ui_report_title">Fehler melden</string>
+	<string name="core_ui_report_crash_title">MEGA Untis ist abgestürzt</string>
+	<string name="core_ui_report_text">Beschreibe kurz, was nicht funktioniert hat. Der Bericht wird über WhatsApp, E-Mail oder eine andere App deiner Wahl verschickt – du siehst vorher den ganzen Text.</string>
+	<string name="core_ui_report_crash_text">Entschuldigung! Die App ist beim letzten Mal abgestürzt. Möchtest du einen kurzen Bericht schicken, damit der Fehler behoben werden kann?</string>
+	<string name="core_ui_report_description">Was ist passiert?</string>
+	<string name="core_ui_report_description_hint">z. B. „Ich habe auf Montag 3. Stunde getippt, dann ging die App zu“</string>
+	<string name="core_ui_report_include_technical">Technische Infos anhängen (Gerät, App-Version, Fehlerprotokoll)</string>
+	<string name="core_ui_report_privacy">Passwörter, Tokens und andere Zugangsdaten werden automatisch entfernt. Dein Stundenplan wird nicht mitgeschickt.</string>
+	<string name="core_ui_report_send">Senden…</string>
+	<string name="core_ui_report_send_email">E-Mail</string>
+	<string name="core_ui_report_cancel">Abbrechen</string>
+	<string name="core_ui_report_not_now">Nicht jetzt</string>
+</resources>

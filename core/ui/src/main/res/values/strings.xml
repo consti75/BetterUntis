@@ -436,4 +436,16 @@
 	<string name="automute_zen_rule_name">School - %1$s</string>
 	<string name="preference_automute_preferences">Auto-mute preferences</string>
 	<string name="infocenter_messages_details_error">Error loading message details</string>
+	<string name="core_ui_report_title">Report a problem</string>
+	<string name="core_ui_report_crash_title">MEGA Untis crashed</string>
+	<string name="core_ui_report_text">Describe what went wrong. The report is sent via WhatsApp, e-mail or another app of your choice – you can see the full text before sending.</string>
+	<string name="core_ui_report_crash_text">Sorry! The app crashed last time. Would you like to send a short report so the problem can be fixed?</string>
+	<string name="core_ui_report_description">What happened?</string>
+	<string name="core_ui_report_description_hint">e.g. \"I tapped on Monday 3rd period and the app closed\"</string>
+	<string name="core_ui_report_include_technical">Attach technical information (device, app version, error log)</string>
+	<string name="core_ui_report_privacy">Passwords, tokens and other login data are removed automatically. Your timetable is not sent.</string>
+	<string name="core_ui_report_send">Send…</string>
+	<string name="core_ui_report_send_email">E-mail</string>
+	<string name="core_ui_report_cancel">Cancel</string>
+	<string name="core_ui_report_not_now">Not now</string>
 </resources>

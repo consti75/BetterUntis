@@ -10,12 +10,16 @@ import androidx.work.Configuration
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import com.sapuseven.untis.core.datastore.GlobalSettingsDataSource
+import com.sapuseven.untis.core.ui.report.ErrorReport
+import com.sapuseven.untis.util.analytics.initSentry
 import com.sapuseven.untis.worker.DailyWorker
 import com.sapuseven.untis.worker.DailyWorker.Companion.TAG_DAILY_WORK
 import dagger.hilt.android.HiltAndroidApp
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -29,6 +33,19 @@ class MainApplication : Application(), Configuration.Provider {
 	@OptIn(DelicateCoroutinesApi::class)
 	override fun onCreate() {
 		super.onCreate()
+
+		// Abstürze speichern, damit beim nächsten Start ein Fehlerbericht angeboten werden kann
+		ErrorReport.install(this)
+		ErrorReport.developerEmail = BuildConfig.REPORT_EMAIL
+
+		// Sentry (automatische Berichte) – nur aktiv, wenn beim Bauen ein SENTRY_DSN hinterlegt wurde
+		if (BuildConfig.SENTRY_DSN.isNotBlank()) {
+			val settings = runCatching { runBlocking { globalSettings.getSettings().first() } }.getOrNull()
+			initSentry(
+				enable = settings?.errorReportingEnable ?: true,
+				enableBreadcrumbs = settings?.errorReportingEnableBreadcrumbs ?: false
+			)
+		}
 
 		GlobalScope.launch {
 			WorkManager.getInstance(applicationContext).apply {

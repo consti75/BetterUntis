@@ -44,12 +44,12 @@ enum class HolidayTheme(
 		fun forName(name: String): HolidayTheme {
 			val n = name.lowercase()
 			return when {
-				"weihnacht" in n || "christ" in n && "himmelfahrt" !in n || "advent" in n -> CHRISTMAS
+				"weihnacht" in n || "heiligabend" in n || "heilig abend" in n || "christfest" in n || "advent" in n -> CHRISTMAS
 				"neujahr" in n || "silvester" in n -> NEW_YEAR
 				"fasching" in n || "fastnacht" in n || "karneval" in n || "rosenmontag" in n -> CARNIVAL
 				"winter" in n -> WINTER
 				"oster" in n || "karfreitag" in n -> EASTER
-				"pfingst" in n || "fronleichnam" in n || "himmelfahrt" in n || "frühling" in n || "fruehling" in n -> SPRING
+				"pfingst" in n || "fronleich" in n || "himmelf" in n || "christi h" in n || "frühling" in n || "fruehling" in n -> SPRING
 				"sommer" in n -> SUMMER
 				"herbst" in n -> AUTUMN
 				else -> HOLIDAY

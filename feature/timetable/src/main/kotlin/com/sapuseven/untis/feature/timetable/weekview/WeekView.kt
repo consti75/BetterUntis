@@ -633,6 +633,8 @@ fun <T> WeekView(
 	enableZoomGesture: Boolean = true,
 	initialScale: Float = 1f,
 	hourHeight: Dp = 72.dp,
+	/** Stunden so hoch machen, dass der Plan die ganze Bildschirmhöhe füllt */
+	fitToScreen: Boolean = true,
 	hourList: List<TimeGridUnit> = emptyList(),
 	colorScheme: WeekViewColorScheme = WeekViewColorScheme.default(),
 	dividerWidth: Float = Stroke.HairlineWidth,
@@ -703,6 +705,17 @@ fun <T> WeekView(
 		endTime.toJavaLocalTime().plusMinutes(endTimeOffsetMinutes.toLong())
 	}
 
+	// Stundenplan auf die Bildschirmhöhe strecken, damit die gewählten Stunden genau hineinpassen.
+	// Bei sehr vielen Stunden wird eine Mindesthöhe eingehalten (dann kann man scrollen).
+	val density = LocalDensity.current
+	val scaledHourHeight = remember(contentHeight, startTimeWithOffset, endTimeWithOffset, endTimeOffset, hourHeight, scale) {
+		val minutes = Duration.between(startTimeWithOffset, endTimeWithOffset).toMinutes()
+		val base = if (fitToScreen && contentHeight > 0 && minutes > 0) with(density) {
+			maxOf((contentHeight.toDp() - endTimeOffset) / (minutes / 60f), MIN_FIT_HOUR_HEIGHT)
+		} else hourHeight
+		base * scale
+	}
+
 	with(sharedTransitionScope) {
 		Row(modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainer)) {
 			Column {
@@ -727,7 +740,7 @@ fun <T> WeekView(
 				WeekViewSidebar(
 					startTime = startTimeWithOffset,
 					endTime = endTimeWithOffset,
-					hourHeight = hourHeight * scale,
+					hourHeight = scaledHourHeight,
 					hourList = hourList,
 					modifier = Modifier
 						.onGloballyPositioned {
@@ -778,8 +791,12 @@ fun <T> WeekView(
 									numDays.toLong()
 								)
 									.isAfter(holiday.start.toJavaLocalDate())
-							}.flatMap {
-								(it.start..it.end).map { date ->
+							}
+								// Pro Tag nur ein Eintrag (längster Zeitraum gewinnt, z. B. Ferien vor einzelnem Feiertag)
+								.sortedByDescending { it.end.toEpochDays() - it.start.toEpochDays() }
+								.flatMap { holiday -> (holiday.start..holiday.end).map { date -> date to holiday } }
+								.distinctBy { (date, _) -> date }
+								.map { (date, it) ->
 									WeekViewEvent<T>(
 										id = HOLIDAY_ID_BASE + date.toEpochDays(), // eindeutig, damit sich Übergänge nicht vermischen
 										title = it.title,
@@ -789,7 +806,6 @@ fun <T> WeekView(
 										holidayTheme = if (it.decorated) HolidayTheme.forName(it.title.toString()) else null
 									)
 								}
-							}
 						}
 
 						Column(
@@ -819,7 +835,7 @@ fun <T> WeekView(
 								startTime = startTimeWithOffset,
 								endTime = endTimeWithOffset,
 								endTimeOffset = endTimeOffset,
-								hourHeight = hourHeight * scale,
+								hourHeight = scaledHourHeight,
 								hourList = hourList,
 								dividerWidth = dividerWidth,
 								indicatorColor = colorScheme.indicatorColor,
@@ -876,6 +892,9 @@ fun <T> WeekView(
 			}
 		}
 }
+
+/** Mindesthöhe einer Stunde beim Anpassen an den Bildschirm */
+private val MIN_FIT_HOUR_HEIGHT = 40.dp
 
 data class WeekViewColorScheme(
 	val pastBackgroundColor: Color,

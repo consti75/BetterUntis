@@ -407,4 +407,17 @@
     <string name="feature_infocenter_preferences_general_summary">Automatische Stummschaltung, Fehlermeldungen</string>
     <string name="feature_infocenter_errormessagedictionary_second_factor_requried">2FA-Token erforderlich.</string>
     <string name="feature_infocenter_messages_details_error">Fehler beim Laden der Nachrichtendetails</string>
+    <string name="feature_infocenter_mega_exams_title">Prüfungen</string>
+    <string name="feature_infocenter_mega_due_today">Heute fällig</string>
+    <string name="feature_infocenter_mega_due_tomorrow">Morgen fällig</string>
+    <string name="feature_infocenter_mega_due_on">Fällig am %1$s</string>
+    <string name="feature_infocenter_mega_unknown_subject">Unbekanntes Fach</string>
+    <string name="feature_infocenter_mega_done">Erledigt</string>
+    <string name="feature_infocenter_mega_today">Heute</string>
+    <string name="feature_infocenter_mega_tomorrow">Morgen</string>
+    <string name="feature_infocenter_mega_in_days">in %1$d Tagen</string>
+    <plurals name="feature_infocenter_mega_attachments">
+        <item quantity="one">%d Anhang</item>
+        <item quantity="other">%d Anhänge</item>
+    </plurals>
 </resources>

@@ -22,6 +22,13 @@ import com.sapuseven.untis.feature.infocenter.pages.messages.InfoCenterMessages
 import com.sapuseven.untis.feature.infocenter.pages.InfoCenterOfficeHours
 import kotlinx.serialization.Serializable
 
+/** Eigene Seiten für Prüfungen und Hausaufgaben (MEGA Untis) */
+@Serializable
+data object ExamsRoute
+
+@Serializable
+data object HomeworkRoute
+
 @Serializable
 data object InfoCenterRoute {
 	@Serializable
@@ -74,6 +81,12 @@ private fun <T : Any> NavController.navigateToInfoCenterPage(
 fun NavGraphBuilder.infoCenterScreen(
 	navController: NavHostController,
 ) {
+	composable<ExamsRoute> {
+		com.sapuseven.untis.feature.infocenter.ExamsScreen(onBackClick = navController::popBackStack)
+	}
+	composable<HomeworkRoute> {
+		com.sapuseven.untis.feature.infocenter.HomeworkScreen(onBackClick = navController::popBackStack)
+	}
 	composable<InfoCenterRoute> {
 		val vm = hiltViewModel<InfoCenterViewModel>()
 		InfoCenterScreen(
@@ -139,5 +152,27 @@ internal fun NavGraphBuilder.infoCenterPages() {
 fun FeatureRoute.infoCenterRoute(): FeatureRouteItem = FeatureRouteItem(
 	R.drawable.feature_infocenter_nav_icon,
 	R.string.feature_infocenter_title,
+	InfoCenterRoute
+)
+
+@FeatureRouteDsl
+fun FeatureRoute.examsRoute(): FeatureRouteItem = FeatureRouteItem(
+	R.drawable.feature_infocenter_exam,
+	R.string.feature_infocenter_mega_exams_title,
+	ExamsRoute
+)
+
+@FeatureRouteDsl
+fun FeatureRoute.homeworkRoute(): FeatureRouteItem = FeatureRouteItem(
+	R.drawable.feature_infocenter_homework,
+	R.string.feature_infocenter_homework,
+	HomeworkRoute
+)
+
+/** Info-Center ohne Termine: Nachrichten (plus Abwesenheiten/Sprechstunden, falls erlaubt) */
+@FeatureRouteDsl
+fun FeatureRoute.messagesRoute(): FeatureRouteItem = FeatureRouteItem(
+	R.drawable.feature_infocenter_messages,
+	R.string.feature_infocenter_page_messagesofday,
 	InfoCenterRoute
 )

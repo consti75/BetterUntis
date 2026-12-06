@@ -24,6 +24,12 @@ data class Homework(
 	 */
 	val subject: Element? = null,
 
+	/** Lehrkräfte der zugehörigen Unterrichtsstunde */
+	val teachers: List<Element> = emptyList(),
+
+	/** Zusätzliche Bemerkung der Lehrkraft */
+	val remark: String? = null,
+
 	/**
 	 * The start date of this homework entry.
 	 */

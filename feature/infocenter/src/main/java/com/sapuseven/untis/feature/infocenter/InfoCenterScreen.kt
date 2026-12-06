@@ -60,7 +60,11 @@ fun InfoCenterScreen(
 	Scaffold(
 		topBar = {
 			CenterAlignedTopAppBar(title = {
-				Text(stringResource(id = R.string.feature_infocenter_title))
+				Text(stringResource(id = when {
+					isCurrentRoute(InfoCenterRoute.Absences) -> R.string.feature_infocenter_page_absences
+					isCurrentRoute(InfoCenterRoute.OfficeHours) -> R.string.feature_infocenter_page_officehours
+					else -> R.string.feature_infocenter_page_messagesofday
+				}))
 			}, navigationIcon = {
 				IconButton(onClick = { onBackClick() }) {
 					Icon(
@@ -81,21 +85,15 @@ fun InfoCenterScreen(
 			})
 		},
 		bottomBar = {
-			NavigationBarInset {
+			// Prüfungen und Hausaufgaben haben jetzt eigene Einträge in der Seitenleiste.
+			// Ohne Abwesenheiten/Sprechstunden bleibt nur "Nachrichten" – dann keine Leiste.
+			if (showAbsences || showOfficeHours) NavigationBarInset {
 				NavBarItem(
 					icon = R.drawable.feature_infocenter_messages,
 					iconActive = R.drawable.feature_infocenter_messages_active,
 					label = R.string.feature_infocenter_page_messagesofday,
 					isActive = isCurrentRoute(InfoCenterRoute.Messages),
 					onClick = bottomNavController::navigateToInfoCenterMessages
-				)
-
-				NavBarItem(
-					icon = R.drawable.feature_infocenter_events,
-					iconActive = R.drawable.feature_infocenter_events_active,
-					label = R.string.feature_infocenter_page_events,
-					isActive = isCurrentRoute(InfoCenterRoute.Events),
-					onClick = bottomNavController::navigateToInfoCenterEvents
 				)
 
 				if (showAbsences) {

@@ -40,7 +40,13 @@ class InfoCenterViewModel @Inject constructor(
 	getAbsences: GetAbsencesUseCase,
 	getExcuses: GetExcusesUseCase,
 	getOfficeHours: GetOfficeHoursUseCase,
+	userSettingsDataSource: com.sapuseven.untis.core.datastore.UserSettingsDataSource,
 ) : ViewModel() {
+	/** Fächerfarben wie im Stundenplan */
+	val timetableColors: StateFlow<com.sapuseven.untis.core.ui.timetable.TimetableColors> = userSettingsDataSource.getSettings()
+		.map { com.sapuseven.untis.core.ui.timetable.TimetableColors.from(it) }
+		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), com.sapuseven.untis.core.ui.timetable.TimetableColors.from(null))
+
 	private val currentUser = userRepository.observeActiveUser()
 
 	private fun hasRight(right: UserRight): StateFlow<Boolean> = currentUser
@@ -59,7 +65,7 @@ class InfoCenterViewModel @Inject constructor(
 		.flatMapLatest { user ->
 			combine(getMessagesOfDay(user), getDirectMessages(user)) { day, direct ->
 				MessagesUiState.Success(
-					errors = listOfNotNull(day.exceptionOrNull(), direct.exceptionOrNull()),
+					errors = listOfNotNull(day.exceptionOrNull(), direct.exceptionOrNull()?.let(::friendlyDirectMessageError)),
 					messages = day.getOrDefault(emptyList()).map(Message::Day) +
 						direct.getOrDefault(emptyList()).map(Message::Direct)
 				)
@@ -154,5 +160,18 @@ class InfoCenterViewModel @Inject constructor(
 
 	fun onMessageDelete() {
 		_selectedMessage.value = null
+	}
+
+	/**
+	 * Messenger-Fehler verständlich machen. 403/404 heißt: Die Schule hat den Messenger
+	 * für dieses Konto nicht freigeschaltet – dann einfach nichts anzeigen.
+	 */
+	private fun friendlyDirectMessageError(error: Throwable): Throwable? {
+		val text = error.message.orEmpty()
+		return when {
+			"HTTP 403" in text || "HTTP 404" in text -> null
+			"HTTP 401" in text -> Exception("Nachrichten konnten nicht geladen werden: Die Schule erlaubt den Zugriff auf den Messenger nicht.")
+			else -> error
+		}
 	}
 }

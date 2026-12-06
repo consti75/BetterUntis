@@ -16,7 +16,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
 import com.sapuseven.untis.core.model.timetable.ElementType
-import com.sapuseven.untis.feature.infocenter.navigation.infoCenterRoute
+import com.sapuseven.untis.feature.infocenter.navigation.examsRoute
+import com.sapuseven.untis.feature.infocenter.navigation.homeworkRoute
+import com.sapuseven.untis.feature.infocenter.navigation.messagesRoute
 import com.sapuseven.untis.feature.infocenter.navigation.infoCenterScreen
 import com.sapuseven.untis.feature.login.navigation.loginScreen
 import com.sapuseven.untis.feature.login.navigation.navigateToLoginDataInput
@@ -72,7 +74,9 @@ fun AppNavHost(
 				sharedTransitionScope = this@SharedTransitionLayout,
 				featureRoutes = {
 					listOf(
-						infoCenterRoute(),
+						examsRoute(),
+						homeworkRoute(),
+						messagesRoute(),
 						roomFinderRoute(),
 						settingsRoute(),
 					)

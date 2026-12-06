@@ -95,7 +95,7 @@ class UntisInfoCenterRepository @Inject constructor(
 		}
 			.invoke(params, user.id)
 			.map { result ->
-				result.homeWorks.map { it.toDomain(allElements()) }
+				result.homeWorks.map { it.toDomain(allElements(), result.lessonsById) }
 			}
 
 	override fun getOfficeHours(

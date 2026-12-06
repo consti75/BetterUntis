@@ -430,4 +430,17 @@
 	<string name="feature_infocenter_automute_zen_rule_name">School - %1$s</string>
 	<string name="feature_infocenter_preference_automute_preferences">Auto-mute preferences</string>
 	<string name="feature_infocenter_messages_details_error">Error loading message details</string>
+    <string name="feature_infocenter_mega_exams_title">Exams</string>
+    <string name="feature_infocenter_mega_due_today">Due today</string>
+    <string name="feature_infocenter_mega_due_tomorrow">Due tomorrow</string>
+    <string name="feature_infocenter_mega_due_on">Due on %1$s</string>
+    <string name="feature_infocenter_mega_unknown_subject">Unknown subject</string>
+    <string name="feature_infocenter_mega_done">Done</string>
+    <string name="feature_infocenter_mega_today">Today</string>
+    <string name="feature_infocenter_mega_tomorrow">Tomorrow</string>
+    <string name="feature_infocenter_mega_in_days">in %1$d days</string>
+    <plurals name="feature_infocenter_mega_attachments">
+        <item quantity="one">%d attachment</item>
+        <item quantity="other">%d attachments</item>
+    </plurals>
 </resources>

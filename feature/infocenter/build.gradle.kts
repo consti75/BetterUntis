@@ -9,6 +9,7 @@ android {
 
 dependencies {
 	implementation(projects.core.domain)
+	implementation(projects.core.datastore)
 	implementation(libs.fornewid.placeholder.material3)
 	implementation(libs.coil)
 	lintChecks(projects.core.lint)

@@ -6,7 +6,13 @@ import kotlinx.serialization.Serializable
 // TODO: This belongs to the domain module
 object GitHubApi {
 	const val URL_GITHUB_PRIVACY_POLICY = "https://docs.github.com/en/github/site-policy/github-privacy-statement"
-	const val URL_GITHUB_REPOSITORY = "https://github.com/SapuSeven/BetterUntis"
+	// Repository dieses Forks (MEGA Untis)
+	const val URL_GITHUB_REPOSITORY = "https://github.com/consti75/BetterUntis"
+
+	// Original-Projekt BetterUntis von SapuSeven, auf dem diese App basiert (GPL-3.0)
+	const val URL_GITHUB_UPSTREAM_REPOSITORY = "https://github.com/SapuSeven/BetterUntis"
+
+	// Die Mitwirkenden-Liste zeigt die Entwickler des Original-Projekts
 	const val URL_GITHUB_REPOSITORY_API = "https://api.github.com/repos/SapuSeven/BetterUntis"
 }
 

@@ -55,7 +55,7 @@
 	<string name="feature_settings_teachers">Teachers</string>
 	<string name="feature_settings_yes">Yes</string>
 	<string name="feature_settings_app_desc">An alternative mobile client for the Untis timetable system.</string>
-	<string name="feature_settings_app_name" translatable="false">BetterUntis</string>
+	<string name="feature_settings_app_name" translatable="false">MEGA Untis</string>
 	<string name="feature_settings_elementpicker_hint_search">Search…</string>
 	<string name="feature_settings_elementpicker_hint_search_classes">Search for classes…</string>
 	<string name="feature_settings_elementpicker_hint_search_rooms">Search for rooms…</string>
@@ -75,7 +75,7 @@
 	<string name="feature_settings_errors_button_dismiss">Dismiss all</string>
 	<string name="feature_settings_errors_button_report">Report all</string>
 	<string name="feature_settings_errors_crash_message">Sorry for that.</string>
-	<string name="feature_settings_errors_crash_title">It looks like BetterUntis crashed.</string>
+	<string name="feature_settings_errors_crash_title">It looks like MEGA Untis crashed.</string>
 	<string name="feature_settings_errors_github_attach_file_message">Please attach the compressed log files to this issue.\nThey have been saved to `%1$s`</string>
 	<string name="feature_settings_errors_report">Please help to fix the app by reporting the errors below:</string>
 	<string name="feature_settings_homeworks_due_time">due %1$s</string>
@@ -131,7 +131,7 @@
 	<string name="feature_settings_login_please_log_in">Choose one of the following options to login:</string>
 	<string name="feature_settings_login_scan_code">Scan QR code</string>
 	<string name="feature_settings_login_search_by_school_name_or_address">Search by school name or address</string>
-	<string name="feature_settings_login_welcome">Welcome to BetterUntis!</string>
+	<string name="feature_settings_login_welcome">Welcome to MEGA Untis!</string>
 	<string name="feature_settings_logindatainput_adding_user_unknown_error">An unknown error happened while adding the user.</string>
 	<string name="feature_settings_logindatainput_anonymous_login">Anonymous login</string>
 	<string name="feature_settings_logindatainput_api_url">Untis API path</string>
@@ -140,7 +140,7 @@
 	<string name="feature_settings_logindatainput_connecting">Connecting…</string>
 	<string name="feature_settings_logindatainput_data_loaded">Data loaded.</string>
 	<string name="feature_settings_logindatainput_delete">Delete profile</string>
-	<string name="feature_settings_logindatainput_dialog_qrcodeinvalid_text">The scanned QR code either has an invalid format or is not supported by BetterUntis.</string>
+	<string name="feature_settings_logindatainput_dialog_qrcodeinvalid_text">The scanned QR code either has an invalid format or is not supported by MEGA Untis.</string>
 	<string name="feature_settings_logindatainput_dialog_qrcodeinvalid_title">Invalid QR code</string>
 	<string name="feature_settings_logindatainput_error_field_empty">This field cannot be empty!</string>
 	<string name="feature_settings_logindatainput_error_invalid_format">Invalid format!</string>
@@ -172,7 +172,7 @@
 	<string name="feature_settings_main_dialog_update_profile_message">A recent app update has changed the way user data is saved. Please update your current profile to continue using the app.</string>
 	<string name="feature_settings_main_dialog_update_profile_title">Profile update required</string>
 	<string name="feature_settings_main_drawer_close">Close navigation drawer</string>
-	<string name="feature_settings_main_drawer_image_logo">BetterUntis Logo</string>
+	<string name="feature_settings_main_drawer_image_logo">MEGA Untis Logo</string>
 	<string name="feature_settings_main_drawer_open">Open navigation drawer</string>
 	<string name="feature_settings_main_go_to_settings">Go to settings</string>
 	<string name="feature_settings_last_refreshed">Last refreshed: %1$s</string>
@@ -347,12 +347,12 @@
 	<string name="feature_settings_roomfinder_loading_data">Loading data…</string>
 	<string name="feature_settings_roomfinder_no_rooms">No rooms to display.\nTap + to add one!</string>
 	<string name="feature_settings_settings_recommend_hide">Don\'t show again</string>
-	<string name="feature_settings_settings_recommend_message">If you are enjoying BetterUntis, spread the word and tell your friends!</string>
+	<string name="feature_settings_settings_recommend_message">If you are enjoying MEGA Untis, spread the word and tell your friends!</string>
 	<string name="feature_settings_settings_recommend_share">Share</string>
-	<string name="feature_settings_settings_recommend_text">Try BetterUntis - A better alternative to Untis Mobile! Download at %1$s</string>
-	<string name="feature_settings_settings_recommend_title">Recommend BetterUntis</string>
+	<string name="feature_settings_settings_recommend_text">Try MEGA Untis - A better alternative to Untis Mobile! Download at %1$s</string>
+	<string name="feature_settings_settings_recommend_title">Recommend MEGA Untis</string>
 	<string name="feature_settings_settings_dialog_url_open_title">No compatible app found</string>
-	<string name="feature_settings_settings_dialog_url_open_text">BetterUntis could not find an app that can handle opening links.\nPlease ensure you have a web browser installed or open the link on another device:</string>
+	<string name="feature_settings_settings_dialog_url_open_text">MEGA Untis could not find an app that can handle opening links.\nPlease ensure you have a web browser installed or open the link on another device:</string>
 	<string name="feature_settings_widget_configuration">Widget Configuration</string>
 	<string name="feature_settings_widget_daily_messages">Daily Messages</string>
 	<string name="feature_settings_widget_select_profile">Please select a profile for the widget</string>
@@ -391,7 +391,7 @@
 	<string name="feature_settings_lesson_online">Taking place online</string>
 	<string name="feature_settings_open_link">Open link</string>
 	<string name="feature_settings_preference_dialog_permission_alarms_title">Permission needed</string>
-	<string name="feature_settings_preference_dialog_permission_alarms_text">This feature requires additional permissions. Please allow BetterUntis access to schedule exact alarms.</string>
+	<string name="feature_settings_preference_dialog_permission_alarms_text">This feature requires additional permissions. Please allow MEGA Untis access to schedule exact alarms.</string>
 	<string name="feature_settings_dialog_open_settings">Open settings</string>
 	<string name="feature_settings_preference_category_reports">Error Reporting</string>
 	<string name="feature_settings_preference_reports_info">About error reporting</string>
@@ -399,7 +399,7 @@
 	<string name="feature_settings_preference_reports_breadcrumbs">Send detailed errors</string>
 	<string name="feature_settings_preference_reports_breadcrumbs_desc">Include additional information about what happened before an error occurred.</string>
 	<string name="feature_settings_main_dialog_reports_info_2">You can always change these values later in the app settings.</string>
-	<string name="feature_settings_main_dialog_reports_info_1">BetterUntis uses Sentry to collect information about crashes and other errors.</string>
+	<string name="feature_settings_main_dialog_reports_info_1">MEGA Untis uses Sentry to collect information about crashes and other errors.</string>
 	<string name="feature_settings_main_dialog_reports_title">Error Reporting</string>
 	<string name="feature_settings_main_dialog_reports_save">Save</string>
 	<string name="feature_settings_infocenter_absences_list_seven_days">Show last 7 days</string>
@@ -433,4 +433,6 @@
     <string name="feature_settings_preference_category_animations">Animations</string>
 	<string name="feature_settings_preference_shared_transitions_enable">Enable shared transitions</string>
 	<string name="feature_settings_preference_shared_transitions_enable_desc">Animates elements between screens.\nMay cause brief slowdowns or visual glitches.</string>
+	<string name="feature_settings_preference_info_based_on">Based on BetterUntis</string>
+	<string name="feature_settings_preference_info_based_on_desc">This app is based on BetterUntis by SapuSeven (GPL-3.0)</string>
 </resources>

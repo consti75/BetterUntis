@@ -24,6 +24,7 @@ import com.sapuseven.compose.protostore.ui.preferences.PreferenceGroup
 import com.sapuseven.untis.feature.settings.R
 import com.sapuseven.untis.feature.settings.model.GitHubApi.URL_GITHUB_PRIVACY_POLICY
 import com.sapuseven.untis.feature.settings.model.GitHubApi.URL_GITHUB_REPOSITORY
+import com.sapuseven.untis.feature.settings.model.GitHubApi.URL_GITHUB_UPSTREAM_REPOSITORY
 import com.sapuseven.untis.feature.settings.navigation.SettingsRoute
 
 @OptIn(ExperimentalLayoutApi::class)
@@ -63,6 +64,20 @@ fun SettingsCategoryAbout(navController: NavController) {
 			},
 			onClick = {
 				uriHandler.openUri(URL_GITHUB_REPOSITORY)
+			},
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_info_github),
+					contentDescription = null
+				)
+			}
+		)
+
+		Preference(
+			title = { Text(stringResource(R.string.feature_settings_preference_info_based_on)) },
+			summary = { Text(stringResource(R.string.feature_settings_preference_info_based_on_desc)) },
+			onClick = {
+				uriHandler.openUri(URL_GITHUB_UPSTREAM_REPOSITORY)
 			},
 			leadingContent = {
 				Icon(

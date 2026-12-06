@@ -9,7 +9,7 @@ fun Application.initSentry(
 	enable: Boolean = false,
 	enableBreadcrumbs: Boolean = false
 ) {
-	if (enable) {
+	if (enable && BuildConfig.SENTRY_DSN.isNotBlank()) {
 		SentryAndroid.init(this) { options ->
 			Log.i("Sentry", "Sentry is enabled with [breadcrumbs=$enableBreadcrumbs]")
 

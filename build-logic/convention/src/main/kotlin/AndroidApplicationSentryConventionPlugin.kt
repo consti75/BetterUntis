@@ -18,7 +18,9 @@ class AndroidApplicationSentryConventionPlugin : Plugin<Project> {
 			}
 
 			extensions.configure<ApplicationExtension> {
-				defaultConfig.buildConfigField("String", "SENTRY_DSN", "\"https://d3b77222abce4fcfa74fda2185e0f8dc@o1136770.ingest.sentry.io/6188900\"")
+				// Fork: Keine Absturzberichte an den Sentry-Server des Original-Projekts senden.
+				// Optional kann über die Umgebungsvariable SENTRY_DSN ein eigener Sentry-Server eingetragen werden.
+				defaultConfig.buildConfigField("String", "SENTRY_DSN", "\"${System.getenv("SENTRY_DSN") ?: ""}\"")
 			}
 
 			extensions.configure<SentryPluginExtension> {

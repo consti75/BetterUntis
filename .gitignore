@@ -46,3 +46,7 @@ captures/
 .kotlin
 
 /app_old
+
+# Signier-Schlüssel niemals einchecken
+*.keystore
+*.jks

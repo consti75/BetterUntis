@@ -1,83 +1,91 @@
-name: Build App
+name: APK bauen
+
+# Baut bei jedem Push eine installierbare APK und veröffentlicht sie als GitHub-Release.
+# Die neueste APK findest du immer oben unter "Releases" im Repository.
 
 on:
-  workflow_dispatch:
-  pull_request:
   push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
-    name: Build ${{ matrix.variant }} APKs (${{ matrix.target }})
+    name: Release-APK bauen
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        variant: [ debug, release ]
-        target: [ Gms, Foss ]
 
     steps:
       - uses: actions/checkout@v4
-      - name: Setup JDK 21
+
+      - name: JDK 21 einrichten
         uses: actions/setup-java@v4
         with:
           java-version: '21'
           distribution: 'temurin'
-  
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          # Only write to the cache for builds on the 'main' and 'develop' branches. (Default is 'main' only.)
-          # Builds on other branches will only read existing entries from the cache.
-          cache-read-only: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/develop' }}
-  
-      - name: Prepare signing config
-        if: github.ref == 'refs/heads/develop'
-        run: |
-          if [[ ! -v KEYSTORE_ENCODED ]]; then exit 0; fi
-          echo $KEYSTORE_ENCODED | base64 --decode >> app/BetterUntis.jks
-          echo 'export KEYSTORE_PASSWORD=$(echo "$KEYSTORE_PASSWORD_ENCODED" | base64 --decode)' >> $BASH_ENV
-          echo 'export KEY_DEBUG_PASSWORD=$(echo "$KEY_DEBUG_PASSWORD_ENCODED" | base64 --decode)' >> $BASH_ENV
-          echo 'export KEY_RELEASE_PASSWORD=$(echo "$KEY_RELEASE_PASSWORD_ENCODED" | base64 --decode)' >> $BASH_ENV
 
-      - name: Assemble ${{ matrix.target }} debug APK
-        if: ${{ matrix.variant == 'debug' }}
-        run: ./gradlew assemble${{ matrix.target }}Debug
-  
-      - name: Assemble ${{ matrix.target }} release APK
-        if: ${{ matrix.variant == 'release' }}
-        run: ./gradlew assemble${{ matrix.target }}Release
-  
-      - name: Upload ${{ matrix.target }} ${{ matrix.variant }} APKs
+      - name: Gradle einrichten
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Signier-Schlüssel vorbereiten
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::warning title=Kein Signier-Schlüssel::Die Secrets KEYSTORE_BASE64 und/oder KEYSTORE_PASSWORD fehlen. Die APK wird nur mit einem Test-Schlüssel signiert und kann NICHT als Update über eine richtig signierte Version installiert werden."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > app/release.keystore
+          echo "Signier-Schlüssel gefunden."
+
+      - name: APK bauen
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+        run: ./gradlew assembleFossRelease --stacktrace
+
+      - name: APK umbenennen
+        id: apk
+        run: |
+          rm -f app/release.keystore
+          VERSION=$(jq -r '.elements[0].versionName' app/build/outputs/apk/foss/release/output-metadata.json)
+          BRANCH="${GITHUB_REF_NAME//\//-}"
+          NAME="MEGA-Untis-${VERSION}-build${GITHUB_RUN_NUMBER}.apk"
+          mkdir -p dist
+          cp app/build/outputs/apk/foss/release/*.apk "dist/$NAME"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: APK als Artifact hochladen
         uses: actions/upload-artifact@v4
         with:
-          name: betteruntis-${{ matrix.target }}-${{ matrix.variant }}
-          path: |
-            app/build/outputs/apk/*/${{ matrix.variant }}/*.apk
-            app/build/outputs/apk/*/${{ matrix.variant }}/output-metadata.json
+          name: ${{ steps.apk.outputs.name }}
+          path: dist/*.apk
 
-  publish-develop:
-    name: Publish debug build on sapuseven.com
-    needs: build
-    runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/develop'
+      - name: GitHub-Release erstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.apk.outputs.name }}
+          VERSION: ${{ steps.apk.outputs.version }}
+          BRANCH: ${{ steps.apk.outputs.branch }}
+        run: |
+          TAG="build-${GITHUB_RUN_NUMBER}"
+          MSG=$(git log -1 --pretty=%s)
+          gh release create "$TAG" "dist/$NAME" \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "MEGA Untis ${VERSION} (Build ${GITHUB_RUN_NUMBER})" \
+            --notes "Automatisch gebaut aus Branch \`${GITHUB_REF_NAME}\`, Commit ${GITHUB_SHA::7}: ${MSG}"
 
-    steps:
-      - uses: actions/checkout@v4
-      - name: Download build artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: betteruntis-Foss-debug
-          path: outputs
-         
-      - name: Upload build artifacts via SSH
-        uses: appleboy/scp-action@v1
-        with:
-          host: ${{ secrets.SSH_DEPLOY_HOST }}
-          port: ${{ secrets.SSH_DEPLOY_PORT }}
-          username: ${{ secrets.SSH_DEPLOY_USER }}
-          key: ${{ secrets.SSH_DEPLOY_KEY }}
-          fingerprint: ${{ secrets.SSH_DEPLOY_FINGERPRINT }}
-          source: |
-            outputs/foss/debug/*
-          target: ${{ secrets.SSH_DEPLOY_PATH }}/debug/${{github.run_number}}
-          strip_components: 3
+          # Aufräumen: nur die 10 neuesten automatischen Builds behalten
+          gh release list --limit 100 --json tagName --jq '.[].tagName' \
+            | grep '^build-' | sort -t- -k2 -n -r | tail -n +11 \
+            | while read -r OLD; do gh release delete "$OLD" --yes --cleanup-tag || true; done

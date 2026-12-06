@@ -52,7 +52,7 @@ android {
 			create("release") {
 				storeFile = keystoreFile
 				storePassword = keystorePassword
-				keyAlias = signingProperties["keyAlias"] as String? ?: System.getenv("KEY_ALIAS") ?: "megauntis"
+				keyAlias = signingProperties["keyAlias"] as String? ?: System.getenv("KEY_ALIAS")?.takeIf { it.isNotEmpty() } ?: "megauntis"
 				keyPassword = signingProperties["keyPassword"] as String? ?: System.getenv("KEY_PASSWORD")?.takeIf { it.isNotEmpty() } ?: keystorePassword
 			}
 		}

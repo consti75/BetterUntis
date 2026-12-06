@@ -11,6 +11,8 @@ import com.sapuseven.untis.core.model.absences.Excuse as DomainExcuse
 internal fun StudentAbsence.toDomain(
 	allElements: Map<ElementKey, Element>,
 	students: Map<Long, Element>,
+	reasonNames: Map<Long, String> = emptyMap(),
+	excuseStatuses: Map<Long, Pair<String, Boolean>> = emptyMap(),
 ) = DomainAbsence(
 	id = id,
 	text = text,
@@ -21,7 +23,10 @@ internal fun StudentAbsence.toDomain(
 	owner = owner,
 	excuse = excuse?.toDomain(excused),
 	absenceReason = absenceReason,
-	excused = excused,
+	// Status der Entschuldigung laut Stammdaten der Schule hat Vorrang (MEGA Untis)
+	excused = excuse?.excuseStatusId?.let { excuseStatuses[it]?.second } ?: excused,
+	absenceReasonLong = reasonNames[absenceReasonId]?.takeIf { it.isNotBlank() && it != absenceReason },
+	excuseStatusName = excuse?.excuseStatusId?.let { excuseStatuses[it]?.first },
 )
 
 internal fun Excuse.toDomain(

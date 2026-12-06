@@ -158,7 +158,7 @@ class InfoCenterViewModel @Inject constructor(
 		)
 
 	/** Alle Fehlzeiten des Schuljahres für die eigene Seite (MEGA Untis) – ohne Rechte-Prüfung, Fehler werden angezeigt */
-	val schoolYearAbsences: StateFlow<Result<List<com.sapuseven.untis.core.model.absences.Absence>>?> = currentUser
+	val schoolYearAbsences: StateFlow<Result<List<com.sapuseven.untis.core.domain.infocenter.AbsenceEntry>>?> = currentUser
 		.filterNotNull()
 		.flatMapLatest { user -> getSchoolYearAbsences(user) }
 		.stateIn(

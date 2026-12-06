@@ -479,4 +479,18 @@
         <item quantity="one">%1$d absence</item>
         <item quantity="other">%1$d absences</item>
     </plurals>
+    <string name="feature_infocenter_mega_absence_no_lessons">no lessons</string>
+    <string name="feature_infocenter_mega_absence_entered">entered: %1$s</string>
+    <plurals name="feature_infocenter_mega_absences_lessons">
+        <item quantity="one">%1$d lesson</item>
+        <item quantity="other">%1$d lessons</item>
+    </plurals>
+    <plurals name="feature_infocenter_mega_absences_late">
+        <item quantity="one">late %1$d time</item>
+        <item quantity="other">late %1$d times</item>
+    </plurals>
+    <plurals name="feature_infocenter_mega_absence_minutes">
+        <item quantity="one">%1$d minute late</item>
+        <item quantity="other">%1$d minutes late</item>
+    </plurals>
 </resources>

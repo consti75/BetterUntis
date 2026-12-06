@@ -135,7 +135,11 @@ class UntisInfoCenterRepository @Inject constructor(
 			.invoke(params, user.id)
 			.map { result ->
 				val students = user.element?.let { mapOf(it.id to it) } ?: emptyMap() // TODO
-				result.absences.map { it.toDomain(allElements(), students) }
+				val reasons = runCatching { excuseDao.getAbsenceReasons(user.id) }.getOrDefault(emptyList())
+					.associate { it.id to it.longName }
+				val statuses = runCatching { excuseDao.getStatuses(user.id) }.getOrDefault(emptyList())
+					.associate { it.id to ((it.longName.ifBlank { it.name }) to it.excused) }
+				result.absences.map { it.toDomain(allElements(), students, reasons, statuses) }
 			}
 
 	override fun getExcuses(

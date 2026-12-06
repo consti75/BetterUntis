@@ -58,4 +58,14 @@ data class Absence(
 	 * Ob die Abwesenheit entschuldigt ist (MEGA Untis).
 	 */
 	val excused: Boolean = excuse?.excused == true,
+
+	/**
+	 * Ausgeschriebener Abwesenheitsgrund, z. B. "Verspätung" statt "V" (MEGA Untis).
+	 */
+	val absenceReasonLong: String? = null,
+
+	/**
+	 * Name des Entschuldigungs-Status laut Schule, z. B. "entschuldigt" (MEGA Untis).
+	 */
+	val excuseStatusName: String? = null,
 )

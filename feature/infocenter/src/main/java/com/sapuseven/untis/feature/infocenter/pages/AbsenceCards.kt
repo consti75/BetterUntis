@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.sapuseven.untis.core.domain.infocenter.AbsenceEntry
 import com.sapuseven.untis.core.model.absences.Absence
 import com.sapuseven.untis.feature.infocenter.R
 import kotlinx.datetime.TimeZone
@@ -42,16 +43,25 @@ import java.time.format.FormatStyle
 /** Status einer Fehlzeit, wie in der Untis-App */
 enum class AbsenceStatus { EXCUSED, UNEXCUSED, OPEN }
 
+/**
+ * - Entschuldigt: Die Schule hat die Fehlzeit als entschuldigt eingetragen.
+ * - Nicht entschuldigt: Es wurde ein Status eingetragen, der nicht als entschuldigt zählt.
+ * - Offen: Es wurde noch gar nichts eingetragen (Entschuldigung fehlt noch / wird noch geprüft).
+ */
 fun Absence.status(): AbsenceStatus = when {
 	excused -> AbsenceStatus.EXCUSED
-	excuse != null -> AbsenceStatus.UNEXCUSED // Entschuldigung bearbeitet, aber nicht anerkannt
-	else -> AbsenceStatus.OPEN // noch keine Entschuldigung eingetragen
+	excuse != null -> AbsenceStatus.UNEXCUSED
+	else -> AbsenceStatus.OPEN
 }
 
-private fun Absence.minutes(): Long {
+/** Minuten laut Stundenplan, sonst laut Eintrag */
+private fun AbsenceEntry.missedMinutes(): Long = minutes ?: run {
 	val zone = TimeZone.currentSystemDefault()
-	return ((endDateTime.toInstant(zone) - startDateTime.toInstant(zone)).inWholeMinutes).coerceAtLeast(0)
+	((absence.endDateTime.toInstant(zone) - absence.startDateTime.toInstant(zone)).inWholeMinutes).coerceAtLeast(0)
 }
+
+/** Verspätung: weniger als eine halbe Stunde verpasst */
+private fun AbsenceEntry.isLate() = lessons == 0 && (minutes ?: 0) > 0
 
 private val excusedColor = Color(0xFF2E7D32)
 private val openColor = Color(0xFFEF6C00)
@@ -74,7 +84,7 @@ private fun AbsenceStatus.label(): String = stringResource(
 
 /** Fehlzeiten des Schuljahres: Übersicht oben, darunter nach Monaten gruppiert (MEGA Untis) */
 @Composable
-fun AbsenceList(state: Result<List<Absence>>?) {
+fun AbsenceList(state: Result<List<AbsenceEntry>>?) {
 	when {
 		state == null -> Box(Modifier.fillMaxSize()) { InfoCenterLoading() }
 		state.isFailure -> Box(Modifier.fillMaxSize()) { InfoCenterError(friendlyAbsenceError(state.exceptionOrNull()!!)) }
@@ -97,17 +107,17 @@ fun AbsenceList(state: Result<List<Absence>>?) {
 				modifier = Modifier.fillMaxSize()
 			) {
 				item(key = "summary") { AbsenceSummary(absences) }
-				absences.groupBy { it.startDateTime.date.let { d -> d.year * 100 + d.monthNumber } }.forEach { (key, list) ->
+				absences.groupBy { it.absence.startDateTime.date.let { d -> d.year * 100 + d.monthNumber } }.forEach { (key, list) ->
 					item(key = "month-$key") {
 						Text(
-							list.first().startDateTime.date.toJavaLocalDate().format(month),
+							list.first().absence.startDateTime.date.toJavaLocalDate().format(month),
 							style = MaterialTheme.typography.titleSmall,
 							color = MaterialTheme.colorScheme.primary,
 							fontWeight = FontWeight.Bold,
 							modifier = Modifier.padding(top = 12.dp, bottom = 2.dp, start = 4.dp)
 						)
 					}
-					items(list, key = { "absence-${it.id}" }) { AbsenceCard(it) }
+					items(list, key = { "absence-${it.absence.id}" }) { AbsenceCard(it) }
 				}
 			}
 		}
@@ -115,9 +125,12 @@ fun AbsenceList(state: Result<List<Absence>>?) {
 }
 
 @Composable
-private fun AbsenceSummary(absences: List<Absence>) {
-	val byStatus = absences.groupBy { it.status() }
-	val hours = absences.sumOf { it.minutes() } / 60.0
+private fun AbsenceSummary(absences: List<AbsenceEntry>) {
+	val byStatus = absences.groupBy { it.absence.status() }
+	val known = absences.all { it.lessons != null }
+	val lessons = absences.sumOf { it.lessons ?: 0 }
+	val late = absences.count { it.isLate() }
+	val hours = absences.sumOf { it.missedMinutes() } / 60.0
 	Card(
 		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
 		modifier = Modifier.fillMaxWidth()
@@ -129,7 +142,10 @@ private fun AbsenceSummary(absences: List<Absence>) {
 				fontWeight = FontWeight.Bold
 			)
 			Text(
-				stringResource(R.string.feature_infocenter_mega_absences_hours, "%.1f".format(hours)),
+				if (known) {
+					pluralStringResource(R.plurals.feature_infocenter_mega_absences_lessons, lessons, lessons) +
+						(if (late > 0) " · " + pluralStringResource(R.plurals.feature_infocenter_mega_absences_late, late, late) else "")
+				} else stringResource(R.string.feature_infocenter_mega_absences_hours, "%.1f".format(hours)),
 				style = MaterialTheme.typography.bodyMedium,
 				color = MaterialTheme.colorScheme.onSurfaceVariant
 			)
@@ -158,17 +174,33 @@ private fun AbsenceSummary(absences: List<Absence>) {
 }
 
 @Composable
-private fun AbsenceCard(item: Absence) {
+private fun AbsenceCard(entry: AbsenceEntry) {
+	val item = entry.absence
 	val status = item.status()
-	val start = item.startDateTime.toJavaLocalDateTime()
-	val end = item.endDateTime.toJavaLocalDateTime()
 	val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
-	val sameDay = item.startDateTime.date == item.endDateTime.date
-	val whenText = if (sameDay)
-		start.format(DateTimeFormatter.ofPattern("EEEE, d. MMMM")) + "\n" + start.format(time) + " – " + end.format(time)
-	else
-		start.format(DateTimeFormatter.ofPattern("d. MMM")) + " " + start.format(time) + " – " +
-			end.format(DateTimeFormatter.ofPattern("d. MMM")) + " " + end.format(time)
+	fun range(from: kotlinx.datetime.LocalDateTime, to: kotlinx.datetime.LocalDateTime): String {
+		val a = from.toJavaLocalDateTime()
+		val b = to.toJavaLocalDateTime()
+		return if (from.date == to.date) a.format(time) + " – " + b.format(time)
+		else a.format(DateTimeFormatter.ofPattern("d. MMM ")) + a.format(time) + " – " + b.format(DateTimeFormatter.ofPattern("d. MMM ")) + b.format(time)
+	}
+	val start = item.startDateTime.toJavaLocalDateTime()
+	val day = start.format(DateTimeFormatter.ofPattern("EEEE, d. MMMM"))
+	// Zeiten laut Stundenplan (echter Unterricht), sonst wie eingetragen
+	val realRange = if (entry.lessonStart != null && entry.lessonEnd != null) range(entry.lessonStart!!, entry.lessonEnd!!) else null
+	val enteredRange = range(item.startDateTime, item.endDateTime)
+	val amount = when {
+		entry.lessons == null -> null
+		entry.isLate() -> pluralStringResource(R.plurals.feature_infocenter_mega_absence_minutes, entry.minutes!!.toInt(), entry.minutes!!.toInt())
+		entry.lessons == 0 -> stringResource(R.string.feature_infocenter_mega_absence_no_lessons)
+		else -> pluralStringResource(R.plurals.feature_infocenter_mega_absences_lessons, entry.lessons!!, entry.lessons!!)
+	}
+	val whenText = buildString {
+		append(day)
+		append("\n")
+		append(realRange ?: enteredRange)
+		amount?.let { append(" · ").append(it) }
+	}
 
 	Card(
 		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
@@ -199,7 +231,9 @@ private fun AbsenceCard(item: Absence) {
 			Spacer(Modifier.width(14.dp))
 			Column(Modifier.weight(1f)) {
 				Text(
-					item.absenceReason.takeIf { it.isNotBlank() } ?: stringResource(R.string.feature_infocenter_mega_absence),
+					item.absenceReasonLong?.takeIf { it.isNotBlank() }
+						?: item.absenceReason.takeIf { it.isNotBlank() }
+						?: stringResource(R.string.feature_infocenter_mega_absence),
 					style = MaterialTheme.typography.titleMedium,
 					fontWeight = FontWeight.Bold
 				)
@@ -209,6 +243,14 @@ private fun AbsenceCard(item: Absence) {
 					color = MaterialTheme.colorScheme.onSurfaceVariant,
 					modifier = Modifier.padding(top = 2.dp)
 				)
+				if (realRange != null && realRange != enteredRange) {
+					Text(
+						stringResource(R.string.feature_infocenter_mega_absence_entered, enteredRange),
+						style = MaterialTheme.typography.labelSmall,
+						color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+						modifier = Modifier.padding(top = 2.dp)
+					)
+				}
 				item.text.takeIf { it.isNotBlank() }?.let {
 					Text(it.trim(), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
 				}

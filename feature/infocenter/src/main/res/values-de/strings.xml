@@ -456,4 +456,18 @@
         <item quantity="one">%1$d Abwesenheit</item>
         <item quantity="other">%1$d Abwesenheiten</item>
     </plurals>
+    <string name="feature_infocenter_mega_absence_no_lessons">kein Unterricht</string>
+    <string name="feature_infocenter_mega_absence_entered">eingetragen: %1$s</string>
+    <plurals name="feature_infocenter_mega_absences_lessons">
+        <item quantity="one">%1$d Schulstunde</item>
+        <item quantity="other">%1$d Schulstunden</item>
+    </plurals>
+    <plurals name="feature_infocenter_mega_absences_late">
+        <item quantity="one">%1$d× zu spät</item>
+        <item quantity="other">%1$d× zu spät</item>
+    </plurals>
+    <plurals name="feature_infocenter_mega_absence_minutes">
+        <item quantity="one">%1$d Minute zu spät</item>
+        <item quantity="other">%1$d Minuten zu spät</item>
+    </plurals>
 </resources>

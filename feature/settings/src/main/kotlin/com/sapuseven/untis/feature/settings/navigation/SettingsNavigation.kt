@@ -13,6 +13,7 @@ import com.sapuseven.untis.core.domain.navigation.FeatureRouteDsl
 import com.sapuseven.untis.core.domain.navigation.FeatureRouteItem
 import com.sapuseven.untis.feature.settings.R
 import com.sapuseven.untis.feature.settings.SettingsCategoryScreen
+import com.sapuseven.untis.feature.settings.debug.ApiDebugScreen
 import com.sapuseven.untis.feature.settings.fragments.SettingsCategoryAbout
 import com.sapuseven.untis.feature.settings.fragments.SettingsCategoryAboutContributors
 import com.sapuseven.untis.feature.settings.fragments.SettingsCategoryAboutLibraries
@@ -47,6 +48,10 @@ data object SettingsRoute {
 
 		@Serializable
 		data object Contributors
+
+		/** Versteckter Debug-Bildschirm für die Rohdaten der neuen API */
+		@Serializable
+		data object ApiDebug
 	}
 }
 
@@ -114,6 +119,10 @@ fun NavGraphBuilder.settingsScreen(
 
 		composable<SettingsRoute.About.Contributors> {
 			SettingsCategoryAboutContributors(navController)
+		}
+
+		composable<SettingsRoute.About.ApiDebug> {
+			ApiDebugScreen(onBack = { navController.navigateUp() })
 		}
 
 		composable<SettingsRoute.About.Libraries> {

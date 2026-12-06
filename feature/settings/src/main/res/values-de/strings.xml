@@ -410,4 +410,5 @@
     <string name="feature_settings_infocenter_messages_details_error">Fehler beim Laden der Nachrichtendetails</string>
 	<string name="feature_settings_preference_info_based_on">Basiert auf BetterUntis</string>
 	<string name="feature_settings_preference_info_based_on_desc">Diese App basiert auf BetterUntis von SapuSeven (GPL-3.0)</string>
+	<string name="feature_settings_preference_info_debug_taps">Noch %d× tippen für die API-Diagnose</string>
 </resources>

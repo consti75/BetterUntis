@@ -28,6 +28,11 @@ import dagger.hilt.components.SingletonComponent
 @InstallIn(SingletonComponent::class)
 internal interface RepositoryModule {
 	@Binds
+	fun bindApiDiagnosticsRepository(
+		impl: com.sapuseven.untis.core.data.repository.ApiDiagnosticsRepositoryImpl,
+	): com.sapuseven.untis.core.domain.debug.ApiDiagnosticsRepository
+
+	@Binds
 	fun bindUserRepository(
 		impl: UserRepositoryImpl,
 	): UserRepository

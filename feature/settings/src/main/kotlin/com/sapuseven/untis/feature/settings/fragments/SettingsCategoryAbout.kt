@@ -12,6 +12,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.platform.LocalContext
+import android.widget.Toast
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
@@ -26,6 +31,8 @@ import com.sapuseven.untis.feature.settings.model.GitHubApi.URL_GITHUB_PRIVACY_P
 import com.sapuseven.untis.feature.settings.model.GitHubApi.URL_GITHUB_REPOSITORY
 import com.sapuseven.untis.feature.settings.model.GitHubApi.URL_GITHUB_UPSTREAM_REPOSITORY
 import com.sapuseven.untis.feature.settings.navigation.SettingsRoute
+
+private const val DEBUG_TAPS = 7
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -55,6 +62,39 @@ fun SettingsCategoryAbout(navController: NavController) {
 	)*/
 
 	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_info_general)) {
+		val context = LocalContext.current
+		val versionName = remember {
+			runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "?"
+		}
+		var versionTaps by remember { mutableIntStateOf(0) }
+
+		// Verstecktes Debug-Menü: 7× auf die App-Version tippen
+		Preference(
+			title = { Text(stringResource(R.string.feature_settings_preference_info_app_version)) },
+			summary = { Text(versionName) },
+			onClick = {
+				versionTaps++
+				when {
+					versionTaps >= DEBUG_TAPS -> {
+						versionTaps = 0
+						navController.navigate(SettingsRoute.About.ApiDebug)
+					}
+
+					versionTaps >= DEBUG_TAPS - 3 -> Toast.makeText(
+						context,
+						context.getString(R.string.feature_settings_preference_info_debug_taps, DEBUG_TAPS - versionTaps),
+						Toast.LENGTH_SHORT
+					).show()
+				}
+			},
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_about_library),
+					contentDescription = null
+				)
+			}
+		)
+
 		val externalSourceDialog = remember { mutableStateOf(false) }
 
 		Preference(

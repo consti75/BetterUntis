@@ -2,6 +2,16 @@ package com.sapuseven.untis.feature.infocenter.pages.messages
 
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -85,12 +95,14 @@ fun ComposeMessageScreen(
 			topBar = {
 				TopAppBar(
 					title = {
-						Text(
-							stringResource(
-								if (viewModel.writing) R.string.feature_infocenter_mega_compose_title
-								else R.string.feature_infocenter_mega_compose_pick_title
+						androidx.compose.animation.Crossfade(viewModel.writing, label = "ComposeTitle") { writing ->
+							Text(
+								stringResource(
+									if (writing) R.string.feature_infocenter_mega_compose_title
+									else R.string.feature_infocenter_mega_compose_pick_title
+								)
 							)
-						)
+						}
 					},
 					navigationIcon = {
 						if (viewModel.writing && reply == null) {
@@ -120,7 +132,11 @@ fun ComposeMessageScreen(
 				)
 			},
 			bottomBar = {
-				if (!viewModel.writing) {
+				AnimatedVisibility(
+					visible = !viewModel.writing,
+					enter = slideInVertically { it } + fadeIn(),
+					exit = slideOutVertically { it } + fadeOut()
+				) {
 					Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
 						Button(
 							onClick = { viewModel.writing = true },
@@ -136,8 +152,18 @@ fun ComposeMessageScreen(
 				}
 			}
 		) { padding ->
-			Box(Modifier.padding(padding).fillMaxSize()) {
-				if (viewModel.writing) WritePage(viewModel, canChangeRecipients = reply == null)
+			// Flüssiger Übergang zwischen "Empfänger wählen" und "Schreiben" (wie beim Seitenwechsel)
+			AnimatedContent(
+				targetState = viewModel.writing,
+				transitionSpec = {
+					val forward = targetState
+					(slideInHorizontally(tween(350)) { if (forward) it else -it / 3 } + fadeIn(tween(350))) togetherWith
+						(slideOutHorizontally(tween(350)) { if (forward) -it / 3 else it } + fadeOut(tween(250)))
+				},
+				label = "ComposeStep",
+				modifier = Modifier.padding(padding).fillMaxSize()
+			) { writing ->
+				if (writing) WritePage(viewModel, canChangeRecipients = reply == null)
 				else PickPage(viewModel)
 			}
 		}

@@ -30,6 +30,9 @@ data object ExamsRoute
 data object HomeworkRoute
 
 @Serializable
+data object AbsencesRoute
+
+@Serializable
 data object InfoCenterRoute {
 	@Serializable
 	data object Messages
@@ -86,6 +89,9 @@ fun NavGraphBuilder.infoCenterScreen(
 	}
 	composable<HomeworkRoute> {
 		com.sapuseven.untis.feature.infocenter.HomeworkScreen(onBackClick = navController::popBackStack)
+	}
+	composable<AbsencesRoute> {
+		com.sapuseven.untis.feature.infocenter.AbsencesScreen(onBackClick = navController::popBackStack)
 	}
 	composable<InfoCenterRoute> {
 		val vm = hiltViewModel<InfoCenterViewModel>()
@@ -169,6 +175,13 @@ fun FeatureRoute.homeworkRoute(): FeatureRouteItem = FeatureRouteItem(
 	R.drawable.feature_infocenter_homework,
 	R.string.feature_infocenter_homework,
 	HomeworkRoute
+)
+
+@FeatureRouteDsl
+fun FeatureRoute.absencesRoute(): FeatureRouteItem = FeatureRouteItem(
+	R.drawable.feature_infocenter_absences,
+	R.string.feature_infocenter_mega_absences_title,
+	AbsencesRoute
 )
 
 /** Info-Center ohne Termine: Nachrichten (plus Abwesenheiten/Sprechstunden, falls erlaubt) */

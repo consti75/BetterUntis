@@ -41,6 +41,7 @@ class InfoCenterViewModel @Inject constructor(
 	getAbsences: GetAbsencesUseCase,
 	getExcuses: GetExcusesUseCase,
 	getOfficeHours: GetOfficeHoursUseCase,
+	getSchoolYearAbsences: com.sapuseven.untis.core.domain.infocenter.GetSchoolYearAbsencesUseCase,
 	userSettingsDataSource: com.sapuseven.untis.core.datastore.UserSettingsDataSource,
 	private val directMessageRepository: com.sapuseven.untis.core.domain.repository.DirectMessageRepository,
 ) : ViewModel() {
@@ -154,6 +155,16 @@ class InfoCenterViewModel @Inject constructor(
 			scope = viewModelScope,
 			started = SharingStarted.WhileSubscribed(5_000),
 			initialValue = AbsencesUiState.Loading
+		)
+
+	/** Alle Fehlzeiten des Schuljahres für die eigene Seite (MEGA Untis) – ohne Rechte-Prüfung, Fehler werden angezeigt */
+	val schoolYearAbsences: StateFlow<Result<List<com.sapuseven.untis.core.model.absences.Absence>>?> = currentUser
+		.filterNotNull()
+		.flatMapLatest { user -> getSchoolYearAbsences(user) }
+		.stateIn(
+			scope = viewModelScope,
+			started = SharingStarted.WhileSubscribed(5_000),
+			initialValue = null
 		)
 
 	val officeHoursState = shouldShowOfficeHours

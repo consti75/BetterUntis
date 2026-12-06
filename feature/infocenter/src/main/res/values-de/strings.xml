@@ -445,4 +445,15 @@
     <string name="feature_infocenter_mega_sent">Gesendet</string>
     <string name="feature_infocenter_mega_sent_empty">Noch keine gesendeten Nachrichten</string>
     <string name="feature_infocenter_mega_sent_to">An: %1$s</string>
+    <string name="feature_infocenter_mega_absences_title">Fehlzeiten</string>
+    <string name="feature_infocenter_mega_absence">Abwesenheit</string>
+    <string name="feature_infocenter_mega_absence_excused">Entschuldigt</string>
+    <string name="feature_infocenter_mega_absence_unexcused">Nicht entschuldigt</string>
+    <string name="feature_infocenter_mega_absence_open">Offen</string>
+    <string name="feature_infocenter_mega_absences_empty">Keine Fehlzeiten in diesem Schuljahr 🎉</string>
+    <string name="feature_infocenter_mega_absences_hours">insgesamt %1$s Stunden</string>
+    <plurals name="feature_infocenter_mega_absences_count">
+        <item quantity="one">%1$d Abwesenheit</item>
+        <item quantity="other">%1$d Abwesenheiten</item>
+    </plurals>
 </resources>

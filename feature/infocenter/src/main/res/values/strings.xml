@@ -468,4 +468,15 @@
     <string name="feature_infocenter_mega_sent">Sent</string>
     <string name="feature_infocenter_mega_sent_empty">No sent messages yet</string>
     <string name="feature_infocenter_mega_sent_to">To: %1$s</string>
+    <string name="feature_infocenter_mega_absences_title">Absences</string>
+    <string name="feature_infocenter_mega_absence">Absence</string>
+    <string name="feature_infocenter_mega_absence_excused">Excused</string>
+    <string name="feature_infocenter_mega_absence_unexcused">Not excused</string>
+    <string name="feature_infocenter_mega_absence_open">Open</string>
+    <string name="feature_infocenter_mega_absences_empty">No absences this school year 🎉</string>
+    <string name="feature_infocenter_mega_absences_hours">%1$s hours in total</string>
+    <plurals name="feature_infocenter_mega_absences_count">
+        <item quantity="one">%1$d absence</item>
+        <item quantity="other">%1$d absences</item>
+    </plurals>
 </resources>

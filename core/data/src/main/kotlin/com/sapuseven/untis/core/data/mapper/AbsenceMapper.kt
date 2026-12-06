@@ -21,6 +21,7 @@ internal fun StudentAbsence.toDomain(
 	owner = owner,
 	excuse = excuse?.toDomain(excused),
 	absenceReason = absenceReason,
+	excused = excused,
 )
 
 internal fun Excuse.toDomain(

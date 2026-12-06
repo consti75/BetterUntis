@@ -53,4 +53,9 @@ data class Absence(
 	 * The excuse associated with this absence, if any.
 	 */
 	val excuse: Excuse?,
+
+	/**
+	 * Ob die Abwesenheit entschuldigt ist (MEGA Untis).
+	 */
+	val excused: Boolean = excuse?.excused == true,
 )

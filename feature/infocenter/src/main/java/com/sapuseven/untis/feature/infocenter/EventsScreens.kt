@@ -39,6 +39,15 @@ fun HomeworkScreen(viewModel: InfoCenterViewModel = hiltViewModel(), onBackClick
 	}
 }
 
+/** Eigener Bildschirm "Fehlzeiten" (aus der Seitenleiste, MEGA Untis) */
+@Composable
+fun AbsencesScreen(viewModel: InfoCenterViewModel = hiltViewModel(), onBackClick: () -> Unit) {
+	val state by viewModel.schoolYearAbsences.collectAsStateWithLifecycle()
+	EventsScaffold(stringResource(R.string.feature_infocenter_mega_absences_title), onBackClick) {
+		com.sapuseven.untis.feature.infocenter.pages.AbsenceList(state)
+	}
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun EventsScaffold(title: String, onBackClick: () -> Unit, content: @Composable () -> Unit) {

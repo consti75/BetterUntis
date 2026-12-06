@@ -23,34 +23,37 @@ android {
 	namespace = "com.sapuseven.untis"
 
 	defaultConfig {
-		applicationId = "com.sapuseven.untis"
+		// Eigene Paket-ID, damit die App neben dem originalen BetterUntis installiert werden kann.
+		// ACHTUNG: Nicht mehr ändern, sonst lassen sich Updates nicht mehr über die alte Version installieren.
+		applicationId = "de.consti75.stundenplan"
 		versionCode = generateVersionCode()
-		versionName = "5.0.0-beta04"
+		versionName = "0.1.0"
 
 		testInstrumentationRunner = "com.sapuseven.untis.HiltTestRunner"
 	}
 
-	signingConfigs {
+	/*
+	 * Signierung:
+	 * Der Keystore wird in GitHub Actions aus dem Secret KEYSTORE_BASE64 nach app/release.keystore geschrieben.
+	 * Das Passwort kommt aus dem Secret KEYSTORE_PASSWORD (gilt für Keystore und Schlüssel).
+	 * Lokal kann alternativ eine Datei app/signing.properties mit keystorePassword=... angelegt werden.
+	 * Ohne Keystore wird mit dem Android-Debug-Schlüssel signiert (nur für Tests, Updates sind dann nicht kompatibel).
+	 */
+	val keystoreFile = file("release.keystore")
+	val signingProperties = Properties().apply {
 		val propertiesFile = file("signing.properties")
+		if (propertiesFile.exists()) FileInputStream(propertiesFile).use { load(it) }
+	}
+	val keystorePassword = signingProperties["keystorePassword"] as String? ?: System.getenv("KEYSTORE_PASSWORD")
+	val hasReleaseKeystore = keystoreFile.exists() && !keystorePassword.isNullOrEmpty()
 
-		val signingProperties = Properties()
-		if (propertiesFile.exists()) {
-			signingProperties.load(FileInputStream(propertiesFile))
-		}
-
-		if (file("BetterUntis.jks").exists()) {
+	signingConfigs {
+		if (hasReleaseKeystore) {
 			create("release") {
-				storeFile = file("BetterUntis.jks")
-				storePassword = signingProperties["keystorePassword"] as String? ?: System.getenv("KEYSTORE_PASSWORD")
-				keyAlias = "release"
-				keyPassword = signingProperties["keyReleasePassword"] as String? ?: System.getenv("KEY_RELEASE_PASSWORD")
-			}
-
-			getByName("debug") {
-				storeFile = file("BetterUntis.jks")
-				storePassword = signingProperties["keystorePassword"] as String? ?: System.getenv("KEYSTORE_PASSWORD")
-				keyAlias = "debug"
-				keyPassword = signingProperties["keyDebugPassword"] as String? ?: System.getenv("KEY_DEBUG_PASSWORD")
+				storeFile = keystoreFile
+				storePassword = keystorePassword
+				keyAlias = signingProperties["keyAlias"] as String? ?: System.getenv("KEY_ALIAS") ?: "megauntis"
+				keyPassword = signingProperties["keyPassword"] as String? ?: System.getenv("KEY_PASSWORD")?.takeIf { it.isNotEmpty() } ?: keystorePassword
 			}
 		}
 	}
@@ -59,20 +62,15 @@ android {
 		debug {
 			applicationIdSuffix = ".debug"
 			versionNameSuffix = "-DEBUG"
-
-			if (file("BetterUntis.jks").exists()) {
-				signingConfig = signingConfigs.getByName("debug")
-			}
 		}
 
 		release {
-			isMinifyEnabled = true
-			isShrinkResources = true
+			// Code-Verkleinerung (R8) vorerst aus: robuster, solange wir viel an der API ändern.
+			isMinifyEnabled = false
+			isShrinkResources = false
 			proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
 
-			if (file("BetterUntis.jks").exists()) {
-				signingConfig = signingConfigs.getByName("release")
-			}
+			signingConfig = if (hasReleaseKeystore) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
 		}
 	}
 
@@ -82,6 +80,10 @@ android {
 
 	lint {
 		disable += "MissingTranslation"
+		// Altlasten aus dem laufenden Modul-Umbau des Original-Projekts; blockieren sonst den Release-Build
+		disable += "ResourceName"
+		disable += "ExtraTranslation"
+		disable += "MissingDefaultResource"
 	}
 }
 

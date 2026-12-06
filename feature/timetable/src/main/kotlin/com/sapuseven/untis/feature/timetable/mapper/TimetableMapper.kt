@@ -17,6 +17,12 @@ import com.sapuseven.untis.core.model.timetable.Element
 import com.sapuseven.untis.core.model.timetable.ElementType
 import com.sapuseven.untis.core.model.timetable.Period
 import com.sapuseven.untis.feature.timetable.weekview.EventStyle
+import com.sapuseven.untis.core.domain.timetable.isCancelled
+import com.sapuseven.untis.core.domain.timetable.isExam
+import com.sapuseven.untis.core.domain.timetable.isIrregular
+import com.sapuseven.untis.core.domain.timetable.isTeacherAbsent
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import com.sapuseven.untis.feature.timetable.weekview.WeekViewEvent
 import javax.inject.Inject
 
@@ -44,11 +50,24 @@ class TimetableMapper @Inject constructor(
 				period.rooms.toShortAnnotatedString(includeReplacements)
 			),
 		//eventStyle = getColorScheme(userSettings, period),
-		eventStyle = EventStyle.ThemePrimary,
+		eventStyle = statusEventStyle(period),
 		start = period.startDateTime,
 		end = period.endDateTime,
 		data = period
 	)
+
+	/**
+	 * Farbe einer Stunde je nach Status (wie in der offiziellen Untis-Ansicht).
+	 * Reihenfolge = Priorität: Ausfall > Prüfung > Lehrkraft fehlt > Änderung > normal.
+	 */
+	private fun statusEventStyle(period: Period): EventStyle = when {
+		period.isCancelled() -> EventStyle.Custom(COLOR_CANCELLED)
+			.withTextStyle(TextStyle(textDecoration = TextDecoration.LineThrough))
+		period.isExam() -> EventStyle.Custom(COLOR_EXAM)
+		period.isTeacherAbsent() -> EventStyle.Custom(COLOR_TEACHER_ABSENT)
+		period.isIrregular() -> EventStyle.Custom(COLOR_IRREGULAR)
+		else -> EventStyle.ThemePrimary
+	}
 
 	/**
 	 * Prepares periods for further processing or displaying.
@@ -141,15 +160,16 @@ class TimetableMapper @Inject constructor(
 
 		val regularColor =
 			EventStyle.Custom(Color(backgroundRegular)).withDefault(hasBackgroundRegular(), EventStyle.ThemePrimary)
-		val examColor = EventStyle.Custom(Color(backgroundExam)).withDefault(hasBackgroundExam(), EventStyle.ThemeError)
-		val cancelledColor = EventStyle.Custom(Color(backgroundCancelled))
-			.withDefault(hasBackgroundCancelled(), EventStyle.ThemeTertiary)
-		val irregularColor = EventStyle.Custom(Color(backgroundIrregular))
-			.withDefault(hasBackgroundIrregular(), EventStyle.ThemeSecondary)
+		// Standardfarben wie in der offiziellen Untis-Ansicht; in den Einstellungen weiterhin änderbar
+		val examColor = if (hasBackgroundExam()) EventStyle.Custom(Color(backgroundExam)) else EventStyle.Custom(COLOR_EXAM)
+		val cancelledColor = if (hasBackgroundCancelled()) EventStyle.Custom(Color(backgroundCancelled)) else EventStyle.Custom(COLOR_CANCELLED)
+		val irregularColor = if (hasBackgroundIrregular()) EventStyle.Custom(Color(backgroundIrregular)) else EventStyle.Custom(COLOR_IRREGULAR)
+		val teacherAbsentColor = EventStyle.Custom(COLOR_TEACHER_ABSENT)
 
 		return when {
-			periodItem.isExam() -> if (schoolBackgroundList.contains("exam")) defaultColor else examColor
 			periodItem.isCancelled() -> (if (schoolBackgroundList.contains("cancelled")) defaultColor else cancelledColor)
+			periodItem.isExam() -> if (schoolBackgroundList.contains("exam")) defaultColor else examColor
+			periodItem.isTeacherAbsent() -> teacherAbsentColor
 			periodItem.isIrregular() -> if (schoolBackgroundList.contains("irregular")) defaultColor else irregularColor
 			else -> if (schoolBackgroundList.contains("regular")) defaultColor else regularColor
 		}.withTextStyle(TextStyle(textDecoration = if (periodItem.isCancelled()) TextDecoration.Companion.LineThrough else TextDecoration.Companion.None))
@@ -260,3 +280,9 @@ private fun List<Element>.toShortAnnotatedString(showReplacements: Boolean): Ann
 		}
 	}
 }
+
+// Farben für besondere Stunden (Phase 3: an Material You anpassen)
+private val COLOR_EXAM = Color(0xFFF59E0B)            // Prüfung: orange
+private val COLOR_CANCELLED = Color(0xFFE53935)       // Ausfall: rot (zusätzlich durchgestrichen)
+private val COLOR_TEACHER_ABSENT = Color(0xFF43A047)  // Lehrkraft fehlt, keine Vertretung: grün
+private val COLOR_IRREGULAR = Color(0xFF8E24AA)       // Vertretung/Raumänderung/Zusatzstunde: lila

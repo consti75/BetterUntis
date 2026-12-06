@@ -431,4 +431,5 @@
 	<string name="feature_timetable_automute_zen_rule_name">School - %1$s</string>
 	<string name="feature_timetable_preference_automute_preferences">Auto-mute preferences</string>
 	<string name="feature_timetable_infocenter_messages_details_error">Error loading message details</string>
+	<string name="feature_timetable_lesson_teacher_absent">%1$s (teacher absent)</string>
 </resources>

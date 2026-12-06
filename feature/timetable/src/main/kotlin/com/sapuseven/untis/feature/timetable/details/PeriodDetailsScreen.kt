@@ -50,6 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sapuseven.untis.core.domain.timetable.classes
 import com.sapuseven.untis.core.domain.timetable.isCancelled
 import com.sapuseven.untis.core.domain.timetable.isExam
+import com.sapuseven.untis.core.domain.timetable.isTeacherAbsent
 import com.sapuseven.untis.core.domain.timetable.isIrregular
 import com.sapuseven.untis.core.domain.timetable.rooms
 import com.sapuseven.untis.core.domain.timetable.subjects
@@ -179,10 +180,12 @@ private fun TimetableItemDetailsDialogPage(
 	val title = period.subjects.toLongString().let { title ->
 		if (period.isCancelled())
 			stringResource(R.string.feature_timetable_lesson_cancelled, title)
-		else if (period.isIrregular())
-			stringResource(R.string.feature_timetable_lesson_irregular, title)
 		else if (period.isExam())
 			stringResource(R.string.feature_timetable_lesson_exam, title)
+		else if (period.isTeacherAbsent())
+			stringResource(R.string.feature_timetable_lesson_teacher_absent, title)
+		else if (period.isIrregular())
+			stringResource(R.string.feature_timetable_lesson_irregular, title)
 		else
 			title
 	}

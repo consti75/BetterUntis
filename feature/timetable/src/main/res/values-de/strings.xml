@@ -28,7 +28,7 @@
     <string name="feature_timetable_lesson_details">Stundendetails</string>
     <string name="feature_timetable_homework">Hausaufgaben</string>
     <string name="feature_timetable_lesson_cancelled">%1$s (entfällt)</string>
-    <string name="feature_timetable_lesson_irregular">%1$s (irregulär)</string>
+    <string name="feature_timetable_lesson_irregular">%1$s (geändert)</string>
     <string name="feature_timetable_lesson_exam">%1$s (Klausur!)</string>
     <string name="feature_timetable_dialog_datepicker_button_today">Heute</string>
     <string name="feature_timetable_dialog_error_title">Fehlerinformation</string>
@@ -408,4 +408,5 @@
     <string name="feature_timetable_preferences_general_summary">Automatische Stummschaltung, Fehlermeldungen</string>
     <string name="feature_timetable_errormessagedictionary_second_factor_requried">2FA-Token erforderlich.</string>
     <string name="feature_timetable_infocenter_messages_details_error">Fehler beim Laden der Nachrichtendetails</string>
+	<string name="feature_timetable_lesson_teacher_absent">%1$s (Lehrkraft fehlt)</string>
 </resources>

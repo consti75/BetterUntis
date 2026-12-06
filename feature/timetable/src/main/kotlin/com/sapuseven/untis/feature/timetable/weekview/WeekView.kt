@@ -624,10 +624,6 @@ fun <T> WeekView(
 					event.simultaneousEvents.toList().mapNotNull { it.data }, event.simultaneousEvents.indexOf(event)
 				)
 			},
-			modifier = Modifier.sharedBounds(
-				rememberSharedContentState(key = "period-${event.id}"),
-				animatedVisibilityScope = animatedVisibilityScope
-			)
 		)
 	},
 	enableZoomGesture: Boolean = true,

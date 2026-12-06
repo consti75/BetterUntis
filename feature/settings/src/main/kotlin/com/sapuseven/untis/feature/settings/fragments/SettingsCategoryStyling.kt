@@ -211,20 +211,6 @@ fun SettingsCategoryStyling(
 		)
 	}
 
-	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_animations)) {
-		ListPreference(
-			title = { Text(stringResource(R.string.feature_settings_mega_period_transition)) },
-			supportingContent = { value, _ -> Text(value.second) },
-			entries = arrayOf("0", "1", "2", "3", "4"),
-			entryLabels = stringArrayResource(R.array.feature_settings_mega_period_transition_entries),
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.periodDetailsTransitionValue.toString() },
-			onValueChange = {
-				periodDetailsTransition = PeriodTransition.forNumber(it.toInt()) ?: PeriodTransition.TRANSITION_SHEET
-			}
-		)
-	}
-
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_background)) {
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_background_future)) },

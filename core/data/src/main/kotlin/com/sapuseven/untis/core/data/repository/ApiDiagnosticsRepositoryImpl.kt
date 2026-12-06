@@ -11,6 +11,10 @@ import com.sapuseven.untis.core.model.user.User
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngineFactory
 import io.ktor.client.plugins.HttpTimeout
+import io.ktor.client.plugins.cookies.AcceptAllCookiesStorage
+import io.ktor.client.plugins.cookies.HttpCookies
+import com.sapuseven.untis.core.api.rest.UntisWebSessionAuth
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -39,6 +43,7 @@ class ApiDiagnosticsRepositoryImpl @Inject constructor(
 				title = "Profil",
 				body = buildString {
 					appendLine("Schule: ${user.school.name} (${user.school.displayName})")
+					appendLine("Basis: ${user.school.api.base}")
 					appendLine("REST-Basis: ${user.school.api.rest}")
 					appendLine("JSON-RPC: ${user.school.api.jsonRpc}")
 					appendLine("Benutzer: ${user.credentials?.user ?: "(anonym)"}")
@@ -47,35 +52,40 @@ class ApiDiagnosticsRepositoryImpl @Inject constructor(
 			)
 		)
 
-		// 1) Token holen
+		// Token A über getAuthToken holen
 		tokenProvider.invalidate(user)
 		val token = try {
 			tokenProvider.getValidToken(user)
 		} catch (e: Exception) {
-			onStep(DiagnosticStep("Token (getAuthToken)", body = e.stackTraceToString().take(4000), isError = true))
+			onStep(DiagnosticStep("A: Token (getAuthToken)", body = e.stackTraceToString().take(4000), isError = true))
 			return
 		}
 		onStep(
 			DiagnosticStep(
-				title = "Token-Inhalt (JWT-Payload, ohne Signatur)",
+				title = "A: Token-Inhalt (JWT-Payload, ohne Signatur)",
 				body = Jwt.payload(token)?.let { prettyJson.encodeToString(JsonObject.serializer(), it) }
 					?: "Token ist kein lesbares JWT (Länge ${token.length})",
 			)
 		)
 
 		val engine = engineFactory.create()
+		val cookies = AcceptAllCookiesStorage()
 		val httpClient = HttpClient(engine) {
 			expectSuccess = false
 			install(HttpTimeout) {
 				requestTimeoutMillis = 30_000
 			}
+			install(HttpCookies) {
+				storage = cookies
+			}
 		}
 
 		try {
-			val client = UntisRestRawClient(httpClient, user.school.api.rest) { token }
+			// ===== Weg A: Token aus getAuthToken (Mobile-API) =====
+			val clientA = UntisRestRawClient(httpClient, user.school.api.rest) { token }
 
-			// 2) App-Daten (Mandant, Schuljahr)
-			val appData = call("App-Daten", onStep) { client.getAppData() }
+			// App-Daten (Mandant, Schuljahr); lange Listen werden für die Anzeige gekürzt
+			val appData = call("A: App-Daten (gekürzt)", onStep, shorten = SHORTEN_APP_DATA_KEYS) { clientA.getAppData() }
 			val appDataJson = appData?.body?.let(::parseOrNull)
 			val tenantId = appDataJson?.path("tenant", "id")
 			val schoolYearId = appDataJson?.path("currentSchoolYear", "id")
@@ -85,23 +95,42 @@ class ApiDiagnosticsRepositoryImpl @Inject constructor(
 			}
 			onStep(DiagnosticStep("Erkannte Header", body = headers.ifEmpty { mapOf("-" to "keine") }.entries.joinToString("\n") { "${it.key}: ${it.value}" }))
 
-			// 3) Filter (enthält vermutlich die eigene studentId)
-			call("Stundenplan-Filter", onStep) { client.getTimetableFilter(headers = headers) }
-
-			// 4) Stundenplan-Einträge
 			val resourceId = resourceIdOverride ?: user.element?.id
-			if (resourceId == null) {
-				onStep(DiagnosticStep("Stundenplan", body = "Keine studentId bekannt – bitte oben manuell eintragen.", isError = true))
-				return
-			}
 			val formatParam = format.trim().ifEmpty { null }
-			val entries = call("Stundenplan-Einträge (studentId=$resourceId, format=${formatParam ?: "-"})", onStep) {
-				client.getTimetableEntries(start, end, resourceId, format = formatParam, headers = headers)
+
+			timetableCalls("A", clientA, headers, start, end, resourceId, formatParam, onStep)
+
+			// ===== Weg B: Web-Sitzung + /api/token/new =====
+			val session = try {
+				UntisWebSessionAuth(httpClient, cookies).obtainToken(
+					jsonRpcUrl = user.school.api.jsonRpc,
+					baseUrl = user.school.api.base,
+					school = user.school.name,
+					user = user.credentials?.user,
+					key = user.credentials?.key,
+				)
+			} catch (e: Exception) {
+				onStep(DiagnosticStep("B: Web-Sitzung", body = e.stackTraceToString().take(4000), isError = true))
+				null
 			}
-			if (entries != null && !entries.isSuccess && formatParam != null) {
-				call("Stundenplan-Einträge erneut ohne format-Parameter", onStep) {
-					client.getTimetableEntries(start, end, resourceId, format = null, headers = headers)
-				}
+			session?.steps?.forEachIndexed { i, r ->
+				onStep(
+					DiagnosticStep(
+						title = if (i == 0) "B: Sitzung öffnen (getUserData2017)" else "B: Token holen (/api/token/new)",
+						url = r.url, status = r.status, body = r.body, isError = !r.isSuccess
+					)
+				)
+			}
+			val tokenB = session?.token
+			if (tokenB != null) {
+				onStep(
+					DiagnosticStep(
+						title = "B: Token-Inhalt (JWT-Payload, ohne Signatur)",
+						body = Jwt.payload(tokenB)?.let { prettyJson.encodeToString(JsonObject.serializer(), it) } ?: "nicht lesbar",
+					)
+				)
+				val clientB = UntisRestRawClient(httpClient, user.school.api.rest) { tokenB }
+				timetableCalls("B", clientB, headers, start, end, resourceId, formatParam, onStep)
 			}
 		} finally {
 			httpClient.close()
@@ -109,9 +138,37 @@ class ApiDiagnosticsRepositoryImpl @Inject constructor(
 		}
 	}
 
+	private suspend fun timetableCalls(
+		label: String,
+		client: UntisRestRawClient,
+		headers: Map<String, String>,
+		start: String,
+		end: String,
+		resourceId: Long?,
+		formatParam: String?,
+		onStep: (DiagnosticStep) -> Unit,
+	) {
+		// Filter (enthält vermutlich die eigene studentId)
+		call("$label: Stundenplan-Filter", onStep) { client.getTimetableFilter(headers = headers) }
+
+		if (resourceId == null) {
+			onStep(DiagnosticStep("$label: Stundenplan", body = "Keine studentId bekannt – bitte oben manuell eintragen.", isError = true))
+			return
+		}
+		val entries = call("$label: Stundenplan-Einträge (studentId=$resourceId, format=${formatParam ?: "-"})", onStep) {
+			client.getTimetableEntries(start, end, resourceId, format = formatParam, headers = headers)
+		}
+		if (entries != null && !entries.isSuccess && formatParam != null) {
+			call("$label: Stundenplan-Einträge ohne format-Parameter", onStep) {
+				client.getTimetableEntries(start, end, resourceId, format = null, headers = headers)
+			}
+		}
+	}
+
 	private suspend fun call(
 		title: String,
 		onStep: (DiagnosticStep) -> Unit,
+		shorten: Set<String> = emptySet(),
 		block: suspend () -> RawRestResponse,
 	): RawRestResponse? = try {
 		block().also { response ->
@@ -120,7 +177,7 @@ class ApiDiagnosticsRepositoryImpl @Inject constructor(
 					title = title,
 					url = response.url,
 					status = response.status,
-					body = pretty(response.body),
+					body = pretty(response.body, shorten),
 					isError = !response.isSuccess,
 				)
 			)
@@ -132,8 +189,20 @@ class ApiDiagnosticsRepositoryImpl @Inject constructor(
 
 	private fun parseOrNull(text: String): JsonElement? = runCatching { Json.parseToJsonElement(text) }.getOrNull()
 
-	private fun pretty(text: String): String =
-		parseOrNull(text)?.let { prettyJson.encodeToString(JsonElement.serializer(), it) } ?: text
+	/** Formatiert JSON lesbar; Felder aus [shorten] werden durch eine Zusammenfassung ersetzt. */
+	private fun pretty(text: String, shorten: Set<String> = emptySet()): String {
+		val json = parseOrNull(text) ?: return text
+		val shortened = if (json is JsonObject && shorten.isNotEmpty()) {
+			JsonObject(json.mapValues { (key, value) ->
+				if (key in shorten) JsonPrimitive("… gekürzt (${(value as? JsonArray)?.size ?: "?"} Einträge)") else value
+			})
+		} else json
+		return prettyJson.encodeToString(JsonElement.serializer(), shortened)
+	}
+
+	private companion object {
+		val SHORTEN_APP_DATA_KEYS = setOf("holidays", "oneDriveData", "settings")
+	}
 
 	/** Liest einen verschachtelten Wert als Text, z. B. path("tenant", "id"). */
 	private fun JsonElement.path(vararg keys: String): String? {

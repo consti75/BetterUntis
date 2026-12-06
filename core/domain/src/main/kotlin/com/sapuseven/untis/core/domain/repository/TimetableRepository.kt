@@ -3,6 +3,7 @@ package com.sapuseven.untis.core.domain.repository
 import com.sapuseven.untis.core.domain.cache.FromCache
 import com.sapuseven.untis.core.model.absences.Absence
 import com.sapuseven.untis.core.model.timetable.ElementType
+import com.sapuseven.untis.core.model.timetable.LessonDetails
 import com.sapuseven.untis.core.model.timetable.Period
 import com.sapuseven.untis.core.model.timetable.PeriodDetails
 import com.sapuseven.untis.core.model.timetable.Timetable
@@ -24,6 +25,13 @@ interface TimetableRepository {
 		user: User,
 		periods: Set<Period>
 	): Result<Map<Long, PeriodDetails>>
+
+	/**
+	 * Lehrstoff, Notizen und Hausaufgaben einer Stunde (MEGA Untis).
+	 * Standard: nichts – damit Test-Attrappen nichts umsetzen müssen.
+	 */
+	suspend fun getLessonDetails(user: User, period: Period): Result<LessonDetails> =
+		Result.success(LessonDetails())
 
 	suspend fun postLessonTopic(
 		user: User,

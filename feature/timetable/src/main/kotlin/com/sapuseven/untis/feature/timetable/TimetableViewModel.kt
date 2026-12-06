@@ -30,6 +30,18 @@ import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
+import com.sapuseven.untis.core.domain.infocenter.GetCurrentSchoolYearUseCase
+import com.sapuseven.untis.core.domain.repository.InfoCenterRepository
+import com.sapuseven.untis.core.model.timetable.Period
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
+import kotlinx.datetime.todayIn
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -55,6 +67,8 @@ class TimetableViewModel @AssistedInject constructor(
 	private val holidayRepository: com.sapuseven.untis.core.domain.holiday.HolidayRepository,
 	private val getTimetable: GetTimetableUseCase,
 	internal val weekLogicService: WeekLogicService,
+	private val infoCenterRepository: InfoCenterRepository,
+	private val getCurrentSchoolYear: GetCurrentSchoolYearUseCase,
 	clock: Clock,
 	elementRepository: ElementRepository,
 	getHourList: GetTimeGridUnitListUseCase,
@@ -80,6 +94,12 @@ class TimetableViewModel @AssistedInject constructor(
 	private val hourList = getHourList()
 		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
+	private val _uiState = MutableStateFlow(
+		TimetableUiState(
+			currentTime = clock.now(),
+		)
+	)
+
 	private val pageManager = activeUser
 		.filterNotNull()
 		.map { user ->
@@ -96,11 +116,46 @@ class TimetableViewModel @AssistedInject constructor(
 		.map { Triple(TimetableColors.from(it), it?.timetableHideCancelled == true, it?.timetableLongSubjectNames == true) }
 		.distinctUntilChanged()
 
+	// MEGA Untis: Hausaufgaben des Schuljahres → kleines Haus an Stunden, in denen etwas fällig ist
+	private val homeworkDue: Flow<Map<LocalDate, List<Element>>> = activeUser
+		.filterNotNull()
+		.flatMapLatest { user ->
+			flow {
+				val element = user.element ?: return@flow emit(emptyMap())
+				val today = clock.todayIn(TimeZone.currentSystemDefault())
+				val year = runCatching { getCurrentSchoolYear(user) }.getOrNull()
+				val params = InfoCenterRepository.EventsParams(
+					element.id,
+					element.type,
+					year?.startDate ?: today.minus(6, DateTimeUnit.MONTH),
+					year?.endDate ?: today.plus(6, DateTimeUnit.MONTH),
+				)
+				emitAll(
+					infoCenterRepository.getHomework(user, params)
+						.map { list -> list.filter { it.subject != null }.groupBy({ it.endDate }, { it.subject!! }) }
+						.catch { emit(emptyMap()) }
+				)
+			}
+		}
+		.onStart { emit(emptyMap()) }
+		.distinctUntilChanged()
+
+	/** Nur im eigenen Stundenplan anzeigen – die Hausaufgaben gehören zum eigenen Konto */
+	private val isPersonal = combine(_uiState, activeUser) { state, user ->
+		state.currentElementIsPersonal || (state.currentElement != null &&
+				state.currentElement.id == user?.element?.id && state.currentElement.type == user?.element?.type)
+	}.distinctUntilChanged()
+
+	private val eventDecoration = combine(timetableColors, homeworkDue, isPersonal) { look, due, personal ->
+		Triple(look, due, personal)
+	}
+
 	private val pagerState = pageManager
 		.filterNotNull()
 		.flatMapLatest { it.pagerState }
 		.onStart { emit(TimetablePageManager.PagerState()) }
-		.combine(timetableColors) { state, (colors, hideCancelled, longNames) ->
+		.combine(eventDecoration) { state, (look, due, personal) ->
+			val (colors, hideCancelled, longNames) = look
 			state.copy(events = state.events.mapValues { (_, events) ->
 				events
 					.filter { !(hideCancelled && it.data?.isCancelled() == true) }
@@ -110,17 +165,13 @@ class TimetableViewModel @AssistedInject constructor(
 								eventStyle = timetableMapper.eventStyleFor(period, colors),
 								// MEGA Untis: Fächer ausgeschrieben ("Mathematik" statt "M")
 								title = if (longNames) timetableMapper.longSubjectTitle(period) else event.title,
+								hasHomework = personal && !period.isCancelled() && hasHomeworkDue(period, due),
 							)
 						} ?: event
 					}
 			})
 		}
 
-	private val _uiState = MutableStateFlow(
-		TimetableUiState(
-			currentTime = clock.now(),
-		)
-	)
 	val uiState: StateFlow<TimetableUiState> = combine(
 		_uiState,
 		pagerState,
@@ -230,6 +281,13 @@ class TimetableViewModel @AssistedInject constructor(
 				manager.preloadPages(_uiState.value.currentPage, element)
 			}
 		}.launchIn(viewModelScope)
+	}
+
+	private fun hasHomeworkDue(period: Period, due: Map<LocalDate, List<Element>>): Boolean {
+		val subjects = due[period.startDateTime.date] ?: return false
+		return period.elements.any { element ->
+			element.type == ElementType.SUBJECT && subjects.any { it.id == element.id || it.shortName == element.shortName }
+		}
 	}
 
 	fun switchUser(user: User) = viewModelScope.launch {

@@ -7,6 +7,11 @@ import com.sapuseven.untis.core.api.rest.model.TimetableEntriesResponse
 import com.sapuseven.untis.core.data.cache.DiskCache
 import com.sapuseven.untis.core.data.mapper.RestTimetableMapper
 import com.sapuseven.untis.core.data.service.RestSessionManager
+import com.sapuseven.untis.core.data.service.UntisRestException
+import com.sapuseven.untis.core.data.mapper.CalendarEntryDetailParser
+import com.sapuseven.untis.core.model.timetable.LessonDetails
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import com.sapuseven.untis.core.model.timetable.ElementType
 import kotlinx.serialization.builtins.serializer
 import com.sapuseven.untis.core.data.mapper.toData
@@ -164,6 +169,71 @@ class UntisTimetableRepository @Inject constructor(
 				.last()
 		}
 	}
+
+	/**
+	 * Lehrstoff + Hausaufgaben einer Stunde (MEGA Untis).
+	 *
+	 * 1. Wie die WebUntis-Webseite: REST calendar-entry/detail (v2, sonst v1)
+	 * 2. Zusätzlich die Mobile-API (getPeriodData) – manche Schulen liefern nur dort etwas
+	 * Beides wird zusammengeführt; nur wenn beides scheitert, gibt es einen Fehler.
+	 */
+	override suspend fun getLessonDetails(user: User, period: Period): Result<LessonDetails> = coroutineScope {
+		val rest = async { runCatching { loadRestLessonDetails(user, period) } }
+		val mobile = async {
+			getPeriodData(user, setOf(period)).map { it[period.id] }
+		}
+		val restResult = rest.await()
+		val mobileResult = mobile.await()
+		val restDetails = restResult.getOrNull()
+		val mobileDetails = mobileResult.getOrNull()
+
+		if (restDetails == null && mobileDetails == null)
+			return@coroutineScope Result.failure(restResult.exceptionOrNull() ?: mobileResult.exceptionOrNull() ?: Exception())
+
+		val homeworks = (restDetails?.homeworks.orEmpty() + mobileDetails?.homeworks.orEmpty())
+			.distinctBy { it.id }
+		Result.success(
+			LessonDetails(
+				topic = restDetails?.topic ?: mobileDetails?.topic,
+				notes = restDetails?.notes,
+				homeworks = homeworks,
+			)
+		)
+	}
+
+	private suspend fun loadRestLessonDetails(user: User, period: Period): LessonDetails? {
+		val element = user.element?.takeIf { it.type == ElementType.STUDENT && !user.isAnonymous } ?: return null
+		val params = mapOf(
+			"elementId" to element.id.toString(),
+			"elementType" to "5",
+			"startDateTime" to restDateTime(period.startDateTime),
+			"endDateTime" to restDateTime(period.endDateTime),
+			"homeworkOption" to "DUE",
+		)
+		var last: UntisRestException? = null
+		for (version in listOf("v2", "v1")) {
+			try {
+				val body = restSessionManager.request(user) { client, headers ->
+					client.get(listOf("view", version, "calendar-entry", "detail"), params, headers)
+				}.body
+				return CalendarEntryDetailParser.parse(
+					body = body,
+					periodId = period.id,
+					start = period.startDateTime,
+					end = period.endDateTime,
+					subjectShortNames = period.elements.filter { it.type == ElementType.SUBJECT }.map { it.shortName }.toSet(),
+				)
+			} catch (e: UntisRestException) {
+				last = e
+				if (e.status != 404 && e.status != 405) throw e
+			}
+		}
+		throw last ?: UntisRestException("calendar-entry/detail nicht verfügbar")
+	}
+
+	/** z. B. 2026-12-01T08:00:00 (lokale Zeit, ohne Zeitzone – wie die Webseite) */
+	private fun restDateTime(dt: kotlinx.datetime.LocalDateTime): String =
+		String.format(java.util.Locale.ROOT, "%sT%02d:%02d:00", dt.date, dt.hour, dt.minute)
 
 	override suspend fun postLessonTopic(user: User, periodId: Long, lessonTopic: String): Result<Boolean> {
 		return runCatching {

@@ -10,7 +10,18 @@ import com.sapuseven.untis.core.model.timetable.Element
 import com.sapuseven.untis.core.model.timetable.ElementKey
 import com.sapuseven.untis.core.model.timetable.ElementType
 import com.sapuseven.untis.core.model.timetable.Period
+import com.sapuseven.untis.core.domain.repository.InfoCenterRepository
+import com.sapuseven.untis.core.domain.repository.TimetableRepository
+import com.sapuseven.untis.core.model.timetable.Homework
+import com.sapuseven.untis.core.model.timetable.LessonDetails
+import com.sapuseven.untis.core.model.timetable.LessonHomework
 import dagger.assisted.Assisted
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.minus
+import kotlinx.datetime.plus
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -30,6 +41,8 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 	private val userRepository: UserRepository,
 	private val elementRepository: ElementRepository,
 	private val getTimetable: GetTimetableUseCase,
+	private val timetableRepository: TimetableRepository,
+	private val infoCenterRepository: InfoCenterRepository,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -66,7 +79,73 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 			}
 
 			_uiState.update { it.copy(periods = periods) }
+			loadLessonDetails(periods.filterNotNull())
 		}
+	}
+
+	/** MEGA Untis: Lehrstoff + Hausaufgaben für jede Stunde laden */
+	private suspend fun loadLessonDetails(periods: List<Period>) {
+		if (periods.isEmpty()) return
+		val user = userRepository.getActiveUser()
+		_uiState.update { state -> state.copy(details = periods.associate { it.id to LessonDetailsState.Loading }) }
+
+		// Hausaufgaben-Liste (wie im Hausaufgaben-Tab) – passend nach Fach und Datum zuordnen
+		val homeworkList = viewModelScope.async {
+			val dates = periods.map { it.startDateTime.date }
+			val element = user.element ?: return@async emptyList()
+			runCatching {
+				withTimeoutOrNull(15_000) {
+					infoCenterRepository.getHomework(
+						user,
+						InfoCenterRepository.EventsParams(
+							element.id,
+							element.type,
+							dates.min().minus(HOMEWORK_RANGE_DAYS, DateTimeUnit.DAY),
+							dates.max().plus(HOMEWORK_RANGE_DAYS, DateTimeUnit.DAY),
+						)
+					).first()
+				}
+			}.getOrNull().orEmpty()
+		}
+
+		coroutineScope {
+			periods.forEach { period ->
+				launch {
+					val result = timetableRepository.getLessonDetails(user, period)
+					val fromList = homeworkList.await()
+						.filter { hw -> hw.matches(period) }
+						.map { hw ->
+							LessonHomework(hw.id, hw.text, hw.remark, hw.startDate, hw.endDate, hw.completed)
+						}
+					val state = result.fold(
+						onSuccess = { details ->
+							LessonDetailsState.Loaded(details.copy(homeworks = merge(details.homeworks, fromList)))
+						},
+						onFailure = {
+							if (fromList.isNotEmpty()) LessonDetailsState.Loaded(LessonDetails(homeworks = fromList))
+							else LessonDetailsState.Error
+						}
+					)
+					_uiState.update { it.copy(details = it.details + (period.id to state)) }
+				}
+			}
+		}
+	}
+
+	private fun Homework.matches(period: Period): Boolean {
+		val date = period.startDateTime.date
+		if (startDate != date && endDate != date) return false
+		val subject = subject ?: return false
+		return period.elements.any {
+			it.type == ElementType.SUBJECT && (it.id == subject.id || it.shortName == subject.shortName)
+		}
+	}
+
+	private fun merge(a: List<LessonHomework>, b: List<LessonHomework>): List<LessonHomework> =
+		(a + b).distinctBy { it.id }.distinctBy { it.text.trim() to it.due }
+
+	private companion object {
+		const val HOMEWORK_RANGE_DAYS = 31
 	}
 
 	/*val allElements = masterDataRepository.timetableElements
@@ -174,4 +253,12 @@ data class LessonTopicUiState(
 data class PeriodDetailsUiState(
 	val periods: List<Period?>,
 	val initialPeriod: Int,
+	/** Lehrstoff + Hausaufgaben je Stunden-ID (MEGA Untis) */
+	val details: Map<Long, LessonDetailsState> = emptyMap(),
 )
+
+sealed interface LessonDetailsState {
+	data object Loading : LessonDetailsState
+	data object Error : LessonDetailsState
+	data class Loaded(val details: LessonDetails) : LessonDetailsState
+}

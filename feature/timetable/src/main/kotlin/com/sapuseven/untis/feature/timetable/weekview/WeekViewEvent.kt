@@ -1,6 +1,15 @@
 package com.sapuseven.untis.feature.timetable.weekview
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.isSpecified
+import com.sapuseven.untis.feature.timetable.R
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.foundation.text.TextAutoSize
@@ -121,6 +130,8 @@ data class WeekViewEvent<T>(
 	val data: T? = null,
 	/** Bild-Thema für Ferientage (`null` = nur Text) */
 	val holidayTheme: HolidayTheme? = null,
+	/** MEGA Untis: in dieser Stunde ist eine Hausaufgabe fällig (kleines Haus) */
+	val hasHomework: Boolean = false,
 ) {
 	var numSimultaneous: Int = 1 // relative width is determined by 1/x
 	var offsetSteps: Int = 0 // x-offset in multiples of width
@@ -250,14 +261,28 @@ fun <T> WeekViewEvent(
 					)
 				}
 
-				Text(
-					text = event.bottom.asAnnotatedString(),
-					style = MaterialTheme.typography.bodySmall + eventStyle.lessonInfoStyle + textStyle,
-					textAlign = if (eventStyle.lessonInfoCentered) TextAlign.Center else TextAlign.End,
-					maxLines = 1,
-					overflow = TextOverflow.Ellipsis,
-					modifier = Modifier.fillMaxWidth()
-				)
+				val bottomStyle = MaterialTheme.typography.bodySmall + eventStyle.lessonInfoStyle + textStyle
+				Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+					if (event.hasHomework) {
+						// Gleiches Haus wie im Hausaufgaben-Tab
+						Icon(
+							painter = painterResource(R.drawable.infocenter_homework),
+							contentDescription = stringResource(R.string.feature_timetable_mega_homework_icon),
+							tint = bottomStyle.color.takeIf { it.isSpecified } ?: LocalContentColor.current,
+							modifier = Modifier
+								.padding(end = 2.dp)
+								.size(with(LocalDensity.current) { (bottomStyle.fontSize.takeIf { it.isSpecified } ?: 12.sp).toDp() * 1.15f })
+						)
+					}
+					Text(
+						text = event.bottom.asAnnotatedString(),
+						style = bottomStyle,
+						textAlign = if (eventStyle.lessonInfoCentered) TextAlign.Center else TextAlign.End,
+						maxLines = 1,
+						overflow = TextOverflow.Ellipsis,
+						modifier = Modifier.weight(1f)
+					)
+				}
 			}
 		}
 	}

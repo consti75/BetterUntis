@@ -434,4 +434,17 @@
 	<string name="feature_timetable_lesson_teacher_absent">%1$s (teacher absent)</string>
     <string name="feature_timetable_lesson_projected">%1$s (preview)</string>
     <string name="feature_timetable_projected_hint">Preview: Untis has not published this week yet. This is the regular timetable from previous weeks – substitutions and cancellations will appear as soon as the week is published.</string>
+	<string name="feature_timetable_mega_topic">Lesson topic</string>
+	<string name="feature_timetable_mega_topic_none">No lesson topic entered yet</string>
+	<string name="feature_timetable_mega_topic_loading">Loading lesson topic …</string>
+	<string name="feature_timetable_mega_topic_error">Lesson topic could not be loaded.</string>
+	<string name="feature_timetable_mega_notes">Teacher\'s note</string>
+	<string name="feature_timetable_mega_homework">Homework</string>
+	<string name="feature_timetable_mega_homework_due_here">Due in this lesson</string>
+	<string name="feature_timetable_mega_homework_given_here">Assigned in this lesson</string>
+	<string name="feature_timetable_mega_homework_other">Homework</string>
+	<string name="feature_timetable_mega_homework_due">due %1$s</string>
+	<string name="feature_timetable_mega_homework_given">assigned %1$s</string>
+	<string name="feature_timetable_mega_homework_done">Done</string>
+	<string name="feature_timetable_mega_homework_icon">Homework due</string>
 </resources>

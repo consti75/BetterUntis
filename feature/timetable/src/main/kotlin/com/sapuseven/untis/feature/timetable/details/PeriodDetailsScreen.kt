@@ -143,6 +143,7 @@ internal fun PeriodDetailsScreen(
 						TimetableItemDetailsDialogPage(
 							period = period,
 							periodData = null,//uiState.periodDataMap[periodItem.id],
+							details = uiState.details[period.id],
 							//error = error,
 							//viewModel = viewModel,
 							onElementClick = { onElementClick(it.id, it.type) },
@@ -173,6 +174,7 @@ internal fun PeriodDetailsScreen(
 private fun TimetableItemDetailsDialogPage(
 	period: Period,
 	periodData: Nothing?,//PeriodData?,
+	details: LessonDetailsState? = null,
 	error: Throwable? = null,
 	onElementClick: (element: Element) -> Unit,
 	//onAbsenceCheck: (periodData: PeriodData) -> Unit,
@@ -306,6 +308,9 @@ private fun TimetableItemDetailsDialogPage(
 				)
 			}
 		)
+
+		// MEGA Untis: Lehrstoff, Notiz und Hausaufgaben
+		LessonExtras(details, period, Modifier.padding(top = 4.dp))
 
 		// Lesson info texts
 		period.infoTexts.forEach {

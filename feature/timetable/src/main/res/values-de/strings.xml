@@ -411,4 +411,17 @@
 	<string name="feature_timetable_lesson_teacher_absent">%1$s (Lehrkraft fehlt)</string>
     <string name="feature_timetable_lesson_projected">%1$s (Vorschau)</string>
     <string name="feature_timetable_projected_hint">Vorschau: Untis gibt diese Woche noch nicht frei. Das ist der reguläre Plan aus den Vorwochen – Vertretungen und Ausfälle erscheinen, sobald die Woche freigegeben ist.</string>
+	<string name="feature_timetable_mega_topic">Lehrstoff</string>
+	<string name="feature_timetable_mega_topic_none">Noch kein Lehrstoff eingetragen</string>
+	<string name="feature_timetable_mega_topic_loading">Lehrstoff wird geladen …</string>
+	<string name="feature_timetable_mega_topic_error">Lehrstoff konnte nicht geladen werden.</string>
+	<string name="feature_timetable_mega_notes">Notiz der Lehrkraft</string>
+	<string name="feature_timetable_mega_homework">Hausaufgaben</string>
+	<string name="feature_timetable_mega_homework_due_here">Fällig in dieser Stunde</string>
+	<string name="feature_timetable_mega_homework_given_here">In dieser Stunde aufgegeben</string>
+	<string name="feature_timetable_mega_homework_other">Hausaufgaben</string>
+	<string name="feature_timetable_mega_homework_due">fällig %1$s</string>
+	<string name="feature_timetable_mega_homework_given">aufgegeben %1$s</string>
+	<string name="feature_timetable_mega_homework_done">Erledigt</string>
+	<string name="feature_timetable_mega_homework_icon">Hausaufgabe fällig</string>
 </resources>

@@ -2,12 +2,14 @@ package com.sapuseven.untis.feature.timetable.weekview
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.graphics.isSpecified
 import com.sapuseven.untis.feature.timetable.R
 import androidx.compose.ui.text.style.Hyphens
@@ -225,7 +227,9 @@ fun <T> WeekViewEvent(
 					textAlign = if (eventStyle.lessonInfoCentered) TextAlign.Center else TextAlign.Start,
 					maxLines = 1,
 					overflow = TextOverflow.Ellipsis,
-					modifier = Modifier.fillMaxWidth()
+					modifier = Modifier
+						.fillMaxWidth()
+						.padding(end = if (event.hasHomework) 18.dp else 0.dp)
 				)
 
 				Box(
@@ -263,17 +267,6 @@ fun <T> WeekViewEvent(
 
 				val bottomStyle = MaterialTheme.typography.bodySmall + eventStyle.lessonInfoStyle + textStyle
 				Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-					if (event.hasHomework) {
-						// Gleiches Haus wie im Hausaufgaben-Tab
-						Icon(
-							painter = painterResource(R.drawable.infocenter_homework),
-							contentDescription = stringResource(R.string.feature_timetable_mega_homework_icon),
-							tint = bottomStyle.color.takeIf { it.isSpecified } ?: LocalContentColor.current,
-							modifier = Modifier
-								.padding(end = 2.dp)
-								.size(with(LocalDensity.current) { (bottomStyle.fontSize.takeIf { it.isSpecified } ?: 12.sp).toDp() * 1.15f })
-						)
-					}
 					Text(
 						text = event.bottom.asAnnotatedString(),
 						style = bottomStyle,
@@ -284,7 +277,32 @@ fun <T> WeekViewEvent(
 					)
 				}
 			}
+			if (event.hasHomework) HomeworkBadge(Modifier.align(Alignment.TopEnd))
 		}
+	}
+}
+
+/**
+ * Auffälliges Haus-Symbol für fällige Hausaufgaben (MEGA Untis):
+ * kräftiger gelber Kreis mit weißem Rand – sticht auf jeder Fachfarbe heraus.
+ */
+@Composable
+private fun HomeworkBadge(modifier: Modifier = Modifier) {
+	Box(
+		contentAlignment = Alignment.Center,
+		modifier = modifier
+			.padding(top = 2.dp)
+			.size(18.dp)
+			.shadow(3.dp, CircleShape)
+			.background(Color(0xFFFFC400), CircleShape)
+			.border(1.5.dp, Color.White, CircleShape)
+	) {
+		Icon(
+			painter = painterResource(R.drawable.infocenter_homework),
+			contentDescription = stringResource(R.string.feature_timetable_mega_homework_icon),
+			tint = Color(0xFF3E2A00),
+			modifier = Modifier.size(12.dp)
+		)
 	}
 }
 

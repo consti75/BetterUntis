@@ -119,7 +119,7 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 						}
 					val state = result.fold(
 						onSuccess = { details ->
-							LessonDetailsState.Loaded(details.copy(homeworks = merge(details.homeworks, fromList)))
+							LessonDetailsState.Loaded(details.copy(homeworks = merge(details.homeworks, fromList).onlyFor(period)))
 						},
 						onFailure = {
 							if (fromList.isNotEmpty()) LessonDetailsState.Loaded(LessonDetails(homeworks = fromList))
@@ -139,6 +139,15 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 		return period.elements.any {
 			it.type == ElementType.SUBJECT && (it.id == subject.id || it.shortName == subject.shortName)
 		}
+	}
+
+	/**
+	 * Nur Hausaufgaben dieser Stunde: heute aufgegeben oder heute fällig.
+	 * (Untis liefert teils alle Hausaufgaben der ganzen Kurs-Reihe mit.)
+	 */
+	private fun List<LessonHomework>.onlyFor(period: Period): List<LessonHomework> {
+		val date = period.startDateTime.date
+		return filter { it.due == date || it.assigned == date || (it.due == null && it.assigned == null) }
 	}
 
 	private fun merge(a: List<LessonHomework>, b: List<LessonHomework>): List<LessonHomework> =

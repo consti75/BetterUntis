@@ -512,4 +512,26 @@
     <string name="feature_settings_mega_report_now">Report a problem</string>
     <string name="feature_settings_mega_report_now_desc">Briefly describe what does not work and send it to the developer</string>
     <string name="feature_settings_mega_reports_enable_desc">After a crash, the app asks on the next start whether you want to send a report</string>
+    <string name="feature_settings_mega_homework_category">Homework reminders</string>
+    <string name="feature_settings_mega_homework_enable">Remind me of homework</string>
+    <string name="feature_settings_mega_homework_enable_desc">Notification before the due date. Works even when the app is closed.</string>
+    <string name="feature_settings_mega_homework_remove">Remove reminder</string>
+    <string name="feature_settings_mega_homework_none">No reminder time set</string>
+    <string name="feature_settings_mega_homework_add">Add reminder</string>
+    <string name="feature_settings_mega_homework_test">Send test notification</string>
+    <string name="feature_settings_mega_homework_test_desc">Shows what a homework reminder looks like</string>
+    <string name="feature_settings_mega_homework_same_day">On the due date at %1$s</string>
+    <string name="feature_settings_mega_homework_when">When?</string>
+    <string name="feature_settings_mega_homework_option_same_day">On the due date</string>
+    <string name="feature_settings_mega_homework_time">Time</string>
+    <string name="feature_settings_mega_homework_add_confirm">Add</string>
+    <string name="feature_settings_mega_homework_cancel">Cancel</string>
+    <plurals name="feature_settings_mega_homework_days_before">
+        <item quantity="one">%1$d day before at %2$s</item>
+        <item quantity="other">%1$d days before at %2$s</item>
+    </plurals>
+    <plurals name="feature_settings_mega_homework_option_days">
+        <item quantity="one">%1$d day before</item>
+        <item quantity="other">%1$d days before</item>
+    </plurals>
 </resources>

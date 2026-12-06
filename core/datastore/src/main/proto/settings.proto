@@ -104,6 +104,17 @@ message UserSettings {
   PeriodTransition periodDetailsTransition = 64;
   uint32 backgroundProjected = 65; // nicht gesetzt = aufgehellte Farbe der normalen Stunde
   bool holidayIllustrations = 66 [default = true]; // Ferien mit Bildern statt nur Text
+
+  // MEGA Untis: Erinnerungen an Hausaufgaben
+  bool homeworkReminderEnable = 67 [default = true];
+  repeated HomeworkReminder homeworkReminders = 68;
+  bool homeworkRemindersCustomized = 69; // false = Standard (1 Tag vorher um 18:00)
+}
+
+// Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)
+message HomeworkReminder {
+  int32 daysBefore = 1;
+  int32 minuteOfDay = 2;
 }
 
 message GlobalSettings {

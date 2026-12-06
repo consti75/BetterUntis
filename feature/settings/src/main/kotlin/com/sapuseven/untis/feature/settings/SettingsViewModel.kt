@@ -39,6 +39,7 @@ class SettingsViewModel @AssistedInject constructor(
 	private val timetableActionService: TimetableActionService,
 	private val userRepository: UserRepository,
 	private val changeWatchController: com.sapuseven.untis.core.domain.changes.ChangeWatchController,
+	private val homeworkReminderController: com.sapuseven.untis.core.domain.homework.HomeworkReminderController,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -82,6 +83,44 @@ class SettingsViewModel @AssistedInject constructor(
 	suspend fun checkChangesNow(): String = changeWatchController.checkNow()
 
 	fun sendTestChangeNotification() = changeWatchController.sendTestNotification()
+
+	// --- Hausaufgaben-Erinnerungen ---
+
+	suspend fun setHomeworkReminder(enabled: Boolean) {
+		userSettingsDataSource.updateSettings { homeworkReminderEnable = enabled }
+		homeworkReminderController.refresh()
+	}
+
+	/** Aktuelle Erinnerungen (Standard, solange nichts geändert wurde) */
+	fun homeworkReminderTimes(settings: com.sapuseven.untis.core.datastore.model.UserSettings?): List<com.sapuseven.untis.core.domain.homework.ReminderTime> =
+		if (settings?.homeworkRemindersCustomized == true)
+			settings.homeworkRemindersList.map { com.sapuseven.untis.core.domain.homework.ReminderTime(it.daysBefore, it.minuteOfDay) }
+		else com.sapuseven.untis.core.domain.homework.ReminderTime.DEFAULT
+
+	private suspend fun saveHomeworkReminderTimes(times: List<com.sapuseven.untis.core.domain.homework.ReminderTime>) {
+		userSettingsDataSource.updateSettings {
+			homeworkRemindersCustomized = true
+			clearHomeworkReminders()
+			times.distinct().sortedWith(compareByDescending<com.sapuseven.untis.core.domain.homework.ReminderTime> { it.daysBefore }.thenBy { it.minuteOfDay })
+				.forEach {
+					addHomeworkReminders(
+						com.sapuseven.untis.core.datastore.model.HomeworkReminder.newBuilder()
+							.setDaysBefore(it.daysBefore)
+							.setMinuteOfDay(it.minuteOfDay)
+							.build()
+					)
+				}
+		}
+		homeworkReminderController.refresh()
+	}
+
+	suspend fun addHomeworkReminder(current: List<com.sapuseven.untis.core.domain.homework.ReminderTime>, time: com.sapuseven.untis.core.domain.homework.ReminderTime) =
+		saveHomeworkReminderTimes(current + time)
+
+	suspend fun removeHomeworkReminder(current: List<com.sapuseven.untis.core.domain.homework.ReminderTime>, time: com.sapuseven.untis.core.domain.homework.ReminderTime) =
+		saveHomeworkReminderTimes(current - time)
+
+	fun sendTestHomeworkNotification() = homeworkReminderController.sendTestNotification()
 
 	fun clearNotifications() {
 		(context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager)?.cancelAll()

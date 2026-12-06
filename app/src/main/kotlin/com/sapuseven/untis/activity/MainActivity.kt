@@ -37,6 +37,9 @@ class MainActivity : ComponentActivity() {
 	lateinit var changeWatchController: com.sapuseven.untis.core.domain.changes.ChangeWatchController
 
 	@javax.inject.Inject
+	lateinit var homeworkReminderController: com.sapuseven.untis.core.domain.homework.HomeworkReminderController
+
+	@javax.inject.Inject
 	lateinit var globalSettings: com.sapuseven.untis.core.datastore.GlobalSettingsDataSource
 
 	private val viewModel: MainActivityViewModel by viewModels()
@@ -46,6 +49,8 @@ class MainActivity : ComponentActivity() {
 		super.onCreate(savedInstanceState)
 		// Echtzeit-Modus (Änderungs-Benachrichtigungen) wieder starten, falls das System ihn beendet hat
 		changeWatchController.refresh()
+		// Hausaufgaben-Erinnerungen neu planen
+		homeworkReminderController.refresh()
 
 		// We keep this as a mutable state, so that we can track changes inside the composition.
 		// This allows us to react to dark/light mode changes.

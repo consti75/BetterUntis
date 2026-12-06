@@ -487,4 +487,26 @@
     <string name="feature_settings_mega_report_now">Fehler melden</string>
     <string name="feature_settings_mega_report_now_desc">Kurz beschreiben, was nicht klappt, und an den Entwickler schicken</string>
     <string name="feature_settings_mega_reports_enable_desc">Nach einem Absturz fragt die App beim nächsten Start, ob du einen Bericht schicken möchtest</string>
+    <string name="feature_settings_mega_homework_category">Hausaufgaben-Erinnerungen</string>
+    <string name="feature_settings_mega_homework_enable">An Hausaufgaben erinnern</string>
+    <string name="feature_settings_mega_homework_enable_desc">Benachrichtigung vor dem Fälligkeitstag. Funktioniert auch, wenn die App geschlossen ist.</string>
+    <string name="feature_settings_mega_homework_remove">Erinnerung entfernen</string>
+    <string name="feature_settings_mega_homework_none">Keine Erinnerungszeit eingestellt</string>
+    <string name="feature_settings_mega_homework_add">Erinnerung hinzufügen</string>
+    <string name="feature_settings_mega_homework_test">Test-Benachrichtigung senden</string>
+    <string name="feature_settings_mega_homework_test_desc">Zeigt, wie eine Hausaufgaben-Erinnerung aussieht</string>
+    <string name="feature_settings_mega_homework_same_day">Am Fälligkeitstag um %1$s</string>
+    <string name="feature_settings_mega_homework_when">Wann?</string>
+    <string name="feature_settings_mega_homework_option_same_day">Am Fälligkeitstag</string>
+    <string name="feature_settings_mega_homework_time">Uhrzeit</string>
+    <string name="feature_settings_mega_homework_add_confirm">Hinzufügen</string>
+    <string name="feature_settings_mega_homework_cancel">Abbrechen</string>
+    <plurals name="feature_settings_mega_homework_days_before">
+        <item quantity="one">%1$d Tag vorher um %2$s</item>
+        <item quantity="other">%1$d Tage vorher um %2$s</item>
+    </plurals>
+    <plurals name="feature_settings_mega_homework_option_days">
+        <item quantity="one">%1$d Tag vorher</item>
+        <item quantity="other">%1$d Tage vorher</item>
+    </plurals>
 </resources>

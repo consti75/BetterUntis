@@ -18,4 +18,9 @@ interface NotificationModule {
 
 	@Binds
 	fun bindChangeWatchController(impl: ChangeWatchControllerImpl): ChangeWatchController
+
+	@Binds
+	fun bindHomeworkReminderController(
+		impl: com.sapuseven.untis.feature.notifications.homework.HomeworkReminderControllerImpl
+	): com.sapuseven.untis.core.domain.homework.HomeworkReminderController
 }

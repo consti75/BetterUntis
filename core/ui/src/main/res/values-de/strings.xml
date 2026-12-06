@@ -12,4 +12,27 @@
 	<string name="core_ui_report_send_email">E-Mail</string>
 	<string name="core_ui_report_cancel">Abbrechen</string>
 	<string name="core_ui_report_not_now">Nicht jetzt</string>
+	<string name="core_ui_app_icon_classic">Klassik</string>
+	<string name="core_ui_app_icon_classic_dark">Klassik dunkel</string>
+	<string name="core_ui_app_icon_classic_red">Klassik rot</string>
+	<string name="core_ui_app_icon_grid_light">Stundenplan hell</string>
+	<string name="core_ui_app_icon_grid_dark">Stundenplan dunkel</string>
+	<string name="core_ui_app_icon_calendar">Kalender</string>
+	<string name="core_ui_app_icon_u_blue">U blau</string>
+	<string name="core_ui_app_icon_u_green">U grün</string>
+	<string name="core_ui_app_icon_u_purple">U lila</string>
+	<string name="core_ui_app_icon_u_red">U rot</string>
+	<string name="core_ui_app_icon_u_teal">U türkis</string>
+	<string name="core_ui_app_icon_u_pink">U pink</string>
+	<string name="core_ui_app_icon_u_black">U schwarz</string>
+	<string name="core_ui_app_icon_title">App-Symbol</string>
+	<string name="core_ui_app_icon_desc">Wähle aus, wie MEGA Untis auf dem Startbildschirm aussieht</string>
+	<string name="core_ui_app_icon_changed">App-Symbol geändert. Der Startbildschirm braucht evtl. ein paar Sekunden.</string>
+	<string name="core_ui_app_icon_custom">Eigenes Bild als Verknüpfung…</string>
+	<string name="core_ui_app_icon_custom_desc">Ein Foto aus der Galerie wird als Verknüpfung auf den Startbildschirm gelegt. (Android erlaubt nicht, ein beliebiges Bild als echtes App-Symbol zu setzen.)</string>
+	<string name="core_ui_app_icon_custom_failed">Verknüpfung konnte nicht angelegt werden. Bei Xiaomi: App-Info → Weitere Berechtigungen → „Verknüpfungen auf dem Startbildschirm erstellen“ erlauben.</string>
+	<string name="core_ui_app_icon_custom_requested">Bestätige die Verknüpfung auf dem Startbildschirm. Erscheint nichts: App-Info → Weitere Berechtigungen → „Verknüpfungen auf dem Startbildschirm erstellen“ erlauben.</string>
+	<string name="core_ui_app_icon_open_app_info">App-Info öffnen</string>
+	<string name="core_ui_app_icon_close">Schließen</string>
+	<string name="core_ui_app_icon_hint">Hinweis: Nach dem Wechsel kann das Symbol auf dem Startbildschirm an eine andere Stelle rutschen.</string>
 </resources>

@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -237,6 +240,19 @@ fun SettingsCategoryStyling(
 			onValueChange = { marker = it ?: run { clearMarker(); return@ColorPreference } },
 			defaultColorLabel = stringResource(R.string.feature_settings_preferences_default_color)
 		)
+	}
+
+	PreferenceGroup(stringResource(com.sapuseven.untis.core.ui.R.string.core_ui_app_icon_title)) {
+		val context = androidx.compose.ui.platform.LocalContext.current
+		var showAppIconDialog by remember { mutableStateOf(false) }
+		val currentIcon = remember(showAppIconDialog) { com.sapuseven.untis.core.ui.appicon.AppIcon.current(context) }
+		Preference(
+			title = { Text(stringResource(com.sapuseven.untis.core.ui.R.string.core_ui_app_icon_title)) },
+			summary = { Text(stringResource(com.sapuseven.untis.core.ui.R.string.core_ui_app_icon_desc)) },
+			leadingContent = { AppIconPreview(currentIcon, size = 36) },
+			onClick = { showAppIconDialog = true }
+		)
+		if (showAppIconDialog) AppIconDialog(onDismiss = { showAppIconDialog = false })
 	}
 
 	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_category_styling_themes)) {

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Für Android 6/7 (ohne adaptive Symbole) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item><shape android:shape="oval"><solid android:color="@color/app_icon_bg_u_purple"/></shape></item>
+    <item android:drawable="@drawable/app_icon_fg_u"/>
+</layer-list>

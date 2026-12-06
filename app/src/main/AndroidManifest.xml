@@ -48,11 +48,6 @@
 			android:windowSoftInputMode="adjustResize">
 
 			<intent-filter>
-				<category android:name="android.intent.category.LAUNCHER" />
-				<action android:name="android.intent.action.MAIN" />
-			</intent-filter>
-
-			<intent-filter>
 				<action android:name="android.intent.action.VIEW" />
 
 				<category android:name="android.intent.category.DEFAULT" />
@@ -63,6 +58,180 @@
 					android:scheme="untis" />
 			</intent-filter>
 		</activity>
+
+		<!--
+			Wählbare App-Symbole (Einstellungen → Design → App-Symbol).
+			Immer genau einer ist aktiv; die Namen müssen zu core/ui/.../appicon/AppIcons.kt passen.
+		-->
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.Classic"
+			android:enabled="true"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_classic"
+			android:roundIcon="@mipmap/app_icon_classic"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.ClassicDark"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_classic_dark"
+			android:roundIcon="@mipmap/app_icon_classic_dark"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.ClassicRed"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_classic_red"
+			android:roundIcon="@mipmap/app_icon_classic_red"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.GridLight"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_grid_light"
+			android:roundIcon="@mipmap/app_icon_grid_light"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.GridDark"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_grid_dark"
+			android:roundIcon="@mipmap/app_icon_grid_dark"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.Calendar"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_calendar"
+			android:roundIcon="@mipmap/app_icon_calendar"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.UBlue"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_u_blue"
+			android:roundIcon="@mipmap/app_icon_u_blue"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.UGreen"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_u_green"
+			android:roundIcon="@mipmap/app_icon_u_green"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.UPurple"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_u_purple"
+			android:roundIcon="@mipmap/app_icon_u_purple"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.URed"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_u_red"
+			android:roundIcon="@mipmap/app_icon_u_red"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.UTeal"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_u_teal"
+			android:roundIcon="@mipmap/app_icon_u_teal"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.UPink"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_u_pink"
+			android:roundIcon="@mipmap/app_icon_u_pink"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.UBlack"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_u_black"
+			android:roundIcon="@mipmap/app_icon_u_black"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
 
 		<activity
 			android:name="com.journeyapps.barcodescanner.CaptureActivity"

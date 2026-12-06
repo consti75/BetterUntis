@@ -448,4 +448,27 @@
 	<string name="core_ui_report_send_email">E-mail</string>
 	<string name="core_ui_report_cancel">Cancel</string>
 	<string name="core_ui_report_not_now">Not now</string>
+	<string name="core_ui_app_icon_classic">Classic</string>
+	<string name="core_ui_app_icon_classic_dark">Classic dark</string>
+	<string name="core_ui_app_icon_classic_red">Classic red</string>
+	<string name="core_ui_app_icon_grid_light">Timetable light</string>
+	<string name="core_ui_app_icon_grid_dark">Timetable dark</string>
+	<string name="core_ui_app_icon_calendar">Calendar</string>
+	<string name="core_ui_app_icon_u_blue">U blue</string>
+	<string name="core_ui_app_icon_u_green">U green</string>
+	<string name="core_ui_app_icon_u_purple">U purple</string>
+	<string name="core_ui_app_icon_u_red">U red</string>
+	<string name="core_ui_app_icon_u_teal">U teal</string>
+	<string name="core_ui_app_icon_u_pink">U pink</string>
+	<string name="core_ui_app_icon_u_black">U black</string>
+	<string name="core_ui_app_icon_title">App icon</string>
+	<string name="core_ui_app_icon_desc">Choose how MEGA Untis looks on your home screen</string>
+	<string name="core_ui_app_icon_changed">App icon changed. The home screen may need a few seconds.</string>
+	<string name="core_ui_app_icon_custom">Own picture as shortcut…</string>
+	<string name="core_ui_app_icon_custom_desc">A photo from your gallery is placed on the home screen as a shortcut. (Android does not allow arbitrary pictures as a real app icon.)</string>
+	<string name="core_ui_app_icon_custom_failed">Could not create the shortcut. On Xiaomi: App info → Other permissions → allow \"Home screen shortcuts\".</string>
+	<string name="core_ui_app_icon_custom_requested">Confirm the shortcut on your home screen. If nothing appears: App info → Other permissions → allow \"Home screen shortcuts\".</string>
+	<string name="core_ui_app_icon_open_app_info">Open app info</string>
+	<string name="core_ui_app_icon_close">Close</string>
+	<string name="core_ui_app_icon_hint">Note: after switching, the icon may move to a different place on the home screen.</string>
 </resources>

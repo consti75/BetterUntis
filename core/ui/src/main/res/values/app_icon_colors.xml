@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_icon_bg_classic">#FFFFFF</color>
+    <color name="app_icon_bg_classic_dark">#212121</color>
+    <color name="app_icon_bg_classic_red">#F44336</color>
+    <color name="app_icon_bg_grid_light">#FFFFFF</color>
+    <color name="app_icon_bg_grid_dark">#263238</color>
+    <color name="app_icon_bg_calendar">#1E88E5</color>
+    <color name="app_icon_bg_u_blue">#1E88E5</color>
+    <color name="app_icon_bg_u_green">#43A047</color>
+    <color name="app_icon_bg_u_purple">#8E24AA</color>
+    <color name="app_icon_bg_u_red">#E53935</color>
+    <color name="app_icon_bg_u_teal">#00897B</color>
+    <color name="app_icon_bg_u_pink">#D81B60</color>
+    <color name="app_icon_bg_u_black">#212121</color>
+</resources>

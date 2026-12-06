@@ -8,7 +8,7 @@ import com.sapuseven.untis.core.model.messages.MessageParticipant as DomainMessa
 
 internal fun Message.toDomain() = DomainDirectMessage(
 	id = id,
-	timestamp = sentDateTime,
+	timestamp = sentDateTime?.takeIf { it.year > 1970 }, // 1970 = unlesbares Datum
 	subject = subject,
 	body = content ?: contentPreview,
 	attachments = emptyList(), // TODO attachments?.map { it.toDomain() } ?: emptyList()

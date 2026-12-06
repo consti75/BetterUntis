@@ -96,7 +96,9 @@ fun NavGraphBuilder.infoCenterScreen(
 	}
 }
 
-internal fun NavGraphBuilder.infoCenterPages() {
+internal fun NavGraphBuilder.infoCenterPages(
+	onReply: (com.sapuseven.untis.feature.infocenter.pages.messages.ReplyTarget) -> Unit = {},
+) {
 	val pages = listOf(
 		InfoCenterRoute.Messages,
 		InfoCenterRoute.Events,
@@ -117,7 +119,7 @@ internal fun NavGraphBuilder.infoCenterPages() {
 		exitTransition = { slideOutOfContainer(slideDirection()) },
 	) {
 		val viewModel = hiltViewModel<InfoCenterViewModel>()
-		InfoCenterMessages(viewModel)
+		InfoCenterMessages(viewModel, onReply)
 	}
 
 	composable<InfoCenterRoute.Events>(

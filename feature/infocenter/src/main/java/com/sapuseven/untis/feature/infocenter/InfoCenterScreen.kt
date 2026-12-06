@@ -5,7 +5,14 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.outlined.Edit
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import com.sapuseven.untis.feature.infocenter.pages.messages.ComposeMessageScreen
+import com.sapuseven.untis.feature.infocenter.pages.messages.ReplyTarget
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -48,6 +55,10 @@ fun InfoCenterScreen(
 	onBackClick: () -> Unit,
 ) {
 	var absenceFilterDialog by rememberSaveable { mutableStateOf(false) }
+	// Neue Nachricht / Antwort (MEGA Untis)
+	var composeOpen by rememberSaveable { mutableStateOf(false) }
+	var replyTarget by remember { mutableStateOf<ReplyTarget?>(null) }
+	var composeSession by rememberSaveable { mutableStateOf(0) }
 
 	val currentRoute by bottomNavController.currentBackStackEntryAsState()
 
@@ -117,6 +128,20 @@ fun InfoCenterScreen(
 				}
 			}
 		},
+		floatingActionButton = {
+			if (isCurrentRoute(InfoCenterRoute.Messages)) {
+				ExtendedFloatingActionButton(
+					onClick = {
+						replyTarget = null
+						composeSession++
+						composeOpen = true
+					},
+					icon = { Icon(Icons.Outlined.Edit, contentDescription = null) },
+					text = { Text(stringResource(R.string.feature_infocenter_mega_compose_new)) },
+					modifier = Modifier.navigationBarsPadding()
+				)
+			}
+		},
 		contentWindowInsets = WindowInsets.None
 	) { innerPadding ->
 		NavHost(
@@ -124,7 +149,11 @@ fun InfoCenterScreen(
 			startDestination = InfoCenterRoute.Messages,
 			modifier = Modifier.padding(innerPadding)
 		) {
-			infoCenterPages()
+			infoCenterPages(onReply = {
+				replyTarget = it
+				composeSession++
+				composeOpen = true
+			})
 		}
 
 		/*Column(
@@ -144,6 +173,21 @@ fun InfoCenterScreen(
 				}
 			}
 		}*/
+	}
+
+	AnimatedVisibility(
+		visible = composeOpen,
+		enter = fullscreenDialogAnimationEnter(),
+		exit = fullscreenDialogAnimationExit()
+	) {
+		// Eigenes ViewModel pro Öffnen, damit ein neues Fenster leer startet
+		key(composeSession) {
+			ComposeMessageScreen(
+				reply = replyTarget,
+				onClose = { composeOpen = false },
+				viewModel = hiltViewModel(key = "compose-$composeSession")
+			)
+		}
 	}
 
 	AnimatedVisibility(

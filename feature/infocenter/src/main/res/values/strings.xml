@@ -443,4 +443,29 @@
         <item quantity="one">%d attachment</item>
         <item quantity="other">%d attachments</item>
     </plurals>
+    <string name="feature_infocenter_mega_reply">Reply</string>
+    <string name="feature_infocenter_mega_compose_title">New message</string>
+    <string name="feature_infocenter_mega_compose_pick_title">Message to teacher</string>
+    <string name="feature_infocenter_mega_compose_cancel">Cancel</string>
+    <string name="feature_infocenter_mega_compose_send">Send</string>
+    <string name="feature_infocenter_mega_compose_sent">Message sent ✓</string>
+    <string name="feature_infocenter_mega_compose_pick_hint">Choose recipients</string>
+    <string name="feature_infocenter_mega_compose_next">Next (%1$d selected)</string>
+    <string name="feature_infocenter_mega_compose_retry">Try again</string>
+    <string name="feature_infocenter_mega_compose_no_recipients">You can\'t message anyone right now.</string>
+    <string name="feature_infocenter_mega_compose_to">To</string>
+    <string name="feature_infocenter_mega_compose_change">Change</string>
+    <string name="feature_infocenter_mega_compose_subject">Subject</string>
+    <string name="feature_infocenter_mega_compose_content">Message</string>
+    <string name="feature_infocenter_mega_compose_new">New message</string>
+    <string name="feature_infocenter_mega_group_class_teachers">Class teacher</string>
+    <string name="feature_infocenter_mega_group_teachers">My teachers</string>
+    <string name="feature_infocenter_mega_group_staff">School staff</string>
+    <string name="feature_infocenter_mega_group_classes">Classes</string>
+    <string name="feature_infocenter_mega_group_students">Students</string>
+    <string name="feature_infocenter_mega_group_others">Others</string>
+    <string name="feature_infocenter_mega_inbox">Inbox</string>
+    <string name="feature_infocenter_mega_sent">Sent</string>
+    <string name="feature_infocenter_mega_sent_empty">No sent messages yet</string>
+    <string name="feature_infocenter_mega_sent_to">To: %1$s</string>
 </resources>

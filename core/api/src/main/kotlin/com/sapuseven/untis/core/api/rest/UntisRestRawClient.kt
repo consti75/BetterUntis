@@ -1,7 +1,12 @@
 package com.sapuseven.untis.core.api.rest
 
 import io.ktor.client.HttpClient
+import io.ktor.client.request.forms.MultiPartFormDataContent
+import io.ktor.client.request.forms.formData
 import io.ktor.client.request.get
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
+import io.ktor.http.Headers
 import io.ktor.client.request.header
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
@@ -52,6 +57,36 @@ class UntisRestRawClient(
 			header(HttpHeaders.Authorization, "Bearer $token")
 			header(HttpHeaders.Accept, "application/json, text/plain, */*")
 			headers.forEach { (k, v) -> header(k, v) }
+		}
+		RawRestResponse(url, response.status.value, response.bodyAsText())
+	}
+
+	/**
+	 * Sendet ein Formular (multipart/form-data) mit JSON-Teilen – so wie die WebUntis-Webseite
+	 * z. B. beim Verschicken einer Nachricht (Teil "request" mit JSON).
+	 */
+	suspend fun postMultipartJson(
+		path: List<String>,
+		jsonParts: Map<String, String>,
+		headers: Map<String, String> = emptyMap(),
+	): RawRestResponse = withContext(Dispatchers.IO) {
+		val url = URLBuilder().apply {
+			takeFrom(restBaseUrl)
+			appendPathSegments(path)
+		}.buildString()
+
+		val token = tokenProvider()
+		val response = httpClient.post(url) {
+			header(HttpHeaders.Authorization, "Bearer $token")
+			header(HttpHeaders.Accept, "application/json, text/plain, */*")
+			headers.forEach { (k, v) -> header(k, v) }
+			setBody(MultiPartFormDataContent(formData {
+				jsonParts.forEach { (name, json) ->
+					append(name, json, Headers.build {
+						append(HttpHeaders.ContentType, "application/json; charset=utf-8")
+					})
+				}
+			}))
 		}
 		RawRestResponse(url, response.status.value, response.bodyAsText())
 	}

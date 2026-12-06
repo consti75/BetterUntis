@@ -420,4 +420,29 @@
         <item quantity="one">%d Anhang</item>
         <item quantity="other">%d Anhänge</item>
     </plurals>
+    <string name="feature_infocenter_mega_reply">Antworten</string>
+    <string name="feature_infocenter_mega_compose_title">Neue Mitteilung</string>
+    <string name="feature_infocenter_mega_compose_pick_title">Mitteilung an Lehrkraft</string>
+    <string name="feature_infocenter_mega_compose_cancel">Abbrechen</string>
+    <string name="feature_infocenter_mega_compose_send">Senden</string>
+    <string name="feature_infocenter_mega_compose_sent">Nachricht gesendet ✓</string>
+    <string name="feature_infocenter_mega_compose_pick_hint">Empfänger auswählen</string>
+    <string name="feature_infocenter_mega_compose_next">Weiter (%1$d ausgewählt)</string>
+    <string name="feature_infocenter_mega_compose_retry">Erneut versuchen</string>
+    <string name="feature_infocenter_mega_compose_no_recipients">Du kannst gerade niemandem schreiben.</string>
+    <string name="feature_infocenter_mega_compose_to">An</string>
+    <string name="feature_infocenter_mega_compose_change">Ändern</string>
+    <string name="feature_infocenter_mega_compose_subject">Betreff</string>
+    <string name="feature_infocenter_mega_compose_content">Nachricht</string>
+    <string name="feature_infocenter_mega_compose_new">Neue Mitteilung</string>
+    <string name="feature_infocenter_mega_group_class_teachers">Klassenlehrkraft</string>
+    <string name="feature_infocenter_mega_group_teachers">Meine Lehrkräfte</string>
+    <string name="feature_infocenter_mega_group_staff">Schulpersonal</string>
+    <string name="feature_infocenter_mega_group_classes">Klassen</string>
+    <string name="feature_infocenter_mega_group_students">Schülerinnen und Schüler</string>
+    <string name="feature_infocenter_mega_group_others">Weitere</string>
+    <string name="feature_infocenter_mega_inbox">Posteingang</string>
+    <string name="feature_infocenter_mega_sent">Gesendet</string>
+    <string name="feature_infocenter_mega_sent_empty">Noch keine gesendeten Nachrichten</string>
+    <string name="feature_infocenter_mega_sent_to">An: %1$s</string>
 </resources>

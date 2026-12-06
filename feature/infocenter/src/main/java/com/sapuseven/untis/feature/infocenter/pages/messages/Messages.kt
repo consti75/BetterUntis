@@ -42,8 +42,15 @@ import kotlinx.datetime.LocalDateTime
 
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
-fun InfoCenterMessages(viewModel: InfoCenterViewModel = hiltViewModel()) {
-	val uiState by viewModel.messagesState.collectAsStateWithLifecycle()
+fun InfoCenterMessages(
+	viewModel: InfoCenterViewModel = hiltViewModel(),
+	onReply: (ReplyTarget) -> Unit = {},
+) {
+	val baseState by viewModel.messagesState.collectAsStateWithLifecycle()
+	val showSent by viewModel.showSent.collectAsStateWithLifecycle()
+	val sentState by viewModel.sentMessagesState.collectAsStateWithLifecycle()
+	// Details haben Vorrang, sonst Posteingang oder Gesendet (MEGA Untis)
+	val uiState = if (baseState !is MessagesUiState.Details && showSent) sentState else baseState
 	var attachmentsDialog by remember { mutableStateOf<List<Attachment>?>(null) }
 
 	BackHandler(enabled = uiState is MessagesUiState.Details) {
@@ -64,6 +71,7 @@ fun InfoCenterMessages(viewModel: InfoCenterViewModel = hiltViewModel()) {
 						horizontalAlignment = Alignment.CenterHorizontally,
 						modifier = Modifier.fillMaxSize()
 					) {
+						item { MailboxChips(showSent) { viewModel.showSent.value = it } }
 						items(3) { CardLoading() }
 					}
 				}
@@ -73,6 +81,8 @@ fun InfoCenterMessages(viewModel: InfoCenterViewModel = hiltViewModel()) {
 						horizontalAlignment = Alignment.CenterHorizontally,
 						modifier = Modifier.fillMaxSize()
 					) {
+						item { MailboxChips(showSent) { viewModel.showSent.value = it } }
+
 						items(state.errors) {
 							InfoCenterError(it)
 						}
@@ -80,7 +90,7 @@ fun InfoCenterMessages(viewModel: InfoCenterViewModel = hiltViewModel()) {
 						if (state.messages.isEmpty()) {
 							item {
 								Text(
-									text = stringResource(R.string.feature_infocenter_messages_empty),
+									text = stringResource(if (showSent) R.string.feature_infocenter_mega_sent_empty else R.string.feature_infocenter_messages_empty),
 									textAlign = TextAlign.Center,
 									modifier = Modifier.fillMaxWidth()
 								)
@@ -104,7 +114,9 @@ fun InfoCenterMessages(viewModel: InfoCenterViewModel = hiltViewModel()) {
 									MessagePreview(
 										subject = message.subject
 											?: "(no subject)", // TODO proper fallback
-										body = message.content,
+										body = if (showSent && message is Message.Direct)
+											sentToText(message.directMessage) + (message.content?.let { "\n$it" } ?: "")
+										else message.content,
 										time = message.dateTime,
 										unread = message.unread,
 										attachments = message.attachments,
@@ -112,15 +124,19 @@ fun InfoCenterMessages(viewModel: InfoCenterViewModel = hiltViewModel()) {
 								}
 							}
 						}
+						// Platz für den Knopf "Neue Mitteilung"
+						item { androidx.compose.foundation.layout.Spacer(Modifier.padding(bottom = 88.dp)) }
 					}
 				}
 
 				is MessagesUiState.Details -> {
 					MessageDetailsCard(
 						messageState = state.detailsState,
-						canReply = false, // TODO not yet implemented - selectedMessage?.isReplyAllowed == true,
+						canReply = !showSent && replyTarget(state.detailsState.message) != null,
 						canDelete = false, // TODO not yet implemented - selectedMessage?.allowMessageDeletion == true,
-						onReply = { viewModel.onMessageReply() },
+						onReply = {
+							replyTarget(state.detailsState.message)?.let(onReply)
+						},
 						onDelete = { viewModel.onMessageDelete() },
 					)
 				}
@@ -182,4 +198,43 @@ sealed interface MessageDetailsState {
 		MessageDetailsState
 
 	data class Error(override val message: Message, val error: String) : MessageDetailsState
+}
+
+/** Umschalter Posteingang / Gesendet (MEGA Untis) */
+@Composable
+private fun MailboxChips(showSent: Boolean, onChange: (Boolean) -> Unit) {
+	androidx.compose.foundation.layout.Row(
+		horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(8.dp),
+		modifier = Modifier
+			.fillMaxWidth()
+			.padding(horizontal = 16.dp, vertical = 4.dp)
+	) {
+		androidx.compose.material3.FilterChip(
+			selected = !showSent,
+			onClick = { onChange(false) },
+			label = { Text(stringResource(R.string.feature_infocenter_mega_inbox)) }
+		)
+		androidx.compose.material3.FilterChip(
+			selected = showSent,
+			onClick = { onChange(true) },
+			label = { Text(stringResource(R.string.feature_infocenter_mega_sent)) }
+		)
+	}
+}
+
+@Composable
+private fun sentToText(message: DirectMessage): String =
+	stringResource(
+		R.string.feature_infocenter_mega_sent_to,
+		message.recipients.orEmpty().mapNotNull { it.name }.joinToString().ifBlank { "–" }
+	)
+
+/** Antworten geht, wenn der Absender eine Person mit bekannter ID ist */
+private fun replyTarget(message: Message): ReplyTarget? {
+	val direct = message as? Message.Direct ?: return null
+	val sender = direct.sender as? com.sapuseven.untis.core.model.messages.MessageParticipant.User ?: return null
+	if (sender.id <= 0) return null
+	val subject = direct.subject.orEmpty().trim()
+	val replySubject = if (subject.startsWith("AW:", true) || subject.startsWith("Re:", true)) subject else "AW: $subject"
+	return ReplyTarget(sender.id, sender.name ?: "?", replySubject.trim())
 }

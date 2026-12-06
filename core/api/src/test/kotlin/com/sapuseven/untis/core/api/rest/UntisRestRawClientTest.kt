@@ -4,6 +4,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpStatusCode
+import io.ktor.client.engine.mock.toByteArray
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -40,5 +41,31 @@ class UntisRestRawClientTest {
 		)
 		assertEquals("Bearer TOKEN", seenAuth)
 		assertEquals("99", seenTenant)
+	}
+
+	@Test
+	fun multipart_sendsJsonRequestPart() = runBlocking {
+		var seenUrl = ""
+		var seenMethod = ""
+		var seenType = ""
+		var seenBody = ""
+		val engine = MockEngine { request ->
+			seenUrl = request.url.toString()
+			seenMethod = request.method.value
+			seenType = request.body.contentType.toString()
+			seenBody = String(request.body.toByteArray())
+			respond("{}", HttpStatusCode.Created)
+		}
+		val client = UntisRestRawClient(HttpClient(engine), "https://example.webuntis.com/WebUntis/api/rest") { "TOKEN" }
+
+		val response = client.postMultipartJson(listOf("view", "v2", "messages"), mapOf("request" to "{\"subject\":\"Hallo\"}"))
+
+		assertEquals(201, response.status)
+		assertEquals("POST", seenMethod)
+		assertEquals("https://example.webuntis.com/WebUntis/api/rest/view/v2/messages", seenUrl)
+		org.junit.Assert.assertTrue(seenType, seenType.startsWith("multipart/form-data"))
+		org.junit.Assert.assertTrue(seenBody, seenBody.contains("name=request") || seenBody.contains("name=\"request\""))
+		org.junit.Assert.assertTrue(seenBody, seenBody.contains("{\"subject\":\"Hallo\"}"))
+		org.junit.Assert.assertTrue(seenBody, seenBody.contains("application/json"))
 	}
 }

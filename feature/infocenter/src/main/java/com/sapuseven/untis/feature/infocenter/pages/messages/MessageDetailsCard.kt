@@ -190,7 +190,7 @@ internal fun SharedTransitionScope.MessageDetailsCard(
 												modifier = Modifier.weight(1f),
 												onClick = { onReply() }
 											) {
-												Text(text = "Reply")
+												Text(text = stringResource(R.string.feature_infocenter_mega_reply))
 											}
 										}
 										if (canDelete) {

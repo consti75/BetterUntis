@@ -21,6 +21,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
@@ -41,6 +42,7 @@ class InfoCenterViewModel @Inject constructor(
 	getExcuses: GetExcusesUseCase,
 	getOfficeHours: GetOfficeHoursUseCase,
 	userSettingsDataSource: com.sapuseven.untis.core.datastore.UserSettingsDataSource,
+	private val directMessageRepository: com.sapuseven.untis.core.domain.repository.DirectMessageRepository,
 ) : ViewModel() {
 	/** Fächerfarben wie im Stundenplan */
 	val timetableColors: StateFlow<com.sapuseven.untis.core.ui.timetable.TimetableColors> = userSettingsDataSource.getSettings()
@@ -98,6 +100,26 @@ class InfoCenterViewModel @Inject constructor(
 					.onStart { emit(MessageDetailsState.Loading(message)) }
 			}
 	}
+
+	/** Posteingang (false) oder gesendete Nachrichten (true) – MEGA Untis */
+	val showSent = MutableStateFlow(false)
+
+	val sentMessagesState: StateFlow<MessagesUiState> = showSent
+		.flatMapLatest { sent ->
+			if (!sent) flowOf(MessagesUiState.Loading)
+			else currentUser.filterNotNull().flatMapLatest { user ->
+				directMessageRepository.getMessagesSent(user)
+					.map<List<com.sapuseven.untis.core.model.messages.DirectMessage>, MessagesUiState> { list ->
+						MessagesUiState.Success(emptyList(), list.map(Message::Direct))
+					}
+					.onStart { emit(MessagesUiState.Loading) }
+					.catch { emit(MessagesUiState.Success(listOfNotNull(friendlyDirectMessageError(it)), emptyList())) }
+			}
+		}.stateIn(
+			scope = viewModelScope,
+			started = SharingStarted.WhileSubscribed(5_000),
+			initialValue = MessagesUiState.Loading
+		)
 
 	val messagesState =
 		combine(_messageListState, _messageDetailsState) { listState, detailsState ->

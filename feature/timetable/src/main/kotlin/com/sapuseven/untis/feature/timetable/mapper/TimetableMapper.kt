@@ -61,7 +61,9 @@ class TimetableMapper @Inject constructor(
 	/** Ausgeschriebene Fachnamen, z. B. "Mathematik" statt "M" (falls bekannt, sonst Kürzel) */
 	fun longSubjectTitle(period: Period): String =
 		period.subjects.joinToString(", ") { subject ->
-			subject.longName.takeIf { it.isNotBlank() } ?: subject.shortName
+			(subject.longName.takeIf { it.isNotBlank() } ?: subject.shortName)
+				// "Religion - evangelisch" → zwei Zeilen "Religion" / "evangelisch"
+				.replace(" - ", "\n").replace(" – ", "\n")
 		}
 
 	/**

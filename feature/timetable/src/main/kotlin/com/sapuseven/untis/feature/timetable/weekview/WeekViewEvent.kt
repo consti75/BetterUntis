@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.timetable.weekview
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
@@ -203,45 +206,68 @@ fun <T> WeekViewEvent(
 			.padding(horizontal = innerPadding)
 	) {
 		if (!isFullDayEvent) {
-			Text(
-				text = event.top.asAnnotatedString(),
-				style = MaterialTheme.typography.bodySmall + eventStyle.lessonInfoStyle + textStyle,
-				textAlign = if (eventStyle.lessonInfoCentered) TextAlign.Center else TextAlign.Start,
-				maxLines = 1,
-				overflow = TextOverflow.Ellipsis,
-				modifier = Modifier
-					.fillMaxWidth()
-					.align(Alignment.TopCenter)
-			)
+			// Oben Lehrkraft, unten Raum, dazwischen der Fachname mit dem restlichen Platz (MEGA Untis)
+			Column(Modifier.fillMaxSize()) {
+				Text(
+					text = event.top.asAnnotatedString(),
+					style = MaterialTheme.typography.bodySmall + eventStyle.lessonInfoStyle + textStyle,
+					textAlign = if (eventStyle.lessonInfoCentered) TextAlign.Center else TextAlign.Start,
+					maxLines = 1,
+					overflow = TextOverflow.Ellipsis,
+					modifier = Modifier.fillMaxWidth()
+				)
 
-			val titleStyle = MaterialTheme.typography.bodyLarge + eventStyle.lessonNameStyle + textStyle
-			val titleSize = titleStyle.fontSize.takeIf { it.isSpecified } ?: 16.sp
-			Text(
-				text = event.title.asAnnotatedString(),
-				style = titleStyle,
-				textAlign = TextAlign.Center,
-				maxLines = 1,
-				// Lange Namen (z. B. ausgeschriebene Fächer) werden kleiner statt abgeschnitten
-				autoSize = TextAutoSize.StepBased(minFontSize = minOf(9.sp.value, titleSize.value).sp, maxFontSize = titleSize, stepSize = 0.5.sp),
-				overflow = TextOverflow.Ellipsis,
-				modifier = Modifier
-					.fillMaxWidth()
-					.align(Alignment.Center)
-			)
+				Box(
+					contentAlignment = Alignment.Center,
+					modifier = Modifier
+						.fillMaxWidth()
+						.weight(1f)
+				) {
+					val title = event.title.asAnnotatedString()
+					val titleStyle = MaterialTheme.typography.bodyLarge + eventStyle.lessonNameStyle + textStyle
+					val titleSize = titleStyle.fontSize.takeIf { it.isSpecified } ?: 16.sp
+					// Mehrere Wörter ("Politik und Wirtschaft") oder sehr lange Wörter dürfen auf zwei Zeilen
+					val words = title.text.split(' ', '\n').filter { it.isNotBlank() }
+					val longWord = words.any { it.length >= LONG_WORD }
+					val twoLines = words.size > 1 || longWord
+					Text(
+						text = title,
+						style = titleStyle.copy(
+							hyphens = if (longWord) Hyphens.Auto else Hyphens.None,
+							lineBreak = LineBreak.Heading,
+							lineHeight = titleSize * 1.1f,
+						),
+						textAlign = TextAlign.Center,
+						maxLines = if (twoLines) 2 else 1,
+						// Lange Namen werden kleiner statt abgeschnitten – aber nur so viel wie nötig
+						autoSize = TextAutoSize.StepBased(
+							minFontSize = minOf(MIN_TITLE_SP, titleSize.value).sp,
+							maxFontSize = titleSize,
+							stepSize = 0.5.sp
+						),
+						overflow = TextOverflow.Ellipsis,
+						modifier = Modifier.fillMaxWidth()
+					)
+				}
 
-			Text(
-				text = event.bottom.asAnnotatedString(),
-				style = MaterialTheme.typography.bodySmall + eventStyle.lessonInfoStyle + textStyle,
-				textAlign = if (eventStyle.lessonInfoCentered) TextAlign.Center else TextAlign.End,
-				maxLines = 1,
-				overflow = TextOverflow.Ellipsis,
-				modifier = Modifier
-					.fillMaxWidth()
-					.align(Alignment.BottomCenter)
-			)
+				Text(
+					text = event.bottom.asAnnotatedString(),
+					style = MaterialTheme.typography.bodySmall + eventStyle.lessonInfoStyle + textStyle,
+					textAlign = if (eventStyle.lessonInfoCentered) TextAlign.Center else TextAlign.End,
+					maxLines = 1,
+					overflow = TextOverflow.Ellipsis,
+					modifier = Modifier.fillMaxWidth()
+				)
+			}
 		}
 	}
 }
+
+/** Ab dieser Länge darf ein einzelnes Wort mit Bindestrich getrennt werden */
+private const val LONG_WORD = 13
+
+/** Kleinste Schriftgröße für den Fachnamen */
+private const val MIN_TITLE_SP = 10f
 
 private fun CharSequence.asAnnotatedString(): AnnotatedString = let {
 	it as? AnnotatedString ?: AnnotatedString(it.toString())

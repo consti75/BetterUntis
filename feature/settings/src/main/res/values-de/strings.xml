@@ -349,7 +349,7 @@
     <string name="feature_settings_infocenter_absences_filter_time_ranges">Zeitraum</string>
     <string name="feature_settings_preference_reports_breadcrumbs">Detaillierte Fehlerberichte senden</string>
     <string name="feature_settings_preference_category_reports">Fehlerberichte</string>
-    <string name="feature_settings_preference_reports_info_desc">Diese Einstellungen betreffen alle Profile und helfen dabei, die App zu verbessern.\nPersönliche Daten werden nie gesammelt.\nÄnderungen benötigen einen App-Neustart, um wirksam zu werden.</string>
+    <string name="feature_settings_preference_reports_info_desc">Wenn etwas nicht funktioniert oder die App abstürzt, kannst du hier einen Bericht schicken. Er wird über WhatsApp, E-Mail o. Ä. verschickt – du siehst vorher genau, was drinsteht. Passwörter und Zugangsdaten werden automatisch entfernt.</string>
     <string name="feature_settings_preference_reports_breadcrumbs_desc">Beinhaltet zusätzliche Informationen darüber, was passiert ist, bevor ein Fehler aufgetreten ist.</string>
     <string name="feature_settings_main_dialog_reports_info_2">Du kannst diese Werte jederzeit in den App-Einstellungen ändern.</string>
     <string name="feature_settings_main_dialog_reports_title">Fehlerberichte</string>
@@ -391,7 +391,7 @@
     <string name="feature_settings_weekview_open_datepicker">Datum auswählen</string>
     <string name="feature_settings_preference_automute_exact_alarms_unavailable">Exaktes automatisches Stummschalten ist nicht verfügbar</string>
     <string name="feature_settings_preference_automute_exact_alarms_unavailable_desc">Um sicherzustellen, dass die automatische Stummschaltung zur richtigen Zeit aktiviert wird, muss die Berechtigung zum Einrichten von Wecker und Erinnerungen für %1$s erteilt werden.\nTippen, um die Einstellungen zu öffnen.</string>
-    <string name="feature_settings_preference_reports_enable">Automatische Fehlerberichterstattung aktivieren</string>
+    <string name="feature_settings_preference_reports_enable">Nach Absturz Bericht anbieten</string>
     <string name="feature_settings_save">Speichern</string>
     <string name="feature_settings_preference_automute_allow_priority">Prioritätstermine dürfen die automatische Stummschaltung ignorieren</string>
     <string name="feature_settings_widget_timetable_link">Verknüpfung erstellen für…</string>
@@ -474,4 +474,17 @@
         <item>Aus der Stunde vergrößern (bisher)</item>
         <item>Ohne Animation</item>
     </string-array>
+    <string name="feature_settings_mega_category_projected">Vorschau-Stunden (Woche noch nicht freigegeben)</string>
+    <string name="feature_settings_mega_background_projected">Farbe der Vorschau-Stunden</string>
+    <string name="feature_settings_mega_background_projected_desc">Standard: die normale Stundenfarbe, aufgehellt</string>
+    <string name="feature_settings_mega_background_projected_custom">Eigene Farbe</string>
+    <string name="feature_settings_mega_background_projected_default">Aufgehellte Stundenfarbe</string>
+    <string name="feature_settings_mega_status_projected">Vorschau</string>
+    <string name="feature_settings_mega_category_holidays">Ferien &amp; Feiertage</string>
+    <string name="feature_settings_mega_holiday_illustrations">Ferien mit Bildern</string>
+    <string name="feature_settings_mega_holiday_illustrations_on">Passende Bilder: Geschenke und Zuckerstangen an Weihnachten, Sonne und Eis im Sommer, Ostereier an Ostern …</string>
+    <string name="feature_settings_mega_holiday_illustrations_off">Es wird nur der Name der Ferien angezeigt</string>
+    <string name="feature_settings_mega_report_now">Fehler melden</string>
+    <string name="feature_settings_mega_report_now_desc">Kurz beschreiben, was nicht klappt, und an den Entwickler schicken</string>
+    <string name="feature_settings_mega_reports_enable_desc">Nach einem Absturz fragt die App beim nächsten Start, ob du einen Bericht schicken möchtest</string>
 </resources>

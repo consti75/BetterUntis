@@ -161,11 +161,12 @@ class TimetableViewModel @AssistedInject constructor(
 	/** Ferien und Feiertage (Untis + Hessen) im Stundenplan anzeigen */
 	private fun setupHolidays() {
 		viewModelScope.launch {
-			activeUser.filterNotNull().collect { user ->
+			val decorated = userSettings.map { it?.holidayIllustrations ?: true }.distinctUntilChanged()
+			combine(activeUser.filterNotNull(), decorated) { user, withPictures -> user to withPictures }.collect { (user, withPictures) ->
 				val holidays = runCatching { holidayRepository.getHolidays(user) }.getOrDefault(emptyList())
 				_uiState.update { state ->
 					state.copy(holidays = holidays.map {
-						WeekViewHoliday(title = it.name, colorScheme = EventStyle.Transparent, start = it.start, end = it.end)
+						WeekViewHoliday(title = it.name, colorScheme = EventStyle.Transparent, start = it.start, end = it.end, decorated = withPictures)
 					})
 				}
 			}

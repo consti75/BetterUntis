@@ -395,7 +395,7 @@
 	<string name="feature_settings_dialog_open_settings">Open settings</string>
 	<string name="feature_settings_preference_category_reports">Error Reporting</string>
 	<string name="feature_settings_preference_reports_info">About error reporting</string>
-	<string name="feature_settings_preference_reports_info_desc">These settings apply to all profiles and help to improve the application.\nNo personal information is ever collected.\nChanges need an app restart to take effect.</string>
+	<string name="feature_settings_preference_reports_info_desc">If something does not work or the app crashes, you can send a report here. It is sent via WhatsApp, e-mail or similar – you can see exactly what it contains beforehand. Passwords and login data are removed automatically.</string>
 	<string name="feature_settings_preference_reports_breadcrumbs">Send detailed errors</string>
 	<string name="feature_settings_preference_reports_breadcrumbs_desc">Include additional information about what happened before an error occurred.</string>
 	<string name="feature_settings_main_dialog_reports_info_2">You can always change these values later in the app settings.</string>
@@ -426,7 +426,7 @@
 	<string name="feature_settings_preference_notifications_unavailable_desc">To enable notifications, please grant %1$s permission to send notifications.\nTap to go to settings.</string>
 	<string name="feature_settings_preference_automute_exact_alarms_unavailable">Exact auto-mute is unavailable</string>
 	<string name="feature_settings_preference_automute_exact_alarms_unavailable_desc">To ensure auto-mute is toggled at the correct time, please grant %1$s permission to schedule exact alarms.\nTap to go to settings.</string>
-	<string name="feature_settings_preference_reports_enable">Enable automatic error reporting</string>
+	<string name="feature_settings_preference_reports_enable">Offer a report after a crash</string>
 	<string name="feature_settings_automute_zen_rule_name">School - %1$s</string>
 	<string name="feature_settings_preference_automute_preferences">Auto-mute preferences</string>
 	<string name="feature_settings_infocenter_messages_details_error">Error loading message details</string>
@@ -499,4 +499,17 @@
         <item>Zoom out of the lesson (old)</item>
         <item>No animation</item>
     </string-array>
+    <string name="feature_settings_mega_category_projected">Preview lessons (week not yet published)</string>
+    <string name="feature_settings_mega_background_projected">Color of preview lessons</string>
+    <string name="feature_settings_mega_background_projected_desc">Default: the normal lesson color, lightened</string>
+    <string name="feature_settings_mega_background_projected_custom">Custom color</string>
+    <string name="feature_settings_mega_background_projected_default">Lightened lesson color</string>
+    <string name="feature_settings_mega_status_projected">Preview</string>
+    <string name="feature_settings_mega_category_holidays">Holidays &amp; vacations</string>
+    <string name="feature_settings_mega_holiday_illustrations">Holidays with pictures</string>
+    <string name="feature_settings_mega_holiday_illustrations_on">Pictures matching the holiday: gifts and candy canes at Christmas, sun and ice cream in summer, eggs at Easter …</string>
+    <string name="feature_settings_mega_holiday_illustrations_off">Only the name of the holiday is shown</string>
+    <string name="feature_settings_mega_report_now">Report a problem</string>
+    <string name="feature_settings_mega_report_now_desc">Briefly describe what does not work and send it to the developer</string>
+    <string name="feature_settings_mega_reports_enable_desc">After a crash, the app asks on the next start whether you want to send a report</string>
 </resources>

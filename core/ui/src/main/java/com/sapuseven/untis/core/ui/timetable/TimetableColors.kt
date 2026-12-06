@@ -23,6 +23,8 @@ data class TimetableColors(
 	val strikeCancelled: Boolean,
 	/** Eigene Fächerfarben: Fach-Kürzel -> Farbe */
 	val subjectColors: Map<String, Int>,
+	/** Farbe für Vorschau-Stunden; `null` = aufgehellte Farbe der normalen Stunde */
+	val projected: Int? = null,
 ) {
 	/**
 	 * Farbe einer normalen Stunde des Fachs [subject] (Kürzel).
@@ -49,6 +51,7 @@ data class TimetableColors(
 				cancelled = if (s.hasBackgroundCancelled()) s.backgroundCancelled else TimetableColorDefaults.CANCELLED,
 				strikeCancelled = s.timetableStrikeCancelled,
 				subjectColors = s.subjectColorsMap,
+				projected = if (s.hasBackgroundProjected()) s.backgroundProjected else null,
 			)
 		}
 	}
@@ -60,6 +63,10 @@ object TimetableColorDefaults {
 	const val EXAM = 0xFFF59E0B.toInt()           // Orange: Prüfung
 	const val CANCELLED = 0xFFE53935.toInt()      // Rot: Ausfall
 	const val REGULAR = 0xFF5C6BC0.toInt()        // Indigo: Vorschlag für "eine eigene Farbe"
+	const val PROJECTED = 0xFFB0BEC5.toInt()      // Hellgrau: Vorschlag für Vorschau-Stunden
+
+	/** Anteil der Hintergrundfarbe beim Aufhellen von Vorschau-Stunden */
+	const val PROJECTED_DIM_FRACTION = 0.55f
 
 	/**
 	 * Helle, ruhige Farben für die automatischen Fächerfarben.

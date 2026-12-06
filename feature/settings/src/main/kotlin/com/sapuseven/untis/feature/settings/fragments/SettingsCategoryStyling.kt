@@ -23,6 +23,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
@@ -108,6 +110,25 @@ fun SettingsCategoryStyling(
 		)
 	}
 
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_projected)) {
+		ColorPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_background_projected)) },
+			summary = {
+				Text(
+					stringResource(
+						if (settings?.hasBackgroundProjected() == true) R.string.feature_settings_mega_background_projected_custom
+						else R.string.feature_settings_mega_background_projected_desc
+					)
+				)
+			},
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.backgroundProjected.withDefault(it.hasBackgroundProjected(), TimetableColorDefaults.PROJECTED) },
+			onValueChange = { backgroundProjected = it ?: run { clearBackgroundProjected(); return@ColorPreference } },
+			defaultColor = Color(TimetableColorDefaults.PROJECTED),
+			defaultColorLabel = stringResource(R.string.feature_settings_mega_background_projected_default)
+		)
+	}
+
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_status)) {
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_background_irregular)) },
@@ -172,6 +193,23 @@ fun SettingsCategoryStyling(
 	}
 
 	LayoutPreferences(viewModel)
+
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_holidays)) {
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_holiday_illustrations)) },
+			summary = {
+				Text(
+					stringResource(
+						if (settings?.holidayIllustrations != false) R.string.feature_settings_mega_holiday_illustrations_on
+						else R.string.feature_settings_mega_holiday_illustrations_off
+					)
+				)
+			},
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.holidayIllustrations },
+			onValueChange = { holidayIllustrations = it }
+		)
+	}
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_animations)) {
 		ListPreference(
@@ -273,7 +311,7 @@ private fun TimetablePreview(settings: UserSettings?) {
 	val s = settings ?: UserSettings.getDefaultInstance()
 	val colors = TimetableColors.from(s)
 
-	data class Sample(val subject: String, val top: String, val bottom: String, val color: Color?, val label: Int, val cancelled: Boolean = false)
+	data class Sample(val subject: String, val top: String, val bottom: String, val color: Color?, val label: Int, val cancelled: Boolean = false, val italic: Boolean = false)
 
 	val samples = listOf(
 		Sample("M", "MÜL", "A104", colors.regularColorFor("M")?.let { Color(it) }, R.string.feature_settings_mega_status_regular),
@@ -281,6 +319,13 @@ private fun TimetablePreview(settings: UserSettings?) {
 		Sample("E", "WEB", "A201", Color(colors.teacherAbsent), R.string.feature_settings_mega_status_teacher_absent),
 		Sample("BIO", "KLE", "NW1", Color(colors.exam), R.string.feature_settings_mega_status_exam),
 		Sample("GE", "HOF", "A003", Color(colors.cancelled), R.string.feature_settings_mega_status_cancelled, cancelled = true),
+		Sample(
+			"PH", "WIN", "12-14",
+			colors.projected?.let { Color(it) }
+				?: lerp(colors.regularColorFor("PH")?.let { Color(it) } ?: MaterialTheme.colorScheme.primary,
+					MaterialTheme.colorScheme.surface, TimetableColorDefaults.PROJECTED_DIM_FRACTION),
+			R.string.feature_settings_mega_status_projected, italic = true
+		),
 	)
 
 	Card(
@@ -302,7 +347,7 @@ private fun TimetablePreview(settings: UserSettings?) {
 						horizontalAlignment = Alignment.CenterHorizontally,
 						modifier = Modifier.weight(1f)
 					) {
-						PreviewTile(sample.subject, sample.top, sample.bottom, sample.color, sample.cancelled && colors.strikeCancelled, s)
+						PreviewTile(sample.subject, sample.top, sample.bottom, sample.color, sample.cancelled && colors.strikeCancelled, s, sample.italic)
 						Text(
 							stringResource(sample.label),
 							style = MaterialTheme.typography.labelSmall,
@@ -325,6 +370,7 @@ private fun PreviewTile(
 	color: Color?,
 	strike: Boolean,
 	s: UserSettings,
+	italic: Boolean = false,
 ) {
 	val background = color ?: MaterialTheme.colorScheme.primary
 	val textColor = when {
@@ -333,17 +379,19 @@ private fun PreviewTile(
 		else -> Color.White
 	}
 	val decoration = if (strike) TextDecoration.LineThrough else TextDecoration.None
-	val infoStyle = TextStyle(fontSize = s.timetableLessonInfoFontSize.sp, color = textColor, textDecoration = decoration)
+	val fontStyle = if (italic) FontStyle.Italic else FontStyle.Normal
+	val infoStyle = TextStyle(fontSize = s.timetableLessonInfoFontSize.sp, color = textColor, textDecoration = decoration, fontStyle = fontStyle)
 	val nameStyle = TextStyle(
 		fontSize = s.timetableLessonNameFontSize.sp,
 		fontWeight = if (s.timetableBoldLessonName) FontWeight.Bold else FontWeight.Normal,
 		color = textColor,
-		textDecoration = decoration
+		textDecoration = decoration,
+		fontStyle = fontStyle
 	)
 
 	Box(
 		modifier = Modifier
-			.width(64.dp)
+			.fillMaxWidth()
 			.height(72.dp)
 			.padding(s.timetableItemPadding.coerceAtMost(12).dp)
 			.clip(RoundedCornerShape(s.timetableItemCornerRadius.coerceAtMost(32).dp))

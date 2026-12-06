@@ -103,6 +103,7 @@ class SettingsViewModel @AssistedInject constructor(
 			clearBackgroundIrregularPast()
 			clearBackgroundCancelled()
 			clearBackgroundCancelledPast()
+			clearBackgroundProjected()
 			clearBackgroundTeacherAbsent()
 			clearTimetableRegularColorMode()
 			clearTimetableStrikeCancelled()

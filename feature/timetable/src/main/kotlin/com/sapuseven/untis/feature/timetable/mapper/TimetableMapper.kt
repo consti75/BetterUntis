@@ -63,6 +63,8 @@ class TimetableMapper @Inject constructor(
 	 * Reihenfolge = Priorität: Ausfall > Prüfung > Lehrkraft fehlt > Änderung > normal.
 	 */
 	fun eventStyleFor(period: Period, colors: TimetableColors = TimetableColors.from(null)): EventStyle = when {
+		period.isProjected() && colors.projected != null -> EventStyle.Custom(Color(colors.projected!!))
+			.withTextStyle(TextStyle(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic))
 		period.isProjected() -> colors.regularColorFor(period.mainSubjectShortName())
 			?.let { argb -> EventStyle.Dimmed { Color(argb) } }
 			?: EventStyle.Dimmed { it.primary }

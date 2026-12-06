@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -93,7 +94,7 @@ sealed class EventStyle(
 	fun color() = colorForScheme(MaterialTheme.colorScheme)
 
 	companion object {
-		private const val DIM_FRACTION = 0.55f
+		private const val DIM_FRACTION = com.sapuseven.untis.core.ui.timetable.TimetableColorDefaults.PROJECTED_DIM_FRACTION
 	}
 
 	@Composable
@@ -111,7 +112,9 @@ data class WeekViewEvent<T>(
 	var eventStyle: EventStyle,
 	var start: LocalDateTime,
 	var end: LocalDateTime,
-	val data: T? = null
+	val data: T? = null,
+	/** Bild-Thema für Ferientage (`null` = nur Text) */
+	val holidayTheme: HolidayTheme? = null,
 ) {
 	var numSimultaneous: Int = 1 // relative width is determined by 1/x
 	var offsetSteps: Int = 0 // x-offset in multiples of width
@@ -123,6 +126,8 @@ data class WeekViewHoliday(
 	var colorScheme: EventStyle,
 	var start: LocalDate,
 	var end: LocalDate,
+	/** Mit Bildern (Geschenke, Sonne …) statt nur dem Namen */
+	var decorated: Boolean = false,
 )
 
 @Composable
@@ -144,6 +149,7 @@ fun <T> WeekViewEvent(
 	val isFullDayEvent = event.data == null
 
 	val holidayTextStyle = MaterialTheme.typography.bodyLarge + eventStyle.lessonNameStyle
+	val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
 
 	Box(
 		modifier = Modifier
@@ -164,6 +170,11 @@ fun <T> WeekViewEvent(
 				}
 			}
 			.drawWithContent {
+				if (isFullDayEvent) event.holidayTheme?.let { theme ->
+					val textSize = textMeasurer.measure(event.title.asAnnotatedString(), holidayTextStyle)
+					val textTop = (size.width - textSize.size.height) / 2
+					drawHolidayArt(theme, event.start.date.toEpochDays().toLong(), textTop, textTop + textSize.size.width, isDark)
+				}
 				drawContent()
 				if (isFullDayEvent) {
 					val textSize = textMeasurer.measure(event.title.asAnnotatedString(), holidayTextStyle)

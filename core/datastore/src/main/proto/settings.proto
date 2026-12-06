@@ -102,6 +102,8 @@ message UserSettings {
   bool timetableStrikeCancelled = 62 [default = true];
   bool changeWatchEnable = 63; // Echtzeit-Modus: Benachrichtigung bei Stundenplan-Änderungen
   PeriodTransition periodDetailsTransition = 64;
+  uint32 backgroundProjected = 65; // nicht gesetzt = aufgehellte Farbe der normalen Stunde
+  bool holidayIllustrations = 66 [default = true]; // Ferien mit Bildern statt nur Text
 }
 
 message GlobalSettings {

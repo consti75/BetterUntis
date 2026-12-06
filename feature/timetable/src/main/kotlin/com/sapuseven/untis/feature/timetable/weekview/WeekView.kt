@@ -785,7 +785,8 @@ fun <T> WeekView(
 										title = it.title,
 										eventStyle = it.colorScheme,
 										start = date.atTime(startTime),
-										end = date.atTime(endTime)
+										end = date.atTime(endTime),
+										holidayTheme = if (it.decorated) HolidayTheme.forName(it.title.toString()) else null
 									)
 								}
 							}

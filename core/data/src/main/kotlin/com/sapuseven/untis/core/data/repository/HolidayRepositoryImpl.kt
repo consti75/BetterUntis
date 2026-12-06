@@ -42,10 +42,51 @@ class HolidayRepositoryImpl @Inject constructor(
 		private val json = Json { ignoreUnknownKeys = true }
 
 		/**
+		 * Führt Ferien zusammen, die denselben Zeitraum haben (z. B. aus beiden Untis-Quellen,
+		 * einmal mit vollem Namen und einmal mit dem auf 20 Zeichen gekürzten Kurznamen).
+		 * Bevorzugt wird der volle Name ([NamedHoliday.isLongName]), sonst der längere.
+		 */
+		fun mergeDuplicates(list: List<NamedHoliday>): List<SchoolHoliday> {
+			val better = compareByDescending<NamedHoliday> { it.isLongName }.thenByDescending { it.holiday.name.length }
+			val merged = mutableListOf<NamedHoliday>()
+			list.sortedWith(compareBy<NamedHoliday> { it.holiday.start }.then(better)).forEach { item ->
+				val index = merged.indexOfFirst { it.overlaps(item) && (it.holiday.start == item.holiday.start && it.holiday.end == item.holiday.end || similarNames(it.holiday.name, item.holiday.name)) }
+				if (index < 0) {
+					merged += item
+				} else {
+					val existing = merged[index]
+					val best = listOf(existing, item).sortedWith(better).first()
+					merged[index] = best.copy(
+						holiday = best.holiday.copy(
+							start = minOf(existing.holiday.start, item.holiday.start),
+							end = maxOf(existing.holiday.end, item.holiday.end)
+						)
+					)
+				}
+			}
+			return merged.map { it.holiday }
+		}
+
+		private fun NamedHoliday.overlaps(other: NamedHoliday) =
+			holiday.start <= other.holiday.end && other.holiday.start <= holiday.end
+
+		/** "Osterferien"/"Osterferiern", "Tag nach Christi Himmelfahrt"/"Tag nach Christi Him" */
+		fun similarNames(a: String, b: String): Boolean {
+			val x = a.lowercase().filter { it.isLetterOrDigit() }
+			val y = b.lowercase().filter { it.isLetterOrDigit() }
+			if (x.isEmpty() || y.isEmpty()) return false
+			if (x.startsWith(y) || y.startsWith(x)) return true
+			val common = x.zip(y).takeWhile { (c1, c2) -> c1 == c2 }.size
+			return common >= 6 && common >= minOf(x.length, y.length) * 0.7
+		}
+
+		/**
 		 * Liest die Ferienliste aus der REST-Antwort `app/data`.
 		 * Absichtlich tolerant, weil das Format nicht offiziell dokumentiert ist.
 		 */
-		fun parseAppDataHolidays(body: String): List<SchoolHoliday> {
+		fun parseAppDataHolidays(body: String): List<SchoolHoliday> = parseAppDataHolidaysNamed(body).map { it.holiday }
+
+		fun parseAppDataHolidaysNamed(body: String): List<NamedHoliday> {
 			val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull() ?: return emptyList()
 			val list = root["holidays"] as? JsonArray ?: return emptyList()
 			return list.mapNotNull { item ->
@@ -54,7 +95,8 @@ class HolidayRepositoryImpl @Inject constructor(
 				fun date(vararg keys: String) = str(*keys)?.take(10)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
 				val start = date("start", "startDate", "from", "dateFrom") ?: return@mapNotNull null
 				val end = date("end", "endDate", "to", "dateTo") ?: start
-				SchoolHoliday(str("longName", "name", "displayName") ?: "Ferien", start, maxOf(start, end))
+				val long = str("longName", "displayName")
+				NamedHoliday(SchoolHoliday((long ?: str("name"))?.trim() ?: "Ferien", start, maxOf(start, end)), isLongName = long != null)
 			}
 		}
 	}
@@ -69,13 +111,16 @@ class HolidayRepositoryImpl @Inject constructor(
 		val fromDb = runCatching {
 			userDao.getByIdWithData(user.id)?.holidays.orEmpty().mapNotNull { h ->
 				val start = h.startDate ?: return@mapNotNull null
-				SchoolHoliday(h.longName.ifBlank { h.name }.ifBlank { "Ferien" }, start, h.endDate ?: start)
+				NamedHoliday(
+					SchoolHoliday(h.longName.ifBlank { h.name }.ifBlank { "Ferien" }.trim(), start, maxOf(start, h.endDate ?: start)),
+					isLongName = h.longName.isNotBlank()
+				)
 			}
 		}.getOrDefault(emptyList())
 
 		val fromRest = if (user.isAnonymous) emptyList() else restHolidays(user)
 
-		val untis = (fromDb + fromRest).distinctBy { Triple(it.start, it.end, it.name) }
+		val untis = mergeDuplicates(fromDb + fromRest)
 
 		val year = Clock.System.todayIn(TimeZone.currentSystemDefault()).year
 		val legal = (year - 1..year + 1).flatMap { HessenHolidays.forYear(it) }
@@ -86,16 +131,16 @@ class HolidayRepositoryImpl @Inject constructor(
 		result
 	}
 
-	private suspend fun restHolidays(user: User): List<SchoolHoliday> {
-		val file = File(cacheDir, "holidays_rest/${user.id}.json").apply { parentFile?.mkdirs() }
-		val serializer = ListSerializer(SchoolHoliday.serializer())
+	private suspend fun restHolidays(user: User): List<NamedHoliday> {
+		val file = File(cacheDir, "holidays_rest/${user.id}.v2.json").apply { parentFile?.mkdirs() }
+		val serializer = ListSerializer(NamedHoliday.serializer())
 		val cached = file.takeIf { it.exists() }?.let { runCatching { json.decodeFromString(serializer, it.readText()) }.getOrNull() }
 
 		if (cached != null && System.currentTimeMillis() - file.lastModified() < REST_MAX_AGE_MS) return cached
 
 		return try {
 			val body = restSessionManager.request(user) { client, _ -> client.getAppData() }.body
-			val parsed = parseAppDataHolidays(body)
+			val parsed = parseAppDataHolidaysNamed(body)
 			if (parsed.isNotEmpty()) file.writeText(json.encodeToString(serializer, parsed))
 			parsed.ifEmpty { cached.orEmpty() }
 		} catch (e: Exception) {
@@ -104,3 +149,7 @@ class HolidayRepositoryImpl @Inject constructor(
 		}
 	}
 }
+
+/** Ferien plus die Info, ob der Name der volle Name (longName) ist oder nur der Kurzname */
+@kotlinx.serialization.Serializable
+data class NamedHoliday(val holiday: SchoolHoliday, val isLongName: Boolean)

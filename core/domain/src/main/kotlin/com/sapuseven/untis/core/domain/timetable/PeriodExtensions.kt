@@ -24,6 +24,8 @@ fun Period.isIrregular(): Boolean = forceIrregular || states.contains(PeriodStat
 
 fun Period.isExam(): Boolean = states.contains(PeriodState.EXAM)
 
+fun Period.isTeacherAbsent(): Boolean = states.contains(PeriodState.TEACHER_ABSENT)
+
 /**
  * Checks if this period equals another period, ignoring the start and end time, as well as the id.
  *

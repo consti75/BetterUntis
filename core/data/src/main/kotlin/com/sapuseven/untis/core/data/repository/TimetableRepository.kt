@@ -3,7 +3,12 @@ package com.sapuseven.untis.core.data.repository
 import com.sapuseven.untis.core.api.mobile.client.jsonrpc.TimetableJsonrpcApi
 import com.sapuseven.untis.core.api.mobile.model.response.PeriodDataResult
 import com.sapuseven.untis.core.api.mobile.model.response.TimetableResult
+import com.sapuseven.untis.core.api.rest.model.TimetableEntriesResponse
 import com.sapuseven.untis.core.data.cache.DiskCache
+import com.sapuseven.untis.core.data.mapper.RestTimetableMapper
+import com.sapuseven.untis.core.data.service.RestSessionManager
+import com.sapuseven.untis.core.model.timetable.ElementType
+import kotlinx.serialization.builtins.serializer
 import com.sapuseven.untis.core.data.mapper.toData
 import com.sapuseven.untis.core.data.mapper.toDomain
 import com.sapuseven.untis.core.database.dao.UserDao
@@ -35,8 +40,70 @@ class UntisTimetableRepository @Inject constructor(
 	private val timeProvider: TimeProvider,
 	private val userDao: UserDao,
 	private val elementRepository: ElementRepository,
+	private val restSessionManager: RestSessionManager,
 ) : TimetableRepository {
 	override fun getTimetable(
+		user: User,
+		params: TimetableRepository.TimetableParams,
+		fromCache: FromCache,
+		maxAge: Long?,
+	): Flow<Timetable> {
+		return if (isOwnStudentTimetable(user, params))
+			getRestTimetable(user, params, fromCache, maxAge)
+		else
+			getLegacyTimetable(user, params, fromCache, maxAge)
+	}
+
+	/**
+	 * Der eigene Schüler-Stundenplan wird über die neue REST-API geladen,
+	 * weil die alte Mobile-API viele Status-Informationen nicht (mehr) liefert.
+	 */
+	private fun isOwnStudentTimetable(user: User, params: TimetableRepository.TimetableParams): Boolean =
+		!user.isAnonymous &&
+				params.elementType == ElementType.STUDENT &&
+				user.element?.type == ElementType.STUDENT &&
+				user.element?.id == params.elementId
+
+	/**
+	 * Lädt den Stundenplan über die REST-API. Die Rohantwort (JSON) wird auf dem Gerät gespeichert,
+	 * damit der zuletzt geladene Plan auch offline angezeigt werden kann.
+	 */
+	private fun getRestTimetable(
+		user: User,
+		params: TimetableRepository.TimetableParams,
+		fromCache: FromCache,
+		maxAge: Long?,
+	): Flow<Timetable> {
+		return CachedSource<TimetableRepository.TimetableParams, String>(
+			source = { p ->
+				restSessionManager.request(user) { client, headers ->
+					client.getTimetableEntries(
+						start = p.startDate.toString(),
+						end = p.endDate.toString(),
+						resourceId = p.elementId,
+						headers = headers,
+					)
+				}.body
+			},
+			cache = DiskCache(File(cacheDir, "timetable_rest"), String.serializer()),
+			timeProvider = timeProvider
+		).getRaw(
+			params = params,
+			fromCache = fromCache.toData(),
+			maxAge = maxAge,
+			additionalKey = user.id
+		).map { result ->
+			val response = TimetableEntriesResponse.parse(result.value)
+			Timetable(
+				startDate = params.startDate,
+				endDate = params.endDate,
+				timestamp = result.originTimeStamp?.let(Instant::fromEpochMilliseconds) ?: Clock.System.now(),
+				periods = RestTimetableMapper.toPeriods(response, elementRepository.getAllElements()),
+			)
+		}
+	}
+
+	private fun getLegacyTimetable(
 		user: User,
 		params: TimetableRepository.TimetableParams,
 		fromCache: FromCache,

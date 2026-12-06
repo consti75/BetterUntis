@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.timetable.weekview
 
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.ui.unit.isSpecified
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontStyle
 
@@ -211,13 +214,19 @@ fun <T> WeekViewEvent(
 					.align(Alignment.TopCenter)
 			)
 
+			val titleStyle = MaterialTheme.typography.bodyLarge + eventStyle.lessonNameStyle + textStyle
+			val titleSize = titleStyle.fontSize.takeIf { it.isSpecified } ?: 16.sp
 			Text(
 				text = event.title.asAnnotatedString(),
-				style = MaterialTheme.typography.bodyLarge + eventStyle.lessonNameStyle + textStyle,
+				style = titleStyle,
 				textAlign = TextAlign.Center,
 				maxLines = 1,
+				// Lange Namen (z. B. ausgeschriebene Fächer) werden kleiner statt abgeschnitten
+				autoSize = TextAutoSize.StepBased(minFontSize = minOf(9.sp.value, titleSize.value).sp, maxFontSize = titleSize, stepSize = 0.5.sp),
 				overflow = TextOverflow.Ellipsis,
-				modifier = Modifier.align(Alignment.Center)
+				modifier = Modifier
+					.fillMaxWidth()
+					.align(Alignment.Center)
 			)
 
 			Text(

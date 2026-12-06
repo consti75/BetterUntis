@@ -509,4 +509,6 @@
         <item quantity="one">%1$d Tag vorher</item>
         <item quantity="other">%1$d Tage vorher</item>
     </plurals>
+    <string name="feature_settings_mega_long_subject_names">Fächer ausschreiben</string>
+    <string name="feature_settings_mega_long_subject_names_desc">Im Stundenplan „Mathematik“ statt „M“ anzeigen</string>
 </resources>

@@ -58,6 +58,12 @@ class TimetableMapper @Inject constructor(
 		data = period
 	)
 
+	/** Ausgeschriebene Fachnamen, z. B. "Mathematik" statt "M" (falls bekannt, sonst Kürzel) */
+	fun longSubjectTitle(period: Period): String =
+		period.subjects.joinToString(", ") { subject ->
+			subject.longName.takeIf { it.isNotBlank() } ?: subject.shortName
+		}
+
 	/**
 	 * Farbe einer Stunde je nach Status und Design-Einstellungen.
 	 * Reihenfolge = Priorität: Ausfall > Prüfung > Lehrkraft fehlt > Änderung > normal.

@@ -109,6 +109,9 @@ message UserSettings {
   bool homeworkReminderEnable = 67 [default = true];
   repeated HomeworkReminder homeworkReminders = 68;
   bool homeworkRemindersCustomized = 69; // false = Standard (1 Tag vorher um 18:00)
+
+  // MEGA Untis: Fächer im Stundenplan ausgeschrieben ("Mathematik" statt "M")
+  bool timetableLongSubjectNames = 70;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

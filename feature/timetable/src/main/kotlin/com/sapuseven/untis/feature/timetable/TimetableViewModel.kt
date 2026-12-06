@@ -93,19 +93,25 @@ class TimetableViewModel @AssistedInject constructor(
 	// Design-Einstellungen: Farben werden hier auf die geladenen Stunden angewendet,
 	// damit Änderungen in den Einstellungen sofort ohne Neuladen sichtbar sind.
 	private val timetableColors = userSettings
-		.map { TimetableColors.from(it) to (it?.timetableHideCancelled == true) }
+		.map { Triple(TimetableColors.from(it), it?.timetableHideCancelled == true, it?.timetableLongSubjectNames == true) }
 		.distinctUntilChanged()
 
 	private val pagerState = pageManager
 		.filterNotNull()
 		.flatMapLatest { it.pagerState }
 		.onStart { emit(TimetablePageManager.PagerState()) }
-		.combine(timetableColors) { state, (colors, hideCancelled) ->
+		.combine(timetableColors) { state, (colors, hideCancelled, longNames) ->
 			state.copy(events = state.events.mapValues { (_, events) ->
 				events
 					.filter { !(hideCancelled && it.data?.isCancelled() == true) }
 					.map { event ->
-						event.data?.let { event.copy(eventStyle = timetableMapper.eventStyleFor(it, colors)) } ?: event
+						event.data?.let { period ->
+							event.copy(
+								eventStyle = timetableMapper.eventStyleFor(period, colors),
+								// MEGA Untis: Fächer ausgeschrieben ("Mathematik" statt "M")
+								title = if (longNames) timetableMapper.longSubjectTitle(period) else event.title,
+							)
+						} ?: event
 					}
 			})
 		}

@@ -477,6 +477,20 @@ private fun LayoutPreferences(viewModel: SettingsViewModel) {
 			onValueChange = { timetableBoldLessonName = it }
 		)
 
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_long_subject_names)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_long_subject_names_desc)) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_timetable_long_names),
+					contentDescription = null
+				)
+			},
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.timetableLongSubjectNames },
+			onValueChange = { timetableLongSubjectNames = it }
+		)
+
 		NumericInputPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_timetable_lesson_name_font_size)) },
 			leadingContent = {

@@ -534,4 +534,6 @@
         <item quantity="one">%1$d day before</item>
         <item quantity="other">%1$d days before</item>
     </plurals>
+    <string name="feature_settings_mega_long_subject_names">Full subject names</string>
+    <string name="feature_settings_mega_long_subject_names_desc">Show “Mathematics” instead of “M” in the timetable</string>
 </resources>

@@ -50,11 +50,11 @@
     <string name="feature_settings_main_go_to_settings">Gå til innstillinger</string>
     <string name="feature_settings_main_drawer_open">Åpne navigasjonsskuff</string>
     <string name="feature_settings_main_drawer_close">Lukk navigasjonsskuff</string>
-    <string name="feature_settings_main_drawer_image_logo">BetterUntis-logo</string>
+    <string name="feature_settings_main_drawer_image_logo">MEGA Untis-logo</string>
     <string name="feature_settings_main_press_back_double">Trykk TILBAKE to ganger for å avslutte</string>
     <string name="feature_settings_time_diff_just_now">akkurat nå</string>
     <string name="feature_settings_login_scan_code">Skann QR-kode</string>
-    <string name="feature_settings_login_welcome">Velkommen til BetterUntis!</string>
+    <string name="feature_settings_login_welcome">Velkommen til MEGA Untis!</string>
     <string name="feature_settings_login_please_log_in">Velg ett av følgende alternativer for å logge inn:</string>
     <string name="feature_settings_login_no_results">Ingen resultater</string>
     <string name="feature_settings_login_search_by_school_name_or_address">Søk etter skolens navn eller adresse</string>
@@ -238,7 +238,7 @@
     <string name="feature_settings_preference_schoolcolors_cancelled">For kansellerte leksjoner</string>
     <string name="feature_settings_preference_timetable_hide_timestamps">Skjul tidsstempel</string>
     <string name="feature_settings_preference_timetable_hide_timestamps_desc">Skjul tidsstempel ved siden av timeplanen</string>
-    <string name="feature_settings_errors_crash_title">Det ser ut til at BetterUntis krasjet.</string>
+    <string name="feature_settings_errors_crash_title">Det ser ut til at MEGA Untis krasjet.</string>
     <string name="feature_settings_loading_failed">Innlasting mislyktes</string>
     <string name="feature_settings_loading">Laster</string>
     <string name="feature_settings_errors_crash_message">Dette beklages.</string>

@@ -52,7 +52,7 @@
     <string name="feature_settings_errormessagedictionary_no_public_access">Anonieme toegang is uitgeschakeld.</string>
     <string name="feature_settings_anonymous">Anoniem</string>
     <string name="feature_settings_lesson_cancelled">%1$s (geannuleerd)</string>
-    <string name="feature_settings_errors_crash_title">Het lijkt erop dat BetterUntis is gecrasht.</string>
+    <string name="feature_settings_errors_crash_title">Het lijkt erop dat MEGA Untis is gecrasht.</string>
     <string name="feature_settings_infocenter_messages_empty">Geen berichten</string>
     <string name="feature_settings_lesson_irregular">%1$s (onregelmatig)</string>
     <string name="feature_settings_back">Terug</string>

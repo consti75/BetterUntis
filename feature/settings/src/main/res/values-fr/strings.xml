@@ -22,7 +22,7 @@
     <string name="feature_settings_loading">Chargement</string>
     <string name="feature_settings_errors_report">Aidez-nous à corriger l’appli en signalant les erreurs ci-dessous :</string>
     <string name="feature_settings_errors_crash_message">Désolé.</string>
-    <string name="feature_settings_errors_crash_title">On dirait que BetterUntis a planté.</string>
+    <string name="feature_settings_errors_crash_title">On dirait que MEGA Untis a planté.</string>
     <string name="feature_settings_homeworks_due_time_format">EEE, dd MMM</string>
     <string name="feature_settings_homeworks_due_time">jusqu’à %1$s</string>
     <string name="feature_settings_notifications_text_message_separator">"/ "</string>
@@ -195,11 +195,11 @@
     <string name="feature_settings_login_search_by_school_name_or_address">Chercher par nom d’école ou par adresse</string>
     <string name="feature_settings_login_no_results">Aucun résultat</string>
     <string name="feature_settings_login_please_log_in">Choisissez une des options suivantes pour vous connecter :</string>
-    <string name="feature_settings_login_welcome">Bienvenue sur BetterUntis !</string>
+    <string name="feature_settings_login_welcome">Bienvenue sur MEGA Untis !</string>
     <string name="feature_settings_login_scan_code">Scanner le code QR</string>
     <string name="feature_settings_time_diff_just_now">à l’instant</string>
     <string name="feature_settings_main_press_back_double">Appuyez sur Retour deux fois pour quitter</string>
-    <string name="feature_settings_main_drawer_image_logo">Logo de BetterUntis</string>
+    <string name="feature_settings_main_drawer_image_logo">Logo de MEGA Untis</string>
     <string name="feature_settings_main_drawer_close">Fermer le panneau de navigation</string>
     <string name="feature_settings_main_drawer_open">Ouvrir le panneau de navigation</string>
     <string name="feature_settings_main_go_to_settings">Aller aux réglages</string>
@@ -287,7 +287,7 @@
     <string name="feature_settings_preference_automute_mute_priority">Ne pas permettre aux événements prioritaires d\'ignorer la mise en sourdine automatique</string>
     <string name="feature_settings_errors_button_dismiss">Rejeter tout</string>
     <string name="feature_settings_core_ui_profile_edit">Modifier les profils</string>
-    <string name="feature_settings_settings_recommend_title">Recommander BetterUntis</string>
+    <string name="feature_settings_settings_recommend_title">Recommander MEGA Untis</string>
     <string name="feature_settings_preference_automute_minimum_break_length_summary">Ne pas rétablir le son de l\'appareil pendant les pauses d\'une durée inférieure à la durée spécifiée (en minutes)</string>
     <string name="feature_settings_settings_dialog_url_open_title">Aucune application compatible trouvée</string>
     <string name="feature_settings_preference_dark_theme_auto">Suivez le système</string>
@@ -303,7 +303,7 @@
     <string name="feature_settings_lesson_info">Info</string>
     <string name="feature_settings_infocenter_absence_excused">Excusé</string>
     <string name="feature_settings_infocenter_absence_unexcused">Non excusé</string>
-    <string name="feature_settings_logindatainput_dialog_qrcodeinvalid_text">Le format du code QR scanné n\'est pas valide ou n\'est pas pris en charge par BetterUntis.</string>
+    <string name="feature_settings_logindatainput_dialog_qrcodeinvalid_text">Le format du code QR scanné n\'est pas valide ou n\'est pas pris en charge par MEGA Untis.</string>
     <string name="feature_settings_logindatainput_profilename">Nom du profil (facultatif)</string>
     <string name="feature_settings_delete_bookmark_dialog_message">Souhaitez-vous supprimer ce favori \?</string>
     <string name="feature_settings_preference_info_privacy_policy">Politique de confidentialité</string>
@@ -329,10 +329,10 @@
     <string name="feature_settings_preference_info_privacy_desc">Les contributeurs sont chargés à partir de GitHub. Lisez la politique de confidentialité de GitHub pour plus d\'informations.</string>
     <string name="feature_settings_preferences_theme_color">Couleur du thème</string>
     <string name="feature_settings_roomfinder_error">Erreur de chargement des données.</string>
-    <string name="feature_settings_settings_recommend_message">Si vous appréciez BetterUntis, passez le mot et parlez-en à vos amis !</string>
+    <string name="feature_settings_settings_recommend_message">Si vous appréciez MEGA Untis, passez le mot et parlez-en à vos amis !</string>
     <string name="feature_settings_settings_recommend_share">Partager</string>
-    <string name="feature_settings_settings_recommend_text">Essayez BetterUntis - Une meilleure alternative à Untis Mobile ! Télécharger à %1$s</string>
-    <string name="feature_settings_settings_dialog_url_open_text">BetterUntis n\'a pas trouvé d\'application capable de gérer l\'ouverture des liens.
+    <string name="feature_settings_settings_recommend_text">Essayez MEGA Untis - Une meilleure alternative à Untis Mobile ! Télécharger à %1$s</string>
+    <string name="feature_settings_settings_dialog_url_open_text">MEGA Untis n\'a pas trouvé d\'application capable de gérer l\'ouverture des liens.
 \nVeuillez vous assurer qu\'un navigateur web est installé ou ouvrez le lien sur un autre appareil :</string>
     <string name="feature_settings_reload">Rechargement</string>
     <string name="feature_settings_widget_disclaimer_title">Fonctionnalité bêta</string>
@@ -340,14 +340,14 @@
     <string name="feature_settings_login_demo">Essayez-le !</string>
     <string name="feature_settings_lesson_online">Se déroulant en ligne</string>
     <string name="feature_settings_open_link">Ouvrir le lien</string>
-    <string name="feature_settings_preference_dialog_permission_alarms_text">Cette fonction nécessite des autorisations supplémentaires. Veuillez autoriser BetterUntis à programmer des alarmes exactes.</string>
+    <string name="feature_settings_preference_dialog_permission_alarms_text">Cette fonction nécessite des autorisations supplémentaires. Veuillez autoriser MEGA Untis à programmer des alarmes exactes.</string>
     <string name="feature_settings_preference_reports_info_desc">Ces paramètres permettent d\'améliorer l\'application.
 \nAucune information personnelle n\'est jamais collectée.
 \nLes modifications nécessitent un redémarrage de l\'application pour être prises en compte.</string>
     <string name="feature_settings_preference_reports_breadcrumbs">Envoyer les erreurs détaillées</string>
     <string name="feature_settings_preference_reports_breadcrumbs_desc">Inclure des informations supplémentaires sur ce qui s\'est passé avant qu\'une erreur ne se produise.</string>
     <string name="feature_settings_main_dialog_reports_info_2">Vous pouvez toujours modifier ces valeurs ultérieurement dans les paramètres de l\'application.</string>
-    <string name="feature_settings_main_dialog_reports_info_1">BetterUntis utilise Sentry pour collecter des informations sur les pannes et autres erreurs.</string>
+    <string name="feature_settings_main_dialog_reports_info_1">MEGA Untis utilise Sentry pour collecter des informations sur les pannes et autres erreurs.</string>
     <string name="feature_settings_main_dialog_reports_save">Sauver</string>
     <string name="feature_settings_infocenter_absences_list_seven_days">Afficher les 7 derniers jours</string>
     <string name="feature_settings_infocenter_absences_list_fourteen_days">Afficher les 14 derniers jours</string>

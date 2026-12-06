@@ -105,11 +105,11 @@
     <string name="feature_infocenter_login_search_by_school_name_or_address">Okul adı veya adres ile arama yap</string>
     <string name="feature_infocenter_login_no_results">Sonuç yok</string>
     <string name="feature_infocenter_login_please_log_in">Giriş yapmak için aşağıdaki seçeneklerden birini seçiniz:</string>
-    <string name="feature_infocenter_login_welcome">BetterUntis\'e Hoşgeldiniz!</string>
+    <string name="feature_infocenter_login_welcome">MEGA Untis\'e Hoşgeldiniz!</string>
     <string name="feature_infocenter_login_scan_code">QR kodu okut</string>
     <string name="feature_infocenter_time_diff_just_now">henüz</string>
     <string name="feature_infocenter_main_press_back_double">Çıkmak için iki defa GERİ\'ye basın</string>
-    <string name="feature_infocenter_main_drawer_image_logo">BetterUntis Logosu</string>
+    <string name="feature_infocenter_main_drawer_image_logo">MEGA Untis Logosu</string>
     <string name="feature_infocenter_main_drawer_close">Navigasyon sekmesini kapat</string>
     <string name="feature_infocenter_main_drawer_open">Navigasyon sekmesini aç</string>
     <string name="feature_infocenter_main_go_to_settings">Ayarlara git</string>
@@ -285,7 +285,7 @@
     <string name="feature_infocenter_lesson_info">Bilgi</string>
     <string name="feature_infocenter_lessontopic_edit">Ders konusunu güncelle</string>
     <string name="feature_infocenter_errors_button_dismiss">Tümünü reddet</string>
-    <string name="feature_infocenter_errors_crash_title">BetterUntis çökmüş gibi görünüyor.</string>
+    <string name="feature_infocenter_errors_crash_title">MEGA Untis çökmüş gibi görünüyor.</string>
     <string name="feature_infocenter_absence_excused">Mazeretli</string>
     <string name="feature_infocenter_absence_unexcused">Mazeretsiz</string>
     <string name="feature_infocenter_delete_bookmark_dialog_message">Bu yer imini silmek ister misiniz?</string>
@@ -314,7 +314,7 @@
     <string name="feature_infocenter_preference_info_privacy_policy">Gizlilik Politikası</string>
     <string name="feature_infocenter_preference_info_privacy">Harici İçerik</string>
     <string name="feature_infocenter_preference_notifications_first_lesson_time_unit">ilk dersten en az önce</string>
-    <string name="feature_infocenter_logindatainput_dialog_qrcodeinvalid_text">Taranan QR kodu ya geçersiz bir biçime sahip ya da BetterUntis tarafından desteklenmiyor.</string>
+    <string name="feature_infocenter_logindatainput_dialog_qrcodeinvalid_text">Taranan QR kodu ya geçersiz bir biçime sahip ya da MEGA Untis tarafından desteklenmiyor.</string>
     <string name="feature_infocenter_preference_automute_minimum_break_length">Minimum mola uzunluğu</string>
     <string name="feature_infocenter_exit">Çıkış</string>
     <string name="feature_infocenter_absences_filter_only_unexcused">Sadece mazeretsiz olanları göster</string>
@@ -331,12 +331,12 @@
     <string name="feature_infocenter_preferences_theme_color">Tema rengi</string>
     <string name="feature_infocenter_preferences_theme_color_system">Sistem tema rengi</string>
     <string name="feature_infocenter_settings_recommend_hide">Bir daha gösterme</string>
-    <string name="feature_infocenter_settings_recommend_message">BetterUntis\'ten keyif alıyorsanız, arkadaşlarınıza da anlatın!</string>
+    <string name="feature_infocenter_settings_recommend_message">MEGA Untis\'ten keyif alıyorsanız, arkadaşlarınıza da anlatın!</string>
     <string name="feature_infocenter_settings_recommend_share">Paylaş</string>
-    <string name="feature_infocenter_settings_recommend_title">BetterUntis’i öner</string>
+    <string name="feature_infocenter_settings_recommend_title">MEGA Untis’i öner</string>
     <string name="feature_infocenter_settings_dialog_url_open_title">Uyumlu uygulama bulunamadı</string>
     <string name="feature_infocenter_roomfinder_error">Veri yüklenirken hata oluştu.</string>
-    <string name="feature_infocenter_settings_recommend_text">BetterUntis\'i deneyin - Untis Mobile\'a daha iyi bir alternatif! %1$s adresinden indirin</string>
+    <string name="feature_infocenter_settings_recommend_text">MEGA Untis\'i deneyin - Untis Mobile\'a daha iyi bir alternatif! %1$s adresinden indirin</string>
     <string name="feature_infocenter_preference_notifications_multiple_desc">Bildirimler bir saatten çok süren derslerin aralarında gösterilecek</string>
     <string name="feature_infocenter_preference_timetable_colors_reset_desc">Bu eylem neticesinde etkin temas rengiyle eşlenirler.</string>
     <string name="feature_infocenter_preference_week_custom_range">Özel hafta aralığı</string>

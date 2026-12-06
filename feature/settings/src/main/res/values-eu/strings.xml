@@ -39,11 +39,11 @@
     <string name="feature_settings_logindatainput_adding_user_unknown_error">Errore ezezagun bat gertatu da erabiltzailea gehitzean.</string>
     <string name="feature_settings_login_no_results">Emaitzarik ez</string>
     <string name="feature_settings_login_please_log_in">Hautatu aukera hauetako bat saioa hasteko:</string>
-    <string name="feature_settings_login_welcome">Ongi etorri BetterUntisera!</string>
+    <string name="feature_settings_login_welcome">Ongi etorri MEGA Untisera!</string>
     <string name="feature_settings_login_scan_code">Eskaneatu QR kodea</string>
     <string name="feature_settings_time_diff_just_now">oraintxe</string>
     <string name="feature_settings_main_press_back_double">Sakatu birritan ATZERA irteteko</string>
-    <string name="feature_settings_main_drawer_image_logo">BetterUntis logotipoa</string>
+    <string name="feature_settings_main_drawer_image_logo">MEGA Untis logotipoa</string>
     <string name="feature_settings_main_drawer_close">Itxi nabigazio-tiradera</string>
     <string name="feature_settings_main_drawer_open">Ireki nabigazio-tiradera</string>
     <string name="feature_settings_main_go_to_settings">Joan ezarpenetara</string>
@@ -124,7 +124,7 @@
     <string name="feature_settings_loading">Kargatzen</string>
     <string name="feature_settings_errors_report">Mesedez, lagundu aplikazioa konpontzen beheko akatsen berri emanez:</string>
     <string name="feature_settings_errors_crash_message">Barkatu eragozpenak.</string>
-    <string name="feature_settings_errors_crash_title">Badirudi BetterUntisek huts egin duela.</string>
+    <string name="feature_settings_errors_crash_title">Badirudi MEGA Untisek huts egin duela.</string>
     <string name="feature_settings_homeworks_due_time">noiz arte: %1$s</string>
     <string name="feature_settings_notifications_text_message_separator">"/ "</string>
     <string name="feature_settings_notifications_text_message_classes">Klasea: %1$s</string>

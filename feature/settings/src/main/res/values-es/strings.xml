@@ -26,7 +26,7 @@
     <string name="feature_settings_activity_title_settings">Configuración</string>
     <string name="feature_settings_errormessagedictionary_no_right">Sin derecho a horario</string>
     <string name="feature_settings_login_scan_code">Escanear código QR</string>
-    <string name="feature_settings_login_welcome">¡Bienvenido a BetterUntis!</string>
+    <string name="feature_settings_login_welcome">¡Bienvenido a MEGA Untis!</string>
     <string name="feature_settings_login_please_log_in">Elija una de las siguientes opciones para iniciar sesión:</string>
     <string name="feature_settings_logindatainput_adding_user_unknown_error">Se ha producido un error desconocido al añadir el usuario.</string>
     <string name="feature_settings_logindatainput_anonymous_login">Inicio de sesión anónimo</string>
@@ -55,7 +55,7 @@
     <string name="feature_settings_elementpicker_hint_search_rooms">Buscar aulas…</string>
     <string name="feature_settings_elementpicker_hint_search">Buscar…</string>
     <string name="feature_settings_elementpicker_hint_search_teachers">Buscar profesores…</string>
-    <string name="feature_settings_errors_crash_title">Parece que BetterUntis falló.</string>
+    <string name="feature_settings_errors_crash_title">Parece que MEGA Untis falló.</string>
     <string name="feature_settings_homeworks_due_time">vencimiento %1$s</string>
     <string name="feature_settings_errors_crash_message">Lo siento.</string>
     <string name="feature_settings_errors_button_dismiss">Descartar todo</string>
@@ -88,7 +88,7 @@
     <string name="feature_settings_homeworks_due_time_format">dd MM yyyy</string>
     <string name="feature_settings_logindatainput_dialog_qrcodeinvalid_title">Código QR incorrecto</string>
     <string name="feature_settings_logindatainput_error_field_empty">¡Este campo no puede estar vacío!</string>
-    <string name="feature_settings_logindatainput_dialog_qrcodeinvalid_text">El código QR escaneado tiene un formato no válido o no es compatible con BetterUntis.</string>
+    <string name="feature_settings_logindatainput_dialog_qrcodeinvalid_text">El código QR escaneado tiene un formato no válido o no es compatible con MEGA Untis.</string>
     <string name="feature_settings_infocenter_absences_filter_only_unexcused">Mostrar sólo las no justificadas</string>
     <string name="feature_settings_infocenter_absences_filter_sort">Ordenar</string>
     <string name="feature_settings_infocenter_absences_filter_newest_first">Primero el más nuevo</string>
@@ -258,7 +258,7 @@
     <string name="feature_settings_preferences_default_color">Color predeterminado</string>
     <string name="feature_settings_preference_background_cancelled">Lecciones canceladas</string>
     <string name="feature_settings_main_drawer_open">Abrir cajón de navegación</string>
-    <string name="feature_settings_main_drawer_image_logo">Logo de BetterUntis</string>
+    <string name="feature_settings_main_drawer_image_logo">Logo de MEGA Untis</string>
     <string name="feature_settings_preference_category_notifications_visible_fields">Campos visibles</string>
     <string name="feature_settings_preference_category_styling_backgrounds">Colores de elementos</string>
     <string name="feature_settings_preference_category_styling_colors">Colores</string>

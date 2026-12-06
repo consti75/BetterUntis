@@ -30,7 +30,7 @@
     <string name="feature_infocenter_main_go_to_settings">Przejdź do ustawień</string>
     <string name="feature_infocenter_time_diff_just_now">właśnie teraz</string>
     <string name="feature_infocenter_login_scan_code">Skanuj QR kod</string>
-    <string name="feature_infocenter_login_welcome">Witamy w BetterUntis!</string>
+    <string name="feature_infocenter_login_welcome">Witamy w MEGA Untis!</string>
     <string name="feature_infocenter_login_please_log_in">Wybierz jedną z następujących opcji, aby się zalogować:</string>
     <string name="feature_infocenter_login_no_results">Brak wyników</string>
     <string name="feature_infocenter_login_search_by_school_name_or_address">Szukaj poprzez nazwę szkoły lub adres</string>
@@ -81,7 +81,7 @@
     <string name="feature_infocenter_errormessagedictionary_too_many_results">Zbyt wiele wyników</string>
     <string name="feature_infocenter_errors_button_dismiss">Odrzuć wszystkie</string>
     <string name="feature_infocenter_errors_button_report">Zgłoś wszystkie</string>
-    <string name="feature_infocenter_errors_crash_title">Wygląda na to, że BetterUntis się zawiesił.</string>
+    <string name="feature_infocenter_errors_crash_title">Wygląda na to, że MEGA Untis się zawiesił.</string>
     <string name="feature_infocenter_errors_report">Pomóż naprawić aplikację, zgłaszając poniższe błędy:</string>
     <string name="feature_infocenter_errors_crash_message">Przepraszamy za to.</string>
     <string name="feature_infocenter_errormessagedictionary_generic">Nieznany błąd</string>

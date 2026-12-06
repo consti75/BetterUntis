@@ -67,25 +67,39 @@ object TimetableProjection {
 			if (holidays.any { sourceDate in it }) return@mapNotNull null
 			sources[weeks].orEmpty().filter { it.startDateTime.date == sourceDate }.takeIf { it.isNotEmpty() }
 		}
-		val primary = candidates.firstOrNull() ?: return emptyList()
+		// Vorlage: bevorzugt ein Tag ganz ohne Änderungen (sonst der erste vorhandene)
+		val primary = candidates.firstOrNull { day -> day.none { it.isChanged() } }
+			?: candidates.firstOrNull()
+			?: return emptyList()
 
-		return primary
-			.mapNotNull { period ->
-				// Für jede Stunde möglichst eine unveränderte Version aus einer anderen Woche nehmen
-				val regular = candidates.asSequence().flatten().firstOrNull { other ->
-					other.startDateTime.time == period.startDateTime.time &&
-						other.originalSubjectName() == period.originalSubjectName() &&
-						other.states.none { it in CHANGE_STATES }
-				}
-				when {
-					regular != null -> regular.toProjection(date)
-					// Zusatzstunden ohne reguläres Gegenstück gehören nicht zum normalen Plan
-					period.isAdditionalOnly() -> null
-					else -> period.toProjection(date)
-				}
+		val result = mutableListOf<Period>()
+		primary.sortedBy { it.startDateTime }.forEach { period ->
+			// Für jede Stunde möglichst eine unveränderte Version aus einer anderen Woche nehmen.
+			// Verglichen wird über Zeitüberschneidung, weil geänderte Doppelstunden oft in
+			// zwei Einzelstunden aufgeteilt sind.
+			val regular = candidates.asSequence().flatten().firstOrNull { other ->
+				!other.isChanged() &&
+					other.originalSubjectName() == period.originalSubjectName() &&
+					other.overlapsTimeOfDay(period)
 			}
-			.distinctBy { it.startDateTime to it.originalSubjectName() }
+			val projected = when {
+				regular != null -> regular.toProjection(date)
+				// Zusatzstunden ohne reguläres Gegenstück gehören nicht zum normalen Plan
+				period.isAdditionalOnly() -> null
+				else -> period.toProjection(date)
+			} ?: return@forEach
+
+			// Keine doppelten Stunden: gleiche Fach-Stunde, die sich zeitlich überschneidet, nur einmal
+			if (result.none { it.originalSubjectName() == projected.originalSubjectName() && it.overlapsTimeOfDay(projected) })
+				result += projected
+		}
+		return result
 	}
+
+	private fun Period.isChanged() = states.any { it in CHANGE_STATES }
+
+	private fun Period.overlapsTimeOfDay(other: Period) =
+		startDateTime.time < other.endDateTime.time && other.startDateTime.time < endDateTime.time
 
 	private val CHANGE_STATES = setOf(
 		PeriodState.IRREGULAR, PeriodState.CANCELLED, PeriodState.EXAM, PeriodState.TEACHER_ABSENT, PeriodState.PROJECTED

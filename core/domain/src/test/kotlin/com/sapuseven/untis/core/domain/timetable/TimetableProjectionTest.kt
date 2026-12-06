@@ -70,6 +70,29 @@ class TimetableProjectionTest {
 		assertEquals(listOf(LocalDate(2026, 12, 16)), result.map { it.startDateTime.date })
 	}
 
+	/** Fehler aus dem Video: geteilte Deutsch-Doppelstunde (Vertretung + Ausfall) wurde doppelt übernommen */
+	@Test
+	fun splitDoubleLesson_isNotDuplicated() {
+		fun pp(date: LocalDate, from: LocalTime, to: LocalTime, subject: String, teacher: String, states: List<PeriodState> = emptyList(), extra: List<Element> = emptyList()) =
+			p(date, 8, subject, teacher, states, extra).copy(startDateTime = LocalDateTime(date, from), endDateTime = LocalDateTime(date, to))
+		val dec7 = LocalDate(2026, 12, 7)
+		val nov30 = LocalDate(2026, 11, 30)
+		val sources = mapOf(
+			2 to listOf(
+				pp(dec7, LocalTime(9, 50), LocalTime(10, 35), "D", "SHÄH", listOf(PeriodState.IRREGULAR), listOf(el(ElementType.TEACHER, "POSA", replaced = true))),
+				pp(dec7, LocalTime(10, 35), LocalTime(11, 20), "S", "RAU", listOf(PeriodState.IRREGULAR)),
+				pp(dec7, LocalTime(10, 35), LocalTime(11, 20), "D", "POSA", listOf(PeriodState.CANCELLED)),
+			),
+			3 to listOf(pp(nov30, LocalTime(9, 50), LocalTime(11, 20), "D", "POSA")),
+		)
+		val target = LocalDate(2026, 12, 21)
+		val result = TimetableProjection.project(target, LocalDate(2026, 12, 25), emptyList(), sources, emptyList(), today)
+		assertEquals(1, result.size)
+		assertEquals(LocalTime(9, 50), result[0].startDateTime.time)
+		assertEquals(LocalTime(11, 20), result[0].endDateTime.time)
+		assertEquals(listOf("POSA"), result[0].teachers.map { it.shortName })
+	}
+
 	@Test
 	fun hessenHolidays() {
 		assertEquals(LocalDate(2027, 3, 28), HessenHolidays.easterSunday(2027))

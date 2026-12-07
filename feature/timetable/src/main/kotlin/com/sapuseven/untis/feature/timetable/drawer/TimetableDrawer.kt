@@ -1,5 +1,14 @@
 package com.sapuseven.untis.feature.timetable.drawer
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.draw.rotate
+import com.sapuseven.untis.core.domain.navigation.FeatureRouteGroup
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Spacer
@@ -182,23 +191,51 @@ fun TimetableDrawer(
 					modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
 				)
 
+				val onNavigationClick: (NavItemNavigation) -> Unit = { item ->
+					scope.launch { drawerState.close() }
+					onNavigate(item.route)
+				}
+
+				// Prüfungen, Hausaufgaben, Fehlzeiten, Nachrichten – gleich unter den Favoriten
 				DrawerDivider()
+				navRoutes.filter { it.group == FeatureRouteGroup.MAIN }.forEach { item ->
+					NavigationDrawerItem(
+						icon = { Icon(item.icon, contentDescription = null) },
+						label = { Text(item.label) },
+						selected = false,
+						onClick = { onNavigationClick(item) },
+						modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+					)
+				}
 
-				DrawerText(stringResource(id = R.string.feature_timetable_navigation_timetables))
-
-				DrawerItems(
-					navigationItems = navRoutes,
-					disableTypeSelection = displayedElement == null || isBookmarkSelected,
+				// Klassen, Lehrer, Räume und Freie Räume in einem aufklappbaren Punkt
+				DrawerDivider()
+				SchoolSection(
+					extraItems = navRoutes.filter { it.group == FeatureRouteGroup.SCHOOL },
+					disableTypeSelection = displayedElement == null || isBookmarkSelected || personalTimetableSelected,
 					displayedElement = displayedElement,
 					onElementTypeClick = {
 						scope.launch { drawerState.close() }
 						showElementPicker = it
 					},
-					onNavigationClick = { item ->
-						scope.launch { drawerState.close() }
-						onNavigate(item.route)
-					}
+					onNavigationClick = onNavigationClick
 				)
+
+				// Einstellungen ganz unten
+				val bottom = navRoutes.filter { it.group == FeatureRouteGroup.BOTTOM }
+				if (bottom.isNotEmpty()) {
+					DrawerDivider()
+					bottom.forEach { item ->
+						NavigationDrawerItem(
+							icon = { Icon(item.icon, contentDescription = null) },
+							label = { Text(item.label) },
+							selected = false,
+							onClick = { onNavigationClick(item) },
+							modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+						)
+					}
+				}
+				Spacer(modifier = Modifier.height(16.dp))
 			}
 		},
 		content = content
@@ -259,9 +296,13 @@ fun TimetableDrawer(
 	}
 }
 
+/**
+ * Aufklappbarer Punkt „Klassen, Lehrer & Räume“ (MEGA Untis): darin die Stundenpläne der Schule
+ * und die Suche nach freien Räumen. Klappt von selbst auf, wenn gerade so ein Stundenplan offen ist.
+ */
 @Composable
-fun DrawerItems(
-	navigationItems: List<NavItemNavigation> = emptyList(),
+fun SchoolSection(
+	extraItems: List<NavItemNavigation> = emptyList(),
 	disableTypeSelection: Boolean = false,
 	displayedElement: Element? = null,
 	onElementTypeClick: (ElementType) -> Unit,
@@ -284,38 +325,50 @@ fun DrawerItems(
 			elementType = ElementType.ROOM
 		),
 	)
+	val showingSchoolTimetable = !disableTypeSelection && navItemsElementTypes.any { it.elementType == displayedElement?.type }
+	var expanded by rememberSaveable { mutableStateOf(showingSchoolTimetable) }
+	val rotation by animateFloatAsState(if (expanded) 180f else 0f, label = "schoolArrow")
 
-		/*NavItemNavigation(
-			icon = painterResource(id = R.drawable.all_infocenter),
-			label = stringResource(id = R.string.activity_title_info_center),
-			route = AppRoutes.InfoCenter
-		),
-		NavItemNavigation(
-			icon = painterResource(id = R.drawable.all_search_rooms),
-			label = stringResource(id = R.string.activity_title_free_rooms),
-			route = AppRoutes.RoomFinder
-		),*/
+	NavigationDrawerItem(
+		icon = { Icon(painterResource(R.drawable.feature_timetable_school), contentDescription = null) },
+		label = { Text(stringResource(R.string.feature_timetable_mega_school_section)) },
+		badge = {
+			Icon(
+				painterResource(R.drawable.feature_timetable_expand),
+				contentDescription = null,
+				modifier = Modifier.rotate(rotation)
+			)
+		},
+		selected = !expanded && showingSchoolTimetable,
+		onClick = { expanded = !expanded },
+		modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+	)
 
-	navItemsElementTypes.forEach { item ->
-		NavigationDrawerItem(
-			icon = { Icon(item.icon, contentDescription = null) },
-			label = { Text(item.label) },
-			selected = !disableTypeSelection && item.elementType == displayedElement?.type,
-			onClick = { onElementTypeClick(item.elementType) },
-			modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
-		)
-	}
-
-	DrawerDivider()
-
-	navigationItems.forEach { item ->
-		NavigationDrawerItem(
-			icon = { Icon(item.icon, contentDescription = null) },
-			label = { Text(item.label) },
-			selected = false,
-			onClick = { onNavigationClick(item) },
-			modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
-		)
+	AnimatedVisibility(
+		visible = expanded,
+		enter = expandVertically() + fadeIn(),
+		exit = shrinkVertically() + fadeOut()
+	) {
+		Column(Modifier.padding(start = 16.dp)) {
+			navItemsElementTypes.forEach { item ->
+				NavigationDrawerItem(
+					icon = { Icon(item.icon, contentDescription = null) },
+					label = { Text(item.label) },
+					selected = !disableTypeSelection && item.elementType == displayedElement?.type,
+					onClick = { onElementTypeClick(item.elementType) },
+					modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+				)
+			}
+			extraItems.forEach { item ->
+				NavigationDrawerItem(
+					icon = { Icon(item.icon, contentDescription = null) },
+					label = { Text(item.label) },
+					selected = false,
+					onClick = { onNavigationClick(item) },
+					modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+				)
+			}
+		}
 	}
 }
 
@@ -372,5 +425,6 @@ data class NavItemTimetable(
 data class NavItemNavigation(
 	override val icon: Painter,
 	override val label: String,
-	val route: Any
+	val route: Any,
+	val group: FeatureRouteGroup = FeatureRouteGroup.MAIN,
 ) : NavItem(icon, label)

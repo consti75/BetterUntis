@@ -46,5 +46,6 @@ fun NavGraphBuilder.roomFinderScreen(
 fun FeatureRoute.roomFinderRoute(): FeatureRouteItem = FeatureRouteItem(
 	R.drawable.feature_roomfinder_nav_icon,
 	R.string.feature_roomfinder_title,
-	RoomFinderRoute
+	RoomFinderRoute,
+	com.sapuseven.untis.core.domain.navigation.FeatureRouteGroup.SCHOOL
 )

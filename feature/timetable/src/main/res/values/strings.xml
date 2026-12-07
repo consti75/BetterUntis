@@ -452,4 +452,5 @@
 	<string name="feature_timetable_mega_homework_mark_open">Mark as not done</string>
 	<string name="feature_timetable_mega_now">NOW</string>
 	<string name="feature_timetable_mega_next">NEXT</string>
+	<string name="feature_timetable_mega_school_section">Classes, teachers &amp; rooms</string>
 </resources>

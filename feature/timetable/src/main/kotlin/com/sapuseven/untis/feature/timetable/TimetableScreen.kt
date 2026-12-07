@@ -74,7 +74,8 @@ internal fun TimetableScreen(
 				NavItemNavigation(
 					painterResource(it.icon),
 					stringResource(it.label),
-					it.route
+					it.route,
+					it.group
 				)
 			},
 		onNavigate = onNavigate,

@@ -429,4 +429,5 @@
 	<string name="feature_timetable_mega_homework_mark_open">Als nicht erledigt markieren</string>
 	<string name="feature_timetable_mega_now">JETZT</string>
 	<string name="feature_timetable_mega_next">NÄCHSTE</string>
+	<string name="feature_timetable_mega_school_section">Klassen, Lehrer &amp; Räume</string>
 </resources>

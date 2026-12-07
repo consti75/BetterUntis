@@ -152,5 +152,6 @@ fun NavGraphBuilder.settingsScreen(
 fun FeatureRoute.settingsRoute(): FeatureRouteItem = FeatureRouteItem(
 	R.drawable.feature_settings_nav_icon,
 	R.string.feature_settings_activity_title_settings,
-	SettingsRoute
+	SettingsRoute,
+	com.sapuseven.untis.core.domain.navigation.FeatureRouteGroup.BOTTOM
 )

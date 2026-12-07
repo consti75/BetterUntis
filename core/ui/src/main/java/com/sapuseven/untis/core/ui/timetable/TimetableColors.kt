@@ -25,7 +25,12 @@ data class TimetableColors(
 	val subjectColors: Map<String, Int>,
 	/** Farbe für Vorschau-Stunden; `null` = aufgehellte Farbe der normalen Stunde */
 	val projected: Int? = null,
+	/** Eigene Bilder der Fächer: Fach-Kürzel -> Dateipfad */
+	val subjectImages: Map<String, String> = emptyMap(),
 ) {
+	/** Bild des Fachs [subject] (Kürzel) oder `null`, wenn keins gewählt wurde */
+	fun subjectImageFor(subject: String?): String? = subject?.let { subjectImages[it] }
+
 	/**
 	 * Farbe einer normalen Stunde des Fachs [subject] (Kürzel).
 	 * `null` bedeutet: Designfarbe der App verwenden.
@@ -52,6 +57,7 @@ data class TimetableColors(
 				strikeCancelled = s.timetableStrikeCancelled,
 				subjectColors = s.subjectColorsMap,
 				projected = if (s.hasBackgroundProjected()) s.backgroundProjected else null,
+				subjectImages = s.subjectImagesMap,
 			)
 		}
 	}

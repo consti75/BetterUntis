@@ -112,6 +112,9 @@ message UserSettings {
 
   // MEGA Untis: Fächer im Stundenplan ausgeschrieben ("Mathematik" statt "M")
   bool timetableLongSubjectNames = 70;
+
+  // MEGA Untis: eigenes Bild statt Farbe je Fach (Kürzel -> absoluter Dateipfad im App-Speicher)
+  map<string, string> subjectImages = 71;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

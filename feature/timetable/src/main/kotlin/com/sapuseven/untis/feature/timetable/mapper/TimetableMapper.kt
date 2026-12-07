@@ -87,6 +87,26 @@ class TimetableMapper @Inject constructor(
 			?: EventStyle.ThemePrimary
 	}
 
+	/**
+	 * Eigenes Fach-Bild für diese Stunde (MEGA Untis). Nur bei normalen Stunden und Vorschau-Stunden –
+	 * Ausfall, Prüfung, Lehrkraft fehlt und Änderungen behalten ihre Statusfarbe.
+	 */
+	fun subjectImageFor(period: Period, colors: TimetableColors): String? {
+		if (colors.subjectImages.isEmpty()) return null
+		if (period.isCancelled() || period.isExam() || period.isTeacherAbsent() || period.isIrregular()) return null
+		return colors.subjectImageFor(period.mainSubjectShortName())
+	}
+
+	/** Stil für Stunden mit Bild: weiße Schrift mit Schatten, dunkle Grundfarbe solange das Bild lädt */
+	fun imageEventStyle(period: Period): EventStyle = EventStyle.Custom(
+		Color(0xFF37474F),
+		TextStyle(
+			color = Color.White,
+			shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.85f), androidx.compose.ui.geometry.Offset(0f, 1f), 6f),
+			fontStyle = if (period.isProjected()) androidx.compose.ui.text.font.FontStyle.Italic else null,
+		)
+	)
+
 	private fun Period.mainSubjectShortName(): String? =
 		(subjects.firstOrNull { !it.replaced } ?: subjects.firstOrNull())?.shortName
 

@@ -11,5 +11,6 @@ dependencies {
 	implementation(projects.core.domain)
 	implementation(libs.androidx.compose.animation)
 	implementation(libs.androidx.animation)
+	implementation(libs.coil)
 	lintChecks(projects.core.lint)
 }

@@ -40,6 +40,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -754,115 +755,121 @@ fun <T> WeekView(
 				}
 			}
 
-			HorizontalPager(state = pagerState) { index ->
-				val pageOffset = index - startPage
-				val visibleStartDate =
-					weekLogicService.currentWeekStartDate().plusWeeks(pageOffset.toLong()) // 1 = Monday, 7 = Sunday
+			// MEGA Untis: aktuelle und nächste Stunde hervorheben
+			val lessonHighlights = remember(events, currentTime) {
+				computeLessonHighlights(events.values.flatten(), currentTime)
+			}
+			CompositionLocalProvider(LocalLessonHighlights provides lessonHighlights) {
+				HorizontalPager(state = pagerState) { index ->
+					val pageOffset = index - startPage
+					val visibleStartDate =
+						weekLogicService.currentWeekStartDate().plusWeeks(pageOffset.toLong()) // 1 = Monday, 7 = Sunday
 
-				Column {
-					WeekViewHeader(
-						startDate = visibleStartDate,
-						currentDate = currentTime.toJavaLocalDateTime().toLocalDate(),
-						numDays = numDays,
-						modifier = Modifier
-							.onGloballyPositioned { headerHeight = it.size.height }
-					)
-
-					if (hourList.isNotEmpty()) {
-						var isRefreshing by remember { mutableStateOf(false) }
-						val pullRefreshState =
-							rememberWeekViewPullToRefreshState()
-						val onRefresh: () -> Unit = {
-							isRefreshing = true
-							scope.launch {
-								onReload(pageOffset)
-								pullRefreshState.snapTo(0f)
-								isRefreshing = false
-							}
-						}
-
-						val holidayEvents = remember(holidays, visibleStartDate) {
-							holidays.filter { holiday ->
-								!visibleStartDate.isAfter(holiday.end.toJavaLocalDate()) && visibleStartDate.plusDays(
-									numDays.toLong()
-								)
-									.isAfter(holiday.start.toJavaLocalDate())
-							}
-								// Pro Tag nur ein Eintrag (längster Zeitraum gewinnt, z. B. Ferien vor einzelnem Feiertag)
-								.sortedByDescending { it.end.toEpochDays() - it.start.toEpochDays() }
-								.flatMap { holiday -> (holiday.start..holiday.end).map { date -> date to holiday } }
-								.distinctBy { (date, _) -> date }
-								.map { (date, it) ->
-									WeekViewEvent<T>(
-										id = HOLIDAY_ID_BASE + date.toEpochDays(), // eindeutig, damit sich Übergänge nicht vermischen
-										title = it.title,
-										eventStyle = it.colorScheme,
-										start = date.atTime(startTime),
-										end = date.atTime(endTime),
-										holidayTheme = if (it.decorated) HolidayTheme.forName(it.title.toString()) else null
-									)
-								}
-						}
-
-						Column(
+					Column {
+						WeekViewHeader(
+							startDate = visibleStartDate,
+							currentDate = currentTime.toJavaLocalDateTime().toLocalDate(),
+							numDays = numDays,
 							modifier = Modifier
-								.background(MaterialTheme.colorScheme.surfaceContainerLowest)
-								.pullToRefresh(
+								.onGloballyPositioned { headerHeight = it.size.height }
+						)
+
+						if (hourList.isNotEmpty()) {
+							var isRefreshing by remember { mutableStateOf(false) }
+							val pullRefreshState =
+								rememberWeekViewPullToRefreshState()
+							val onRefresh: () -> Unit = {
+								isRefreshing = true
+								scope.launch {
+									onReload(pageOffset)
+									pullRefreshState.snapTo(0f)
+									isRefreshing = false
+								}
+							}
+
+							val holidayEvents = remember(holidays, visibleStartDate) {
+								holidays.filter { holiday ->
+									!visibleStartDate.isAfter(holiday.end.toJavaLocalDate()) && visibleStartDate.plusDays(
+										numDays.toLong()
+									)
+										.isAfter(holiday.start.toJavaLocalDate())
+								}
+									// Pro Tag nur ein Eintrag (längster Zeitraum gewinnt, z. B. Ferien vor einzelnem Feiertag)
+									.sortedByDescending { it.end.toEpochDays() - it.start.toEpochDays() }
+									.flatMap { holiday -> (holiday.start..holiday.end).map { date -> date to holiday } }
+									.distinctBy { (date, _) -> date }
+									.map { (date, it) ->
+										WeekViewEvent<T>(
+											id = HOLIDAY_ID_BASE + date.toEpochDays(), // eindeutig, damit sich Übergänge nicht vermischen
+											title = it.title,
+											eventStyle = it.colorScheme,
+											start = date.atTime(startTime),
+											end = date.atTime(endTime),
+											holidayTheme = if (it.decorated) HolidayTheme.forName(it.title.toString()) else null
+										)
+									}
+							}
+
+							Column(
+								modifier = Modifier
+									.background(MaterialTheme.colorScheme.surfaceContainerLowest)
+									.pullToRefresh(
+										state = pullRefreshState,
+										enabled = verticalScrollState.value == 0, // Prevent refreshing when flinging to top
+										isRefreshing = isRefreshing,
+										onRefresh = onRefresh
+									)
+							) {
+								WeekViewPullRefreshIndicator(
+									refreshing = loading ?: isRefreshing,
 									state = pullRefreshState,
-									enabled = verticalScrollState.value == 0, // Prevent refreshing when flinging to top
-									isRefreshing = isRefreshing,
-									onRefresh = onRefresh
+									modifier = Modifier
+										.fillMaxWidth()
 								)
-						) {
-							WeekViewPullRefreshIndicator(
-								refreshing = loading ?: isRefreshing,
-								state = pullRefreshState,
-								modifier = Modifier
-									.fillMaxWidth()
-							)
 
-							WeekViewContent(
-								// Potential improvement: Map the event list by individual days to reduce the number of events passed to be rendered
-								events = events.getOrDefault(pageOffset, emptyList()) + holidayEvents,
-								eventContent = { sharedTransitionScope.eventContent(it) },
-								currentTime = currentTime,
-								startDate = visibleStartDate,
-								numDays = numDays,
-								startTime = startTimeWithOffset,
-								endTime = endTimeWithOffset,
-								endTimeOffset = endTimeOffset,
-								hourHeight = scaledHourHeight,
-								hourList = hourList,
-								dividerWidth = dividerWidth,
-								indicatorColor = colorScheme.indicatorColor,
-								pastBackgroundColor = colorScheme.pastBackgroundColor,
-								futureBackgroundColor = colorScheme.futureBackgroundColor,
-								sharedTransitionScope = sharedTransitionScope,
-								modifier = Modifier
-									.fillMaxHeight()
-									.onGloballyPositioned { contentHeight = it.size.height }
-									.conditional(enableZoomGesture) {
-										pointerInput(Unit) {
-											detectZoomGesture { centroid, zoom ->
-												val oldScale = scale
-												// Constrain min/max zoom
-												scale = (scale * zoom).coerceIn(0.75f..2f)
+								WeekViewContent(
+									// Potential improvement: Map the event list by individual days to reduce the number of events passed to be rendered
+									events = events.getOrDefault(pageOffset, emptyList()) + holidayEvents,
+									eventContent = { sharedTransitionScope.eventContent(it) },
+									currentTime = currentTime,
+									startDate = visibleStartDate,
+									numDays = numDays,
+									startTime = startTimeWithOffset,
+									endTime = endTimeWithOffset,
+									endTimeOffset = endTimeOffset,
+									hourHeight = scaledHourHeight,
+									hourList = hourList,
+									dividerWidth = dividerWidth,
+									indicatorColor = colorScheme.indicatorColor,
+									pastBackgroundColor = colorScheme.pastBackgroundColor,
+									futureBackgroundColor = colorScheme.futureBackgroundColor,
+									sharedTransitionScope = sharedTransitionScope,
+									modifier = Modifier
+										.fillMaxHeight()
+										.onGloballyPositioned { contentHeight = it.size.height }
+										.conditional(enableZoomGesture) {
+											pointerInput(Unit) {
+												detectZoomGesture { centroid, zoom ->
+													val oldScale = scale
+													// Constrain min/max zoom
+													scale = (scale * zoom).coerceIn(0.75f..2f)
 
-												// Don't move scroll position if no effective zoom occurred
-												val actualZoom = scale / oldScale
-												val scrollY = verticalScrollState.value * actualZoom
+													// Don't move scroll position if no effective zoom occurred
+													val actualZoom = scale / oldScale
+													val scrollY = verticalScrollState.value * actualZoom
 
-												// Center zooming around gesture origin
-												val scrollOffset = (zoom - 1) * (scrollY - centroid.y)
+													// Center zooming around gesture origin
+													val scrollOffset = (zoom - 1) * (scrollY - centroid.y)
 
-												scope.launch {
-													verticalScrollState.scrollTo(scrollY.roundToInt() - scrollOffset.roundToInt())
+													scope.launch {
+														verticalScrollState.scrollTo(scrollY.roundToInt() - scrollOffset.roundToInt())
+													}
 												}
 											}
 										}
-									}
-									.verticalScroll(verticalScrollState)
-							)
+										.verticalScroll(verticalScrollState)
+								)
+							}
 						}
 					}
 				}

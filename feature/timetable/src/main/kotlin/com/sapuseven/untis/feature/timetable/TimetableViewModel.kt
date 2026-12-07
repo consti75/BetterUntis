@@ -20,6 +20,7 @@ import com.sapuseven.untis.feature.timetable.mapper.TimetableMapper
 import com.sapuseven.untis.core.ui.timetable.TimetableColors
 import androidx.compose.ui.graphics.Color
 import com.sapuseven.untis.core.domain.timetable.isCancelled
+import com.sapuseven.untis.core.domain.timetable.isProjected
 import kotlinx.coroutines.flow.distinctUntilChanged
 import com.sapuseven.untis.feature.timetable.weekview.WeekViewColorScheme
 import com.sapuseven.untis.feature.timetable.weekview.WeekViewEventStyle
@@ -161,11 +162,16 @@ class TimetableViewModel @AssistedInject constructor(
 					.filter { !(hideCancelled && it.data?.isCancelled() == true) }
 					.map { event ->
 						event.data?.let { period ->
+							val image = timetableMapper.subjectImageFor(period, colors)
 							event.copy(
-								eventStyle = timetableMapper.eventStyleFor(period, colors),
+								eventStyle = if (image != null) timetableMapper.imageEventStyle(period)
+								else timetableMapper.eventStyleFor(period, colors),
+								backgroundImage = image,
+								dimmed = image != null && period.isProjected(),
 								// MEGA Untis: Fächer ausgeschrieben ("Mathematik" statt "M")
 								title = if (longNames) timetableMapper.longSubjectTitle(period) else event.title,
 								hasHomework = personal && !period.isCancelled() && hasHomeworkDue(period, due),
+								cancelled = period.isCancelled(),
 							)
 						} ?: event
 					}

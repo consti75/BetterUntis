@@ -1,5 +1,24 @@
 package com.sapuseven.untis.feature.timetable.weekview
 
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.geometry.isUnspecified
+import androidx.compose.ui.platform.LocalContext
+import coil.compose.rememberAsyncImagePainter
+import coil.request.ImageRequest
+import java.io.File
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.background
@@ -134,6 +153,12 @@ data class WeekViewEvent<T>(
 	val holidayTheme: HolidayTheme? = null,
 	/** MEGA Untis: in dieser Stunde ist eine Hausaufgabe fällig (kleines Haus) */
 	val hasHomework: Boolean = false,
+	/** MEGA Untis: entfällt – wird nicht als „jetzt“/„nächste“ markiert */
+	val cancelled: Boolean = false,
+	/** MEGA Untis: eigenes Fach-Bild als Hintergrund (Dateipfad) statt der Farbe */
+	val backgroundImage: String? = null,
+	/** MEGA Untis: Bild aufhellen (Vorschau-Stunden) */
+	val dimmed: Boolean = false,
 ) {
 	var numSimultaneous: Int = 1 // relative width is determined by 1/x
 	var offsetSteps: Int = 0 // x-offset in multiples of width
@@ -170,6 +195,29 @@ fun <T> WeekViewEvent(
 	val holidayTextStyle = MaterialTheme.typography.bodyLarge + eventStyle.lessonNameStyle
 	val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
 
+	// MEGA Untis: eigenes Fach-Bild
+	val imagePainter = if (!isFullDayEvent && event.backgroundImage != null) {
+		rememberAsyncImagePainter(
+			model = ImageRequest.Builder(LocalContext.current)
+				.data(File(event.backgroundImage))
+				.crossfade(true)
+				.build()
+		)
+	} else null
+	val dimColor = MaterialTheme.colorScheme.surface
+
+	// MEGA Untis: aktuelle / nächste Stunde
+	val highlight = if (isFullDayEvent) null else LocalLessonHighlights.current[event.id]
+	val accent = textStyle.color.takeIf { it.isSpecified } ?: Color.White
+	val pulse = if (highlight == LessonHighlight.NOW) {
+		rememberInfiniteTransition(label = "nowPulse").animateFloat(
+			initialValue = 0.45f,
+			targetValue = 1f,
+			animationSpec = infiniteRepeatable(tween(1100), RepeatMode.Reverse),
+			label = "nowPulseAlpha"
+		)
+	} else null
+
 	Box(
 		modifier = Modifier
 			.fillMaxSize()
@@ -186,6 +234,23 @@ fun <T> WeekViewEvent(
 						division = ((currentTime.seconds() - event.start.seconds()).toFloat() /
 								(event.end.seconds() - event.start.seconds()).toFloat()).coerceIn(0f, 1f)
 					)
+					imagePainter?.let { painter ->
+						drawCropped(painter)
+						if (event.dimmed) drawRect(dimColor.copy(alpha = 0.45f))
+						// leichter Schleier oben und unten, damit die Schrift lesbar bleibt
+						drawRect(
+							Brush.verticalGradient(
+								0f to Color.Black.copy(alpha = 0.45f),
+								0.35f to Color.Black.copy(alpha = 0.15f),
+								0.65f to Color.Black.copy(alpha = 0.15f),
+								1f to Color.Black.copy(alpha = 0.5f),
+							)
+						)
+						// Vergangener Teil der Stunde etwas dunkler (wie bei Farben)
+						val past = ((currentTime.seconds() - event.start.seconds()).toFloat() /
+								(event.end.seconds() - event.start.seconds()).toFloat()).coerceIn(0f, 1f)
+						if (past > 0f) drawRect(Color.Black.copy(alpha = 0.3f), size = Size(size.width, size.height * past))
+					}
 				}
 			}
 			.drawWithContent {
@@ -195,6 +260,22 @@ fun <T> WeekViewEvent(
 					drawHolidayArt(theme, event.start.date.toEpochDays().toLong(), textTop, textTop + textSize.size.width, isDark)
 				}
 				drawContent()
+				highlight?.let { h ->
+					val strokeWidth = (if (h == LessonHighlight.NOW) 3.dp else 2.dp).toPx()
+					val radius = (eventStyle.cornerRadius.dp.toPx() - strokeWidth / 2).coerceAtLeast(0f)
+					drawRoundRect(
+						color = accent.copy(alpha = if (h == LessonHighlight.NOW) pulse?.value ?: 1f else 0.85f),
+						topLeft = Offset(strokeWidth / 2, strokeWidth / 2),
+						size = Size(size.width - strokeWidth, size.height - strokeWidth),
+						cornerRadius = CornerRadius(radius, radius),
+						style = Stroke(
+							width = strokeWidth,
+							pathEffect = if (h == LessonHighlight.NEXT)
+								PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))
+							else null
+						)
+					)
+				}
 				if (isFullDayEvent) {
 					val textSize = textMeasurer.measure(event.title.asAnnotatedString(), holidayTextStyle)
 
@@ -267,6 +348,7 @@ fun <T> WeekViewEvent(
 
 				val bottomStyle = MaterialTheme.typography.bodySmall + eventStyle.lessonInfoStyle + textStyle
 				Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+					highlight?.let { HighlightPill(it, accent = accent, background = color) }
 					Text(
 						text = event.bottom.asAnnotatedString(),
 						style = bottomStyle,
@@ -280,6 +362,70 @@ fun <T> WeekViewEvent(
 			if (event.hasHomework) HomeworkBadge(Modifier.align(Alignment.TopEnd))
 		}
 	}
+}
+
+/** Bild wie ContentScale.Crop zeichnen: füllt die Fläche, mittig, überstehende Ränder abgeschnitten */
+private fun DrawScope.drawCropped(painter: Painter) {
+	val src = painter.intrinsicSize
+	if (src.isUnspecified || src.width <= 0f || src.height <= 0f) {
+		with(painter) { draw(size) }
+		return
+	}
+	val scale = maxOf(size.width / src.width, size.height / src.height)
+	val w = src.width * scale
+	val h = src.height * scale
+	clipRect {
+		translate((size.width - w) / 2f, (size.height - h) / 2f) {
+			with(painter) { draw(Size(w, h)) }
+		}
+	}
+}
+
+/** MEGA Untis: Markierung der Stunde, die gerade läuft bzw. als Nächstes kommt */
+enum class LessonHighlight { NOW, NEXT }
+
+/** Markierungen nach Event-ID, bereitgestellt von der Wochenansicht */
+val LocalLessonHighlights = compositionLocalOf<Map<Long, LessonHighlight>> { emptyMap() }
+
+/**
+ * Bestimmt die laufende(n) Stunde(n) und die als Nächstes beginnende(n) Stunde(n) von heute.
+ * Entfallene Stunden und Ferien zählen nicht.
+ */
+fun <T> computeLessonHighlights(events: Collection<WeekViewEvent<T>>, now: LocalDateTime): Map<Long, LessonHighlight> {
+	val today = events.filter { it.data != null && !it.cancelled && it.start.date == now.date }
+	if (today.isEmpty()) return emptyMap()
+	val result = mutableMapOf<Long, LessonHighlight>()
+	today.filter { it.start <= now && now < it.end }.forEach { result[it.id] = LessonHighlight.NOW }
+	val upcoming = today.filter { it.start > now && it.id !in result }
+	upcoming.minOfOrNull { it.start }?.let { nextStart ->
+		upcoming.filter { it.start == nextStart }.forEach { result[it.id] = LessonHighlight.NEXT }
+	}
+	return result
+}
+
+@Composable
+private fun HighlightPill(highlight: LessonHighlight, accent: Color, background: Color) {
+	val now = highlight == LessonHighlight.NOW
+	val shape = RoundedCornerShape(50)
+	Text(
+		text = stringResource(if (now) R.string.feature_timetable_mega_now else R.string.feature_timetable_mega_next),
+		style = TextStyle(
+			fontSize = 8.sp,
+			lineHeight = 10.sp,
+			fontWeight = FontWeight.Black,
+			letterSpacing = 0.4.sp,
+			color = if (now) background.copy(alpha = 1f) else accent,
+		),
+		maxLines = 1,
+		softWrap = false,
+		modifier = Modifier
+			.padding(end = 3.dp)
+			.then(
+				if (now) Modifier.background(accent, shape)
+				else Modifier.border(1.dp, accent, shape)
+			)
+			.padding(horizontal = 4.dp, vertical = 1.dp)
+	)
 }
 
 /**

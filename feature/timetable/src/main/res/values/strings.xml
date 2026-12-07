@@ -447,4 +447,6 @@
 	<string name="feature_timetable_mega_homework_given">assigned %1$s</string>
 	<string name="feature_timetable_mega_homework_done">Done</string>
 	<string name="feature_timetable_mega_homework_icon">Homework due</string>
+	<string name="feature_timetable_mega_homework_mark_done">Mark as done</string>
+	<string name="feature_timetable_mega_homework_mark_open">Mark as not done</string>
 </resources>

@@ -1,6 +1,19 @@
 package com.sapuseven.untis.feature.timetable.details
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -53,7 +66,12 @@ import java.time.format.DateTimeFormatter
  * Lehrstoff, Notiz und Hausaufgaben einer Stunde als Karten (MEGA Untis).
  */
 @Composable
-internal fun LessonExtras(state: LessonDetailsState?, period: Period, modifier: Modifier = Modifier) {
+internal fun LessonExtras(
+	state: LessonDetailsState?,
+	period: Period,
+	modifier: Modifier = Modifier,
+	onToggleHomework: (LessonHomework) -> Unit = {},
+) {
 	AnimatedContent(
 		targetState = state,
 		transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(150)) },
@@ -92,14 +110,14 @@ internal fun LessonExtras(state: LessonDetailsState?, period: Period, modifier: 
 					)
 				}
 
-				is LessonDetailsState.Loaded -> LoadedExtras(current, period)
+				is LessonDetailsState.Loaded -> LoadedExtras(current, period, onToggleHomework)
 			}
 		}
 	}
 }
 
 @Composable
-private fun LoadedExtras(state: LessonDetailsState.Loaded, period: Period) {
+private fun LoadedExtras(state: LessonDetailsState.Loaded, period: Period, onToggleHomework: (LessonHomework) -> Unit) {
 	val details = state.details
 	val uriHandler = LocalUriHandler.current
 
@@ -163,7 +181,7 @@ private fun LoadedExtras(state: LessonDetailsState.Loaded, period: Period) {
 				}
 				items.forEachIndexed { index, hw ->
 					if (index > 0) Spacer(Modifier.height(10.dp))
-					HomeworkItem(hw, lessonDate = date)
+					HomeworkItem(hw, lessonDate = date, onToggle = { onToggleHomework(hw) })
 				}
 			}
 		}
@@ -171,40 +189,87 @@ private fun LoadedExtras(state: LessonDetailsState.Loaded, period: Period) {
 }
 
 @Composable
-private fun HomeworkItem(hw: LessonHomework, lessonDate: LocalDate) {
+private fun HomeworkItem(hw: LessonHomework, lessonDate: LocalDate, onToggle: () -> Unit) {
 	val uriHandler = LocalUriHandler.current
-	Column(Modifier.alpha(if (hw.completed) 0.6f else 1f)) {
-		SelectionContainer {
-			ClickableUrlText(hw.text, style = bodyStyle()) { uriHandler.openUri(it) }
-		}
-		hw.remark?.let {
-			Text(
-				it,
-				style = MaterialTheme.typography.bodyMedium,
-				fontStyle = FontStyle.Italic,
-				color = MaterialTheme.colorScheme.onSurfaceVariant,
-				modifier = Modifier.padding(top = 4.dp)
-			)
-		}
-		Row(
-			horizontalArrangement = Arrangement.spacedBy(6.dp),
-			modifier = Modifier.padding(top = 6.dp)
+	val doneAlpha by animateFloatAsState(if (hw.completed) 0.55f else 1f, tween(250), label = "hwAlpha")
+	Row(verticalAlignment = Alignment.Top) {
+		DoneButton(done = hw.completed, onClick = onToggle)
+		Spacer(Modifier.width(12.dp))
+		Column(
+			Modifier
+				.weight(1f)
+				.alpha(doneAlpha)
 		) {
-			hw.due?.takeIf { it != lessonDate }?.let {
-				InfoChip(stringResource(R.string.feature_timetable_mega_homework_due, it.pretty()))
+			SelectionContainer {
+				ClickableUrlText(
+					hw.text,
+					style = bodyStyle().copy(textDecoration = if (hw.completed) TextDecoration.LineThrough else null)
+				) { uriHandler.openUri(it) }
 			}
-			hw.assigned?.takeIf { it != lessonDate && hw.due == lessonDate }?.let {
-				InfoChip(stringResource(R.string.feature_timetable_mega_homework_given, it.pretty()))
-			}
-			if (hw.completed) {
-				InfoChip(
-					stringResource(R.string.feature_timetable_mega_homework_done),
-					container = MaterialTheme.colorScheme.primaryContainer,
-					content = MaterialTheme.colorScheme.onPrimaryContainer,
-					check = true
+			hw.remark?.let {
+				Text(
+					it,
+					style = MaterialTheme.typography.bodyMedium,
+					fontStyle = FontStyle.Italic,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					modifier = Modifier.padding(top = 4.dp)
 				)
 			}
+			Row(
+				horizontalArrangement = Arrangement.spacedBy(6.dp),
+				modifier = Modifier.padding(top = 6.dp)
+			) {
+				hw.due?.takeIf { it != lessonDate }?.let {
+					InfoChip(stringResource(R.string.feature_timetable_mega_homework_due, it.pretty()))
+				}
+				hw.assigned?.takeIf { it != lessonDate && hw.due == lessonDate }?.let {
+					InfoChip(stringResource(R.string.feature_timetable_mega_homework_given, it.pretty()))
+				}
+				if (hw.completed) {
+					InfoChip(
+						stringResource(R.string.feature_timetable_mega_homework_done),
+						container = MaterialTheme.colorScheme.primaryContainer,
+						content = MaterialTheme.colorScheme.onPrimaryContainer,
+						check = true
+					)
+				}
+			}
 		}
+	}
+}
+
+/** Runder Abhak-Knopf wie in einer To-do-Liste */
+@Composable
+private fun DoneButton(done: Boolean, onClick: () -> Unit) {
+	val haptics = LocalHapticFeedback.current
+	val fill by animateColorAsState(
+		if (done) MaterialTheme.colorScheme.primary else Color.Transparent, tween(200), label = "doneFill"
+	)
+	val scale by animateFloatAsState(if (done) 1f else 0f, spring(dampingRatio = 0.45f, stiffness = 600f), label = "doneCheck")
+	val label = stringResource(
+		if (done) R.string.feature_timetable_mega_homework_mark_open else R.string.feature_timetable_mega_homework_mark_done
+	)
+	Box(
+		contentAlignment = Alignment.Center,
+		modifier = Modifier
+			.size(28.dp)
+			.clip(CircleShape)
+			.background(fill)
+			.border(2.dp, if (done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline, CircleShape)
+			.clickable(onClickLabel = label) {
+				haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+				onClick()
+			}
+			.semantics { stateDescription = label }
+	) {
+		Icon(
+			Icons.Outlined.Check,
+			contentDescription = null,
+			tint = MaterialTheme.colorScheme.onPrimary,
+			modifier = Modifier
+				.size(18.dp)
+				.scale(scale)
+		)
 	}
 }
 

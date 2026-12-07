@@ -9,6 +9,9 @@ import com.sapuseven.untis.core.model.user.User
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.first
+import com.sapuseven.untis.core.domain.homework.HomeworkCompletionRepository
+import com.sapuseven.untis.core.domain.homework.isCompleted
 import kotlinx.datetime.Clock
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.todayIn
@@ -18,6 +21,7 @@ import javax.inject.Inject
 class GetHomeworkUseCase @Inject constructor(
 	private val infoCenterRepository: InfoCenterRepository,
 	private val getCurrentSchoolYear: GetCurrentSchoolYearUseCase,
+	private val completion: HomeworkCompletionRepository,
 	private val clock: Clock = Clock.System,
 	private val zone: TimeZone = TimeZone.currentSystemDefault(),
 ) {
@@ -33,6 +37,11 @@ class GetHomeworkUseCase @Inject constructor(
 				currentSchoolYear?.endDate ?: today,
 			)
 		)
+			// MEGA Untis: selbst abgehakte Hausaufgaben übernehmen
+			.map { list ->
+				val own = completion.observe(user.id).first()
+				list.map { it.copy(completed = own.isCompleted(it.id, it.completed)) }
+			}
 			.map(Result.Companion::success)
 			.catch { emit(Result.failure(it)) }
 	}

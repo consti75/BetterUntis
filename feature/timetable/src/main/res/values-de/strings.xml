@@ -424,4 +424,6 @@
 	<string name="feature_timetable_mega_homework_given">aufgegeben %1$s</string>
 	<string name="feature_timetable_mega_homework_done">Erledigt</string>
 	<string name="feature_timetable_mega_homework_icon">Hausaufgabe fällig</string>
+	<string name="feature_timetable_mega_homework_mark_done">Als erledigt markieren</string>
+	<string name="feature_timetable_mega_homework_mark_open">Als nicht erledigt markieren</string>
 </resources>

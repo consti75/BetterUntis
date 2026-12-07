@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.notifications.homework
 
+import com.sapuseven.untis.core.domain.homework.HomeworkCompletionRepository
+
 import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -58,6 +60,7 @@ class HomeworkReminderEngine @Inject constructor(
 	private val userRepository: UserRepository,
 	private val userSettingsDataSource: UserSettingsDataSource,
 	private val getHomework: GetHomeworkUseCase,
+	private val completion: HomeworkCompletionRepository,
 ) {
 	companion object {
 		private const val TAG = "HomeworkReminder"
@@ -110,6 +113,8 @@ class HomeworkReminderEngine @Inject constructor(
 			return@withLock
 		}
 		withTimeoutOrNull(loadTimeoutMillis) { reload(users.map { it.first }) }
+		applyOwnCompletion()
+		dismissCompleted()
 		notifyDue(users.toMap().mapKeys { it.key.id })
 		scheduleNext(users.toMap().mapKeys { it.key.id })
 	}
@@ -164,6 +169,25 @@ class HomeworkReminderEngine @Inject constructor(
 		sent.removeAll { it.split("|").getOrNull(2)?.let { d -> d < cutoff } ?: true }
 		runCatching { notifiedFile.writeText(json.encodeToString(SetSerializer(String.serializer()), sent)) }
 	}
+
+	/** Selbst gesetzte Haken übernehmen – auch wenn das Neuladen gerade nicht geklappt hat */
+	private suspend fun applyOwnCompletion() {
+		val entries = snapshot()
+		if (entries.isEmpty()) return
+		val own = entries.map { it.userId }.distinct().associateWith { completion.observe(it).first() }
+		val patched = entries.map { e -> own[e.userId]?.get(e.id)?.let { e.copy(completed = it) } ?: e }
+		if (patched != entries) runCatching {
+			snapshotFile.writeText(json.encodeToString(ListSerializer(Entry.serializer()), patched))
+		}
+	}
+
+	/** Erinnerungen zu inzwischen abgehakten Hausaufgaben wieder entfernen */
+	private fun dismissCompleted() {
+		val manager = NotificationManagerCompat.from(context)
+		snapshot().filter { it.completed }.forEach { manager.cancel(notificationId(it.id)) }
+	}
+
+	private fun notificationId(homeworkId: Long) = NOTIFICATION_BASE + (homeworkId % 100_000).toInt()
 
 	private fun scheduleNext(timesByUser: Map<Long, List<ReminderTime>>) {
 		val now = Clock.System.now()
@@ -233,6 +257,6 @@ class HomeworkReminderEngine @Inject constructor(
 			.setAutoCancel(true)
 			.setContentIntent(open)
 			.build()
-		NotificationManagerCompat.from(context).notify(NOTIFICATION_BASE + (entry.id % 100_000).toInt(), notification)
+		NotificationManagerCompat.from(context).notify(notificationId(entry.id), notification)
 	}
 }

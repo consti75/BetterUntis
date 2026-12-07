@@ -144,6 +144,7 @@ internal fun PeriodDetailsScreen(
 							period = period,
 							periodData = null,//uiState.periodDataMap[periodItem.id],
 							details = uiState.details[period.id],
+							onToggleHomework = viewModel::toggleHomework,
 							//error = error,
 							//viewModel = viewModel,
 							onElementClick = { onElementClick(it.id, it.type) },
@@ -175,6 +176,7 @@ private fun TimetableItemDetailsDialogPage(
 	period: Period,
 	periodData: Nothing?,//PeriodData?,
 	details: LessonDetailsState? = null,
+	onToggleHomework: (com.sapuseven.untis.core.model.timetable.LessonHomework) -> Unit = {},
 	error: Throwable? = null,
 	onElementClick: (element: Element) -> Unit,
 	//onAbsenceCheck: (periodData: PeriodData) -> Unit,
@@ -310,7 +312,7 @@ private fun TimetableItemDetailsDialogPage(
 		)
 
 		// MEGA Untis: Lehrstoff, Notiz und Hausaufgaben
-		LessonExtras(details, period, Modifier.padding(top = 4.dp))
+		LessonExtras(details, period, Modifier.padding(top = 4.dp), onToggleHomework)
 
 		// Lesson info texts
 		period.infoTexts.forEach {

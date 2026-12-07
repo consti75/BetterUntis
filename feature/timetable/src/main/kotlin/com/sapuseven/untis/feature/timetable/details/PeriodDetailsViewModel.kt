@@ -15,6 +15,9 @@ import com.sapuseven.untis.core.domain.repository.TimetableRepository
 import com.sapuseven.untis.core.model.timetable.Homework
 import com.sapuseven.untis.core.model.timetable.LessonDetails
 import com.sapuseven.untis.core.model.timetable.LessonHomework
+import com.sapuseven.untis.core.domain.homework.HomeworkCompletionRepository
+import com.sapuseven.untis.core.domain.homework.HomeworkReminderController
+import com.sapuseven.untis.core.domain.homework.isCompleted
 import dagger.assisted.Assisted
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -43,6 +46,8 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 	private val getTimetable: GetTimetableUseCase,
 	private val timetableRepository: TimetableRepository,
 	private val infoCenterRepository: InfoCenterRepository,
+	private val completion: HomeworkCompletionRepository,
+	private val homeworkReminders: HomeworkReminderController,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -119,10 +124,10 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 						}
 					val state = result.fold(
 						onSuccess = { details ->
-							LessonDetailsState.Loaded(details.copy(homeworks = merge(details.homeworks, fromList).onlyFor(period)))
+							LessonDetailsState.Loaded(details.copy(homeworks = withOwnCompletion(user.id, merge(details.homeworks, fromList).onlyFor(period))))
 						},
 						onFailure = {
-							if (fromList.isNotEmpty()) LessonDetailsState.Loaded(LessonDetails(homeworks = fromList))
+							if (fromList.isNotEmpty()) LessonDetailsState.Loaded(LessonDetails(homeworks = withOwnCompletion(user.id, fromList)))
 							else LessonDetailsState.Error
 						}
 					)
@@ -138,6 +143,29 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 		val subject = subject ?: return false
 		return period.elements.any {
 			it.type == ElementType.SUBJECT && (it.id == subject.id || it.shortName == subject.shortName)
+		}
+	}
+
+	private suspend fun withOwnCompletion(userId: Long, list: List<LessonHomework>): List<LessonHomework> {
+		val own = completion.observe(userId).first()
+		return list.map { it.copy(completed = own.isCompleted(it.id, it.completed)) }
+	}
+
+	/** Hausaufgabe abhaken / wieder öffnen – gespeichert auf dem Handy, Erinnerungen werden angepasst */
+	fun toggleHomework(homework: LessonHomework) {
+		val done = !homework.completed
+		_uiState.update { state ->
+			state.copy(details = state.details.mapValues { (_, detail) ->
+				if (detail is LessonDetailsState.Loaded) detail.copy(
+					details = detail.details.copy(homeworks = detail.details.homeworks.map {
+						if (it.id == homework.id) it.copy(completed = done) else it
+					})
+				) else detail
+			})
+		}
+		viewModelScope.launch {
+			completion.setCompleted(userRepository.getActiveUser().id, homework.id, done)
+			homeworkReminders.refresh()
 		}
 	}
 

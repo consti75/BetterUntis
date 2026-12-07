@@ -2,7 +2,6 @@ package com.sapuseven.untis.core.ui.common
 
 import android.text.Html
 import android.util.LruCache
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -53,7 +52,10 @@ data class LinkPreviewData(
 	val description: String? = null,
 	val imageUrl: String? = null,
 	val siteName: String? = null,
-)
+) {
+	/** Echte Vorschau: Titel plus Bild oder Beschreibung */
+	val isRich: Boolean get() = !title.isNullOrBlank() && (imageUrl != null || !description.isNullOrBlank())
+}
 
 /**
  * Text mit anklickbaren Links und darunter je Link eine Vorschau-Karte (max. [maxPreviews]).
@@ -67,92 +69,98 @@ fun LinkifiedText(
 ) {
 	val uriHandler = LocalUriHandler.current
 	val urls = androidx.compose.runtime.remember(text) { TextUtils.findUrls(text) }
-	Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+	Column(modifier) {
 		androidx.compose.foundation.text.selection.SelectionContainer {
 			ClickableUrlText(text, style = style) { runCatching { uriHandler.openUri(it) } }
 		}
 		urls.take(maxPreviews).forEach { url ->
-			LinkPreviewCard(url) { runCatching { uriHandler.openUri(url) } }
+			LinkPreviewCard(url, Modifier.padding(top = 10.dp)) { runCatching { uriHandler.openUri(url) } }
 		}
 	}
 }
 
-/** Karte mit Bild, Titel, Beschreibung und Domain eines Links. Tippen öffnet den Link. */
+/**
+ * Karte mit Bild, Titel, Beschreibung und Seite eines Links. Tippen öffnet den Link.
+ * Erscheint nur, wenn die Seite wirklich eine Vorschau liefert (Titel plus Bild oder Beschreibung) –
+ * sonst bleibt es beim anklickbaren Link.
+ */
 @Composable
 fun LinkPreviewCard(url: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
 	val preview by produceState<LinkPreviewData?>(LinkPreviewLoader.cached(url), url) {
 		if (value == null) value = LinkPreviewLoader.load(url)
 	}
-	val loaded = preview
-	val shape = RoundedCornerShape(14.dp)
+	val data = preview?.takeIf { it.isRich }
 
-	Column(
+	androidx.compose.animation.AnimatedVisibility(
+		visible = data != null,
+		enter = androidx.compose.animation.fadeIn() + androidx.compose.animation.expandVertically(),
 		modifier = modifier
-			.fillMaxWidth()
-			.clip(shape)
-			.background(MaterialTheme.colorScheme.surfaceContainerLowest)
-			.border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
-			.clickable(onClick = onClick)
-			.animateContentSize()
 	) {
-		loaded?.imageUrl?.let { image ->
-			SubcomposeAsyncImage(
-				model = image,
-				contentDescription = null,
-				contentScale = ContentScale.Crop,
-				loading = { Box(Modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest)) },
-				error = {},
-				modifier = Modifier
-					.fillMaxWidth()
-					.aspectRatio(1.91f)
-					.heightIn(max = 180.dp)
-			)
-		}
-		Row(
-			verticalAlignment = Alignment.CenterVertically,
-			modifier = Modifier.padding(12.dp)
+		val loaded = data ?: return@AnimatedVisibility
+		val shape = RoundedCornerShape(16.dp)
+		Column(
+			modifier = Modifier
+				.fillMaxWidth()
+				.clip(shape)
+				.background(MaterialTheme.colorScheme.surfaceContainerLowest)
+				.border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+				.clickable(onClick = onClick)
 		) {
-			Box(
-				contentAlignment = Alignment.Center,
-				modifier = Modifier
-					.size(36.dp)
-					.background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(10.dp))
-			) {
-				Icon(painterResource(R.drawable.core_ui_link), null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+			loaded.imageUrl?.let { image ->
+				SubcomposeAsyncImage(
+					model = image,
+					contentDescription = null,
+					contentScale = ContentScale.Crop,
+					loading = { Box(Modifier.background(MaterialTheme.colorScheme.surfaceContainerHighest)) },
+					error = {},
+					modifier = Modifier
+						.fillMaxWidth()
+						.aspectRatio(1.91f)
+						.heightIn(max = 200.dp)
+				)
 			}
-			Spacer(Modifier.width(12.dp))
-			Column(Modifier.weight(1f)) {
+			Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+				Row(verticalAlignment = Alignment.CenterVertically) {
+					Icon(
+						painterResource(R.drawable.core_ui_link), null,
+						Modifier.size(14.dp),
+						tint = MaterialTheme.colorScheme.primary
+					)
+					Spacer(Modifier.width(6.dp))
+					Text(
+						text = loaded.siteName?.takeIf { it.isNotBlank() } ?: domainOf(url),
+						style = MaterialTheme.typography.labelMedium,
+						color = MaterialTheme.colorScheme.primary,
+						maxLines = 1,
+						overflow = TextOverflow.Ellipsis,
+						modifier = Modifier.weight(1f)
+					)
+					Icon(
+						painterResource(R.drawable.core_ui_open_in_new),
+						contentDescription = stringResource(R.string.core_ui_link_open),
+						tint = MaterialTheme.colorScheme.onSurfaceVariant,
+						modifier = Modifier.size(16.dp)
+					)
+				}
 				Text(
-					text = loaded?.title ?: if (loaded == null) stringResource(R.string.core_ui_link_loading) else url,
+					text = loaded.title.orEmpty(),
 					style = MaterialTheme.typography.titleSmall,
 					fontWeight = FontWeight.SemiBold,
 					maxLines = 2,
 					overflow = TextOverflow.Ellipsis,
+					modifier = Modifier.padding(top = 4.dp)
 				)
-				loaded?.description?.let {
+				loaded.description?.let {
 					Text(
 						it,
 						style = MaterialTheme.typography.bodySmall,
 						color = MaterialTheme.colorScheme.onSurfaceVariant,
-						maxLines = 2,
+						maxLines = 3,
 						overflow = TextOverflow.Ellipsis,
+						modifier = Modifier.padding(top = 2.dp)
 					)
 				}
-				Text(
-					text = loaded?.siteName?.let { "$it · ${domainOf(url)}" } ?: domainOf(url),
-					style = MaterialTheme.typography.labelSmall,
-					color = MaterialTheme.colorScheme.primary,
-					maxLines = 1,
-					overflow = TextOverflow.Ellipsis,
-				)
 			}
-			Spacer(Modifier.width(8.dp))
-			Icon(
-				painterResource(R.drawable.core_ui_open_in_new),
-				contentDescription = stringResource(R.string.core_ui_link_open),
-				tint = MaterialTheme.colorScheme.onSurfaceVariant,
-				modifier = Modifier.size(18.dp)
-			)
 		}
 	}
 }

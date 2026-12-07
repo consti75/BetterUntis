@@ -33,6 +33,20 @@ object TextUtils {
 		return url
 	}
 
+	/**
+	 * Kurze Anzeige langer Links, z. B. „leifiphysik.de/…/kartoffelbatterie-heimversuch“.
+	 * Angetippt wird trotzdem immer der vollständige Link.
+	 */
+	fun displayUrl(url: String, maxLength: Int = 42): String {
+		if (url.length <= maxLength) return url
+		val withoutScheme = url.substringAfter("://")
+		val host = withoutScheme.substringBefore('/').removePrefix("www.")
+		val path = withoutScheme.substringAfter('/', "").substringBefore('?').substringBefore('#').trimEnd('/')
+		if (path.isEmpty()) return host
+		val last = path.substringAfterLast('/').let { if (it.length > 32) it.take(31) + "…" else it }
+		return if (path.contains('/')) "$host/…/$last" else "$host/$last"
+	}
+
 	fun normalizeUrl(url: String): String =
 		if (url.startsWith("http://", true) || url.startsWith("https://", true)) url else "https://$url"
 
@@ -69,7 +83,7 @@ object TextUtils {
 	private fun AnnotatedString.Builder.appendUrl(url: String, color: Color) {
 		pushStringAnnotation("url", normalizeUrl(url))
 		withStyle(style = SpanStyle(color = color, textDecoration = TextDecoration.Underline)) {
-			append(url)
+			append(displayUrl(url))
 		}
 		pop()
 	}

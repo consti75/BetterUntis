@@ -5,6 +5,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
+import androidx.wear.compose.navigation.SwipeDismissableNavHost
+import androidx.wear.compose.navigation.composable
+import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -85,18 +90,34 @@ private fun MegaWatchApp() {
 	val payload by WatchStore.payload.collectAsState()
 	val syncing by WatchStore.syncing.collectAsState()
 
+	val navController = rememberSwipeDismissableNavController()
+
 	AppScaffold(timeText = { TimeText() }) {
-		val data = payload
-		if (data == null || data.days.isEmpty()) {
-			EmptyScreen(syncing)
-		} else {
-			DayPager(data)
+		// Wischen nach rechts auf der Detailseite = zurück
+		SwipeDismissableNavHost(navController = navController, startDestination = "days") {
+			composable("days") {
+				val data = payload
+				if (data == null || data.days.isEmpty()) {
+					EmptyScreen(syncing)
+				} else {
+					DayPager(data) { day, lesson -> navController.navigate("lesson/${day.date}/${lesson.id}") }
+				}
+			}
+			composable("lesson/{date}/{id}") { entry ->
+				val date = entry.arguments?.getString("date").orEmpty()
+				val id = entry.arguments?.getString("id")?.toLongOrNull() ?: 0L
+				val data = payload
+				val day = data?.days?.firstOrNull { it.date == date }
+				val lesson = day?.lessons?.firstOrNull { it.id == id }
+				if (data != null && day != null && lesson != null) LessonDetailScreen(data, day, lesson)
+				else EmptyScreen(false)
+			}
 		}
 	}
 }
 
 @Composable
-private fun EmptyScreen(syncing: Boolean) {
+internal fun EmptyScreen(syncing: Boolean) {
 	val listState = rememberScalingLazyListState()
 	ScreenScaffold(scrollState = listState) { padding ->
 		ScalingLazyColumn(state = listState, contentPadding = padding, modifier = Modifier.fillMaxSize()) {
@@ -120,7 +141,7 @@ private fun EmptyScreen(syncing: Boolean) {
 
 /** Immer ein Tag pro Seite – nach links/rechts wischen = Tag zurück/vor */
 @Composable
-private fun DayPager(payload: WearPayload) {
+private fun DayPager(payload: WearPayload, onLessonClick: (WearDay, WearLesson) -> Unit) {
 	val days = payload.days
 	// Neu aufbauen, wenn sich die Tage ändern (z. B. neue Woche), damit wieder "heute" gezeigt wird
 	key(days.firstOrNull()?.date, days.size) {
@@ -128,7 +149,7 @@ private fun DayPager(payload: WearPayload) {
 		HorizontalPagerScaffold(pagerState = pagerState) {
 			HorizontalPager(state = pagerState) { page ->
 				AnimatedPage(pageIndex = page, pagerState = pagerState) {
-					DayScreen(payload, days[page])
+					DayScreen(payload, days[page], onLessonClick)
 				}
 			}
 		}
@@ -136,7 +157,7 @@ private fun DayPager(payload: WearPayload) {
 }
 
 @Composable
-private fun DayScreen(payload: WearPayload, day: WearDay) {
+private fun DayScreen(payload: WearPayload, day: WearDay, onLessonClick: (WearDay, WearLesson) -> Unit) {
 	val context = LocalContext.current
 	val date = day.localDate()
 	val today = LocalDate.now()
@@ -178,7 +199,9 @@ private fun DayScreen(payload: WearPayload, day: WearDay) {
 			}
 
 			day.lessons.forEach { lesson ->
-				item { LessonCard(lesson, payload, isNow = date == today && lesson.isRunningNow()) }
+				item {
+					LessonCard(lesson, payload, isNow = date == today && lesson.isRunningNow()) { onLessonClick(day, lesson) }
+				}
 			}
 
 			if (homeworks.isNotEmpty()) {
@@ -218,7 +241,7 @@ private fun WearLesson.isRunningNow(): Boolean {
 }
 
 @Composable
-private fun LessonCard(lesson: WearLesson, payload: WearPayload, isNow: Boolean) {
+private fun LessonCard(lesson: WearLesson, payload: WearPayload, isNow: Boolean, onClick: () -> Unit) {
 	val background = lesson.color?.let { Color(it) } ?: MaterialTheme.colorScheme.primaryContainer
 	val content = lesson.color?.let { Color(Schedule.onColor(it)) } ?: MaterialTheme.colorScheme.onPrimaryContainer
 	val cancelled = lesson.state == WearLessonState.CANCELLED
@@ -229,6 +252,8 @@ private fun LessonCard(lesson: WearLesson, payload: WearPayload, isNow: Boolean)
 			.fillMaxWidth()
 			.then(if (isNow) Modifier.border(2.dp, Color.White, shape) else Modifier)
 			.background(if (lesson.state == WearLessonState.PREVIEW) background.copy(alpha = 0.6f) else background, shape)
+			.clip(shape)
+			.clickable(onClick = onClick)
 			.padding(horizontal = 12.dp, vertical = 8.dp)
 	) {
 		Column(Modifier.fillMaxWidth()) {
@@ -281,7 +306,7 @@ private fun LessonCard(lesson: WearLesson, payload: WearPayload, isNow: Boolean)
 }
 
 @Composable
-private fun Badge(text: String, color: Color) {
+internal fun Badge(text: String, color: Color) {
 	Box(
 		modifier = Modifier
 			.background(color.copy(alpha = 0.2f), RoundedCornerShape(50))
@@ -293,7 +318,7 @@ private fun Badge(text: String, color: Color) {
 
 /** Gelbes Haus wie im Handy-Stundenplan */
 @Composable
-private fun HomeworkBadge() {
+internal fun HomeworkBadge() {
 	Box(
 		contentAlignment = Alignment.Center,
 		modifier = Modifier
@@ -335,7 +360,7 @@ private fun HomeworkRow(hw: WearHomework, onChange: (Boolean) -> Unit) {
 }
 
 @Composable
-private fun InfoBox(text: String) {
+internal fun InfoBox(text: String) {
 	Box(
 		contentAlignment = Alignment.Center,
 		modifier = Modifier

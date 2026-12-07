@@ -21,6 +21,10 @@ class PhoneWearListenerService : WearableListenerService() {
 	override fun onMessageReceived(event: MessageEvent) {
 		when (event.path) {
 			WearPayload.PATH_REQUEST_SYNC -> wearSync.requestSync()
+			WearPayload.PATH_LESSON_DETAILS_REQUEST -> {
+				val (date, lessonId) = WearPayload.parseLessonDetailsRequest(event.data) ?: return
+				wearSync.answerLessonDetails(event.sourceNodeId, date, lessonId)
+			}
 			WearPayload.PATH_HOMEWORK_DONE -> {
 				val (id, done) = WearPayload.parseHomeworkMessage(event.data) ?: return
 				// Läuft bereits im Hintergrund-Thread des Dienstes

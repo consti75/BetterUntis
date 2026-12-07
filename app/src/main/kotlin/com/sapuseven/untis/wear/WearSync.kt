@@ -31,6 +31,9 @@ import com.sapuseven.untis.core.model.user.User
 import com.sapuseven.untis.core.model.wear.WearDay
 import com.sapuseven.untis.core.model.wear.WearHomework
 import com.sapuseven.untis.core.model.wear.WearLesson
+import com.sapuseven.untis.core.model.wear.WearLessonDetails
+import com.sapuseven.untis.core.domain.timetable.GetLessonDetailsUseCase
+import kotlinx.datetime.LocalDate
 import com.sapuseven.untis.core.model.wear.WearLessonState
 import com.sapuseven.untis.core.model.wear.WearPayload
 import com.sapuseven.untis.core.model.wear.WearStyle
@@ -86,6 +89,7 @@ class WearSync @Inject constructor(
 	private val getHomework: GetHomeworkUseCase,
 	private val completion: HomeworkCompletionRepository,
 	private val timetableMapper: TimetableMapper,
+	private val getLessonDetails: GetLessonDetailsUseCase,
 ) {
 	private companion object {
 		const val TAG = "WearSync"
@@ -124,6 +128,47 @@ class WearSync @Inject constructor(
 				val user = userRepository.observeActiveUser().filterNotNull().first()
 				sync(user, userSettingsDataSource.getSettings(user.id).first())
 			}.onFailure { Log.w(TAG, "Sync fehlgeschlagen", it) }
+		}
+	}
+
+	/** Uhr fragt nach Lehrstoff & Hausaufgaben einer Stunde → laden und zurückschicken */
+	fun answerLessonDetails(nodeId: String, date: String, lessonId: Long) {
+		scope.launch {
+			val details = runCatching {
+				val user = userRepository.observeActiveUser().filterNotNull().first()
+				val element = user.element ?: error("Kein eigener Stundenplan")
+				val day = LocalDate.parse(date)
+				val page = weekLogicService.pageIndexForDate(day)
+				val period = getTimetable(user, element, page, FromCache.IF_HAVE).firstOrNull()?.periods
+					?.firstOrNull { it.id == lessonId && it.startDateTime.date == day }
+					?: error("Stunde nicht gefunden")
+				val loaded = withTimeoutOrNull(25_000) { getLessonDetails(user, period) }
+					?: return@runCatching WearLessonDetails(date, lessonId, ok = false)
+				WearLessonDetails(
+					date = date,
+					lessonId = lessonId,
+					topic = loaded.topic,
+					notes = loaded.notes,
+					homeworks = loaded.homeworks.map {
+						WearHomework(
+							id = it.id,
+							subject = if (it.due == day) "Fällig in dieser Stunde" else if (it.assigned == day) "In dieser Stunde aufgegeben" else "Hausaufgabe",
+							text = listOfNotNull(it.text.trim(), it.remark?.trim()).joinToString("\n"),
+							due = it.due?.toString() ?: "",
+							completed = it.completed,
+						)
+					},
+				)
+			}.getOrElse {
+				Log.w(TAG, "Stunden-Details für die Uhr fehlgeschlagen", it)
+				WearLessonDetails(date, lessonId, ok = false)
+			}
+			runCatching {
+				Tasks.await(
+					Wearable.getMessageClient(context).sendMessage(nodeId, WearPayload.PATH_LESSON_DETAILS_RESULT, WearPayload.encodeDetails(details)),
+					15, TimeUnit.SECONDS
+				)
+			}.onFailure { Log.w(TAG, "Antwort an die Uhr fehlgeschlagen", it) }
 		}
 	}
 
@@ -236,7 +281,10 @@ class WearSync @Inject constructor(
 		val hasHomework = state != WearLessonState.CANCELLED && elements.any { el ->
 			el.type == ElementType.SUBJECT && dueSubjects.any { it.id == el.id || it.shortName == el.shortName }
 		}
+		fun List<Element>.long() = filter { !it.replaced }.ifEmpty { this }
+			.joinToString(", ") { it.longName.takeIf { n -> n.isNotBlank() } ?: it.shortName }
 		return WearLesson(
+			id = id,
 			start = startDateTime.time.hhmm(),
 			end = endDateTime.time.hhmm(),
 			title = title.ifBlank { infoTexts.firstOrNull()?.text ?: "—" },
@@ -247,6 +295,10 @@ class WearSync @Inject constructor(
 			info = infoTexts.firstOrNull()?.text?.takeIf { it.isNotBlank() },
 			hasHomework = hasHomework,
 			strike = colors.strikeCancelled,
+			infoTexts = infoTexts.map { it.text.trim() }.filter { it.isNotBlank() }.distinct(),
+			subjectLong = subjects.long(),
+			teachersLong = teachers.long(),
+			roomsLong = rooms.long(),
 		)
 	}
 

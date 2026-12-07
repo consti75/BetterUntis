@@ -27,6 +27,10 @@ data class WearPayload(
 		const val PATH_REQUEST_SYNC = "/mega/request-sync"
 		const val PATH_HOMEWORK_DONE = "/mega/homework-done"
 		const val CAPABILITY_PHONE = "mega_untis_phone"
+		/** Uhr → Handy: "Datum|Stunden-ID" */
+		const val PATH_LESSON_DETAILS_REQUEST = "/mega/lesson-details"
+		/** Handy → Uhr: [WearLessonDetails] als JSON */
+		const val PATH_LESSON_DETAILS_RESULT = "/mega/lesson-details-result"
 
 		private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
@@ -35,6 +39,18 @@ data class WearPayload(
 
 		/** Nachricht der Uhr: Hausaufgabe abgehakt / wieder geöffnet */
 		fun homeworkMessage(id: Long, done: Boolean): ByteArray = "$id|${if (done) 1 else 0}".toByteArray()
+
+		fun lessonDetailsRequest(date: String, lessonId: Long): ByteArray = "$date|$lessonId".toByteArray()
+
+		fun parseLessonDetailsRequest(data: ByteArray): Pair<String, Long>? = data.decodeToString().split('|').let { parts ->
+			val id = parts.getOrNull(1)?.toLongOrNull() ?: return null
+			(parts.getOrNull(0) ?: return null) to id
+		}
+
+		fun encodeDetails(details: WearLessonDetails): ByteArray = json.encodeToString(WearLessonDetails.serializer(), details).toByteArray()
+
+		fun decodeDetails(bytes: ByteArray): WearLessonDetails? =
+			runCatching { json.decodeFromString(WearLessonDetails.serializer(), bytes.decodeToString()) }.getOrNull()
 
 		fun parseHomeworkMessage(data: ByteArray): Pair<Long, Boolean>? = data.decodeToString().split('|').let { parts ->
 			val id = parts.getOrNull(0)?.toLongOrNull() ?: return null
@@ -54,6 +70,8 @@ data class WearDay(
 
 @Serializable
 data class WearLesson(
+	/** Stunden-ID (für die Details) */
+	val id: Long = 0,
 	/** HH:mm */
 	val start: String,
 	val end: String,
@@ -69,6 +87,22 @@ data class WearLesson(
 	val hasHomework: Boolean = false,
 	/** Ausfall durchstreichen */
 	val strike: Boolean = false,
+	/** Alle Infotexte (Vertretung, Stundeninfo …) – vollständig für die Detailseite */
+	val infoTexts: List<String> = emptyList(),
+	val subjectLong: String = "",
+	val teachersLong: String = "",
+	val roomsLong: String = "",
+)
+
+/** Lehrstoff & Co. einer Stunde, auf Anfrage der Uhr vom Handy geladen */
+@Serializable
+data class WearLessonDetails(
+	val date: String,
+	val lessonId: Long,
+	val ok: Boolean = true,
+	val topic: String? = null,
+	val notes: String? = null,
+	val homeworks: List<WearHomework> = emptyList(),
 )
 
 @Serializable

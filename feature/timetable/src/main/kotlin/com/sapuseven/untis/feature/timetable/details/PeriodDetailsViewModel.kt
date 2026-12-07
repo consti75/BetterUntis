@@ -18,6 +18,7 @@ import com.sapuseven.untis.core.model.timetable.LessonHomework
 import com.sapuseven.untis.core.domain.homework.HomeworkCompletionRepository
 import com.sapuseven.untis.core.domain.homework.HomeworkReminderController
 import com.sapuseven.untis.core.domain.homework.isCompleted
+import com.sapuseven.untis.core.domain.timetable.GetLessonDetailsUseCase
 import dagger.assisted.Assisted
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -44,8 +45,7 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 	private val userRepository: UserRepository,
 	private val elementRepository: ElementRepository,
 	private val getTimetable: GetTimetableUseCase,
-	private val timetableRepository: TimetableRepository,
-	private val infoCenterRepository: InfoCenterRepository,
+	private val getLessonDetails: GetLessonDetailsUseCase,
 	private val completion: HomeworkCompletionRepository,
 	private val homeworkReminders: HomeworkReminderController,
 ) : ViewModel() {
@@ -93,62 +93,12 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 		if (periods.isEmpty()) return
 		val user = userRepository.getActiveUser()
 		_uiState.update { state -> state.copy(details = periods.associate { it.id to LessonDetailsState.Loading }) }
-
-		// Hausaufgaben-Liste (wie im Hausaufgaben-Tab) – passend nach Fach und Datum zuordnen
-		val homeworkList = viewModelScope.async {
-			val dates = periods.map { it.startDateTime.date }
-			val element = user.element ?: return@async emptyList()
-			runCatching {
-				withTimeoutOrNull(15_000) {
-					infoCenterRepository.getHomework(
-						user,
-						InfoCenterRepository.EventsParams(
-							element.id,
-							element.type,
-							dates.min().minus(HOMEWORK_RANGE_DAYS, DateTimeUnit.DAY),
-							dates.max().plus(HOMEWORK_RANGE_DAYS, DateTimeUnit.DAY),
-						)
-					).first()
-				}
-			}.getOrNull().orEmpty()
+		val result = getLessonDetails(user, periods)
+		_uiState.update { state ->
+			state.copy(details = state.details + result.mapValues { (_, details) ->
+				details?.let { LessonDetailsState.Loaded(it) } ?: LessonDetailsState.Error
+			})
 		}
-
-		coroutineScope {
-			periods.forEach { period ->
-				launch {
-					val result = timetableRepository.getLessonDetails(user, period)
-					val fromList = homeworkList.await()
-						.filter { hw -> hw.matches(period) }
-						.map { hw ->
-							LessonHomework(hw.id, hw.text, hw.remark, hw.startDate, hw.endDate, hw.completed)
-						}
-					val state = result.fold(
-						onSuccess = { details ->
-							LessonDetailsState.Loaded(details.copy(homeworks = withOwnCompletion(user.id, merge(details.homeworks, fromList).onlyFor(period))))
-						},
-						onFailure = {
-							if (fromList.isNotEmpty()) LessonDetailsState.Loaded(LessonDetails(homeworks = withOwnCompletion(user.id, fromList)))
-							else LessonDetailsState.Error
-						}
-					)
-					_uiState.update { it.copy(details = it.details + (period.id to state)) }
-				}
-			}
-		}
-	}
-
-	private fun Homework.matches(period: Period): Boolean {
-		val date = period.startDateTime.date
-		if (startDate != date && endDate != date) return false
-		val subject = subject ?: return false
-		return period.elements.any {
-			it.type == ElementType.SUBJECT && (it.id == subject.id || it.shortName == subject.shortName)
-		}
-	}
-
-	private suspend fun withOwnCompletion(userId: Long, list: List<LessonHomework>): List<LessonHomework> {
-		val own = completion.observe(userId).first()
-		return list.map { it.copy(completed = own.isCompleted(it.id, it.completed)) }
 	}
 
 	/** Hausaufgabe abhaken / wieder öffnen – gespeichert auf dem Handy, Erinnerungen werden angepasst */
@@ -167,22 +117,6 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 			completion.setCompleted(userRepository.getActiveUser().id, homework.id, done)
 			homeworkReminders.refresh()
 		}
-	}
-
-	/**
-	 * Nur Hausaufgaben dieser Stunde: heute aufgegeben oder heute fällig.
-	 * (Untis liefert teils alle Hausaufgaben der ganzen Kurs-Reihe mit.)
-	 */
-	private fun List<LessonHomework>.onlyFor(period: Period): List<LessonHomework> {
-		val date = period.startDateTime.date
-		return filter { it.due == date || it.assigned == date || (it.due == null && it.assigned == null) }
-	}
-
-	private fun merge(a: List<LessonHomework>, b: List<LessonHomework>): List<LessonHomework> =
-		(a + b).distinctBy { it.id }.distinctBy { it.text.trim() to it.due }
-
-	private companion object {
-		const val HOMEWORK_RANGE_DAYS = 31
 	}
 
 	/*val allElements = masterDataRepository.timetableElements

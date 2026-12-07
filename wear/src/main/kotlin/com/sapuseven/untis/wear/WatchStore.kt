@@ -8,6 +8,7 @@ import androidx.wear.watchface.complications.datasource.ComplicationDataSourceUp
 import com.google.android.gms.tasks.Tasks
 import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.Wearable
+import com.sapuseven.untis.core.model.wear.WearLessonDetails
 import com.sapuseven.untis.core.model.wear.WearPayload
 import com.sapuseven.untis.wear.complication.NextLessonComplicationService
 import com.sapuseven.untis.wear.tile.NextLessonTileService
@@ -30,6 +31,42 @@ object WatchStore {
 	private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 	private val _payload = MutableStateFlow<WearPayload?>(null)
 	val payload: StateFlow<WearPayload?> = _payload.asStateFlow()
+
+	/** Lehrstoff & Hausaufgaben je Stunde ("Datum|ID"), auf Anfrage vom Handy geladen */
+	sealed interface DetailState {
+		data object Loading : DetailState
+		data object Failed : DetailState
+		data class Loaded(val details: WearLessonDetails) : DetailState
+	}
+
+	private val _details = MutableStateFlow<Map<String, DetailState>>(emptyMap())
+	val details: StateFlow<Map<String, DetailState>> = _details.asStateFlow()
+
+	fun detailKey(date: String, lessonId: Long) = "$date|$lessonId"
+
+	/** Details beim Handy anfragen; ohne Antwort nach 30 s → Fehler */
+	fun requestDetails(context: Context, date: String, lessonId: Long, force: Boolean = false) {
+		val key = detailKey(date, lessonId)
+		val current = _details.value[key]
+		if (!force && (current is DetailState.Loaded || current == DetailState.Loading)) return
+		_details.value = _details.value + (key to DetailState.Loading)
+		val app = context.applicationContext
+		scope.launch {
+			val sent = sendToPhone(app, WearPayload.PATH_LESSON_DETAILS_REQUEST, WearPayload.lessonDetailsRequest(date, lessonId))
+			if (!sent) {
+				_details.value = _details.value + (key to DetailState.Failed)
+				return@launch
+			}
+			kotlinx.coroutines.delay(30_000)
+			if (_details.value[key] == DetailState.Loading) _details.value = _details.value + (key to DetailState.Failed)
+		}
+	}
+
+	/** Antwort des Handys */
+	fun onDetails(details: WearLessonDetails) {
+		val key = detailKey(details.date, details.lessonId)
+		_details.value = _details.value + (key to if (details.ok) DetailState.Loaded(details) else DetailState.Failed)
+	}
 
 	/** true, solange auf die erste Antwort vom Handy gewartet wird */
 	val syncing = MutableStateFlow(false)
@@ -104,11 +141,18 @@ object WatchStore {
 	/** Hausaufgabe auf der Uhr abhaken – sofort anzeigen, dann ans Handy schicken */
 	fun setHomeworkDone(context: Context, id: Long, done: Boolean) {
 		val app = context.applicationContext
-		val current = _payload.value ?: return
-		val updated = current.copy(homeworks = current.homeworks.map { if (it.id == id) it.copy(completed = done) else it })
-		_payload.value = updated
+		val updated = _payload.value?.let { current ->
+			current.copy(homeworks = current.homeworks.map { if (it.id == id) it.copy(completed = done) else it })
+		}
+		if (updated != null) _payload.value = updated
+		// Auch in geöffneten Stunden-Details abhaken
+		_details.value = _details.value.mapValues { (_, state) ->
+			if (state is DetailState.Loaded) DetailState.Loaded(
+				state.details.copy(homeworks = state.details.homeworks.map { if (it.id == id) it.copy(completed = done) else it })
+			) else state
+		}
 		scope.launch {
-			runCatching { file(app).writeBytes(updated.encode()) }
+			if (updated != null) runCatching { file(app).writeBytes(updated.encode()) }
 			sendToPhone(app, WearPayload.PATH_HOMEWORK_DONE, WearPayload.homeworkMessage(id, done))
 		}
 	}

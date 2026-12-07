@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import com.sapuseven.untis.core.model.timetable.Element
 import com.sapuseven.untis.core.model.timetable.Exam
 import com.sapuseven.untis.core.model.timetable.Homework
+import com.sapuseven.untis.core.ui.common.LinkifiedText
 import com.sapuseven.untis.core.ui.timetable.TimetableColors
 import com.sapuseven.untis.feature.infocenter.R
 import kotlinx.datetime.Clock
@@ -154,9 +155,10 @@ private fun HomeworkCard(item: Homework, colors: TimetableColors) {
 					)
 				}
 				if (item.text.isNotBlank()) {
-					Text(
+					LinkifiedText(
 						item.text.trim(),
-						style = MaterialTheme.typography.bodyLarge,
+						style = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+						maxPreviews = 1,
 						modifier = Modifier.padding(top = 6.dp)
 					)
 				}
@@ -214,7 +216,12 @@ private fun ExamCard(item: Exam, colors: TimetableColors, today: LocalDate) {
 				if (extra.isNotBlank())
 					Text(extra, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
 				item.text?.takeIf { it.isNotBlank() }?.let {
-					Text(it, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 4.dp))
+					LinkifiedText(
+						it,
+						style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface),
+						maxPreviews = 1,
+						modifier = Modifier.padding(top = 4.dp)
+					)
 				}
 			}
 			Spacer(Modifier.width(8.dp))

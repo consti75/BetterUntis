@@ -416,6 +416,7 @@
 	<string name="feature_timetable_mega_topic_loading">Lehrstoff wird geladen …</string>
 	<string name="feature_timetable_mega_topic_error">Lehrstoff konnte nicht geladen werden.</string>
 	<string name="feature_timetable_mega_notes">Notiz der Lehrkraft</string>
+	<string name="feature_timetable_mega_info">Hinweise</string>
 	<string name="feature_timetable_mega_homework">Hausaufgaben</string>
 	<string name="feature_timetable_mega_homework_due_here">Fällig in dieser Stunde</string>
 	<string name="feature_timetable_mega_homework_given_here">In dieser Stunde aufgegeben</string>
@@ -426,4 +427,6 @@
 	<string name="feature_timetable_mega_homework_icon">Hausaufgabe fällig</string>
 	<string name="feature_timetable_mega_homework_mark_done">Als erledigt markieren</string>
 	<string name="feature_timetable_mega_homework_mark_open">Als nicht erledigt markieren</string>
+	<string name="feature_timetable_mega_now">JETZT</string>
+	<string name="feature_timetable_mega_next">NÄCHSTE</string>
 </resources>

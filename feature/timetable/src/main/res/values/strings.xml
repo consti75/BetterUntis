@@ -439,6 +439,7 @@
 	<string name="feature_timetable_mega_topic_loading">Loading lesson topic …</string>
 	<string name="feature_timetable_mega_topic_error">Lesson topic could not be loaded.</string>
 	<string name="feature_timetable_mega_notes">Teacher\'s note</string>
+	<string name="feature_timetable_mega_info">Notes</string>
 	<string name="feature_timetable_mega_homework">Homework</string>
 	<string name="feature_timetable_mega_homework_due_here">Due in this lesson</string>
 	<string name="feature_timetable_mega_homework_given_here">Assigned in this lesson</string>
@@ -449,4 +450,6 @@
 	<string name="feature_timetable_mega_homework_icon">Homework due</string>
 	<string name="feature_timetable_mega_homework_mark_done">Mark as done</string>
 	<string name="feature_timetable_mega_homework_mark_open">Mark as not done</string>
+	<string name="feature_timetable_mega_now">NOW</string>
+	<string name="feature_timetable_mega_next">NEXT</string>
 </resources>

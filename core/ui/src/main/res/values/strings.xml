@@ -471,4 +471,6 @@
 	<string name="core_ui_app_icon_open_app_info">Open app info</string>
 	<string name="core_ui_app_icon_close">Close</string>
 	<string name="core_ui_app_icon_hint">Note: after switching, the icon may move to a different place on the home screen.</string>
+	<string name="core_ui_link_open">Open link</string>
+	<string name="core_ui_link_loading">Loading preview …</string>
 </resources>

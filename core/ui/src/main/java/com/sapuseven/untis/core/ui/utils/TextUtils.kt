@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 
@@ -13,13 +14,33 @@ object TextUtils {
 		return (obj?.toString()?.length ?: 0) == 0
 	}
 
+	private val urlRegex = """(?:https?://|www\.)[\w\-@:%_+.~#?&/=!$'()*,;\[\]]+""".toRegex(RegexOption.IGNORE_CASE)
+	private const val TRAILING_PUNCTUATION = ".,;:!?'\")]}>"
+
+	/** Alle Links im Text (MEGA Untis) – ohne Satzzeichen am Ende, „www.“ wird zu „https://www.“. */
+	fun findUrls(text: String): List<String> =
+		urlRegex.findAll(text).map { normalizeUrl(trimUrl(it.value)) }.distinct().toList()
+
+	/** Entfernt Satzzeichen am Ende eines erkannten Links; Klammern nur, wenn sie nicht zum Link gehören. */
+	private fun trimUrl(raw: String): String {
+		var url = raw
+		while (url.isNotEmpty() && url.last() in TRAILING_PUNCTUATION) {
+			val last = url.last()
+			val opening = when (last) { ')' -> '('; ']' -> '['; '}' -> '{'; else -> null }
+			if (opening != null && url.count { it == opening } >= url.count { it == last }) break
+			url = url.dropLast(1)
+		}
+		return url
+	}
+
+	fun normalizeUrl(url: String): String =
+		if (url.startsWith("http://", true) || url.startsWith("https://", true)) url else "https://$url"
+
 	@Composable
 	fun annotateUrls(
 		text: String,
 		urlColor: Color = MaterialTheme.colorScheme.primary
 	): AnnotatedString = buildAnnotatedString {
-		val urlRegex = """(?:https?://|www\.)[\w-@:%_+.~#?&/=]+""".toRegex()
-
 		var startIndex = 0
 		while (startIndex < text.length) {
 			// find the next match
@@ -36,17 +57,18 @@ object TextUtils {
 				append(text.substring(startIndex, match.range.first))
 			}
 
-			// append matched url
-			appendUrl(match.value, urlColor)
+			// append matched url (ohne Satzzeichen am Ende)
+			val url = trimUrl(match.value)
+			appendUrl(url, urlColor)
 
 			// set new start index to the end of the matched url
-			startIndex = match.range.last + 1
+			startIndex = match.range.first + url.length
 		}
 	}
 
 	private fun AnnotatedString.Builder.appendUrl(url: String, color: Color) {
-		pushStringAnnotation("url", url)
-		withStyle(style = SpanStyle(color = color)) {
+		pushStringAnnotation("url", normalizeUrl(url))
+		withStyle(style = SpanStyle(color = color, textDecoration = TextDecoration.Underline)) {
 			append(url)
 		}
 		pop()

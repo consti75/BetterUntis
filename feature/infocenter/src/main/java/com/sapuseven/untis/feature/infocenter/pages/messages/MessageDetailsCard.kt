@@ -147,6 +147,25 @@ internal fun SharedTransitionScope.MessageDetailsCard(
 											style = MaterialTheme.typography.bodyMedium,
 											text = AnnotatedString.fromHtml((targetState as? MessageDetailsState.Success)?.fullContent ?: "")
 										)
+										// MEGA Untis: Vorschau für Links in der Nachricht
+										(targetState as? MessageDetailsState.Success)?.fullContent?.let { html ->
+											val urls = androidx.compose.runtime.remember(html) {
+												(Regex("""href\s*=\s*["']([^"']+)["']""", RegexOption.IGNORE_CASE).findAll(html)
+													.map { it.groupValues[1] }
+													.filter { it.startsWith("http", ignoreCase = true) }
+													.toList() +
+														com.sapuseven.untis.core.ui.utils.TextUtils.findUrls(html.replace(Regex("<[^>]*>"), " ")))
+													.distinct()
+													.take(3)
+											}
+											val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
+											urls.forEach { url ->
+												com.sapuseven.untis.core.ui.common.LinkPreviewCard(
+													url,
+													modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+												) { runCatching { uriHandler.openUri(url) } }
+											}
+										}
 										Spacer(modifier = Modifier.height(12.dp))
 
 										// Attachments

@@ -7,6 +7,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -314,23 +316,6 @@ private fun TimetableItemDetailsDialogPage(
 		// MEGA Untis: Lehrstoff, Notiz und Hausaufgaben
 		LessonExtras(details, period, Modifier.padding(top = 4.dp), onToggleHomework)
 
-		// Lesson info texts
-		period.infoTexts.forEach {
-			SelectionContainer {
-				ListItem(
-					headlineContent = { Text(it.text) },
-					leadingContent = {
-						Icon(
-							painter = painterResource(id = R.drawable.feature_timetable_info),
-							contentDescription = stringResource(id = R.string.feature_timetable_lesson_info),
-							tint = MaterialTheme.colorScheme.onSurface,
-							modifier = Modifier.padding(horizontal = 8.dp)
-						)
-					}
-				)
-			}
-		}
-
 		// Lesson homeworks
 		period.homeworks.forEach { homeWork ->
 			val endDate = homeWork.endDate
@@ -540,6 +525,7 @@ private fun TimetableItemDetailsDialogPage(
 	}
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun TimetableItemDetailsDialogElement(
 	elements: List<Element>,
@@ -550,8 +536,7 @@ private fun TimetableItemDetailsDialogElement(
 	if (elements.isNotEmpty())
 		ListItem(
 			headlineContent = {
-				Row(
-					modifier = Modifier.horizontalScroll(rememberScrollState()),
+				FlowRow(
 					horizontalArrangement = Arrangement.spacedBy(8.dp)
 				) {
 					elements.forEach { element ->

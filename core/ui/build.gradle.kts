@@ -18,6 +18,8 @@ dependencies {
 	api(libs.material)
 
 	implementation(libs.accompanist.flowlayout)
+	implementation(libs.coil)
+	implementation(libs.kotlinx.coroutines)
 	implementation(libs.androidx.activity.compose)
 	implementation(libs.androidx.compose.ui)
 }

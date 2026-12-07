@@ -31,7 +31,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.Card
@@ -48,15 +47,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.sapuseven.untis.core.model.timetable.InfoTextType
 import com.sapuseven.untis.core.model.timetable.LessonHomework
 import com.sapuseven.untis.core.model.timetable.Period
-import com.sapuseven.untis.core.ui.common.ClickableUrlText
+import com.sapuseven.untis.core.ui.common.LinkifiedText
 import com.sapuseven.untis.feature.timetable.R
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toJavaLocalDate
@@ -72,6 +71,7 @@ internal fun LessonExtras(
 	modifier: Modifier = Modifier,
 	onToggleHomework: (LessonHomework) -> Unit = {},
 ) {
+	val infoTexts = period.infoTexts.filter { it.text.isNotBlank() }
 	AnimatedContent(
 		targetState = state,
 		transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(150)) },
@@ -85,6 +85,15 @@ internal fun LessonExtras(
 				.fillMaxWidth()
 				.padding(horizontal = 16.dp, vertical = 8.dp)
 		) {
+			// Hinweise (z. B. Vertretungstext) – ohne Text, der schon als Notiz der Lehrkraft erscheint
+			// Während des Ladens allgemeine Stunden-Infos zurückhalten (meist die spätere Notiz).
+			val visibleInfos = when (current) {
+				is LessonDetailsState.Loaded -> infoTexts.filterNot { isSameText(it.text, current.details.notes) }
+				LessonDetailsState.Error -> infoTexts
+				else -> infoTexts.filter { it.type != InfoTextType.PERIOD_INFO }
+			}
+			InfoTextsCard(visibleInfos.map { it.text })
+
 			when (current) {
 				null, LessonDetailsState.Loading -> SectionCard(
 					icon = painterResource(R.drawable.feature_timetable_mega_topic),
@@ -119,7 +128,6 @@ internal fun LessonExtras(
 @Composable
 private fun LoadedExtras(state: LessonDetailsState.Loaded, period: Period, onToggleHomework: (LessonHomework) -> Unit) {
 	val details = state.details
-	val uriHandler = LocalUriHandler.current
 
 	SectionCard(
 		icon = painterResource(R.drawable.feature_timetable_mega_topic),
@@ -127,9 +135,7 @@ private fun LoadedExtras(state: LessonDetailsState.Loaded, period: Period, onTog
 	) {
 		val topic = details.topic
 		if (topic != null) {
-			SelectionContainer {
-				ClickableUrlText(topic, style = bodyStyle()) { uriHandler.openUri(it) }
-			}
+			LinkifiedText(topic, style = bodyStyle())
 		} else {
 			Text(
 				stringResource(R.string.feature_timetable_mega_topic_none),
@@ -145,9 +151,7 @@ private fun LoadedExtras(state: LessonDetailsState.Loaded, period: Period, onTog
 			icon = painterResource(R.drawable.feature_timetable_info),
 			title = stringResource(R.string.feature_timetable_mega_notes),
 		) {
-			SelectionContainer {
-				ClickableUrlText(notes, style = bodyStyle()) { uriHandler.openUri(it) }
-			}
+			LinkifiedText(notes, style = bodyStyle())
 		}
 	}
 
@@ -190,7 +194,6 @@ private fun LoadedExtras(state: LessonDetailsState.Loaded, period: Period, onTog
 
 @Composable
 private fun HomeworkItem(hw: LessonHomework, lessonDate: LocalDate, onToggle: () -> Unit) {
-	val uriHandler = LocalUriHandler.current
 	val doneAlpha by animateFloatAsState(if (hw.completed) 0.55f else 1f, tween(250), label = "hwAlpha")
 	Row(verticalAlignment = Alignment.Top) {
 		DoneButton(done = hw.completed, onClick = onToggle)
@@ -200,12 +203,10 @@ private fun HomeworkItem(hw: LessonHomework, lessonDate: LocalDate, onToggle: ()
 				.weight(1f)
 				.alpha(doneAlpha)
 		) {
-			SelectionContainer {
-				ClickableUrlText(
-					hw.text,
-					style = bodyStyle().copy(textDecoration = if (hw.completed) TextDecoration.LineThrough else null)
-				) { uriHandler.openUri(it) }
-			}
+			LinkifiedText(
+				hw.text,
+				style = bodyStyle().copy(textDecoration = if (hw.completed) TextDecoration.LineThrough else null)
+			)
 			hw.remark?.let {
 				Text(
 					it,
@@ -293,6 +294,39 @@ private fun InfoChip(
 		}
 	}
 }
+
+@Composable
+private fun InfoTextsCard(texts: List<String>) {
+	if (texts.isEmpty()) return
+	SectionCard(
+		icon = painterResource(R.drawable.feature_timetable_info),
+		title = stringResource(R.string.feature_timetable_mega_info),
+	) {
+		texts.forEachIndexed { index, text ->
+			if (index > 0) HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
+			LinkifiedText(text, style = bodyStyle())
+		}
+	}
+}
+
+/**
+ * Gleicher Text? Vergleicht ohne HTML, Groß-/Kleinschreibung und Leerzeichen. Ein Hinweis, der
+ * vollständig in der Notiz steckt (oder umgekehrt), zählt ebenfalls als gleich.
+ */
+internal fun isSameText(info: String, notes: String?): Boolean {
+	if (notes.isNullOrBlank()) return false
+	val a = normalizeForCompare(info)
+	val b = normalizeForCompare(notes)
+	if (a.isEmpty() || b.isEmpty()) return false
+	return a == b || (a.length >= 12 && b.contains(a)) || (b.length >= 12 && a.contains(b))
+}
+
+private fun normalizeForCompare(text: String): String =
+	text.replace(Regex("<[^>]*>"), " ")
+		.replace("&nbsp;", " ")
+		.replace(Regex("&[a-zA-Z#0-9]+;"), "")
+		.lowercase()
+		.replace(Regex("[^\\p{L}\\p{N}]+"), "")
 
 @Composable
 private fun SectionCard(

@@ -68,12 +68,27 @@ fun SettingsChangeWatch(viewModel: SettingsViewModel) {
 			title = { Text(stringResource(R.string.feature_settings_mega_changes_enable)) },
 			summary = { Text(stringResource(R.string.feature_settings_mega_changes_enable_desc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.changeWatchEnable },
+			value = { it.changeWatchEnable && !it.changeWatchBatterySaver },
 			onValueChange = { enable ->
 				if (enable && permissionState?.status?.isGranted == false) {
 					permissionState.launchPermissionRequest()
 				} else {
-					scope.launch { viewModel.setChangeWatch(enable) }
+					scope.launch { viewModel.setChangeWatch(enable, batterySaver = false) }
+				}
+			}
+		)
+
+		// Gleicher Echtzeit-Modus, aber seltener geprüft – schont den Akku
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_changes_saver)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_changes_saver_desc)) },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.changeWatchEnable && it.changeWatchBatterySaver },
+			onValueChange = { enable ->
+				if (enable && permissionState?.status?.isGranted == false) {
+					permissionState.launchPermissionRequest()
+				} else {
+					scope.launch { viewModel.setChangeWatch(enable, batterySaver = true) }
 				}
 			}
 		)

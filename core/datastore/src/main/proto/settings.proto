@@ -119,6 +119,9 @@ message UserSettings {
   // MEGA Untis: laufende und nächste Stunde markieren
   bool timetableHighlightCurrent = 72 [default = true];
   int64 timetableHighlightDemoUntil = 73; // Testmodus bis zu diesem Zeitpunkt (Epoch-Millis)
+
+  // MEGA Untis: Echtzeit-Modus „Akku sparen“ (6–8 Uhr jede Minute, 8–22 Uhr alle 15 Minuten, nachts stündlich)
+  bool changeWatchBatterySaver = 74;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

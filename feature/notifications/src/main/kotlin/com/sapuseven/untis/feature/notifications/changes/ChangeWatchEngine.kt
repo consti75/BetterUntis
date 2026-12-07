@@ -50,6 +50,12 @@ class ChangeWatchEngine @Inject constructor(
 			userSettingsDataSource.getSettings(user.id).first().changeWatchEnable
 	}
 
+	/** Akku-spar-Takt nur, wenn alle eingeschalteten Nutzer ihn gewählt haben */
+	suspend fun batterySaver(): Boolean {
+		val users = enabledUsers()
+		return users.isNotEmpty() && users.all { userSettingsDataSource.getSettings(it.id).first().changeWatchBatterySaver }
+	}
+
 	suspend fun check(): Result = mutex.withLock {
 		val users = enabledUsers()
 		if (users.isEmpty()) return Result(true, 0, "Echtzeit-Modus ist aus")

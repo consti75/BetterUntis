@@ -198,6 +198,8 @@ class TimetableViewModel @AssistedInject constructor(
 				)
 			} ?: WeekViewColorScheme.default(),
 			pagerState = pagerState,
+			highlightCurrent = userSettings?.timetableHighlightCurrent ?: true,
+			highlightDemoUntil = userSettings?.timetableHighlightDemoUntil ?: 0L,
 			title = baseState.currentElement?.longName ?: "",
 			eventStyle = userSettings?.let {
 				WeekViewEventStyle(
@@ -367,7 +369,14 @@ data class TimetableUiState(
 	val colorScheme: WeekViewColorScheme = WeekViewColorScheme.default(),
 	val hourList: List<TimeGridUnit> = emptyList(),
 	val holidays: List<WeekViewHoliday> = emptyList(),
-)
+
+	// MEGA Untis: laufende / nächste Stunde markieren
+	val highlightCurrent: Boolean = true,
+	val highlightDemoUntil: Long = 0L,
+) {
+	/** Testmodus aktiv? (läuft nach 2 Minuten von selbst ab) */
+	val highlightDemo: Boolean get() = currentTime.toEpochMilliseconds() < highlightDemoUntil
+}
 
 /*private val allElements = masterDataRepository.timetableElements
 	.stateIn(

@@ -528,4 +528,14 @@
 	<string name="feature_settings_mega_subject_image_remove">Entfernen</string>
 	<string name="feature_settings_mega_subject_image_desc">Das Bild ersetzt die Farbe bei normalen Stunden. Ausfall, Vertretung, Prüfung und „Lehrkraft fehlt“ behalten ihre Statusfarbe.</string>
 	<string name="feature_settings_mega_subject_color">Farbe</string>
+	<string name="feature_settings_mega_subjects_mine">Meine Fächer</string>
+	<string name="feature_settings_mega_subjects_all">Alle Fächer der Schule</string>
+	<string name="feature_settings_mega_subjects_show_all">Alle Fächer der Schule zeigen (%d)</string>
+	<string name="feature_settings_mega_subjects_show_mine">Nur meine Fächer zeigen</string>
+	<string name="feature_settings_mega_category_highlight">Aktuelle Stunde</string>
+	<string name="feature_settings_mega_highlight_current">Jetzt &amp; Nächste markieren</string>
+	<string name="feature_settings_mega_highlight_current_desc">Laufende Stunde mit Rahmen und „JETZT“, die nächste mit gestricheltem Rahmen und „NÄCHSTE“</string>
+	<string name="feature_settings_mega_highlight_demo">Markierung testen</string>
+	<string name="feature_settings_mega_highlight_demo_desc">Zeigt 2 Minuten lang die Markierung, als liefe gerade die 2. Stunde von heute (am Wochenende: vom nächsten Schultag)</string>
+	<string name="feature_settings_mega_highlight_demo_started">Testmodus läuft 2 Minuten – öffne jetzt den Stundenplan</string>
 </resources>

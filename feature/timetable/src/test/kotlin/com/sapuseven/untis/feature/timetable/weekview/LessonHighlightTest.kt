@@ -57,4 +57,17 @@ internal class LessonHighlightTest {
 		assertFalse(isSameText("Vertretung für Frau Müller", note))
 		assertFalse(isSameText("Raumänderung", null))
 	}
+
+	@Test
+	fun demo_usesTodayOrNextSchoolDay() {
+		// Wochenende/Ferien davor → nächster Schultag; nur eine Stunde am 8.12. → die erste
+		val next = demoHighlightTime(events.drop(1).filter { it.start.date.dayOfMonth == 8 }, LocalDateTime.parse("2026-12-06T15:00"))
+		assertEquals(LocalDateTime.parse("2026-12-08T08:05"), next)
+		val sameDay = demoHighlightTime(events, LocalDateTime.parse("2026-12-07T15:00"))
+		assertEquals(LocalDateTime.parse("2026-12-07T08:55"), sameDay)
+		assertEquals(
+			mapOf(2L to LessonHighlight.NOW, 4L to LessonHighlight.NEXT),
+			computeLessonHighlights(events, sameDay!!)
+		)
+	}
 }

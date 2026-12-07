@@ -115,6 +115,10 @@ message UserSettings {
 
   // MEGA Untis: eigenes Bild statt Farbe je Fach (Kürzel -> absoluter Dateipfad im App-Speicher)
   map<string, string> subjectImages = 71;
+
+  // MEGA Untis: laufende und nächste Stunde markieren
+  bool timetableHighlightCurrent = 72 [default = true];
+  int64 timetableHighlightDemoUntil = 73; // Testmodus bis zu diesem Zeitpunkt (Epoch-Millis)
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

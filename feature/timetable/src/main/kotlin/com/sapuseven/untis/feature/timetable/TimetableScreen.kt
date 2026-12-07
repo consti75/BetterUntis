@@ -42,6 +42,7 @@ import com.sapuseven.untis.core.ui.functional.insetsPaddingValues
 import com.sapuseven.untis.feature.timetable.drawer.NavItemNavigation
 import com.sapuseven.untis.feature.timetable.drawer.TimetableDrawer
 import com.sapuseven.untis.feature.timetable.weekview.WeekView
+import com.sapuseven.untis.feature.timetable.weekview.LessonHighlightMode
 import com.sapuseven.untis.feature.timetable.weekview.WeekViewStyle
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalTime
@@ -166,6 +167,11 @@ internal fun TimetableScreen(
 							//TODO viewModel.onZoom(zoomLevel)
 						},
 						currentTime = uiState.currentTime.toLocalDateTime(TimeZone.currentSystemDefault()),
+						highlightMode = when {
+							uiState.highlightDemo -> LessonHighlightMode.DEMO
+							uiState.highlightCurrent -> LessonHighlightMode.ON
+							else -> LessonHighlightMode.OFF
+						},
 						startTime = uiState.hourList.firstOrNull()?.startTime ?: LocalTime.fromSecondOfDay(0),
 						endTime = uiState.hourList.lastOrNull()?.endTime ?: LocalTime.fromSecondOfDay(0),
 						endTimeOffset = navBarHeight,

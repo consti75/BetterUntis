@@ -196,6 +196,27 @@ fun SettingsCategoryStyling(
 		)
 	}
 
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_highlight)) {
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_highlight_current)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_highlight_current_desc)) },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.timetableHighlightCurrent },
+			onValueChange = { timetableHighlightCurrent = it }
+		)
+
+		val context = androidx.compose.ui.platform.LocalContext.current
+		val demoStarted = stringResource(R.string.feature_settings_mega_highlight_demo_started)
+		Preference(
+			title = { Text(stringResource(R.string.feature_settings_mega_highlight_demo)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_highlight_demo_desc)) },
+			onClick = {
+				viewModel.startHighlightDemo()
+				android.widget.Toast.makeText(context, demoStarted, android.widget.Toast.LENGTH_LONG).show()
+			}
+		)
+	}
+
 	LayoutPreferences(viewModel)
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_holidays)) {

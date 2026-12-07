@@ -12,6 +12,8 @@ import com.sapuseven.untis.core.domain.repository.ElementRepository
 import com.sapuseven.untis.core.domain.repository.UserRepository
 import com.sapuseven.untis.core.domain.service.AutoMuteService
 import com.sapuseven.untis.core.domain.worker.TimetableActionService
+import com.sapuseven.untis.core.domain.timetable.isCancelled
+import com.sapuseven.untis.core.domain.timetable.isIrregular
 import com.sapuseven.untis.core.model.timetable.Element
 import com.sapuseven.untis.core.model.timetable.ElementType
 import dagger.assisted.Assisted
@@ -40,6 +42,7 @@ class SettingsViewModel @AssistedInject constructor(
 	private val userRepository: UserRepository,
 	private val changeWatchController: com.sapuseven.untis.core.domain.changes.ChangeWatchController,
 	private val homeworkReminderController: com.sapuseven.untis.core.domain.homework.HomeworkReminderController,
+	private val getTimetable: com.sapuseven.untis.core.domain.timetable.GetTimetableUseCase,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -55,6 +58,38 @@ class SettingsViewModel @AssistedInject constructor(
 		started = SharingStarted.WhileSubscribed(5_000),
 		initialValue = emptyMap()
 	)
+
+	/**
+	 * Fächer aus dem eigenen Stundenplan (MEGA Untis), ±4 Wochen um heute.
+	 * `null` = wird noch geladen.
+	 */
+	private val _mySubjects = kotlinx.coroutines.flow.MutableStateFlow<List<Element>?>(null)
+	val mySubjects: StateFlow<List<Element>?> = _mySubjects
+
+	fun loadMySubjects() {
+		if (_mySubjects.value != null) return
+		viewModelScope.launch {
+			val subjects = runCatching {
+				val user = userRepository.getActiveUser()
+				val element = user.element ?: return@runCatching emptyList()
+				val pages = -4..4
+				suspend fun load(page: Int, from: com.sapuseven.untis.core.domain.cache.FromCache) = runCatching {
+					kotlinx.coroutines.withTimeoutOrNull(20_000) { getTimetable(user, element, page, from).firstOrNull() }?.periods
+				}.getOrNull().orEmpty()
+
+				var periods = pages.flatMap { load(it, com.sapuseven.untis.core.domain.cache.FromCache.IF_HAVE) }
+				if (periods.isEmpty()) {
+					periods = (0..1).flatMap { load(it, com.sapuseven.untis.core.domain.cache.FromCache.CACHED_THEN_LOAD) }
+				}
+				// Nur Fächer aus normalen Stunden – Vertretungsfächer anderer Klassen gehören nicht dazu
+				val regular = periods.filterNot { it.isIrregular() || it.isCancelled() }
+				val source = regular.ifEmpty { periods }
+				source.flatMap { period -> period.elements.filter { it.type == ElementType.SUBJECT && !it.replaced } }
+					.distinctBy { it.shortName }
+			}.getOrDefault(emptyList())
+			_mySubjects.value = subjects
+		}
+	}
 
 	val notificationsEnabled: StateFlow<Boolean> = userSettingsDataSource.getSettings()
 		.map { it.notificationsEnable }
@@ -174,6 +209,14 @@ class SettingsViewModel @AssistedInject constructor(
 			removeSubjectImages(subject)
 		}
 		old?.let { com.sapuseven.untis.feature.settings.util.SubjectImageStore.delete(it) }
+	}
+
+	/** Testmodus der Jetzt/Nächste-Markierung für 2 Minuten starten (MEGA Untis) */
+	fun startHighlightDemo() = viewModelScope.launch {
+		userSettingsDataSource.updateSettings {
+			timetableHighlightDemoUntil = System.currentTimeMillis() + 2 * 60 * 1000
+			timetableHighlightCurrent = true
+		}
 	}
 
 	/** Fertiges Farb-Paket anwenden (MEGA Untis) */

@@ -384,6 +384,24 @@ private fun DrawScope.drawCropped(painter: Painter) {
 /** MEGA Untis: Markierung der Stunde, die gerade läuft bzw. als Nächstes kommt */
 enum class LessonHighlight { NOW, NEXT }
 
+/** Markierung aus, an oder im Testmodus (simulierte Uhrzeit) */
+enum class LessonHighlightMode { OFF, ON, DEMO }
+
+/**
+ * Testmodus: tut so, als liefe gerade die zweite Stunde des nächsten Schultags (ab heute) –
+ * so sieht man „JETZT“ und „NÄCHSTE“ auch nach der Schule oder am Wochenende.
+ */
+fun <T> demoHighlightTime(events: Collection<WeekViewEvent<T>>, now: LocalDateTime): LocalDateTime? {
+	val lessons = events.filter { it.data != null && !it.cancelled }
+	if (lessons.isEmpty()) return null
+	val days = lessons.map { it.start.date }.distinct().sorted()
+	val day = days.firstOrNull { it >= now.date } ?: days.last()
+	val starts = lessons.filter { it.start.date == day }.map { it.start }.distinct().sorted()
+	val pick = starts.getOrElse(1) { starts.first() }
+	val seconds = (pick.time.toSecondOfDay() + 5 * 60).coerceAtMost(24 * 3600 - 1)
+	return LocalDateTime(pick.date, kotlinx.datetime.LocalTime.fromSecondOfDay(seconds))
+}
+
 /** Markierungen nach Event-ID, bereitgestellt von der Wochenansicht */
 val LocalLessonHighlights = compositionLocalOf<Map<Long, LessonHighlight>> { emptyMap() }
 

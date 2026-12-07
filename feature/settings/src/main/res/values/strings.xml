@@ -553,4 +553,14 @@
 	<string name="feature_settings_mega_subject_image_remove">Remove</string>
 	<string name="feature_settings_mega_subject_image_desc">The image replaces the color of regular lessons. Cancelled, substitution, exam and teacher-absent lessons keep their status color.</string>
 	<string name="feature_settings_mega_subject_color">Color</string>
+	<string name="feature_settings_mega_subjects_mine">My subjects</string>
+	<string name="feature_settings_mega_subjects_all">All subjects of the school</string>
+	<string name="feature_settings_mega_subjects_show_all">Show all subjects of the school (%d)</string>
+	<string name="feature_settings_mega_subjects_show_mine">Show only my subjects</string>
+	<string name="feature_settings_mega_category_highlight">Current lesson</string>
+	<string name="feature_settings_mega_highlight_current">Mark now &amp; next</string>
+	<string name="feature_settings_mega_highlight_current_desc">Running lesson with a frame and \"NOW\", the next one with a dashed frame and \"NEXT\"</string>
+	<string name="feature_settings_mega_highlight_demo">Test the marking</string>
+	<string name="feature_settings_mega_highlight_demo_desc">Shows the marking for 2 minutes as if the 2nd lesson of today were running (on weekends: of the next school day)</string>
+	<string name="feature_settings_mega_highlight_demo_started">Test mode runs for 2 minutes – open the timetable now</string>
 </resources>

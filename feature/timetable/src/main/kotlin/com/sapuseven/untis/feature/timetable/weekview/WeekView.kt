@@ -614,6 +614,8 @@ fun <T> WeekView(
 	modifier: Modifier = Modifier,
 	onZoom: suspend (zoomLevel: Float) -> Unit = {},
 	currentTime: kotlinx.datetime.LocalDateTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()),
+	/** MEGA Untis: Markierung der laufenden / nächsten Stunde */
+	highlightMode: LessonHighlightMode = LessonHighlightMode.ON,
 	sharedTransitionScope: SharedTransitionScope,
 	animatedVisibilityScope: AnimatedVisibilityScope,
 	eventContent: @Composable SharedTransitionScope.(event: WeekViewEvent<T>) -> Unit = { event ->
@@ -756,8 +758,14 @@ fun <T> WeekView(
 			}
 
 			// MEGA Untis: aktuelle und nächste Stunde hervorheben
-			val lessonHighlights = remember(events, currentTime) {
-				computeLessonHighlights(events.values.flatten(), currentTime)
+			val lessonHighlights = remember(events, currentTime, highlightMode) {
+				val all = events.values.flatten()
+				when (highlightMode) {
+					LessonHighlightMode.OFF -> emptyMap()
+					LessonHighlightMode.ON -> computeLessonHighlights(all, currentTime)
+					LessonHighlightMode.DEMO -> demoHighlightTime(all, currentTime)
+						?.let { computeLessonHighlights(all, it) }.orEmpty()
+				}
 			}
 			CompositionLocalProvider(LocalLessonHighlights provides lessonHighlights) {
 				HorizontalPager(state = pagerState) { index ->

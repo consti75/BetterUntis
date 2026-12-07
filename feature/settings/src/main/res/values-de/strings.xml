@@ -418,10 +418,10 @@
     <string name="feature_settings_mega_category_regular">Normale Stunden</string>
     <string name="feature_settings_mega_regular_mode">Farbe normaler Stunden</string>
     <string name="feature_settings_mega_regular_custom">Eigene Farbe</string>
-    <string name="feature_settings_mega_subject_colors">Fächerfarben anpassen</string>
-    <string name="feature_settings_mega_subject_colors_desc">Jedem Fach eine eigene Farbe geben</string>
-    <string name="feature_settings_mega_subject_colors_title">Fächerfarben</string>
-    <string name="feature_settings_mega_subject_colors_hint">Tippe auf ein Fach, um eine Farbe auszuwählen. Fächerfarben werden benutzt, wenn bei „Farbe normaler Stunden“ „Automatisch pro Fach“ eingestellt ist.</string>
+    <string name="feature_settings_mega_subject_colors">Fächerfarben &amp; Bilder</string>
+    <string name="feature_settings_mega_subject_colors_desc">Jedem Fach eine eigene Farbe oder ein eigenes Bild geben</string>
+    <string name="feature_settings_mega_subject_colors_title">Fächerfarben &amp; Bilder</string>
+    <string name="feature_settings_mega_subject_colors_hint">Tippe auf ein Fach, um ein eigenes Bild oder eine Farbe auszuwählen. Bilder werden immer bei normalen Stunden gezeigt; Farben, wenn bei „Farbe normaler Stunden“ „Automatisch pro Fach“ eingestellt ist.</string>
     <string name="feature_settings_mega_subject_colors_empty">Noch keine Fächer geladen. Öffne zuerst einmal den Stundenplan.</string>
     <string name="feature_settings_mega_subject_auto">Automatisch</string>
     <string name="feature_settings_mega_subject_custom">Eigene Farbe</string>
@@ -511,4 +511,21 @@
     </plurals>
     <string name="feature_settings_mega_long_subject_names">Fächer ausschreiben</string>
     <string name="feature_settings_mega_long_subject_names_desc">Im Stundenplan „Mathematik“ statt „M“ anzeigen</string>
+	<string name="feature_settings_mega_presets">Farb-Pakete</string>
+	<string name="feature_settings_mega_presets_desc">Ein Tipp setzt alle Farben auf einmal – für normale Stunden, Vertretung, Lehrkraft fehlt, Prüfung, Ausfall und Vorschau. Einzelne Farben kannst du danach unten noch anpassen.</string>
+	<string name="feature_settings_mega_preset_mega">MEGA Standard</string>
+	<string name="feature_settings_mega_preset_pastel">Pastell</string>
+	<string name="feature_settings_mega_preset_ocean">Ozean</string>
+	<string name="feature_settings_mega_preset_forest">Wald</string>
+	<string name="feature_settings_mega_preset_sunset">Abendrot</string>
+	<string name="feature_settings_mega_preset_berry">Beere</string>
+	<string name="feature_settings_mega_preset_night">Nacht</string>
+	<string name="feature_settings_mega_preset_neon">Neon</string>
+	<string name="feature_settings_mega_preset_mono">Schlicht</string>
+	<string name="feature_settings_mega_subject_image">Eigenes Bild</string>
+	<string name="feature_settings_mega_subject_image_pick">Bild wählen</string>
+	<string name="feature_settings_mega_subject_image_change">Anderes Bild</string>
+	<string name="feature_settings_mega_subject_image_remove">Entfernen</string>
+	<string name="feature_settings_mega_subject_image_desc">Das Bild ersetzt die Farbe bei normalen Stunden. Ausfall, Vertretung, Prüfung und „Lehrkraft fehlt“ behalten ihre Statusfarbe.</string>
+	<string name="feature_settings_mega_subject_color">Farbe</string>
 </resources>

@@ -150,6 +150,37 @@ class SettingsViewModel @AssistedInject constructor(
 		}
 	}
 
+	/**
+	 * Eigenes Bild für ein Fach (MEGA Untis): wird verkleinert in den App-Speicher kopiert,
+	 * damit es auch nach dem Löschen aus der Galerie erhalten bleibt.
+	 */
+	fun setSubjectImage(subject: String, uri: android.net.Uri) = viewModelScope.launch {
+		val file = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+			com.sapuseven.untis.feature.settings.util.SubjectImageStore.save(context, subject, uri)
+		} ?: return@launch
+		var old: String? = null
+		userSettingsDataSource.updateSettings {
+			old = subjectImagesMap[subject]
+			putSubjectImages(subject, file.absolutePath)
+		}
+		old?.takeIf { it != file.absolutePath }?.let { com.sapuseven.untis.feature.settings.util.SubjectImageStore.delete(it) }
+	}
+
+	/** Bild eines Fachs entfernen – das Fach bekommt wieder seine Farbe */
+	fun removeSubjectImage(subject: String) = viewModelScope.launch {
+		var old: String? = null
+		userSettingsDataSource.updateSettings {
+			old = subjectImagesMap[subject]
+			removeSubjectImages(subject)
+		}
+		old?.let { com.sapuseven.untis.feature.settings.util.SubjectImageStore.delete(it) }
+	}
+
+	/** Fertiges Farb-Paket anwenden (MEGA Untis) */
+	fun applyColorPreset(preset: com.sapuseven.untis.feature.settings.fragments.ColorPreset) = viewModelScope.launch {
+		userSettingsDataSource.updateSettings { preset.applyTo(this) }
+	}
+
 	/** Eigene Farbe für ein Fach setzen; `null` = wieder automatisch */
 	fun setSubjectColor(subject: String, color: Int?) = viewModelScope.launch {
 		userSettingsDataSource.updateSettings {

@@ -74,6 +74,8 @@ fun SettingsCategoryStyling(
 
 	TimetablePreview(settings)
 
+	ColorPresetRow(settings) { viewModel.applyColorPreset(it) }
+
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_regular)) {
 		ListPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_regular_mode)) },
@@ -96,9 +98,8 @@ fun SettingsCategoryStyling(
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_subject_colors)) },
 			summary = { Text(stringResource(R.string.feature_settings_mega_subject_colors_desc)) },
-			enabledCondition = { it.timetableRegularColorMode == RegularColorMode.COLOR_MODE_SUBJECT },
 			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.subjectColorsCount },
+			value = { it.subjectColorsCount + it.subjectImagesCount },
 			onClick = { onOpenSubjectColors() },
 		)
 

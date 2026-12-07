@@ -10,6 +10,7 @@ android {
 dependencies {
 	implementation(projects.core.domain)
 	implementation(libs.accompanist.permissions)
+	implementation(libs.coil)
 	implementation(libs.fornewid.material.motion.compose.core)
 	implementation(libs.mikepenz.aboutlibraries.core)
 	implementation(libs.mikepenz.aboutlibraries.compose)

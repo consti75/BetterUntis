@@ -1,5 +1,22 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
+import java.io.File
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,6 +37,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +67,12 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 		.sortedBy { it.longName.ifBlank { it.shortName }.lowercase() }
 
 	var editing by remember { mutableStateOf<Pair<String, String>?>(null) }
+	var pickingFor by rememberSaveable { mutableStateOf<String?>(null) }
+	val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+		val subject = pickingFor
+		if (uri != null && subject != null) viewModel.setSubjectImage(subject, uri)
+		pickingFor = null
+	}
 
 	Text(
 		stringResource(R.string.feature_settings_mega_subject_colors_hint),
@@ -66,18 +90,22 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 
 	subjects.forEach { subject ->
 		val custom = colors.subjectColors[subject.shortName]
+		val image = colors.subjectImageFor(subject.shortName)
 		val color = Color(colors.subjectColorFor(subject.shortName))
 		ListItem(
 			headlineContent = { Text(subject.longName.ifBlank { subject.shortName }) },
 			supportingContent = {
 				Text(
 					subject.shortName + " · " + stringResource(
-						if (custom != null) R.string.feature_settings_mega_subject_custom
-						else R.string.feature_settings_mega_subject_auto
+						when {
+							image != null -> R.string.feature_settings_mega_subject_image
+							custom != null -> R.string.feature_settings_mega_subject_custom
+							else -> R.string.feature_settings_mega_subject_auto
+						}
 					)
 				)
 			},
-			leadingContent = { SubjectBadge(subject.shortName, color) },
+			leadingContent = { SubjectBadge(subject.shortName, color, image) },
 			modifier = Modifier.clickable {
 				editing = subject.shortName to subject.longName.ifBlank { subject.shortName }
 			}
@@ -90,6 +118,67 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 			onDismissRequest = { editing = null },
 			title = { Text(longName) },
 			text = {
+				val image = colors.subjectImageFor(shortName)
+				Column(Modifier.verticalScroll(rememberScrollState())) {
+				// Eigenes Bild
+				Text(
+					stringResource(R.string.feature_settings_mega_subject_image),
+					style = MaterialTheme.typography.titleSmall,
+					color = MaterialTheme.colorScheme.primary,
+				)
+				Text(
+					stringResource(R.string.feature_settings_mega_subject_image_desc),
+					style = MaterialTheme.typography.bodySmall,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					modifier = Modifier.padding(top = 2.dp, bottom = 8.dp)
+				)
+				if (image != null) {
+					Box(
+						contentAlignment = Alignment.Center,
+						modifier = Modifier
+							.fillMaxWidth()
+							.height(96.dp)
+							.clip(RoundedCornerShape(14.dp))
+					) {
+						AsyncImage(
+							model = File(image),
+							contentDescription = null,
+							contentScale = ContentScale.Crop,
+							modifier = Modifier.matchParentSize()
+						)
+						Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = 0.25f)))
+						Text(
+							shortName,
+							style = MaterialTheme.typography.titleLarge.copy(
+								shadow = Shadow(Color.Black.copy(alpha = 0.85f), Offset(0f, 1f), 6f)
+							),
+							fontWeight = FontWeight.Bold,
+							color = Color.White
+						)
+					}
+					Spacer(Modifier.height(8.dp))
+				}
+				Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+					FilledTonalButton(onClick = {
+						pickingFor = shortName
+						editing = null
+						imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+					}) {
+						Text(stringResource(if (image != null) R.string.feature_settings_mega_subject_image_change else R.string.feature_settings_mega_subject_image_pick))
+					}
+					if (image != null) {
+						OutlinedButton(onClick = { viewModel.removeSubjectImage(shortName) }) {
+							Text(stringResource(R.string.feature_settings_mega_subject_image_remove))
+						}
+					}
+				}
+
+				Text(
+					stringResource(R.string.feature_settings_mega_subject_color),
+					style = MaterialTheme.typography.titleSmall,
+					color = MaterialTheme.colorScheme.primary,
+					modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+				)
 				FlowRow(
 					horizontalArrangement = Arrangement.spacedBy(8.dp),
 					verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -113,6 +202,7 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 						)
 					}
 				}
+				}
 			},
 			confirmButton = {
 				TextButton(onClick = {
@@ -130,7 +220,7 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 }
 
 @Composable
-private fun SubjectBadge(shortName: String, color: Color) {
+private fun SubjectBadge(shortName: String, color: Color, image: String? = null) {
 	Box(
 		contentAlignment = Alignment.Center,
 		modifier = Modifier
@@ -138,11 +228,22 @@ private fun SubjectBadge(shortName: String, color: Color) {
 			.clip(RoundedCornerShape(8.dp))
 			.background(color)
 	) {
+		if (image != null) {
+			AsyncImage(
+				model = File(image),
+				contentDescription = null,
+				contentScale = ContentScale.Crop,
+				modifier = Modifier.matchParentSize()
+			)
+			Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = 0.3f)))
+		}
 		Text(
 			shortName.take(4),
 			fontWeight = FontWeight.Bold,
-			style = MaterialTheme.typography.labelLarge,
-			color = if (color.luminance() > 0.4f) Color.Black else Color.White
+			style = MaterialTheme.typography.labelLarge.copy(
+				shadow = if (image != null) Shadow(Color.Black.copy(alpha = 0.85f), Offset(0f, 1f), 4f) else null
+			),
+			color = if (image != null || color.luminance() <= 0.4f) Color.White else Color.Black
 		)
 	}
 }

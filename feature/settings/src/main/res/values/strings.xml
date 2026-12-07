@@ -443,9 +443,9 @@
     <string name="feature_settings_mega_category_regular">Regular lessons</string>
     <string name="feature_settings_mega_regular_mode">Color of regular lessons</string>
     <string name="feature_settings_mega_regular_custom">Custom color</string>
-    <string name="feature_settings_mega_subject_colors">Customize subject colors</string>
-    <string name="feature_settings_mega_subject_colors_desc">Give every subject its own color</string>
-    <string name="feature_settings_mega_subject_colors_title">Subject colors</string>
+    <string name="feature_settings_mega_subject_colors">Subject colors &amp; images</string>
+    <string name="feature_settings_mega_subject_colors_desc">Give every subject its own color or image</string>
+    <string name="feature_settings_mega_subject_colors_title">Subject colors &amp; images</string>
     <string name="feature_settings_mega_subject_colors_hint">Tap a subject to choose a color. Subject colors are used when \"Color of regular lessons\" is set to \"Automatic per subject\".</string>
     <string name="feature_settings_mega_subject_colors_empty">No subjects loaded yet. Open the timetable once first.</string>
     <string name="feature_settings_mega_subject_auto">Automatic</string>
@@ -536,4 +536,21 @@
     </plurals>
     <string name="feature_settings_mega_long_subject_names">Full subject names</string>
     <string name="feature_settings_mega_long_subject_names_desc">Show “Mathematics” instead of “M” in the timetable</string>
+	<string name="feature_settings_mega_presets">Color packs</string>
+	<string name="feature_settings_mega_presets_desc">One tap sets all colors at once – regular lessons, substitution, teacher absent, exam, cancelled and preview. You can still fine-tune single colors below.</string>
+	<string name="feature_settings_mega_preset_mega">MEGA default</string>
+	<string name="feature_settings_mega_preset_pastel">Pastel</string>
+	<string name="feature_settings_mega_preset_ocean">Ocean</string>
+	<string name="feature_settings_mega_preset_forest">Forest</string>
+	<string name="feature_settings_mega_preset_sunset">Sunset</string>
+	<string name="feature_settings_mega_preset_berry">Berry</string>
+	<string name="feature_settings_mega_preset_night">Night</string>
+	<string name="feature_settings_mega_preset_neon">Neon</string>
+	<string name="feature_settings_mega_preset_mono">Plain</string>
+	<string name="feature_settings_mega_subject_image">Custom image</string>
+	<string name="feature_settings_mega_subject_image_pick">Choose image</string>
+	<string name="feature_settings_mega_subject_image_change">Other image</string>
+	<string name="feature_settings_mega_subject_image_remove">Remove</string>
+	<string name="feature_settings_mega_subject_image_desc">The image replaces the color of regular lessons. Cancelled, substitution, exam and teacher-absent lessons keep their status color.</string>
+	<string name="feature_settings_mega_subject_color">Color</string>
 </resources>

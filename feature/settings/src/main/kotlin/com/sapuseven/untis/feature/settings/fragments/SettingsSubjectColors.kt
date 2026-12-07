@@ -33,6 +33,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -62,8 +64,17 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 	val settings by viewModel.userSettingsDataSource.getSettings().collectAsState(initial = null)
 	val colors = TimetableColors.from(settings)
 
-	val subjects = elements[ElementType.SUBJECT].orEmpty()
-		.distinctBy { it.shortName }
+	val mySubjects by viewModel.mySubjects.collectAsState()
+	LaunchedEffect(Unit) { viewModel.loadMySubjects() }
+	var showAll by rememberSaveable { mutableStateOf(false) }
+
+	val schoolSubjects = elements[ElementType.SUBJECT].orEmpty().distinctBy { it.shortName }
+	val schoolByShort = schoolSubjects.associateBy { it.shortName }
+	// Eigene Fächer mit vollem Namen aus der Schulliste
+	val own = mySubjects.orEmpty().map { mine ->
+		schoolByShort[mine.shortName]?.takeIf { it.longName.isNotBlank() } ?: mine
+	}
+	val subjects = (if (showAll || own.isEmpty()) schoolSubjects else own)
 		.sortedBy { it.longName.ifBlank { it.shortName }.lowercase() }
 
 	var editing by remember { mutableStateOf<Pair<String, String>?>(null) }
@@ -80,6 +91,17 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 		color = MaterialTheme.colorScheme.onSurfaceVariant,
 		modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
 	)
+
+	if (mySubjects == null) {
+		LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp))
+	} else if (own.isNotEmpty()) {
+		Text(
+			stringResource(if (showAll) R.string.feature_settings_mega_subjects_all else R.string.feature_settings_mega_subjects_mine),
+			style = MaterialTheme.typography.titleSmall,
+			color = MaterialTheme.colorScheme.primary,
+			modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+		)
+	}
 
 	if (subjects.isEmpty()) {
 		Text(
@@ -110,6 +132,18 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 				editing = subject.shortName to subject.longName.ifBlank { subject.shortName }
 			}
 		)
+	}
+
+	if (own.isNotEmpty()) {
+		TextButton(
+			onClick = { showAll = !showAll },
+			modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
+		) {
+			Text(
+				if (showAll) stringResource(R.string.feature_settings_mega_subjects_show_mine)
+				else stringResource(R.string.feature_settings_mega_subjects_show_all, schoolSubjects.size)
+			)
+		}
 	}
 
 	editing?.let { (shortName, longName) ->

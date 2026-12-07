@@ -50,7 +50,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
           REPORT_EMAIL: ${{ secrets.REPORT_EMAIL }}
-        run: ./gradlew assembleFossRelease --stacktrace
+        run: ./gradlew assembleFossRelease :wear:assembleRelease --stacktrace
 
       - name: APK umbenennen
         id: apk
@@ -61,6 +61,10 @@ jobs:
           NAME="MEGA-Untis-${VERSION}-build${GITHUB_RUN_NUMBER}.apk"
           mkdir -p dist
           cp app/build/outputs/apk/foss/release/*.apk "dist/$NAME"
+          # Uhr-App (Wear OS) – gleicher Schlüssel, gleiche Paket-ID
+          WEAR_NAME="MEGA-Untis-Uhr-${VERSION}-build${GITHUB_RUN_NUMBER}.apk"
+          cp wear/build/outputs/apk/release/wear-release.apk "dist/$WEAR_NAME"
+          echo "wear=$WEAR_NAME" >> "$GITHUB_OUTPUT"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
@@ -75,12 +79,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NAME: ${{ steps.apk.outputs.name }}
+          WEAR: ${{ steps.apk.outputs.wear }}
           VERSION: ${{ steps.apk.outputs.version }}
           BRANCH: ${{ steps.apk.outputs.branch }}
         run: |
           TAG="build-${GITHUB_RUN_NUMBER}"
           MSG=$(git log -1 --pretty=%s)
-          gh release create "$TAG" "dist/$NAME" \
+          gh release create "$TAG" "dist/$NAME" "dist/$WEAR" \
             --target "$GITHUB_SHA" \
             --prerelease \
             --title "MEGA Untis ${VERSION} (Build ${GITHUB_RUN_NUMBER})" \

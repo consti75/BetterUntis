@@ -118,6 +118,7 @@ dependencies {
 	implementation(libs.androidx.work)
 	implementation(libs.material)
 	implementation(libs.coil)
+	implementation(libs.play.services.wearable)
 	implementation(libs.kotlinx.serialization.json)
 
 	ksp(libs.hilt.compiler)

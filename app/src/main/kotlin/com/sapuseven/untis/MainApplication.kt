@@ -30,6 +30,9 @@ class MainApplication : Application(), Configuration.Provider {
 	@Inject
 	lateinit var workerFactory: HiltWorkerFactory;
 
+	@Inject
+	lateinit var wearSync: com.sapuseven.untis.wear.WearSync
+
 	@OptIn(DelicateCoroutinesApi::class)
 	override fun onCreate() {
 		super.onCreate()
@@ -52,6 +55,12 @@ class MainApplication : Application(), Configuration.Provider {
 				cancelAllWorkByTag(TAG_DAILY_WORK)
 				enqueue(OneTimeWorkRequestBuilder<DailyWorker>().build())
 			}
+		}
+
+		// MEGA Untis: Stundenplan, Hausaufgaben und Farben an die Uhr schicken
+		runCatching {
+			wearSync.start()
+			com.sapuseven.untis.wear.WearSyncWorker.schedule(this)
 		}
 	}
 

@@ -320,15 +320,15 @@
 	<string name="feature_settings_preference_week_snap_to_days_summary">instead of weeks</string>
 	<string name="feature_settings_preferences_connectivity">Connectivity</string>
 	<string name="feature_settings_preferences_general">General</string>
-	<string name="feature_settings_preferences_general_summary">Auto-Mute, error reporting</string>
+	<string name="feature_settings_preferences_general_summary">Language, silent during lessons, error reports</string>
 	<string name="feature_settings_preferences_info">About</string>
 	<string name="feature_settings_preferences_info_summary">Version, license, contributors</string>
 	<string name="feature_settings_preferences_notifications">Notifications</string>
-	<string name="feature_settings_preferences_notifications_summary">Break notifications, visible fields</string>
+	<string name="feature_settings_preferences_notifications_summary">Real-time mode, homework reminders, break info</string>
 	<string name="feature_settings_preferences_styling">Theme</string>
-	<string name="feature_settings_preferences_styling_summary">Colors, subject colors, size, dark mode</string>
+	<string name="feature_settings_preferences_styling_summary">Color packs, colors, subject images, text &amp; size, dark mode, app icon</string>
 	<string name="feature_settings_preferences_timetable">Timetable</string>
-	<string name="feature_settings_preferences_timetable_summary">Display options, item appearance</string>
+	<string name="feature_settings_preferences_timetable_summary">Personal timetable, cancelled lessons, shown hours, now &amp; next</string>
 	<string name="feature_settings_preferences_theme_color">Theme color</string>
 	<string name="feature_settings_preferences_theme_color_system">System theme color</string>
 	<string name="feature_settings_roomfinder_current_hour">%1$s, Lesson %2$s</string>
@@ -563,4 +563,9 @@
 	<string name="feature_settings_mega_highlight_demo">Test the marking</string>
 	<string name="feature_settings_mega_highlight_demo_desc">Shows the marking for 2 minutes as if the 2nd lesson of today were running (on weekends: of the next school day)</string>
 	<string name="feature_settings_mega_highlight_demo_started">Test mode runs for 2 minutes – open the timetable now</string>
+	<string name="feature_settings_mega_category_my_timetable">My timetable</string>
+	<string name="feature_settings_mega_hide_cancelled_desc">Don\'t show cancelled lessons at all</string>
+	<string name="feature_settings_mega_app_language_desc">Set the app language independently of the phone</string>
+	<string name="feature_settings_mega_changes_saver">Real-time mode battery saver</string>
+	<string name="feature_settings_mega_changes_saver_desc">Like real-time mode, but less often: every minute from 6–8, every 15 minutes from 8–22, hourly at night. Only one of the two modes is on at a time.</string>
 </resources>

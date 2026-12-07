@@ -86,6 +86,24 @@ fun SettingsCategoryGeneral(viewModel: SettingsViewModel) {
 		)
 	}*/
 
+	if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+		val packageName = LocalContext.current.packageName
+		val context = LocalContext.current
+		Preference(
+			title = { Text(text = stringResource(id = R.string.feature_settings_preference_app_language)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_app_language_desc)) },
+			leadingContent = { Icon(painterResource(R.drawable.feature_settings_general_language), null) },
+			onClick = {
+				context.startActivity(
+					Intent(
+						android.provider.Settings.ACTION_APP_LOCALE_SETTINGS,
+						"package:$packageName".toUri()
+					)
+				)
+			}
+		)
+	}
+
 	if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
 		val visible by viewModel.userSettingsDataSource.getSettings().map { it.automuteEnable }
 			.collectAsState(initial = false)
@@ -202,32 +220,4 @@ fun SettingsCategoryGeneral(viewModel: SettingsViewModel) {
 		}*/
 	}
 
-	PreferenceGroup(stringResource(R.string.feature_settings_preference_category_animations)) {
-		SwitchPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_shared_transitions_enable)) },
-			summary = { Text(stringResource(R.string.feature_settings_preference_shared_transitions_enable_desc)) },
-			leadingContent = { Icon(painterResource(R.drawable.feature_settings_general_animation), null) },
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.enableSharedTransitions },
-			onValueChange = { enableSharedTransitions = it },
-			enabledCondition = { false } // TODO not yet implemented
-		)
-	}
-
-	if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-		val packageName = LocalContext.current.packageName
-		val context = LocalContext.current
-		Preference(
-			title = { Text(text = stringResource(id = R.string.feature_settings_preference_app_language)) },
-			leadingContent = { Icon(painterResource(R.drawable.feature_settings_general_language), null) },
-			onClick = {
-				context.startActivity(
-					Intent(
-						android.provider.Settings.ACTION_APP_LOCALE_SETTINGS,
-						"package:$packageName".toUri()
-					)
-				)
-			}
-		)
-	}
 }

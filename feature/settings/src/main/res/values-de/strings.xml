@@ -139,7 +139,7 @@
     <string name="feature_settings_preferences_timetable">Stundenplan</string>
     <string name="feature_settings_preferences_general">Allgemein</string>
     <string name="feature_settings_preference_category_connectivity_proxy">WebUntis-Proxy</string>
-    <string name="feature_settings_preference_category_notifications_visible_fields">Sichtbare Felder</string>
+    <string name="feature_settings_preference_category_notifications_visible_fields">Angezeigte Infos in Pausen-Benachrichtigungen</string>
     <string name="feature_settings_preference_category_styling_backgrounds">Elementfarben</string>
     <string name="feature_settings_preference_category_styling_colors">Farben</string>
     <string name="feature_settings_preference_category_styling_themes">Anwendungsdesign</string>
@@ -148,8 +148,8 @@
     <string name="feature_settings_preference_category_timetable_range">Stundenbereich</string>
     <string name="feature_settings_preference_category_general_behaviour">Verhalten</string>
     <string name="feature_settings_preference_category_general_week_display">Wochenanzeige</string>
-    <string name="feature_settings_preference_category_general_automute">Automatisches Stummschalten</string>
-    <string name="feature_settings_preference_automute_enable">Automatisches Stummschalten aktivieren</string>
+    <string name="feature_settings_preference_category_general_automute">Lautlos im Unterricht</string>
+    <string name="feature_settings_preference_automute_enable">Im Unterricht lautlos</string>
     <string name="feature_settings_preference_automute_enable_summary">Aktiviert während jeder Stunde automatisch den „Bitte nicht stören“-Modus</string>
     <string name="feature_settings_preference_automute_cancelled_lessons">Auch in entfallenen Stunden stumm schalten</string>
     <string name="feature_settings_preference_automute_mute_priority">Ausnahmen für \"Bitte nicht Stören\" ignorieren</string>
@@ -230,7 +230,7 @@
     <string name="feature_settings_preference_timetable_item_text_light">Weißer Stundentext</string>
     <string name="feature_settings_preference_timetable_lesson_info_font_size">Schriftgröße für Stundeninfo</string>
     <string name="feature_settings_preference_timetable_lesson_name_font_size">Schriftgröße für Stundenname</string>
-    <string name="feature_settings_preference_timetable_personal_timetable">Benutzerdefinierter persönlicher Stundenplan</string>
+    <string name="feature_settings_preference_timetable_personal_timetable">Eigener Stundenplan</string>
     <string name="feature_settings_preference_timetable_range">Anzuzeigende Stunden</string>
     <string name="feature_settings_preference_timetable_range_desc">%1$d. bis %2$d. Stunde</string>
     <string name="feature_settings_preference_timetable_range_index_reset">Stundennummerierung zurücksetzen</string>
@@ -402,10 +402,10 @@
     <string name="feature_settings_notifications_channel_firstlesson">Erste Stunde</string>
     <string name="feature_settings_notifications_channel_firstlesson_desc">Informationen über die erste Stunde und tägliche Nachrichten anzeigen</string>
     <string name="feature_settings_preferences_info_summary">Version, Lizenz, Mitwirkende</string>
-    <string name="feature_settings_preferences_notifications_summary">Pausenbenachrichtigungen, sichtbare Felder</string>
-    <string name="feature_settings_preferences_styling_summary">Farben, Fächerfarben, Größe, Dunkler Modus</string>
-    <string name="feature_settings_preferences_timetable_summary">Anzeigeoptionen, Aussehen der Elemente</string>
-    <string name="feature_settings_preferences_general_summary">Automatische Stummschaltung, Fehlermeldungen</string>
+    <string name="feature_settings_preferences_notifications_summary">Echtzeit-Modus, Hausaufgaben-Erinnerungen, Pausen-Infos</string>
+    <string name="feature_settings_preferences_styling_summary">Farb-Pakete, Farben, Fach-Bilder, Schrift &amp; Größe, Dunkler Modus, App-Symbol</string>
+    <string name="feature_settings_preferences_timetable_summary">Eigener Stundenplan, Ausfälle, angezeigte Stunden, Jetzt &amp; Nächste</string>
+    <string name="feature_settings_preferences_general_summary">Sprache, Lautlos im Unterricht, Fehlerberichte</string>
     <string name="feature_settings_errormessagedictionary_second_factor_requried">2FA-Token erforderlich.</string>
     <string name="feature_settings_infocenter_messages_details_error">Fehler beim Laden der Nachrichtendetails</string>
 	<string name="feature_settings_preference_info_based_on">Basiert auf BetterUntis</string>
@@ -538,4 +538,9 @@
 	<string name="feature_settings_mega_highlight_demo">Markierung testen</string>
 	<string name="feature_settings_mega_highlight_demo_desc">Zeigt 2 Minuten lang die Markierung, als liefe gerade die 2. Stunde von heute (am Wochenende: vom nächsten Schultag)</string>
 	<string name="feature_settings_mega_highlight_demo_started">Testmodus läuft 2 Minuten – öffne jetzt den Stundenplan</string>
+	<string name="feature_settings_mega_category_my_timetable">Mein Stundenplan</string>
+	<string name="feature_settings_mega_hide_cancelled_desc">Ausgefallene Stunden gar nicht erst anzeigen</string>
+	<string name="feature_settings_mega_app_language_desc">Sprache der App unabhängig vom Handy einstellen</string>
+	<string name="feature_settings_mega_changes_saver">Echtzeit-Modus Akku sparen</string>
+	<string name="feature_settings_mega_changes_saver_desc">Wie der Echtzeit-Modus, aber seltener: 6–8 Uhr jede Minute, 8–22 Uhr alle 15 Minuten, nachts jede Stunde. Es ist immer nur einer der beiden Modi an.</string>
 </resources>

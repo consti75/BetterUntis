@@ -110,8 +110,11 @@ class SettingsViewModel @AssistedInject constructor(
 	}
 
 	/** Echtzeit-Modus (Änderungs-Benachrichtigungen) ein-/ausschalten */
-	suspend fun setChangeWatch(enabled: Boolean) {
-		userSettingsDataSource.updateSettings { changeWatchEnable = enabled }
+	suspend fun setChangeWatch(enabled: Boolean, batterySaver: Boolean = false) {
+		userSettingsDataSource.updateSettings {
+			changeWatchEnable = enabled
+			if (enabled) changeWatchBatterySaver = batterySaver
+		}
 		changeWatchController.refresh()
 	}
 

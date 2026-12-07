@@ -27,7 +27,7 @@ android {
 		// ACHTUNG: Nicht mehr ändern, sonst lassen sich Updates nicht mehr über die alte Version installieren.
 		applicationId = "de.consti75.stundenplan"
 		versionCode = generateVersionCode()
-		versionName = "0.1.0"
+		versionName = "1.0.0"
 
 		testInstrumentationRunner = "com.sapuseven.untis.HiltTestRunner"
 	}

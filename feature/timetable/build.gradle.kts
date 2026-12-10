@@ -12,5 +12,6 @@ dependencies {
 	implementation(libs.androidx.compose.animation)
 	implementation(libs.androidx.animation)
 	implementation(libs.coil)
+	implementation(libs.zxing) // MEGA Untis: QR-Code für Profile
 	lintChecks(projects.core.lint)
 }

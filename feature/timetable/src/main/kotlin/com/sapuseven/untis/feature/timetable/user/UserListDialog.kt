@@ -46,6 +46,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -77,6 +78,9 @@ private fun MegaUserList(
 ) = androidx.compose.runtime.CompositionLocalProvider(
 	androidx.compose.material3.LocalContentColor provides MaterialTheme.colorScheme.onBackground
 ) {
+	var qrUser by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<com.sapuseven.untis.core.model.user.User?>(null) }
+	qrUser?.let { ProfileQrDialog(it) { qrUser = null } }
+
 	LazyColumn(
 		modifier = Modifier
 			.fillMaxSize()
@@ -170,6 +174,14 @@ private fun MegaUserList(
 						fontWeight = FontWeight.Bold,
 						color = MaterialTheme.colorScheme.primary,
 						modifier = Modifier.padding(top = 2.dp)
+					)
+				}
+				// MEGA Untis: Profil als QR-Code auf ein anderes Gerät übertragen
+				if (user.canExportQr()) IconButton(onClick = { qrUser = user }) {
+					Icon(
+						painter = androidx.compose.ui.res.painterResource(R.drawable.feature_timetable_mega_qr),
+						contentDescription = stringResource(R.string.feature_timetable_mega_qr_title),
+						tint = MaterialTheme.colorScheme.onSurfaceVariant
 					)
 				}
 				IconButton(onClick = { onUserDelete(user.id) }) {

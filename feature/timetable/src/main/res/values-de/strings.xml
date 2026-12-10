@@ -480,4 +480,11 @@
         <item quantity="one">%1$s in %2$d Schultag</item>
         <item quantity="other">%1$s in %2$d Schultagen</item>
     </plurals>
+    <string name="feature_timetable_mega_qr_title">Profil-QR-Code</string>
+    <string name="feature_timetable_mega_qr_warning_title">Diesen Code geheim halten</string>
+    <string name="feature_timetable_mega_qr_warning_text">Der QR-Code enthält deinen persönlichen Zugangsschlüssel. Wer ihn scannt, kann sich als du anmelden und deinen Stundenplan, deine Nachrichten und Fehlzeiten sehen. Scanne ihn nur mit deinen eigenen Geräten und teile keine Screenshots davon.</string>
+    <string name="feature_timetable_mega_qr_warning_confirm">Code anzeigen</string>
+    <string name="feature_timetable_mega_qr_cancel">Abbrechen</string>
+    <string name="feature_timetable_mega_qr_hint">Auf dem anderen Gerät in MEGA Untis oder der Untis-App scannen (Anmeldung › QR-Code scannen).</string>
+    <string name="feature_timetable_mega_qr_close">Schließen</string>
 </resources>

@@ -501,4 +501,11 @@
         <item quantity="one">%1$s in %2$d school day</item>
         <item quantity="other">%1$s in %2$d school days</item>
     </plurals>
+    <string name="feature_timetable_mega_qr_title">Profile QR code</string>
+    <string name="feature_timetable_mega_qr_warning_title">Keep this code private</string>
+    <string name="feature_timetable_mega_qr_warning_text">The QR code contains your personal access key. Anyone who scans it can sign in as you and see your timetable, messages and absences. Only scan it with your own devices and do not share screenshots of it.</string>
+    <string name="feature_timetable_mega_qr_warning_confirm">Show code</string>
+    <string name="feature_timetable_mega_qr_cancel">Cancel</string>
+    <string name="feature_timetable_mega_qr_hint">Scan it in MEGA Untis or the Untis app on your other device (login › scan QR code).</string>
+    <string name="feature_timetable_mega_qr_close">Close</string>
 </resources>

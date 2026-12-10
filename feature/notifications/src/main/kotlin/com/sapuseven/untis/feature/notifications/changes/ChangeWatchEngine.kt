@@ -32,6 +32,7 @@ class ChangeWatchEngine @Inject constructor(
 	private val userRepository: UserRepository,
 	private val userSettingsDataSource: UserSettingsDataSource,
 	private val timetableRepository: TimetableRepository,
+	private val updateListeners: Set<@JvmSuppressWildcards com.sapuseven.untis.core.domain.changes.TimetableUpdateListener>,
 ) {
 	companion object {
 		private const val TAG = "ChangeWatch"
@@ -129,6 +130,11 @@ class ChangeWatchEngine @Inject constructor(
 		if (changes.isNotEmpty()) {
 			Log.i(TAG, "${changes.size} Änderung(en) für Nutzer ${user.id}")
 			ChangeNotifier.notifyChanges(context, user.id, changes, user.timeGrid, now)
+			// Widgets, Wecker usw. auf den neuen Stand bringen
+			updateListeners.forEach { listener ->
+				runCatching { listener.onTimetableChanged(user.id) }
+					.onFailure { Log.w(TAG, "Update-Empfänger ${listener::class.simpleName} fehlgeschlagen", it) }
+			}
 		}
 		return changes.size
 	}

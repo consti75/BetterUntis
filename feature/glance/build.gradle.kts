@@ -11,7 +11,6 @@ dependencies {
 	implementation(libs.androidx.glance)
 	implementation(libs.androidx.glance.material3)
 
-	implementation(projects.core.database)
+	implementation(projects.core.domain)
 	implementation(projects.core.ui)
-	implementation(projects.materialColorUtils)
 }

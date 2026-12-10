@@ -16,6 +16,10 @@ interface NotificationModule {
 	@IntoSet
 	fun bindNotificationScheduler(impl: NotificationScheduler): TimetableHandler
 
+	/** Empfänger für gefundene Stundenplan-Änderungen (Widgets, Wecker …); darf leer sein */
+	@dagger.multibindings.Multibinds
+	fun timetableUpdateListeners(): Set<com.sapuseven.untis.core.domain.changes.TimetableUpdateListener>
+
 	@Binds
 	fun bindChangeWatchController(impl: ChangeWatchControllerImpl): ChangeWatchController
 

@@ -85,11 +85,9 @@ class WearSync @Inject constructor(
 	private val userSettingsDataSource: UserSettingsDataSource,
 	private val getTimetable: GetTimetableUseCase,
 	private val weekLogicService: WeekLogicService,
-	private val holidayRepository: HolidayRepository,
-	private val getHomework: GetHomeworkUseCase,
 	private val completion: HomeworkCompletionRepository,
-	private val timetableMapper: TimetableMapper,
 	private val getLessonDetails: GetLessonDetailsUseCase,
+	private val payloadBuilder: TimetablePayloadBuilder,
 ) {
 	private companion object {
 		const val TAG = "WearSync"
@@ -189,118 +187,7 @@ class WearSync @Inject constructor(
 		Log.i(TAG, "An die Uhr geschickt: ${payload.days.size} Tage, ${payload.homeworks.size} Hausaufgaben")
 	}
 
-	private suspend fun buildPayload(user: User, settings: UserSettings): WearPayload = coroutineScope {
-		val element = user.element!!
-		val zone = TimeZone.currentSystemDefault()
-		val today = Clock.System.todayIn(zone)
+	private suspend fun buildPayload(user: User, settings: UserSettings): WearPayload =
+		payloadBuilder.build(user, settings, PAGES)
 
-		val homeworkJob = async { loadHomework(user) }
-		val holidaysJob = async { runCatching { holidayRepository.getHolidays(user) }.getOrDefault(emptyList()) }
-		val periods = PAGES.map { page -> async { loadWeek(user, element, page) } }.awaitAll().flatten()
-		val homeworks = homeworkJob.await()
-		val holidays = holidaysJob.await()
-
-		val colors = TimetableColors.from(settings)
-		val dueBySubject = homeworks.filter { !it.completed && it.subject != null }.groupBy({ it.endDate }, { it.subject!! })
-
-		val first = weekLogicService.startDateForPageIndex(PAGES.first)
-		val last = weekLogicService.dateRangeForPageIndex(PAGES.last).second
-		val byDate = periods
-			.filter { !(settings.timetableHideCancelled && it.isCancelled()) }
-			.groupBy { it.startDateTime.date }
-
-		val days = generateSequence(first) { it.plus(1, DateTimeUnit.DAY) }
-			.takeWhile { it <= last }
-			.mapNotNull { date ->
-				val lessons = byDate[date].orEmpty().sortedBy { it.startDateTime }
-				val holiday = holidays.firstOrNull { date in it }?.name
-				val weekend = date.dayOfWeek == DayOfWeek.SATURDAY || date.dayOfWeek == DayOfWeek.SUNDAY
-				if (weekend && lessons.isEmpty()) return@mapNotNull null
-				WearDay(
-					date = date.toString(),
-					holiday = holiday,
-					lessons = lessons.map { it.toWear(settings, colors, dueBySubject[date].orEmpty()) },
-				)
-			}
-			.toList()
-
-		WearPayload(
-			generatedAt = System.currentTimeMillis(),
-			profileName = user.displayName,
-			days = days,
-			homeworks = homeworks
-				.filter { it.endDate >= today.plus(-14, DateTimeUnit.DAY) }
-				.map {
-					WearHomework(
-						id = it.id,
-						subject = it.subject?.longName?.ifBlank { null } ?: it.subject?.shortName ?: "Hausaufgabe",
-						text = it.text.trim(),
-						due = it.endDate.toString(),
-						completed = it.completed,
-					)
-				},
-			style = WearStyle(
-				boldTitle = settings.timetableBoldLessonName,
-				cornerRadius = settings.timetableItemCornerRadius.toFloat(),
-			),
-		)
-	}
-
-	private suspend fun loadWeek(user: User, element: Element, page: Int): List<Period> {
-		val fresh = withTimeoutOrNull(25_000) {
-			runCatching { getTimetable(user, element, page, FromCache.CACHED_THEN_LOAD).lastOrNull() }.getOrNull()
-		}
-		val timetable = fresh ?: runCatching { getTimetable(user, element, page, FromCache.IF_HAVE).firstOrNull() }.getOrNull()
-		return timetable?.periods.orEmpty()
-	}
-
-	private suspend fun loadHomework(user: User): List<Homework> = withTimeoutOrNull(25_000) {
-		runCatching { getHomework(user).lastOrNull()?.getOrNull() }.getOrNull()
-	}.orEmpty()
-
-	private fun Period.toWear(settings: UserSettings, colors: TimetableColors, dueSubjects: List<Element>): WearLesson {
-		val state = when {
-			isCancelled() -> WearLessonState.CANCELLED
-			isExam() -> WearLessonState.EXAM
-			isTeacherAbsent() -> WearLessonState.TEACHER_ABSENT
-			isIrregular() -> WearLessonState.IRREGULAR
-			isProjected() -> WearLessonState.PREVIEW
-			else -> WearLessonState.NORMAL
-		}
-		val mainSubject = (subjects.firstOrNull { !it.replaced } ?: subjects.firstOrNull())?.shortName
-		val color = when (state) {
-			WearLessonState.CANCELLED -> colors.cancelled
-			WearLessonState.EXAM -> colors.exam
-			WearLessonState.TEACHER_ABSENT -> colors.teacherAbsent
-			WearLessonState.IRREGULAR -> colors.irregular
-			WearLessonState.PREVIEW -> colors.projected ?: colors.regularColorFor(mainSubject)
-			WearLessonState.NORMAL -> colors.regularColorFor(mainSubject)
-		}
-		val title = if (settings.timetableLongSubjectNames) timetableMapper.longSubjectTitle(this)
-		else subjects.filter { !it.replaced }.ifEmpty { subjects }.joinToString(", ") { it.shortName }
-		val hasHomework = state != WearLessonState.CANCELLED && elements.any { el ->
-			el.type == ElementType.SUBJECT && dueSubjects.any { it.id == el.id || it.shortName == el.shortName }
-		}
-		fun List<Element>.long() = filter { !it.replaced }.ifEmpty { this }
-			.joinToString(", ") { it.longName.takeIf { n -> n.isNotBlank() } ?: it.shortName }
-		return WearLesson(
-			id = id,
-			start = startDateTime.time.hhmm(),
-			end = endDateTime.time.hhmm(),
-			title = title.ifBlank { infoTexts.firstOrNull()?.text ?: "—" },
-			teachers = teachers.filter { !it.replaced }.joinToString(", ") { it.shortName },
-			rooms = rooms.filter { !it.replaced }.joinToString(", ") { it.shortName },
-			color = color,
-			state = state,
-			info = infoTexts.firstOrNull()?.text?.takeIf { it.isNotBlank() },
-			hasHomework = hasHomework,
-			strike = colors.strikeCancelled,
-			infoTexts = infoTexts.map { it.text.trim() }.filter { it.isNotBlank() }.distinct(),
-			subjectLong = subjects.long(),
-			teachersLong = teachers.long(),
-			roomsLong = rooms.long(),
-		)
-	}
-
-	private fun LocalTime.hhmm() = String.format(java.util.Locale.ROOT, "%02d:%02d", hour, minute)
 }

@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="feature_glance_timetable_widget_name">Daily Timetable</string>
-    <string name="feature_glance_timetable_widget_description">View all lessons for today</string>
-	<string name="feature_glance_widget_loading">Loading data…</string>
+    <string name="feature_glance_timetable_widget_name">Timetable today</string>
+    <string name="feature_glance_timetable_widget_description">Today\'s remaining lessons and the next school day, in your colours</string>
+    <string name="feature_glance_messages_widget_name">Messages of the day</string>
+    <string name="feature_glance_messages_widget_description">Today\'s messages from your school</string>
+    <string name="feature_glance_widget_loading">Loading …</string>
+    <string name="feature_glance_widget_no_profile">Please log in to MEGA Untis first</string>
+    <string name="feature_glance_today">Today</string>
+    <string name="feature_glance_tomorrow">Tomorrow</string>
+    <string name="feature_glance_now">NOW</string>
+    <string name="feature_glance_no_lessons">No more lessons</string>
+    <string name="feature_glance_free_day">No lessons</string>
+    <string name="feature_glance_no_messages">No messages today</string>
+    <string name="feature_glance_refresh">Refresh</string>
+    <string name="feature_glance_updated">As of %1$s</string>
+    <string name="feature_glance_offline">Offline · as of %1$s</string>
+    <string name="feature_glance_homework">Homework due</string>
+    <string name="feature_glance_config_title">Which profile should the widget show?</string>
+    <string name="feature_glance_config_active">Always the active profile</string>
 </resources>

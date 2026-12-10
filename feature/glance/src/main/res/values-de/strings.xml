@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="feature_glance_timetable_widget_name">Tagesstundenplan</string>
-	<string name="feature_glance_timetable_widget_description">Alle Stunden von heute anzeigen</string>
-	<string name="feature_glance_widget_loading">Daten werden geladen…</string>
+    <string name="feature_glance_timetable_widget_name">Stundenplan heute</string>
+    <string name="feature_glance_timetable_widget_description">Heutige und nächste Stunden in deinen Farben</string>
+    <string name="feature_glance_messages_widget_name">Mitteilungen des Tages</string>
+    <string name="feature_glance_messages_widget_description">Die heutigen Mitteilungen deiner Schule</string>
+    <string name="feature_glance_widget_loading">Wird geladen …</string>
+    <string name="feature_glance_widget_no_profile">Bitte melde dich zuerst in MEGA Untis an</string>
+    <string name="feature_glance_today">Heute</string>
+    <string name="feature_glance_tomorrow">Morgen</string>
+    <string name="feature_glance_now">JETZT</string>
+    <string name="feature_glance_no_lessons">Keine Stunden mehr</string>
+    <string name="feature_glance_free_day">Kein Unterricht</string>
+    <string name="feature_glance_no_messages">Heute keine Mitteilungen</string>
+    <string name="feature_glance_refresh">Aktualisieren</string>
+    <string name="feature_glance_updated">Stand %1$s</string>
+    <string name="feature_glance_offline">Offline · Stand %1$s</string>
+    <string name="feature_glance_homework">Hausaufgabe fällig</string>
+    <string name="feature_glance_config_title">Welches Profil soll das Widget zeigen?</string>
+    <string name="feature_glance_config_active">Immer das aktive Profil</string>
 </resources>

@@ -33,6 +33,9 @@ class MainApplication : Application(), Configuration.Provider {
 	@Inject
 	lateinit var wearSync: com.sapuseven.untis.wear.WearSync
 
+	@Inject
+	lateinit var widgetSync: com.sapuseven.untis.widget.WidgetSync
+
 	@OptIn(DelicateCoroutinesApi::class)
 	override fun onCreate() {
 		super.onCreate()
@@ -64,6 +67,9 @@ class MainApplication : Application(), Configuration.Provider {
 			wearSync.start()
 			com.sapuseven.untis.wear.WearSyncWorker.schedule(this)
 		}
+
+		// MEGA Untis: Startbildschirm-Widgets aktuell halten
+		runCatching { widgetSync.start() }
 	}
 
 	override val workManagerConfiguration: Configuration

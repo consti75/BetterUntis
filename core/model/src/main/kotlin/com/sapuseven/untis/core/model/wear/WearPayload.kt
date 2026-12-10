@@ -122,4 +122,6 @@ data class WearHomework(
 data class WearStyle(
 	val boldTitle: Boolean = true,
 	val cornerRadius: Float = 12f,
+	/** Farbe des Hausaufgaben-Hauses (ARGB); null = Gelb */
+	val homeworkColor: Int? = null,
 )

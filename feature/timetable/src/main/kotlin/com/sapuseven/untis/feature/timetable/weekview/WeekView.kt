@@ -36,6 +36,7 @@ import androidx.compose.material.icons.outlined.DateRange
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.pullToRefresh
@@ -79,6 +80,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.util.fastAny
 import androidx.compose.ui.util.fastForEach
 import com.sapuseven.untis.core.domain.timetable.WeekLogicService
@@ -123,12 +129,17 @@ fun WeekViewHeaderDay(
 	day: LocalDate,
 	modifier: Modifier = Modifier,
 	isToday: Boolean = false,
+	/** MEGA Untis, neues Design: heutiger Tag als runde Fläche */
+	modern: Boolean = false,
 	onClick: ((day: LocalDate) -> Unit)? = null
 ) {
 	Column(
 		modifier = Modifier
 			.padding(2.dp)
-			.clip(RoundedCornerShape(4.dp))
+			.clip(RoundedCornerShape(if (modern) 14.dp else 4.dp))
+			.conditional(modern && isToday) {
+				background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
+			}
 			.ifNotNull(onClick) {
 				clickable { it(day) }
 			}
@@ -170,7 +181,8 @@ fun WeekViewHeader(
 	currentDate: LocalDate,
 	numDays: Int,
 	modifier: Modifier = Modifier,
-	dayHeader: @Composable (day: LocalDate) -> Unit = { WeekViewHeaderDay(day = it, isToday = currentDate == it) },
+	modern: Boolean = false,
+	dayHeader: @Composable (day: LocalDate) -> Unit = { WeekViewHeaderDay(day = it, isToday = currentDate == it, modern = modern) },
 ) {
 	Row(
 		modifier = modifier
@@ -237,6 +249,67 @@ fun WeekViewSidebarLabel(
 	}
 }
 
+/**
+ * MEGA Untis, neues Design: Stunde als runde Glas-Kachel – Nummer groß, Beginn und Ende klein darüber
+ * und darunter. Ist die Kachel zu niedrig, steht nur die Nummer darin. Die laufende Stunde ist farbig.
+ */
+@Composable
+fun WeekViewSidebarLabelModern(
+	hour: TimeGridUnit,
+	height: Dp,
+	isNow: Boolean,
+	modifier: Modifier = Modifier,
+) {
+	val timeFormat = if (DateFormat.is24HourFormat(LocalContext.current)) timeFormat24h else timeFormat12h
+	val shape = RoundedCornerShape(12.dp)
+	val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+	val showTimes = height >= MODERN_LABEL_TIMES_MIN_HEIGHT
+	val timeStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp)
+
+	Column(
+		horizontalAlignment = Alignment.CenterHorizontally,
+		verticalArrangement = Arrangement.SpaceEvenly,
+		modifier = modifier
+			.fillMaxSize()
+			.padding(start = 4.dp, end = 2.dp, top = 2.dp, bottom = 2.dp)
+			.background(
+				if (isNow) MaterialTheme.colorScheme.primaryContainer
+				else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (dark) 0.35f else 0.6f),
+				shape
+			)
+			.border(
+				1.dp,
+				if (isNow) MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+				else MaterialTheme.colorScheme.outline.copy(alpha = if (dark) 0.3f else 0.35f),
+				shape
+			)
+			.padding(horizontal = 6.dp, vertical = 2.dp)
+	) {
+		if (showTimes) Text(
+			text = timeFormat.format(hour.startTime.toJavaLocalTime()),
+			style = timeStyle,
+			maxLines = 1,
+			color = if (isNow) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+		)
+		Text(
+			text = hour.label,
+			style = MaterialTheme.typography.titleMedium.copy(lineHeight = 20.sp),
+			fontWeight = FontWeight.Bold,
+			maxLines = 1,
+			color = if (isNow) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface,
+		)
+		if (showTimes) Text(
+			text = timeFormat.format(hour.endTime.toJavaLocalTime()),
+			style = timeStyle,
+			maxLines = 1,
+			color = if (isNow) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+		)
+	}
+}
+
+/** Ab dieser Höhe passen Beginn und Ende der Stunde in die neue Stunden-Kachel */
+private val MODERN_LABEL_TIMES_MIN_HEIGHT = 50.dp
+
 @Preview(showBackground = true)
 @Composable
 fun BasicSidebarLabelPreview() {
@@ -274,6 +347,10 @@ fun WeekViewSidebar(
 	hourHeight: Dp,
 	modifier: Modifier = Modifier,
 	hourList: List<TimeGridUnit>,
+	/** MEGA Untis, neues Design: runde Stunden-Kacheln statt Text */
+	modern: Boolean = false,
+	/** Uhrzeit für die Markierung der laufenden Stunde (nur neues Design) */
+	nowTime: kotlinx.datetime.LocalTime? = null,
 	label: @Composable (hour: TimeGridUnit) -> Unit = { WeekViewSidebarLabel(hour = it) },
 ) {
 	Box(
@@ -298,7 +375,12 @@ fun WeekViewSidebar(
 					.height(height)
 					.fillMaxWidth()
 			) {
-				label(hour)
+				if (modern) WeekViewSidebarLabelModern(
+					hour = hour,
+					height = height,
+					isNow = nowTime != null && nowTime >= hour.startTime && nowTime < hour.endTime
+				)
+				else label(hour)
 			}
 		}
 	}
@@ -672,6 +754,10 @@ fun <T> WeekView(
 	startTime: kotlinx.datetime.LocalTime = hourList.firstOrNull()?.startTime ?: kotlinx.datetime.LocalTime(6, 0),
 	endTime: kotlinx.datetime.LocalTime = hourList.lastOrNull()?.endTime ?: kotlinx.datetime.LocalTime(18, 0),
 	endTimeOffset: Dp = 0.dp,
+	/** MEGA Untis, neues Design: moderne Stunden-Spalte und Kopfzeile */
+	modernStyle: Boolean = false,
+	/** MEGA Untis: Wird der Wert erhöht, springt der Plan zur aktuellen Woche */
+	scrollToTodayRequest: Int = 0,
 	overlayContent: @Composable ((startPadding: Dp) -> Unit)? = null
 ) {
 	val scope = rememberCoroutineScope()
@@ -709,6 +795,11 @@ fun <T> WeekView(
 	val numDays = 5
 
 	val currentOnPageChange by rememberUpdatedState(onPageChange)
+
+	// „Heute“-Knopf: zur aktuellen Woche (weit entfernte Wochen werden übersprungen, nicht alle durchgeblättert)
+	LaunchedEffect(scrollToTodayRequest) {
+		if (scrollToTodayRequest > 0 && pagerState.currentPage != startPage) pagerState.animateScrollToPage(startPage)
+	}
 
 	var datePickerDialog by remember { mutableStateOf(false) }
 	var datePickerDialogLastSelection by remember { mutableStateOf<LocalDate>(LocalDate.now()) }
@@ -784,7 +875,11 @@ fun <T> WeekView(
 					IconButton(
 						onClick = {
 							datePickerDialog = true
-						}
+						},
+						colors = if (modernStyle) IconButtonDefaults.iconButtonColors(
+							containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+							contentColor = MaterialTheme.colorScheme.primary
+						) else IconButtonDefaults.iconButtonColors()
 					) {
 						Icon(
 							imageVector = Icons.Outlined.DateRange,
@@ -798,6 +893,8 @@ fun <T> WeekView(
 					endTime = endTimeWithOffset,
 					hourHeight = scaledHourHeight,
 					hourList = hourList,
+					modern = modernStyle,
+					nowTime = if (modernStyle) currentTime.time else null,
 					modifier = Modifier
 						.onGloballyPositioned {
 							if (it.size.width > 0)
@@ -841,6 +938,7 @@ fun <T> WeekView(
 							startDate = visibleStartDate,
 							currentDate = currentTime.toJavaLocalDateTime().toLocalDate(),
 							numDays = numDays,
+							modern = modernStyle,
 							modifier = Modifier
 								.onGloballyPositioned { headerHeight = it.size.height }
 						)

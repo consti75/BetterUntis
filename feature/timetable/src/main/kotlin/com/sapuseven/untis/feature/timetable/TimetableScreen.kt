@@ -1,5 +1,30 @@
 package com.sapuseven.untis.feature.timetable
 
+import android.text.format.DateFormat
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ripple
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
+import com.sapuseven.untis.core.ui.mega.glassCard
+import com.sapuseven.untis.core.ui.mega.pressScale
+import java.time.format.DateTimeFormatter
+import java.time.temporal.WeekFields
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
@@ -65,11 +90,14 @@ internal fun TimetableScreen(
 	val scope = rememberCoroutineScope()
 	val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 	val drawerState = rememberDrawerState(DrawerValue.Closed)
+	val megaDesign = LocalMegaDesign.current
+	var todayRequest by remember { mutableIntStateOf(0) }
 
 	TimetableDrawer(
 		drawerState = drawerState,
 		displayedElement = uiState.currentElement,
 		personalTimetableSelected = uiState.currentElementIsPersonal,
+		enabled = !megaDesign.enabled,
 		navRoutes = FeatureRoute.featureRoutes()
 			.map {
 				NavItemNavigation(
@@ -86,7 +114,32 @@ internal fun TimetableScreen(
 	) {
 		Scaffold(
 			topBar = {
-				CenterAlignedTopAppBar(
+				if (megaDesign.enabled) {
+					MegaTimetableTopBar(
+						name = uiState.title,
+						weekStart = remember(uiState.currentPage) {
+							viewModel.weekLogicService.currentWeekStartDate().plusWeeks(uiState.currentPage.toLong())
+						},
+						refreshed = formatTimeDiff(uiState.pagerState.lastRefresh[uiState.currentPage]?.let {
+							uiState.currentTime.epochSeconds - it.epochSeconds
+						}),
+						showToday = uiState.currentPage != 0,
+						onToday = { todayRequest++ },
+					) {
+						UserSelectorAction(
+							users = uiState.userList,
+							currentSelection = uiState.user,
+							showProfileActions = true,
+							onSelectionChange = {
+								viewModel.switchUser(it)
+							},
+							onActionEdit = {
+								viewModel.editUsers()
+								onUserListClick()
+							}
+						)
+					}
+				} else CenterAlignedTopAppBar(
 					colors = TopAppBarDefaults.topAppBarColors()
 						.copy(containerColor = MaterialTheme.colorScheme.surfaceContainer),
 					title = {
@@ -135,7 +188,10 @@ internal fun TimetableScreen(
 					.padding(innerPadding)
 			) {
 				val insets = insetsPaddingValues()
-				val navBarHeight = remember { insets.calculateBottomPadding() + 48.dp }
+				// Platz unten: im neuen Design für die schwebende Leiste, sonst für „Zuletzt aktualisiert“
+				val navBarHeight = remember(megaDesign) {
+					insets.calculateBottomPadding() + if (megaDesign.enabled) megaDesign.bottomBarSpace + 8.dp else 48.dp
+				}
 
 				/*FeedbackDialog(
 					visible = viewModel.feedbackDialog,
@@ -186,6 +242,8 @@ internal fun TimetableScreen(
 						startTime = uiState.hourList.firstOrNull()?.startTime ?: LocalTime.fromSecondOfDay(0),
 						endTime = uiState.hourList.lastOrNull()?.endTime ?: LocalTime.fromSecondOfDay(0),
 						endTimeOffset = navBarHeight,
+						modernStyle = megaDesign.enabled,
+						scrollToTodayRequest = todayRequest,
 						initialScale = uiState.zoomLevel,
 						enableZoomGesture = uiState.zoomEnabled,
 						fitToScreen = uiState.fitToScreen,
@@ -240,8 +298,8 @@ internal fun TimetableScreen(
 								}
 							}
 						} else {*/
-						// Last refresh text
-						Text(
+						// Last refresh text (im neuen Design steht das oben in der Kopfzeile)
+						if (!megaDesign.enabled) Text(
 							text = stringResource(
 								id = R.string.feature_timetable_last_refreshed,
 								formatTimeDiff(uiState.pagerState.lastRefresh[uiState.currentPage]?.let {
@@ -303,3 +361,84 @@ private fun formatTimeDiff(s: Long?): String {
 		)
 	}
 }
+
+/**
+ * Kompakte Kopfzeile im neuen Design (MEGA Untis): Name klein, darunter die angezeigte Woche,
+ * Kalenderwoche und wann zuletzt aktualisiert wurde. Rechts „Heute“ (wenn eine andere Woche
+ * offen ist) und das Profil.
+ */
+@Composable
+private fun MegaTimetableTopBar(
+	name: String,
+	weekStart: java.time.LocalDate,
+	refreshed: String,
+	showToday: Boolean,
+	onToday: () -> Unit,
+	userAction: @Composable () -> Unit,
+) {
+	val locale = LocalConfiguration.current.locales[0]
+	val dateFormat = remember(locale) {
+		DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "dMMM"), locale)
+	}
+	val weekEnd = weekStart.plusDays(MEGA_WEEK_DAYS - 1L)
+	val weekNumber = weekStart.get(WeekFields.of(locale).weekOfWeekBasedYear())
+
+	Row(
+		verticalAlignment = Alignment.CenterVertically,
+		modifier = Modifier
+			.fillMaxWidth()
+			.background(MaterialTheme.colorScheme.surfaceContainer)
+			.statusBarsPadding()
+			.padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp)
+	) {
+		Column(Modifier.weight(1f)) {
+			Text(
+				text = name,
+				style = MaterialTheme.typography.labelMedium,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				maxLines = 1,
+				overflow = TextOverflow.Ellipsis
+			)
+			Text(
+				text = "${dateFormat.format(weekStart)} – ${dateFormat.format(weekEnd)}",
+				style = MaterialTheme.typography.titleMedium,
+				fontWeight = FontWeight.Bold,
+				maxLines = 1,
+				overflow = TextOverflow.Ellipsis
+			)
+			Text(
+				text = stringResource(R.string.feature_timetable_mega_week_short, weekNumber) + " · " +
+						stringResource(R.string.feature_timetable_mega_refreshed_short, refreshed),
+				style = MaterialTheme.typography.labelSmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				maxLines = 1,
+				overflow = TextOverflow.Ellipsis
+			)
+		}
+
+		AnimatedVisibility(
+			visible = showToday,
+			enter = fadeIn() + scaleIn(initialScale = 0.8f),
+			exit = fadeOut() + scaleOut(targetScale = 0.8f)
+		) {
+			val interaction = remember { MutableInteractionSource() }
+			Text(
+				text = stringResource(R.string.feature_timetable_mega_today),
+				style = MaterialTheme.typography.labelLarge,
+				fontWeight = FontWeight.SemiBold,
+				color = MaterialTheme.colorScheme.onPrimaryContainer,
+				modifier = Modifier
+					.padding(horizontal = 4.dp)
+					.pressScale(interaction)
+					.glassCard(CircleShape, selected = true)
+					.clickable(interaction, ripple(), onClick = onToday)
+					.padding(horizontal = 16.dp, vertical = 8.dp)
+			)
+		}
+
+		userAction()
+	}
+}
+
+/** Angezeigte Tage pro Woche (wie im Stundenplan) */
+private const val MEGA_WEEK_DAYS = 5

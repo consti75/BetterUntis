@@ -61,6 +61,8 @@ fun TimetableDrawer(
 	drawerState: DrawerState = rememberDrawerState(initialValue = DrawerValue.Closed),
 	personalTimetableSelected: Boolean = false,
 	displayedElement: Element? = null,
+	/** Im neuen Design ersetzt die „Mehr“-Seite die Seitenleiste */
+	enabled: Boolean = true,
 	onNavigate: (Any) -> Unit,
 	onElementPicked: (Element?) -> Unit,
 	content: @Composable () -> Unit
@@ -103,7 +105,7 @@ fun TimetableDrawer(
 	}
 
 	ModalNavigationDrawer(
-		gesturesEnabled = viewModel.enableDrawerGestures,
+		gesturesEnabled = enabled && viewModel.enableDrawerGestures,
 		drawerState = drawerState,
 		drawerContent = {
 			ModalDrawerSheet(

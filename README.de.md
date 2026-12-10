@@ -18,6 +18,7 @@
   <img src="https://img.shields.io/badge/Android-6%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 6+"/>
   <img src="https://img.shields.io/badge/Wear%20OS-Uhr--App-4285F4?style=for-the-badge&logo=wearos&logoColor=white" alt="Wear OS"/>
   <img src="https://img.shields.io/badge/Lizenz-GPLv3-blue?style=for-the-badge" alt="GPLv3"/>
+  <a href="https://ko-fi.com/consti75"><img src="https://img.shields.io/badge/Unterst%C3%BCtzen-Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Auf Ko-fi unterstützen"/></a>
 </p>
 
 > **Basiert auf [BetterUntis](https://github.com/SapuSeven/BetterUntis) von [SapuSeven](https://github.com/SapuSeven).**
@@ -84,6 +85,13 @@ installiert werden.
 
 Versionen werden fortlaufend nummeriert: 2.0 → 2.0.1 → 2.0.2 → … Jeder Build erscheint als
 Release mit dem Namen der Version.
+
+## ☕ Unterstützen
+
+MEGA Untis ist kostenlos und ohne Werbung. Wenn dir die App gefällt, kannst du die
+Entwicklung mit einer kleinen Spende unterstützen:
+
+<a href="https://ko-fi.com/consti75"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Auf Ko-fi unterstützen"/></a>
 
 ## Build
 

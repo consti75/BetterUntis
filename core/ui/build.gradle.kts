@@ -16,6 +16,7 @@ dependencies {
 	api(libs.androidx.compose.material3)
 	api(libs.androidx.compose.material.icons)
 	api(libs.material)
+	api(libs.haze)
 
 	implementation(libs.accompanist.flowlayout)
 	implementation(libs.coil)

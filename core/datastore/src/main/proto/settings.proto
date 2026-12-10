@@ -125,6 +125,10 @@ message UserSettings {
   // MEGA Untis: dauerhafte Status-Benachrichtigung „Echtzeit-Modus aktiv“ zeigen (Vordergrund-Dienst)
   bool changeWatchShowStatus = 75;
   bool timetableFitToScreen = 76 [default = true];
+  // MEGA Untis: experimentelles neues Design (schwebende Glas-Leiste unten, „Mehr“-Seite, kompakte Kopfzeile)
+  bool megaNewDesign = 77;
+  // MEGA Untis: Glas-Unschärfe hinter der schwebenden Leiste (nur mit neuem Design)
+  bool megaGlassBlur = 78 [default = true];
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

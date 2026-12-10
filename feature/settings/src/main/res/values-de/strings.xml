@@ -481,6 +481,11 @@
     <string name="feature_settings_mega_background_projected_default">Aufgehellte Stundenfarbe</string>
     <string name="feature_settings_mega_status_projected">Vorschau</string>
     <string name="feature_settings_mega_category_holidays">Ferien &amp; Feiertage</string>
+    <string name="feature_settings_mega_category_new_design">Neues Design (experimentell)</string>
+    <string name="feature_settings_mega_new_design">Neues Design verwenden</string>
+    <string name="feature_settings_mega_new_design_desc">Schwebende Glas-Leiste unten mit Hausaufgaben, Prüfungen und Fehlzeiten, eine „Mehr“-Seite und eine kompakte Kopfzeile</string>
+    <string name="feature_settings_mega_glass_blur">Glas-Unschärfe</string>
+    <string name="feature_settings_mega_glass_blur_desc">Die Leiste unten lässt den Inhalt dahinter verschwommen durchscheinen. Ausschalten, falls die App langsamer wirkt</string>
     <string name="feature_settings_mega_holiday_illustrations">Ferien mit Bildern</string>
     <string name="feature_settings_mega_holiday_illustrations_on">Passende Bilder: Geschenke und Zuckerstangen an Weihnachten, Sonne und Eis im Sommer, Ostereier an Ostern …</string>
     <string name="feature_settings_mega_holiday_illustrations_off">Es wird nur der Name der Ferien angezeigt</string>

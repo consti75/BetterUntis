@@ -494,4 +494,16 @@
         <item quantity="other">%1$d minutes late</item>
     </plurals>
     <string name="feature_infocenter_mega_mark_done">Mark as done</string>
+    <plurals name="feature_infocenter_mega_late_minutes">
+        <item quantity="one">Late by %1$d minute in total</item>
+        <item quantity="other">Late by %1$d minutes in total</item>
+    </plurals>
+    <plurals name="feature_infocenter_mega_late_lessons">
+        <item quantity="one">= %1$d school lesson (45 min)</item>
+        <item quantity="other">= %1$d school lessons (45 min)</item>
+    </plurals>
+    <plurals name="feature_infocenter_mega_late_rest">
+        <item quantity="one">%1$d more minute until the next one</item>
+        <item quantity="other">%1$d more minutes until the next one</item>
+    </plurals>
 </resources>

@@ -332,7 +332,7 @@ fun <T> WeekViewEvent(
 
 				val bottomStyle = MaterialTheme.typography.bodySmall + eventStyle.lessonInfoStyle + textStyle
 				Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-					highlight?.let { HighlightPill(it, accent = accent, background = color) }
+					highlight?.takeIf { LocalHighlightBadges.current }?.let { HighlightPill(it, accent = accent, background = color) }
 					Text(
 						text = event.bottom.asAnnotatedString(),
 						style = bottomStyle,
@@ -423,6 +423,9 @@ fun <T> demoHighlightTime(events: Collection<WeekViewEvent<T>>, now: LocalDateTi
 
 /** Aktuelle Uhrzeit als State – wird von den Stunden nur beim Zeichnen gelesen */
 val LocalWeekViewTime = staticCompositionLocalOf<State<LocalDateTime>?> { null }
+
+/** Schild „JETZT“/„NÄCHSTE“ in der Stunde zeigen (sonst nur der Rahmen) */
+val LocalHighlightBadges = staticCompositionLocalOf { true }
 
 /** Farbe des Hausaufgaben-Hauses (einstellbar) */
 val LocalHomeworkBadgeColor = staticCompositionLocalOf { Color(0xFFFFC400) }

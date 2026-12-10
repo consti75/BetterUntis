@@ -1,5 +1,13 @@
 package com.sapuseven.untis.feature.timetable
 
+import com.sapuseven.untis.feature.timetable.weekview.demoHighlightTime
+import com.sapuseven.untis.feature.timetable.weekview.LocalHighlightBadges
+import com.sapuseven.untis.feature.timetable.mega.nextHolidays
+import com.sapuseven.untis.feature.timetable.mega.holidayCountdownText
+import com.sapuseven.untis.feature.timetable.mega.computeLessonGlance
+import com.sapuseven.untis.feature.timetable.mega.MegaLessonGlance
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.animation.animateContentSize
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -130,7 +138,46 @@ internal fun TimetableScreen(
 		Scaffold(
 			topBar = {
 				if (megaDesign.enabled) {
+					val zone = TimeZone.currentSystemDefault()
+					val nowLocal = uiState.currentTime.toLocalDateTime(zone)
+					// Kästchen „Jetzt“/„Nächste“ (im Testmodus mit der simulierten Uhrzeit)
+					val showGlance = uiState.highlightCurrent && uiState.highlightStyle != 2
+					val events = uiState.pagerState.events
+					val glance = remember(events, nowLocal, showGlance, uiState.highlightDemo) {
+						if (!showGlance) null
+						else {
+							val glanceNow = if (uiState.highlightDemo)
+								demoHighlightTime(events.values.flatten(), nowLocal) ?: nowLocal else nowLocal
+							computeLessonGlance(events, glanceNow)?.let { it to glanceNow }
+						}
+					}
+					val holiday = remember(uiState.holidays, nowLocal.date, uiState.holidayCountdown) {
+						if (uiState.holidayCountdown) nextHolidays(uiState.holidays, nowLocal.date) else null
+					}
 					MegaTimetableTopBar(
+						holidayText = holiday?.let { holidayCountdownText(it, nowLocal.date) },
+						glance = glance?.let { (g, glanceNow) ->
+							{
+								MegaLessonGlance(
+									glance = g,
+									now = glanceNow,
+									onClick = { item ->
+										item.event.data?.let { period ->
+											com.sapuseven.untis.feature.timetable.details.PeriodDetailsSeed.putPeriods(listOf(period))
+											uiState.currentElement?.let { element ->
+												detailsRequest = PeriodDetailsRequest(
+													id = element.id,
+													type = element.type,
+													page = item.page,
+													periodIds = listOf(period.id),
+													initialPeriod = 0
+												)
+											}
+										}
+									}
+								)
+							}
+						},
 						name = uiState.title,
 						weekStart = remember(uiState.currentPage) {
 							viewModel.weekLogicService.currentWeekStartDate().plusWeeks(uiState.currentPage.toLong())
@@ -231,6 +278,10 @@ internal fun TimetableScreen(
 				}
 
 				WeekViewStyle(uiState.eventStyle) {
+				// Schild „JETZT“ in der Stunde nur ohne Kästchen oben
+				CompositionLocalProvider(
+					LocalHighlightBadges provides (!megaDesign.enabled || uiState.highlightStyle == 2)
+				) {
 					WeekView(
 						events = uiState.pagerState.events,
 						holidays = uiState.holidays,
@@ -249,9 +300,11 @@ internal fun TimetableScreen(
 						},
 						currentTime = uiState.currentTime.toLocalDateTime(TimeZone.currentSystemDefault()),
 						highlightMode = when {
+							!uiState.highlightCurrent -> LessonHighlightMode.OFF
+							// „nur Kästchen oben“: im Plan nichts markieren
+							megaDesign.enabled && uiState.highlightStyle == 1 -> LessonHighlightMode.OFF
 							uiState.highlightDemo -> LessonHighlightMode.DEMO
-							uiState.highlightCurrent -> LessonHighlightMode.ON
-							else -> LessonHighlightMode.OFF
+							else -> LessonHighlightMode.ON
 						},
 						startTime = uiState.hourList.firstOrNull()?.startTime ?: LocalTime.fromSecondOfDay(0),
 						endTime = uiState.hourList.lastOrNull()?.endTime ?: LocalTime.fromSecondOfDay(0),
@@ -328,6 +381,7 @@ internal fun TimetableScreen(
 						//}
 					}
 				}
+				}
 			}
 			//}
 		}
@@ -400,6 +454,8 @@ private fun MegaTimetableTopBar(
 	refreshed: String,
 	showToday: Boolean,
 	onToday: () -> Unit,
+	holidayText: String? = null,
+	glance: (@Composable () -> Unit)? = null,
 	userAction: @Composable () -> Unit,
 ) {
 	val locale = LocalConfiguration.current.locales[0]
@@ -409,17 +465,22 @@ private fun MegaTimetableTopBar(
 	val weekEnd = weekStart.plusDays(MEGA_WEEK_DAYS - 1L)
 	val weekNumber = weekStart.get(WeekFields.of(locale).weekOfWeekBasedYear())
 
-	Row(
-		verticalAlignment = Alignment.CenterVertically,
+	Column(
 		modifier = Modifier
 			.fillMaxWidth()
 			.background(MaterialTheme.colorScheme.surfaceContainer)
 			.statusBarsPadding()
+			.animateContentSize()
+	) {
+	Row(
+		verticalAlignment = Alignment.CenterVertically,
+		modifier = Modifier
+			.fillMaxWidth()
 			.padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp)
 	) {
 		Column(Modifier.weight(1f)) {
 			Text(
-				text = name,
+				text = name + " · " + stringResource(R.string.feature_timetable_mega_refreshed_short, refreshed),
 				style = MaterialTheme.typography.labelMedium,
 				color = MaterialTheme.colorScheme.onSurfaceVariant,
 				maxLines = 1,
@@ -432,9 +493,10 @@ private fun MegaTimetableTopBar(
 				maxLines = 1,
 				overflow = TextOverflow.Ellipsis
 			)
+			// Kalenderwoche und wie lange es noch bis zu den Ferien ist
 			Text(
-				text = stringResource(R.string.feature_timetable_mega_week_short, weekNumber) + " · " +
-						stringResource(R.string.feature_timetable_mega_refreshed_short, refreshed),
+				text = stringResource(R.string.feature_timetable_mega_week_short, weekNumber) +
+						(holidayText?.let { " · $it" } ?: ""),
 				style = MaterialTheme.typography.labelSmall,
 				color = MaterialTheme.colorScheme.onSurfaceVariant,
 				maxLines = 1,
@@ -463,6 +525,10 @@ private fun MegaTimetableTopBar(
 		}
 
 		userAction()
+	}
+	glance?.let {
+		Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp)) { it() }
+	}
 	}
 }
 

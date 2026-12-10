@@ -163,6 +163,17 @@ fun SettingsCategoryTimetable(
 			onValueChange = { timetableHighlightCurrent = it }
 		)
 
+		ListPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_highlight_style)) },
+			supportingContent = { value, _ -> Text(value.second) },
+			enabledCondition = { it.timetableHighlightCurrent },
+			entries = arrayOf("0", "1", "2"),
+			entryLabels = androidx.compose.ui.res.stringArrayResource(R.array.feature_settings_mega_highlight_style_entries),
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.timetableHighlightStyle.coerceIn(0, 2).toString() },
+			onValueChange = { timetableHighlightStyle = it.toIntOrNull() ?: 0 }
+		)
+
 		val context = LocalContext.current
 		val demoStarted = stringResource(R.string.feature_settings_mega_highlight_demo_started)
 		Preference(

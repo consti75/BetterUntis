@@ -152,6 +152,7 @@ private fun AbsenceSummary(absences: List<AbsenceEntry>) {
 				style = MaterialTheme.typography.bodyMedium,
 				color = MaterialTheme.colorScheme.onSurfaceVariant
 			)
+			if (known && late > 0) LateSummary(absences.filter { it.isLate() }.sumOf { it.minutes ?: 0 }.toInt())
 			Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 12.dp)) {
 				AbsenceStatus.entries.forEach { status ->
 					val count = byStatus[status]?.size ?: 0
@@ -175,6 +176,41 @@ private fun AbsenceSummary(absences: List<AbsenceEntry>) {
 		}
 	}
 }
+
+/**
+ * Verspätungen zusammengezählt: An vielen Schulen werden die Minuten addiert, bis eine ganze
+ * Schulstunde (45 Minuten) zusammenkommt, die dann als versäumte Stunde zählt.
+ */
+@Composable
+private fun LateSummary(minutes: Int) {
+	val lessons = minutes / LESSON_MINUTES
+	val rest = LESSON_MINUTES - minutes % LESSON_MINUTES
+	Surface(
+		shape = RoundedCornerShape(12.dp),
+		color = MaterialTheme.colorScheme.tertiaryContainer,
+		modifier = Modifier
+			.fillMaxWidth()
+			.padding(top = 12.dp)
+	) {
+		Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+			Text(
+				pluralStringResource(R.plurals.feature_infocenter_mega_late_minutes, minutes, minutes),
+				style = MaterialTheme.typography.titleSmall,
+				fontWeight = FontWeight.Bold,
+				color = MaterialTheme.colorScheme.onTertiaryContainer
+			)
+			Text(
+				pluralStringResource(R.plurals.feature_infocenter_mega_late_lessons, lessons, lessons) + " · " +
+						pluralStringResource(R.plurals.feature_infocenter_mega_late_rest, rest, rest),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onTertiaryContainer
+			)
+		}
+	}
+}
+
+/** Länge einer Schulstunde in Minuten */
+private const val LESSON_MINUTES = 45
 
 @Composable
 private fun AbsenceCard(entry: AbsenceEntry) {

@@ -135,6 +135,11 @@ message UserSettings {
   uint32 homeworkIconColor = 80;
   // MEGA Untis: Farbpalette für automatische Fächerfarben (0 = Standard, siehe SubjectPalettes)
   int32 subjectPalette = 81;
+  // MEGA Untis: Wie „Jetzt“ und „Nächste“ gezeigt werden (0 = Kästchen oben + Rahmen im Plan,
+  // 1 = nur Kästchen oben, 2 = im Plan mit Schild „JETZT“). Kästchen gibt es nur im neuen Design.
+  int32 timetableHighlightStyle = 82;
+  // MEGA Untis: Countdown bis zu den nächsten Ferien in der Kopfzeile
+  bool megaHolidayCountdown = 83 [default = true];
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

@@ -566,7 +566,7 @@
 	<string name="feature_settings_mega_subjects_show_mine">Show only my subjects</string>
 	<string name="feature_settings_mega_category_highlight">Current lesson</string>
 	<string name="feature_settings_mega_highlight_current">Mark now &amp; next</string>
-	<string name="feature_settings_mega_highlight_current_desc">Running lesson with a frame and \"NOW\", the next one with a dashed frame and \"NEXT\"</string>
+	<string name="feature_settings_mega_highlight_current_desc">Highlight the running and the next lesson</string>
 	<string name="feature_settings_mega_highlight_demo">Test the marking</string>
 	<string name="feature_settings_mega_highlight_demo_desc">Shows the marking for 2 minutes as if the 2nd lesson of today were running (on weekends: of the next school day)</string>
 	<string name="feature_settings_mega_highlight_demo_started">Test mode runs for 2 minutes – open the timetable now</string>
@@ -607,4 +607,12 @@
         <item>Autumn</item>
         <item>Sea</item>
     </string-array>
+    <string name="feature_settings_mega_highlight_style">How to show it</string>
+    <string-array name="feature_settings_mega_highlight_style_entries">
+        <item>Boxes at the top + frame in the timetable (new design)</item>
+        <item>Only boxes at the top (new design)</item>
+        <item>In the timetable with a “NOW” label</item>
+    </string-array>
+    <string name="feature_settings_mega_holiday_countdown">Holiday countdown</string>
+    <string name="feature_settings_mega_holiday_countdown_desc">Shows next to the calendar week how long it is until the next holidays</string>
 </resources>

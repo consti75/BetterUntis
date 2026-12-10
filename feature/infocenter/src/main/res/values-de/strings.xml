@@ -473,4 +473,16 @@
 	<string name="feature_infocenter_dialog_user_delete_title">Profil löschen?</string>
 	<string name="feature_infocenter_dialog_user_delete_message">Möchtest du dieses Profil wirklich löschen?</string>
     <string name="feature_infocenter_mega_mark_done">Als erledigt markieren</string>
+    <plurals name="feature_infocenter_mega_late_minutes">
+        <item quantity="one">Insgesamt %1$d Minute zu spät</item>
+        <item quantity="other">Insgesamt %1$d Minuten zu spät</item>
+    </plurals>
+    <plurals name="feature_infocenter_mega_late_lessons">
+        <item quantity="one">= %1$d Schulstunde (je 45 Min.)</item>
+        <item quantity="other">= %1$d Schulstunden (je 45 Min.)</item>
+    </plurals>
+    <plurals name="feature_infocenter_mega_late_rest">
+        <item quantity="one">noch %1$d Minute bis zur nächsten</item>
+        <item quantity="other">noch %1$d Minuten bis zur nächsten</item>
+    </plurals>
 </resources>

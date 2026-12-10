@@ -1,0 +1,320 @@
+package com.sapuseven.untis.feature.timetable.mega
+
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.sapuseven.untis.core.domain.timetable.subjects
+import com.sapuseven.untis.core.model.timetable.Period
+import com.sapuseven.untis.core.ui.mega.glassCard
+import com.sapuseven.untis.core.ui.mega.pressScale
+import com.sapuseven.untis.feature.timetable.R
+import com.sapuseven.untis.feature.timetable.weekview.WeekViewEvent
+import com.sapuseven.untis.feature.timetable.weekview.WeekViewHoliday
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.daysUntil
+import kotlinx.datetime.toInstant
+import kotlinx.datetime.toJavaLocalTime
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.time.format.TextStyle
+
+/*
+ * MEGA Untis: Kopfbereich des Stundenplans im neuen Design –
+ * zwei Kästchen „Jetzt“ und „Nächste“ sowie der Countdown bis zu den nächsten Ferien.
+ */
+
+/** Eine Stunde aus dem Stundenplan und die Woche (Seite), in der sie steht */
+@Immutable
+class LessonGlanceItem(val event: WeekViewEvent<Period>, val page: Int)
+
+/**
+ * Laufende und nächste Stunde.
+ *
+ * @property moreToday kommt heute noch eine Stunde (sonst ist für heute Schluss)
+ */
+@Immutable
+class LessonGlance(val now: LessonGlanceItem?, val next: LessonGlanceItem?, val moreToday: Boolean)
+
+/**
+ * Sucht in allen geladenen Wochen die laufende und die als Nächstes beginnende Stunde.
+ * Entfallene Stunden zählen nicht. `null`, wenn keine Stunde mehr kommt (z. B. in den Ferien).
+ */
+fun computeLessonGlance(pages: Map<Int, List<WeekViewEvent<Period>>>, now: LocalDateTime): LessonGlance? {
+	val lessons = pages.flatMap { (page, events) ->
+		events.filter { it.data != null && !it.cancelled && it.end > now }.map { LessonGlanceItem(it, page) }
+	}
+	if (lessons.isEmpty()) return null
+	val current = lessons.filter { it.event.start <= now }.minByOrNull { it.event.start }
+	val next = lessons.filter { it.event.start > now }.minByOrNull { it.event.start }
+	if (current == null && next == null) return null
+	return LessonGlance(current, next, moreToday = next?.event?.start?.date == now.date)
+}
+
+/** Zwei Kästchen nebeneinander: laufende Stunde (mit Fortschritt) und nächste Stunde */
+@Composable
+fun MegaLessonGlance(
+	glance: LessonGlance,
+	now: LocalDateTime,
+	onClick: (LessonGlanceItem) -> Unit,
+	modifier: Modifier = Modifier,
+) {
+	Row(
+		horizontalArrangement = Arrangement.spacedBy(8.dp),
+		modifier = modifier
+			.fillMaxWidth()
+			.height(IntrinsicSize.Min)
+	) {
+		GlanceSlot(
+			key = glance.now?.event?.id ?: -1L,
+			modifier = Modifier
+				.weight(1f)
+				.fillMaxHeight()
+		) {
+			val item = glance.now
+			if (item != null) LessonCard(item, isNow = true, now = now, onClick = { onClick(item) })
+			else FreeCard(glance, now)
+		}
+		GlanceSlot(
+			key = glance.next?.event?.id ?: -2L,
+			modifier = Modifier
+				.weight(1f)
+				.fillMaxHeight()
+		) {
+			val item = glance.next
+			if (item != null) LessonCard(item, isNow = false, now = now, onClick = { onClick(item) })
+			else EmptyNextCard()
+		}
+	}
+}
+
+/** Weicher Wechsel, wenn eine Stunde vorbei ist */
+@Composable
+private fun GlanceSlot(key: Long, modifier: Modifier, content: @Composable () -> Unit) {
+	AnimatedContent(
+		targetState = key,
+		transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(200)) },
+		modifier = modifier,
+		label = "glance"
+	) { content() }
+}
+
+@Composable
+private fun LessonCard(item: LessonGlanceItem, isNow: Boolean, now: LocalDateTime, onClick: () -> Unit) {
+	val event = item.event
+	val period = event.data
+	val locale = LocalConfiguration.current.locales[0]
+	val time = remember(locale) { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale) }
+	val label = if (isNow) {
+		stringResource(R.string.feature_timetable_mega_now) + " · " +
+				stringResource(R.string.feature_timetable_mega_glance_until, event.end.time.toJavaLocalTime().format(time))
+	} else {
+		val start = event.start.time.toJavaLocalTime().format(time)
+		val day = when (now.date.daysUntil(event.start.date)) {
+			0 -> start
+			1 -> stringResource(R.string.feature_timetable_mega_glance_tomorrow, start)
+			else -> event.start.dayOfWeek.getDisplayName(TextStyle.SHORT, locale) + " " + start
+		}
+		stringResource(R.string.feature_timetable_mega_next) + " · " + day
+	}
+	val title = period?.subjects?.joinToString(", ") { s -> s.longName.ifBlank { s.shortName } }
+		?.takeIf { it.isNotBlank() } ?: event.title.toString()
+	val details = listOf(event.bottom.toString(), event.top.toString()).filter { it.isNotBlank() }.joinToString(" · ")
+	val progress = if (isNow) {
+		val zone = TimeZone.currentSystemDefault()
+		val total = (event.end.toInstant(zone) - event.start.toInstant(zone)).inWholeSeconds.toFloat()
+		val done = (now.toInstant(zone) - event.start.toInstant(zone)).inWholeSeconds.toFloat()
+		if (total > 0f) (done / total).coerceIn(0f, 1f) else null
+	} else null
+
+	GlanceCard(
+		label = label,
+		title = title,
+		details = details,
+		accent = event.eventStyle.color(),
+		highlighted = isNow,
+		progress = progress,
+		onClick = onClick,
+	)
+}
+
+/** Gerade keine Stunde: Pause oder Schluss für heute */
+@Composable
+private fun FreeCard(glance: LessonGlance, now: LocalDateTime) {
+	val locale = LocalConfiguration.current.locales[0]
+	val time = remember(locale) { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale) }
+	val next = glance.next?.event
+	GlanceCard(
+		label = stringResource(R.string.feature_timetable_mega_now),
+		title = stringResource(
+			if (glance.moreToday) R.string.feature_timetable_mega_glance_break else R.string.feature_timetable_mega_glance_free
+		),
+		details = if (glance.moreToday && next != null) {
+			val minutes = ((next.start.time.toSecondOfDay() - now.time.toSecondOfDay()) / 60).coerceAtLeast(1)
+			pluralStringResource(R.plurals.feature_timetable_mega_glance_break_left, minutes, minutes)
+		} else stringResource(R.string.feature_timetable_mega_glance_free_desc),
+		accent = MaterialTheme.colorScheme.outline,
+		highlighted = false,
+		progress = null,
+		onClick = null,
+	)
+}
+
+@Composable
+private fun EmptyNextCard() {
+	GlanceCard(
+		label = stringResource(R.string.feature_timetable_mega_next),
+		title = stringResource(R.string.feature_timetable_mega_glance_none),
+		details = "",
+		accent = MaterialTheme.colorScheme.outline,
+		highlighted = false,
+		progress = null,
+		onClick = null,
+	)
+}
+
+@Composable
+private fun GlanceCard(
+	label: String,
+	title: String,
+	details: String,
+	accent: Color,
+	highlighted: Boolean,
+	progress: Float?,
+	onClick: (() -> Unit)?,
+) {
+	val shape = RoundedCornerShape(16.dp)
+	val interaction = remember { MutableInteractionSource() }
+	Box(
+		modifier = Modifier
+			.fillMaxWidth()
+			.fillMaxHeight()
+			.then(if (onClick != null) Modifier.pressScale(interaction, 0.97f) else Modifier)
+			.glassCard(shape, selected = highlighted)
+			.then(if (onClick != null) Modifier.clickable(interaction, ripple(), onClick = onClick) else Modifier)
+	) {
+		Row(Modifier.padding(start = 8.dp, end = 10.dp, top = 8.dp, bottom = if (progress != null) 10.dp else 8.dp)) {
+			// Farbstreifen in der Fachfarbe
+			Box(
+				Modifier
+					.width(4.dp)
+					.fillMaxHeight()
+					.clip(RoundedCornerShape(2.dp))
+					.background(accent)
+			)
+			Spacer(Modifier.width(8.dp))
+			Column(Modifier.weight(1f)) {
+				Text(
+					text = label,
+					style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, letterSpacing = 0.3.sp),
+					fontWeight = FontWeight.Black,
+					color = if (highlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+					maxLines = 1,
+					overflow = TextOverflow.Ellipsis
+				)
+				Text(
+					text = title,
+					style = MaterialTheme.typography.titleSmall,
+					fontWeight = FontWeight.Bold,
+					maxLines = 1,
+					overflow = TextOverflow.Ellipsis
+				)
+				if (details.isNotBlank()) Text(
+					text = details,
+					style = MaterialTheme.typography.labelSmall,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					maxLines = 1,
+					overflow = TextOverflow.Ellipsis
+				)
+			}
+		}
+		// Wie weit die Stunde schon ist
+		if (progress != null) Box(
+			Modifier
+				.align(androidx.compose.ui.Alignment.BottomStart)
+				.fillMaxWidth()
+				.height(3.dp)
+				.background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
+		) {
+			Box(
+				Modifier
+					.fillMaxWidth(progress)
+					.fillMaxHeight()
+					.background(MaterialTheme.colorScheme.primary)
+			)
+		}
+	}
+}
+
+/**
+ * Nächste Ferien ab [today]: laufende Ferien zuerst, sonst die nächsten. Echte Ferien (mehrere Tage
+ * oder „…ferien“ im Namen) haben Vorrang vor einzelnen Feiertagen.
+ */
+fun nextHolidays(holidays: List<WeekViewHoliday>, today: LocalDate): WeekViewHoliday? {
+	val upcoming = holidays.filter { it.end >= today }.sortedBy { it.start }
+	fun isVacation(h: WeekViewHoliday) =
+		h.start.daysUntil(h.end) >= 2 || h.title.toString().contains("ferien", ignoreCase = true)
+	return upcoming.firstOrNull { isVacation(it) } ?: upcoming.firstOrNull()
+}
+
+/** „Weihnachtsferien in 2 Wochen und 1 Tag“, „Weihnachtsferien ab morgen“ oder „Weihnachtsferien – noch 5 Tage“ */
+@Composable
+fun holidayCountdownText(holiday: WeekViewHoliday, today: LocalDate): String {
+	val name = holiday.title.toString().trim()
+	if (holiday.start <= today) {
+		// Ferien laufen schon: wie lange noch (inklusive heute)
+		val left = today.daysUntil(holiday.end) + 1
+		return stringResource(
+			R.string.feature_timetable_mega_holiday_running, name,
+			pluralStringResource(R.plurals.feature_timetable_mega_days_left, left, left)
+		)
+	}
+	val days = today.daysUntil(holiday.start)
+	if (days == 1) return stringResource(R.string.feature_timetable_mega_holiday_tomorrow, name)
+	val weeks = days / 7
+	val rest = days % 7
+	val span = when {
+		weeks == 0 -> pluralStringResource(R.plurals.feature_timetable_mega_in_days, rest, rest)
+		rest == 0 -> pluralStringResource(R.plurals.feature_timetable_mega_in_weeks, weeks, weeks)
+		else -> stringResource(
+			R.string.feature_timetable_mega_and,
+			pluralStringResource(R.plurals.feature_timetable_mega_in_weeks, weeks, weeks),
+			pluralStringResource(R.plurals.feature_timetable_mega_in_days, rest, rest)
+		)
+	}
+	return stringResource(R.string.feature_timetable_mega_holiday_in, name, span)
+}

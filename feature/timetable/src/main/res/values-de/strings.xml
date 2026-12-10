@@ -443,4 +443,30 @@
 	<string name="feature_timetable_mega_today">Heute</string>
 	<string name="feature_timetable_mega_week_short">KW %1$d</string>
 	<string name="feature_timetable_mega_refreshed_short">aktualisiert %1$s</string>
+    <string name="feature_timetable_mega_glance_until">bis %1$s</string>
+    <string name="feature_timetable_mega_glance_tomorrow">morgen %1$s</string>
+    <string name="feature_timetable_mega_glance_break">Pause</string>
+    <string name="feature_timetable_mega_glance_free">Frei</string>
+    <string name="feature_timetable_mega_glance_free_desc">Heute kein Unterricht mehr</string>
+    <string name="feature_timetable_mega_glance_none">Keine weitere Stunde</string>
+    <plurals name="feature_timetable_mega_glance_break_left">
+        <item quantity="one">Nächste Stunde in %1$d Minute</item>
+        <item quantity="other">Nächste Stunde in %1$d Minuten</item>
+    </plurals>
+    <string name="feature_timetable_mega_holiday_in">%1$s in %2$s</string>
+    <string name="feature_timetable_mega_holiday_tomorrow">%1$s ab morgen</string>
+    <string name="feature_timetable_mega_holiday_running">%1$s – %2$s</string>
+    <string name="feature_timetable_mega_and">%1$s und %2$s</string>
+    <plurals name="feature_timetable_mega_in_days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tagen</item>
+    </plurals>
+    <plurals name="feature_timetable_mega_in_weeks">
+        <item quantity="one">%1$d Woche</item>
+        <item quantity="other">%1$d Wochen</item>
+    </plurals>
+    <plurals name="feature_timetable_mega_days_left">
+        <item quantity="one">noch %1$d Tag</item>
+        <item quantity="other">noch %1$d Tage</item>
+    </plurals>
 </resources>

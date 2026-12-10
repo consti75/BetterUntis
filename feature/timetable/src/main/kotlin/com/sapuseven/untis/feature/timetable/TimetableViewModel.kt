@@ -220,6 +220,8 @@ class TimetableViewModel @AssistedInject constructor(
 			pagerState = pagerState,
 			highlightCurrent = userSettings?.timetableHighlightCurrent ?: true,
 			highlightDemoUntil = userSettings?.timetableHighlightDemoUntil ?: 0L,
+			highlightStyle = userSettings?.timetableHighlightStyle ?: 0,
+			holidayCountdown = userSettings?.megaHolidayCountdown ?: true,
 			zoomEnabled = userSettings?.timetableZoomEnabled ?: true,
 			zoomLevel = userSettings?.timetableZoomLevel?.takeIf { it > 0f } ?: 1f,
 			fitToScreen = userSettings?.timetableFitToScreen ?: true,
@@ -407,6 +409,9 @@ data class TimetableUiState(
 	// MEGA Untis: laufende / nächste Stunde markieren
 	val highlightCurrent: Boolean = true,
 	val highlightDemoUntil: Long = 0L,
+	/** 0 = Kästchen oben + Rahmen im Plan, 1 = nur Kästchen oben, 2 = im Plan mit Schild */
+	val highlightStyle: Int = 0,
+	val holidayCountdown: Boolean = true,
 
 	// MEGA Untis: Größe des Stundenplans
 	val zoomEnabled: Boolean = true,

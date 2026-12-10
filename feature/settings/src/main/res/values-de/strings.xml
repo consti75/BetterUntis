@@ -541,7 +541,7 @@
 	<string name="feature_settings_mega_subjects_show_mine">Nur meine Fächer zeigen</string>
 	<string name="feature_settings_mega_category_highlight">Aktuelle Stunde</string>
 	<string name="feature_settings_mega_highlight_current">Jetzt &amp; Nächste markieren</string>
-	<string name="feature_settings_mega_highlight_current_desc">Laufende Stunde mit Rahmen und „JETZT“, die nächste mit gestricheltem Rahmen und „NÄCHSTE“</string>
+	<string name="feature_settings_mega_highlight_current_desc">Die laufende und die nächste Stunde hervorheben</string>
 	<string name="feature_settings_mega_highlight_demo">Markierung testen</string>
 	<string name="feature_settings_mega_highlight_demo_desc">Zeigt 2 Minuten lang die Markierung, als liefe gerade die 2. Stunde von heute (am Wochenende: vom nächsten Schultag)</string>
 	<string name="feature_settings_mega_highlight_demo_started">Testmodus läuft 2 Minuten – öffne jetzt den Stundenplan</string>
@@ -582,4 +582,12 @@
         <item>Herbst</item>
         <item>Meer</item>
     </string-array>
+    <string name="feature_settings_mega_highlight_style">Darstellung</string>
+    <string-array name="feature_settings_mega_highlight_style_entries">
+        <item>Kästchen oben + Rahmen im Plan (neues Design)</item>
+        <item>Nur Kästchen oben (neues Design)</item>
+        <item>Im Plan mit Schild „JETZT“</item>
+    </string-array>
+    <string name="feature_settings_mega_holiday_countdown">Ferien-Countdown</string>
+    <string name="feature_settings_mega_holiday_countdown_desc">Zeigt neben der Kalenderwoche, wie lange es noch bis zu den nächsten Ferien ist</string>
 </resources>

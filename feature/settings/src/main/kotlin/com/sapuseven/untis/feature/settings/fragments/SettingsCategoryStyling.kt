@@ -103,6 +103,15 @@ fun SettingsCategoryStyling(
 			value = { it.megaBarLabels },
 			onValueChange = { megaBarLabels = it }
 		)
+
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_holiday_countdown)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_holiday_countdown_desc)) },
+			enabledCondition = { it.megaNewDesign },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.megaHolidayCountdown },
+			onValueChange = { megaHolidayCountdown = it }
+		)
 	}
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_regular)) {

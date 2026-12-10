@@ -42,6 +42,8 @@ import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.key
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -515,17 +517,25 @@ fun <T> WeekViewContent(
 	//val minEventWidth = 24.dp
 	val maxSimultaneous = 100//(dayWidth.toFloat() / minEventWidth.toPx()).toInt()
 
-	arrangeEvents(events, maxSimultaneous)
+	// Nur neu anordnen, wenn sich die Stunden wirklich ändern (nicht bei jeder Uhrzeit-Aktualisierung)
+	val sortedEvents = remember(events) {
+		arrangeEvents(events, maxSimultaneous)
+		events.sortedBy(WeekViewEvent<*>::start)
+	}
 
 	Layout(
 		content = {
-			events.sortedBy(WeekViewEvent<*>::start).forEach { event ->
-				Box(modifier = Modifier.eventData(event)) {
-					eventContent(event)
+			sortedEvents.forEach { event ->
+				key(event.id) {
+					Box(modifier = Modifier.eventData(event)) {
+						eventContent(event)
+					}
 				}
 			}
 		},
 		modifier = modifier
+			// eigene Zeichen-Ebene: beim Wischen wird die Woche nur verschoben statt neu gezeichnet
+			.graphicsLayer()
 			.drawWithContent {
 				weekViewBackground(
 					numDays = numDays,
@@ -793,7 +803,8 @@ fun <T> WeekView(
 				}
 			}
 			CompositionLocalProvider(LocalLessonHighlights provides lessonHighlights) {
-				HorizontalPager(state = pagerState) { index ->
+				// Nachbarwochen vorbereiten, damit das Wischen flüssig bleibt
+				HorizontalPager(state = pagerState, beyondViewportPageCount = 1) { index ->
 					val pageOffset = index - startPage
 					val visibleStartDate =
 						weekLogicService.currentWeekStartDate().plusWeeks(pageOffset.toLong()) // 1 = Monday, 7 = Sunday
@@ -820,7 +831,7 @@ fun <T> WeekView(
 								}
 							}
 
-							val holidayEvents = remember(holidays, visibleStartDate) {
+							val holidayEvents = remember(holidays, visibleStartDate, startTime, endTime) {
 								holidays.filter { holiday ->
 									!visibleStartDate.isAfter(holiday.end.toJavaLocalDate()) && visibleStartDate.plusDays(
 										numDays.toLong()
@@ -843,6 +854,9 @@ fun <T> WeekView(
 									}
 							}
 
+							val weekEvents = events.getOrDefault(pageOffset, emptyList())
+							val pageEvents = remember(weekEvents, holidayEvents) { weekEvents + holidayEvents }
+
 							Column(
 								modifier = Modifier
 									.background(MaterialTheme.colorScheme.surfaceContainerLowest)
@@ -862,7 +876,7 @@ fun <T> WeekView(
 
 								WeekViewContent(
 									// Potential improvement: Map the event list by individual days to reduce the number of events passed to be rendered
-									events = events.getOrDefault(pageOffset, emptyList()) + holidayEvents,
+									events = pageEvents,
 									eventContent = { sharedTransitionScope.eventContent(it) },
 									currentTime = currentTime,
 									startDate = visibleStartDate,

@@ -3,12 +3,11 @@ package com.sapuseven.untis.feature.timetable.weekview
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.geometry.isUnspecified
-import androidx.compose.ui.platform.LocalContext
-import coil.compose.rememberAsyncImagePainter
-import coil.request.ImageRequest
-import java.io.File
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import kotlin.math.roundToInt
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -196,14 +195,7 @@ fun <T> WeekViewEvent(
 	val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
 
 	// MEGA Untis: eigenes Fach-Bild
-	val imagePainter = if (!isFullDayEvent && event.backgroundImage != null) {
-		rememberAsyncImagePainter(
-			model = ImageRequest.Builder(LocalContext.current)
-				.data(File(event.backgroundImage))
-				.crossfade(true)
-				.build()
-		)
-	} else null
+	val image = rememberSubjectImage(if (isFullDayEvent) null else event.backgroundImage)
 	val dimColor = MaterialTheme.colorScheme.surface
 
 	// MEGA Untis: aktuelle / nächste Stunde
@@ -234,18 +226,11 @@ fun <T> WeekViewEvent(
 						division = ((currentTime.seconds() - event.start.seconds()).toFloat() /
 								(event.end.seconds() - event.start.seconds()).toFloat()).coerceIn(0f, 1f)
 					)
-					imagePainter?.let { painter ->
-						drawCropped(painter)
+					image?.let { bitmap ->
+						drawCropped(bitmap)
 						if (event.dimmed) drawRect(dimColor.copy(alpha = 0.45f))
 						// leichter Schleier oben und unten, damit die Schrift lesbar bleibt
-						drawRect(
-							Brush.verticalGradient(
-								0f to Color.Black.copy(alpha = 0.45f),
-								0.35f to Color.Black.copy(alpha = 0.15f),
-								0.65f to Color.Black.copy(alpha = 0.15f),
-								1f to Color.Black.copy(alpha = 0.5f),
-							)
-						)
+						drawRect(IMAGE_SCRIM)
 						// Vergangener Teil der Stunde etwas dunkler (wie bei Farben)
 						val past = ((currentTime.seconds() - event.start.seconds()).toFloat() /
 								(event.end.seconds() - event.start.seconds()).toFloat()).coerceIn(0f, 1f)
@@ -364,21 +349,27 @@ fun <T> WeekViewEvent(
 	}
 }
 
+/** leichter Schleier oben und unten (relativ zur Größe, daher nur einmal angelegt) */
+private val IMAGE_SCRIM = Brush.verticalGradient(
+	0f to Color.Black.copy(alpha = 0.45f),
+	0.35f to Color.Black.copy(alpha = 0.15f),
+	0.65f to Color.Black.copy(alpha = 0.15f),
+	1f to Color.Black.copy(alpha = 0.5f),
+)
+
 /** Bild wie ContentScale.Crop zeichnen: füllt die Fläche, mittig, überstehende Ränder abgeschnitten */
-private fun DrawScope.drawCropped(painter: Painter) {
-	val src = painter.intrinsicSize
-	if (src.isUnspecified || src.width <= 0f || src.height <= 0f) {
-		with(painter) { draw(size) }
-		return
-	}
-	val scale = maxOf(size.width / src.width, size.height / src.height)
-	val w = src.width * scale
-	val h = src.height * scale
-	clipRect {
-		translate((size.width - w) / 2f, (size.height - h) / 2f) {
-			with(painter) { draw(Size(w, h)) }
-		}
-	}
+private fun DrawScope.drawCropped(image: ImageBitmap) {
+	if (image.width <= 0 || image.height <= 0 || size.width <= 0f || size.height <= 0f) return
+	val scale = maxOf(size.width / image.width, size.height / image.height)
+	val srcW = (size.width / scale).roundToInt().coerceIn(1, image.width)
+	val srcH = (size.height / scale).roundToInt().coerceIn(1, image.height)
+	drawImage(
+		image = image,
+		srcOffset = IntOffset((image.width - srcW) / 2, (image.height - srcH) / 2),
+		srcSize = IntSize(srcW, srcH),
+		dstSize = IntSize(size.width.roundToInt(), size.height.roundToInt()),
+		filterQuality = FilterQuality.Low,
+	)
 }
 
 /** MEGA Untis: Markierung der Stunde, die gerade läuft bzw. als Nächstes kommt */

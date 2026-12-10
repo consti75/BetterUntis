@@ -156,6 +156,9 @@ message UserSettings {
   bool messageAttachmentsAutoSave = 93;
   // MEGA Untis: Echtzeit-Modus nur im WLAN (bei mobilen Daten und im Energiesparmodus seltener prüfen)
   bool changeWatchWifiOnly = 94;
+  // MEGA Untis: Hintergrund von Ferien-/Feiertagen (durchsichtig = wie bisher) und von Fehlzeiten im Stundenplan
+  uint32 backgroundHoliday = 95 [default = 0x00000000];
+  uint32 backgroundAbsence = 96 [default = 0x33E53935];
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

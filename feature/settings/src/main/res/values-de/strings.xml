@@ -671,4 +671,8 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_attachments_autosave_desc">Legt jeden geöffneten Nachrichten-Anhang zusätzlich in Downloads/MEGA Untis ab</string>
     <string name="feature_settings_mega_changes_wifi_only">Nur im WLAN</string>
     <string name="feature_settings_mega_changes_wifi_only_desc">Bei mobilen Daten und im Energiesparmodus nur alle 30 Minuten (nachts stündlich) statt alle paar Minuten prüfen</string>
+    <string name="feature_settings_mega_background_holiday">Ferien und freie Tage</string>
+    <string name="feature_settings_mega_background_holiday_desc">Hintergrund von Ferien- und Feiertagen im Stundenplan (durchsichtig = wie bisher)</string>
+    <string name="feature_settings_mega_background_absence">Fehlzeiten</string>
+    <string name="feature_settings_mega_background_absence_desc">Markiert im eigenen Stundenplan die Zeiten, in denen du gefehlt hast (z. B. krank) – durchsichtig = aus</string>
 </resources>

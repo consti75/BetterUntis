@@ -37,6 +37,7 @@ import com.sapuseven.untis.core.domain.infocenter.GetCurrentSchoolYearUseCase
 import com.sapuseven.untis.core.domain.repository.InfoCenterRepository
 import com.sapuseven.untis.core.model.timetable.Period
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.datetime.DateTimeUnit
@@ -229,6 +230,8 @@ class TimetableViewModel @AssistedInject constructor(
 					futureBackgroundColor = Color(it.backgroundFuture),
 					indicatorColor = Color(it.marker),
 					homeworkBadgeColor = Color(if (it.hasHomeworkIconColor()) it.homeworkIconColor else TimetableColorDefaults.HOMEWORK),
+					holidayBackgroundColor = Color(it.backgroundHoliday),
+					absenceBackgroundColor = Color(it.backgroundAbsence),
 				)
 			} ?: WeekViewColorScheme.default(),
 			pagerState = pagerState,
@@ -285,6 +288,33 @@ class TimetableViewModel @AssistedInject constructor(
 		}
 	}
 
+	/**
+	 * MEGA Untis: eigene Fehlzeiten des Schuljahres für die Einfärbung im Stundenplan.
+	 * Nur im eigenen Plan und nur, wenn eine Farbe eingestellt ist.
+	 */
+	private fun setupAbsences() {
+		viewModelScope.launch {
+			val enabled = userSettings.map { (it?.backgroundAbsence ?: 0) ushr 24 != 0 }.distinctUntilChanged()
+			combine(activeUser.filterNotNull(), enabled) { user, on -> user to on }.collectLatest { (user, on) ->
+				val ownTimetable = elementId == null || (elementId == user.element?.id && elementType == user.element?.type)
+				if (!on || !ownTimetable || user.element == null) {
+					_uiState.update { it.copy(absences = emptyList()) }
+					return@collectLatest
+				}
+				val year = runCatching { getCurrentSchoolYear(user) }.getOrNull() ?: return@collectLatest
+				infoCenterRepository.getAbsences(
+					user,
+					InfoCenterRepository.AbsencesParams(year.startDate, year.endDate, includeExcused = true, includeUnExcused = true)
+				)
+					.catch { }
+					.collect { list ->
+						val own = list.filter { it.owner || it.absentStudent?.id == user.element?.id }
+						_uiState.update { state -> state.copy(absences = own.map { it.startDateTime to it.endDateTime }) }
+					}
+			}
+		}
+	}
+
 	init {
 		viewModelScope.launch {
 			activeUser.filterNotNull().collect { user ->
@@ -293,6 +323,7 @@ class TimetableViewModel @AssistedInject constructor(
 		}
 		setupTimeUpdates(clock)
 		setupHolidays()
+		setupAbsences()
 		setupInitialLoading()
 	}
 
@@ -419,6 +450,8 @@ data class TimetableUiState(
 	val colorScheme: WeekViewColorScheme = WeekViewColorScheme.default(),
 	val hourList: List<TimeGridUnit> = emptyList(),
 	val holidays: List<WeekViewHoliday> = emptyList(),
+	/** MEGA Untis: eigene Fehlzeiten (von–bis) für die Einfärbung im Plan */
+	val absences: List<Pair<kotlinx.datetime.LocalDateTime, kotlinx.datetime.LocalDateTime>> = emptyList(),
 
 	// MEGA Untis: laufende / nächste Stunde markieren
 	val highlightCurrent: Boolean = true,

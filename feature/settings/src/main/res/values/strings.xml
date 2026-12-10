@@ -696,4 +696,8 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_attachments_autosave_desc">Copies every opened message attachment to Downloads/MEGA Untis</string>
     <string name="feature_settings_mega_changes_wifi_only">Only on Wi-Fi</string>
     <string name="feature_settings_mega_changes_wifi_only_desc">On mobile data and in battery saver, checks only every 30 minutes (at night every hour) instead of every few minutes</string>
+    <string name="feature_settings_mega_background_holiday">Holidays and days off</string>
+    <string name="feature_settings_mega_background_holiday_desc">Background of holidays in the timetable (transparent = as before)</string>
+    <string name="feature_settings_mega_background_absence">Absences</string>
+    <string name="feature_settings_mega_background_absence_desc">Marks the times you were absent (e.g. sick) in your own timetable (transparent = off)</string>
 </resources>

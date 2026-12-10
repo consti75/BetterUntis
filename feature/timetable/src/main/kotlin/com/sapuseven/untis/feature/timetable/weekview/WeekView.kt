@@ -477,6 +477,44 @@ fun DrawScope.weekViewBackground(
 	}
 }
 
+/**
+ * MEGA Untis: Sondertage einfärben – Ferien-/Feiertage über den ganzen Tag,
+ * Fehlzeiten genau in der Zeit, in der man gefehlt hat.
+ * Idee nach UntisPlus (Commit 97be3a9d).
+ */
+fun DrawScope.weekViewSpecialDays(
+	numDays: Int,
+	startDate: LocalDate,
+	startTime: LocalTime,
+	hourHeight: Dp,
+	holidayDates: Set<LocalDate>,
+	holidayColor: Color,
+	absences: List<Pair<java.time.LocalDateTime, java.time.LocalDateTime>>,
+	absenceColor: Color,
+) {
+	val dayWidth = size.width / numDays
+	if (holidayColor.alpha > 0f) holidayDates.forEach { date ->
+		val index = ChronoUnit.DAYS.between(startDate, date).toInt()
+		if (index in 0 until numDays)
+			drawRect(holidayColor, topLeft = Offset(index * dayWidth, 0f), size = Size(dayWidth, size.height))
+	}
+	if (absenceColor.alpha > 0f) absences.forEach { (from, to) ->
+		var date = from.toLocalDate()
+		while (!date.isAfter(to.toLocalDate())) {
+			val index = ChronoUnit.DAYS.between(startDate, date).toInt()
+			if (index in 0 until numDays) {
+				val dayFrom = if (date == from.toLocalDate()) from.toLocalTime() else LocalTime.MIN
+				val dayTo = if (date == to.toLocalDate()) to.toLocalTime() else LocalTime.MAX
+				val top = (ChronoUnit.MINUTES.between(startTime, dayFrom) / 60f * hourHeight.toPx()).coerceIn(0f, size.height)
+				val bottom = (ChronoUnit.MINUTES.between(startTime, dayTo) / 60f * hourHeight.toPx()).coerceIn(0f, size.height)
+				if (bottom > top)
+					drawRect(absenceColor, topLeft = Offset(index * dayWidth, top), size = Size(dayWidth, bottom - top))
+			}
+			date = date.plusDays(1)
+		}
+	}
+}
+
 fun DrawScope.drawVerticalSplitRect(
 	topColor: Color,
 	bottomColor: Color,
@@ -585,6 +623,11 @@ fun <T> WeekViewContent(
 	indicatorColor: Color,
 	pastBackgroundColor: Color,
 	futureBackgroundColor: Color,
+	/** MEGA Untis: Ferien-/Feiertage und Fehlzeiten einfärben */
+	holidayDates: Set<LocalDate> = emptySet(),
+	holidayColor: Color = Color.Transparent,
+	absences: List<Pair<java.time.LocalDateTime, java.time.LocalDateTime>> = emptyList(),
+	absenceColor: Color = Color.Transparent,
 	dividerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
 	dividerWidth: Float = Stroke.HairlineWidth,
 	currentTime: kotlinx.datetime.LocalDateTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()),
@@ -648,6 +691,17 @@ fun <T> WeekViewContent(
 					pastBackgroundColor = pastBackgroundColor,
 					futureBackgroundColor = futureBackgroundColor,
 					currentTime = currentTime
+				)
+
+				weekViewSpecialDays(
+					numDays = numDays,
+					startDate = startDate,
+					startTime = startTime,
+					hourHeight = hourHeight,
+					holidayDates = holidayDates,
+					holidayColor = holidayColor,
+					absences = absences,
+					absenceColor = absenceColor,
 				)
 
 				weekViewContentGrid(
@@ -725,6 +779,8 @@ fun <T> WeekViewContent(
 fun <T> WeekView(
 	events: Map<Int, List<WeekViewEvent<T>>>,
 	holidays: List<WeekViewHoliday>,
+	/** MEGA Untis: eigene Fehlzeiten (von–bis) für die Einfärbung im Plan */
+	absences: List<Pair<kotlinx.datetime.LocalDateTime, kotlinx.datetime.LocalDateTime>> = emptyList(),
 	loading: Boolean? = false,
 	weekLogicService: WeekLogicService,
 	onPageChange: suspend (pageIndex: Int) -> Unit,
@@ -991,6 +1047,17 @@ fun <T> WeekView(
 									}
 							}
 
+							// MEGA Untis: Ferientage und Fehlzeiten dieser Woche für die Hintergrundfarben
+							val holidayDates = remember(holidayEvents) {
+								holidayEvents.map { it.start.date.toJavaLocalDate() }.toSet()
+							}
+							val weekAbsences = remember(absences, visibleStartDate, numDays) {
+								val weekEnd = visibleStartDate.plusDays(numDays.toLong())
+								absences
+									.map { (from, to) -> from.toJavaLocalDateTime() to to.toJavaLocalDateTime() }
+									.filter { (from, to) -> from.toLocalDate().isBefore(weekEnd) && !to.toLocalDate().isBefore(visibleStartDate) }
+							}
+
 							val weekEvents = events.getOrDefault(pageOffset, emptyList())
 							val pageEvents = remember(weekEvents, holidayEvents) { weekEvents + holidayEvents }
 
@@ -1027,6 +1094,10 @@ fun <T> WeekView(
 									indicatorColor = colorScheme.indicatorColor,
 									pastBackgroundColor = colorScheme.pastBackgroundColor,
 									futureBackgroundColor = colorScheme.futureBackgroundColor,
+									holidayDates = holidayDates,
+									holidayColor = colorScheme.holidayBackgroundColor,
+									absences = weekAbsences,
+									absenceColor = colorScheme.absenceBackgroundColor,
 									sharedTransitionScope = sharedTransitionScope,
 									modifier = Modifier
 										.fillMaxHeight()
@@ -1114,6 +1185,10 @@ data class WeekViewColorScheme(
 	val indicatorColor: Color,
 	/** MEGA Untis: Farbe des Hausaufgaben-Hauses */
 	val homeworkBadgeColor: Color = Color(0xFFFFC400),
+	/** MEGA Untis: Hintergrund von Ferien- und Feiertagen (durchsichtig = wie bisher) */
+	val holidayBackgroundColor: Color = Color.Transparent,
+	/** MEGA Untis: Hintergrund der Zeiten, in denen man gefehlt hat (durchsichtig = aus) */
+	val absenceBackgroundColor: Color = Color.Transparent,
 ) {
 	companion object {
 		fun default(): WeekViewColorScheme {

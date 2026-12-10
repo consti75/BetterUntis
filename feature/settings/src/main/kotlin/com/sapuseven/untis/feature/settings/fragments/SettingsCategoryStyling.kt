@@ -301,6 +301,29 @@ fun SettingsCategoryStyling(
 			defaultColorLabel = stringResource(R.string.feature_settings_preferences_default_color)
 		)
 
+		// MEGA Untis: Sondertage einfärben (Idee nach UntisPlus 97be3a9d)
+		ColorPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_background_holiday)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_background_holiday),
+			summary = { Text(stringResource(R.string.feature_settings_mega_background_holiday_desc)) },
+			showAlphaSlider = true,
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.backgroundHoliday.withDefault(it.hasBackgroundHoliday(), it.defaultInstanceForType.backgroundHoliday) },
+			onValueChange = { backgroundHoliday = it ?: run { clearBackgroundHoliday(); return@ColorPreference } },
+			defaultColorLabel = stringResource(R.string.feature_settings_preferences_default_color)
+		)
+
+		ColorPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_background_absence)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_background_absence),
+			summary = { Text(stringResource(R.string.feature_settings_mega_background_absence_desc)) },
+			showAlphaSlider = true,
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.backgroundAbsence.withDefault(it.hasBackgroundAbsence(), it.defaultInstanceForType.backgroundAbsence) },
+			onValueChange = { backgroundAbsence = it ?: run { clearBackgroundAbsence(); return@ColorPreference } },
+			defaultColorLabel = stringResource(R.string.feature_settings_preferences_default_color)
+		)
+
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_marker)) },
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_marker),

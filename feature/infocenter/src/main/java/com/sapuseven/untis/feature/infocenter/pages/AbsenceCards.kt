@@ -31,6 +31,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sapuseven.untis.core.domain.infocenter.AbsenceEntry
+import com.sapuseven.untis.core.domain.infocenter.absenceTotalsByReason
+import com.sapuseven.untis.core.domain.infocenter.missedMinutes
 import com.sapuseven.untis.core.model.absences.Absence
 import com.sapuseven.untis.feature.infocenter.R
 import kotlinx.datetime.TimeZone
@@ -55,10 +57,7 @@ fun Absence.status(): AbsenceStatus = when {
 }
 
 /** Minuten laut Stundenplan, sonst laut Eintrag */
-private fun AbsenceEntry.missedMinutes(): Long = minutes ?: run {
-	val zone = TimeZone.currentSystemDefault()
-	((absence.endDateTime.toInstant(zone) - absence.startDateTime.toInstant(zone)).inWholeMinutes).coerceAtLeast(0)
-}
+private fun AbsenceEntry.missedMinutes(): Long = missedMinutes(TimeZone.currentSystemDefault())
 
 /** Verspätung: weniger als eine halbe Stunde verpasst */
 private fun AbsenceEntry.isLate() = lessons == 0 && (minutes ?: 0) > 0
@@ -110,6 +109,7 @@ fun AbsenceList(state: Result<List<AbsenceEntry>>?) {
 				modifier = Modifier.fillMaxSize()
 			) {
 				item(key = "summary") { AbsenceSummary(absences) }
+				item(key = "totals") { AbsenceReasonTotals(absences) }
 				absences.groupBy { it.absence.startDateTime.date.let { d -> d.year * 100 + d.monthNumber } }.forEach { (key, list) ->
 					item(key = "month-$key") {
 						Text(
@@ -174,6 +174,58 @@ private fun AbsenceSummary(absences: List<AbsenceEntry>) {
 				}
 			}
 		}
+	}
+}
+
+/** Summen nach Grund: wie viele Stunden und Minuten mit welchem Grund gefehlt (MEGA Untis, Idee nach UntisPlus) */
+@Composable
+private fun AbsenceReasonTotals(absences: List<AbsenceEntry>) {
+	val totals = androidx.compose.runtime.remember(absences) { absenceTotalsByReason(absences) }
+	if (totals.isEmpty()) return
+	Card(
+		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+		modifier = Modifier.fillMaxWidth()
+	) {
+		Column(Modifier.padding(16.dp)) {
+			Text(
+				stringResource(R.string.feature_infocenter_mega_absences_totals_title),
+				style = MaterialTheme.typography.titleMedium,
+				fontWeight = FontWeight.Bold,
+				modifier = Modifier.padding(bottom = 6.dp)
+			)
+			totals.forEach { total ->
+				Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp)) {
+					Column(Modifier.weight(1f)) {
+						Text(
+							total.reason.ifBlank { stringResource(R.string.feature_infocenter_absence_reason_unknown) },
+							style = MaterialTheme.typography.bodyLarge
+						)
+						Text(
+							pluralStringResource(R.plurals.feature_infocenter_mega_absences_count, total.count, total.count) +
+									(total.lessons?.let { " · " + pluralStringResource(R.plurals.feature_infocenter_mega_absences_lessons, it, it) } ?: ""),
+							style = MaterialTheme.typography.bodySmall,
+							color = MaterialTheme.colorScheme.onSurfaceVariant
+						)
+					}
+					Text(
+						durationText(total.minutes),
+						style = MaterialTheme.typography.titleSmall,
+						fontWeight = FontWeight.Bold
+					)
+				}
+			}
+		}
+	}
+}
+
+@Composable
+private fun durationText(minutes: Long): String {
+	val h = (minutes / 60).toInt()
+	val m = (minutes % 60).toInt()
+	return when {
+		h > 0 && m > 0 -> stringResource(R.string.feature_infocenter_mega_duration_hours_minutes, h, m)
+		h > 0 -> stringResource(R.string.feature_infocenter_mega_duration_hours, h)
+		else -> stringResource(R.string.feature_infocenter_mega_duration_minutes, m)
 	}
 }
 

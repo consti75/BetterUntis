@@ -554,4 +554,8 @@
     <string name="feature_infocenter_mega_attachment_save">In Downloads speichern</string>
     <string name="feature_infocenter_mega_attachment_saved">In Downloads/MEGA Untis gespeichert</string>
     <string name="feature_infocenter_mega_attachment_save_failed">Datei konnte nicht gespeichert werden</string>
+    <string name="feature_infocenter_mega_absences_totals_title">Summen nach Grund</string>
+    <string name="feature_infocenter_mega_duration_hours_minutes">%1$d Std. %2$d Min.</string>
+    <string name="feature_infocenter_mega_duration_hours">%1$d Std.</string>
+    <string name="feature_infocenter_mega_duration_minutes">%1$d Min.</string>
 </resources>

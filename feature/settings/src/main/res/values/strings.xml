@@ -694,4 +694,6 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_category_messages">Messages</string>
     <string name="feature_settings_mega_attachments_autosave">Save attachments automatically</string>
     <string name="feature_settings_mega_attachments_autosave_desc">Copies every opened message attachment to Downloads/MEGA Untis</string>
+    <string name="feature_settings_mega_changes_wifi_only">Only on Wi-Fi</string>
+    <string name="feature_settings_mega_changes_wifi_only_desc">On mobile data and in battery saver, checks only every 30 minutes (at night every hour) instead of every few minutes</string>
 </resources>

@@ -154,6 +154,8 @@ message UserSettings {
   int32 wakeUpAlarmSnoozeMinutes = 92 [default = 5];
   // MEGA Untis: Nachrichten-Anhänge automatisch in Downloads/MEGA Untis speichern
   bool messageAttachmentsAutoSave = 93;
+  // MEGA Untis: Echtzeit-Modus nur im WLAN (bei mobilen Daten und im Energiesparmodus seltener prüfen)
+  bool changeWatchWifiOnly = 94;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

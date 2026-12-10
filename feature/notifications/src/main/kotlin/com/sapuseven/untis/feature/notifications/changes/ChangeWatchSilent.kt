@@ -42,8 +42,8 @@ object ChangeWatchSilent {
 		PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
 	)
 
-	fun schedule(context: Context, delay: Duration? = null, batterySaver: Boolean = false) {
-		ChangeWatchService.setAlarm(context, ChangeWatchService.nextTriggerAt(delay, batterySaver), alarmIntent(context))
+	fun schedule(context: Context, delay: Duration? = null, batterySaver: Boolean = false, restricted: Boolean = false) {
+		ChangeWatchService.setAlarm(context, ChangeWatchService.nextTriggerAt(delay, batterySaver, restricted), alarmIntent(context))
 	}
 
 	fun cancel(context: Context) {
@@ -98,13 +98,14 @@ class ChangeWatchWorker(context: Context, params: WorkerParameters) : CoroutineW
 		try {
 			val result = withTimeoutOrNull(75_000L) { engine.check() }
 			val time = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).time
-			engine.saveStatus(ChangeWatchEngine.statusText(result, "%02d:%02d".format(time.hour, time.minute)))
+			engine.saveStatus(ChangeWatchEngine.statusText(result, "%02d:%02d".format(time.hour, time.minute)) + engine.restrictedSuffix())
 		} catch (e: Exception) {
 			Log.w("ChangeWatch", "Prüfung fehlgeschlagen", e)
 			engine.saveStatus("Fehler: ${e.message ?: e::class.simpleName}")
 		} finally {
 			val saver = runCatching { engine.batterySaver() }.getOrDefault(false)
-			ChangeWatchSilent.schedule(applicationContext, batterySaver = saver)
+			val restricted = runCatching { engine.restricted() }.getOrDefault(false)
+			ChangeWatchSilent.schedule(applicationContext, batterySaver = saver, restricted = restricted)
 		}
 		return Result.success()
 	}

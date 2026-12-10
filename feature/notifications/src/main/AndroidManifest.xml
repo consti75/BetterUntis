@@ -11,6 +11,8 @@
 	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 	<uses-permission android:name="android.permission.WAKE_LOCK" />
 	<uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+	<!-- MEGA Untis: Echtzeit-Modus nur im WLAN -->
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
 	<!-- MEGA Untis: Wecker vor der ersten Stunde -->
 	<uses-permission android:name="android.permission.VIBRATE" />

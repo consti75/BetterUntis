@@ -76,6 +76,19 @@ class ChangeWatchEngine @Inject constructor(
 		return users.isNotEmpty() && users.all { userSettingsDataSource.getSettings(it.id).first().changeWatchBatterySaver }
 	}
 
+	/**
+	 * „Nur im WLAN“: Mindestens ein Profil hat es gewählt und das Handy ist gerade in einem
+	 * getakteten Netz (mobile Daten, Hotspot) oder im Energiesparmodus → seltener prüfen.
+	 * Idee nach UntisPlus (Commit bbce55e3).
+	 */
+	suspend fun restricted(): Boolean {
+		val wifiOnly = enabledUsers().any { userSettingsDataSource.getSettings(it.id).first().changeWatchWifiOnly }
+		return wifiOnly && (NetworkState.isMetered(context) || NetworkState.isPowerSaveMode(context))
+	}
+
+	/** Zusatz für den Status, wenn gerade wegen „Nur im WLAN“ seltener geprüft wird */
+	suspend fun restrictedSuffix(): String = if (runCatching { restricted() }.getOrDefault(false)) " · nur WLAN: seltener" else ""
+
 	suspend fun check(): Result = mutex.withLock {
 		val users = enabledUsers()
 		if (users.isEmpty()) return Result(true, 0, "Echtzeit-Modus ist aus")

@@ -74,8 +74,10 @@ class ChangeWatchService : Service() {
 		 * Abstand bis zur nächsten Prüfung.
 		 * Normal: 6–8 Uhr jede Minute, 8–22 Uhr alle 2 Minuten, nachts alle 15 Minuten.
 		 * Akku sparen: 6–8 Uhr jede Minute, 8–22 Uhr alle 15 Minuten, nachts jede Stunde.
+		 * Nur WLAN, aber gerade mobile Daten/Energiesparmodus ([restricted]): tagsüber alle 30 Minuten, nachts jede Stunde.
 		 */
-		fun intervalAt(time: LocalTime, batterySaver: Boolean = false): Duration = when {
+		fun intervalAt(time: LocalTime, batterySaver: Boolean = false, restricted: Boolean = false): Duration = when {
+			restricted -> if (time >= LocalTime(6, 0) && time < LocalTime(22, 0)) 30.minutes else 60.minutes
 			time >= LocalTime(6, 0) && time < LocalTime(8, 0) -> 1.minutes
 			time >= LocalTime(8, 0) && time < LocalTime(22, 0) -> if (batterySaver) 15.minutes else 2.minutes
 			else -> if (batterySaver) 60.minutes else 15.minutes
@@ -95,11 +97,11 @@ class ChangeWatchService : Service() {
 		}
 
 		/** Zeitpunkt der nächsten Prüfung (Epoch-Millis); nachts wird pünktlich um 6:00 Uhr geweckt. */
-		fun nextTriggerAt(delay: Duration? = null, batterySaver: Boolean = false): Long {
+		fun nextTriggerAt(delay: Duration? = null, batterySaver: Boolean = false, restricted: Boolean = false): Long {
 			val zone = TimeZone.currentSystemDefault()
 			val now = Clock.System.now()
 			val local = now.toLocalDateTime(zone)
-			var next = now + (delay ?: intervalAt(local.time, batterySaver))
+			var next = now + (delay ?: intervalAt(local.time, batterySaver, restricted))
 			if (delay == null && local.time < LocalTime(6, 0)) {
 				val sixToday = local.date.atTime(6, 0).toInstant(zone)
 				if (sixToday < next) next = sixToday
@@ -127,8 +129,8 @@ class ChangeWatchService : Service() {
 		}
 
 		/** Plant die nächste Prüfung über den Dienst (Modus mit Status-Benachrichtigung). */
-		fun scheduleNext(context: Context, delay: Duration? = null, batterySaver: Boolean = false): Long {
-			val triggerAt = nextTriggerAt(delay, batterySaver)
+		fun scheduleNext(context: Context, delay: Duration? = null, batterySaver: Boolean = false, restricted: Boolean = false): Long {
+			val triggerAt = nextTriggerAt(delay, batterySaver, restricted)
 			setAlarm(context, triggerAt, alarmIntent(context))
 			return triggerAt
 		}
@@ -164,14 +166,15 @@ class ChangeWatchService : Service() {
 				val result = withTimeoutOrNull(75_000L) { engine.check() }
 				val time = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).time
 				val hhmm = "%02d:%02d".format(time.hour, time.minute)
-				lastStatus = ChangeWatchEngine.statusText(result, hhmm)
+				lastStatus = ChangeWatchEngine.statusText(result, hhmm) + engine.restrictedSuffix()
 				engine.saveStatus(lastStatus)
 			} catch (e: Exception) {
 				Log.w(TAG, "Prüfung fehlgeschlagen", e)
 				lastStatus = "Fehler: ${e.message ?: e::class.simpleName}"
 			} finally {
 				val saver = runCatching { engine.batterySaver() }.getOrDefault(false)
-				scheduleNext(this@ChangeWatchService, batterySaver = saver)
+				val restricted = runCatching { engine.restricted() }.getOrDefault(false)
+				scheduleNext(this@ChangeWatchService, batterySaver = saver, restricted = restricted)
 				goForeground(lastStatus)
 				if (wakeLock.isHeld) wakeLock.release()
 			}

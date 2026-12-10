@@ -113,6 +113,23 @@ fun SettingsChangeWatch(viewModel: SettingsViewModel) {
 			}
 		)
 
+		// MEGA Untis: bei mobilen Daten und im Energiesparmodus seltener prüfen (Idee nach UntisPlus bbce55e3)
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_changes_wifi_only)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_changes_wifi_only),
+			summary = { Text(stringResource(R.string.feature_settings_mega_changes_wifi_only_desc)) },
+			enabledCondition = { it.changeWatchEnable },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.changeWatchWifiOnly },
+			onValueChange = { wifiOnly ->
+				changeWatchWifiOnly = wifiOnly
+				scope.launch {
+					kotlinx.coroutines.delay(300) // erst speichern lassen, dann neu planen
+					viewModel.refreshChangeWatch()
+				}
+			}
+		)
+
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_changes_battery)) },
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_changes_battery),

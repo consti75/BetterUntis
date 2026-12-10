@@ -585,4 +585,26 @@
 	<string name="feature_settings_mega_zoom_gesture">Pinch to zoom</string>
 	<string name="feature_settings_mega_zoom_gesture_desc">Pinch with two fingers in the timetable to make it bigger or smaller. The size is remembered.</string>
 	<string name="feature_settings_mega_app_language_system">Automatic (phone language)</string>
+    <string name="feature_settings_mega_preset_vibrant">Vibrant</string>
+    <string name="feature_settings_mega_preset_candy">Candy</string>
+    <string name="feature_settings_mega_preset_sea">Sea</string>
+    <string name="feature_settings_mega_preset_autumn">Autumn</string>
+    <string name="feature_settings_mega_preset_midnight">Midnight</string>
+    <string name="feature_settings_mega_preset_lagoon">Lagoon</string>
+    <string name="feature_settings_mega_preset_cherry">Cherry</string>
+    <string name="feature_settings_mega_presets_tab_subject">Per subject</string>
+    <string name="feature_settings_mega_presets_tab_uniform">One colour</string>
+    <string name="feature_settings_mega_presets_desc_subject">Every subject automatically gets its own colour (e.g. maths blue, German yellow). Changes like cancellations keep their own colours. The homework house gets a matching colour.</string>
+    <string name="feature_settings_mega_presets_desc_uniform">All normal lessons have the same colour, so changes like cancellations, substitutions or exams stand out. The homework house gets a matching colour.</string>
+    <string name="feature_settings_mega_subject_palette">Colour palette of the subjects</string>
+    <string name="feature_settings_mega_homework_icon_color">Colour of the homework house</string>
+    <string name="feature_settings_mega_homework_icon_color_desc">Small house on lessons with homework due</string>
+    <string-array name="feature_settings_mega_subject_palette_entries">
+        <item>Calm (standard)</item>
+        <item>Vibrant</item>
+        <item>Pastel</item>
+        <item>Candy</item>
+        <item>Autumn</item>
+        <item>Sea</item>
+    </string-array>
 </resources>

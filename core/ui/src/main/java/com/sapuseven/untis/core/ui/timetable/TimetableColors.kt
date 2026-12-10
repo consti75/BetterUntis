@@ -27,6 +27,10 @@ data class TimetableColors(
 	val projected: Int? = null,
 	/** Eigene Bilder der Fächer: Fach-Kürzel -> Dateipfad */
 	val subjectImages: Map<String, String> = emptyMap(),
+	/** Palette der automatischen Fächerfarben */
+	val subjectPalette: List<Int> = TimetableColorDefaults.SUBJECT_PALETTE.toList(),
+	/** Farbe des Hausaufgaben-Hauses */
+	val homework: Int = TimetableColorDefaults.HOMEWORK,
 ) {
 	/** Bild des Fachs [subject] (Kürzel) oder `null`, wenn keins gewählt wurde */
 	fun subjectImageFor(subject: String?): String? = subject?.let { subjectImages[it] }
@@ -42,7 +46,7 @@ data class TimetableColors(
 	}
 
 	fun subjectColorFor(subject: String?): Int =
-		subject?.let { subjectColors[it] } ?: TimetableColorDefaults.autoSubjectColor(subject)
+		subject?.let { subjectColors[it] } ?: TimetableColorDefaults.autoSubjectColor(subject, subjectPalette)
 
 	companion object {
 		fun from(settings: UserSettings?): TimetableColors {
@@ -58,6 +62,8 @@ data class TimetableColors(
 				subjectColors = s.subjectColorsMap,
 				projected = if (s.hasBackgroundProjected()) s.backgroundProjected else null,
 				subjectImages = s.subjectImagesMap,
+				subjectPalette = SubjectPalettes.byId(s.subjectPalette).colors,
+				homework = if (s.hasHomeworkIconColor()) s.homeworkIconColor else TimetableColorDefaults.HOMEWORK,
 			)
 		}
 	}
@@ -70,6 +76,7 @@ object TimetableColorDefaults {
 	const val CANCELLED = 0xFFE53935.toInt()      // Rot: Ausfall
 	const val REGULAR = 0xFF5C6BC0.toInt()        // Indigo: Vorschlag für "eine eigene Farbe"
 	const val PROJECTED = 0xFFB0BEC5.toInt()      // Hellgrau: Vorschlag für Vorschau-Stunden
+	const val HOMEWORK = 0xFFFFC400.toInt()       // Gelb: Hausaufgaben-Haus
 
 	/** Anteil der Hintergrundfarbe beim Aufhellen von Vorschau-Stunden */
 	const val PROJECTED_DIM_FRACTION = 0.55f
@@ -107,14 +114,60 @@ object TimetableColorDefaults {
 	)
 
 	/** Immer gleiche Farbe für dasselbe Fach-Kürzel */
-	fun autoSubjectColor(subject: String?): Int {
-		if (subject.isNullOrBlank()) return SUBJECT_PALETTE[0]
+	fun autoSubjectColor(subject: String?, palette: List<Int> = SUBJECT_PALETTE.toList()): Int {
+		if (palette.isEmpty()) return SUBJECT_PALETTE[0]
+		if (subject.isNullOrBlank()) return palette[0]
 		// FNV-1a statt hashCode(), damit ähnliche Kürzel (D, E, M ...) besser streuen
 		var hash = 0x811C9DC5.toInt()
 		subject.uppercase().forEach { c ->
 			hash = hash xor c.code
 			hash *= 0x01000193
 		}
-		return SUBJECT_PALETTE[abs(hash % SUBJECT_PALETTE.size)]
+		return palette[abs(hash % palette.size)]
 	}
+}
+
+/**
+ * Paletten für die automatischen Fächerfarben (MEGA Untis). Jedes Fach bekommt daraus immer
+ * dieselbe Farbe. Die ID wird in den Einstellungen gespeichert – nicht ändern.
+ */
+class SubjectPalette(val id: Int, val colors: List<Int>)
+
+object SubjectPalettes {
+	/** Ruhige, helle Farben (bisheriger Standard) */
+	val STANDARD = SubjectPalette(0, TimetableColorDefaults.SUBJECT_PALETTE.toList())
+
+	/** Kräftige, satte Farben */
+	val VIBRANT = SubjectPalette(1, listOf(
+		0xFF1E88E5, 0xFF00ACC1, 0xFF00897B, 0xFF3949AB, 0xFFD81B60, 0xFF6D4C41, 0xFF546E7A, 0xFF039BE5,
+		0xFFC0CA33, 0xFF5E35B1, 0xFFF4511E, 0xFF7CB342, 0xFFFDD835, 0xFF00695C, 0xFF283593, 0xFFAD1457,
+	).map { it.toInt() })
+
+	/** Zarte Pastellfarben */
+	val PASTEL = SubjectPalette(2, listOf(
+		0xFFF8BBD0, 0xFFE1BEE7, 0xFFD1C4E9, 0xFFC5CAE9, 0xFFBBDEFB, 0xFFB3E5FC, 0xFFB2EBF2, 0xFFB2DFDB,
+		0xFFC8E6C9, 0xFFDCEDC8, 0xFFF0F4C3, 0xFFFFF9C4, 0xFFFFECB3, 0xFFFFE0B2, 0xFFD7CCC8, 0xFFCFD8DC,
+	).map { it.toInt() })
+
+	/** Bonbon: fröhliche, leuchtende Farben */
+	val CANDY = SubjectPalette(3, listOf(
+		0xFFFF80AB, 0xFF82B1FF, 0xFFB388FF, 0xFF84FFFF, 0xFFFFD180, 0xFFA7FFEB, 0xFFFF9E80, 0xFFCCFF90,
+		0xFF80D8FF, 0xFFEA80FC, 0xFFFFE57F, 0xFF8C9EFF, 0xFFB9F6CA, 0xFFFF8A80, 0xFF64FFDA, 0xFFFFFF8D,
+	).map { it.toInt() })
+
+	/** Herbst: warme, erdige Töne */
+	val AUTUMN = SubjectPalette(4, listOf(
+		0xFFBC6C25, 0xFFDDA15E, 0xFF606C38, 0xFF8D6E63, 0xFFA3B18A, 0xFFCB997E, 0xFF6B705C, 0xFFB5838D,
+		0xFF9C6644, 0xFFD4A373, 0xFF588157, 0xFFA5A58D, 0xFF7F5539, 0xFFE09F3E, 0xFF84A98C, 0xFF9E2A2B,
+	).map { it.toInt() })
+
+	/** Meer: Blau- und Türkistöne */
+	val SEA = SubjectPalette(5, listOf(
+		0xFF0077B6, 0xFF00B4D8, 0xFF48CAE4, 0xFF0096C7, 0xFF023E8A, 0xFF90E0EF, 0xFF2A9D8F, 0xFF264653,
+		0xFF168AAD, 0xFF52B69A, 0xFF34A0A4, 0xFF1A759F, 0xFF76C893, 0xFF1E6091, 0xFF99D98C, 0xFF184E77,
+	).map { it.toInt() })
+
+	val ALL = listOf(STANDARD, VIBRANT, PASTEL, CANDY, AUTUMN, SEA)
+
+	fun byId(id: Int): SubjectPalette = ALL.firstOrNull { it.id == id } ?: STANDARD
 }

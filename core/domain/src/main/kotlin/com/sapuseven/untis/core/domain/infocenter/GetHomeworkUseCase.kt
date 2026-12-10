@@ -8,8 +8,8 @@ import com.sapuseven.untis.core.model.timetable.Homework
 import com.sapuseven.untis.core.model.user.User
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.first
 import com.sapuseven.untis.core.domain.homework.HomeworkCompletionRepository
 import com.sapuseven.untis.core.domain.homework.isCompleted
 import kotlinx.datetime.Clock
@@ -37,9 +37,8 @@ class GetHomeworkUseCase @Inject constructor(
 				currentSchoolYear?.endDate ?: today,
 			)
 		)
-			// MEGA Untis: selbst abgehakte Hausaufgaben übernehmen
-			.map { list ->
-				val own = completion.observe(user.id).first()
+			// MEGA Untis: selbst abgehakte Hausaufgaben übernehmen (ändert sich sofort beim Abhaken)
+			.combine(completion.observe(user.id)) { list, own ->
 				list.map { it.copy(completed = own.isCompleted(it.id, it.completed)) }
 			}
 			.map(Result.Companion::success)

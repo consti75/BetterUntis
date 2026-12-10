@@ -932,6 +932,7 @@ fun <T> WeekView(
 				// Uhrzeit nur beim Zeichnen lesen: der Fortschritt der laufenden Stunde wird neu gezeichnet,
 				// ohne alle Stunden alle 10 Sekunden neu aufzubauen
 				LocalWeekViewTime provides currentTimeState,
+				LocalHomeworkBadgeColor provides colorScheme.homeworkBadgeColor,
 			) {
 				// Nachbarwochen vorbereiten, damit das Wischen flüssig bleibt
 				HorizontalPager(state = pagerState, beyondViewportPageCount = 1) { index ->
@@ -1110,7 +1111,9 @@ internal fun <T> trimToUsedHours(hours: List<TimeGridUnit>, events: List<WeekVie
 data class WeekViewColorScheme(
 	val pastBackgroundColor: Color,
 	val futureBackgroundColor: Color,
-	val indicatorColor: Color
+	val indicatorColor: Color,
+	/** MEGA Untis: Farbe des Hausaufgaben-Hauses */
+	val homeworkBadgeColor: Color = Color(0xFFFFC400),
 ) {
 	companion object {
 		fun default(): WeekViewColorScheme {

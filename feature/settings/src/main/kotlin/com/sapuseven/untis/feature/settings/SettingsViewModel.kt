@@ -189,6 +189,8 @@ class SettingsViewModel @AssistedInject constructor(
 			clearTimetableRegularColorMode()
 			clearTimetableStrikeCancelled()
 			clearSubjectColors()
+			clearHomeworkIconColor()
+			clearSubjectPalette()
 		}
 	}
 

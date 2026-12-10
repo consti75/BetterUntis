@@ -493,4 +493,5 @@
         <item quantity="one">%1$d minute late</item>
         <item quantity="other">%1$d minutes late</item>
     </plurals>
+    <string name="feature_infocenter_mega_mark_done">Mark as done</string>
 </resources>

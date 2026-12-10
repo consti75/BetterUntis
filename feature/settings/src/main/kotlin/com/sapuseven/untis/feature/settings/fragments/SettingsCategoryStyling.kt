@@ -51,6 +51,7 @@ import com.sapuseven.untis.core.datastore.model.PeriodTransition
 import com.sapuseven.untis.core.datastore.model.RegularColorMode
 import com.sapuseven.untis.core.datastore.model.UserSettings
 import com.sapuseven.untis.core.ui.timetable.TimetableColorDefaults
+import com.sapuseven.untis.core.ui.timetable.SubjectPalettes
 import com.sapuseven.untis.core.ui.timetable.TimetableColors
 import com.sapuseven.untis.feature.settings.R
 import com.sapuseven.untis.feature.settings.SettingsViewModel
@@ -131,6 +132,17 @@ fun SettingsCategoryStyling(
 			onClick = { onOpenSubjectColors() },
 		)
 
+		ListPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_subject_palette)) },
+			supportingContent = { value, _ -> Text(value.second) },
+			enabledCondition = { it.timetableRegularColorMode == RegularColorMode.COLOR_MODE_SUBJECT },
+			entries = SubjectPalettes.ALL.map { it.id.toString() }.toTypedArray(),
+			entryLabels = stringArrayResource(R.array.feature_settings_mega_subject_palette_entries),
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { SubjectPalettes.byId(it.subjectPalette).id.toString() },
+			onValueChange = { subjectPalette = it.toIntOrNull() ?: 0 }
+		)
+
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_regular_custom)) },
 			enabledCondition = { it.timetableRegularColorMode == RegularColorMode.COLOR_MODE_CUSTOM },
@@ -138,6 +150,16 @@ fun SettingsCategoryStyling(
 			value = { it.backgroundRegular.withDefault(it.hasBackgroundRegular(), TimetableColorDefaults.REGULAR) },
 			onValueChange = { backgroundRegular = it ?: run { clearBackgroundRegular(); return@ColorPreference } },
 			defaultColor = Color(TimetableColorDefaults.REGULAR),
+			defaultColorLabel = standardLabel
+		)
+
+		ColorPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_homework_icon_color)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_homework_icon_color_desc)) },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.homeworkIconColor.withDefault(it.hasHomeworkIconColor(), TimetableColorDefaults.HOMEWORK) },
+			onValueChange = { homeworkIconColor = it ?: run { clearHomeworkIconColor(); return@ColorPreference } },
+			defaultColor = Color(TimetableColorDefaults.HOMEWORK),
 			defaultColorLabel = standardLabel
 		)
 	}

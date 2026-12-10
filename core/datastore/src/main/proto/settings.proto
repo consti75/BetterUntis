@@ -131,6 +131,10 @@ message UserSettings {
   bool megaGlassBlur = 78 [default = true];
   // MEGA Untis: Beschriftung unter den Symbolen der schwebenden Leiste
   bool megaBarLabels = 79 [default = true];
+  // MEGA Untis: Farbe des Hausaufgaben-Hauses im Stundenplan (nicht gesetzt = Gelb)
+  uint32 homeworkIconColor = 80;
+  // MEGA Untis: Farbpalette für automatische Fächerfarben (0 = Standard, siehe SubjectPalettes)
+  int32 subjectPalette = 81;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

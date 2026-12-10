@@ -29,7 +29,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -40,14 +39,32 @@ import androidx.compose.ui.unit.dp
 import com.sapuseven.untis.core.datastore.model.RegularColorMode
 import com.sapuseven.untis.core.datastore.model.UserSettings
 import com.sapuseven.untis.core.ui.timetable.TimetableColorDefaults
+import com.sapuseven.untis.core.ui.timetable.SubjectPalette
+import com.sapuseven.untis.core.ui.timetable.SubjectPalettes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import com.sapuseven.untis.feature.settings.R
 
 /**
  * Fertiges Farb-Paket für den Stundenplan (MEGA Untis): setzt mit einem Tipp die Farben
- * für normale Stunden, Vertretung, Lehrkraft fehlt, Prüfung, Ausfall und Vorschau.
+ * für normale Stunden, Vertretung, Lehrkraft fehlt, Prüfung, Ausfall, Vorschau und das
+ * Hausaufgaben-Haus.
  *
- * @property regular `null` = jedes Fach in seiner eigenen Farbe, sonst eine Farbe für alle Stunden
+ * @property regular `null` = jedes Fach in seiner eigenen Farbe (aus [palette]), sonst eine Farbe für alle Stunden
+ * @property palette Palette der Fächerfarben (nur bei `regular == null`)
  * @property projected `null` = aufgehellte Farbe der normalen Stunde
+ * @property homework Farbe des Hausaufgaben-Hauses
  */
 data class ColorPreset(
 	val id: String,
@@ -58,10 +75,15 @@ data class ColorPreset(
 	val exam: Int,
 	val cancelled: Int,
 	val projected: Int?,
+	val homework: Int = TimetableColorDefaults.HOMEWORK,
+	val palette: SubjectPalette = SubjectPalettes.STANDARD,
 ) {
+	val perSubject get() = regular == null
+
 	/** Passt das Paket zu den aktuellen Einstellungen? */
 	fun matches(s: UserSettings): Boolean {
-		val regularMatches = if (regular == null) s.timetableRegularColorMode == RegularColorMode.COLOR_MODE_SUBJECT
+		val regularMatches = if (regular == null) s.timetableRegularColorMode == RegularColorMode.COLOR_MODE_SUBJECT &&
+				SubjectPalettes.byId(s.subjectPalette).id == palette.id
 		else s.timetableRegularColorMode == RegularColorMode.COLOR_MODE_CUSTOM &&
 				(if (s.hasBackgroundRegular()) s.backgroundRegular else TimetableColorDefaults.REGULAR) == regular
 		return regularMatches &&
@@ -69,7 +91,8 @@ data class ColorPreset(
 				(if (s.hasBackgroundTeacherAbsent()) s.backgroundTeacherAbsent else TimetableColorDefaults.TEACHER_ABSENT) == teacherAbsent &&
 				(if (s.hasBackgroundExam()) s.backgroundExam else TimetableColorDefaults.EXAM) == exam &&
 				(if (s.hasBackgroundCancelled()) s.backgroundCancelled else TimetableColorDefaults.CANCELLED) == cancelled &&
-				(if (s.hasBackgroundProjected()) s.backgroundProjected else null) == projected
+				(if (s.hasBackgroundProjected()) s.backgroundProjected else null) == projected &&
+				(if (s.hasHomeworkIconColor()) s.homeworkIconColor else TimetableColorDefaults.HOMEWORK) == homework
 	}
 
 	/** Schreibt das Paket in die Einstellungen. Eigene Fächerfarben bleiben erhalten. */
@@ -77,6 +100,7 @@ data class ColorPreset(
 		if (regular == null) {
 			b.timetableRegularColorMode = RegularColorMode.COLOR_MODE_SUBJECT
 			b.clearBackgroundRegular()
+			b.subjectPalette = palette.id
 		} else {
 			b.timetableRegularColorMode = RegularColorMode.COLOR_MODE_CUSTOM
 			b.backgroundRegular = regular
@@ -86,6 +110,7 @@ data class ColorPreset(
 		b.backgroundExam = exam
 		b.backgroundCancelled = cancelled
 		if (projected == null) b.clearBackgroundProjected() else b.backgroundProjected = projected
+		if (homework == TimetableColorDefaults.HOMEWORK) b.clearHomeworkIconColor() else b.homeworkIconColor = homework
 		// alte "vergangen"-Farben zurücksetzen, damit das Paket überall greift
 		b.clearBackgroundRegularPast()
 		b.clearBackgroundIrregularPast()
@@ -94,52 +119,109 @@ data class ColorPreset(
 	}
 
 	companion object {
-		val ALL = listOf(
+		private fun c(v: Long) = v.toInt()
+
+		/** Jedes Fach in seiner eigenen Farbe */
+		val PER_SUBJECT = listOf(
 			ColorPreset(
 				"mega", R.string.feature_settings_mega_preset_mega, null,
-				TimetableColorDefaults.IRREGULAR.toInt(), TimetableColorDefaults.TEACHER_ABSENT.toInt(),
-				TimetableColorDefaults.EXAM.toInt(), TimetableColorDefaults.CANCELLED.toInt(), null
+				TimetableColorDefaults.IRREGULAR, TimetableColorDefaults.TEACHER_ABSENT,
+				TimetableColorDefaults.EXAM, TimetableColorDefaults.CANCELLED, null,
+				palette = SubjectPalettes.STANDARD
+			),
+			ColorPreset(
+				"vibrant", R.string.feature_settings_mega_preset_vibrant, null,
+				c(0xFFAA00FF), c(0xFF00C853), c(0xFFFFAB00), c(0xFFD50000), null,
+				homework = c(0xFFFFEA00), palette = SubjectPalettes.VIBRANT
 			),
 			ColorPreset(
 				"pastel", R.string.feature_settings_mega_preset_pastel, null,
-				0xFFCE93D8.toInt(), 0xFFA5D6A7.toInt(), 0xFFFFE082.toInt(), 0xFFEF9A9A.toInt(), 0xFFE0E0E0.toInt()
+				c(0xFFAB47BC), c(0xFF66BB6A), c(0xFFFFA726), c(0xFFEF5350), c(0xFFE0E0E0),
+				homework = c(0xFFFF7043), palette = SubjectPalettes.PASTEL
 			),
 			ColorPreset(
-				"ocean", R.string.feature_settings_mega_preset_ocean, 0xFF1E88E5.toInt(),
-				0xFF00ACC1.toInt(), 0xFF26A69A.toInt(), 0xFFFFB300.toInt(), 0xFFEF5350.toInt(), 0xFF90CAF9.toInt()
+				"candy", R.string.feature_settings_mega_preset_candy, null,
+				c(0xFF7C4DFF), c(0xFF00C853), c(0xFFFF9100), c(0xFFFF1744), null,
+				homework = c(0xFFFF4081), palette = SubjectPalettes.CANDY
 			),
 			ColorPreset(
-				"forest", R.string.feature_settings_mega_preset_forest, 0xFF558B2F.toInt(),
-				0xFF8D6E63.toInt(), 0xFF00897B.toInt(), 0xFFF9A825.toInt(), 0xFFC62828.toInt(), 0xFFA5D6A7.toInt()
+				"sea", R.string.feature_settings_mega_preset_sea, null,
+				c(0xFF7209B7), c(0xFF2B9348), c(0xFFFF9F1C), c(0xFFE63946), null,
+				homework = c(0xFFFFD60A), palette = SubjectPalettes.SEA
 			),
 			ColorPreset(
-				"sunset", R.string.feature_settings_mega_preset_sunset, 0xFFFF7043.toInt(),
-				0xFFAB47BC.toInt(), 0xFF66BB6A.toInt(), 0xFFFFCA28.toInt(), 0xFFD32F2F.toInt(), 0xFFFFCCBC.toInt()
-			),
-			ColorPreset(
-				"berry", R.string.feature_settings_mega_preset_berry, 0xFFAD1457.toInt(),
-				0xFF5E35B1.toInt(), 0xFF00897B.toInt(), 0xFFFFA000.toInt(), 0xFF424242.toInt(), 0xFFF8BBD0.toInt()
-			),
-			ColorPreset(
-				"night", R.string.feature_settings_mega_preset_night, 0xFF37474F.toInt(),
-				0xFF7E57C2.toInt(), 0xFF2E7D32.toInt(), 0xFFF57F17.toInt(), 0xFFB71C1C.toInt(), 0xFF263238.toInt()
-			),
-			ColorPreset(
-				"neon", R.string.feature_settings_mega_preset_neon, 0xFF2979FF.toInt(),
-				0xFFD500F9.toInt(), 0xFF00E676.toInt(), 0xFFFFEA00.toInt(), 0xFFFF1744.toInt(), 0xFF546E7A.toInt()
-			),
-			ColorPreset(
-				"mono", R.string.feature_settings_mega_preset_mono, 0xFF616161.toInt(),
-				0xFF1565C0.toInt(), 0xFF2E7D32.toInt(), 0xFFEF6C00.toInt(), 0xFFC62828.toInt(), 0xFFBDBDBD.toInt()
+				"autumn", R.string.feature_settings_mega_preset_autumn, null,
+				c(0xFF6A4C93), c(0xFF2D6A4F), c(0xFFF77F00), c(0xFFC1121F), null,
+				homework = c(0xFFFFD166), palette = SubjectPalettes.AUTUMN
 			),
 		)
+
+		/** Eine Farbe für alle normalen Stunden */
+		val UNIFORM = listOf(
+			ColorPreset(
+				"ocean", R.string.feature_settings_mega_preset_ocean, c(0xFF1E88E5),
+				c(0xFF00ACC1), c(0xFF26A69A), c(0xFFFFB300), c(0xFFEF5350), c(0xFF90CAF9)
+			),
+			ColorPreset(
+				"midnight", R.string.feature_settings_mega_preset_midnight, c(0xFF283593),
+				c(0xFF7C4DFF), c(0xFF00BFA5), c(0xFFFFC400), c(0xFFFF5252), c(0xFF7986CB),
+				homework = c(0xFFFFD740)
+			),
+			ColorPreset(
+				"lagoon", R.string.feature_settings_mega_preset_lagoon, c(0xFF00897B),
+				c(0xFF5E35B1), c(0xFF7CB342), c(0xFFFFB300), c(0xFFE53935), c(0xFF80CBC4)
+			),
+			ColorPreset(
+				"forest", R.string.feature_settings_mega_preset_forest, c(0xFF558B2F),
+				c(0xFF8D6E63), c(0xFF00897B), c(0xFFF9A825), c(0xFFC62828), c(0xFFA5D6A7),
+				homework = c(0xFFFFD54F)
+			),
+			ColorPreset(
+				"sunset", R.string.feature_settings_mega_preset_sunset, c(0xFFFF7043),
+				c(0xFFAB47BC), c(0xFF66BB6A), c(0xFFFFCA28), c(0xFFD32F2F), c(0xFFFFCCBC),
+				homework = c(0xFF00E5FF)
+			),
+			ColorPreset(
+				"cherry", R.string.feature_settings_mega_preset_cherry, c(0xFFC62828),
+				c(0xFF6A1B9A), c(0xFF2E7D32), c(0xFFFF8F00), c(0xFF212121), c(0xFFEF9A9A),
+				homework = c(0xFFFFEB3B)
+			),
+			ColorPreset(
+				"berry", R.string.feature_settings_mega_preset_berry, c(0xFFAD1457),
+				c(0xFF5E35B1), c(0xFF00897B), c(0xFFFFA000), c(0xFF424242), c(0xFFF8BBD0),
+				homework = c(0xFF64FFDA)
+			),
+			ColorPreset(
+				"night", R.string.feature_settings_mega_preset_night, c(0xFF37474F),
+				c(0xFF7E57C2), c(0xFF2E7D32), c(0xFFF57F17), c(0xFFB71C1C), c(0xFF263238),
+				homework = c(0xFFFFD740)
+			),
+			ColorPreset(
+				"neon", R.string.feature_settings_mega_preset_neon, c(0xFF2979FF),
+				c(0xFFD500F9), c(0xFF00E676), c(0xFFFFEA00), c(0xFFFF1744), c(0xFF546E7A),
+				homework = c(0xFFFFEA00)
+			),
+			ColorPreset(
+				"mono", R.string.feature_settings_mega_preset_mono, c(0xFF616161),
+				c(0xFF1565C0), c(0xFF2E7D32), c(0xFFEF6C00), c(0xFFC62828), c(0xFFBDBDBD)
+			),
+		)
+
+		val ALL = PER_SUBJECT + UNIFORM
 	}
 }
 
-/** Waagrechte Liste der Farb-Pakete mit kleiner Farbvorschau; das aktive Paket hat einen Haken. */
+/**
+ * Farb-Pakete in zwei Reitern: „Pro Fach“ (jedes Fach eigene Farbe) und „Eine Farbe“
+ * (alle normalen Stunden gleich). Darunter steht, was der gewählte Reiter bedeutet.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ColorPresetRow(settings: UserSettings?, onApply: (ColorPreset) -> Unit) {
 	val haptics = LocalHapticFeedback.current
+	val uniformActive = settings?.timetableRegularColorMode == RegularColorMode.COLOR_MODE_CUSTOM
+	var uniformTab by rememberSaveable(settings != null) { mutableStateOf(uniformActive) }
+
 	Column(Modifier.padding(vertical = 8.dp)) {
 		Text(
 			stringResource(R.string.feature_settings_mega_presets),
@@ -147,21 +229,52 @@ internal fun ColorPresetRow(settings: UserSettings?, onApply: (ColorPreset) -> U
 			color = MaterialTheme.colorScheme.primary,
 			modifier = Modifier.padding(horizontal = 16.dp)
 		)
-		Text(
-			stringResource(R.string.feature_settings_mega_presets_desc),
-			style = MaterialTheme.typography.bodySmall,
-			color = MaterialTheme.colorScheme.onSurfaceVariant,
-			modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)
-		)
-		LazyRow(
-			contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-			horizontalArrangement = Arrangement.spacedBy(10.dp)
+
+		SingleChoiceSegmentedButtonRow(
+			modifier = Modifier
+				.fillMaxWidth()
+				.padding(horizontal = 16.dp, vertical = 8.dp)
 		) {
-			items(ColorPreset.ALL, key = { it.id }) { preset ->
-				val selected = settings?.let { preset.matches(it) } == true
-				PresetCard(preset, selected) {
-					haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-					onApply(preset)
+			SegmentedButton(
+				selected = !uniformTab,
+				onClick = { uniformTab = false },
+				shape = SegmentedButtonDefaults.itemShape(0, 2),
+				label = { Text(stringResource(R.string.feature_settings_mega_presets_tab_subject)) }
+			)
+			SegmentedButton(
+				selected = uniformTab,
+				onClick = { uniformTab = true },
+				shape = SegmentedButtonDefaults.itemShape(1, 2),
+				label = { Text(stringResource(R.string.feature_settings_mega_presets_tab_uniform)) }
+			)
+		}
+
+		AnimatedContent(
+			targetState = uniformTab,
+			transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(120)) },
+			label = "presetTab"
+		) { uniform ->
+			Column {
+				Text(
+					stringResource(
+						if (uniform) R.string.feature_settings_mega_presets_desc_uniform
+						else R.string.feature_settings_mega_presets_desc_subject
+					),
+					style = MaterialTheme.typography.bodySmall,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp)
+				)
+				LazyRow(
+					contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+					horizontalArrangement = Arrangement.spacedBy(10.dp)
+				) {
+					items(if (uniform) ColorPreset.UNIFORM else ColorPreset.PER_SUBJECT, key = { it.id }) { preset ->
+						val selected = settings?.let { preset.matches(it) } == true
+						PresetCard(preset, selected) {
+							haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+							onApply(preset)
+						}
+					}
 				}
 			}
 		}
@@ -188,15 +301,37 @@ private fun PresetCard(preset: ColorPreset, selected: Boolean, onClick: () -> Un
 		Box {
 			// Mini-Stundenplan: normale Stunde groß, Status-Farben als Streifen darunter
 			Column(Modifier.width(92.dp)) {
-				val regularBrush = preset.regular?.let { Brush.linearGradient(listOf(Color(it), Color(it))) }
-					?: Brush.linearGradient(TimetableColorDefaults.SUBJECT_PALETTE.take(4).map { Color(it) })
-				Box(
-					Modifier
-						.fillMaxWidth()
-						.height(30.dp)
-						.clip(RoundedCornerShape(8.dp))
-						.background(regularBrush)
-				)
+				Box(Modifier.fillMaxWidth().height(30.dp)) {
+					if (preset.regular != null) Box(
+						Modifier
+							.matchParentSize()
+							.clip(RoundedCornerShape(8.dp))
+							.background(Color(preset.regular))
+					) else Row(
+						horizontalArrangement = Arrangement.spacedBy(2.dp),
+						modifier = Modifier.matchParentSize()
+					) {
+						// pro Fach: vier Fächer nebeneinander
+						preset.palette.colors.take(4).forEach { c ->
+							Box(
+								Modifier
+									.weight(1f)
+									.fillMaxHeight()
+									.clip(RoundedCornerShape(6.dp))
+									.background(Color(c))
+							)
+						}
+					}
+					// Hausaufgaben-Haus in der Farbe des Pakets
+					Box(
+						Modifier
+							.align(Alignment.TopEnd)
+							.padding(3.dp)
+							.size(10.dp)
+							.background(Color(preset.homework), CircleShape)
+							.border(1.dp, Color.White, CircleShape)
+					)
+				}
 				Row(
 					horizontalArrangement = Arrangement.spacedBy(3.dp),
 					modifier = Modifier

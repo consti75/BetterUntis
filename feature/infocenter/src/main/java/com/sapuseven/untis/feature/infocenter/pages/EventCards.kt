@@ -1,5 +1,24 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,7 +43,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
@@ -53,12 +71,13 @@ import java.time.format.FormatStyle
 
 /** Hausaufgaben, nach Fälligkeit gruppiert (MEGA Untis) */
 @Composable
-fun HomeworkList(state: EventsUiState, colors: TimetableColors) {
+fun HomeworkList(state: EventsUiState, colors: TimetableColors, onToggleDone: ((Homework) -> Unit)? = null) {
 	EventList(state, empty = R.string.feature_infocenter_homework_empty, result = { it.homework }) { homework ->
 		val today = today()
+		// Erledigte rutschen innerhalb ihres Tages nach unten
 		homework.sortedWith(compareBy({ it.endDate }, { it.completed })).groupBy { it.endDate }.forEach { (due, list) ->
-			item(key = "due-$due") { DueHeader(due, today) }
-			items(list, key = { "hw-${it.id}" }) { HomeworkCard(it, colors) }
+			item(key = "due-$due") { DueHeader(due, today, Modifier.animateItem()) }
+			items(list, key = { "hw-${it.id}" }) { HomeworkCard(it, colors, onToggleDone, Modifier.animateItem()) }
 		}
 	}
 }
@@ -104,7 +123,7 @@ private fun <T> EventList(
 }
 
 @Composable
-private fun DueHeader(due: LocalDate, today: LocalDate) {
+private fun DueHeader(due: LocalDate, today: LocalDate, modifier: Modifier = Modifier) {
 	val days = today.daysUntil(due)
 	val date = due.toJavaLocalDate().format(DateTimeFormatter.ofPattern("EEEE, d. MMMM"))
 	Text(
@@ -116,17 +135,23 @@ private fun DueHeader(due: LocalDate, today: LocalDate) {
 		style = MaterialTheme.typography.titleSmall,
 		color = if (days <= 1) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
 		fontWeight = FontWeight.Bold,
-		modifier = Modifier.padding(top = 12.dp, bottom = 2.dp, start = 4.dp)
+		modifier = modifier.padding(top = 12.dp, bottom = 2.dp, start = 4.dp)
 	)
 }
 
 @Composable
-private fun HomeworkCard(item: Homework, colors: TimetableColors) {
+private fun HomeworkCard(
+	item: Homework,
+	colors: TimetableColors,
+	onToggleDone: ((Homework) -> Unit)? = null,
+	modifier: Modifier = Modifier,
+) {
+	val alpha by animateFloatAsState(if (item.completed) 0.55f else 1f, label = "homeworkDone")
 	Card(
 		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-		modifier = Modifier
+		modifier = modifier
 			.fillMaxWidth()
-			.alpha(if (item.completed) 0.55f else 1f)
+			.graphicsLayer { this.alpha = alpha }
 	) {
 		Row(Modifier.padding(14.dp)) {
 			SubjectBadge(item.subject, colors)
@@ -142,7 +167,9 @@ private fun HomeworkCard(item: Homework, colors: TimetableColors) {
 						overflow = TextOverflow.Ellipsis,
 						modifier = Modifier.weight(1f)
 					)
-					if (item.completed) {
+					if (onToggleDone != null) {
+						DoneCheck(item.completed) { onToggleDone(item) }
+					} else if (item.completed) {
 						Text(
 							stringResource(R.string.feature_infocenter_mega_done),
 							style = MaterialTheme.typography.labelMedium,
@@ -250,6 +277,56 @@ private fun CountdownChip(days: Int) {
 			color = if (soon) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onSecondaryContainer,
 			modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
 		)
+	}
+}
+
+/** Runder Haken zum Abhaken einer Hausaufgabe */
+@Composable
+private fun DoneCheck(done: Boolean, onClick: () -> Unit) {
+	val haptics = LocalHapticFeedback.current
+	val container by animateColorAsState(
+		if (done) MaterialTheme.colorScheme.primary else Color.Transparent, label = "doneContainer"
+	)
+	val border by animateColorAsState(
+		if (done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline, label = "doneBorder"
+	)
+	Row(
+		verticalAlignment = Alignment.CenterVertically,
+		modifier = Modifier
+			.clip(RoundedCornerShape(50))
+			.clickable(role = Role.Checkbox) {
+				haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+				onClick()
+			}
+			.semantics { stateDescription = if (done) "✓" else "" }
+			.padding(horizontal = 6.dp, vertical = 4.dp)
+	) {
+		if (done) Text(
+			stringResource(R.string.feature_infocenter_mega_done),
+			style = MaterialTheme.typography.labelMedium,
+			color = MaterialTheme.colorScheme.primary,
+			modifier = Modifier.padding(end = 6.dp)
+		)
+		Box(
+			contentAlignment = Alignment.Center,
+			modifier = Modifier
+				.size(26.dp)
+				.background(container, CircleShape)
+				.border(2.dp, border, CircleShape)
+		) {
+			androidx.compose.animation.AnimatedVisibility(
+				visible = done,
+				enter = scaleIn() + fadeIn(),
+				exit = scaleOut() + fadeOut()
+			) {
+				Icon(
+					Icons.Outlined.Check,
+					contentDescription = stringResource(R.string.feature_infocenter_mega_mark_done),
+					tint = MaterialTheme.colorScheme.onPrimary,
+					modifier = Modifier.size(18.dp)
+				)
+			}
+		}
 	}
 }
 

@@ -18,6 +18,7 @@ import com.sapuseven.untis.core.model.timetable.TimeGridUnit
 import com.sapuseven.untis.core.model.user.User
 import com.sapuseven.untis.feature.timetable.mapper.TimetableMapper
 import com.sapuseven.untis.core.ui.timetable.TimetableColors
+import com.sapuseven.untis.core.ui.timetable.TimetableColorDefaults
 import androidx.compose.ui.graphics.Color
 import com.sapuseven.untis.core.domain.timetable.isCancelled
 import com.sapuseven.untis.core.domain.timetable.isProjected
@@ -52,6 +53,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -117,11 +119,14 @@ class TimetableViewModel @AssistedInject constructor(
 		.map { Triple(TimetableColors.from(it), it?.timetableHideCancelled == true, it?.timetableLongSubjectNames == true) }
 		.distinctUntilChanged()
 
-	// MEGA Untis: Hausaufgaben des Schuljahres → kleines Haus an Stunden, in denen etwas fällig ist
+	// MEGA Untis: Hausaufgaben des Schuljahres → kleines Haus an Stunden, in denen etwas fällig ist.
+	// Das zuletzt bekannte Ergebnis wird sofort gezeigt (auch nach dem Wiederöffnen der App), damit die
+	// Häuser nicht kurz verschwinden. Ohne Internet bleiben sie ebenfalls stehen.
 	private val homeworkDue: Flow<Map<LocalDate, List<Element>>> = activeUser
 		.filterNotNull()
 		.flatMapLatest { user ->
 			flow {
+				homeworkDueMemory[user.id]?.let { emit(it) }
 				val element = user.element ?: return@flow emit(emptyMap())
 				val today = clock.todayIn(TimeZone.currentSystemDefault())
 				val year = runCatching { getCurrentSchoolYear(user) }.getOrNull()
@@ -134,12 +139,15 @@ class TimetableViewModel @AssistedInject constructor(
 				emitAll(
 					infoCenterRepository.getHomework(user, params)
 						.map { list -> list.filter { it.subject != null }.groupBy({ it.endDate }, { it.subject!! }) }
-						.catch { emit(emptyMap()) }
+						.onEach { homeworkDueMemory[user.id] = it }
+						.catch { if (homeworkDueMemory[user.id] == null) emit(emptyMap()) }
 				)
 			}
 		}
-		.onStart { emit(emptyMap()) }
+		.onStart { emit(lastHomeworkDue ?: homeworkDueMemory.values.singleOrNull() ?: emptyMap()) }
+		.onEach { lastHomeworkDue = it }
 		.distinctUntilChanged()
+	private var lastHomeworkDue: Map<LocalDate, List<Element>>? = null
 
 	/** Nur im eigenen Stundenplan anzeigen – die Hausaufgaben gehören zum eigenen Konto */
 	private val isPersonal = combine(_uiState, activeUser) { state, user ->
@@ -206,6 +214,7 @@ class TimetableViewModel @AssistedInject constructor(
 					pastBackgroundColor = Color(it.backgroundPast),
 					futureBackgroundColor = Color(it.backgroundFuture),
 					indicatorColor = Color(it.marker),
+					homeworkBadgeColor = Color(if (it.hasHomeworkIconColor()) it.homeworkIconColor else TimetableColorDefaults.HOMEWORK),
 				)
 			} ?: WeekViewColorScheme.default(),
 			pagerState = pagerState,
@@ -367,6 +376,9 @@ inline fun <T1, T2, T3, T4, T5, T6, R> combine(
 		)
 	}
 }
+
+/** Zuletzt geladene Hausaufgaben je Profil – bleibt erhalten, solange die App im Speicher ist */
+private val homeworkDueMemory = java.util.concurrent.ConcurrentHashMap<Long, Map<LocalDate, List<Element>>>()
 
 data class TimetableUiState(
 	val user: User? = null,

@@ -560,4 +560,26 @@
 	<string name="feature_settings_mega_zoom_gesture">Mit zwei Fingern zoomen</string>
 	<string name="feature_settings_mega_zoom_gesture_desc">Im Stundenplan mit zwei Fingern größer oder kleiner ziehen. Die Größe wird gemerkt.</string>
 	<string name="feature_settings_mega_app_language_system">Automatisch (Sprache des Handys)</string>
+    <string name="feature_settings_mega_preset_vibrant">Kräftig</string>
+    <string name="feature_settings_mega_preset_candy">Bonbon</string>
+    <string name="feature_settings_mega_preset_sea">Meer</string>
+    <string name="feature_settings_mega_preset_autumn">Herbst</string>
+    <string name="feature_settings_mega_preset_midnight">Mitternacht</string>
+    <string name="feature_settings_mega_preset_lagoon">Lagune</string>
+    <string name="feature_settings_mega_preset_cherry">Kirsche</string>
+    <string name="feature_settings_mega_presets_tab_subject">Pro Fach</string>
+    <string name="feature_settings_mega_presets_tab_uniform">Eine Farbe</string>
+    <string name="feature_settings_mega_presets_desc_subject">Jedes Fach bekommt automatisch seine eigene Farbe (z. B. Mathe blau, Deutsch gelb). Änderungen wie Ausfall oder Vertretung behalten ihre eigenen Farben. Das Hausaufgaben-Haus bekommt eine passende Farbe.</string>
+    <string name="feature_settings_mega_presets_desc_uniform">Alle normalen Stunden haben dieselbe Farbe. So fallen Änderungen wie Ausfall, Vertretung oder Prüfungen besonders auf. Das Hausaufgaben-Haus bekommt eine passende Farbe.</string>
+    <string name="feature_settings_mega_subject_palette">Farbpalette der Fächer</string>
+    <string name="feature_settings_mega_homework_icon_color">Farbe des Hausaufgaben-Hauses</string>
+    <string name="feature_settings_mega_homework_icon_color_desc">Kleines Haus an Stunden, in denen Hausaufgaben fällig sind</string>
+    <string-array name="feature_settings_mega_subject_palette_entries">
+        <item>Ruhig (Standard)</item>
+        <item>Kräftig</item>
+        <item>Pastell</item>
+        <item>Bonbon</item>
+        <item>Herbst</item>
+        <item>Meer</item>
+    </string-array>
 </resources>

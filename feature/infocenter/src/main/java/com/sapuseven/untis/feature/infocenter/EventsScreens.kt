@@ -35,7 +35,7 @@ fun HomeworkScreen(viewModel: InfoCenterViewModel = hiltViewModel(), onBackClick
 	val state by viewModel.eventsState.collectAsStateWithLifecycle()
 	val colors by viewModel.timetableColors.collectAsStateWithLifecycle()
 	EventsScaffold(stringResource(R.string.feature_infocenter_homework), onBackClick) {
-		HomeworkList(state, colors)
+		HomeworkList(state, colors, onToggleDone = { viewModel.setHomeworkCompleted(it.id, !it.completed) })
 	}
 }
 

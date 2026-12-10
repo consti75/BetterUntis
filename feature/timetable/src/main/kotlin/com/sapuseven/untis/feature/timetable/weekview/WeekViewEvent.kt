@@ -424,6 +424,9 @@ fun <T> demoHighlightTime(events: Collection<WeekViewEvent<T>>, now: LocalDateTi
 /** Aktuelle Uhrzeit als State – wird von den Stunden nur beim Zeichnen gelesen */
 val LocalWeekViewTime = staticCompositionLocalOf<State<LocalDateTime>?> { null }
 
+/** Farbe des Hausaufgaben-Hauses (einstellbar) */
+val LocalHomeworkBadgeColor = staticCompositionLocalOf { Color(0xFFFFC400) }
+
 /** Markierungen nach Event-ID, bereitgestellt von der Wochenansicht */
 val LocalLessonHighlights = compositionLocalOf<Map<Long, LessonHighlight>> { emptyMap() }
 
@@ -474,19 +477,22 @@ private fun HighlightPill(highlight: LessonHighlight, accent: Color, background:
  */
 @Composable
 private fun HomeworkBadge(modifier: Modifier = Modifier) {
+	val badgeColor = LocalHomeworkBadgeColor.current
+	// Symbol dunkel auf hellen Farben, weiß auf dunklen
+	val iconColor = if (badgeColor.luminance() > 0.45f) Color(0xFF3E2A00) else Color.White
 	Box(
 		contentAlignment = Alignment.Center,
 		modifier = modifier
 			.padding(top = 2.dp)
 			.size(18.dp)
 			.shadow(3.dp, CircleShape)
-			.background(Color(0xFFFFC400), CircleShape)
+			.background(badgeColor, CircleShape)
 			.border(1.5.dp, Color.White, CircleShape)
 	) {
 		Icon(
 			painter = painterResource(R.drawable.infocenter_homework),
 			contentDescription = stringResource(R.string.feature_timetable_mega_homework_icon),
-			tint = Color(0xFF3E2A00),
+			tint = iconColor,
 			modifier = Modifier.size(12.dp)
 		)
 	}

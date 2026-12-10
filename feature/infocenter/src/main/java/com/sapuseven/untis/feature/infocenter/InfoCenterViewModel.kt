@@ -29,6 +29,8 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
 @HiltViewModel
@@ -44,7 +46,16 @@ class InfoCenterViewModel @Inject constructor(
 	getSchoolYearAbsences: com.sapuseven.untis.core.domain.infocenter.GetSchoolYearAbsencesUseCase,
 	userSettingsDataSource: com.sapuseven.untis.core.datastore.UserSettingsDataSource,
 	private val directMessageRepository: com.sapuseven.untis.core.domain.repository.DirectMessageRepository,
+	private val homeworkCompletion: com.sapuseven.untis.core.domain.homework.HomeworkCompletionRepository,
 ) : ViewModel() {
+	/** Hausaufgabe selbst abhaken (wird nur auf dem Handy gespeichert, nicht an die Schule geschickt) */
+	fun setHomeworkCompleted(homeworkId: Long, completed: Boolean) {
+		viewModelScope.launch {
+			val user = currentUser.first() ?: return@launch
+			homeworkCompletion.setCompleted(user.id, homeworkId, completed)
+		}
+	}
+
 	/** Fächerfarben wie im Stundenplan */
 	val timetableColors: StateFlow<com.sapuseven.untis.core.ui.timetable.TimetableColors> = userSettingsDataSource.getSettings()
 		.map { com.sapuseven.untis.core.ui.timetable.TimetableColors.from(it) }

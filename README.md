@@ -29,6 +29,21 @@
 > This is a private project and is not affiliated with Untis GmbH or the original
 > BetterUntis project. Please do **not** report issues with this app to the original project.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/en-1-timetable.png" width="200" alt=""/>
+  <img src="docs/screenshots/en-2-homework.png" width="200" alt=""/>
+  <img src="docs/screenshots/en-3-exams.png" width="200" alt=""/>
+  <img src="docs/screenshots/en-4-grades.png" width="200" alt=""/>
+</p>
+<p align="center">
+  <img src="docs/screenshots/en-5-absences.png" width="200" alt=""/>
+  <img src="docs/screenshots/en-6-more.png" width="200" alt=""/>
+  <img src="docs/screenshots/en-7-dark.png" width="200" alt=""/>
+</p>
+<p align="center"><sub>All screenshots come from the built-in demo mode – invented school, invented student, no real data.</sub></p>
+
 ## Features
 
 ### 📅 Timetable
@@ -64,6 +79,7 @@
 ### ⚙️ More
 - Search in settings
 - Multiple profiles, login with username/password or **QR code**
+- **Demo mode:** tap "Try the demo" on the login screen to try the app with an invented school – no WebUntis account and no internet needed
 - Find free rooms, read and write messages
 - New app icon – the classic BetterUntis icon and others can be chosen in settings
 - German and English, light, dark and OLED black themes

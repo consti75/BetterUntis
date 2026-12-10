@@ -1,6 +1,7 @@
 package com.sapuseven.untis.core.data.di
 
 import com.sapuseven.untis.core.api.mobile.client.base.BaseHttpClientConfig
+import com.sapuseven.untis.core.data.demo.DemoAwareEngineFactory
 import com.sapuseven.untis.core.data.service.config.AuthHttpClientConfig
 import dagger.Module
 import dagger.Provides
@@ -17,7 +18,8 @@ object HttpConfigModule {
 	@Provides
 	@Singleton
 	fun provideHttpClientEngineFactory(): HttpClientEngineFactory<*> =
-		CIO
+		// Demo-Schule wird in der App beantwortet, alles andere geht normal über CIO ins Netz
+		DemoAwareEngineFactory(CIO)
 
 	@Provides
 	@Singleton

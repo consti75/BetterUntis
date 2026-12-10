@@ -30,6 +30,21 @@
 > Original-Projekt BetterUntis. Bitte melde Probleme mit dieser App **nicht** beim
 > Original-Projekt.
 
+## Bilder
+
+<p align="center">
+  <img src="docs/screenshots/de-1-stundenplan.png" width="200" alt=""/>
+  <img src="docs/screenshots/de-2-hausaufgaben.png" width="200" alt=""/>
+  <img src="docs/screenshots/de-3-pruefungen.png" width="200" alt=""/>
+  <img src="docs/screenshots/de-4-noten.png" width="200" alt=""/>
+</p>
+<p align="center">
+  <img src="docs/screenshots/de-5-fehlzeiten.png" width="200" alt=""/>
+  <img src="docs/screenshots/de-6-mehr.png" width="200" alt=""/>
+  <img src="docs/screenshots/de-7-dunkel.png" width="200" alt=""/>
+</p>
+<p align="center"><sub>Alle Bilder stammen aus dem eingebauten Demo-Modus – erfundene Schule, erfundener Schüler, keine echten Daten.</sub></p>
+
 ## Funktionen
 
 ### 📅 Stundenplan
@@ -65,6 +80,7 @@
 ### ⚙️ Außerdem
 - Suche in den Einstellungen
 - Mehrere Profile, Anmeldung per Benutzername/Passwort oder **QR-Code**
+- **Demo-Modus:** Auf dem Anmeldebildschirm „Demo ausprobieren“ antippen und die App mit einer erfundenen Schule testen – ganz ohne WebUntis-Zugang und ohne Internet
 - Freie Räume finden, Nachrichten lesen und schreiben
 - Neues App-Symbol – das klassische BetterUntis-Symbol und weitere sind in den Einstellungen wählbar
 - Deutsch und Englisch, Hell, Dunkel und OLED-Schwarz

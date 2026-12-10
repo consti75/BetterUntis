@@ -1,18 +1,25 @@
 package com.sapuseven.untis.core.domain.login
 
 import com.sapuseven.untis.core.domain.exception.LoginException
+import com.sapuseven.untis.core.domain.grades.DemoGradeBook
+import com.sapuseven.untis.core.domain.grades.GradeBookRepository
 import com.sapuseven.untis.core.domain.repository.LoginRepository
 import com.sapuseven.untis.core.domain.repository.SchoolRepository
 import com.sapuseven.untis.core.domain.repository.UserRepository
+import com.sapuseven.untis.core.model.demo.DemoMode
 import com.sapuseven.untis.core.model.timetable.School
 import com.sapuseven.untis.core.model.timetable.SchoolApi
 import com.sapuseven.untis.core.model.user.UserCredentials
+import kotlinx.datetime.Clock
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.todayIn
 import javax.inject.Inject
 
 class LoginAndSaveUserUseCase @Inject constructor(
 	private val loginRepository: LoginRepository,
 	private val userRepository: UserRepository,
 	private val schoolRepository: SchoolRepository,
+	private val gradeBookRepository: GradeBookRepository,
 ) {
 	suspend operator fun invoke(
 		existingUserId: Long? = null,
@@ -32,6 +39,14 @@ class LoginAndSaveUserUseCase @Inject constructor(
 			)
 		}
 		val userId = loginRepository.persistUser(existingUserId, displayName, school, credentials).getOrThrow()
+		if (school == DemoMode.school) {
+			// Demo: Beispielnoten eintragen, falls noch keine da sind
+			runCatching {
+				gradeBookRepository.update(userId) { book ->
+					if (book.grades.isEmpty()) DemoGradeBook.create(Clock.System.todayIn(TimeZone.currentSystemDefault())) else book
+				}
+			}
+		}
 		userRepository.switchUser(userId)
 		userId
 	}
@@ -40,6 +55,9 @@ class LoginAndSaveUserUseCase @Inject constructor(
 		schoolName: String,
 		apiUrl: String? = null,
 	): School {
+		// Demo-Schule: wird komplett in der App beantwortet (siehe DemoMode)
+		if (DemoMode.isDemoUrl(apiUrl)) return DemoMode.school
+
 		return apiUrl?.let {
 			School(
 				name = schoolName,

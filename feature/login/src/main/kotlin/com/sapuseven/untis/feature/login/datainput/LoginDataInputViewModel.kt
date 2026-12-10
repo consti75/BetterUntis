@@ -11,6 +11,7 @@ import com.journeyapps.barcodescanner.ScanOptions
 import com.sapuseven.untis.core.domain.exception.LoginException
 import com.sapuseven.untis.core.domain.login.LoginAndSaveUserUseCase
 import com.sapuseven.untis.core.domain.repository.UserRepository
+import com.sapuseven.untis.core.model.demo.DemoMode
 import com.sapuseven.untis.core.ui.R
 import com.sapuseven.untis.feature.login.CodeScanService
 import com.sapuseven.untis.feature.login.navigation.LoginDataInputRoute
@@ -21,7 +22,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-const val DEMO_API_URL = "https://api.sapuseven.com/untis/testing"
 
 @HiltViewModel
 class LoginDataInputViewModel @Inject constructor(
@@ -37,9 +37,11 @@ class LoginDataInputViewModel @Inject constructor(
 		LoginDataInputUiState(
 			isExistingUser = existingUserId != null,
 			formData = LoginData(
-				schoolName = args.schoolName ?: "",
-				anonymous = args.demoSchool,
-				apiUrl = if (args.demoSchool) DEMO_API_URL else ""
+				schoolName = if (args.demoSchool) DemoMode.SCHOOL_NAME else args.schoolName ?: "",
+				// Demo: erfundener Schüler-Zugang, alles wird in der App beantwortet (kein Internet nötig)
+				username = if (args.demoSchool) DemoMode.USERNAME else "",
+				password = if (args.demoSchool) DemoMode.PASSWORD else "",
+				apiUrl = if (args.demoSchool) DemoMode.API_URL else ""
 			),
 		)
 	)

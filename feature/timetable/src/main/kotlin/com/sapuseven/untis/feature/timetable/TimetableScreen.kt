@@ -165,7 +165,7 @@ internal fun TimetableScreen(
 							}
 						},
 						onZoom = { zoomLevel ->
-							//TODO viewModel.onZoom(zoomLevel)
+							viewModel.onZoom(zoomLevel)
 						},
 						currentTime = uiState.currentTime.toLocalDateTime(TimeZone.currentSystemDefault()),
 						highlightMode = when {
@@ -176,8 +176,10 @@ internal fun TimetableScreen(
 						startTime = uiState.hourList.firstOrNull()?.startTime ?: LocalTime.fromSecondOfDay(0),
 						endTime = uiState.hourList.lastOrNull()?.endTime ?: LocalTime.fromSecondOfDay(0),
 						endTimeOffset = navBarHeight,
-						//initialScale = weekViewScale,
-						//enableZoomGesture = weekViewZoomEnabled,
+						initialScale = uiState.zoomLevel,
+						enableZoomGesture = uiState.zoomEnabled,
+						fitToScreen = uiState.fitToScreen,
+						autoTrimHours = uiState.autoTrimHours,
 						hourHeight = /*state.weekViewPreferences.hourHeight ?:*/ 72.dp,
 						hourList = uiState.hourList,
 						dividerWidth = 4f,

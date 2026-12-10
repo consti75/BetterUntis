@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sapuseven.compose.protostore.ui.preferences.ListPreference
 import com.sapuseven.compose.protostore.ui.preferences.Preference
 import com.sapuseven.compose.protostore.ui.preferences.PreferenceGroup
 import com.sapuseven.compose.protostore.ui.preferences.RangeInputPreference
@@ -101,6 +102,58 @@ fun SettingsCategoryTimetable(
 		)
 	}
 
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_size)) {
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_fit_screen)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_fit_screen_desc)) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(id = R.drawable.settings_timetable_range),
+					contentDescription = null
+				)
+			},
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.timetableFitToScreen },
+			onValueChange = { timetableFitToScreen = it }
+		)
+
+		ListPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_zoom_level)) },
+			supportingContent = { value, _ -> Text(value.second) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(id = R.drawable.settings_zoom_level),
+					contentDescription = null
+				)
+			},
+			entries = ZOOM_STEPS.map { it.toString() }.toTypedArray(),
+			entryLabels = ZOOM_STEPS.map {
+				if (it == 1f) stringResource(R.string.feature_settings_mega_zoom_default)
+				else "${(it * 100).toInt()} %"
+			}.toTypedArray(),
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { settings ->
+				val current = settings.timetableZoomLevel.takeIf { it > 0f } ?: 1f
+				ZOOM_STEPS.minBy { kotlin.math.abs(it - current) }.toString()
+			},
+			onValueChange = { timetableZoomLevel = it.toFloatOrNull() ?: 1f }
+		)
+
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_zoom_gesture)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_zoom_gesture_desc)) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(id = R.drawable.settings_zoom_gesture),
+					contentDescription = null
+				)
+			},
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.timetableZoomEnabled },
+			onValueChange = { timetableZoomEnabled = it }
+		)
+	}
+
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_highlight)) {
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_highlight_current)) },
@@ -122,3 +175,6 @@ fun SettingsCategoryTimetable(
 		)
 	}
 }
+
+/** Auswahl für die Größe des Stundenplans (1 = genau Bildschirmhöhe) */
+private val ZOOM_STEPS = listOf(0.75f, 0.9f, 1f, 1.15f, 1.3f, 1.5f, 1.75f, 2f)

@@ -634,6 +634,8 @@ fun <T> WeekView(
 	hourHeight: Dp = 72.dp,
 	/** Stunden so hoch machen, dass der Plan die ganze Bildschirmhöhe füllt */
 	fitToScreen: Boolean = true,
+	/** Leere Randstunden (z. B. 9.–12. Stunde ohne Unterricht) ausblenden */
+	autoTrimHours: Boolean = false,
 	hourList: List<TimeGridUnit> = emptyList(),
 	colorScheme: WeekViewColorScheme = WeekViewColorScheme.default(),
 	dividerWidth: Float = Stroke.HairlineWidth,
@@ -649,6 +651,26 @@ fun <T> WeekView(
 	var contentHeight by remember { mutableIntStateOf(0) }
 
 	var scale by remember { mutableFloatStateOf(initialScale) }
+	// Gespeicherten Zoom übernehmen (z. B. wenn er in den Einstellungen zurückgesetzt wurde),
+	// aber nicht den eigenen, gerade gespeicherten Wert zurückspielen.
+	var lastSavedScale by remember { mutableFloatStateOf(initialScale) }
+	LaunchedEffect(initialScale) {
+		if (abs(initialScale - lastSavedScale) > 0.001f) {
+			scale = initialScale
+			lastSavedScale = initialScale
+		}
+	}
+
+	// MEGA Untis: nur die Stunden zeigen, in denen überhaupt Unterricht ist
+	val usedHours = remember(hourList, events, autoTrimHours) {
+		if (autoTrimHours) trimToUsedHours(hourList, events.values.flatten()) else hourList
+	}
+	@Suppress("NAME_SHADOWING")
+	val startTime = if (usedHours !== hourList) usedHours.first().startTime else startTime
+	@Suppress("NAME_SHADOWING")
+	val endTime = if (usedHours !== hourList) usedHours.last().endTime else endTime
+	@Suppress("NAME_SHADOWING")
+	val hourList = usedHours
 
 	val startPage = Int.MAX_VALUE / 2
 	val pagerState = rememberPagerState(initialPage = startPage) { Int.MAX_VALUE }
@@ -660,10 +682,13 @@ fun <T> WeekView(
 	var datePickerDialogLastSelection by remember { mutableStateOf<LocalDate>(LocalDate.now()) }
 
 	scale.useDebounce {
-		scope.launch { onZoom(it) }
+		if (abs(it - lastSavedScale) > 0.001f) {
+			lastSavedScale = it
+			scope.launch { onZoom(it) }
+		}
 	}
 
-	val earliestEventTime by remember(events) {
+	val earliestEventTime by remember(events, startTime) {
 		derivedStateOf {
 			events.values
 				.asSequence()
@@ -674,7 +699,7 @@ fun <T> WeekView(
 		}
 	}
 
-	val latestEventTime by remember(events) {
+	val latestEventTime by remember(events, endTime) {
 		derivedStateOf {
 			events.values
 				.asSequence()
@@ -906,6 +931,19 @@ fun <T> WeekView(
 
 /** Mindesthöhe einer Stunde beim Anpassen an den Bildschirm */
 private val MIN_FIT_HOUR_HEIGHT = 40.dp
+
+/**
+ * Schneidet leere Stunden am Anfang und Ende ab. Gibt dieselbe Liste zurück, wenn nichts zu kürzen ist.
+ */
+internal fun <T> trimToUsedHours(hours: List<TimeGridUnit>, events: List<WeekViewEvent<T>>): List<TimeGridUnit> {
+	if (hours.isEmpty() || events.isEmpty()) return hours
+	val times = events.map { it.start.time to it.end.time }
+	fun used(h: TimeGridUnit) = times.any { (s, e) -> e > h.startTime && s < h.endTime }
+	val first = hours.indexOfFirst(::used)
+	val last = hours.indexOfLast(::used)
+	if (first < 0 || (first == 0 && last == hours.lastIndex)) return hours
+	return hours.subList(first, last + 1)
+}
 
 data class WeekViewColorScheme(
 	val pastBackgroundColor: Color,

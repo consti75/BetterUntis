@@ -570,4 +570,11 @@
 	<string name="feature_settings_mega_changes_saver_desc">Like real-time mode, but less often: every minute from 6–8, every 15 minutes from 8–22, hourly at night. Only one of the two modes is on at a time.</string>
 	<string name="feature_settings_mega_changes_status">Show permanent notification</string>
 	<string name="feature_settings_mega_changes_status_desc">Off: real-time mode checks silently in the background, without the \"real-time mode active\" notification. Only turn on if your phone otherwise kills the app and changes stop arriving.</string>
+	<string name="feature_settings_mega_category_size">Size</string>
+	<string name="feature_settings_mega_fit_screen">Fit to screen</string>
+	<string name="feature_settings_mega_fit_screen_desc">The timetable automatically fills the whole height on every phone. Without a custom range, empty hours at the start and end are hidden.</string>
+	<string name="feature_settings_mega_zoom_level">Timetable size</string>
+	<string name="feature_settings_mega_zoom_default">100 % (default)</string>
+	<string name="feature_settings_mega_zoom_gesture">Pinch to zoom</string>
+	<string name="feature_settings_mega_zoom_gesture_desc">Pinch with two fingers in the timetable to make it bigger or smaller. The size is remembered.</string>
 </resources>

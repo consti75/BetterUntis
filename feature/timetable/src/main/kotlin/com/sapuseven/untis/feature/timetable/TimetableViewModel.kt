@@ -200,6 +200,10 @@ class TimetableViewModel @AssistedInject constructor(
 			pagerState = pagerState,
 			highlightCurrent = userSettings?.timetableHighlightCurrent ?: true,
 			highlightDemoUntil = userSettings?.timetableHighlightDemoUntil ?: 0L,
+			zoomEnabled = userSettings?.timetableZoomEnabled ?: true,
+			zoomLevel = userSettings?.timetableZoomLevel?.takeIf { it > 0f } ?: 1f,
+			fitToScreen = userSettings?.timetableFitToScreen ?: true,
+			autoTrimHours = userSettings?.timetableRange.isNullOrBlank(),
 			title = baseState.currentElement?.longName ?: "",
 			eventStyle = userSettings?.let {
 				WeekViewEventStyle(
@@ -222,6 +226,13 @@ class TimetableViewModel @AssistedInject constructor(
 		SharingStarted.WhileSubscribed(5_000),
 		_uiState.value
 	)
+
+	/** MEGA Untis: Zoom mit zwei Fingern merken */
+	fun onZoom(zoomLevel: Float) {
+		viewModelScope.launch {
+			userSettingsDataSource.updateSettings { timetableZoomLevel = zoomLevel }
+		}
+	}
 
 	/** Ferien und Feiertage (Untis + Hessen) im Stundenplan anzeigen */
 	private fun setupHolidays() {
@@ -373,6 +384,12 @@ data class TimetableUiState(
 	// MEGA Untis: laufende / nächste Stunde markieren
 	val highlightCurrent: Boolean = true,
 	val highlightDemoUntil: Long = 0L,
+
+	// MEGA Untis: Größe des Stundenplans
+	val zoomEnabled: Boolean = true,
+	val zoomLevel: Float = 1f,
+	val fitToScreen: Boolean = true,
+	val autoTrimHours: Boolean = true,
 ) {
 	/** Testmodus aktiv? (läuft nach 2 Minuten von selbst ab) */
 	val highlightDemo: Boolean get() = currentTime.toEpochMilliseconds() < highlightDemoUntil

@@ -7,7 +7,7 @@ import com.sapuseven.untis.core.model.user.User
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -16,8 +16,10 @@ import javax.inject.Inject
 class UserListViewModel @Inject constructor(
 	private val userRepository: UserRepository
 ) : ViewModel() {
-	val uiState: StateFlow<UserListUiState> = userRepository.observeAllUsers()
-		.map { UserListUiState(users = it) }
+	val uiState: StateFlow<UserListUiState> = combine(
+		userRepository.observeAllUsers(),
+		userRepository.observeActiveUser()
+	) { users, active -> UserListUiState(users = users, activeUserId = active?.id) }
 		.stateIn(
 			scope = viewModelScope,
 			initialValue = UserListUiState(),
@@ -30,5 +32,7 @@ class UserListViewModel @Inject constructor(
 }
 
 data class UserListUiState(
-	val users: List<User> = emptyList()
+	val users: List<User> = emptyList(),
+	/** Gerade benutztes Profil (MEGA Untis) */
+	val activeUserId: Long? = null,
 )

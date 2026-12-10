@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import androidx.compose.ui.Modifier
+import com.sapuseven.untis.feature.settings.search.searchTarget
 import androidx.annotation.StringRes
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -48,6 +50,7 @@ fun SettingsCategoryTimetable(
 	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_category_display_options)) {
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_timetable_hide_cancelled)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_timetable_hide_cancelled),
 			summary = { Text(stringResource(R.string.feature_settings_mega_hide_cancelled_desc)) },
 			leadingContent = {
 				Icon(
@@ -62,6 +65,7 @@ fun SettingsCategoryTimetable(
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_long_subject_names)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_long_subject_names),
 			summary = { Text(stringResource(R.string.feature_settings_mega_long_subject_names_desc)) },
 			leadingContent = {
 				Icon(
@@ -89,6 +93,7 @@ fun SettingsCategoryTimetable(
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_timetable_range_index_reset)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_timetable_range_index_reset),
 			summary = { Text(stringResource(R.string.feature_settings_preference_timetable_range_index_reset_desc)) },
 			leadingContent = {
 				Icon(
@@ -105,6 +110,7 @@ fun SettingsCategoryTimetable(
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_size)) {
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_fit_screen)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_fit_screen),
 			summary = { Text(stringResource(R.string.feature_settings_mega_fit_screen_desc)) },
 			leadingContent = {
 				Icon(
@@ -119,6 +125,7 @@ fun SettingsCategoryTimetable(
 
 		ListPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_zoom_level)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_zoom_level),
 			supportingContent = { value, _ -> Text(value.second) },
 			leadingContent = {
 				Icon(
@@ -141,6 +148,7 @@ fun SettingsCategoryTimetable(
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_zoom_gesture)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_zoom_gesture),
 			summary = { Text(stringResource(R.string.feature_settings_mega_zoom_gesture_desc)) },
 			leadingContent = {
 				Icon(
@@ -157,6 +165,7 @@ fun SettingsCategoryTimetable(
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_highlight)) {
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_highlight_current)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_highlight_current),
 			summary = { Text(stringResource(R.string.feature_settings_mega_highlight_current_desc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.timetableHighlightCurrent },
@@ -165,6 +174,7 @@ fun SettingsCategoryTimetable(
 
 		ListPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_highlight_style)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_highlight_style),
 			supportingContent = { value, _ -> Text(value.second) },
 			enabledCondition = { it.timetableHighlightCurrent },
 			entries = arrayOf("0", "1", "2"),
@@ -178,6 +188,7 @@ fun SettingsCategoryTimetable(
 		val demoStarted = stringResource(R.string.feature_settings_mega_highlight_demo_started)
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_highlight_demo)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_highlight_demo),
 			summary = { Text(stringResource(R.string.feature_settings_mega_highlight_demo_desc)) },
 			onClick = {
 				viewModel.startHighlightDemo()

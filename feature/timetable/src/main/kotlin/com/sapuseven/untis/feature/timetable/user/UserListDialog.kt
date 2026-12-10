@@ -1,5 +1,27 @@
 package com.sapuseven.untis.feature.timetable.user
 
+import com.sapuseven.untis.core.ui.mega.pressScale
+import com.sapuseven.untis.core.ui.mega.glassCard
+import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
+import androidx.compose.material3.ripple
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,6 +63,12 @@ fun UserListDialogContent(
 	onUserDelete: (userId: Long) -> Unit,
 ) {
 	val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+	// Neues Design: Profile als Glas-Karten
+	if (LocalMegaDesign.current.enabled) {
+		MegaUserList(uiState, onBackClick, onUserEdit, onUserDelete)
+		return
+	}
 
 	Scaffold(
 		topBar = {
@@ -129,3 +157,146 @@ fun UserListDialogContent(
 		}
 	}
 }
+
+/** „Profile bearbeiten“ im neuen Design: jedes Profil als Glas-Karte (MEGA Untis) */
+@Composable
+private fun MegaUserList(
+	uiState: UserListUiState,
+	onBackClick: () -> Unit,
+	onUserEdit: (userId: Long?) -> Unit,
+	onUserDelete: (userId: Long) -> Unit,
+) {
+	LazyColumn(
+		modifier = Modifier
+			.fillMaxSize()
+			.background(MaterialTheme.colorScheme.background),
+		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
+		verticalArrangement = Arrangement.spacedBy(10.dp)
+	) {
+		item {
+			Column(Modifier.windowInsetsPadding(WindowInsets.statusBars)) {
+				Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 8.dp)) {
+					val interaction = remember { MutableInteractionSource() }
+					Box(
+						contentAlignment = Alignment.Center,
+						modifier = Modifier
+							.size(44.dp)
+							.pressScale(interaction)
+							.glassCard(CircleShape)
+							.clickable(interaction, ripple(), onClick = onBackClick)
+					) {
+						Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.feature_timetable_close))
+					}
+				}
+				Text(
+					text = stringResource(R.string.feature_timetable_user_list),
+					style = MaterialTheme.typography.headlineMedium,
+					fontWeight = FontWeight.Bold,
+					modifier = Modifier.padding(start = 4.dp, top = 16.dp, bottom = 4.dp)
+				)
+				Text(
+					text = stringResource(R.string.feature_timetable_user_edit_hint),
+					style = MaterialTheme.typography.bodyMedium,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					modifier = Modifier.padding(start = 4.dp, bottom = 8.dp)
+				)
+			}
+		}
+
+		items(uiState.users, key = { it.id }) { user ->
+			val active = user.id == uiState.activeUserId
+			val interaction = remember { MutableInteractionSource() }
+			val shape = RoundedCornerShape(24.dp)
+			Row(
+				verticalAlignment = Alignment.CenterVertically,
+				modifier = Modifier
+					.animateItem()
+					.fillMaxWidth()
+					.pressScale(interaction, 0.97f)
+					.glassCard(shape, selected = active)
+					.clickable(interaction, ripple()) { onUserEdit(user.id) }
+					.padding(14.dp)
+			) {
+				val name = user.displayName.ifBlank { user.name }
+				Box(
+					contentAlignment = Alignment.Center,
+					modifier = Modifier
+						.size(48.dp)
+						.background(
+							if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer,
+							CircleShape
+						)
+				) {
+					Text(
+						text = initialsOf(name),
+						style = MaterialTheme.typography.titleMedium,
+						fontWeight = FontWeight.Bold,
+						color = if (active) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSecondaryContainer
+					)
+				}
+				Column(
+					Modifier
+						.weight(1f)
+						.padding(horizontal = 14.dp)
+				) {
+					Text(
+						name,
+						style = MaterialTheme.typography.titleMedium,
+						fontWeight = FontWeight.Bold,
+						maxLines = 1,
+						overflow = TextOverflow.Ellipsis
+					)
+					Text(
+						user.school.displayName,
+						style = MaterialTheme.typography.bodySmall,
+						color = MaterialTheme.colorScheme.onSurfaceVariant,
+						maxLines = 1,
+						overflow = TextOverflow.Ellipsis
+					)
+					if (active) Text(
+						stringResource(R.string.feature_timetable_mega_profile_active),
+						style = MaterialTheme.typography.labelSmall,
+						fontWeight = FontWeight.Bold,
+						color = MaterialTheme.colorScheme.primary,
+						modifier = Modifier.padding(top = 2.dp)
+					)
+				}
+				IconButton(onClick = { onUserDelete(user.id) }) {
+					Icon(
+						imageVector = Icons.Outlined.Delete,
+						contentDescription = stringResource(id = R.string.feature_timetable_delete),
+						tint = MaterialTheme.colorScheme.onSurfaceVariant
+					)
+				}
+			}
+		}
+
+		item(key = 0) {
+			val interaction = remember { MutableInteractionSource() }
+			Row(
+				verticalAlignment = Alignment.CenterVertically,
+				horizontalArrangement = Arrangement.Center,
+				modifier = Modifier
+					.animateItem()
+					.fillMaxWidth()
+					.pressScale(interaction, 0.97f)
+					.glassCard(RoundedCornerShape(24.dp))
+					.clickable(interaction, ripple()) { onUserEdit(null) }
+					.padding(vertical = 16.dp)
+			) {
+				Icon(Icons.Outlined.Add, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+				Text(
+					stringResource(id = R.string.feature_timetable_user_add),
+					style = MaterialTheme.typography.titleSmall,
+					fontWeight = FontWeight.Bold,
+					color = MaterialTheme.colorScheme.primary,
+					modifier = Modifier.padding(start = 8.dp)
+				)
+			}
+		}
+	}
+}
+
+private fun initialsOf(name: String): String =
+	name.split(' ', '-').filter { it.isNotBlank() }.take(2).joinToString("") { it.first().uppercase() }.ifEmpty { "?" }
+

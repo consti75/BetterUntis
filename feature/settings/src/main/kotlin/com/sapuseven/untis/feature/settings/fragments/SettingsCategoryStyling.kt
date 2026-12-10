@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.feature.settings.search.searchTarget
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -75,11 +76,12 @@ fun SettingsCategoryStyling(
 
 	TimetablePreview(settings)
 
-	ColorPresetRow(settings) { viewModel.applyColorPreset(it) }
+	ColorPresetRow(settings, Modifier.searchTarget(R.string.feature_settings_mega_presets)) { viewModel.applyColorPreset(it) }
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_new_design)) {
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_new_design)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_new_design),
 			summary = { Text(stringResource(R.string.feature_settings_mega_new_design_desc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.megaNewDesign },
@@ -88,6 +90,7 @@ fun SettingsCategoryStyling(
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_glass_blur)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_blur),
 			summary = { Text(stringResource(R.string.feature_settings_mega_glass_blur_desc)) },
 			enabledCondition = { it.megaNewDesign },
 			settingsDataSource = viewModel.userSettingsDataSource,
@@ -97,6 +100,7 @@ fun SettingsCategoryStyling(
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_bar_labels)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_bar_labels),
 			summary = { Text(stringResource(R.string.feature_settings_mega_bar_labels_desc)) },
 			enabledCondition = { it.megaNewDesign },
 			settingsDataSource = viewModel.userSettingsDataSource,
@@ -106,6 +110,7 @@ fun SettingsCategoryStyling(
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_holiday_countdown)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_holiday_countdown),
 			summary = { Text(stringResource(R.string.feature_settings_mega_holiday_countdown_desc)) },
 			enabledCondition = { it.megaNewDesign },
 			settingsDataSource = viewModel.userSettingsDataSource,
@@ -117,6 +122,7 @@ fun SettingsCategoryStyling(
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_regular)) {
 		ListPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_regular_mode)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_regular_mode),
 			supportingContent = { value, _ -> Text(value.second) },
 			leadingContent = {
 				Icon(
@@ -135,6 +141,7 @@ fun SettingsCategoryStyling(
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_subject_colors)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_subject_colors),
 			summary = { Text(stringResource(R.string.feature_settings_mega_subject_colors_desc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.subjectColorsCount + it.subjectImagesCount },
@@ -143,6 +150,7 @@ fun SettingsCategoryStyling(
 
 		ListPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_subject_palette)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_subject_palette),
 			supportingContent = { value, _ -> Text(value.second) },
 			enabledCondition = { it.timetableRegularColorMode == RegularColorMode.COLOR_MODE_SUBJECT },
 			entries = SubjectPalettes.ALL.map { it.id.toString() }.toTypedArray(),
@@ -154,6 +162,7 @@ fun SettingsCategoryStyling(
 
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_regular_custom)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_regular_custom),
 			enabledCondition = { it.timetableRegularColorMode == RegularColorMode.COLOR_MODE_CUSTOM },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundRegular.withDefault(it.hasBackgroundRegular(), TimetableColorDefaults.REGULAR) },
@@ -164,6 +173,7 @@ fun SettingsCategoryStyling(
 
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_homework_icon_color)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_homework_icon_color),
 			summary = { Text(stringResource(R.string.feature_settings_mega_homework_icon_color_desc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.homeworkIconColor.withDefault(it.hasHomeworkIconColor(), TimetableColorDefaults.HOMEWORK) },
@@ -176,6 +186,7 @@ fun SettingsCategoryStyling(
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_projected)) {
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_background_projected)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_background_projected),
 			summary = {
 				Text(
 					stringResource(
@@ -195,6 +206,7 @@ fun SettingsCategoryStyling(
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_status)) {
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_background_irregular)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_background_irregular),
 			summary = { Text(stringResource(R.string.feature_settings_mega_background_irregular_desc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundIrregular.withDefault(it.hasBackgroundIrregular(), TimetableColorDefaults.IRREGULAR) },
@@ -205,6 +217,7 @@ fun SettingsCategoryStyling(
 
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_background_teacher_absent)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_background_teacher_absent),
 			summary = { Text(stringResource(R.string.feature_settings_mega_background_teacher_absent_desc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundTeacherAbsent.withDefault(it.hasBackgroundTeacherAbsent(), TimetableColorDefaults.TEACHER_ABSENT) },
@@ -215,6 +228,7 @@ fun SettingsCategoryStyling(
 
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_background_exam)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_background_exam),
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundExam.withDefault(it.hasBackgroundExam(), TimetableColorDefaults.EXAM) },
 			onValueChange = { backgroundExam = it ?: run { clearBackgroundExam(); return@ColorPreference } },
@@ -224,6 +238,7 @@ fun SettingsCategoryStyling(
 
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_background_cancelled)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_background_cancelled),
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundCancelled.withDefault(it.hasBackgroundCancelled(), TimetableColorDefaults.CANCELLED) },
 			onValueChange = { backgroundCancelled = it ?: run { clearBackgroundCancelled(); return@ColorPreference } },
@@ -233,6 +248,7 @@ fun SettingsCategoryStyling(
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_strike_cancelled)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_strike_cancelled),
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.timetableStrikeCancelled },
 			onValueChange = { timetableStrikeCancelled = it }
@@ -240,6 +256,7 @@ fun SettingsCategoryStyling(
 
 		ConfirmDialogPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_timetable_colors_reset)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_timetable_colors_reset),
 			summary = { Text(stringResource(R.string.feature_settings_mega_colors_reset_desc)) },
 			leadingContent = {
 				Icon(
@@ -260,6 +277,7 @@ fun SettingsCategoryStyling(
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_holidays)) {
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_holiday_illustrations)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_holiday_illustrations),
 			summary = {
 				Text(
 					stringResource(
@@ -277,6 +295,7 @@ fun SettingsCategoryStyling(
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_background)) {
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_background_future)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_background_future),
 			showAlphaSlider = true,
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundFuture.withDefault(it.hasBackgroundFuture(), it.defaultInstanceForType.backgroundFuture) },
@@ -286,6 +305,7 @@ fun SettingsCategoryStyling(
 
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_background_past)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_background_past),
 			showAlphaSlider = true,
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundPast.withDefault(it.hasBackgroundPast(), it.defaultInstanceForType.backgroundPast) },
@@ -295,6 +315,7 @@ fun SettingsCategoryStyling(
 
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_marker)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_marker),
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.marker.withDefault(it.hasMarker(), it.defaultInstanceForType.marker) },
 			onValueChange = { marker = it ?: run { clearMarker(); return@ColorPreference } },
@@ -318,6 +339,7 @@ fun SettingsCategoryStyling(
 	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_category_styling_themes)) {
 		ColorPreference(
 			title = { Text(stringResource(R.string.feature_settings_preferences_theme_color)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preferences_theme_color),
 			summary = { Text(stringResource(R.string.feature_settings_mega_theme_color_desc)) },
 			leadingContent = {
 				Icon(
@@ -336,6 +358,7 @@ fun SettingsCategoryStyling(
 
 		ListPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_dark_theme)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_dark_theme),
 			supportingContent = { value, _ -> Text(value.second) },
 			leadingContent = {
 				Icon(
@@ -352,6 +375,7 @@ fun SettingsCategoryStyling(
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_dark_theme_oled)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_dark_theme_oled),
 			summary = { Text(stringResource(R.string.feature_settings_preference_dark_theme_oled_desc)) },
 			leadingContent = {
 				Icon(
@@ -513,6 +537,7 @@ private fun LayoutPreferences(viewModel: SettingsViewModel) {
 	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_category_timetable_lesson_text)) {
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_timetable_centered_lesson_info)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_timetable_centered_lesson_info),
 			leadingContent = {
 				Icon(
 					painter = painterResource(R.drawable.settings_timetable_align_center),
@@ -526,6 +551,7 @@ private fun LayoutPreferences(viewModel: SettingsViewModel) {
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_timetable_bold_lesson_name)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_timetable_bold_lesson_name),
 			leadingContent = {
 				Icon(
 					painter = painterResource(R.drawable.settings_timetable_format_bold),

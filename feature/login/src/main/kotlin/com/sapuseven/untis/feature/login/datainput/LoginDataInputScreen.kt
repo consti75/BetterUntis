@@ -1,5 +1,15 @@
 package com.sapuseven.untis.feature.login.datainput
 
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
 import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -167,6 +177,7 @@ fun LoginDataInputScreen(
 		) { innerPadding ->
 			val schoolNameFocusRequester = remember { FocusRequester() }
 			val secondFactorFocusRequester = remember { FocusRequester() }
+			val usernameFocusRequester = remember { FocusRequester() }
 			val focusManager = LocalFocusManager.current
 
 			LaunchedEffect(uiState.isSecondFactorRequired) {
@@ -283,8 +294,17 @@ fun LoginDataInputScreen(
 						},
 						focusManager = focusManager
 					)
+					// MEGA Untis: beide Anmeldewege gut sichtbar anbieten
+					LoginMethodCards(
+						enabled = !uiState.isLoading,
+						onPasswordClick = {
+							if (uiState.formData.anonymous) viewModel.onAnonymousToggled(false)
+							usernameFocusRequester.requestFocus()
+						},
+						onQrClick = { viewModel.onCodeScanClick() }
+					)
 					Spacer(
-						modifier = Modifier.height(32.dp)
+						modifier = Modifier.height(16.dp)
 					)
 					InputSwitch(
 						value = uiState.formData.anonymous,
@@ -302,7 +322,8 @@ fun LoginDataInputScreen(
 								valid = !uiState.validate || uiState.formData.isUsernameValid,
 								errorText = stringResource(id = R.string.logindatainput_error_field_empty),
 								contentType = ContentType.Username,
-								focusManager = focusManager
+								focusManager = focusManager,
+								modifier = Modifier.focusRequester(usernameFocusRequester)
 							)
 							InputField(
 								value = uiState.formData.password,
@@ -490,3 +511,86 @@ private fun InputSwitch(
 		enabled = enabled
 	)
 }
+
+/** Zwei große Kästchen: Anmelden mit Benutzername & Passwort oder per QR-Code (MEGA Untis) */
+@Composable
+private fun LoginMethodCards(
+	enabled: Boolean,
+	onPasswordClick: () -> Unit,
+	onQrClick: () -> Unit,
+) {
+	Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+		Text(
+			text = stringResource(com.sapuseven.untis.feature.login.R.string.feature_login_method_title),
+			style = MaterialTheme.typography.titleMedium,
+			fontWeight = FontWeight.Bold,
+			modifier = Modifier.padding(bottom = 8.dp)
+		)
+		Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+			LoginMethodCard(
+				icon = { Icon(Icons.Outlined.Lock, contentDescription = null, modifier = Modifier.size(32.dp)) },
+				title = stringResource(com.sapuseven.untis.feature.login.R.string.feature_login_method_password),
+				subtitle = stringResource(com.sapuseven.untis.feature.login.R.string.feature_login_method_password_desc),
+				container = MaterialTheme.colorScheme.secondaryContainer,
+				content = MaterialTheme.colorScheme.onSecondaryContainer,
+				enabled = enabled,
+				onClick = onPasswordClick,
+				modifier = Modifier.weight(1f)
+			)
+			LoginMethodCard(
+				icon = {
+					Icon(
+						painter = painterResource(id = com.sapuseven.untis.feature.login.R.drawable.feature_login_scan_code),
+						contentDescription = null,
+						modifier = Modifier.size(32.dp)
+					)
+				},
+				title = stringResource(com.sapuseven.untis.feature.login.R.string.feature_login_scan_code),
+				subtitle = stringResource(com.sapuseven.untis.feature.login.R.string.feature_login_method_qr_desc),
+				container = MaterialTheme.colorScheme.primaryContainer,
+				content = MaterialTheme.colorScheme.onPrimaryContainer,
+				enabled = enabled,
+				onClick = onQrClick,
+				modifier = Modifier.weight(1f)
+			)
+		}
+		Text(
+			text = stringResource(com.sapuseven.untis.feature.login.R.string.feature_login_method_qr_hint),
+			style = MaterialTheme.typography.bodySmall,
+			color = MaterialTheme.colorScheme.onSurfaceVariant,
+			modifier = Modifier.padding(top = 8.dp, start = 4.dp, end = 4.dp)
+		)
+	}
+}
+
+@Composable
+private fun LoginMethodCard(
+	icon: @Composable () -> Unit,
+	title: String,
+	subtitle: String,
+	container: Color,
+	content: Color,
+	enabled: Boolean,
+	onClick: () -> Unit,
+	modifier: Modifier = Modifier,
+) {
+	Card(
+		onClick = onClick,
+		enabled = enabled,
+		shape = RoundedCornerShape(24.dp),
+		colors = CardDefaults.cardColors(containerColor = container, contentColor = content),
+		modifier = modifier.heightIn(min = 140.dp)
+	) {
+		Column(Modifier.padding(16.dp)) {
+			icon()
+			Spacer(Modifier.height(12.dp))
+			Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+			Text(
+				subtitle,
+				style = MaterialTheme.typography.bodySmall,
+				modifier = Modifier.padding(top = 2.dp)
+			)
+		}
+	}
+}
+

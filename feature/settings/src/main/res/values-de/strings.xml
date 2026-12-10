@@ -590,4 +590,7 @@
     </string-array>
     <string name="feature_settings_mega_holiday_countdown">Ferien-Countdown</string>
     <string name="feature_settings_mega_holiday_countdown_desc">Zeigt neben der Kalenderwoche, wie lange es noch bis zu den nächsten Ferien ist</string>
+    <string name="feature_settings_mega_search">Einstellungen durchsuchen</string>
+    <string name="feature_settings_mega_search_clear">Suche löschen</string>
+    <string name="feature_settings_mega_search_empty">Keine Einstellung gefunden</string>
 </resources>

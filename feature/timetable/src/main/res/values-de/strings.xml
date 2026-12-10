@@ -469,4 +469,5 @@
         <item quantity="one">noch %1$d Tag</item>
         <item quantity="other">noch %1$d Tage</item>
     </plurals>
+    <string name="feature_timetable_mega_profile_active">AKTIV</string>
 </resources>

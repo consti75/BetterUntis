@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.feature.settings.search.searchTarget
 import android.Manifest
 import android.os.Build
 import androidx.compose.material3.Icon
@@ -81,6 +82,7 @@ fun SettingsCategoryNotifications(viewModel: SettingsViewModel) {
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_notifications_enable)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_notifications_enable),
 			summary = { Text(stringResource(R.string.feature_settings_preference_notifications_enable_desc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.notificationsEnable },
@@ -97,6 +99,7 @@ fun SettingsCategoryNotifications(viewModel: SettingsViewModel) {
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_notifications_multiple)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_notifications_multiple),
 			summary = { Text(stringResource(R.string.feature_settings_preference_notifications_multiple_desc)) },
 			enabledCondition = { it.notificationsEnable },
 			settingsDataSource = viewModel.userSettingsDataSource,
@@ -111,6 +114,7 @@ fun SettingsCategoryNotifications(viewModel: SettingsViewModel) {
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_notifications_first_lesson)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_notifications_first_lesson),
 			summary = { Text(stringResource(R.string.feature_settings_preference_notifications_first_lesson_desc)) },
 			enabledCondition = { it.notificationsEnable },
 			settingsDataSource = viewModel.userSettingsDataSource,
@@ -229,6 +233,7 @@ fun SettingsCategoryNotifications(viewModel: SettingsViewModel) {
 	}
 	Preference(
 		title = { Text(stringResource(R.string.feature_settings_preference_notifications_clear)) },
+		modifier = Modifier.searchTarget(R.string.feature_settings_preference_notifications_clear),
 		onClick = {
 			viewModel.clearNotifications()
 		},

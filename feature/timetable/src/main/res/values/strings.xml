@@ -490,4 +490,5 @@
         <item quantity="one">%1$d day left</item>
         <item quantity="other">%1$d days left</item>
     </plurals>
+    <string name="feature_timetable_mega_profile_active">IN USE</string>
 </resources>

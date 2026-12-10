@@ -615,4 +615,7 @@
     </string-array>
     <string name="feature_settings_mega_holiday_countdown">Holiday countdown</string>
     <string name="feature_settings_mega_holiday_countdown_desc">Shows next to the calendar week how long it is until the next holidays</string>
+    <string name="feature_settings_mega_search">Search settings</string>
+    <string name="feature_settings_mega_search_clear">Clear search</string>
+    <string name="feature_settings_mega_search_empty">No setting found</string>
 </resources>

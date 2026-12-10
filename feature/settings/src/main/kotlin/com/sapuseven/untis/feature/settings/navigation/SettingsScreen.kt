@@ -1,5 +1,22 @@
 package com.sapuseven.untis.feature.settings.navigation
 
+import com.sapuseven.untis.feature.settings.search.searchSettings
+import com.sapuseven.untis.feature.settings.search.SettingsSearchEntry
+import com.sapuseven.untis.feature.settings.search.SettingsHighlight
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ListItem
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -47,6 +64,10 @@ fun SettingsScreen(
 			)
 		}
 	) { innerPadding ->
+		var query by rememberSaveable { mutableStateOf("") }
+		val context = LocalContext.current
+		val results = remember(query) { searchSettings(query) { context.getString(it) } }
+
 		Column(
 			modifier = Modifier
 				.verticalScroll(rememberScrollState())
@@ -54,7 +75,33 @@ fun SettingsScreen(
 				.bottomInsets()
 				.fillMaxSize()
 		) {
-			Spacer(modifier = Modifier.height(16.dp))
+			// MEGA Untis: Einstellungen durchsuchen
+			OutlinedTextField(
+				value = query,
+				onValueChange = { query = it },
+				singleLine = true,
+				placeholder = { Text(stringResource(R.string.feature_settings_mega_search)) },
+				leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+				trailingIcon = {
+					if (query.isNotEmpty()) IconButton(onClick = { query = "" }) {
+						Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.feature_settings_mega_search_clear))
+					}
+				},
+				shape = RoundedCornerShape(28.dp),
+				modifier = Modifier
+					.fillMaxWidth()
+					.padding(horizontal = 16.dp, vertical = 8.dp)
+			)
+
+			if (query.isNotBlank()) {
+				SearchResults(results) { entry ->
+					SettingsHighlight.request(entry.title)
+					onNavigate(entry.route())
+				}
+				return@Column
+			}
+
+			Spacer(modifier = Modifier.height(8.dp))
 
 			SettingsCategory(
 				key = SettingsRoute.General,
@@ -125,3 +172,31 @@ fun SettingsScreen(
 		}
 	}
 }
+
+/** Treffer der Suche: Name der Einstellung und wo sie zu finden ist */
+@Composable
+private fun SearchResults(results: List<SettingsSearchEntry>, onClick: (SettingsSearchEntry) -> Unit) {
+	if (results.isEmpty()) {
+		Text(
+			stringResource(R.string.feature_settings_mega_search_empty),
+			style = MaterialTheme.typography.bodyLarge,
+			color = MaterialTheme.colorScheme.onSurfaceVariant,
+			modifier = Modifier.padding(24.dp)
+		)
+		return
+	}
+	results.forEach { entry ->
+		ListItem(
+			headlineContent = { Text(stringResource(entry.title)) },
+			supportingContent = {
+				Text(
+					listOfNotNull(stringResource(entry.category), entry.group?.let { stringResource(it) })
+						.joinToString(" › ")
+				)
+			},
+			leadingContent = { Icon(Icons.Outlined.Search, contentDescription = null) },
+			modifier = Modifier.clickable { onClick(entry) }
+		)
+	}
+}
+

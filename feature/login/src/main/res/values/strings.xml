@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="feature_login_scan_code">Scan QR code</string>
+	<string name="feature_login_method_title">How do you want to log in?</string>
+	<string name="feature_login_method_password">Username &amp; password</string>
+	<string name="feature_login_method_password_desc">Enter your WebUntis login below</string>
+	<string name="feature_login_method_qr_desc">Fastest way – no typing needed</string>
+	<string name="feature_login_method_qr_hint">You can find the QR code in WebUntis in your browser: Profile → Shares (Freigaben) → Access via Untis Mobile → Show.</string>
 </resources>

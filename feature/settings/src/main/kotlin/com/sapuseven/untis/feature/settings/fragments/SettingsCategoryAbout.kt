@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.feature.settings.search.searchTarget
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -71,6 +72,7 @@ fun SettingsCategoryAbout(navController: NavController) {
 		// Verstecktes Debug-Menü: 7× auf die App-Version tippen
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_preference_info_app_version)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_info_app_version),
 			summary = { Text(versionName) },
 			onClick = {
 				versionTaps++
@@ -99,6 +101,7 @@ fun SettingsCategoryAbout(navController: NavController) {
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_preference_info_github)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_info_github),
 			summary = {
 				Text(URL_GITHUB_REPOSITORY.removePrefix("https://github.com/"))
 			},
@@ -115,6 +118,7 @@ fun SettingsCategoryAbout(navController: NavController) {
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_preference_info_based_on)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_info_based_on),
 			summary = { Text(stringResource(R.string.feature_settings_preference_info_based_on_desc)) },
 			onClick = {
 				uriHandler.openUri(URL_GITHUB_UPSTREAM_REPOSITORY)
@@ -129,6 +133,7 @@ fun SettingsCategoryAbout(navController: NavController) {
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_preference_info_license)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_info_license),
 			summary = { Text(stringResource(R.string.feature_settings_preference_info_license_desc)) },
 			onClick = {
 				uriHandler.openUri("$URL_GITHUB_REPOSITORY/blob/master/LICENSE")
@@ -143,6 +148,7 @@ fun SettingsCategoryAbout(navController: NavController) {
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_preference_info_contributors)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_info_contributors),
 			summary = { Text(stringResource(R.string.feature_settings_preference_info_contributors_desc)) },
 			onClick = {
 				externalSourceDialog.value = true
@@ -208,6 +214,7 @@ fun SettingsCategoryAbout(navController: NavController) {
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_preference_info_libraries)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_info_libraries),
 			summary = { Text(stringResource(R.string.feature_settings_preference_info_libraries_desc)) },
 			onClick = { navController.navigate(SettingsRoute.About.Libraries) },
 			leadingContent = {

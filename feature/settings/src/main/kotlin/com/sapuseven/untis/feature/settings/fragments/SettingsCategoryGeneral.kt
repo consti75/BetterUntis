@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.feature.settings.search.searchTarget
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -142,6 +143,7 @@ fun SettingsCategoryGeneral(viewModel: SettingsViewModel) {
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_automute_enable)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_automute_enable),
 			summary = { Text(stringResource(R.string.feature_settings_preference_automute_enable_summary)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.automuteEnable },
@@ -163,6 +165,7 @@ fun SettingsCategoryGeneral(viewModel: SettingsViewModel) {
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_preference_automute_preferences)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_automute_preferences),
 			trailingContent = {
 				Icon(
 					painter = painterResource(R.drawable.settings_external),
@@ -183,6 +186,7 @@ fun SettingsCategoryGeneral(viewModel: SettingsViewModel) {
 	PreferenceGroup(stringResource(R.string.feature_settings_preference_category_reports)) {
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_preference_reports_info)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_reports_info),
 			summary = { Text(stringResource(R.string.feature_settings_preference_reports_info_desc)) },
 			leadingContent = { Icon(painterResource(R.drawable.feature_settings_info), null) }
 		)
@@ -190,6 +194,7 @@ fun SettingsCategoryGeneral(viewModel: SettingsViewModel) {
 		var showReportDialog by remember { mutableStateOf(false) }
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_report_now)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_report_now),
 			summary = { Text(stringResource(R.string.feature_settings_mega_report_now_desc)) },
 			leadingContent = { Icon(painterResource(R.drawable.feature_settings_general_reports_breadcrumbs), null) },
 			onClick = { showReportDialog = true }
@@ -198,6 +203,7 @@ fun SettingsCategoryGeneral(viewModel: SettingsViewModel) {
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_reports_enable)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_reports_enable),
 			summary = { Text(stringResource(R.string.feature_settings_mega_reports_enable_desc)) },
 			leadingContent = { Icon(painterResource(R.drawable.feature_settings_general_reports), null) },
 			settingsDataSource = viewModel.globalSettingsDataSource,
@@ -236,6 +242,7 @@ private fun AppLanguagePreference() {
 
 	Preference(
 		title = { Text(text = stringResource(id = R.string.feature_settings_preference_app_language)) },
+		modifier = Modifier.searchTarget(R.string.feature_settings_preference_app_language),
 		summary = { Text(currentName) },
 		leadingContent = { Icon(painterResource(R.drawable.feature_settings_general_language), null) },
 		onClick = { showDialog = true }

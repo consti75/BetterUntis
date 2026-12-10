@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import androidx.compose.ui.Modifier
+import com.sapuseven.untis.feature.settings.search.searchTarget
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
@@ -66,6 +68,7 @@ fun SettingsChangeWatch(viewModel: SettingsViewModel) {
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_changes_category)) {
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_changes_enable)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_changes_enable),
 			summary = { Text(stringResource(R.string.feature_settings_mega_changes_enable_desc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.changeWatchEnable && !it.changeWatchBatterySaver },
@@ -81,6 +84,7 @@ fun SettingsChangeWatch(viewModel: SettingsViewModel) {
 		// Gleicher Echtzeit-Modus, aber seltener geprüft – schont den Akku
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_changes_saver)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_changes_saver),
 			summary = { Text(stringResource(R.string.feature_settings_mega_changes_saver_desc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.changeWatchEnable && it.changeWatchBatterySaver },
@@ -95,6 +99,7 @@ fun SettingsChangeWatch(viewModel: SettingsViewModel) {
 
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_changes_status)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_changes_status),
 			summary = { Text(stringResource(R.string.feature_settings_mega_changes_status_desc)) },
 			enabledCondition = { it.changeWatchEnable },
 			settingsDataSource = viewModel.userSettingsDataSource,
@@ -110,6 +115,7 @@ fun SettingsChangeWatch(viewModel: SettingsViewModel) {
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_changes_battery)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_changes_battery),
 			summary = {
 				Text(
 					stringResource(
@@ -123,12 +129,14 @@ fun SettingsChangeWatch(viewModel: SettingsViewModel) {
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_changes_autostart)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_changes_autostart),
 			summary = { Text(stringResource(R.string.feature_settings_mega_changes_autostart_desc)) },
 			onClick = { openAutostartSettings(context) }
 		)
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_changes_check_now)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_changes_check_now),
 			summary = {
 				Text(
 					when {
@@ -156,6 +164,7 @@ fun SettingsChangeWatch(viewModel: SettingsViewModel) {
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_changes_test)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_changes_test),
 			summary = { Text(stringResource(R.string.feature_settings_mega_changes_test_desc)) },
 			onClick = {
 				if (permissionState?.status?.isGranted == false) {

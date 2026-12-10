@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.feature.settings.search.searchTarget
 import android.Manifest
 import android.os.Build
 import androidx.compose.foundation.clickable
@@ -66,6 +67,7 @@ fun SettingsHomeworkReminders(viewModel: SettingsViewModel) {
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_homework_category)) {
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_homework_enable)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_homework_enable),
 			summary = { Text(stringResource(R.string.feature_settings_mega_homework_enable_desc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.homeworkReminderEnable },
@@ -103,6 +105,7 @@ fun SettingsHomeworkReminders(viewModel: SettingsViewModel) {
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_homework_add)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_homework_add),
 			leadingContent = { Icon(Icons.Outlined.Add, contentDescription = null) },
 			enabledCondition = { enabled },
 			onClick = { addDialog = true }
@@ -110,6 +113,7 @@ fun SettingsHomeworkReminders(viewModel: SettingsViewModel) {
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_homework_test)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_homework_test),
 			summary = { Text(stringResource(R.string.feature_settings_mega_homework_test_desc)) },
 			onClick = {
 				if (permissionState?.status?.isGranted == false) permissionState.launchPermissionRequest()

@@ -217,12 +217,12 @@ data class ColorPreset(
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun ColorPresetRow(settings: UserSettings?, onApply: (ColorPreset) -> Unit) {
+internal fun ColorPresetRow(settings: UserSettings?, modifier: Modifier = Modifier, onApply: (ColorPreset) -> Unit) {
 	val haptics = LocalHapticFeedback.current
 	val uniformActive = settings?.timetableRegularColorMode == RegularColorMode.COLOR_MODE_CUSTOM
 	var uniformTab by rememberSaveable(settings != null) { mutableStateOf(uniformActive) }
 
-	Column(Modifier.padding(vertical = 8.dp)) {
+	Column(modifier.padding(vertical = 8.dp)) {
 		Text(
 			stringResource(R.string.feature_settings_mega_presets),
 			style = MaterialTheme.typography.titleSmall,

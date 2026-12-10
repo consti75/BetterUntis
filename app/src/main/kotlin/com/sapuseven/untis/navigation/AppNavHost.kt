@@ -113,24 +113,22 @@ fun AppNavHost(
 	megaDesign: MegaDesign = MegaDesign(),
 ) {
 	val currentPeriodTransition by rememberUpdatedState(periodTransition)
-	val currentMegaDesign by rememberUpdatedState(megaDesign)
 
 	// Wechsel zwischen zwei Knöpfen der schwebenden Leiste: nur kurz überblenden
 	val isTabSwitch: AnimatedContentTransitionScope<NavBackStackEntry>.() -> Boolean = remember {
 		{
-			currentMegaDesign.enabled &&
-					initialState.destination.megaTab() != null &&
+			initialState.destination.megaTab() != null &&
 					targetState.destination.megaTab() != null
 		}
 	}
 
 	val megaBarState = remember { MegaBarState() }
 	val hazeState = rememberHazeState()
-	val blur = megaDesign.enabled && megaDesign.glassBlur
+	val blur = megaDesign.glassBlur
 
 	// Neues Design: Seite der Leiste, die gerade über dem Stundenplan liegt (null = Stundenplan selbst)
 	val overlayTabState = rememberSaveable { mutableStateOf<MegaTab?>(null) }
-	val overlayTab = overlayTabState.value.takeIf { megaDesign.enabled }
+	val overlayTab = overlayTabState.value
 	LaunchedEffect(overlayTab) { megaBarState.pageOverlay = overlayTab != null }
 
 	Box(modifier.fillMaxSize()) {
@@ -199,7 +197,7 @@ fun AppNavHost(
 						periodTransition = { currentPeriodTransition },
 						isTabSwitch = isTabSwitch,
 						tabOverlay = {
-							if (currentMegaDesign.enabled) MegaTabOverlay(
+							MegaTabOverlay(
 								tab = overlayTabState.value,
 								onClose = { overlayTabState.value = null },
 								more = {
@@ -246,7 +244,7 @@ fun AppNavHost(
 			}
 		}
 
-		if (megaDesign.enabled) {
+		run {
 			val backStackEntry by navController.currentBackStackEntryAsState()
 			val destination = backStackEntry?.destination
 			val currentTab = when {
@@ -263,6 +261,7 @@ fun AppNavHost(
 			) {
 				CompositionLocalProvider(LocalGlassHaze provides if (blur) hazeState else null) {
 					MegaBottomBar(
+						showLabels = megaDesign.barLabels,
 						currentTab = currentTab,
 						onTabClick = { tab ->
 							navController.selectMegaTab(tab, backStackEntry, overlayTabState)
@@ -277,6 +276,7 @@ fun AppNavHost(
 @Composable
 private fun MegaBottomBar(
 	currentTab: MegaTab?,
+	showLabels: Boolean,
 	onTabClick: (MegaTab) -> Unit,
 ) {
 	val homework = FeatureRoute.homeworkRoute()
@@ -315,7 +315,8 @@ private fun MegaBottomBar(
 				selected = currentTab == MegaTab.MORE,
 				onClick = { onTabClick(MegaTab.MORE) }
 			),
-		)
+		),
+		showLabels = showLabels
 	)
 }
 

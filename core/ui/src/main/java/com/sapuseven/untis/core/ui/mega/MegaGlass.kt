@@ -81,16 +81,15 @@ import kotlin.math.roundToInt
  * darunter verschwimmt der Inhalt, die Auswahl gleitet von Knopf zu Knopf.
  */
 
-/** Ob das neue Design an ist, und wie viel Platz unten für die schwebende Leiste frei bleiben muss. */
+/** Einstellungen des Designs, und wie viel Platz unten für die schwebende Leiste frei bleiben muss. */
 @Immutable
 data class MegaDesign(
-	val enabled: Boolean = false,
 	val glassBlur: Boolean = true,
 	/** Beschriftung unter den Symbolen der Leiste (aus = größere Symbole) */
 	val barLabels: Boolean = true,
 ) {
 	/** Platz über der Navigationsleiste des Systems, den die schwebende Leiste belegt. */
-	val bottomBarSpace get() = if (enabled) MegaGlassDefaults.BarHeight + MegaGlassDefaults.BarBottomMargin + 8.dp else 0.dp
+	val bottomBarSpace get() = MegaGlassDefaults.BarHeight + MegaGlassDefaults.BarBottomMargin + 8.dp
 }
 
 val LocalMegaDesign = staticCompositionLocalOf { MegaDesign() }

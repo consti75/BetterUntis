@@ -79,8 +79,6 @@ import com.sapuseven.untis.core.ui.common.UserSelectorAction
 import com.sapuseven.untis.core.ui.functional.None
 import com.sapuseven.untis.core.ui.functional.bottomInsets
 import com.sapuseven.untis.core.ui.functional.insetsPaddingValues
-import com.sapuseven.untis.feature.timetable.drawer.NavItemNavigation
-import com.sapuseven.untis.feature.timetable.drawer.TimetableDrawer
 import com.sapuseven.untis.feature.timetable.weekview.WeekView
 import com.sapuseven.untis.feature.timetable.weekview.LessonHighlightMode
 import com.sapuseven.untis.feature.timetable.weekview.WeekViewStyle
@@ -104,7 +102,6 @@ internal fun TimetableScreen(
 ) {
 	val scope = rememberCoroutineScope()
 	val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-	val drawerState = rememberDrawerState(DrawerValue.Closed)
 	val megaDesign = LocalMegaDesign.current
 	var todayRequest by remember { mutableIntStateOf(0) }
 
@@ -116,28 +113,9 @@ internal fun TimetableScreen(
 	DisposableEffect(Unit) { onDispose { megaBarState.overlayOpen = false } }
 
 	Box(Modifier.fillMaxSize()) {
-	TimetableDrawer(
-		drawerState = drawerState,
-		displayedElement = uiState.currentElement,
-		personalTimetableSelected = uiState.currentElementIsPersonal,
-		enabled = !megaDesign.enabled,
-		navRoutes = FeatureRoute.featureRoutes()
-			.map {
-				NavItemNavigation(
-					painterResource(it.icon),
-					stringResource(it.label),
-					it.route,
-					it.group
-				)
-			},
-		onNavigate = onNavigate,
-		onElementPicked = {
-			onElementClick(it?.id, it?.type)
-		}
-	) {
 		Scaffold(
 			topBar = {
-				if (megaDesign.enabled) {
+				run {
 					val zone = TimeZone.currentSystemDefault()
 					val nowLocal = uiState.currentTime.toLocalDateTime(zone)
 					// Kästchen „Jetzt“/„Nächste“ (im Testmodus mit der simulierten Uhrzeit)
@@ -155,7 +133,7 @@ internal fun TimetableScreen(
 						if (uiState.holidayCountdown) nextHolidays(uiState.holidays, nowLocal.date) else null
 					}
 					MegaTimetableTopBar(
-						holidayText = holiday?.let { holidayCountdownText(it, nowLocal.date) },
+						holidayText = holiday?.let { holidayCountdownText(it, nowLocal.date, uiState.holidays) },
 						glance = glance?.let { (g, glanceNow) ->
 							{
 								MegaLessonGlance(
@@ -201,42 +179,7 @@ internal fun TimetableScreen(
 							}
 						)
 					}
-				} else CenterAlignedTopAppBar(
-					colors = TopAppBarDefaults.topAppBarColors()
-						.copy(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-					title = {
-						Text(uiState.title)
-					},
-					navigationIcon = {
-						IconButton(onClick = {
-							scope.launch { drawerState.open() }
-						}) {
-							Icon(
-								imageVector = Icons.Outlined.Menu,
-								contentDescription = "TODO"// stringResource(id = R.string.main_drawer_open)
-							)
-						}
-					},
-					actions = {
-						/*if (uiState.isDebug)
-							DebugDisclaimerAction(
-								viewModel.debugInfoRepository.getColorSchemeDebugInfo(MaterialTheme.colorScheme.toString())
-							)*/
-
-						UserSelectorAction(
-							users = uiState.userList,
-							currentSelection = uiState.user,
-							showProfileActions = true,
-							onSelectionChange = {
-								viewModel.switchUser(it)
-							},
-							onActionEdit = {
-								viewModel.editUsers()
-								onUserListClick()
-							}
-						)
-					}
-				)
+				}
 			},
 			contentWindowInsets = WindowInsets.None
 		) { innerPadding ->
@@ -252,7 +195,7 @@ internal fun TimetableScreen(
 				val insets = insetsPaddingValues()
 				// Platz unten: im neuen Design für die schwebende Leiste, sonst für „Zuletzt aktualisiert“
 				val navBarHeight = remember(megaDesign) {
-					insets.calculateBottomPadding() + if (megaDesign.enabled) megaDesign.bottomBarSpace + 8.dp else 48.dp
+					insets.calculateBottomPadding() + megaDesign.bottomBarSpace + 8.dp
 				}
 
 				/*FeedbackDialog(
@@ -280,7 +223,7 @@ internal fun TimetableScreen(
 				WeekViewStyle(uiState.eventStyle) {
 				// Schild „JETZT“ in der Stunde nur ohne Kästchen oben
 				CompositionLocalProvider(
-					LocalHighlightBadges provides (!megaDesign.enabled || uiState.highlightStyle == 2)
+					LocalHighlightBadges provides (uiState.highlightStyle == 2)
 				) {
 					WeekView(
 						events = uiState.pagerState.events,
@@ -302,14 +245,14 @@ internal fun TimetableScreen(
 						highlightMode = when {
 							!uiState.highlightCurrent -> LessonHighlightMode.OFF
 							// „nur Kästchen oben“: im Plan nichts markieren
-							megaDesign.enabled && uiState.highlightStyle == 1 -> LessonHighlightMode.OFF
+							uiState.highlightStyle == 1 -> LessonHighlightMode.OFF
 							uiState.highlightDemo -> LessonHighlightMode.DEMO
 							else -> LessonHighlightMode.ON
 						},
 						startTime = uiState.hourList.firstOrNull()?.startTime ?: LocalTime.fromSecondOfDay(0),
 						endTime = uiState.hourList.lastOrNull()?.endTime ?: LocalTime.fromSecondOfDay(0),
 						endTimeOffset = navBarHeight,
-						modernStyle = megaDesign.enabled,
+						modernStyle = true,
 						scrollToTodayRequest = todayRequest,
 						initialScale = uiState.zoomLevel,
 						enableZoomGesture = uiState.zoomEnabled,
@@ -365,19 +308,6 @@ internal fun TimetableScreen(
 								}
 							}
 						} else {*/
-						// Last refresh text (im neuen Design steht das oben in der Kopfzeile)
-						if (!megaDesign.enabled) Text(
-							text = stringResource(
-								id = R.string.feature_timetable_last_refreshed,
-								formatTimeDiff(uiState.pagerState.lastRefresh[uiState.currentPage]?.let {
-									uiState.currentTime.epochSeconds - it.epochSeconds
-								})
-							),
-							modifier = Modifier
-								.align(Alignment.BottomStart)
-								.padding(start = startPadding + 8.dp, bottom = 8.dp)
-								.bottomInsets()
-						)
 						//}
 					}
 				}
@@ -385,9 +315,8 @@ internal fun TimetableScreen(
 			}
 			//}
 		}
-	}
 
-	// Neues Design: Hausaufgaben, Prüfungen, Fehlzeiten und „Mehr“ liegen als Ebene über dem Plan,
+	// Hausaufgaben, Prüfungen, Fehlzeiten und „Mehr“ liegen als Ebene über dem Plan,
 	// damit der Plan beim Zurückwechseln nicht neu aufgebaut werden muss
 	tabOverlay()
 

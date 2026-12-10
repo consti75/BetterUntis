@@ -491,4 +491,14 @@
         <item quantity="other">%1$d days left</item>
     </plurals>
     <string name="feature_timetable_mega_profile_active">IN USE</string>
+    <string name="feature_timetable_mega_holiday_back_tomorrow">%1$s – school again tomorrow</string>
+    <string name="feature_timetable_mega_holiday_last_day">%1$s – last school day today</string>
+    <plurals name="feature_timetable_mega_holiday_back">
+        <item quantity="one">%1$s – school again in %2$d day</item>
+        <item quantity="other">%1$s – school again in %2$d days</item>
+    </plurals>
+    <plurals name="feature_timetable_mega_holiday_school_days">
+        <item quantity="one">%1$s in %2$d school day</item>
+        <item quantity="other">%1$s in %2$d school days</item>
+    </plurals>
 </resources>

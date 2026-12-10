@@ -470,4 +470,14 @@
         <item quantity="other">noch %1$d Tage</item>
     </plurals>
     <string name="feature_timetable_mega_profile_active">AKTIV</string>
+    <string name="feature_timetable_mega_holiday_back_tomorrow">%1$s – morgen ist wieder Schule</string>
+    <string name="feature_timetable_mega_holiday_last_day">%1$s – heute letzter Schultag</string>
+    <plurals name="feature_timetable_mega_holiday_back">
+        <item quantity="one">%1$s – in %2$d Tag ist wieder Schule</item>
+        <item quantity="other">%1$s – in %2$d Tagen ist wieder Schule</item>
+    </plurals>
+    <plurals name="feature_timetable_mega_holiday_school_days">
+        <item quantity="one">%1$s in %2$d Schultag</item>
+        <item quantity="other">%1$s in %2$d Schultagen</item>
+    </plurals>
 </resources>

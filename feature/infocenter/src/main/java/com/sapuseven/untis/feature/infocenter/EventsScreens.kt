@@ -147,16 +147,12 @@ fun ExamsScreen(
 @Composable
 private fun PageSwitcher(page: Int, onChange: (Int) -> Unit) {
 	val labels = listOf(R.string.feature_infocenter_mega_tab_exams, R.string.feature_infocenter_mega_tab_grades)
-	val mega = LocalMegaDesign.current.enabled
 	Row(
 		modifier = Modifier
 			.padding(horizontal = 16.dp, vertical = 4.dp)
 			.fillMaxWidth()
 			.height(48.dp)
-			.then(
-				if (mega) Modifier.glassCard(CircleShape)
-				else Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape)
-			)
+			.glassCard(CircleShape)
 			.padding(4.dp)
 	) {
 		labels.forEachIndexed { index, label ->
@@ -190,12 +186,6 @@ private fun PageSwitcher(page: Int, onChange: (Int) -> Unit) {
 /** Runder Plus-Knopf, im neuen Design aus Glas */
 @Composable
 private fun AddButton(contentDescription: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-	if (!LocalMegaDesign.current.enabled) {
-		FloatingActionButton(onClick = onClick, modifier = modifier) {
-			Icon(Icons.Outlined.Add, contentDescription = contentDescription)
-		}
-		return
-	}
 	val interaction = remember { MutableInteractionSource() }
 	Box(
 		contentAlignment = Alignment.Center,
@@ -241,15 +231,6 @@ private fun EventsScaffold(title: String, onBackClick: () -> Unit, content: @Com
 		topBar = {
 			CenterAlignedTopAppBar(
 				title = { Text(title) },
-				navigationIcon = {
-					// Im neuen Design wird über die Leiste unten gewechselt, kein Zurück-Pfeil nötig
-					if (!com.sapuseven.untis.core.ui.mega.LocalMegaDesign.current.enabled) IconButton(onClick = onBackClick) {
-						Icon(
-							imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-							contentDescription = stringResource(id = com.sapuseven.untis.core.ui.R.string.all_back)
-						)
-					}
-				}
 			)
 		}
 	) { padding ->

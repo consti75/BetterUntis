@@ -139,7 +139,6 @@ class MainActivity : ComponentActivity() {
 							?: com.sapuseven.untis.core.datastore.model.PeriodTransition.TRANSITION_SHEET,
 						megaDesign = (uiState as? MainActivityUiState.Success)?.userSettings.let { settings ->
 							com.sapuseven.untis.core.ui.mega.MegaDesign(
-								enabled = settings?.megaNewDesign == true,
 								glassBlur = settings?.megaGlassBlur != false,
 								barLabels = settings?.megaBarLabels != false,
 							)

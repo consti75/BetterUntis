@@ -210,7 +210,7 @@ class HomeworkReminderEngine @Inject constructor(
 	}
 
 	private fun ownExamTitle(type: GradeType) = when (type) {
-		GradeType.WRITTEN -> "Klassenarbeit / Schulaufgabe"
+		GradeType.WRITTEN -> "Klassenarbeit / Test"
 		GradeType.SHORT_TEST -> "Kurztest / Ex"
 		GradeType.VOCAB -> "Vokabeltest"
 		GradeType.PRESENTATION -> "Referat"

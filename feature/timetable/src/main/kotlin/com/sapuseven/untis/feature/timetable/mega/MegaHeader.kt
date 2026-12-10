@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.timetable.mega
 
+import kotlinx.datetime.plus
+import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.DayOfWeek
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -291,30 +294,48 @@ fun nextHolidays(holidays: List<WeekViewHoliday>, today: LocalDate): WeekViewHol
 	return upcoming.firstOrNull { isVacation(it) } ?: upcoming.firstOrNull()
 }
 
-/** „Weihnachtsferien in 2 Wochen und 1 Tag“, „Weihnachtsferien ab morgen“ oder „Weihnachtsferien – noch 5 Tage“ */
+/** Montag bis Freitag und kein freier Tag (Ferien, Feiertag) */
+private fun isSchoolDay(day: LocalDate, freeDays: List<ClosedRange<LocalDate>>) =
+	day.dayOfWeek != DayOfWeek.SATURDAY && day.dayOfWeek != DayOfWeek.SUNDAY && freeDays.none { day in it }
+
+/** Schultage ab heute (heute mitgezählt) bis vor [start] */
+fun schoolDaysUntil(today: LocalDate, start: LocalDate, freeDays: List<ClosedRange<LocalDate>>): Int {
+	var count = 0
+	var day = today
+	while (day < start) {
+		if (isSchoolDay(day, freeDays)) count++
+		day = day.plus(1, DateTimeUnit.DAY)
+	}
+	return count
+}
+
+/** Erster Schultag nach [end] (höchstens ein halbes Jahr weit gesucht) */
+fun nextSchoolDay(end: LocalDate, freeDays: List<ClosedRange<LocalDate>>): LocalDate {
+	var day = end.plus(1, DateTimeUnit.DAY)
+	repeat(183) {
+		if (isSchoolDay(day, freeDays)) return day
+		day = day.plus(1, DateTimeUnit.DAY)
+	}
+	return day
+}
+
+/**
+ * Vor den Ferien: „Weihnachtsferien in 12 Schultagen“ (heute mitgezählt, ohne Wochenenden und Feiertage).
+ * In den Ferien: „Weihnachtsferien – in 5 Tagen ist wieder Schule“.
+ */
 @Composable
-fun holidayCountdownText(holiday: WeekViewHoliday, today: LocalDate): String {
+fun holidayCountdownText(holiday: WeekViewHoliday, today: LocalDate, allHolidays: List<WeekViewHoliday> = listOf(holiday)): String {
 	val name = holiday.title.toString().trim()
+	val freeDays = allHolidays.map { it.start..it.end }
 	if (holiday.start <= today) {
-		// Ferien laufen schon: wie lange noch (inklusive heute)
-		val left = today.daysUntil(holiday.end) + 1
-		return stringResource(
-			R.string.feature_timetable_mega_holiday_running, name,
-			pluralStringResource(R.plurals.feature_timetable_mega_days_left, left, left)
-		)
+		val back = today.daysUntil(nextSchoolDay(holiday.end, freeDays))
+		return if (back <= 1) stringResource(R.string.feature_timetable_mega_holiday_back_tomorrow, name)
+		else pluralStringResource(R.plurals.feature_timetable_mega_holiday_back, back, name, back)
 	}
-	val days = today.daysUntil(holiday.start)
-	if (days == 1) return stringResource(R.string.feature_timetable_mega_holiday_tomorrow, name)
-	val weeks = days / 7
-	val rest = days % 7
-	val span = when {
-		weeks == 0 -> pluralStringResource(R.plurals.feature_timetable_mega_in_days, rest, rest)
-		rest == 0 -> pluralStringResource(R.plurals.feature_timetable_mega_in_weeks, weeks, weeks)
-		else -> stringResource(
-			R.string.feature_timetable_mega_and,
-			pluralStringResource(R.plurals.feature_timetable_mega_in_weeks, weeks, weeks),
-			pluralStringResource(R.plurals.feature_timetable_mega_in_days, rest, rest)
-		)
+	val schoolDays = schoolDaysUntil(today, holiday.start, freeDays)
+	return when {
+		schoolDays == 0 -> stringResource(R.string.feature_timetable_mega_holiday_tomorrow, name)
+		schoolDays == 1 && isSchoolDay(today, freeDays) -> stringResource(R.string.feature_timetable_mega_holiday_last_day, name)
+		else -> pluralStringResource(R.plurals.feature_timetable_mega_holiday_school_days, schoolDays, name, schoolDays)
 	}
-	return stringResource(R.string.feature_timetable_mega_holiday_in, name, span)
 }

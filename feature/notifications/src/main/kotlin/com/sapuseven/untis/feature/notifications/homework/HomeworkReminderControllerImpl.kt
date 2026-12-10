@@ -43,7 +43,7 @@ class HomeworkReminderControllerImpl @Inject constructor(
 			HomeworkReminderEngine.Entry(
 				userId = 0, id = 0, subjectShort = "M", subjectLong = "Mathematik",
 				text = "Bruchrechnung (Test-Benachrichtigung)", due = inThreeDays.toString(), completed = false,
-				kind = HomeworkReminderEngine.KIND_EXAM, title = "Schulaufgabe"
+				kind = HomeworkReminderEngine.KIND_EXAM, title = "Klassenarbeit / Test"
 			),
 			daysLeft = 3
 		)

@@ -80,19 +80,9 @@ fun SettingsCategoryStyling(
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_new_design)) {
 		SwitchPreference(
-			title = { Text(stringResource(R.string.feature_settings_mega_new_design)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_mega_new_design),
-			summary = { Text(stringResource(R.string.feature_settings_mega_new_design_desc)) },
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.megaNewDesign },
-			onValueChange = { megaNewDesign = it }
-		)
-
-		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_glass_blur)) },
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_blur),
 			summary = { Text(stringResource(R.string.feature_settings_mega_glass_blur_desc)) },
-			enabledCondition = { it.megaNewDesign },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.megaGlassBlur },
 			onValueChange = { megaGlassBlur = it }
@@ -102,7 +92,6 @@ fun SettingsCategoryStyling(
 			title = { Text(stringResource(R.string.feature_settings_mega_bar_labels)) },
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_bar_labels),
 			summary = { Text(stringResource(R.string.feature_settings_mega_bar_labels_desc)) },
-			enabledCondition = { it.megaNewDesign },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.megaBarLabels },
 			onValueChange = { megaBarLabels = it }
@@ -112,7 +101,6 @@ fun SettingsCategoryStyling(
 			title = { Text(stringResource(R.string.feature_settings_mega_holiday_countdown)) },
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_holiday_countdown),
 			summary = { Text(stringResource(R.string.feature_settings_mega_holiday_countdown_desc)) },
-			enabledCondition = { it.megaNewDesign },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.megaHolidayCountdown },
 			onValueChange = { megaHolidayCountdown = it }

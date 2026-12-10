@@ -151,14 +151,24 @@ class TimetableViewModel @AssistedInject constructor(
 		Triple(look, due, personal)
 	}
 
+	private val decoratedPages = java.util.concurrent.ConcurrentHashMap<Int, Pair<List<PageEvent>, List<PageEvent>>>()
+	private var lastDecoration: Any? = null
+
 	private val pagerState = pageManager
 		.filterNotNull()
 		.flatMapLatest { it.pagerState }
 		.onStart { emit(TimetablePageManager.PagerState()) }
-		.combine(eventDecoration) { state, (look, due, personal) ->
+		.combine(eventDecoration) { state, decoration ->
+			val (look, due, personal) = decoration
 			val (colors, hideCancelled, longNames) = look
-			state.copy(events = state.events.mapValues { (_, events) ->
-				events
+			// MEGA Untis: unveränderte Wochen nicht neu aufbereiten – sonst muss jede sichtbare Woche
+			// komplett neu gezeichnet werden, sobald irgendeine andere Woche nachgeladen wurde (Ruckeln)
+			if (decoration != lastDecoration) {
+				decoratedPages.clear()
+				lastDecoration = decoration
+			}
+			state.copy(events = state.events.mapValues { (page, events) ->
+				decoratedPages[page]?.takeIf { it.first == events }?.second ?: events
 					.filter { !(hideCancelled && it.data?.isCancelled() == true) }
 					.map { event ->
 						event.data?.let { period ->
@@ -175,6 +185,7 @@ class TimetableViewModel @AssistedInject constructor(
 							)
 						} ?: event
 					}
+					.also { decoratedPages[page] = events to it }
 			})
 		}
 
@@ -630,3 +641,5 @@ fun showElement(element: ElementEntity?) {
 			}
 		}
 }*/
+
+private typealias PageEvent = com.sapuseven.untis.feature.timetable.weekview.WeekViewEvent<com.sapuseven.untis.core.model.timetable.Period>

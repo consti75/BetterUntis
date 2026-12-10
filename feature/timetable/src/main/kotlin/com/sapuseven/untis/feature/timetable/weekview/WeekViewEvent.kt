@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
@@ -215,6 +216,12 @@ fun <T> WeekViewEvent(
 			.fillMaxSize()
 			.padding(outerPadding)
 			.then(modifier)
+	) {
+	Box(
+		modifier = Modifier
+			.matchParentSize()
+			// eigene Zeichen-Ebene je Stunde: Bild und Ferien-Bilder werden nur einmal gezeichnet
+			.graphicsLayer()
 			.clip(RoundedCornerShape(eventStyle.cornerRadius.dp))
 			.drawBehind {
 				if (!isFullDayEvent) {
@@ -245,22 +252,6 @@ fun <T> WeekViewEvent(
 					drawHolidayArt(theme, event.start.date.toEpochDays().toLong(), textTop, textTop + textSize.size.width, isDark)
 				}
 				drawContent()
-				highlight?.let { h ->
-					val strokeWidth = (if (h == LessonHighlight.NOW) 3.dp else 2.dp).toPx()
-					val radius = (eventStyle.cornerRadius.dp.toPx() - strokeWidth / 2).coerceAtLeast(0f)
-					drawRoundRect(
-						color = accent.copy(alpha = if (h == LessonHighlight.NOW) pulse?.value ?: 1f else 0.85f),
-						topLeft = Offset(strokeWidth / 2, strokeWidth / 2),
-						size = Size(size.width - strokeWidth, size.height - strokeWidth),
-						cornerRadius = CornerRadius(radius, radius),
-						style = Stroke(
-							width = strokeWidth,
-							pathEffect = if (h == LessonHighlight.NEXT)
-								PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))
-							else null
-						)
-					)
-				}
 				if (isFullDayEvent) {
 					val textSize = textMeasurer.measure(event.title.asAnnotatedString(), holidayTextStyle)
 
@@ -346,6 +337,35 @@ fun <T> WeekViewEvent(
 			}
 			if (event.hasHomework) HomeworkBadge(Modifier.align(Alignment.TopEnd))
 		}
+	}
+
+	// Umrandung als eigene Ebene: das Pulsieren ändert nur die Deckkraft dieser Ebene,
+	// statt die ganze Woche jedes Bild neu zeichnen zu lassen
+	highlight?.let { h ->
+		Box(
+			Modifier
+				.matchParentSize()
+				.graphicsLayer {
+					alpha = if (h == LessonHighlight.NOW) pulse?.value ?: 1f else 0.85f
+				}
+				.drawBehind {
+					val strokeWidth = (if (h == LessonHighlight.NOW) 3.dp else 2.dp).toPx()
+					val radius = (eventStyle.cornerRadius.dp.toPx() - strokeWidth / 2).coerceAtLeast(0f)
+					drawRoundRect(
+						color = accent,
+						topLeft = Offset(strokeWidth / 2, strokeWidth / 2),
+						size = Size(size.width - strokeWidth, size.height - strokeWidth),
+						cornerRadius = CornerRadius(radius, radius),
+						style = Stroke(
+							width = strokeWidth,
+							pathEffect = if (h == LessonHighlight.NEXT)
+								PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))
+							else null
+						)
+					)
+				}
+		)
+	}
 	}
 }
 

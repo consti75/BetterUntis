@@ -1,0 +1,413 @@
+package com.sapuseven.untis.feature.timetable.more
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsBottomHeight
+import androidx.compose.foundation.layout.windowInsetsTopHeight
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.ripple
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sapuseven.untis.core.domain.navigation.FeatureRouteGroup
+import com.sapuseven.untis.core.domain.navigation.FeatureRouteItem
+import com.sapuseven.untis.core.model.timetable.ElementType
+import com.sapuseven.untis.core.ui.animation.fullscreenDialogAnimationEnter
+import com.sapuseven.untis.core.ui.animation.fullscreenDialogAnimationExit
+import com.sapuseven.untis.core.ui.dialogs.ElementPickerDialogFullscreen
+import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
+import com.sapuseven.untis.core.ui.mega.MegaGlassDefaults
+import com.sapuseven.untis.core.ui.mega.glassCard
+import com.sapuseven.untis.core.ui.mega.pressScale
+import com.sapuseven.untis.feature.timetable.R
+import com.sapuseven.untis.feature.timetable.drawer.TimetableDrawerViewModel
+import com.sapuseven.untis.core.ui.R as CoreUiR
+
+/**
+ * „Mehr“-Seite im neuen Design (MEGA Untis): alles, was sonst in der Seitenleiste steht und nicht
+ * in der schwebenden Leiste unten Platz hat – Profil, Favoriten, Stundenpläne der Schule,
+ * Freie Räume, Nachrichten und Einstellungen.
+ */
+@Composable
+internal fun MoreScreen(
+	viewModel: TimetableDrawerViewModel = hiltViewModel(),
+	routes: List<FeatureRouteItem>,
+	onNavigate: (Any) -> Unit,
+	onElementClick: (id: Long?, type: ElementType?) -> Unit,
+	onUserListClick: () -> Unit,
+) {
+	val user by viewModel.activeUser.collectAsStateWithLifecycle()
+	val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
+	val elements by viewModel.elements.collectAsStateWithLifecycle()
+
+	var elementPicker by remember { mutableStateOf<ElementType?>(null) }
+	var bookmarkPicker by remember { mutableStateOf(false) }
+
+	val schoolRoutes = routes.filter { it.group == FeatureRouteGroup.SCHOOL }
+	val otherRoutes = routes.filter { it.group != FeatureRouteGroup.SCHOOL }
+
+	Box(
+		Modifier
+			.fillMaxSize()
+			.background(MaterialTheme.colorScheme.background)
+	) {
+		Column(
+			modifier = Modifier
+				.fillMaxSize()
+				.verticalScroll(rememberScrollState())
+				.padding(horizontal = 16.dp)
+		) {
+			Spacer(Modifier.windowInsetsTopHeight(WindowInsets.statusBars))
+			Text(
+				text = stringResource(R.string.feature_timetable_mega_more_title),
+				style = MaterialTheme.typography.headlineMedium,
+				fontWeight = FontWeight.Bold,
+				modifier = Modifier.padding(start = 4.dp, top = 20.dp, bottom = 16.dp)
+			)
+
+			// Profil
+			user?.let { u ->
+				ProfileCard(
+					name = u.displayName.ifBlank { u.name },
+					school = u.school.displayName,
+					onClick = onUserListClick
+				)
+			}
+
+			// Stundenpläne: eigener + Favoriten
+			SectionLabel(stringResource(R.string.feature_timetable_mega_more_timetables))
+			GlassGroup {
+				MoreRow(
+					icon = painterResource(CoreUiR.drawable.core_ui_personal),
+					label = stringResource(R.string.feature_timetable_personal_timetable),
+					onClick = { onElementClick(null, null) }
+				)
+				bookmarks.forEach { bookmark ->
+					GroupDivider()
+					MoreRow(
+						icon = painterResource(elementIcon(bookmark.type)),
+						label = viewModel.getBookmarkDisplayName(bookmark),
+						onClick = { onElementClick(bookmark.id, bookmark.type) },
+						trailing = {
+							IconButton(onClick = { viewModel.showBookmarkDeleteDialog(bookmark) }) {
+								Icon(
+									painter = painterResource(R.drawable.feature_timetable_bookmark_remove),
+									contentDescription = stringResource(R.string.feature_timetable_mega_more_remove_bookmark),
+									tint = MaterialTheme.colorScheme.onSurfaceVariant
+								)
+							}
+						}
+					)
+				}
+				GroupDivider()
+				MoreRow(
+					icon = painterResource(R.drawable.feature_timetable_add),
+					label = stringResource(R.string.feature_timetable_add_bookmark),
+					onClick = { bookmarkPicker = true },
+					showChevron = false
+				)
+			}
+
+			// Schule: Klassen, Lehrer, Räume, Freie Räume als Kacheln
+			SectionLabel(stringResource(R.string.feature_timetable_mega_more_school))
+			val tiles = buildList<Tile> {
+				add(Tile(painterResource(CoreUiR.drawable.core_ui_classes), stringResource(R.string.feature_timetable_classes)) { elementPicker = ElementType.CLASS })
+				add(Tile(painterResource(CoreUiR.drawable.core_ui_teachers), stringResource(R.string.feature_timetable_teachers)) { elementPicker = ElementType.TEACHER })
+				add(Tile(painterResource(CoreUiR.drawable.core_ui_rooms), stringResource(R.string.feature_timetable_rooms)) { elementPicker = ElementType.ROOM })
+				schoolRoutes.forEach { route ->
+					add(Tile(painterResource(route.icon), stringResource(route.label)) { onNavigate(route.route) })
+				}
+			}
+			tiles.chunked(2).forEach { row ->
+				Row(
+					horizontalArrangement = Arrangement.spacedBy(12.dp),
+					modifier = Modifier
+						.fillMaxWidth()
+						.padding(bottom = 12.dp)
+				) {
+					row.forEach { tile -> GlassTile(tile, Modifier.weight(1f)) }
+					if (row.size == 1) Spacer(Modifier.weight(1f))
+				}
+			}
+
+			// Weitere: Nachrichten, Einstellungen, …
+			if (otherRoutes.isNotEmpty()) {
+				SectionLabel(stringResource(R.string.feature_timetable_mega_more_other))
+				GlassGroup {
+					otherRoutes.forEachIndexed { index, route ->
+						if (index > 0) GroupDivider()
+						MoreRow(
+							icon = painterResource(route.icon),
+							label = stringResource(route.label),
+							onClick = { onNavigate(route.route) }
+						)
+					}
+				}
+			}
+
+			Spacer(Modifier.height(LocalMegaDesign.current.bottomBarSpace + 8.dp))
+			Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
+		}
+	}
+
+	AnimatedVisibility(
+		visible = elementPicker != null,
+		enter = fullscreenDialogAnimationEnter(),
+		exit = fullscreenDialogAnimationExit()
+	) {
+		ElementPickerDialogFullscreen(
+			title = { Text(stringResource(R.string.feature_timetable_elementpicker_timetable_select)) },
+			elements = elements,
+			onDismiss = { elementPicker = null },
+			onSelect = { onElementClick(it?.id, it?.type) },
+			initialType = elementPicker
+		)
+	}
+
+	AnimatedVisibility(
+		visible = bookmarkPicker,
+		enter = fullscreenDialogAnimationEnter(),
+		exit = fullscreenDialogAnimationExit()
+	) {
+		ElementPickerDialogFullscreen(
+			title = { Text(stringResource(R.string.feature_timetable_add_bookmark)) },
+			elements = elements,
+			hideTypeSelectionPersonal = true,
+			onDismiss = { bookmarkPicker = false },
+			onSelect = { item -> item?.let { viewModel.onBookmarkAdd(it) } },
+			initialType = ElementType.CLASS
+		)
+	}
+
+	viewModel.bookmarkDeleteDialog?.let { bookmark ->
+		AlertDialog(
+			text = { Text(stringResource(R.string.feature_timetable_delete_bookmark_dialog_message)) },
+			onDismissRequest = { viewModel.dismissBookmarkDeleteDialog() },
+			confirmButton = {
+				TextButton(onClick = { viewModel.onBookmarkRemove(bookmark) }) {
+					Text(stringResource(R.string.feature_timetable_delete))
+				}
+			},
+			dismissButton = {
+				TextButton(onClick = { viewModel.dismissBookmarkDeleteDialog() }) {
+					Text(stringResource(R.string.feature_timetable_cancel))
+				}
+			}
+		)
+	}
+}
+
+private class Tile(val icon: Painter, val label: String, val onClick: () -> Unit)
+
+private fun elementIcon(type: ElementType?): Int = when (type) {
+	ElementType.CLASS -> CoreUiR.drawable.core_ui_classes
+	ElementType.TEACHER -> CoreUiR.drawable.core_ui_teachers
+	ElementType.SUBJECT -> CoreUiR.drawable.core_ui_subject
+	ElementType.ROOM -> CoreUiR.drawable.core_ui_rooms
+	else -> CoreUiR.drawable.core_ui_personal
+}
+
+@Composable
+private fun ProfileCard(name: String, school: String, onClick: () -> Unit) {
+	val shape = RoundedCornerShape(28.dp)
+	val interaction = remember { MutableInteractionSource() }
+	Row(
+		verticalAlignment = Alignment.CenterVertically,
+		modifier = Modifier
+			.fillMaxWidth()
+			.pressScale(interaction, 0.98f)
+			.glassCard(shape, selected = true)
+			.clickable(interaction, ripple(), onClick = onClick)
+			.padding(16.dp)
+	) {
+		Box(
+			contentAlignment = Alignment.Center,
+			modifier = Modifier
+				.size(52.dp)
+				.clip(CircleShape)
+				.background(MaterialTheme.colorScheme.primary)
+		) {
+			Text(
+				text = initials(name),
+				style = MaterialTheme.typography.titleMedium,
+				fontWeight = FontWeight.Bold,
+				color = MaterialTheme.colorScheme.onPrimary
+			)
+		}
+		Column(
+			Modifier
+				.weight(1f)
+				.padding(horizontal = 16.dp)
+		) {
+			Text(
+				text = name,
+				style = MaterialTheme.typography.titleMedium,
+				fontWeight = FontWeight.SemiBold,
+				maxLines = 1,
+				overflow = TextOverflow.Ellipsis
+			)
+			Text(
+				text = school,
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				maxLines = 2,
+				overflow = TextOverflow.Ellipsis
+			)
+		}
+		Text(
+			text = stringResource(R.string.feature_timetable_mega_more_profiles),
+			style = MaterialTheme.typography.labelMedium,
+			color = MaterialTheme.colorScheme.primary
+		)
+		Icon(
+			Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+			contentDescription = null,
+			tint = MaterialTheme.colorScheme.primary
+		)
+	}
+}
+
+private fun initials(name: String): String =
+	name.split(' ', '-').filter { it.isNotBlank() }.take(2).joinToString("") { it.first().uppercase() }.ifEmpty { "?" }
+
+@Composable
+private fun SectionLabel(text: String) {
+	Text(
+		text = text,
+		style = MaterialTheme.typography.labelLarge,
+		color = MaterialTheme.colorScheme.primary,
+		modifier = Modifier.padding(start = 8.dp, top = 24.dp, bottom = 8.dp)
+	)
+}
+
+@Composable
+private fun GlassGroup(content: @Composable () -> Unit) {
+	Column(
+		Modifier
+			.fillMaxWidth()
+			.glassCard(RoundedCornerShape(24.dp))
+	) {
+		content()
+	}
+}
+
+@Composable
+private fun GroupDivider() {
+	HorizontalDivider(
+		color = MegaGlassDefaults.borderColor().copy(alpha = 0.25f),
+		modifier = Modifier.padding(start = 64.dp)
+	)
+}
+
+@Composable
+private fun MoreRow(
+	icon: Painter,
+	label: String,
+	onClick: () -> Unit,
+	showChevron: Boolean = true,
+	trailing: (@Composable () -> Unit)? = null,
+) {
+	Row(
+		verticalAlignment = Alignment.CenterVertically,
+		modifier = Modifier
+			.fillMaxWidth()
+			.heightIn(min = 56.dp)
+			.clickable(onClick = onClick)
+			.padding(horizontal = 12.dp, vertical = 6.dp)
+	) {
+		IconBadge(icon)
+		Text(
+			text = label,
+			style = MaterialTheme.typography.bodyLarge,
+			maxLines = 1,
+			overflow = TextOverflow.Ellipsis,
+			modifier = Modifier
+				.weight(1f)
+				.padding(horizontal = 16.dp)
+		)
+		when {
+			trailing != null -> trailing()
+			showChevron -> Icon(
+				Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+				contentDescription = null,
+				tint = MaterialTheme.colorScheme.onSurfaceVariant
+			)
+		}
+	}
+}
+
+@Composable
+private fun IconBadge(icon: Painter) {
+	Box(
+		contentAlignment = Alignment.Center,
+		modifier = Modifier
+			.size(40.dp)
+			.clip(RoundedCornerShape(12.dp))
+			.background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
+	) {
+		Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
+	}
+}
+
+@Composable
+private fun GlassTile(tile: Tile, modifier: Modifier = Modifier) {
+	val interaction = remember { MutableInteractionSource() }
+	Column(
+		modifier = modifier
+			.pressScale(interaction)
+			.glassCard(RoundedCornerShape(24.dp))
+			.clickable(interaction, ripple(), onClick = tile.onClick)
+			.padding(16.dp)
+	) {
+		IconBadge(tile.icon)
+		Text(
+			text = tile.label,
+			style = MaterialTheme.typography.titleSmall,
+			fontWeight = FontWeight.SemiBold,
+			maxLines = 1,
+			overflow = TextOverflow.Ellipsis,
+			modifier = Modifier.padding(top = 12.dp)
+		)
+	}
+}

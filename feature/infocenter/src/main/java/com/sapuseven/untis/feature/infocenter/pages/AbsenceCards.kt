@@ -102,7 +102,10 @@ fun AbsenceList(state: Result<List<AbsenceEntry>>?) {
 			}
 			val month = DateTimeFormatter.ofPattern("LLLL yyyy")
 			LazyColumn(
-				contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+				contentPadding = PaddingValues(
+					start = 16.dp, end = 16.dp, top = 8.dp,
+					bottom = 8.dp + com.sapuseven.untis.core.ui.mega.LocalMegaDesign.current.bottomBarSpace
+				),
 				verticalArrangement = Arrangement.spacedBy(10.dp),
 				modifier = Modifier.fillMaxSize()
 			) {

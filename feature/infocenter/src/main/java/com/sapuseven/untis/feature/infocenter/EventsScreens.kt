@@ -56,7 +56,8 @@ private fun EventsScaffold(title: String, onBackClick: () -> Unit, content: @Com
 			CenterAlignedTopAppBar(
 				title = { Text(title) },
 				navigationIcon = {
-					IconButton(onClick = onBackClick) {
+					// Im neuen Design wird über die Leiste unten gewechselt, kein Zurück-Pfeil nötig
+					if (!com.sapuseven.untis.core.ui.mega.LocalMegaDesign.current.enabled) IconButton(onClick = onBackClick) {
 						Icon(
 							imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
 							contentDescription = stringResource(id = com.sapuseven.untis.core.ui.R.string.all_back)

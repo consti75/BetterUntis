@@ -9,6 +9,8 @@ import com.sapuseven.untis.core.domain.bookmarks.AddBookmarkUseCase
 import com.sapuseven.untis.core.domain.bookmarks.GetBookmarksUseCase
 import com.sapuseven.untis.core.domain.bookmarks.RemoveBookmarkUseCase
 import com.sapuseven.untis.core.domain.repository.ElementRepository
+import com.sapuseven.untis.core.domain.repository.UserRepository
+import com.sapuseven.untis.core.model.user.User
 import com.sapuseven.untis.core.model.timetable.Element
 import com.sapuseven.untis.core.model.timetable.ElementType
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -24,7 +26,15 @@ class TimetableDrawerViewModel @Inject constructor(
 	private val removeBookmark: RemoveBookmarkUseCase,
 	elementRepository: ElementRepository,
 	getBookmarks: GetBookmarksUseCase,
+	userRepository: UserRepository,
 ) : ViewModel() {
+	/** Angemeldetes Profil (für die „Mehr“-Seite im neuen Design) */
+	val activeUser: StateFlow<User?> = userRepository.observeActiveUser().stateIn(
+		scope = viewModelScope,
+		started = SharingStarted.WhileSubscribed(5_000),
+		initialValue = null
+	)
+
 	var enableDrawerGestures: Boolean = true
 		private set
 

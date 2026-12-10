@@ -453,4 +453,15 @@
 	<string name="feature_timetable_mega_now">NOW</string>
 	<string name="feature_timetable_mega_next">NEXT</string>
 	<string name="feature_timetable_mega_school_section">Classes, teachers &amp; rooms</string>
+	<string name="feature_timetable_mega_nav_timetable">Timetable</string>
+	<string name="feature_timetable_mega_nav_more">More</string>
+	<string name="feature_timetable_mega_more_title">More</string>
+	<string name="feature_timetable_mega_more_profiles">Profiles</string>
+	<string name="feature_timetable_mega_more_timetables">Timetables</string>
+	<string name="feature_timetable_mega_more_school">School</string>
+	<string name="feature_timetable_mega_more_other">More features</string>
+	<string name="feature_timetable_mega_more_remove_bookmark">Remove favourite</string>
+	<string name="feature_timetable_mega_today">Today</string>
+	<string name="feature_timetable_mega_week_short">Wk %1$d</string>
+	<string name="feature_timetable_mega_refreshed_short">updated %1$s</string>
 </resources>

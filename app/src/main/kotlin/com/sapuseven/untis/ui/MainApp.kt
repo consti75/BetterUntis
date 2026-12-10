@@ -15,6 +15,7 @@ fun MainApp(
 	startDestination: Any,
 	periodTransition: com.sapuseven.untis.core.datastore.model.PeriodTransition =
 		com.sapuseven.untis.core.datastore.model.PeriodTransition.TRANSITION_SHEET,
+	megaDesign: com.sapuseven.untis.core.ui.mega.MegaDesign = com.sapuseven.untis.core.ui.mega.MegaDesign(),
 	//windowAdaptiveInfo: WindowAdaptiveInfo = currentWindowAdaptiveInfo(),
 ) {
 	AppNavHost(
@@ -22,6 +23,7 @@ fun MainApp(
 		navController = navController,
 		startDestination = startDestination,
 		periodTransition = periodTransition,
+		megaDesign = megaDesign,
 	)
 
 	/*val bottomSheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)

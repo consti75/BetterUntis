@@ -432,4 +432,15 @@
 	<string name="feature_timetable_mega_school_section">Klassen, Lehrer &amp; Räume</string>
 	<string name="feature_timetable_dialog_user_delete_title">Profil löschen?</string>
 	<string name="feature_timetable_dialog_user_delete_message">Möchtest du dieses Profil wirklich löschen?</string>
+	<string name="feature_timetable_mega_nav_timetable">Stundenplan</string>
+	<string name="feature_timetable_mega_nav_more">Mehr</string>
+	<string name="feature_timetable_mega_more_title">Mehr</string>
+	<string name="feature_timetable_mega_more_profiles">Profile</string>
+	<string name="feature_timetable_mega_more_timetables">Stundenpläne</string>
+	<string name="feature_timetable_mega_more_school">Schule</string>
+	<string name="feature_timetable_mega_more_other">Weitere Funktionen</string>
+	<string name="feature_timetable_mega_more_remove_bookmark">Favorit entfernen</string>
+	<string name="feature_timetable_mega_today">Heute</string>
+	<string name="feature_timetable_mega_week_short">KW %1$d</string>
+	<string name="feature_timetable_mega_refreshed_short">aktualisiert %1$s</string>
 </resources>

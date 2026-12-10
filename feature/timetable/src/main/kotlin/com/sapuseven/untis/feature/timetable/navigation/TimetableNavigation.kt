@@ -13,7 +13,9 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavBackStackEntry
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
@@ -64,6 +66,10 @@ data class PeriodDetailsRoute(
 @Serializable
 data object UserListRoute
 
+/** „Mehr“-Seite im neuen Design (MEGA Untis) */
+@Serializable
+data object MoreRoute
+
 @Serializable
 data class UserDeleteRoute(
 	val id: Long
@@ -107,27 +113,34 @@ fun NavGraphBuilder.timetableScreen(
 	userListDestination: NavGraphBuilder.() -> Unit,
 	periodDetailsDestination: NavGraphBuilder.() -> Unit,
 	periodTransition: () -> PeriodTransition = { PeriodTransition.TRANSITION_SHEET },
+	isTabSwitch: AnimatedContentTransitionScope<NavBackStackEntry>.() -> Boolean = { false },
 ) {
 	navigation<TimetableBaseRoute>(startDestination = TimetableRoute()) {
 		composable<TimetableRoute>(
 			typeMap = mapOf(typeOf<ElementType>() to NavType.EnumType(ElementType::class.java)),
 			enterTransition = {
-				fadeIn(animationSpec = tween(500))
+				if (isTabSwitch()) fadeIn(tween(TAB_FADE_IN_MILLIS))
+				else fadeIn(animationSpec = tween(500))
 			},
 			exitTransition = {
 				if (targetState.destination.hasRoute(PeriodDetailsRoute::class))
 					PeriodTransitions.timetableExit()
+				else if (isTabSwitch())
+					fadeOut(tween(TAB_FADE_OUT_MILLIS))
 				else
 					fadeOut(animationSpec = tween(500))
 			},
 			popEnterTransition = {
 				if (initialState.destination.hasRoute(PeriodDetailsRoute::class))
 					PeriodTransitions.timetablePopEnter()
+				else if (isTabSwitch())
+					fadeIn(tween(TAB_FADE_IN_MILLIS))
 				else
 					fadeIn(animationSpec = tween(500))
 			},
 			popExitTransition = {
-				fadeOut(animationSpec = tween(500))
+				if (isTabSwitch()) fadeOut(tween(TAB_FADE_OUT_MILLIS))
+				else fadeOut(animationSpec = tween(500))
 			},
 		) { entry ->
 			val (id, type) = entry.toRoute<TimetableRoute>()
@@ -229,6 +242,27 @@ fun NavGraphBuilder.periodDetailsScreen(
 			initialPeriodId = route.periodIds[route.initialPeriod],
 			onBackClick = onBackClick,
 			onElementClick = onElementClick
+		)
+	}
+}
+
+/** Wechsel zwischen den Knöpfen der schwebenden Leiste: kurzes Überblenden statt Schieben */
+const val TAB_FADE_IN_MILLIS = 220
+const val TAB_FADE_OUT_MILLIS = 120
+
+/** „Mehr“-Seite (neues Design): Profil, Favoriten, Stundenpläne der Schule und alle weiteren Seiten */
+fun NavGraphBuilder.moreScreen(
+	routes: @Composable FeatureRoute.() -> List<FeatureRouteItem>,
+	onNavigate: (Any) -> Unit,
+	onElementClick: (id: Long?, type: ElementType?) -> Unit,
+	onUserListClick: () -> Unit,
+) {
+	composable<MoreRoute> {
+		com.sapuseven.untis.feature.timetable.more.MoreScreen(
+			routes = FeatureRoute.routes(),
+			onNavigate = onNavigate,
+			onElementClick = onElementClick,
+			onUserListClick = onUserListClick,
 		)
 	}
 }

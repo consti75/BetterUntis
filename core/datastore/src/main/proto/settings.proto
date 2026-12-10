@@ -122,6 +122,9 @@ message UserSettings {
 
   // MEGA Untis: Echtzeit-Modus „Akku sparen“ (6–8 Uhr jede Minute, 8–22 Uhr alle 15 Minuten, nachts stündlich)
   bool changeWatchBatterySaver = 74;
+  // MEGA Untis: dauerhafte Status-Benachrichtigung „Echtzeit-Modus aktiv“ zeigen (Vordergrund-Dienst)
+  bool changeWatchShowStatus = 75;
+  bool timetableFitToScreen = 76 [default = true];
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

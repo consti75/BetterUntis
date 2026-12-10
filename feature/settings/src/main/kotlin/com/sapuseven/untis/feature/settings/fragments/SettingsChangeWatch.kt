@@ -93,6 +93,21 @@ fun SettingsChangeWatch(viewModel: SettingsViewModel) {
 			}
 		)
 
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_changes_status)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_changes_status_desc)) },
+			enabledCondition = { it.changeWatchEnable },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.changeWatchShowStatus },
+			onValueChange = { show ->
+				changeWatchShowStatus = show
+				scope.launch {
+					kotlinx.coroutines.delay(300) // erst speichern lassen, dann umschalten
+					viewModel.refreshChangeWatch()
+				}
+			}
+		)
+
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_changes_battery)) },
 			summary = {
@@ -119,7 +134,8 @@ fun SettingsChangeWatch(viewModel: SettingsViewModel) {
 					when {
 						checking -> stringResource(R.string.feature_settings_mega_changes_checking)
 						lastResult != null -> lastResult!!
-						else -> stringResource(R.string.feature_settings_mega_changes_check_now_desc)
+						else -> viewModel.changeWatchLastStatus()
+							?: stringResource(R.string.feature_settings_mega_changes_check_now_desc)
 					}
 				)
 			},

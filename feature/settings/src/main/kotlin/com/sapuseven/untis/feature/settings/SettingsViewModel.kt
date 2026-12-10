@@ -120,6 +120,10 @@ class SettingsViewModel @AssistedInject constructor(
 
 	suspend fun checkChangesNow(): String = changeWatchController.checkNow()
 
+	fun refreshChangeWatch() = changeWatchController.refresh()
+
+	fun changeWatchLastStatus(): String? = changeWatchController.lastStatus()
+
 	fun sendTestChangeNotification() = changeWatchController.sendTestNotification()
 
 	// --- Hausaufgaben-Erinnerungen ---

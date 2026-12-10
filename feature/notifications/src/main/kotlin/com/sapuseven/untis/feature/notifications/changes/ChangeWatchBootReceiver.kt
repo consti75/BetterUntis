@@ -10,7 +10,10 @@ class ChangeWatchBootReceiver : BroadcastReceiver() {
 		when (intent.action) {
 			Intent.ACTION_BOOT_COMPLETED,
 			Intent.ACTION_MY_PACKAGE_REPLACED,
-			"android.intent.action.QUICKBOOT_POWERON" -> ChangeWatchService.start(context)
+			"android.intent.action.QUICKBOOT_POWERON" -> {
+				// Der Dienst prüft selbst, ob der stille Modus gewählt ist, und wechselt dann dorthin
+				ChangeWatchService.start(context)
+			}
 		}
 	}
 }

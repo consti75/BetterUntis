@@ -36,7 +36,25 @@ class ChangeWatchEngine @Inject constructor(
 	companion object {
 		private const val TAG = "ChangeWatch"
 		const val DAYS_AHEAD = 7
+
+		fun statusText(result: Result?, hhmm: String): String = when {
+			result == null -> "Zuletzt um $hhmm: Zeitüberschreitung"
+			result.ok -> "Zuletzt geprüft um $hhmm · ${result.message}"
+			else -> "Zuletzt um $hhmm: ${result.message}"
+		}
 	}
+
+	/** Status-Benachrichtigung gewünscht? (sobald ein eingeschalteter Nutzer sie will) */
+	suspend fun showStatus(): Boolean =
+		enabledUsers().any { userSettingsDataSource.getSettings(it.id).first().changeWatchShowStatus }
+
+	private val statusFile get() = File(dir, "last_status.txt")
+
+	fun saveStatus(status: String) {
+		runCatching { statusFile.writeText(status) }
+	}
+
+	fun lastStatus(): String? = runCatching { statusFile.takeIf { it.exists() }?.readText() }.getOrNull()
 
 	data class Result(val ok: Boolean, val changes: Int, val message: String)
 

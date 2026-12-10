@@ -543,4 +543,6 @@
 	<string name="feature_settings_mega_app_language_desc">Sprache der App unabhängig vom Handy einstellen</string>
 	<string name="feature_settings_mega_changes_saver">Echtzeit-Modus Akku sparen</string>
 	<string name="feature_settings_mega_changes_saver_desc">Wie der Echtzeit-Modus, aber seltener: 6–8 Uhr jede Minute, 8–22 Uhr alle 15 Minuten, nachts jede Stunde. Es ist immer nur einer der beiden Modi an.</string>
+	<string name="feature_settings_mega_changes_status">Dauerhafte Benachrichtigung zeigen</string>
+	<string name="feature_settings_mega_changes_status_desc">Aus: Der Echtzeit-Modus prüft still im Hintergrund, ohne „Echtzeit-Modus aktiv“-Anzeige. Nur einschalten, falls dein Handy die App sonst beendet und keine Änderungen mehr kommen.</string>
 </resources>

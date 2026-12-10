@@ -29,9 +29,17 @@ class ChangeWatchControllerImpl @Inject constructor(
 		scope.launch {
 			if (engine.enabledUsers().isNotEmpty()) {
 				ChangeNotifier.setupChannels(context)
-				ChangeWatchService.start(context)
+				if (engine.showStatus()) {
+					ChangeWatchSilent.cancel(context)
+					ChangeWatchService.start(context)
+				} else {
+					// still: keine Dauer-Benachrichtigung, Prüfungen über Wecker + Hintergrund-Aufgabe
+					ChangeWatchService.stop(context)
+					ChangeWatchSilent.schedule(context, delay = kotlin.time.Duration.parse("5s"))
+				}
 			} else {
 				ChangeWatchService.stop(context)
+				ChangeWatchSilent.cancel(context)
 				engine.resetSnapshots()
 			}
 		}
@@ -41,6 +49,8 @@ class ChangeWatchControllerImpl @Inject constructor(
 		val result = engine.check()
 		if (result.ok) "${result.message} (heute + ${ChangeWatchEngine.DAYS_AHEAD} Tage geprüft)" else result.message
 	}
+
+	override fun lastStatus(): String? = engine.lastStatus()
 
 	override fun sendTestNotification() {
 		val now = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())

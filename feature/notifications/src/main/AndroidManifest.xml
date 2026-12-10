@@ -25,6 +25,10 @@
 		</service>
 
 		<receiver
+			android:name=".changes.ChangeWatchAlarmReceiver"
+			android:exported="false" />
+
+		<receiver
 			android:name=".changes.ChangeWatchBootReceiver"
 			android:exported="true">
 			<intent-filter>

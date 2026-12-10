@@ -31,6 +31,7 @@ import kotlinx.datetime.toLocalDateTime
 import javax.inject.Inject
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Echtzeit-Modus: Vordergrund-Dienst mit dauerhafter, stummer Benachrichtigung.
@@ -51,6 +52,7 @@ class ChangeWatchService : Service() {
 		private const val TAG = "ChangeWatch"
 		private const val NOTIFICATION_ID = 7_000_001
 		private const val ACTION_CHECK = "de.consti75.stundenplan.CHANGE_WATCH_CHECK"
+		private const val ACTION_STOP = "de.consti75.stundenplan.CHANGE_WATCH_STOP"
 		private const val REQUEST_ALARM = 7001
 
 		fun start(context: Context) {
@@ -92,13 +94,12 @@ class ChangeWatchService : Service() {
 			context.getSystemService(AlarmManager::class.java)?.cancel(alarmIntent(context))
 		}
 
-		/** Plant die nächste Prüfung; nachts wird zusätzlich pünktlich um 6:00 Uhr geweckt. */
-		fun scheduleNext(context: Context, delay: Duration? = null, batterySaver: Boolean = false): Long {
+		/** Zeitpunkt der nächsten Prüfung (Epoch-Millis); nachts wird pünktlich um 6:00 Uhr geweckt. */
+		fun nextTriggerAt(delay: Duration? = null, batterySaver: Boolean = false): Long {
 			val zone = TimeZone.currentSystemDefault()
 			val now = Clock.System.now()
 			val local = now.toLocalDateTime(zone)
 			var next = now + (delay ?: intervalAt(local.time, batterySaver))
-			// pünktlich um 6:00 und (im Akku-spar-Modus) um 8:00 wieder in den richtigen Takt wechseln
 			if (delay == null && local.time < LocalTime(6, 0)) {
 				val sixToday = local.date.atTime(6, 0).toInstant(zone)
 				if (sixToday < next) next = sixToday
@@ -107,10 +108,12 @@ class ChangeWatchService : Service() {
 				val sixTomorrow = local.date.plus(1, DateTimeUnit.DAY).atTime(6, 0).toInstant(zone)
 				if (sixTomorrow < next) next = sixTomorrow
 			}
-			val triggerAt = next.toEpochMilliseconds()
+			return next.toEpochMilliseconds()
+		}
 
-			val alarmManager = context.getSystemService(AlarmManager::class.java) ?: return triggerAt
-			val pi = alarmIntent(context)
+		/** Exakter Wecker, der auch im Ruhezustand auslöst (ohne Erlaubnis: so genau wie möglich) */
+		fun setAlarm(context: Context, triggerAt: Long, pi: PendingIntent) {
+			val alarmManager = context.getSystemService(AlarmManager::class.java) ?: return
 			try {
 				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms())
 					alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi)
@@ -121,6 +124,12 @@ class ChangeWatchService : Service() {
 			} catch (e: SecurityException) {
 				alarmManager.set(AlarmManager.RTC_WAKEUP, triggerAt, pi)
 			}
+		}
+
+		/** Plant die nächste Prüfung über den Dienst (Modus mit Status-Benachrichtigung). */
+		fun scheduleNext(context: Context, delay: Duration? = null, batterySaver: Boolean = false): Long {
+			val triggerAt = nextTriggerAt(delay, batterySaver)
+			setAlarm(context, triggerAt, alarmIntent(context))
 			return triggerAt
 		}
 	}
@@ -128,13 +137,20 @@ class ChangeWatchService : Service() {
 	override fun onBind(intent: Intent?): IBinder? = null
 
 	override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+		if (intent?.action == ACTION_STOP) {
+			ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+			stopSelf()
+			return START_NOT_STICKY
+		}
 		goForeground(lastStatus)
 
 		if (checkJob?.isActive == true) return START_STICKY
 
 		checkJob = scope.launch {
 			val users = engine.enabledUsers()
-			if (users.isEmpty()) {
+			if (users.isEmpty() || !engine.showStatus()) {
+				// ausgeschaltet oder auf den stillen Modus gewechselt
+				if (users.isNotEmpty()) ChangeWatchSilent.schedule(this@ChangeWatchService, delay = 5.seconds)
 				cancelAlarm(this@ChangeWatchService)
 				ServiceCompat.stopForeground(this@ChangeWatchService, ServiceCompat.STOP_FOREGROUND_REMOVE)
 				stopSelf()
@@ -148,11 +164,8 @@ class ChangeWatchService : Service() {
 				val result = withTimeoutOrNull(75_000L) { engine.check() }
 				val time = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).time
 				val hhmm = "%02d:%02d".format(time.hour, time.minute)
-				lastStatus = when {
-					result == null -> "Zuletzt um $hhmm: Zeitüberschreitung"
-					result.ok -> "Zuletzt geprüft um $hhmm · ${result.message}"
-					else -> "Zuletzt um $hhmm: ${result.message}"
-				}
+				lastStatus = ChangeWatchEngine.statusText(result, hhmm)
+				engine.saveStatus(lastStatus)
 			} catch (e: Exception) {
 				Log.w(TAG, "Prüfung fehlgeschlagen", e)
 				lastStatus = "Fehler: ${e.message ?: e::class.simpleName}"

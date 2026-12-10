@@ -13,4 +13,7 @@ interface ChangeWatchController {
 
 	/** Schickt eine Beispiel-Benachrichtigung, um die Darstellung zu testen. */
 	fun sendTestNotification()
+
+	/** Ergebnis der letzten automatischen Prüfung, z. B. „Zuletzt geprüft um 07:42 · Keine Änderungen“ */
+	fun lastStatus(): String? = null
 }

@@ -581,6 +581,8 @@
         <item>Bonbon</item>
         <item>Herbst</item>
         <item>Meer</item>
+        <item>Pastell transparent</item>
+        <item>Neon transparent</item>
     </string-array>
     <string name="feature_settings_mega_highlight_style">Darstellung</string>
     <string-array name="feature_settings_mega_highlight_style_entries">
@@ -682,4 +684,11 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_preference_info_update_check_desc">Auf GitHub nach einer neuen Version suchen und direkt installieren</string>
     <string name="feature_settings_preference_info_update_auto">Automatisch nach Updates suchen</string>
     <string name="feature_settings_preference_info_update_auto_desc">Höchstens einmal am Tag beim Öffnen der App</string>
+    <string name="feature_settings_mega_preset_glass_light">Glas hell</string>
+    <string name="feature_settings_mega_preset_glass_dark">Glas dunkel</string>
+    <string name="feature_settings_mega_preset_pastel_glass">Pastell transparent</string>
+    <string name="feature_settings_mega_preset_neon_glass">Neon transparent</string>
+    <string name="feature_settings_mega_presets_tab_transparent">Transparent</string>
+    <string name="feature_settings_mega_presets_desc_transparent">Durchsichtige Farben – Hintergrund, Fächer-Bilder und Dunkel/OLED scheinen durch</string>
+    <string name="feature_settings_mega_subject_opacity">Deckkraft: %1$d %%</string>
 </resources>

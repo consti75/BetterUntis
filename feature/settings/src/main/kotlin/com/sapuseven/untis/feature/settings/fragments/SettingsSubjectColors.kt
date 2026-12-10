@@ -38,6 +38,9 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.material3.Slider
+import kotlin.math.roundToInt
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -148,6 +151,9 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 
 	editing?.let { (shortName, longName) ->
 		val current = colors.subjectColors[shortName]
+		var opacity by remember(shortName) {
+			mutableFloatStateOf((((current ?: colors.subjectColorFor(shortName)) ushr 24) and 0xFF) / 255f)
+		}
 		AlertDialog(
 			onDismissRequest = { editing = null },
 			title = { Text(longName) },
@@ -207,6 +213,22 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 					}
 				}
 
+				// Deckkraft (durchsichtige Fachfarben)
+				Text(
+					stringResource(R.string.feature_settings_mega_subject_opacity, (opacity * 100).roundToInt()),
+					style = MaterialTheme.typography.titleSmall,
+					color = MaterialTheme.colorScheme.primary,
+					modifier = Modifier.padding(top = 16.dp)
+				)
+				Slider(
+					value = opacity,
+					onValueChange = { opacity = it },
+					valueRange = 0.2f..1f,
+					onValueChangeFinished = {
+						viewModel.setSubjectColor(shortName, withAlpha(current ?: colors.subjectColorFor(shortName), opacity))
+					}
+				)
+
 				Text(
 					stringResource(R.string.feature_settings_mega_subject_color),
 					style = MaterialTheme.typography.titleSmall,
@@ -218,7 +240,7 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 					verticalArrangement = Arrangement.spacedBy(8.dp),
 				) {
 					TimetableColorDefaults.PICKER_COLORS.forEach { argb ->
-						val selected = current == argb
+						val selected = current != null && (current and 0xFFFFFF) == (argb and 0xFFFFFF)
 						Box(
 							modifier = Modifier
 								.size(40.dp)
@@ -230,7 +252,7 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 									shape = CircleShape
 								)
 								.clickable {
-									viewModel.setSubjectColor(shortName, argb)
+									viewModel.setSubjectColor(shortName, withAlpha(argb, opacity))
 									editing = null
 								}
 						)
@@ -281,3 +303,7 @@ private fun SubjectBadge(shortName: String, color: Color, image: String? = null)
 		)
 	}
 }
+
+/** Setzt die Deckkraft (0..1) einer ARGB-Farbe */
+private fun withAlpha(argb: Int, alpha: Float): Int =
+	((alpha.coerceIn(0f, 1f) * 255).roundToInt() shl 24) or (argb and 0xFFFFFF)

@@ -61,6 +61,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.toArgb
@@ -96,13 +97,8 @@ sealed class EventStyle(
 
 	data class Custom(val color: Color, val textStyle: TextStyle? = null) : EventStyle(
 		colorForScheme = { color },
-		textStyleForScheme = {
-			textStyle ?: TextStyle(
-				color = if (
-					ColorUtils.calculateContrast(Color.Black.toArgb(), color.toArgb()) >
-					ColorUtils.calculateContrast(Color.White.toArgb(), color.toArgb())
-				) Color.Black else Color.White
-			)
+		textStyleForScheme = { scheme ->
+			textStyle ?: TextStyle(color = readableOn(color, scheme))
 		}
 	)
 
@@ -115,10 +111,7 @@ sealed class EventStyle(
 		textStyleForScheme = { scheme ->
 			val c = lerp(base(scheme), scheme.surface, DIM_FRACTION)
 			TextStyle(
-				color = if (
-					ColorUtils.calculateContrast(Color.Black.toArgb(), c.toArgb()) >
-					ColorUtils.calculateContrast(Color.White.toArgb(), c.toArgb())
-				) Color.Black else Color.White,
+				color = readableOn(c, scheme),
 				fontStyle = FontStyle.Italic
 			)
 		}
@@ -133,6 +126,19 @@ sealed class EventStyle(
 	fun color() = colorForScheme(MaterialTheme.colorScheme)
 
 	companion object {
+		/**
+		 * Schwarz oder Weiß, je nachdem, was auf [color] besser lesbar ist.
+		 * Durchsichtige Farben werden vorher über den Hintergrund gemischt –
+		 * ColorUtils.calculateContrast stürzt sonst bei nicht deckendem Hintergrund ab.
+		 */
+		fun readableOn(color: Color, scheme: ColorScheme): Color {
+			val opaque = if (color.alpha < 1f) color.compositeOver(scheme.surface.copy(alpha = 1f)) else color
+			return if (
+				ColorUtils.calculateContrast(Color.Black.toArgb(), opaque.toArgb()) >
+				ColorUtils.calculateContrast(Color.White.toArgb(), opaque.toArgb())
+			) Color.Black else Color.White
+		}
+
 		private const val DIM_FRACTION = com.sapuseven.untis.core.ui.timetable.TimetableColorDefaults.PROJECTED_DIM_FRACTION
 	}
 

@@ -154,6 +154,7 @@ fun SettingsCategoryStyling(
 			enabledCondition = { it.timetableRegularColorMode == RegularColorMode.COLOR_MODE_CUSTOM },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundRegular.withDefault(it.hasBackgroundRegular(), TimetableColorDefaults.REGULAR) },
+			showAlphaSlider = true,
 			onValueChange = { backgroundRegular = it ?: run { clearBackgroundRegular(); return@ColorPreference } },
 			defaultColor = Color(TimetableColorDefaults.REGULAR),
 			defaultColorLabel = standardLabel
@@ -185,6 +186,7 @@ fun SettingsCategoryStyling(
 			},
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundProjected.withDefault(it.hasBackgroundProjected(), TimetableColorDefaults.PROJECTED) },
+			showAlphaSlider = true,
 			onValueChange = { backgroundProjected = it ?: run { clearBackgroundProjected(); return@ColorPreference } },
 			defaultColor = Color(TimetableColorDefaults.PROJECTED),
 			defaultColorLabel = stringResource(R.string.feature_settings_mega_background_projected_default)
@@ -198,6 +200,7 @@ fun SettingsCategoryStyling(
 			summary = { Text(stringResource(R.string.feature_settings_mega_background_irregular_desc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundIrregular.withDefault(it.hasBackgroundIrregular(), TimetableColorDefaults.IRREGULAR) },
+			showAlphaSlider = true,
 			onValueChange = { backgroundIrregular = it ?: run { clearBackgroundIrregular(); return@ColorPreference } },
 			defaultColor = Color(TimetableColorDefaults.IRREGULAR),
 			defaultColorLabel = standardLabel
@@ -209,6 +212,7 @@ fun SettingsCategoryStyling(
 			summary = { Text(stringResource(R.string.feature_settings_mega_background_teacher_absent_desc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundTeacherAbsent.withDefault(it.hasBackgroundTeacherAbsent(), TimetableColorDefaults.TEACHER_ABSENT) },
+			showAlphaSlider = true,
 			onValueChange = { backgroundTeacherAbsent = it ?: run { clearBackgroundTeacherAbsent(); return@ColorPreference } },
 			defaultColor = Color(TimetableColorDefaults.TEACHER_ABSENT),
 			defaultColorLabel = standardLabel
@@ -219,6 +223,7 @@ fun SettingsCategoryStyling(
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_background_exam),
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundExam.withDefault(it.hasBackgroundExam(), TimetableColorDefaults.EXAM) },
+			showAlphaSlider = true,
 			onValueChange = { backgroundExam = it ?: run { clearBackgroundExam(); return@ColorPreference } },
 			defaultColor = Color(TimetableColorDefaults.EXAM),
 			defaultColorLabel = standardLabel
@@ -229,6 +234,7 @@ fun SettingsCategoryStyling(
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_background_cancelled),
 			settingsDataSource = viewModel.userSettingsDataSource,
 			value = { it.backgroundCancelled.withDefault(it.hasBackgroundCancelled(), TimetableColorDefaults.CANCELLED) },
+			showAlphaSlider = true,
 			onValueChange = { backgroundCancelled = it ?: run { clearBackgroundCancelled(); return@ColorPreference } },
 			defaultColor = Color(TimetableColorDefaults.CANCELLED),
 			defaultColorLabel = standardLabel

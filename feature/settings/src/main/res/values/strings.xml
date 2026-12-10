@@ -606,6 +606,8 @@
         <item>Candy</item>
         <item>Autumn</item>
         <item>Sea</item>
+        <item>Pastel transparent</item>
+        <item>Neon transparent</item>
     </string-array>
     <string name="feature_settings_mega_highlight_style">How to show it</string>
     <string-array name="feature_settings_mega_highlight_style_entries">
@@ -707,4 +709,11 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_preference_info_update_check_desc">Look for a new version on GitHub and install it directly</string>
     <string name="feature_settings_preference_info_update_auto">Check for updates automatically</string>
     <string name="feature_settings_preference_info_update_auto_desc">At most once a day when the app starts</string>
+    <string name="feature_settings_mega_preset_glass_light">Glass light</string>
+    <string name="feature_settings_mega_preset_glass_dark">Glass dark</string>
+    <string name="feature_settings_mega_preset_pastel_glass">Pastel transparent</string>
+    <string name="feature_settings_mega_preset_neon_glass">Neon transparent</string>
+    <string name="feature_settings_mega_presets_tab_transparent">Transparent</string>
+    <string name="feature_settings_mega_presets_desc_transparent">See-through colours – the background, subject images and dark/OLED mode shine through</string>
+    <string name="feature_settings_mega_subject_opacity">Opacity: %1$d %%</string>
 </resources>

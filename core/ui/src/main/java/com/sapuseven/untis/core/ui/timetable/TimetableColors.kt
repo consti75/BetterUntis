@@ -114,6 +114,20 @@ object TimetableColorDefaults {
 		0xFF212121.toInt(), 0xFF757575.toInt(), 0xFFFAFAFA.toInt(), 0xFF000000.toInt(),
 	)
 
+	/** Ist die Farbe (teilweise) durchsichtig? */
+	fun isTransparent(color: Int): Boolean = (color ushr 24) != 0xFF
+
+	/**
+	 * Macht eine (teilweise) durchsichtige Farbe deckend, indem sie über [background] gemischt wird.
+	 * Nötig für Kontrastberechnung, Widget und Uhr.
+	 */
+	fun opaque(color: Int, background: Int): Int {
+		val a = ((color ushr 24) and 0xFF) / 255f
+		if (a >= 1f) return color
+		fun mix(shift: Int) = Math.round(((color shr shift) and 0xFF) * a + ((background shr shift) and 0xFF) * (1 - a))
+		return (0xFF shl 24) or (mix(16) shl 16) or (mix(8) shl 8) or mix(0)
+	}
+
 	/** Immer gleiche Farbe für dasselbe Fach-Kürzel */
 	fun autoSubjectColor(subject: String?, palette: List<Int> = SUBJECT_PALETTE.toList()): Int {
 		if (palette.isEmpty()) return SUBJECT_PALETTE[0]
@@ -168,7 +182,19 @@ object SubjectPalettes {
 		0xFF168AAD, 0xFF52B69A, 0xFF34A0A4, 0xFF1A759F, 0xFF76C893, 0xFF1E6091, 0xFF99D98C, 0xFF184E77,
 	).map { it.toInt() })
 
-	val ALL = listOf(STANDARD, VIBRANT, PASTEL, CANDY, AUTUMN, SEA)
+	/** Pastell transparent: zarte Farben, durch die der Hintergrund scheint */
+	val PASTEL_GLASS = SubjectPalette(6, listOf(
+		0x99F8BBD0, 0x99E1BEE7, 0x99D1C4E9, 0x99C5CAE9, 0x99BBDEFB, 0x99B3E5FC, 0x99B2EBF2, 0x99B2DFDB,
+		0x99C8E6C9, 0x99DCEDC8, 0x99F0F4C3, 0x99FFF9C4, 0x99FFECB3, 0x99FFE0B2, 0x99D7CCC8, 0x99CFD8DC,
+	).map { it.toInt() })
+
+	/** Neon transparent: leuchtende Farben, halb durchsichtig */
+	val NEON_GLASS = SubjectPalette(7, listOf(
+		0x8C00E5FF, 0x8CFF4081, 0x8C76FF03, 0x8CFFEA00, 0x8CD500F9, 0x8C2979FF, 0x8C1DE9B6, 0x8CFF9100,
+		0x8C651FFF, 0x8CC6FF00, 0x8C00B0FF, 0x8CF50057, 0x8C64FFDA, 0x8CFFC400, 0x8CEA80FC, 0x8C18FFFF,
+	).map { it.toInt() })
+
+	val ALL = listOf(STANDARD, VIBRANT, PASTEL, CANDY, AUTUMN, SEA, PASTEL_GLASS, NEON_GLASS)
 
 	fun byId(id: Int): SubjectPalette = ALL.firstOrNull { it.id == id } ?: STANDARD
 }

@@ -207,7 +207,30 @@ data class ColorPreset(
 			),
 		)
 
-		val ALL = PER_SUBJECT + UNIFORM
+		/** Durchsichtige Pakete: der Hintergrund (auch Fächer-Bilder, Dunkel/OLED) scheint durch */
+		val TRANSPARENT = listOf(
+			ColorPreset(
+				"glass_light", R.string.feature_settings_mega_preset_glass_light, c(0x66B0C4DE),
+				c(0x998E24AA), c(0x9943A047), c(0xA6F59E0B), c(0x99E53935), c(0x40B0BEC5)
+			),
+			ColorPreset(
+				"glass_dark", R.string.feature_settings_mega_preset_glass_dark, c(0x8C263238),
+				c(0xB36A1B9A), c(0xB31B5E20), c(0xB3E65100), c(0xB3B71C1C), c(0x59263238),
+				homework = c(0xFFFFD740)
+			),
+			ColorPreset(
+				"pastel_glass", R.string.feature_settings_mega_preset_pastel_glass, null,
+				c(0x99CE93D8), c(0x99A5D6A7), c(0x99FFCC80), c(0x99EF9A9A), null,
+				homework = c(0xFFFF7043), palette = SubjectPalettes.PASTEL_GLASS
+			),
+			ColorPreset(
+				"neon_glass", R.string.feature_settings_mega_preset_neon_glass, null,
+				c(0x99D500F9), c(0x9900E676), c(0x99FFEA00), c(0x99FF1744), null,
+				homework = c(0xFFFFEA00), palette = SubjectPalettes.NEON_GLASS
+			),
+		)
+
+		val ALL = PER_SUBJECT + UNIFORM + TRANSPARENT
 	}
 }
 
@@ -219,8 +242,12 @@ data class ColorPreset(
 @Composable
 internal fun ColorPresetRow(settings: UserSettings?, modifier: Modifier = Modifier, onApply: (ColorPreset) -> Unit) {
 	val haptics = LocalHapticFeedback.current
-	val uniformActive = settings?.timetableRegularColorMode == RegularColorMode.COLOR_MODE_CUSTOM
-	var uniformTab by rememberSaveable(settings != null) { mutableStateOf(uniformActive) }
+	val initialTab = when {
+		settings != null && ColorPreset.TRANSPARENT.any { it.matches(settings) } -> TAB_TRANSPARENT
+		settings?.timetableRegularColorMode == RegularColorMode.COLOR_MODE_CUSTOM -> TAB_UNIFORM
+		else -> TAB_SUBJECT
+	}
+	var tab by rememberSaveable(settings != null) { mutableStateOf(initialTab) }
 
 	Column(modifier.padding(vertical = 8.dp)) {
 		Text(
@@ -235,30 +262,33 @@ internal fun ColorPresetRow(settings: UserSettings?, modifier: Modifier = Modifi
 				.fillMaxWidth()
 				.padding(horizontal = 16.dp, vertical = 8.dp)
 		) {
-			SegmentedButton(
-				selected = !uniformTab,
-				onClick = { uniformTab = false },
-				shape = SegmentedButtonDefaults.itemShape(0, 2),
-				label = { Text(stringResource(R.string.feature_settings_mega_presets_tab_subject)) }
-			)
-			SegmentedButton(
-				selected = uniformTab,
-				onClick = { uniformTab = true },
-				shape = SegmentedButtonDefaults.itemShape(1, 2),
-				label = { Text(stringResource(R.string.feature_settings_mega_presets_tab_uniform)) }
-			)
+			listOf(
+				R.string.feature_settings_mega_presets_tab_subject,
+				R.string.feature_settings_mega_presets_tab_uniform,
+				R.string.feature_settings_mega_presets_tab_transparent,
+			).forEachIndexed { index, label ->
+				SegmentedButton(
+					selected = tab == index,
+					onClick = { tab = index },
+					shape = SegmentedButtonDefaults.itemShape(index, 3),
+					label = { Text(stringResource(label), maxLines = 1) }
+				)
+			}
 		}
 
 		AnimatedContent(
-			targetState = uniformTab,
+			targetState = tab,
 			transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(120)) },
 			label = "presetTab"
-		) { uniform ->
+		) { current ->
 			Column {
 				Text(
 					stringResource(
-						if (uniform) R.string.feature_settings_mega_presets_desc_uniform
-						else R.string.feature_settings_mega_presets_desc_subject
+						when (current) {
+							TAB_UNIFORM -> R.string.feature_settings_mega_presets_desc_uniform
+							TAB_TRANSPARENT -> R.string.feature_settings_mega_presets_desc_transparent
+							else -> R.string.feature_settings_mega_presets_desc_subject
+						}
 					),
 					style = MaterialTheme.typography.bodySmall,
 					color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -268,7 +298,12 @@ internal fun ColorPresetRow(settings: UserSettings?, modifier: Modifier = Modifi
 					contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
 					horizontalArrangement = Arrangement.spacedBy(10.dp)
 				) {
-					items(if (uniform) ColorPreset.UNIFORM else ColorPreset.PER_SUBJECT, key = { it.id }) { preset ->
+					val presets = when (current) {
+						TAB_UNIFORM -> ColorPreset.UNIFORM
+						TAB_TRANSPARENT -> ColorPreset.TRANSPARENT
+						else -> ColorPreset.PER_SUBJECT
+					}
+					items(presets, key = { it.id }) { preset ->
 						val selected = settings?.let { preset.matches(it) } == true
 						PresetCard(preset, selected) {
 							haptics.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -280,6 +315,10 @@ internal fun ColorPresetRow(settings: UserSettings?, modifier: Modifier = Modifi
 		}
 	}
 }
+
+private const val TAB_SUBJECT = 0
+private const val TAB_UNIFORM = 1
+private const val TAB_TRANSPARENT = 2
 
 @Composable
 private fun PresetCard(preset: ColorPreset, selected: Boolean, onClick: () -> Unit) {
@@ -300,7 +339,23 @@ private fun PresetCard(preset: ColorPreset, selected: Boolean, onClick: () -> Un
 	) {
 		Box {
 			// Mini-Stundenplan: normale Stunde groß, Status-Farben als Streifen darunter
-			Column(Modifier.width(92.dp)) {
+			// Durchsichtige Pakete: bunter Verlauf dahinter, damit man die Durchsicht sieht
+			val glass = listOfNotNull(preset.regular, preset.irregular, preset.cancelled).any { TimetableColorDefaults.isTransparent(it) } ||
+					(preset.regular == null && preset.palette.colors.any { TimetableColorDefaults.isTransparent(it) })
+			Column(
+				Modifier
+					.width(92.dp)
+					.then(
+						if (glass) Modifier
+							.clip(RoundedCornerShape(8.dp))
+							.background(
+								androidx.compose.ui.graphics.Brush.linearGradient(
+									listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary, MaterialTheme.colorScheme.secondary)
+								)
+							)
+						else Modifier
+					)
+			) {
 				Box(Modifier.fillMaxWidth().height(30.dp)) {
 					if (preset.regular != null) Box(
 						Modifier

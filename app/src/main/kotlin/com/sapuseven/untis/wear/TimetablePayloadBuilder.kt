@@ -139,7 +139,7 @@ class TimetablePayloadBuilder @Inject constructor(
 			style = WearStyle(
 				boldTitle = settings.timetableBoldLessonName,
 				cornerRadius = settings.timetableItemCornerRadius.toFloat(),
-				homeworkColor = colors.homework,
+				homeworkColor = com.sapuseven.untis.core.ui.timetable.TimetableColorDefaults.opaque(colors.homework, 0xFF000000.toInt()),
 			),
 		)
 	}
@@ -188,7 +188,8 @@ class TimetablePayloadBuilder @Inject constructor(
 			title = title.ifBlank { infoTexts.firstOrNull()?.text ?: "—" },
 			teachers = teachers.filter { !it.replaced }.joinToString(", ") { it.shortName },
 			rooms = rooms.filter { !it.replaced }.joinToString(", ") { it.shortName },
-			color = color,
+			// Uhr: schwarzer Hintergrund, durchsichtige Farben dort deckend machen
+			color = color?.let { com.sapuseven.untis.core.ui.timetable.TimetableColorDefaults.opaque(it, 0xFF000000.toInt()) },
 			state = state,
 			info = infoTexts.firstOrNull()?.text?.takeIf { it.isNotBlank() },
 			hasHomework = hasHomework,

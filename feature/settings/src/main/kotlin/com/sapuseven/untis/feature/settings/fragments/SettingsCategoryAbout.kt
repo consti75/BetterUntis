@@ -16,6 +16,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import com.sapuseven.untis.core.ui.report.LogExport
+import kotlinx.coroutines.launch
 import androidx.compose.ui.platform.LocalContext
 import android.widget.Toast
 import androidx.compose.ui.Alignment
@@ -220,6 +223,34 @@ fun SettingsCategoryAbout(navController: NavController) {
 			leadingContent = {
 				Icon(
 					painter = painterResource(R.drawable.settings_about_library),
+					contentDescription = null
+				)
+			}
+		)
+
+		val scope = rememberCoroutineScope()
+		var exportingLogs by remember { mutableStateOf(false) }
+		val logsTitle = stringResource(R.string.feature_settings_preference_info_export_logs)
+		Preference(
+			title = { Text(logsTitle) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_info_export_logs),
+			summary = { Text(stringResource(R.string.feature_settings_preference_info_export_logs_desc)) },
+			onClick = {
+				if (exportingLogs) return@Preference
+				exportingLogs = true
+				scope.launch {
+					val ok = LogExport.share(context, logsTitle)
+					exportingLogs = false
+					if (!ok) Toast.makeText(
+						context,
+						context.getString(R.string.feature_settings_preference_info_export_logs_failed),
+						Toast.LENGTH_SHORT
+					).show()
+				}
+			},
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.feature_settings_general_reports),
 					contentDescription = null
 				)
 			}

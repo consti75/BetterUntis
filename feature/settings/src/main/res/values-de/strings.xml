@@ -675,4 +675,7 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_background_holiday_desc">Hintergrund von Ferien- und Feiertagen im Stundenplan (durchsichtig = wie bisher)</string>
     <string name="feature_settings_mega_background_absence">Fehlzeiten</string>
     <string name="feature_settings_mega_background_absence_desc">Markiert im eigenen Stundenplan die Zeiten, in denen du gefehlt hast (z. B. krank) – durchsichtig = aus</string>
+    <string name="feature_settings_preference_info_export_logs">Protokolle exportieren</string>
+    <string name="feature_settings_preference_info_export_logs_desc">Protokoll der App als Textdatei speichern und teilen (Passwörter und Tokens werden entfernt)</string>
+    <string name="feature_settings_preference_info_export_logs_failed">Das Protokoll konnte nicht exportiert werden</string>
 </resources>

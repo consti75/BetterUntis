@@ -191,4 +191,5 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
 	SettingsSearchEntry(R.string.feature_settings_preference_info_license, R.string.feature_settings_preference_info_license_desc, R.string.feature_settings_preference_info_general, R.string.feature_settings_preferences_info) { SettingsRoute.About },
 	SettingsSearchEntry(R.string.feature_settings_preference_info_contributors, R.string.feature_settings_preference_info_contributors_desc, R.string.feature_settings_preference_info_general, R.string.feature_settings_preferences_info) { SettingsRoute.About },
 	SettingsSearchEntry(R.string.feature_settings_preference_info_libraries, R.string.feature_settings_preference_info_libraries_desc, R.string.feature_settings_preference_info_general, R.string.feature_settings_preferences_info) { SettingsRoute.About },
+	SettingsSearchEntry(R.string.feature_settings_preference_info_export_logs, R.string.feature_settings_preference_info_export_logs_desc, R.string.feature_settings_preference_info_general, R.string.feature_settings_preferences_info) { SettingsRoute.About },
 )

@@ -700,4 +700,7 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_background_holiday_desc">Background of holidays in the timetable (transparent = as before)</string>
     <string name="feature_settings_mega_background_absence">Absences</string>
     <string name="feature_settings_mega_background_absence_desc">Marks the times you were absent (e.g. sick) in your own timetable (transparent = off)</string>
+    <string name="feature_settings_preference_info_export_logs">Export logs</string>
+    <string name="feature_settings_preference_info_export_logs_desc">Save the app\'s log as a text file and share it (passwords and tokens are removed)</string>
+    <string name="feature_settings_preference_info_export_logs_failed">The log could not be exported</string>
 </resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="feature_automute_zen_rule_name">Schule - %1$s</string>
+	<string name="feature_automute_title">Automatisch stummschalten</string>
+	<string name="feature_automute_cancelled_lessons">Auch in ausgefallenen Stunden stummschalten</string>
+	<string name="feature_automute_enable">Automatisch stummschalten</string>
+	<string name="feature_automute_enable_summary">Schaltet während des Unterrichts automatisch „Nicht stören“ ein</string>
+	<string name="feature_automute_minimum_break_length">Minimale Pausenlänge</string>
+	<string name="feature_automute_minimum_break_length_summary">In Pausen, die kürzer sind (in Minuten), bleibt das Handy stumm</string>
+	<string name="feature_automute_mute_priority">Prioritäts-Benachrichtigungen nicht durchlassen</string>
+	<string name="feature_automute_allow_priority">Prioritäts-Benachrichtigungen durchlassen</string>
+</resources>

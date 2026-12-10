@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-	<string name="core_ui_button_ok">Cancel</string>
+	<string name="core_ui_button_ok">OK</string>
 	<string name="core_ui_button_cancel">Cancel</string>
 	<string name="core_ui_button_delete">Delete</string>
 	<string name="core_ui_button_copy">Copy</string>

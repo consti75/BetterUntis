@@ -430,4 +430,6 @@
 	<string name="feature_timetable_mega_now">JETZT</string>
 	<string name="feature_timetable_mega_next">NÄCHSTE</string>
 	<string name="feature_timetable_mega_school_section">Klassen, Lehrer &amp; Räume</string>
+	<string name="feature_timetable_dialog_user_delete_title">Profil löschen?</string>
+	<string name="feature_timetable_dialog_user_delete_message">Möchtest du dieses Profil wirklich löschen?</string>
 </resources>

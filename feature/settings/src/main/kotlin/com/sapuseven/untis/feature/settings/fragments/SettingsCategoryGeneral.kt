@@ -1,5 +1,23 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import com.sapuseven.untis.core.ui.utils.AppLanguage
 import com.sapuseven.untis.core.ui.report.ErrorReportDialog
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
@@ -86,23 +104,7 @@ fun SettingsCategoryGeneral(viewModel: SettingsViewModel) {
 		)
 	}*/
 
-	if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-		val packageName = LocalContext.current.packageName
-		val context = LocalContext.current
-		Preference(
-			title = { Text(text = stringResource(id = R.string.feature_settings_preference_app_language)) },
-			summary = { Text(stringResource(R.string.feature_settings_mega_app_language_desc)) },
-			leadingContent = { Icon(painterResource(R.drawable.feature_settings_general_language), null) },
-			onClick = {
-				context.startActivity(
-					Intent(
-						android.provider.Settings.ACTION_APP_LOCALE_SETTINGS,
-						"package:$packageName".toUri()
-					)
-				)
-			}
-		)
-	}
+	AppLanguagePreference()
 
 	if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
 		val visible by viewModel.userSettingsDataSource.getSettings().map { it.automuteEnable }
@@ -220,4 +222,62 @@ fun SettingsCategoryGeneral(viewModel: SettingsViewModel) {
 		}*/
 	}
 
+}
+
+/** MEGA Untis: App-Sprache – „Automatisch“ folgt der Sprache des Handys */
+@Composable
+private fun AppLanguagePreference() {
+	val context = LocalContext.current
+	var showDialog by remember { mutableStateOf(false) }
+	val current = remember(showDialog) { AppLanguage.current(context) }
+	val automatic = stringResource(R.string.feature_settings_mega_app_language_system)
+	val currentName = AppLanguage.available.firstOrNull { it.first == current }?.second
+		?: if (current == AppLanguage.SYSTEM) automatic else current
+
+	Preference(
+		title = { Text(text = stringResource(id = R.string.feature_settings_preference_app_language)) },
+		summary = { Text(currentName) },
+		leadingContent = { Icon(painterResource(R.drawable.feature_settings_general_language), null) },
+		onClick = { showDialog = true }
+	)
+
+	if (showDialog) {
+		AlertDialog(
+			onDismissRequest = { showDialog = false },
+			title = { Text(stringResource(R.string.feature_settings_preference_app_language)) },
+			text = {
+				Column(Modifier.verticalScroll(rememberScrollState())) {
+					(listOf(AppLanguage.SYSTEM to automatic) + AppLanguage.available).forEach { (tag, name) ->
+						Row(
+							verticalAlignment = Alignment.CenterVertically,
+							modifier = Modifier
+								.fillMaxWidth()
+								.selectable(selected = tag == current, role = Role.RadioButton) {
+									showDialog = false
+									if (tag != current) context.findActivity()?.let { AppLanguage.set(it, tag) }
+								}
+								.padding(vertical = 10.dp)
+						) {
+							RadioButton(selected = tag == current, onClick = null)
+							Text(name, modifier = Modifier.padding(start = 12.dp))
+						}
+					}
+				}
+			},
+			confirmButton = {
+				TextButton(onClick = { showDialog = false }) {
+					Text(stringResource(android.R.string.cancel))
+				}
+			}
+		)
+	}
+}
+
+private fun Context.findActivity(): Activity? {
+	var ctx: Context? = this
+	while (ctx is ContextWrapper) {
+		if (ctx is Activity) return ctx
+		ctx = ctx.baseContext
+	}
+	return null
 }

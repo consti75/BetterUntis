@@ -470,4 +470,6 @@
         <item quantity="one">%1$d Minute zu spät</item>
         <item quantity="other">%1$d Minuten zu spät</item>
     </plurals>
+	<string name="feature_infocenter_dialog_user_delete_title">Profil löschen?</string>
+	<string name="feature_infocenter_dialog_user_delete_message">Möchtest du dieses Profil wirklich löschen?</string>
 </resources>

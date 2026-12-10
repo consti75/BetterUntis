@@ -44,6 +44,11 @@ class MainActivity : ComponentActivity() {
 
 	private val viewModel: MainActivityViewModel by viewModels()
 
+	// MEGA Untis: gewählte App-Sprache (Android 12 und älter)
+	override fun attachBaseContext(newBase: android.content.Context) {
+		super.attachBaseContext(com.sapuseven.untis.core.ui.utils.AppLanguage.wrap(newBase))
+	}
+
 	override fun onCreate(savedInstanceState: Bundle?) {
 		val splashScreen = installSplashScreen()
 		super.onCreate(savedInstanceState)

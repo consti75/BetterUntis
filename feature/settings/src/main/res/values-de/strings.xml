@@ -552,4 +552,5 @@
 	<string name="feature_settings_mega_zoom_default">100 % (Standard)</string>
 	<string name="feature_settings_mega_zoom_gesture">Mit zwei Fingern zoomen</string>
 	<string name="feature_settings_mega_zoom_gesture_desc">Im Stundenplan mit zwei Fingern größer oder kleiner ziehen. Die Größe wird gemerkt.</string>
+	<string name="feature_settings_mega_app_language_system">Automatisch (Sprache des Handys)</string>
 </resources>

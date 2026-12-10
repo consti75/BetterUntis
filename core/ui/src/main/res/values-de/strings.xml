@@ -37,4 +37,10 @@
 	<string name="core_ui_app_icon_hint">Hinweis: Nach dem Wechsel kann das Symbol auf dem Startbildschirm an eine andere Stelle rutschen.</string>
 	<string name="core_ui_link_open">Link öffnen</string>
 	<string name="core_ui_link_loading">Vorschau wird geladen …</string>
+	<string name="core_ui_button_ok">OK</string>
+	<string name="core_ui_button_cancel">Abbrechen</string>
+	<string name="core_ui_button_delete">Löschen</string>
+	<string name="core_ui_button_copy">Kopieren</string>
+	<string name="core_ui_action_close">Schließen</string>
+	<string name="core_ui_profiles_show">Benutzerliste anzeigen</string>
 </resources>

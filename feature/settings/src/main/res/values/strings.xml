@@ -577,4 +577,5 @@
 	<string name="feature_settings_mega_zoom_default">100 % (default)</string>
 	<string name="feature_settings_mega_zoom_gesture">Pinch to zoom</string>
 	<string name="feature_settings_mega_zoom_gesture_desc">Pinch with two fingers in the timetable to make it bigger or smaller. The size is remembered.</string>
+	<string name="feature_settings_mega_app_language_system">Automatic (phone language)</string>
 </resources>

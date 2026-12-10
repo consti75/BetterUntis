@@ -53,8 +53,13 @@
 - **Ferien-Countdown:** „Weihnachtsferien in 9 Schultagen“, in den Ferien „in 5 Tagen ist wieder Schule“
 - Vertretung, Raumänderung, Ausfall, fehlende Lehrkraft und Prüfungen farbig markiert
 - Stunden-Details mit Lehrstoff, Hausaufgaben und anklickbaren Links
-- Eigene Farben und Bilder pro Fach, Farbvorlagen („Pro Fach“ / „Eine Farbe“)
-- Echtzeit-Modus: Benachrichtigung, sobald sich der Stundenplan ändert
+- Eigene Farben und Bilder pro Fach, Farbvorlagen („Pro Fach“ / „Eine Farbe“ / **„Transparent“**)
+- **Durchsichtige Farben:** Pakete „Glas hell“, „Glas dunkel“, „Pastell transparent“, „Neon transparent“ und Deckkraft-Regler für Fach- und Statusfarben
+- **Fächer ausblenden**, die man nicht hat (z. B. andere Religion oder Sprache)
+- Ferien- und Fehltage im Plan farbig hinterlegt
+- Echtzeit-Modus: Benachrichtigung, sobald sich der Stundenplan ändert – auf Wunsch **nur im WLAN**
+- **Wecker** vor der ersten Stunde, die wirklich stattfindet (fällt die 1. Stunde aus, klingelt er später)
+- **Widgets** für den Startbildschirm
 
 ### 🏠 Hausaufgaben
 - Nach Fälligkeit sortiert, mit Fach und Lehrkraft
@@ -72,6 +77,7 @@
 ### 🛏️ Fehlzeiten
 - Alle Abwesenheiten des Schuljahres: entschuldigt, nicht entschuldigt, offen
 - Verspätungen in **Minuten** und umgerechnet in Schulstunden (45 Minuten)
+- **Summen nach Grund** (z. B. Krankheit, Arzttermin)
 
 ### ⌚ Uhr-App (Wear OS)
 - Stundenplan des Tages, nächste Stunde als Kachel und Komplikation
@@ -81,7 +87,11 @@
 - Suche in den Einstellungen
 - Mehrere Profile, Anmeldung per Benutzername/Passwort oder **QR-Code**
 - **Demo-Modus:** Auf dem Anmeldebildschirm „Demo ausprobieren“ antippen und die App mit einer erfundenen Schule testen – ganz ohne WebUntis-Zugang und ohne Internet
-- Freie Räume finden, Nachrichten lesen und schreiben
+- Freie Räume finden, Nachrichten lesen und schreiben – **Anhänge** öffnen, Bilder direkt ansehen, speichern und teilen
+- **Sicherung:** Einstellungen, Farben, Fach-Bilder, Noten, eigene Prüfungen und abgehakte Hausaufgaben exportieren/importieren (ohne Passwörter), auf Wunsch automatisch jede Woche
+- **Profil per QR-Code** auf ein anderes Gerät übertragen
+- **Updates direkt in der App** (einmal am Tag, abschaltbar) – oder über Obtainium
+- **Protokolle exportieren** zur Fehlersuche (Passwörter und Tokens werden entfernt)
 - Neues App-Symbol – das klassische BetterUntis-Symbol und weitere sind in den Einstellungen wählbar
 - Deutsch und Englisch, Hell, Dunkel und OLED-Schwarz
 

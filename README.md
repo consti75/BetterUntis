@@ -52,8 +52,13 @@
 - **Holiday countdown:** "Christmas holidays in 9 school days", during holidays "school starts again in 5 days"
 - Substitutions, room changes, cancellations, missing teachers and exams highlighted in colour
 - Lesson details with lesson topic, homework and clickable links
-- Custom colours and images per subject, colour presets ("per subject" / "single colour")
-- Real-time mode: get a notification as soon as your timetable changes
+- Custom colours and images per subject, colour presets ("per subject" / "single colour" / **"transparent"**)
+- **See-through colours:** presets "Glass light", "Glass dark", "Pastel transparent", "Neon transparent" and an opacity slider for subject and status colours
+- **Hide subjects** you don't take (e.g. another religion or language)
+- Holidays and days of absence highlighted in the timetable
+- Real-time mode: get a notification as soon as your timetable changes – optionally **on Wi-Fi only**
+- **Wake-up alarm** before the first lesson that actually takes place (if the 1st lesson is cancelled, it rings later)
+- Home screen **widgets**
 
 ### 🏠 Homework
 - Sorted by due date, with subject and teacher
@@ -71,6 +76,7 @@
 ### 🛏️ Absences
 - All absences of the school year: excused, unexcused, pending
 - Late arrivals in **minutes** and converted into lessons (45 minutes)
+- **Totals by reason** (e.g. illness, doctor's appointment)
 
 ### ⌚ Watch app (Wear OS)
 - Today's timetable, next lesson as a tile and complication
@@ -80,7 +86,11 @@
 - Search in settings
 - Multiple profiles, login with username/password or **QR code**
 - **Demo mode:** tap "Try the demo" on the login screen to try the app with an invented school – no WebUntis account and no internet needed
-- Find free rooms, read and write messages
+- Find free rooms, read and write messages – open **attachments**, view images directly, save and share them
+- **Backup:** export/import settings, colours, subject images, grades, own exams and checked-off homework (no passwords), optionally automatically every week
+- **Transfer a profile via QR code** to another device
+- **Updates inside the app** (once a day, can be switched off) – or via Obtainium
+- **Export logs** for troubleshooting (passwords and tokens are removed)
 - New app icon – the classic BetterUntis icon and others can be chosen in settings
 - German and English, light, dark and OLED black themes
 

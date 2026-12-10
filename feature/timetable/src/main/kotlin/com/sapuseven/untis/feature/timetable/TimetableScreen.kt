@@ -26,6 +26,12 @@ import com.sapuseven.untis.core.ui.mega.pressScale
 import java.time.format.DateTimeFormatter
 import java.time.temporal.WeekFields
 import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import com.sapuseven.untis.core.ui.mega.LocalMegaBarState
+import com.sapuseven.untis.feature.timetable.details.PeriodDetailsOverlay
+import com.sapuseven.untis.feature.timetable.details.PeriodDetailsRequest
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.foundation.layout.Box
@@ -93,6 +99,14 @@ internal fun TimetableScreen(
 	val megaDesign = LocalMegaDesign.current
 	var todayRequest by remember { mutableIntStateOf(0) }
 
+	// Stunden-Details als Ebene über dem Stundenplan (der Plan bleibt darunter bestehen)
+	var detailsRequest by remember { mutableStateOf<PeriodDetailsRequest?>(null) }
+	val megaBarState = LocalMegaBarState.current
+	val detailsOpen = detailsRequest != null
+	LaunchedEffect(detailsOpen) { megaBarState.overlayOpen = detailsOpen }
+	DisposableEffect(Unit) { onDispose { megaBarState.overlayOpen = false } }
+
+	Box(Modifier.fillMaxSize()) {
 	TimetableDrawer(
 		drawerState = drawerState,
 		displayedElement = uiState.currentElement,
@@ -199,18 +213,17 @@ internal fun TimetableScreen(
 				)*/
 
 				val latestUiState by rememberUpdatedState(uiState)
-				val latestOnPeriodDetails by rememberUpdatedState(onPeriodDetails)
 				val onItemClick: (List<Period>, Int) -> Unit = remember {
 					{ periods, initialPeriod ->
 						// Stunden direkt an die Detailansicht übergeben (kein Nachladen beim Öffnen)
 						com.sapuseven.untis.feature.timetable.details.PeriodDetailsSeed.putPeriods(periods)
 						latestUiState.currentElement?.let { element ->
-							latestOnPeriodDetails(
-								element.id,
-								element.type,
-								latestUiState.currentPage,
-								periods.map(Period::id),
-								initialPeriod
+							detailsRequest = PeriodDetailsRequest(
+								id = element.id,
+								type = element.type,
+								page = latestUiState.currentPage,
+								periodIds = periods.map(Period::id),
+								initialPeriod = initialPeriod
 							)
 						}
 					}
@@ -317,6 +330,14 @@ internal fun TimetableScreen(
 			}
 			//}
 		}
+	}
+
+	PeriodDetailsOverlay(
+		request = detailsRequest,
+		sharedTransitionScope = sharedTransitionScope,
+		onClose = { detailsRequest = null },
+		onElementClick = onElementClick,
+	)
 	}
 
 	// TODO: Implement a nicer animation (see https://m3.material.io/components/dialogs/guidelines#007536b9-76b1-474a-a152-2f340caaff6f)

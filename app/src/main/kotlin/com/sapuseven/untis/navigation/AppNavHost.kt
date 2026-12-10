@@ -37,7 +37,9 @@ import com.sapuseven.untis.core.datastore.model.PeriodTransition
 import com.sapuseven.untis.core.domain.navigation.FeatureRoute
 import com.sapuseven.untis.core.model.timetable.ElementType
 import com.sapuseven.untis.core.ui.mega.LocalGlassHaze
+import com.sapuseven.untis.core.ui.mega.LocalMegaBarState
 import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
+import com.sapuseven.untis.core.ui.mega.MegaBarState
 import com.sapuseven.untis.core.ui.mega.MegaDesign
 import com.sapuseven.untis.core.ui.mega.MegaPillBar
 import com.sapuseven.untis.core.ui.mega.MegaPillItem
@@ -105,11 +107,12 @@ fun AppNavHost(
 		}
 	}
 
+	val megaBarState = remember { MegaBarState() }
 	val hazeState = rememberHazeState()
 	val blur = megaDesign.enabled && megaDesign.glassBlur
 
 	Box(modifier.fillMaxSize()) {
-		CompositionLocalProvider(LocalMegaDesign provides megaDesign) {
+		CompositionLocalProvider(LocalMegaDesign provides megaDesign, LocalMegaBarState provides megaBarState) {
 			SharedTransitionLayout(
 				// Nur mit Glas-Unschärfe wird der Inhalt für die Leiste mitgezeichnet
 				modifier = if (blur) Modifier.hazeSource(hazeState) else Modifier
@@ -210,7 +213,7 @@ fun AppNavHost(
 			val currentTab = backStackEntry?.destination?.megaTab()
 
 			AnimatedVisibility(
-				visible = currentTab != null,
+				visible = currentTab != null && !megaBarState.overlayOpen,
 				enter = slideInVertically { it } + fadeIn(),
 				exit = slideOutVertically { it } + fadeOut(),
 				modifier = Modifier.align(Alignment.BottomCenter)

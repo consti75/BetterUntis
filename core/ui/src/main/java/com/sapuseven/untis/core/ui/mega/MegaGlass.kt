@@ -36,6 +36,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
@@ -88,6 +91,14 @@ data class MegaDesign(
 }
 
 val LocalMegaDesign = staticCompositionLocalOf { MegaDesign() }
+
+/** Ebenen über dem Inhalt (z. B. die Stunden-Details) blenden die schwebende Leiste aus. */
+@Stable
+class MegaBarState {
+	var overlayOpen by mutableStateOf(false)
+}
+
+val LocalMegaBarState = staticCompositionLocalOf { MegaBarState() }
 
 /** Der Inhalt, den schwebende Glasflächen verschwimmen lassen. Null = keine Unschärfe, nur getönte Fläche. */
 val LocalGlassHaze = staticCompositionLocalOf<HazeState?> { null }

@@ -129,6 +129,8 @@ message UserSettings {
   bool megaNewDesign = 77;
   // MEGA Untis: Glas-Unschärfe hinter der schwebenden Leiste (nur mit neuem Design)
   bool megaGlassBlur = 78 [default = true];
+  // MEGA Untis: Beschriftung unter den Symbolen der schwebenden Leiste
+  bool megaBarLabels = 79 [default = true];
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

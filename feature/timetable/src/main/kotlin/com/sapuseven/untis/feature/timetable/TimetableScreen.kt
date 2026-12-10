@@ -92,6 +92,7 @@ internal fun TimetableScreen(
 	onUserListClick: () -> Unit,
 	onElementClick: (id: Long?, type: ElementType?) -> Unit,
 	onPeriodDetails: (id: Long, type: ElementType, timetablePage: Int, periodIds: List<Long>, initialPeriod: Int) -> Unit,
+	tabOverlay: @Composable () -> Unit = {},
 ) {
 	val scope = rememberCoroutineScope()
 	val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -331,6 +332,10 @@ internal fun TimetableScreen(
 			//}
 		}
 	}
+
+	// Neues Design: Hausaufgaben, Prüfungen, Fehlzeiten und „Mehr“ liegen als Ebene über dem Plan,
+	// damit der Plan beim Zurückwechseln nicht neu aufgebaut werden muss
+	tabOverlay()
 
 	PeriodDetailsOverlay(
 		request = detailsRequest,

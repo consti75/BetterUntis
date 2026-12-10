@@ -52,6 +52,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.sapuseven.untis.core.ui.mega.LocalMegaBarState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -206,7 +207,8 @@ fun <T> WeekViewEvent(
 	// MEGA Untis: aktuelle / nächste Stunde
 	val highlight = if (isFullDayEvent) null else LocalLessonHighlights.current[event.id]
 	val accent = textStyle.color.takeIf { it.isSpecified } ?: Color.White
-	val pulse = if (highlight == LessonHighlight.NOW) {
+	// Liegt eine Seite über dem Plan, pausiert das Pulsieren (spart Akku, der Plan ist ja verdeckt)
+	val pulse = if (highlight == LessonHighlight.NOW && LocalMegaBarState.current.let { !it.pageOverlay && !it.overlayOpen }) {
 		rememberInfiniteTransition(label = "nowPulse").animateFloat(
 			initialValue = 0.45f,
 			targetValue = 1f,

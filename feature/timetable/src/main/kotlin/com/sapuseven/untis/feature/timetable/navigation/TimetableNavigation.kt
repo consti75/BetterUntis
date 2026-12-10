@@ -114,6 +114,7 @@ fun NavGraphBuilder.timetableScreen(
 	periodDetailsDestination: NavGraphBuilder.() -> Unit,
 	periodTransition: () -> PeriodTransition = { PeriodTransition.TRANSITION_SHEET },
 	isTabSwitch: AnimatedContentTransitionScope<NavBackStackEntry>.() -> Boolean = { false },
+	tabOverlay: @Composable () -> Unit = {},
 ) {
 	navigation<TimetableBaseRoute>(startDestination = TimetableRoute()) {
 		composable<TimetableRoute>(
@@ -156,7 +157,8 @@ fun NavGraphBuilder.timetableScreen(
 				onElementClick = onElementClick,
 				onPeriodDetails = onPeriodDetails,
 				sharedTransitionScope = sharedTransitionScope,
-				animatedVisibilityScope = this
+				animatedVisibilityScope = this,
+				tabOverlay = tabOverlay,
 			)
 		}
 
@@ -249,6 +251,22 @@ fun NavGraphBuilder.periodDetailsScreen(
 /** Wechsel zwischen den Knöpfen der schwebenden Leiste: kurzes Überblenden statt Schieben */
 const val TAB_FADE_IN_MILLIS = 220
 const val TAB_FADE_OUT_MILLIS = 120
+
+/** „Mehr“-Seite als Inhalt (für die Ebene über dem Stundenplan im neuen Design) */
+@Composable
+fun MegaMoreContent(
+	routes: List<FeatureRouteItem>,
+	onNavigate: (Any) -> Unit,
+	onElementClick: (id: Long?, type: ElementType?) -> Unit,
+	onUserListClick: () -> Unit,
+) {
+	com.sapuseven.untis.feature.timetable.more.MoreScreen(
+		routes = routes,
+		onNavigate = onNavigate,
+		onElementClick = onElementClick,
+		onUserListClick = onUserListClick,
+	)
+}
 
 /** „Mehr“-Seite (neues Design): Profil, Favoriten, Stundenpläne der Schule und alle weiteren Seiten */
 fun NavGraphBuilder.moreScreen(

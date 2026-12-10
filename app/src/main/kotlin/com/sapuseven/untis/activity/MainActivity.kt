@@ -141,6 +141,7 @@ class MainActivity : ComponentActivity() {
 							com.sapuseven.untis.core.ui.mega.MegaDesign(
 								enabled = settings?.megaNewDesign == true,
 								glassBlur = settings?.megaGlassBlur != false,
+								barLabels = settings?.megaBarLabels != false,
 							)
 						},
 					)

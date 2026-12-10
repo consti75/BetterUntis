@@ -1,5 +1,22 @@
 package com.sapuseven.untis.navigation
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.sapuseven.untis.feature.infocenter.AbsencesScreen
+import com.sapuseven.untis.feature.infocenter.ExamsScreen
+import com.sapuseven.untis.feature.infocenter.HomeworkScreen
+import com.sapuseven.untis.feature.timetable.navigation.MegaMoreContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -111,6 +128,11 @@ fun AppNavHost(
 	val hazeState = rememberHazeState()
 	val blur = megaDesign.enabled && megaDesign.glassBlur
 
+	// Neues Design: Seite der Leiste, die gerade über dem Stundenplan liegt (null = Stundenplan selbst)
+	val overlayTabState = rememberSaveable { mutableStateOf<MegaTab?>(null) }
+	val overlayTab = overlayTabState.value.takeIf { megaDesign.enabled }
+	LaunchedEffect(overlayTab) { megaBarState.pageOverlay = overlayTab != null }
+
 	Box(modifier.fillMaxSize()) {
 		CompositionLocalProvider(LocalMegaDesign provides megaDesign, LocalMegaBarState provides megaBarState) {
 			SharedTransitionLayout(
@@ -176,17 +198,33 @@ fun AppNavHost(
 						},
 						periodTransition = { currentPeriodTransition },
 						isTabSwitch = isTabSwitch,
+						tabOverlay = {
+							if (currentMegaDesign.enabled) MegaTabOverlay(
+								tab = overlayTabState.value,
+								onClose = { overlayTabState.value = null },
+								more = {
+									MegaMoreContent(
+										routes = FeatureRoute.moreRoutes(),
+										onNavigate = navController::navigate,
+										onElementClick = { id, type ->
+											overlayTabState.value = null
+											val current = navController.currentBackStackEntry
+												?.takeIf { it.destination.hasRoute<TimetableRoute>() }
+												?.toRoute<TimetableRoute>()
+											// gleicher Stundenplan wie darunter: nur die Ebene schließen
+											if (current == null || current.id != id || current.type != type)
+												navController.navigateToTimetable(id, type)
+										},
+										onUserListClick = navController::navigateToUserList,
+									)
+								}
+							)
+						},
 					)
 
 					moreScreen(
 						// alles aus der Seitenleiste, was nicht unten in der Leiste steht
-						routes = {
-							listOf(
-								roomFinderRoute(),
-								messagesRoute(),
-								settingsRoute(),
-							)
-						},
+						routes = { moreRoutes() },
 						onNavigate = navController::navigate,
 						onElementClick = navController::navigateToTimetable,
 						onUserListClick = navController::navigateToUserList,
@@ -210,7 +248,12 @@ fun AppNavHost(
 
 		if (megaDesign.enabled) {
 			val backStackEntry by navController.currentBackStackEntryAsState()
-			val currentTab = backStackEntry?.destination?.megaTab()
+			val destination = backStackEntry?.destination
+			val currentTab = when {
+				destination == null -> null
+				destination.hasRoute<TimetableRoute>() -> overlayTab ?: MegaTab.TIMETABLE
+				else -> destination.megaTab()
+			}
 
 			AnimatedVisibility(
 				visible = currentTab != null && !megaBarState.overlayOpen,
@@ -222,7 +265,7 @@ fun AppNavHost(
 					MegaBottomBar(
 						currentTab = currentTab,
 						onTabClick = { tab ->
-							navController.navigateToMegaTab(tab, currentTab, backStackEntry)
+							navController.selectMegaTab(tab, backStackEntry, overlayTabState)
 						}
 					)
 				}
@@ -276,34 +319,73 @@ private fun MegaBottomBar(
 	)
 }
 
-/**
- * Wechselt zu einem Knopf der schwebenden Leiste. Der zuletzt gezeigte Stundenplan bleibt dabei
- * immer unten im Verlauf, damit „Zurück“ dorthin führt.
- */
-private fun NavHostController.navigateToMegaTab(tab: MegaTab, currentTab: MegaTab?, entry: NavBackStackEntry?) {
-	when (tab) {
-		MegaTab.TIMETABLE -> {
-			if (currentTab != MegaTab.TIMETABLE) {
-				if (!popBackStack<TimetableRoute>(inclusive = false)) navigateToTimetable()
-			} else if (entry?.toRoute<TimetableRoute>()?.id != null) {
-				// Stundenplan einer Klasse/eines Lehrers offen: zurück zum eigenen
-				navigate(TimetableRoute()) {
-					popUpTo<TimetableBaseRoute>()
-					launchSingleTop = true
-				}
-			}
-		}
+/** Alles aus der Seitenleiste, was nicht unten in der Leiste steht */
+@Composable
+private fun FeatureRoute.moreRoutes() = listOf(
+	roomFinderRoute(),
+	messagesRoute(),
+	settingsRoute(),
+)
 
-		else -> {
-			if (tab == currentTab) return
-			val route: Any = when (tab) {
-				MegaTab.HOMEWORK -> HomeworkRoute
-				MegaTab.EXAMS -> ExamsRoute
-				MegaTab.ABSENCES -> AbsencesRoute
-				else -> MoreRoute
-			}
-			navigate(route) {
-				popUpTo<TimetableRoute>()
+/**
+ * Hausaufgaben, Prüfungen, Fehlzeiten und „Mehr“ als Ebene über dem Stundenplan: Der Plan bleibt
+ * darunter bestehen und muss beim Zurückwechseln nicht neu aufgebaut werden – der Wechsel bleibt
+ * dadurch weich. Die Daten bleiben ebenfalls geladen.
+ */
+@Composable
+private fun MegaTabOverlay(
+	tab: MegaTab?,
+	onClose: () -> Unit,
+	more: @Composable () -> Unit,
+) {
+	BackHandler(enabled = tab != null, onBack = onClose)
+
+	AnimatedContent(
+		targetState = tab,
+		transitionSpec = {
+			val enter = fadeIn(tween(TAB_FADE_IN_MILLIS, delayMillis = 30)) +
+					scaleIn(tween(TAB_FADE_IN_MILLIS + 60, easing = FastOutSlowInEasing), initialScale = 0.96f)
+			val exit = if (targetState == null)
+				// zurück zum Stundenplan: Seite blendet aus und wird dabei minimal kleiner
+				fadeOut(tween(TAB_FADE_IN_MILLIS)) + scaleOut(tween(TAB_FADE_IN_MILLIS), targetScale = 0.98f)
+			else fadeOut(tween(TAB_FADE_OUT_MILLIS))
+			(if (targetState == null) EnterTransition.None else enter)
+				.togetherWith(if (initialState == null) ExitTransition.None else exit)
+				.using(SizeTransform(clip = false))
+		},
+		contentAlignment = Alignment.Center,
+		modifier = Modifier.fillMaxSize(),
+		label = "megaTab"
+	) { page ->
+		when (page) {
+			null -> Box(Modifier.fillMaxSize())
+			MegaTab.HOMEWORK -> HomeworkScreen(onBackClick = onClose)
+			MegaTab.EXAMS -> ExamsScreen(onBackClick = onClose)
+			MegaTab.ABSENCES -> AbsencesScreen(onBackClick = onClose)
+			MegaTab.MORE -> more()
+			MegaTab.TIMETABLE -> Box(Modifier.fillMaxSize())
+		}
+	}
+}
+
+/**
+ * Wechselt zu einem Knopf der schwebenden Leiste. Liegt der Stundenplan oben, wird die Seite nur als
+ * Ebene darübergelegt bzw. weggenommen. Sonst geht es erst zurück zum Stundenplan.
+ */
+private fun NavHostController.selectMegaTab(tab: MegaTab, entry: NavBackStackEntry?, overlayTab: MutableState<MegaTab?>) {
+	val page = tab.takeIf { it != MegaTab.TIMETABLE }
+	if (entry?.destination?.hasRoute<TimetableRoute>() != true) {
+		if (!popBackStack<TimetableRoute>(inclusive = false)) navigateToTimetable()
+		overlayTab.value = page
+		return
+	}
+	when {
+		page != null -> overlayTab.value = page
+		overlayTab.value != null -> overlayTab.value = null
+		entry.toRoute<TimetableRoute>().id != null -> {
+			// Stundenplan einer Klasse/eines Lehrers offen: zurück zum eigenen
+			navigate(TimetableRoute()) {
+				popUpTo<TimetableBaseRoute>()
 				launchSingleTop = true
 			}
 		}

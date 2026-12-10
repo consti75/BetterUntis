@@ -93,6 +93,15 @@ fun SettingsCategoryStyling(
 			value = { it.megaGlassBlur },
 			onValueChange = { megaGlassBlur = it }
 		)
+
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_bar_labels)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_bar_labels_desc)) },
+			enabledCondition = { it.megaNewDesign },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.megaBarLabels },
+			onValueChange = { megaBarLabels = it }
+		)
 	}
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_regular)) {

@@ -1,6 +1,7 @@
 package com.sapuseven.untis.core.ui.common
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
@@ -40,6 +41,8 @@ fun UserSelectorAction(
 
 	if (!showProfileActions && hideIfSingleProfile && users.size <= 1) return
 
+	// Box als Anker: Das Menü öffnet sich direkt unter dem Knopf (nicht am Rand der Zeile)
+	Box {
 	IconButton(onClick = { expanded = true }, modifier = Modifier.testTag("action_users")) {
 		Icon(
 			imageVector = Icons.Outlined.AccountCircle,
@@ -104,6 +107,7 @@ fun UserSelectorAction(
 				)
 			}
 		}
+	}
 	}
 }
 

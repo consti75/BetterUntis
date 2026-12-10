@@ -85,6 +85,8 @@ import kotlin.math.roundToInt
 data class MegaDesign(
 	val enabled: Boolean = false,
 	val glassBlur: Boolean = true,
+	/** Beschriftung unter den Symbolen der Leiste (aus = größere Symbole) */
+	val barLabels: Boolean = true,
 ) {
 	/** Platz über der Navigationsleiste des Systems, den die schwebende Leiste belegt. */
 	val bottomBarSpace get() = if (enabled) MegaGlassDefaults.BarHeight + MegaGlassDefaults.BarBottomMargin + 8.dp else 0.dp
@@ -96,6 +98,9 @@ val LocalMegaDesign = staticCompositionLocalOf { MegaDesign() }
 @Stable
 class MegaBarState {
 	var overlayOpen by mutableStateOf(false)
+
+	/** Eine Seite der Leiste (Hausaufgaben, Prüfungen, …) liegt über dem Stundenplan. */
+	var pageOverlay by mutableStateOf(false)
 }
 
 val LocalMegaBarState = staticCompositionLocalOf { MegaBarState() }
@@ -199,6 +204,7 @@ class MegaPillItem(
 fun MegaPillBar(
 	items: List<MegaPillItem>,
 	modifier: Modifier = Modifier,
+	showLabels: Boolean = LocalMegaDesign.current.barLabels,
 ) {
 	Box(
 		modifier = modifier
@@ -223,7 +229,7 @@ fun MegaPillBar(
 			) {
 				// Wo jeder Knopf liegt, damit die Auswahl dorthin gleiten kann
 				val slots = remember { mutableStateMapOf<Int, IntRange>() }
-				val weights = pillLabelWeights(items.map { it.label }, maxWidth)
+				val weights = if (showLabels) pillLabelWeights(items.map { it.label }, maxWidth) else items.map { 1f }
 
 				SelectionIndicator(
 					span = slots[items.indexOfFirst { it.selected }],
@@ -238,6 +244,7 @@ fun MegaPillBar(
 						PillAction(
 							item = item,
 							weight = weights[index],
+							showLabel = showLabels,
 							modifier = Modifier.onPlaced { coordinates ->
 								val left = coordinates.positionInParent().x.roundToInt()
 								slots[index] = left until left + coordinates.size.width
@@ -272,6 +279,7 @@ private fun SelectionIndicator(span: IntRange?, modifier: Modifier = Modifier) {
 private fun RowScope.PillAction(
 	item: MegaPillItem,
 	weight: Float,
+	showLabel: Boolean,
 	modifier: Modifier = Modifier,
 ) {
 	val contentColor by animateColorAsState(MegaGlassDefaults.contentColor(item.selected), label = "pillContent")
@@ -299,11 +307,12 @@ private fun RowScope.PillAction(
 	) {
 		Icon(
 			painter = item.icon,
-			contentDescription = null,
+			// ohne Beschriftung liest die Bedienungshilfe den Namen am Symbol vor
+			contentDescription = if (showLabel) null else item.label,
 			tint = contentColor,
-			modifier = Modifier.size(22.dp)
+			modifier = Modifier.size(if (showLabel) 22.dp else 28.dp)
 		)
-		Text(
+		if (showLabel) Text(
 			text = item.label,
 			style = MaterialTheme.typography.labelSmall,
 			color = contentColor,

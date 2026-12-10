@@ -52,4 +52,14 @@ class HomeworkCompletionRepositoryImpl @Inject constructor(
 			}
 		}
 	}
+
+	override suspend fun replaceAll(userId: Long, values: Map<Long, Boolean>) {
+		ensureLoaded(userId)
+		mutex.withLock {
+			state.update { it + (userId to values) }
+			withContext(Dispatchers.IO) {
+				runCatching { file(userId).writeText(json.encodeToString(serializer, values)) }
+			}
+		}
+	}
 }

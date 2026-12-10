@@ -45,6 +45,10 @@ data object SettingsRoute {
 	@Serializable
 	data object Notifications
 
+	/** Sicherung der eigenen Daten (MEGA Untis) */
+	@Serializable
+	data object Backup
+
 	@Serializable
 	data object About {
 
@@ -122,6 +126,15 @@ fun NavGraphBuilder.settingsScreen(
 				title = stringResource(id = R.string.feature_settings_preferences_notifications)
 			) { viewModel ->
 				SettingsCategoryNotifications(viewModel)
+			}
+		}
+
+		composable<SettingsRoute.Backup> {
+			SettingsCategoryScreen(
+				navController = navController,
+				title = stringResource(id = R.string.feature_settings_mega_backup)
+			) { viewModel ->
+				com.sapuseven.untis.feature.settings.fragments.SettingsCategoryBackup(viewModel)
 			}
 		}
 

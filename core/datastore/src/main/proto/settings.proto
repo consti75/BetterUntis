@@ -157,6 +157,10 @@ message GlobalSettings {
   bool errorReportingSet = 2;
   bool errorReportingEnable = 3 [default = true];
   bool errorReportingEnableBreadcrumbs = 4 [default = true];
+  // MEGA Untis: automatische Sicherung einmal pro Woche in einen selbst gewählten Ordner
+  bool autoBackupEnable = 5;
+  string autoBackupFolder = 6; // content://-Adresse des Ordners (Storage Access Framework)
+  int64 autoBackupLast = 7;    // Zeitpunkt der letzten automatischen Sicherung (Epoch-Millis)
 }
 
 message Settings {

@@ -13,6 +13,9 @@ interface HomeworkCompletionRepository {
 	fun observe(userId: Long): Flow<Map<Long, Boolean>>
 
 	suspend fun setCompleted(userId: Long, homeworkId: Long, completed: Boolean)
+
+	/** Alle Haken eines Nutzers auf einmal ersetzen (Sicherung einlesen) */
+	suspend fun replaceAll(userId: Long, values: Map<Long, Boolean>)
 }
 
 /** Wendet die eigenen Haken auf den Server-Wert an */

@@ -43,6 +43,7 @@ class SettingsViewModel @AssistedInject constructor(
 	private val changeWatchController: com.sapuseven.untis.core.domain.changes.ChangeWatchController,
 	private val homeworkReminderController: com.sapuseven.untis.core.domain.homework.HomeworkReminderController,
 	private val getOwnSubjects: com.sapuseven.untis.core.domain.timetable.GetOwnSubjectsUseCase,
+	val backupManager: com.sapuseven.untis.feature.settings.backup.BackupManager,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -161,6 +162,8 @@ class SettingsViewModel @AssistedInject constructor(
 
 	fun sendTestReminder(exams: Boolean) =
 		if (exams) homeworkReminderController.sendTestExamNotification() else homeworkReminderController.sendTestNotification()
+
+	fun profileCount(): Int = runCatching { userRepository.getAllUsers().size }.getOrDefault(0)
 
 	fun clearNotifications() {
 		(context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager)?.cancelAll()

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Android-Sicherung ab Android 12. Siehe backup_descriptor.xml für ältere Versionen. -->
 <data-extraction-rules>
-    <cloud-backup>
+	<!-- Sicherung im Google-Konto (höchstens 25 MB, deshalb ohne Fach-Bilder) -->
+	<cloud-backup>
 		<include
 			domain="file"
 			path="datastore/." />
@@ -10,5 +12,38 @@
 		<include
 			domain="database"
 			path="roomfinder.db" />
-    </cloud-backup>
+		<include
+			domain="file"
+			path="grades/." />
+		<include
+			domain="file"
+			path="homework_done/." />
+		<include
+			domain="file"
+			path="homework_reminders/notified.json" />
+	</cloud-backup>
+	<!-- Direkte Übertragung auf ein neues Handy (Kabel/WLAN): alles inklusive Fach-Bilder -->
+	<device-transfer>
+		<include
+			domain="file"
+			path="datastore/." />
+		<include
+			domain="database"
+			path="userdata.db" />
+		<include
+			domain="database"
+			path="roomfinder.db" />
+		<include
+			domain="file"
+			path="grades/." />
+		<include
+			domain="file"
+			path="homework_done/." />
+		<include
+			domain="file"
+			path="homework_reminders/notified.json" />
+		<include
+			domain="file"
+			path="subject_images/." />
+	</device-transfer>
 </data-extraction-rules>

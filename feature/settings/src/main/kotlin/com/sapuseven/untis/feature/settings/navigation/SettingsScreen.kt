@@ -157,6 +157,19 @@ fun SettingsScreen(
 			)
 
 			SettingsCategory(
+				key = SettingsRoute.Backup,
+				title = { Text(stringResource(id = R.string.feature_settings_mega_backup)) },
+				summary = { Text(stringResource(id = R.string.feature_settings_mega_backup_summary)) },
+				icon = {
+					Icon(
+						painter = painterResource(id = R.drawable.settings_backup),
+						contentDescription = null
+					)
+				},
+				onNavigate = onNavigate
+			)
+
+			SettingsCategory(
 				key = SettingsRoute.About,
 				title = { Text(stringResource(id = R.string.feature_settings_preferences_info)) },
 				summary = { Text(stringResource(id = R.string.feature_settings_preferences_info_summary)) },

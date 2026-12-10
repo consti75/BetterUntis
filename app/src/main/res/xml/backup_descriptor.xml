@@ -1,12 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Android-Sicherung bis Android 11 (Google-Konto und Übertragung auf ein neues Handy) -->
 <full-backup-content>
+	<!-- Einstellungen (Design, Farben, Erinnerungen …) -->
 	<include
 		domain="file"
 		path="datastore/." />
+	<!-- Profile -->
 	<include
 		domain="database"
 		path="userdata.db" />
 	<include
 		domain="database"
 		path="roomfinder.db" />
+	<!-- MEGA Untis: Noten und eigene Prüfungen -->
+	<include
+		domain="file"
+		path="grades/." />
+	<!-- MEGA Untis: selbst abgehakte Hausaufgaben -->
+	<include
+		domain="file"
+		path="homework_done/." />
+	<!-- MEGA Untis: welche Erinnerungen schon gezeigt wurden (verhindert doppelte Erinnerungen) -->
+	<include
+		domain="file"
+		path="homework_reminders/notified.json" />
+	<!-- MEGA Untis: Fach-Bilder nur bei direkter Übertragung (Größe der Google-Sicherung ist auf 25 MB begrenzt) -->
+	<include
+		domain="file"
+		path="subject_images/."
+		requireFlags="deviceToDeviceTransfer" />
+	<!--
+		Bewusst nicht gesichert (wird neu geladen bzw. gilt nur für dieses Handy):
+		Cache (Stundenplan, Nachrichten, Ferien), change_watch (letzter Stand für den Echtzeit-Modus),
+		homework_reminders/homework.json, error_reports.
+	-->
 </full-backup-content>

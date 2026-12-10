@@ -61,7 +61,8 @@ data class TimetableColors(
 				strikeCancelled = s.timetableStrikeCancelled,
 				subjectColors = s.subjectColorsMap,
 				projected = if (s.hasBackgroundProjected()) s.backgroundProjected else null,
-				subjectImages = s.subjectImagesMap,
+				// Fehlt die Datei (z. B. nach einer Google-Sicherung ohne Bilder), bleibt die Fachfarbe
+				subjectImages = s.subjectImagesMap.filterValues { java.io.File(it).isFile },
 				subjectPalette = SubjectPalettes.byId(s.subjectPalette).colors,
 				homework = if (s.hasHomeworkIconColor()) s.homeworkIconColor else TimetableColorDefaults.HOMEWORK,
 			)

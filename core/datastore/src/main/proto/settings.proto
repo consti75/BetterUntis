@@ -140,6 +140,10 @@ message UserSettings {
   int32 timetableHighlightStyle = 82;
   // MEGA Untis: Countdown bis zu den nächsten Ferien in der Kopfzeile
   bool megaHolidayCountdown = 83 [default = true];
+  // MEGA Untis: Erinnerungen an Prüfungen (getrennt von den Hausaufgaben schaltbar)
+  bool examReminderEnable = 84 [default = true];
+  repeated HomeworkReminder examReminders = 85;
+  bool examRemindersCustomized = 86; // false = Standard (3 Tage und 1 Tag vorher um 18:00)
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

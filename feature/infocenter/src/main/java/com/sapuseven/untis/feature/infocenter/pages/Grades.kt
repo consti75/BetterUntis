@@ -1,0 +1,518 @@
+package com.sapuseven.untis.feature.infocenter.pages
+
+import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.sapuseven.untis.core.domain.grades.GradeCalculator
+import com.sapuseven.untis.core.domain.grades.SubjectAverage
+import com.sapuseven.untis.core.model.grades.Grade
+import com.sapuseven.untis.core.model.grades.GradeBook
+import com.sapuseven.untis.core.model.grades.GradeType
+import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
+import com.sapuseven.untis.core.ui.timetable.TimetableColors
+import com.sapuseven.untis.feature.infocenter.R
+import com.sapuseven.untis.feature.infocenter.SubjectChoice
+import kotlinx.datetime.toJavaLocalDate
+import java.time.format.DateTimeFormatter
+import kotlin.math.roundToInt
+
+/** Name der Notenart */
+@StringRes
+internal fun GradeType.gradeLabel(): Int = when (this) {
+	GradeType.ORAL -> R.string.feature_infocenter_mega_grade_type_oral
+	GradeType.VOCAB -> R.string.feature_infocenter_mega_grade_type_vocab
+	GradeType.SHORT_TEST -> R.string.feature_infocenter_mega_grade_type_short
+	GradeType.PRESENTATION -> R.string.feature_infocenter_mega_grade_type_presentation
+	GradeType.WRITTEN -> R.string.feature_infocenter_mega_grade_type_written
+	GradeType.OTHER -> R.string.feature_infocenter_mega_grade_type_other
+}
+
+/** Name der Prüfungsart */
+@StringRes
+internal fun GradeType.examLabel(): Int = when (this) {
+	GradeType.WRITTEN -> R.string.feature_infocenter_mega_exam_type_written
+	GradeType.ORAL -> R.string.feature_infocenter_mega_exam_type_oral
+	else -> gradeLabel()
+}
+
+/** Farbe einer Note: grün (gut) bis rot (schlecht) */
+@Composable
+internal fun gradeColor(value: Double): Color = when {
+	value < 1.5 -> Color(0xFF1B9E4B)
+	value < 2.5 -> Color(0xFF5DB12F)
+	value < 3.5 -> Color(0xFFE0A100)
+	value < 4.5 -> Color(0xFFEF7A1A)
+	else -> Color(0xFFD93025)
+}
+
+/** Noten-Seite: Gesamtschnitt und eine aufklappbare Karte pro Fach (MEGA Untis) */
+@Composable
+fun GradesPage(
+	book: GradeBook?,
+	colors: TimetableColors,
+	onAddGrade: (SubjectChoice?) -> Unit,
+	onDeleteGrade: (Grade) -> Unit,
+	onSetMainSubject: (subject: String, main: Boolean) -> Unit,
+) {
+	if (book == null) {
+		Box(Modifier.fillMaxSize()) { InfoCenterLoading() }
+		return
+	}
+	val bottom = LocalMegaDesign.current.bottomBarSpace + 88.dp
+	if (book.grades.isEmpty()) {
+		Column(
+			horizontalAlignment = Alignment.CenterHorizontally,
+			verticalArrangement = Arrangement.Center,
+			modifier = Modifier
+				.fillMaxSize()
+				.padding(start = 32.dp, end = 32.dp, bottom = bottom)
+		) {
+			Text("📒", style = MaterialTheme.typography.displayMedium)
+			Text(
+				stringResource(R.string.feature_infocenter_mega_grades_empty),
+				textAlign = TextAlign.Center,
+				style = MaterialTheme.typography.bodyLarge,
+				modifier = Modifier.padding(top = 12.dp)
+			)
+			Text(
+				stringResource(R.string.feature_infocenter_mega_grades_local_hint),
+				textAlign = TextAlign.Center,
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				modifier = Modifier.padding(top = 8.dp)
+			)
+		}
+		return
+	}
+
+	val subjects = book.grades.groupBy { it.subject }.map { (short, grades) ->
+		val long = grades.lastOrNull { it.subjectLong.isNotBlank() }?.subjectLong.orEmpty()
+		val main = GradeCalculator.isMainSubject(book, short, long)
+		SubjectGrades(SubjectChoice(short, long), grades.sortedByDescending { it.date }, main, GradeCalculator.average(grades, main))
+	}.sortedBy { it.subject.displayName.lowercase() }
+
+	var expanded by rememberSaveable { mutableStateOf<String?>(null) }
+
+	LazyColumn(
+		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = bottom),
+		verticalArrangement = Arrangement.spacedBy(10.dp),
+		modifier = Modifier.fillMaxSize()
+	) {
+		item(key = "overview") { OverviewCard(subjects, book.grades.size, Modifier.animateItem()) }
+		items(subjects, key = { "subject-${it.subject.short}" }) { item ->
+			SubjectGradeCard(
+				item = item,
+				colors = colors,
+				expanded = expanded == item.subject.short,
+				onToggle = { expanded = if (expanded == item.subject.short) null else item.subject.short },
+				onAddGrade = { onAddGrade(item.subject) },
+				onDeleteGrade = onDeleteGrade,
+				onSetMainSubject = { onSetMainSubject(item.subject.short, it) },
+				modifier = Modifier.animateItem()
+			)
+		}
+		item(key = "hint") {
+			Text(
+				stringResource(R.string.feature_infocenter_mega_grades_local_hint),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				textAlign = TextAlign.Center,
+				modifier = Modifier
+					.fillMaxWidth()
+					.padding(top = 4.dp)
+			)
+		}
+	}
+}
+
+internal data class SubjectGrades(
+	val subject: SubjectChoice,
+	val grades: List<Grade>,
+	val main: Boolean,
+	val average: SubjectAverage,
+)
+
+@Composable
+private fun OverviewCard(subjects: List<SubjectGrades>, count: Int, modifier: Modifier = Modifier) {
+	val totals = subjects.mapNotNull { it.average.total }
+	val overall = if (totals.isEmpty()) null else totals.average()
+	Card(
+		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+		modifier = modifier.fillMaxWidth()
+	) {
+		Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(18.dp)) {
+			Column(Modifier.weight(1f)) {
+				Text(
+					stringResource(R.string.feature_infocenter_mega_grades_overall),
+					style = MaterialTheme.typography.titleMedium,
+					fontWeight = FontWeight.Bold
+				)
+				Text(
+					pluralStringResource(R.plurals.feature_infocenter_mega_grades_count, count, count) + " · " +
+						pluralStringResource(R.plurals.feature_infocenter_mega_grades_subjects, subjects.size, subjects.size),
+					style = MaterialTheme.typography.bodyMedium,
+					modifier = Modifier.padding(top = 2.dp)
+				)
+			}
+			Text(
+				overall?.let(GradeCalculator::formatAverage) ?: "–",
+				style = MaterialTheme.typography.displaySmall,
+				fontWeight = FontWeight.Bold
+			)
+		}
+	}
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SubjectGradeCard(
+	item: SubjectGrades,
+	colors: TimetableColors,
+	expanded: Boolean,
+	onToggle: () -> Unit,
+	onAddGrade: () -> Unit,
+	onDeleteGrade: (Grade) -> Unit,
+	onSetMainSubject: (Boolean) -> Unit,
+	modifier: Modifier = Modifier,
+) {
+	val arrow by animateFloatAsState(if (expanded) 180f else 0f, label = "gradeArrow")
+	val lastOral = item.grades.firstOrNull { !it.type.written }
+	val lastWritten = item.grades.firstOrNull { it.type.written }
+	var deleting by remember { mutableStateOf<Grade?>(null) }
+
+	Card(
+		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+		modifier = modifier
+			.fillMaxWidth()
+			.animateContentSize()
+	) {
+		Row(
+			verticalAlignment = Alignment.CenterVertically,
+			modifier = Modifier
+				.clickable(onClick = onToggle)
+				.padding(14.dp)
+		) {
+			SubjectBadge(item.subject.short, colors)
+			Spacer(Modifier.width(14.dp))
+			Column(Modifier.weight(1f)) {
+				Row(verticalAlignment = Alignment.CenterVertically) {
+					Text(
+						item.subject.displayName,
+						style = MaterialTheme.typography.titleMedium,
+						fontWeight = FontWeight.Bold,
+						maxLines = 1,
+						overflow = TextOverflow.Ellipsis,
+						modifier = Modifier.weight(1f, fill = false)
+					)
+					SmallChip(
+						stringResource(if (item.main) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject),
+						modifier = Modifier.padding(start = 6.dp)
+					)
+				}
+				Text(
+					stringResource(R.string.feature_infocenter_mega_grades_last_oral, lastOral?.let { GradeCalculator.format(it.value) } ?: "–") +
+						" · " +
+						stringResource(R.string.feature_infocenter_mega_grades_last_written, lastWritten?.let { GradeCalculator.format(it.value) } ?: "–"),
+					style = MaterialTheme.typography.bodySmall,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					modifier = Modifier.padding(top = 2.dp)
+				)
+				item.average.total?.let {
+					Text(
+						stringResource(R.string.feature_infocenter_mega_grades_report_short, GradeCalculator.reportGrade(it)),
+						style = MaterialTheme.typography.labelMedium,
+						fontWeight = FontWeight.Bold,
+						color = MaterialTheme.colorScheme.primary,
+						modifier = Modifier.padding(top = 2.dp)
+					)
+				}
+			}
+			Spacer(Modifier.width(8.dp))
+			AverageBubble(item.average.total)
+			Icon(
+				Icons.Outlined.KeyboardArrowDown,
+				contentDescription = null,
+				modifier = Modifier
+					.padding(start = 4.dp)
+					.rotate(arrow)
+			)
+		}
+
+		AnimatedVisibility(
+			visible = expanded,
+			enter = expandVertically() + fadeIn(),
+			exit = shrinkVertically() + fadeOut()
+		) {
+			Column(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 14.dp)) {
+				MainSubjectToggle(item.main, onSetMainSubject)
+
+				Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+					AverageTile(
+						stringResource(R.string.feature_infocenter_mega_grades_avg_oral),
+						item.average.oral,
+						"${item.average.oralWeight} %",
+						Modifier.weight(1f)
+					)
+					AverageTile(
+						stringResource(R.string.feature_infocenter_mega_grades_avg_written),
+						item.average.written,
+						"${item.average.writtenWeight} %",
+						Modifier.weight(1f)
+					)
+					AverageTile(
+						stringResource(R.string.feature_infocenter_mega_grades_avg_total),
+						item.average.total,
+						item.average.total?.let { stringResource(R.string.feature_infocenter_mega_grades_report_short, GradeCalculator.reportGrade(it)) },
+						Modifier.weight(1f),
+						highlight = true
+					)
+				}
+
+				Text(
+					stringResource(R.string.feature_infocenter_mega_grades_distribution),
+					style = MaterialTheme.typography.titleSmall,
+					fontWeight = FontWeight.Bold,
+					modifier = Modifier.padding(top = 16.dp, bottom = 6.dp)
+				)
+				Distribution(item.grades)
+
+				Text(
+					stringResource(R.string.feature_infocenter_mega_grades_all),
+					style = MaterialTheme.typography.titleSmall,
+					fontWeight = FontWeight.Bold,
+					modifier = Modifier.padding(top = 16.dp, bottom = 2.dp)
+				)
+				item.grades.forEachIndexed { index, grade ->
+					if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+					GradeRow(grade, onDelete = { deleting = grade })
+				}
+
+				TextButton(onClick = onAddGrade, modifier = Modifier.padding(top = 6.dp)) {
+					Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+					Text(
+						stringResource(R.string.feature_infocenter_mega_grades_add_for, item.subject.displayName),
+						modifier = Modifier.padding(start = 6.dp)
+					)
+				}
+			}
+		}
+	}
+
+	deleting?.let { grade ->
+		AlertDialog(
+			onDismissRequest = { deleting = null },
+			title = { Text(stringResource(R.string.feature_infocenter_mega_grades_delete_title)) },
+			text = {
+				Text(
+					stringResource(
+						R.string.feature_infocenter_mega_grades_delete_text,
+						GradeCalculator.format(grade.value),
+						stringResource(grade.type.gradeLabel())
+					)
+				)
+			},
+			confirmButton = {
+				TextButton(onClick = {
+					onDeleteGrade(grade)
+					deleting = null
+				}) { Text(stringResource(R.string.feature_infocenter_mega_delete)) }
+			},
+			dismissButton = {
+				TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.feature_infocenter_mega_cancel)) }
+			}
+		)
+	}
+}
+
+@Composable
+private fun AverageBubble(total: Double?) {
+	val color = total?.let { gradeColor(it) } ?: MaterialTheme.colorScheme.surfaceVariant
+	Box(
+		contentAlignment = Alignment.Center,
+		modifier = Modifier
+			.size(width = 58.dp, height = 40.dp)
+			.background(color, RoundedCornerShape(12.dp))
+	) {
+		Text(
+			total?.let(GradeCalculator::formatAverage) ?: "–",
+			style = MaterialTheme.typography.titleMedium,
+			fontWeight = FontWeight.Bold,
+			color = if (total == null) MaterialTheme.colorScheme.onSurfaceVariant
+			else if (color.luminance() > 0.5f) Color.Black else Color.White
+		)
+	}
+}
+
+@Composable
+private fun AverageTile(label: String, value: Double?, caption: String?, modifier: Modifier = Modifier, highlight: Boolean = false) {
+	Surface(
+		shape = RoundedCornerShape(16.dp),
+		color = if (highlight) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
+		modifier = modifier
+	) {
+		Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(vertical = 10.dp, horizontal = 6.dp)) {
+			Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+			Text(
+				value?.let(GradeCalculator::formatAverage) ?: "–",
+				style = MaterialTheme.typography.titleLarge,
+				fontWeight = FontWeight.Bold,
+				color = value?.let { gradeColor(it) } ?: MaterialTheme.colorScheme.onSurfaceVariant
+			)
+			caption?.let {
+				Text(
+					it,
+					style = MaterialTheme.typography.labelSmall,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					maxLines = 1,
+					overflow = TextOverflow.Ellipsis
+				)
+			}
+		}
+	}
+}
+
+/** Wie oft welche Note vorkommt (1 bis 6) */
+@Composable
+private fun Distribution(grades: List<Grade>) {
+	val counts = (1..6).associateWith { n -> grades.count { it.value.roundToInt().coerceIn(1, 6) == n } }
+	val max = (counts.values.maxOrNull() ?: 0).coerceAtLeast(1)
+	Row(
+		horizontalArrangement = Arrangement.spacedBy(8.dp),
+		verticalAlignment = Alignment.Bottom,
+		modifier = Modifier
+			.fillMaxWidth()
+			.height(96.dp)
+	) {
+		(1..6).forEach { n ->
+			val count = counts[n] ?: 0
+			val fraction by animateFloatAsState(count.toFloat() / max, label = "distribution")
+			Column(
+				horizontalAlignment = Alignment.CenterHorizontally,
+				verticalArrangement = Arrangement.Bottom,
+				modifier = Modifier
+					.weight(1f)
+					.fillMaxHeight()
+			) {
+				if (count > 0) Text("$count", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
+				Box(
+					Modifier
+						.fillMaxWidth()
+						.height(56.dp * fraction + 3.dp)
+						.background(
+							if (count > 0) gradeColor(n.toDouble()) else MaterialTheme.colorScheme.outlineVariant,
+							RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp)
+						)
+				)
+				Text("$n", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 2.dp))
+			}
+		}
+	}
+}
+
+@Composable
+private fun GradeRow(grade: Grade, onDelete: () -> Unit) {
+	Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 6.dp)) {
+		val color = gradeColor(grade.value)
+		Box(
+			contentAlignment = Alignment.Center,
+			modifier = Modifier
+				.size(40.dp)
+				.background(color, RoundedCornerShape(10.dp))
+		) {
+			Text(
+				GradeCalculator.format(grade.value),
+				style = MaterialTheme.typography.titleSmall,
+				fontWeight = FontWeight.Bold,
+				color = if (color.luminance() > 0.5f) Color.Black else Color.White
+			)
+		}
+		Column(
+			Modifier
+				.weight(1f)
+				.padding(horizontal = 12.dp)
+		) {
+			Text(stringResource(grade.type.gradeLabel()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+			Text(
+				grade.date.toJavaLocalDate().format(DateTimeFormatter.ofPattern("EEE, d. MMM yyyy")) + " · " +
+					stringResource(if (grade.type.written) R.string.feature_infocenter_mega_grade_counts_written else R.string.feature_infocenter_mega_grade_counts_oral),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant
+			)
+			if (grade.note.isNotBlank()) Text(grade.note, style = MaterialTheme.typography.bodySmall)
+		}
+		IconButton(onClick = onDelete) {
+			Icon(
+				Icons.Outlined.Delete,
+				contentDescription = stringResource(R.string.feature_infocenter_mega_delete),
+				tint = MaterialTheme.colorScheme.onSurfaceVariant
+			)
+		}
+	}
+}
+
+@Composable
+internal fun SmallChip(text: String, modifier: Modifier = Modifier, color: Color = MaterialTheme.colorScheme.secondaryContainer) {
+	Surface(shape = RoundedCornerShape(50), color = color, modifier = modifier) {
+		Text(
+			text,
+			style = MaterialTheme.typography.labelSmall,
+			maxLines = 1,
+			modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
+		)
+	}
+}

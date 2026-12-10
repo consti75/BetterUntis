@@ -1,0 +1,395 @@
+package com.sapuseven.untis.feature.infocenter.pages
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.DateRange
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.sapuseven.untis.core.domain.grades.GradeCalculator
+import com.sapuseven.untis.core.model.grades.GradeBook
+import com.sapuseven.untis.core.model.grades.GradeType
+import com.sapuseven.untis.core.ui.dialogs.DatePickerDialog
+import com.sapuseven.untis.feature.infocenter.R
+import com.sapuseven.untis.feature.infocenter.SubjectChoice
+import kotlinx.coroutines.launch
+import kotlinx.datetime.Clock
+import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.plus
+import kotlinx.datetime.toJavaLocalDate
+import kotlinx.datetime.toKotlinLocalDate
+import kotlinx.datetime.todayIn
+import java.time.format.DateTimeFormatter
+
+private val GRADE_TYPES = listOf(GradeType.ORAL, GradeType.VOCAB, GradeType.SHORT_TEST, GradeType.PRESENTATION, GradeType.WRITTEN, GradeType.OTHER)
+private val EXAM_TYPES = listOf(GradeType.WRITTEN, GradeType.SHORT_TEST, GradeType.VOCAB, GradeType.PRESENTATION, GradeType.ORAL, GradeType.OTHER)
+
+/** Eingabe einer neuen Note (MEGA Untis) */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AddGradeSheet(
+	subjects: List<SubjectChoice>?,
+	book: GradeBook,
+	preselected: SubjectChoice?,
+	onDismiss: () -> Unit,
+	onSave: (subject: SubjectChoice, main: Boolean, type: GradeType, value: Double, date: LocalDate, note: String) -> Unit,
+) {
+	var subject by remember { mutableStateOf(preselected) }
+	var main by remember(subject) {
+		mutableStateOf(subject?.let { GradeCalculator.isMainSubject(book, it.short, it.long) } ?: false)
+	}
+	var type by rememberSaveable { mutableStateOf(GradeType.ORAL) }
+	var grade by rememberSaveable { mutableIntStateOf(0) }
+	var tendency by rememberSaveable { mutableIntStateOf(0) } // -1 = plus (besser), 0 = glatt, 1 = minus
+	var date by remember { mutableStateOf(today()) }
+	var note by rememberSaveable { mutableStateOf("") }
+
+	SheetFrame(stringResource(R.string.feature_infocenter_mega_grade_add_title), onDismiss) { close ->
+		SubjectPicker(subjects, book.grades.map { SubjectChoice(it.subject, it.subjectLong) }, subject) { subject = it }
+
+		if (subject != null) {
+			SectionTitle(stringResource(R.string.feature_infocenter_mega_grade_kind))
+			MainSubjectToggle(main) { main = it }
+			Text(
+				stringResource(R.string.feature_infocenter_mega_grade_kind_hint),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				modifier = Modifier.padding(top = 4.dp)
+			)
+		}
+
+		SectionTitle(stringResource(R.string.feature_infocenter_mega_grade_type))
+		TypePicker(GRADE_TYPES, type, label = { it.gradeLabel() }) { type = it }
+		Text(
+			stringResource(if (type.written) R.string.feature_infocenter_mega_grade_counts_written else R.string.feature_infocenter_mega_grade_counts_oral),
+			style = MaterialTheme.typography.bodySmall,
+			color = MaterialTheme.colorScheme.onSurfaceVariant,
+			modifier = Modifier.padding(top = 4.dp)
+		)
+
+		SectionTitle(stringResource(R.string.feature_infocenter_mega_grade_value))
+		Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+			(1..6).forEach { n ->
+				val selected = grade == n
+				val color = gradeColor(n.toDouble())
+				Box(
+					contentAlignment = Alignment.Center,
+					modifier = Modifier
+						.weight(1f)
+						.aspectRatio(1f)
+						.clip(RoundedCornerShape(14.dp))
+						.background(if (selected) color else MaterialTheme.colorScheme.surfaceContainerHighest)
+						.border(2.dp, if (selected) color else Color.Transparent, RoundedCornerShape(14.dp))
+						.clickable { grade = n }
+				) {
+					Text(
+						"$n",
+						style = MaterialTheme.typography.titleLarge,
+						fontWeight = FontWeight.Bold,
+						color = if (!selected) MaterialTheme.colorScheme.onSurface
+						else if (color.luminance() > 0.5f) Color.Black else Color.White
+					)
+				}
+			}
+		}
+		SingleChoiceSegmentedButtonRow(
+			Modifier
+				.fillMaxWidth()
+				.padding(top = 8.dp)
+		) {
+			listOf(-1 to "+", 0 to stringResource(R.string.feature_infocenter_mega_grade_plain), 1 to "−").forEachIndexed { index, (value, text) ->
+				SegmentedButton(
+					selected = tendency == value,
+					onClick = { tendency = value },
+					shape = SegmentedButtonDefaults.itemShape(index, 3),
+					label = { Text(text) }
+				)
+			}
+		}
+
+		SectionTitle(stringResource(R.string.feature_infocenter_mega_date))
+		DateButton(date) { date = it }
+
+		OutlinedTextField(
+			value = note,
+			onValueChange = { note = it },
+			label = { Text(stringResource(R.string.feature_infocenter_mega_note)) },
+			singleLine = true,
+			modifier = Modifier
+				.fillMaxWidth()
+				.padding(top = 12.dp)
+		)
+
+		val value = grade + tendency * 0.25
+		Button(
+			enabled = subject != null && grade > 0,
+			onClick = {
+				val s = subject ?: return@Button
+				onSave(s, main, type, value, date, note)
+				close()
+			},
+			modifier = Modifier
+				.fillMaxWidth()
+				.padding(top = 16.dp)
+				.height(52.dp)
+		) {
+			Text(
+				if (grade > 0) stringResource(R.string.feature_infocenter_mega_grade_save, GradeCalculator.format(value))
+				else stringResource(R.string.feature_infocenter_mega_save)
+			)
+		}
+	}
+}
+
+/** Eingabe einer eigenen Prüfung (MEGA Untis) */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AddExamSheet(
+	subjects: List<SubjectChoice>?,
+	known: List<SubjectChoice>,
+	onDismiss: () -> Unit,
+	onSave: (subject: SubjectChoice, type: GradeType, date: LocalDate, note: String) -> Unit,
+) {
+	var subject by remember { mutableStateOf<SubjectChoice?>(null) }
+	var type by rememberSaveable { mutableStateOf(GradeType.WRITTEN) }
+	var date by remember { mutableStateOf(today().plus(DatePeriod(days = 7))) }
+	var note by rememberSaveable { mutableStateOf("") }
+
+	SheetFrame(stringResource(R.string.feature_infocenter_mega_exam_add_title), onDismiss) { close ->
+		Text(
+			stringResource(R.string.feature_infocenter_mega_exam_add_hint),
+			style = MaterialTheme.typography.bodySmall,
+			color = MaterialTheme.colorScheme.onSurfaceVariant,
+		)
+		SubjectPicker(subjects, known, subject) { subject = it }
+
+		SectionTitle(stringResource(R.string.feature_infocenter_mega_grade_type))
+		TypePicker(EXAM_TYPES, type, label = { it.examLabel() }) { type = it }
+
+		SectionTitle(stringResource(R.string.feature_infocenter_mega_date))
+		DateButton(date) { date = it }
+
+		OutlinedTextField(
+			value = note,
+			onValueChange = { note = it },
+			label = { Text(stringResource(R.string.feature_infocenter_mega_exam_note)) },
+			modifier = Modifier
+				.fillMaxWidth()
+				.padding(top = 12.dp)
+		)
+
+		Button(
+			enabled = subject != null,
+			onClick = {
+				val s = subject ?: return@Button
+				onSave(s, type, date, note)
+				close()
+			},
+			modifier = Modifier
+				.fillMaxWidth()
+				.padding(top = 16.dp)
+				.height(52.dp)
+		) { Text(stringResource(R.string.feature_infocenter_mega_save)) }
+	}
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SheetFrame(title: String, onDismiss: () -> Unit, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) {
+	val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+	val scope = rememberCoroutineScope()
+	val close: () -> Unit = {
+		scope.launch { state.hide() }.invokeOnCompletion { if (!state.isVisible) onDismiss() }
+	}
+	ModalBottomSheet(onDismissRequest = onDismiss, sheetState = state) {
+		Column(
+			Modifier
+				.verticalScroll(rememberScrollState())
+				.imePadding()
+				.navigationBarsPadding()
+				.padding(start = 20.dp, end = 20.dp, bottom = 16.dp)
+		) {
+			Text(
+				title,
+				style = MaterialTheme.typography.headlineSmall,
+				fontWeight = FontWeight.Bold,
+				modifier = Modifier.padding(bottom = 8.dp)
+			)
+			content(close)
+		}
+	}
+}
+
+@Composable
+private fun SectionTitle(text: String) {
+	Text(
+		text,
+		style = MaterialTheme.typography.titleSmall,
+		fontWeight = FontWeight.Bold,
+		modifier = Modifier.padding(top = 16.dp, bottom = 6.dp)
+	)
+}
+
+/** Auswahl aus den eigenen Fächern, dazu "Anderes Fach" zum Eintippen */
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun SubjectPicker(
+	subjects: List<SubjectChoice>?,
+	known: List<SubjectChoice>,
+	selected: SubjectChoice?,
+	onSelect: (SubjectChoice?) -> Unit,
+) {
+	SectionTitle(stringResource(R.string.feature_infocenter_mega_grade_subject))
+	val options = remember(subjects, known, selected) {
+		(subjects.orEmpty() + known + listOfNotNull(selected))
+			.filter { it.short.isNotBlank() }
+			.distinctBy { it.short }
+			.sortedBy { it.displayName.lowercase() }
+	}
+	var custom by rememberSaveable { mutableStateOf(false) }
+	var customName by rememberSaveable { mutableStateOf("") }
+
+	if (subjects == null) Text(
+		stringResource(R.string.feature_infocenter_mega_grade_subjects_loading),
+		style = MaterialTheme.typography.bodySmall,
+		color = MaterialTheme.colorScheme.onSurfaceVariant,
+		modifier = Modifier.padding(bottom = 6.dp)
+	)
+	FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+		options.forEach { option ->
+			FilterChip(
+				selected = !custom && selected?.short == option.short,
+				onClick = {
+					custom = false
+					onSelect(option)
+				},
+				label = { Text(option.displayName) }
+			)
+		}
+		FilterChip(
+			selected = custom,
+			onClick = {
+				custom = true
+				onSelect(customName.trim().takeIf { it.isNotEmpty() }?.let { SubjectChoice(it, it) })
+			},
+			label = { Text(stringResource(R.string.feature_infocenter_mega_grade_subject_other)) }
+		)
+	}
+	if (custom) OutlinedTextField(
+		value = customName,
+		onValueChange = {
+			customName = it
+			onSelect(it.trim().takeIf { name -> name.isNotEmpty() }?.let { name -> SubjectChoice(name, name) })
+		},
+		label = { Text(stringResource(R.string.feature_infocenter_mega_grade_subject_name)) },
+		singleLine = true,
+		modifier = Modifier
+			.fillMaxWidth()
+			.padding(top = 6.dp)
+	)
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun TypePicker(types: List<GradeType>, selected: GradeType, label: (GradeType) -> Int, onSelect: (GradeType) -> Unit) {
+	FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+		types.forEach { type ->
+			FilterChip(
+				selected = type == selected,
+				onClick = { onSelect(type) },
+				label = { Text(stringResource(label(type))) }
+			)
+		}
+	}
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun MainSubjectToggle(main: Boolean, onChange: (Boolean) -> Unit) {
+	SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+		listOf(true, false).forEachIndexed { index, value ->
+			SegmentedButton(
+				selected = main == value,
+				onClick = { onChange(value) },
+				shape = SegmentedButtonDefaults.itemShape(index, 2),
+				label = {
+					Column(horizontalAlignment = Alignment.CenterHorizontally) {
+						Text(stringResource(if (value) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject))
+						Text(
+							stringResource(if (value) R.string.feature_infocenter_mega_main_subject_desc else R.string.feature_infocenter_mega_side_subject_desc),
+							style = MaterialTheme.typography.labelSmall
+						)
+					}
+				}
+			)
+		}
+	}
+}
+
+@Composable
+private fun DateButton(date: LocalDate, onChange: (LocalDate) -> Unit) {
+	var picker by remember { mutableStateOf(false) }
+	OutlinedButton(onClick = { picker = true }) {
+		Icon(Icons.Outlined.DateRange, contentDescription = null, modifier = Modifier.size(18.dp))
+		Spacer(Modifier.size(8.dp))
+		Text(date.toJavaLocalDate().format(DateTimeFormatter.ofPattern("EEEE, d. MMMM yyyy")))
+	}
+	if (picker) DatePickerDialog(
+		initialSelection = date.toJavaLocalDate(),
+		onDismiss = { picker = false },
+		onDateSelected = {
+			onChange(it.toKotlinLocalDate())
+			picker = false
+		}
+	)
+}
+
+private fun today() = Clock.System.todayIn(TimeZone.currentSystemDefault())

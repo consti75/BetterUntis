@@ -16,6 +16,9 @@ import androidx.core.app.NotificationManagerCompat
 import com.sapuseven.untis.core.datastore.UserSettingsDataSource
 import com.sapuseven.untis.core.domain.homework.ReminderTime
 import com.sapuseven.untis.core.domain.infocenter.GetHomeworkUseCase
+import com.sapuseven.untis.core.domain.infocenter.GetExamsUseCase
+import com.sapuseven.untis.core.domain.grades.GradeBookRepository
+import com.sapuseven.untis.core.model.grades.GradeType
 import com.sapuseven.untis.core.domain.repository.UserRepository
 import com.sapuseven.untis.core.model.user.User
 import com.sapuseven.untis.feature.notifications.R
@@ -48,7 +51,7 @@ import javax.inject.Singleton
 import kotlin.time.Duration.Companion.hours
 
 /**
- * Erinnerungen an Hausaufgaben.
+ * Erinnerungen an Hausaufgaben und Prüfungen (beides getrennt schaltbar).
  *
  * Ablauf: Hausaufgaben laden und als Datei merken → nächsten Zeitpunkt berechnen →
  * Wecker (AlarmManager) stellen → beim Wecken fällige Erinnerungen anzeigen und neu planen.
@@ -61,10 +64,17 @@ class HomeworkReminderEngine @Inject constructor(
 	private val userSettingsDataSource: UserSettingsDataSource,
 	private val getHomework: GetHomeworkUseCase,
 	private val completion: HomeworkCompletionRepository,
+	private val getExams: GetExamsUseCase,
+	private val gradeBook: GradeBookRepository,
 ) {
 	companion object {
 		private const val TAG = "HomeworkReminder"
 		const val CHANNEL = "mega_homework_reminders"
+		const val CHANNEL_EXAMS = "mega_exam_reminders"
+		const val KIND_HOMEWORK = "homework"
+		const val KIND_EXAM = "exam"
+		const val KIND_OWN_EXAM = "own_exam"
+		private const val EXAM_NOTIFICATION_BASE = 7_300_000
 		const val ACTION_ALARM = "com.sapuseven.untis.HOMEWORK_REMINDER"
 		private const val REQUEST_CODE = 7_100_001
 		private const val NOTIFICATION_BASE = 7_200_000
@@ -85,7 +95,17 @@ class HomeworkReminderEngine @Inject constructor(
 		val text: String,
 		val due: String, // yyyy-MM-dd
 		val completed: Boolean,
-	)
+		val kind: String = KIND_HOMEWORK,
+		/** Bei Prüfungen: Art oder Name der Prüfung */
+		val title: String? = null,
+	) {
+		val isExam get() = kind != KIND_HOMEWORK
+	}
+
+	/** Erinnerungszeiten eines Nutzers; leer = ausgeschaltet */
+	private data class UserTimes(val user: User, val homework: List<ReminderTime>, val exams: List<ReminderTime>) {
+		fun timesFor(entry: Entry) = if (entry.isExam) exams else homework
+	}
 
 	private val mutex = Mutex()
 	private val json = Json { ignoreUnknownKeys = true }
@@ -95,44 +115,107 @@ class HomeworkReminderEngine @Inject constructor(
 	private val notifiedFile get() = File(dir, "notified.json")
 
 	/** Nutzer mit eingeschalteten Erinnerungen und eigenem Stundenplan */
-	private suspend fun enabledUsers(): List<Pair<User, List<ReminderTime>>> =
+	private suspend fun enabledUsers(): List<UserTimes> =
 		userRepository.observeAllUsers().first().filter { !it.isAnonymous && it.element != null }.mapNotNull { user ->
 			val settings = userSettingsDataSource.getSettings(user.id).first()
-			if (!settings.homeworkReminderEnable) return@mapNotNull null
-			val times = if (settings.homeworkRemindersCustomized)
+			val homework = if (!settings.homeworkReminderEnable) emptyList()
+			else if (settings.homeworkRemindersCustomized)
 				settings.homeworkRemindersList.map { ReminderTime(it.daysBefore, it.minuteOfDay) }
 			else ReminderTime.DEFAULT
-			if (times.isEmpty()) null else user to times
+			val exams = if (!settings.examReminderEnable) emptyList()
+			else if (settings.examRemindersCustomized)
+				settings.examRemindersList.map { ReminderTime(it.daysBefore, it.minuteOfDay) }
+			else ReminderTime.EXAM_DEFAULT
+			if (homework.isEmpty() && exams.isEmpty()) null else UserTimes(user, homework, exams)
 		}
 
-	/** Hausaufgaben neu laden (mit Zeitlimit), fällige Erinnerungen zeigen, nächsten Wecker stellen */
+	/** Hausaufgaben und Prüfungen neu laden (mit Zeitlimit), fällige Erinnerungen zeigen, nächsten Wecker stellen */
 	suspend fun run(loadTimeoutMillis: Long = 20_000) = mutex.withLock {
 		val users = enabledUsers()
 		if (users.isEmpty()) {
 			cancelAlarm()
 			return@withLock
 		}
-		withTimeoutOrNull(loadTimeoutMillis) { reload(users.map { it.first }) }
+		val byId = users.associateBy { it.user.id }
+		withTimeoutOrNull(loadTimeoutMillis) { reload(users) }
+		applyOwnExams(users)
 		applyOwnCompletion()
 		dismissCompleted()
-		notifyDue(users.toMap().mapKeys { it.key.id })
-		scheduleNext(users.toMap().mapKeys { it.key.id })
+		notifyDue(byId)
+		scheduleNext(byId)
 	}
 
-	private suspend fun reload(users: List<User>) {
-		val loaded = mutableListOf<Entry>()
-		var anySuccess = false
-		users.forEach { user ->
-			// Letztes erfolgreiches Ergebnis (zuerst kommt evtl. der Zwischenspeicher, dann die frischen Daten)
-			val result = runCatching { getHomework(user).toList().lastOrNull { it.isSuccess }?.getOrNull() }
-				.onFailure { Log.w(TAG, "Hausaufgaben konnten nicht geladen werden (Nutzer ${user.id})", it) }
-				.getOrNull() ?: return@forEach
-			anySuccess = true
-			loaded += result.map { hw ->
-				Entry(user.id, hw.id, hw.subject?.shortName, hw.subject?.longName, hw.text, hw.endDate.toString(), hw.completed)
+	/**
+	 * Lädt alles neu. Klappt das Laden für einen Nutzer nicht, bleiben seine bisherigen Einträge
+	 * erhalten – so gehen keine Erinnerungen verloren, nur weil das Internet kurz weg war.
+	 */
+	private suspend fun reload(users: List<UserTimes>) {
+		val old = snapshot()
+		val result = mutableListOf<Entry>()
+		users.forEach { times ->
+			val user = times.user
+			fun keep(kind: String) = old.filter { it.userId == user.id && it.kind == kind }
+
+			if (times.homework.isNotEmpty()) {
+				val homework = runCatching { getHomework(user).toList().lastOrNull { it.isSuccess }?.getOrNull() }
+					.onFailure { Log.w(TAG, "Hausaufgaben konnten nicht geladen werden (Nutzer ${user.id})", it) }
+					.getOrNull()
+				result += homework?.map { hw ->
+					Entry(user.id, hw.id, hw.subject?.shortName, hw.subject?.longName, hw.text, hw.endDate.toString(), hw.completed)
+				} ?: keep(KIND_HOMEWORK)
+			}
+
+			if (times.exams.isNotEmpty()) {
+				val exams = runCatching { getExams(user).toList().lastOrNull { it.isSuccess }?.getOrNull() }
+					.onFailure { Log.w(TAG, "Prüfungen konnten nicht geladen werden (Nutzer ${user.id})", it) }
+					.getOrNull()
+				result += exams?.map { exam ->
+					Entry(
+						userId = user.id,
+						id = exam.id,
+						subjectShort = exam.subject?.shortName,
+						subjectLong = exam.subject?.longName,
+						text = listOfNotNull(exam.text?.takeIf { it.isNotBlank() }).joinToString(),
+						due = exam.startDateTime.date.toString(),
+						completed = false,
+						kind = KIND_EXAM,
+						title = exam.name?.takeIf { it.isNotBlank() } ?: exam.type?.takeIf { it.isNotBlank() }
+					)
+				} ?: keep(KIND_EXAM)
 			}
 		}
-		if (anySuccess) snapshotFile.writeText(json.encodeToString(ListSerializer(Entry.serializer()), loaded))
+		result += old.filter { it.kind == KIND_OWN_EXAM }
+		runCatching { snapshotFile.writeText(json.encodeToString(ListSerializer(Entry.serializer()), result)) }
+	}
+
+	/** Selbst eingetragene Prüfungen kommen vom Handy und sind immer aktuell */
+	private suspend fun applyOwnExams(users: List<UserTimes>) {
+		val own = users.filter { it.exams.isNotEmpty() }.flatMap { times ->
+			gradeBook.observe(times.user.id).first().ownExams.map { exam ->
+				Entry(
+					userId = times.user.id,
+					id = exam.id,
+					subjectShort = exam.subject,
+					subjectLong = exam.subjectLong.ifBlank { null },
+					text = exam.note,
+					due = exam.date.toString(),
+					completed = false,
+					kind = KIND_OWN_EXAM,
+					title = ownExamTitle(exam.type)
+				)
+			}
+		}
+		val entries = snapshot().filter { it.kind != KIND_OWN_EXAM } + own
+		runCatching { snapshotFile.writeText(json.encodeToString(ListSerializer(Entry.serializer()), entries)) }
+	}
+
+	private fun ownExamTitle(type: GradeType) = when (type) {
+		GradeType.WRITTEN -> "Klassenarbeit / Schulaufgabe"
+		GradeType.SHORT_TEST -> "Kurztest / Ex"
+		GradeType.VOCAB -> "Vokabeltest"
+		GradeType.PRESENTATION -> "Referat"
+		GradeType.ORAL -> "Mündliche Abfrage"
+		GradeType.OTHER -> "Prüfung"
 	}
 
 	private fun snapshot(): List<Entry> = runCatching {
@@ -147,15 +230,23 @@ class HomeworkReminderEngine @Inject constructor(
 		LocalDateTime(due.minus(DatePeriod(days = time.daysBefore)), LocalTime.fromSecondOfDay(time.minuteOfDay.coerceIn(0, 1439) * 60))
 			.toInstant(zone)
 
-	private fun key(entry: Entry, time: ReminderTime) = "${entry.userId}|${entry.id}|${entry.due}|${time.daysBefore}|${time.minuteOfDay}"
+	private fun key(entry: Entry, time: ReminderTime): String {
+		// Hausaufgaben behalten das alte Format, damit nach dem Update nichts doppelt kommt
+		val id = when (entry.kind) {
+			KIND_EXAM -> "e${entry.id}"
+			KIND_OWN_EXAM -> "o${entry.id}"
+			else -> entry.id.toString()
+		}
+		return "${entry.userId}|$id|${entry.due}|${time.daysBefore}|${time.minuteOfDay}"
+	}
 
-	private fun notifyDue(timesByUser: Map<Long, List<ReminderTime>>) {
+	private fun notifyDue(timesByUser: Map<Long, UserTimes>) {
 		val now = Clock.System.now()
 		val sent = notified()
 		val today = Clock.System.todayIn(zone)
 		snapshot().filter { !it.completed }.forEach { entry ->
 			val due = runCatching { LocalDate.parse(entry.due) }.getOrNull() ?: return@forEach
-			timesByUser[entry.userId].orEmpty().forEach { time ->
+			timesByUser[entry.userId]?.timesFor(entry).orEmpty().forEach { time ->
 				val at = reminderInstant(due, time)
 				val k = key(entry, time)
 				if (at <= now && now - at < LATE_LIMIT && k !in sent) {
@@ -175,7 +266,7 @@ class HomeworkReminderEngine @Inject constructor(
 		val entries = snapshot()
 		if (entries.isEmpty()) return
 		val own = entries.map { it.userId }.distinct().associateWith { completion.observe(it).first() }
-		val patched = entries.map { e -> own[e.userId]?.get(e.id)?.let { e.copy(completed = it) } ?: e }
+		val patched = entries.map { e -> if (e.isExam) e else own[e.userId]?.get(e.id)?.let { e.copy(completed = it) } ?: e }
 		if (patched != entries) runCatching {
 			snapshotFile.writeText(json.encodeToString(ListSerializer(Entry.serializer()), patched))
 		}
@@ -184,16 +275,17 @@ class HomeworkReminderEngine @Inject constructor(
 	/** Erinnerungen zu inzwischen abgehakten Hausaufgaben wieder entfernen */
 	private fun dismissCompleted() {
 		val manager = NotificationManagerCompat.from(context)
-		snapshot().filter { it.completed }.forEach { manager.cancel(notificationId(it.id)) }
+		snapshot().filter { it.completed && !it.isExam }.forEach { manager.cancel(notificationId(it)) }
 	}
 
-	private fun notificationId(homeworkId: Long) = NOTIFICATION_BASE + (homeworkId % 100_000).toInt()
+	private fun notificationId(entry: Entry) =
+		(if (entry.isExam) EXAM_NOTIFICATION_BASE else NOTIFICATION_BASE) + (entry.id % 100_000).toInt()
 
-	private fun scheduleNext(timesByUser: Map<Long, List<ReminderTime>>) {
+	private fun scheduleNext(timesByUser: Map<Long, UserTimes>) {
 		val now = Clock.System.now()
 		val next = snapshot().filter { !it.completed }.flatMap { entry ->
 			val due = runCatching { LocalDate.parse(entry.due) }.getOrNull() ?: return@flatMap emptyList()
-			timesByUser[entry.userId].orEmpty().map { reminderInstant(due, it) }
+			timesByUser[entry.userId]?.timesFor(entry).orEmpty().map { reminderInstant(due, it) }
 		}.filter { it > now }.minOrNull()
 		val refreshAt = now + REFRESH_INTERVAL
 		setAlarm(if (next != null && next < refreshAt) next else refreshAt)
@@ -217,7 +309,7 @@ class HomeworkReminderEngine @Inject constructor(
 		} catch (e: SecurityException) {
 			am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, alarmIntent())
 		}
-		Log.i(TAG, "Nächste Prüfung: $at")
+		Log.i(TAG, "Nächste Prüfung der Erinnerungen: $at")
 	}
 
 	private fun cancelAlarm() {
@@ -226,9 +318,15 @@ class HomeworkReminderEngine @Inject constructor(
 
 	fun setupChannel() {
 		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
-		context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
+		val manager = context.getSystemService(NotificationManager::class.java) ?: return
+		manager.createNotificationChannel(
 			NotificationChannel(CHANNEL, "Hausaufgaben-Erinnerungen", NotificationManager.IMPORTANCE_HIGH).apply {
 				description = "Erinnert an Hausaufgaben vor dem Fälligkeitstag"
+			}
+		)
+		manager.createNotificationChannel(
+			NotificationChannel(CHANNEL_EXAMS, "Prüfungs-Erinnerungen", NotificationManager.IMPORTANCE_HIGH).apply {
+				description = "Erinnert vor Klassenarbeiten, Tests und anderen Prüfungen"
 			}
 		)
 	}
@@ -237,19 +335,34 @@ class HomeworkReminderEngine @Inject constructor(
 	fun show(entry: Entry, daysLeft: Int) {
 		if (!ChangeNotifier.canPost(context)) return
 		setupChannel()
-		val subject = entry.subjectLong?.takeIf { it.isNotBlank() } ?: entry.subjectShort ?: "Hausaufgabe"
-		val whenText = when {
-			daysLeft <= 0 -> "heute fällig"
-			daysLeft == 1 -> "morgen fällig"
-			else -> "fällig in $daysLeft Tagen"
-		}
 		val open = context.packageManager.getLaunchIntentForPackage(context.packageName)
 			?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
 			?.let { PendingIntent.getActivity(context, 1, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT) }
-		val text = entry.text.trim().ifBlank { "Keine Beschreibung" }
-		val notification = NotificationCompat.Builder(context, CHANNEL)
+
+		val title: String
+		val text: String
+		if (entry.isExam) {
+			val subject = entry.subjectLong?.takeIf { it.isNotBlank() } ?: entry.subjectShort ?: "Prüfung"
+			val whenText = when {
+				daysLeft <= 0 -> "heute"
+				daysLeft == 1 -> "morgen"
+				else -> "in $daysLeft Tagen"
+			}
+			title = "📝 $subject – ${entry.title ?: "Prüfung"} $whenText"
+			text = entry.text.trim().ifBlank { "Viel Erfolg beim Lernen!" }
+		} else {
+			val subject = entry.subjectLong?.takeIf { it.isNotBlank() } ?: entry.subjectShort ?: "Hausaufgabe"
+			val whenText = when {
+				daysLeft <= 0 -> "heute fällig"
+				daysLeft == 1 -> "morgen fällig"
+				else -> "fällig in $daysLeft Tagen"
+			}
+			title = "📚 $subject – $whenText"
+			text = entry.text.trim().ifBlank { "Keine Beschreibung" }
+		}
+		val notification = NotificationCompat.Builder(context, if (entry.isExam) CHANNEL_EXAMS else CHANNEL)
 			.setSmallIcon(R.drawable.feature_notifications_clock)
-			.setContentTitle("📚 $subject – $whenText")
+			.setContentTitle(title)
 			.setContentText(text)
 			.setStyle(NotificationCompat.BigTextStyle().bigText(text))
 			.setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -257,6 +370,6 @@ class HomeworkReminderEngine @Inject constructor(
 			.setAutoCancel(true)
 			.setContentIntent(open)
 			.build()
-		NotificationManagerCompat.from(context).notify(notificationId(entry.id), notification)
+		NotificationManagerCompat.from(context).notify(notificationId(entry), notification)
 	}
 }

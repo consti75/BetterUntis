@@ -33,6 +33,11 @@ internal interface RepositoryModule {
 	): com.sapuseven.untis.core.domain.homework.HomeworkCompletionRepository
 
 	@Binds
+	fun bindGradeBookRepository(
+		repository: com.sapuseven.untis.core.data.repository.GradeBookRepositoryImpl
+	): com.sapuseven.untis.core.domain.grades.GradeBookRepository
+
+	@Binds
 	fun bindApiDiagnosticsRepository(
 		impl: com.sapuseven.untis.core.data.repository.ApiDiagnosticsRepositoryImpl,
 	): com.sapuseven.untis.core.domain.debug.ApiDiagnosticsRepository

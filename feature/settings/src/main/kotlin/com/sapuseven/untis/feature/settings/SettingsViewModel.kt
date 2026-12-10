@@ -42,7 +42,7 @@ class SettingsViewModel @AssistedInject constructor(
 	private val userRepository: UserRepository,
 	private val changeWatchController: com.sapuseven.untis.core.domain.changes.ChangeWatchController,
 	private val homeworkReminderController: com.sapuseven.untis.core.domain.homework.HomeworkReminderController,
-	private val getTimetable: com.sapuseven.untis.core.domain.timetable.GetTimetableUseCase,
+	private val getOwnSubjects: com.sapuseven.untis.core.domain.timetable.GetOwnSubjectsUseCase,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -69,25 +69,7 @@ class SettingsViewModel @AssistedInject constructor(
 	fun loadMySubjects() {
 		if (_mySubjects.value != null) return
 		viewModelScope.launch {
-			val subjects = runCatching {
-				val user = userRepository.getActiveUser()
-				val element = user.element ?: return@runCatching emptyList()
-				val pages = -4..4
-				suspend fun load(page: Int, from: com.sapuseven.untis.core.domain.cache.FromCache) = runCatching {
-					kotlinx.coroutines.withTimeoutOrNull(20_000) { getTimetable(user, element, page, from).firstOrNull() }?.periods
-				}.getOrNull().orEmpty()
-
-				var periods = pages.flatMap { load(it, com.sapuseven.untis.core.domain.cache.FromCache.IF_HAVE) }
-				if (periods.isEmpty()) {
-					periods = (0..1).flatMap { load(it, com.sapuseven.untis.core.domain.cache.FromCache.CACHED_THEN_LOAD) }
-				}
-				// Nur Fächer aus normalen Stunden – Vertretungsfächer anderer Klassen gehören nicht dazu
-				val regular = periods.filterNot { it.isIrregular() || it.isCancelled() }
-				val source = regular.ifEmpty { periods }
-				source.flatMap { period -> period.elements.filter { it.type == ElementType.SUBJECT && !it.replaced } }
-					.distinctBy { it.shortName }
-			}.getOrDefault(emptyList())
-			_mySubjects.value = subjects
+			_mySubjects.value = runCatching { getOwnSubjects(userRepository.getActiveUser()) }.getOrDefault(emptyList())
 		}
 	}
 
@@ -128,41 +110,57 @@ class SettingsViewModel @AssistedInject constructor(
 
 	// --- Hausaufgaben-Erinnerungen ---
 
-	suspend fun setHomeworkReminder(enabled: Boolean) {
-		userSettingsDataSource.updateSettings { homeworkReminderEnable = enabled }
-		homeworkReminderController.refresh()
-	}
-
-	/** Aktuelle Erinnerungen (Standard, solange nichts geändert wurde) */
-	fun homeworkReminderTimes(settings: com.sapuseven.untis.core.datastore.model.UserSettings?): List<com.sapuseven.untis.core.domain.homework.ReminderTime> =
-		if (settings?.homeworkRemindersCustomized == true)
-			settings.homeworkRemindersList.map { com.sapuseven.untis.core.domain.homework.ReminderTime(it.daysBefore, it.minuteOfDay) }
-		else com.sapuseven.untis.core.domain.homework.ReminderTime.DEFAULT
-
-	private suspend fun saveHomeworkReminderTimes(times: List<com.sapuseven.untis.core.domain.homework.ReminderTime>) {
+	/** Erinnerungen an Hausaufgaben ([exams] = false) oder Prüfungen ([exams] = true) ein-/ausschalten */
+	suspend fun setReminder(exams: Boolean, enabled: Boolean) {
 		userSettingsDataSource.updateSettings {
-			homeworkRemindersCustomized = true
-			clearHomeworkReminders()
-			times.distinct().sortedWith(compareByDescending<com.sapuseven.untis.core.domain.homework.ReminderTime> { it.daysBefore }.thenBy { it.minuteOfDay })
-				.forEach {
-					addHomeworkReminders(
-						com.sapuseven.untis.core.datastore.model.HomeworkReminder.newBuilder()
-							.setDaysBefore(it.daysBefore)
-							.setMinuteOfDay(it.minuteOfDay)
-							.build()
-					)
-				}
+			if (exams) examReminderEnable = enabled else homeworkReminderEnable = enabled
 		}
 		homeworkReminderController.refresh()
 	}
 
-	suspend fun addHomeworkReminder(current: List<com.sapuseven.untis.core.domain.homework.ReminderTime>, time: com.sapuseven.untis.core.domain.homework.ReminderTime) =
-		saveHomeworkReminderTimes(current + time)
+	/** Aktuelle Erinnerungen (Standard, solange nichts geändert wurde) */
+	fun reminderTimes(exams: Boolean, settings: com.sapuseven.untis.core.datastore.model.UserSettings?): List<com.sapuseven.untis.core.domain.homework.ReminderTime> =
+		if (exams) {
+			if (settings?.examRemindersCustomized == true)
+				settings.examRemindersList.map { com.sapuseven.untis.core.domain.homework.ReminderTime(it.daysBefore, it.minuteOfDay) }
+			else com.sapuseven.untis.core.domain.homework.ReminderTime.EXAM_DEFAULT
+		} else {
+			if (settings?.homeworkRemindersCustomized == true)
+				settings.homeworkRemindersList.map { com.sapuseven.untis.core.domain.homework.ReminderTime(it.daysBefore, it.minuteOfDay) }
+			else com.sapuseven.untis.core.domain.homework.ReminderTime.DEFAULT
+		}
 
-	suspend fun removeHomeworkReminder(current: List<com.sapuseven.untis.core.domain.homework.ReminderTime>, time: com.sapuseven.untis.core.domain.homework.ReminderTime) =
-		saveHomeworkReminderTimes(current - time)
+	private suspend fun saveReminderTimes(exams: Boolean, times: List<com.sapuseven.untis.core.domain.homework.ReminderTime>) {
+		val sorted = times.distinct()
+			.sortedWith(compareByDescending<com.sapuseven.untis.core.domain.homework.ReminderTime> { it.daysBefore }.thenBy { it.minuteOfDay })
+			.map {
+				com.sapuseven.untis.core.datastore.model.HomeworkReminder.newBuilder()
+					.setDaysBefore(it.daysBefore)
+					.setMinuteOfDay(it.minuteOfDay)
+					.build()
+			}
+		userSettingsDataSource.updateSettings {
+			if (exams) {
+				examRemindersCustomized = true
+				clearExamReminders()
+				addAllExamReminders(sorted)
+			} else {
+				homeworkRemindersCustomized = true
+				clearHomeworkReminders()
+				addAllHomeworkReminders(sorted)
+			}
+		}
+		homeworkReminderController.refresh()
+	}
 
-	fun sendTestHomeworkNotification() = homeworkReminderController.sendTestNotification()
+	suspend fun addReminder(exams: Boolean, current: List<com.sapuseven.untis.core.domain.homework.ReminderTime>, time: com.sapuseven.untis.core.domain.homework.ReminderTime) =
+		saveReminderTimes(exams, current + time)
+
+	suspend fun removeReminder(exams: Boolean, current: List<com.sapuseven.untis.core.domain.homework.ReminderTime>, time: com.sapuseven.untis.core.domain.homework.ReminderTime) =
+		saveReminderTimes(exams, current - time)
+
+	fun sendTestReminder(exams: Boolean) =
+		if (exams) homeworkReminderController.sendTestExamNotification() else homeworkReminderController.sendTestNotification()
 
 	fun clearNotifications() {
 		(context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager)?.cancelAll()

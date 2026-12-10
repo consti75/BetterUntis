@@ -47,43 +47,83 @@ import com.sapuseven.untis.feature.settings.SettingsViewModel
 import kotlinx.coroutines.launch
 import java.time.LocalTime
 
-/** Einstellungen für die Erinnerungen an Hausaufgaben (MEGA Untis) */
-@OptIn(ExperimentalPermissionsApi::class)
+/** Texte einer Erinnerungs-Gruppe */
+private class ReminderTexts(
+	val category: Int,
+	val enable: Int,
+	val enableDesc: Int,
+	val add: Int,
+	val test: Int,
+	val testDesc: Int,
+	val sameDay: Int,
+	val sameDayOption: Int,
+)
+
+private val HomeworkTexts = ReminderTexts(
+	category = R.string.feature_settings_mega_homework_category,
+	enable = R.string.feature_settings_mega_homework_enable,
+	enableDesc = R.string.feature_settings_mega_homework_enable_desc,
+	add = R.string.feature_settings_mega_homework_add,
+	test = R.string.feature_settings_mega_homework_test,
+	testDesc = R.string.feature_settings_mega_homework_test_desc,
+	sameDay = R.string.feature_settings_mega_homework_same_day,
+	sameDayOption = R.string.feature_settings_mega_homework_option_same_day,
+)
+
+private val ExamTexts = ReminderTexts(
+	category = R.string.feature_settings_mega_exam_category,
+	enable = R.string.feature_settings_mega_exam_enable,
+	enableDesc = R.string.feature_settings_mega_exam_enable_desc,
+	add = R.string.feature_settings_mega_exam_add,
+	test = R.string.feature_settings_mega_exam_test,
+	testDesc = R.string.feature_settings_mega_exam_test_desc,
+	sameDay = R.string.feature_settings_mega_exam_same_day,
+	sameDayOption = R.string.feature_settings_mega_exam_option_same_day,
+)
+
+/** Einstellungen für die Erinnerungen an Hausaufgaben und Prüfungen (MEGA Untis) */
 @Composable
 fun SettingsHomeworkReminders(viewModel: SettingsViewModel) {
+	ReminderGroup(viewModel, exams = false, texts = HomeworkTexts)
+	ReminderGroup(viewModel, exams = true, texts = ExamTexts)
+}
+
+@OptIn(ExperimentalPermissionsApi::class)
+@Composable
+private fun ReminderGroup(viewModel: SettingsViewModel, exams: Boolean, texts: ReminderTexts) {
 	val scope = rememberCoroutineScope()
 	val settings by viewModel.userSettingsDataSource.getSettings().collectAsState(initial = null)
-	val enabled = settings?.homeworkReminderEnable ?: true
-	val times = viewModel.homeworkReminderTimes(settings)
+	val enabled = settings?.let { if (exams) it.examReminderEnable else it.homeworkReminderEnable } ?: true
+	val times = viewModel.reminderTimes(exams, settings)
 
 	val permissionState = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
 		rememberPermissionState(Manifest.permission.POST_NOTIFICATIONS) { granted ->
-			scope.launch { viewModel.setHomeworkReminder(granted) }
+			scope.launch { viewModel.setReminder(exams, granted) }
 		}
 	else null
 
 	var addDialog by remember { mutableStateOf(false) }
 
-	PreferenceGroup(stringResource(R.string.feature_settings_mega_homework_category)) {
+	PreferenceGroup(stringResource(texts.category)) {
 		SwitchPreference(
-			title = { Text(stringResource(R.string.feature_settings_mega_homework_enable)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_mega_homework_enable),
-			summary = { Text(stringResource(R.string.feature_settings_mega_homework_enable_desc)) },
+			title = { Text(stringResource(texts.enable)) },
+			modifier = Modifier.searchTarget(texts.enable),
+			summary = { Text(stringResource(texts.enableDesc)) },
 			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.homeworkReminderEnable },
+			value = { if (exams) it.examReminderEnable else it.homeworkReminderEnable },
 			onValueChange = { enable ->
 				if (enable && permissionState?.status?.isGranted == false) permissionState.launchPermissionRequest()
-				else scope.launch { viewModel.setHomeworkReminder(enable) }
+				else scope.launch { viewModel.setReminder(exams, enable) }
 			}
 		)
 
 		times.forEach { time ->
 			Preference(
-				title = { Text(reminderLabel(time)) },
+				title = { Text(reminderLabel(time, texts.sameDay)) },
 				leadingContent = { Icon(Icons.Outlined.Notifications, contentDescription = null) },
 				trailingContent = {
 					IconButton(
-						onClick = { scope.launch { viewModel.removeHomeworkReminder(times, time) } },
+						onClick = { scope.launch { viewModel.removeReminder(exams, times, time) } },
 						enabled = enabled
 					) {
 						Icon(Icons.Outlined.Delete, contentDescription = stringResource(R.string.feature_settings_mega_homework_remove))
@@ -104,46 +144,48 @@ fun SettingsHomeworkReminders(viewModel: SettingsViewModel) {
 		}
 
 		Preference(
-			title = { Text(stringResource(R.string.feature_settings_mega_homework_add)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_mega_homework_add),
+			title = { Text(stringResource(texts.add)) },
+			modifier = Modifier.searchTarget(texts.add),
 			leadingContent = { Icon(Icons.Outlined.Add, contentDescription = null) },
 			enabledCondition = { enabled },
 			onClick = { addDialog = true }
 		)
 
 		Preference(
-			title = { Text(stringResource(R.string.feature_settings_mega_homework_test)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_mega_homework_test),
-			summary = { Text(stringResource(R.string.feature_settings_mega_homework_test_desc)) },
+			title = { Text(stringResource(texts.test)) },
+			modifier = Modifier.searchTarget(texts.test),
+			summary = { Text(stringResource(texts.testDesc)) },
 			onClick = {
 				if (permissionState?.status?.isGranted == false) permissionState.launchPermissionRequest()
-				else viewModel.sendTestHomeworkNotification()
+				else viewModel.sendTestReminder(exams)
 			}
 		)
 	}
 
 	if (addDialog) {
 		AddReminderDialog(
+			title = texts.add,
+			sameDayOption = texts.sameDayOption,
 			onDismiss = { addDialog = false },
 			onAdd = { time ->
 				addDialog = false
-				scope.launch { viewModel.addHomeworkReminder(times, time) }
+				scope.launch { viewModel.addReminder(exams, times, time) }
 			}
 		)
 	}
 }
 
 @Composable
-private fun reminderLabel(time: ReminderTime): String {
+private fun reminderLabel(time: ReminderTime, sameDay: Int): String {
 	val clock = "%02d:%02d".format(time.minuteOfDay / 60, time.minuteOfDay % 60)
 	return when (time.daysBefore) {
-		0 -> stringResource(R.string.feature_settings_mega_homework_same_day, clock)
+		0 -> stringResource(sameDay, clock)
 		else -> pluralStringResource(R.plurals.feature_settings_mega_homework_days_before, time.daysBefore, time.daysBefore, clock)
 	}
 }
 
 @Composable
-private fun AddReminderDialog(onDismiss: () -> Unit, onAdd: (ReminderTime) -> Unit) {
+private fun AddReminderDialog(title: Int, sameDayOption: Int, onDismiss: () -> Unit, onAdd: (ReminderTime) -> Unit) {
 	val options = listOf(0, 1, 2, 3, 7)
 	var days by remember { mutableIntStateOf(1) }
 	var minute by remember { mutableIntStateOf(18 * 60) }
@@ -151,7 +193,7 @@ private fun AddReminderDialog(onDismiss: () -> Unit, onAdd: (ReminderTime) -> Un
 
 	AlertDialog(
 		onDismissRequest = onDismiss,
-		title = { Text(stringResource(R.string.feature_settings_mega_homework_add)) },
+		title = { Text(stringResource(title)) },
 		text = {
 			Column {
 				Text(stringResource(R.string.feature_settings_mega_homework_when), style = MaterialTheme.typography.labelLarge)
@@ -164,7 +206,7 @@ private fun AddReminderDialog(onDismiss: () -> Unit, onAdd: (ReminderTime) -> Un
 					) {
 						RadioButton(selected = days == option, onClick = { days = option })
 						Text(
-							if (option == 0) stringResource(R.string.feature_settings_mega_homework_option_same_day)
+							if (option == 0) stringResource(sameDayOption)
 							else pluralStringResource(R.plurals.feature_settings_mega_homework_option_days, option, option)
 						)
 					}

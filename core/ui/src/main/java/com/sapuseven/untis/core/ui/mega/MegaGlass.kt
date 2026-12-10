@@ -66,6 +66,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import dev.chrisbanes.haze.HazeInputScale
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeTint
@@ -312,14 +313,22 @@ private fun RowScope.PillAction(
 			tint = contentColor,
 			modifier = Modifier.size(if (showLabel) 22.dp else 28.dp)
 		)
-		if (showLabel) Text(
-			text = item.label,
-			style = MaterialTheme.typography.labelSmall,
-			color = contentColor,
-			maxLines = 1,
-			overflow = TextOverflow.Ellipsis,
-			modifier = Modifier.padding(horizontal = MegaGlassDefaults.LabelPadding)
-		)
+		if (showLabel) {
+			val style = MaterialTheme.typography.labelSmall
+			// Lange Namen (z. B. „Prüfungen & Noten“) werden etwas kleiner statt abgeschnitten
+			androidx.compose.foundation.text.BasicText(
+				text = item.label,
+				style = style.copy(color = contentColor),
+				maxLines = 1,
+				overflow = TextOverflow.Ellipsis,
+				autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(
+					minFontSize = 8.sp,
+					maxFontSize = style.fontSize,
+					stepSize = 0.5.sp
+				),
+				modifier = Modifier.padding(horizontal = MegaGlassDefaults.LabelPadding)
+			)
+		}
 	}
 }
 

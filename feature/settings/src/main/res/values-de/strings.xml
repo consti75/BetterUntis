@@ -593,4 +593,12 @@
     <string name="feature_settings_mega_search">Einstellungen durchsuchen</string>
     <string name="feature_settings_mega_search_clear">Suche löschen</string>
     <string name="feature_settings_mega_search_empty">Keine Einstellung gefunden</string>
+    <string name="feature_settings_mega_exam_category">Prüfungs-Erinnerungen</string>
+    <string name="feature_settings_mega_exam_enable">An Prüfungen erinnern</string>
+    <string name="feature_settings_mega_exam_enable_desc">Benachrichtigung vor Klassenarbeiten und Tests – auch für selbst eingetragene. Unabhängig von den Hausaufgaben-Erinnerungen.</string>
+    <string name="feature_settings_mega_exam_add">Prüfungs-Erinnerung hinzufügen</string>
+    <string name="feature_settings_mega_exam_test">Test-Benachrichtigung für Prüfungen</string>
+    <string name="feature_settings_mega_exam_test_desc">Zeigt, wie eine Prüfungs-Erinnerung aussieht</string>
+    <string name="feature_settings_mega_exam_same_day">Am Prüfungstag um %1$s</string>
+    <string name="feature_settings_mega_exam_option_same_day">Am Prüfungstag</string>
 </resources>

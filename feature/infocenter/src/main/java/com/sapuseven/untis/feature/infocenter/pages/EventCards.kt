@@ -1,6 +1,11 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import com.sapuseven.untis.core.model.grades.OwnExam
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -82,12 +87,90 @@ fun HomeworkList(state: EventsUiState, colors: TimetableColors, onToggleDone: ((
 	}
 }
 
-/** Prüfungen mit Countdown (MEGA Untis) */
+/** Prüfungen mit Countdown: von der Schule und selbst eingetragene (MEGA Untis) */
 @Composable
-fun ExamList(state: EventsUiState, colors: TimetableColors) {
-	EventList(state, empty = R.string.feature_infocenter_exams_empty, result = { it.exams }) { exams ->
-		val today = today()
-		items(exams.sortedBy { it.startDateTime }, key = { "exam-${it.id}" }) { ExamCard(it, colors, today) }
+fun ExamList(
+	state: EventsUiState,
+	colors: TimetableColors,
+	ownExams: List<OwnExam> = emptyList(),
+	onDeleteOwn: ((OwnExam) -> Unit)? = null,
+) {
+	if (state is EventsUiState.Loading && ownExams.isEmpty()) {
+		Box(Modifier.fillMaxSize()) { InfoCenterLoading() }
+		return
+	}
+	val today = today()
+	val result = (state as? EventsUiState.Success)?.exams
+	val school = result?.getOrNull().orEmpty()
+	val error = result?.exceptionOrNull()
+	val own = ownExams.filter { it.date >= today }
+	val entries = (school.map { ExamEntry.School(it) } + own.map { ExamEntry.Own(it) }).sortedBy { it.date }
+	val bottom = 8.dp + com.sapuseven.untis.core.ui.mega.LocalMegaDesign.current.bottomBarSpace + 80.dp
+
+	if (entries.isEmpty()) {
+		if (error != null) Box(Modifier.fillMaxSize()) { InfoCenterError(error) }
+		else Box(
+			Modifier
+				.fillMaxSize()
+				.padding(start = 32.dp, end = 32.dp, bottom = bottom),
+			contentAlignment = Alignment.Center
+		) {
+			Text(
+				stringResource(if (onDeleteOwn != null) R.string.feature_infocenter_mega_exams_empty_own else R.string.feature_infocenter_exams_empty),
+				textAlign = TextAlign.Center,
+				style = MaterialTheme.typography.bodyLarge
+			)
+		}
+		return
+	}
+
+	var deleting by remember { mutableStateOf<OwnExam?>(null) }
+	LazyColumn(
+		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = bottom),
+		verticalArrangement = Arrangement.spacedBy(10.dp),
+		modifier = Modifier.fillMaxSize()
+	) {
+		if (error != null) item(key = "error") { InfoCenterError(error) }
+		items(entries, key = { it.key }) { entry ->
+			when (entry) {
+				is ExamEntry.School -> ExamCard(entry.exam, colors, today, showSource = onDeleteOwn != null, modifier = Modifier.animateItem())
+				is ExamEntry.Own -> OwnExamCard(entry.exam, colors, today, onDelete = { deleting = entry.exam }, modifier = Modifier.animateItem())
+			}
+		}
+	}
+
+	deleting?.let { exam ->
+		androidx.compose.material3.AlertDialog(
+			onDismissRequest = { deleting = null },
+			title = { Text(stringResource(R.string.feature_infocenter_mega_exam_delete)) },
+			text = { Text(stringResource(R.string.feature_infocenter_mega_exam_delete_text)) },
+			confirmButton = {
+				androidx.compose.material3.TextButton(onClick = {
+					onDeleteOwn?.invoke(exam)
+					deleting = null
+				}) { Text(stringResource(R.string.feature_infocenter_mega_delete)) }
+			},
+			dismissButton = {
+				androidx.compose.material3.TextButton(onClick = { deleting = null }) {
+					Text(stringResource(R.string.feature_infocenter_mega_cancel))
+				}
+			}
+		)
+	}
+}
+
+private sealed interface ExamEntry {
+	val date: LocalDate
+	val key: String
+
+	data class School(val exam: Exam) : ExamEntry {
+		override val date get() = exam.startDateTime.date
+		override val key get() = "exam-${exam.id}"
+	}
+
+	data class Own(val exam: OwnExam) : ExamEntry {
+		override val date get() = exam.date
+		override val key get() = "own-${exam.id}"
 	}
 }
 
@@ -217,7 +300,7 @@ private fun HomeworkCard(
 }
 
 @Composable
-private fun ExamCard(item: Exam, colors: TimetableColors, today: LocalDate) {
+private fun ExamCard(item: Exam, colors: TimetableColors, today: LocalDate, showSource: Boolean = false, modifier: Modifier = Modifier) {
 	val days = today.daysUntil(item.startDateTime.date)
 	val subjectName = item.subject?.longName?.ifBlank { null } ?: item.subject?.shortName
 	val title = item.name?.takeIf { it.isNotBlank() } ?: subjectName ?: stringResource(R.string.feature_infocenter_exam)
@@ -227,7 +310,7 @@ private fun ExamCard(item: Exam, colors: TimetableColors, today: LocalDate) {
 
 	Card(
 		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-		modifier = Modifier.fillMaxWidth()
+		modifier = modifier.fillMaxWidth()
 	) {
 		Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
 			SubjectBadge(item.subject, colors)
@@ -253,10 +336,69 @@ private fun ExamCard(item: Exam, colors: TimetableColors, today: LocalDate) {
 						modifier = Modifier.padding(top = 4.dp)
 					)
 				}
+				if (showSource) SourceLabel(stringResource(R.string.feature_infocenter_mega_exam_by_teacher), own = false)
 			}
 			Spacer(Modifier.width(8.dp))
 			CountdownChip(days)
 		}
+	}
+}
+
+@Composable
+private fun OwnExamCard(item: OwnExam, colors: TimetableColors, today: LocalDate, onDelete: () -> Unit, modifier: Modifier = Modifier) {
+	val days = today.daysUntil(item.date)
+	Card(
+		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+		modifier = modifier.fillMaxWidth()
+	) {
+		Row(Modifier.padding(start = 14.dp, top = 14.dp, bottom = 14.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+			SubjectBadge(item.subject, colors)
+			Spacer(Modifier.width(14.dp))
+			Column(Modifier.weight(1f)) {
+				Text(stringResource(item.type.examLabel()), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+				Text(item.subjectLong.ifBlank { item.subject }, style = MaterialTheme.typography.bodyMedium)
+				Text(
+					item.date.toJavaLocalDate().format(DateTimeFormatter.ofPattern("EEE, d. MMM yyyy")),
+					style = MaterialTheme.typography.bodySmall,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					modifier = Modifier.padding(top = 2.dp)
+				)
+				if (item.note.isNotBlank()) Text(
+					item.note,
+					style = MaterialTheme.typography.bodyMedium,
+					modifier = Modifier.padding(top = 4.dp)
+				)
+				SourceLabel(stringResource(R.string.feature_infocenter_mega_exam_by_me), own = true)
+			}
+			Column(horizontalAlignment = Alignment.End) {
+				CountdownChip(days)
+				androidx.compose.material3.IconButton(onClick = onDelete) {
+					Icon(
+						androidx.compose.material.icons.Icons.Outlined.Delete,
+						contentDescription = stringResource(R.string.feature_infocenter_mega_exam_delete),
+						tint = MaterialTheme.colorScheme.onSurfaceVariant
+					)
+				}
+			}
+		}
+	}
+}
+
+/** Kleiner Hinweis, wer die Prüfung eingetragen hat */
+@Composable
+private fun SourceLabel(text: String, own: Boolean) {
+	Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
+		Box(
+			Modifier
+				.size(6.dp)
+				.background(if (own) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary, CircleShape)
+		)
+		Text(
+			text,
+			style = MaterialTheme.typography.labelSmall,
+			color = MaterialTheme.colorScheme.onSurfaceVariant,
+			modifier = Modifier.padding(start = 6.dp)
+		)
 	}
 }
 
@@ -332,8 +474,11 @@ private fun DoneCheck(done: Boolean, onClick: () -> Unit) {
 
 /** Farbiges Kästchen mit dem Fach-Kürzel (Farbe wie im Stundenplan) */
 @Composable
-private fun SubjectBadge(subject: Element?, colors: TimetableColors) {
-	val color = Color(colors.subjectColorFor(subject?.shortName))
+private fun SubjectBadge(subject: Element?, colors: TimetableColors) = SubjectBadge(subject?.shortName, colors)
+
+@Composable
+internal fun SubjectBadge(shortName: String?, colors: TimetableColors) {
+	val color = Color(colors.subjectColorFor(shortName))
 	Box(
 		contentAlignment = Alignment.Center,
 		modifier = Modifier
@@ -341,7 +486,7 @@ private fun SubjectBadge(subject: Element?, colors: TimetableColors) {
 			.background(color, RoundedCornerShape(12.dp))
 	) {
 		Text(
-			text = subject?.shortName?.take(4) ?: "?",
+			text = shortName?.take(4) ?: "?",
 			style = MaterialTheme.typography.titleSmall,
 			fontWeight = FontWeight.Bold,
 			maxLines = 1,

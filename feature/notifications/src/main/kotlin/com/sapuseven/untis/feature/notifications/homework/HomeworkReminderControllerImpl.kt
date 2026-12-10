@@ -36,4 +36,16 @@ class HomeworkReminderControllerImpl @Inject constructor(
 			daysLeft = 1
 		)
 	}
+
+	override fun sendTestExamNotification() {
+		val inThreeDays = Clock.System.todayIn(TimeZone.currentSystemDefault()).plus(DatePeriod(days = 3))
+		engine.show(
+			HomeworkReminderEngine.Entry(
+				userId = 0, id = 0, subjectShort = "M", subjectLong = "Mathematik",
+				text = "Bruchrechnung (Test-Benachrichtigung)", due = inThreeDays.toString(), completed = false,
+				kind = HomeworkReminderEngine.KIND_EXAM, title = "Schulaufgabe"
+			),
+			daysLeft = 3
+		)
+	}
 }

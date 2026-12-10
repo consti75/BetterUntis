@@ -618,4 +618,12 @@
     <string name="feature_settings_mega_search">Search settings</string>
     <string name="feature_settings_mega_search_clear">Clear search</string>
     <string name="feature_settings_mega_search_empty">No setting found</string>
+    <string name="feature_settings_mega_exam_category">Exam reminders</string>
+    <string name="feature_settings_mega_exam_enable">Remind me of exams</string>
+    <string name="feature_settings_mega_exam_enable_desc">Notification before class tests – also for exams you added yourself. Independent of homework reminders.</string>
+    <string name="feature_settings_mega_exam_add">Add exam reminder</string>
+    <string name="feature_settings_mega_exam_test">Send exam test notification</string>
+    <string name="feature_settings_mega_exam_test_desc">Shows what an exam reminder looks like</string>
+    <string name="feature_settings_mega_exam_same_day">On the exam day at %1$s</string>
+    <string name="feature_settings_mega_exam_option_same_day">On the exam day</string>
 </resources>

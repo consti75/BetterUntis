@@ -60,21 +60,43 @@ class TimetablePageManager(
 		pagerState.update { it.copy(isLoading = false) }
 	}
 
-	suspend fun preloadPages(page: Int, element: Element) {
-		pagerState.update { it.copy(isLoading = true, error = null) }
+	/** Wochen, die gerade geladen werden (damit schnelles Wischen nichts doppelt lädt) */
+	private val inFlight = java.util.Collections.synchronizedSet(mutableSetOf<Int>())
 
-		coroutineScope {
-			((page - 1)..(page + 1))
-				.filter { it !in pagerState.value.events.keys }
-				.map { targetPage ->
-					async {
-						loadPage(targetPage, element, FromCache.CACHED_THEN_LOAD)
-					}
-				}
-				.awaitAll()
+	/**
+	 * MEGA Untis: aktuelle Woche zuerst, danach im Hintergrund [radius] Wochen vor und zurück –
+	 * die nächsten zuerst. Schon geladene Wochen bleiben im Zwischenspeicher und werden beim
+	 * Wischen nicht erneut geladen (Aktualisieren per Herunterziehen geht weiterhin).
+	 */
+	suspend fun preloadPages(page: Int, element: Element, radius: Int = PRELOAD_RADIUS) {
+		suspend fun loadOnce(target: Int) {
+			if (target in pagerState.value.events.keys || !inFlight.add(target)) return
+			try {
+				loadPage(target, element, FromCache.CACHED_THEN_LOAD)
+			} finally {
+				inFlight.remove(target)
+			}
 		}
 
-		pagerState.update { it.copy(isLoading = false) }
+		// Nur für die sichtbare Woche den Lade-Balken zeigen
+		if (page !in pagerState.value.events.keys) {
+			pagerState.update { it.copy(isLoading = true, error = null) }
+			loadOnce(page)
+			pagerState.update { it.copy(isLoading = false) }
+		}
+
+		coroutineScope {
+			for (distance in 1..radius) {
+				listOf(page + distance, page - distance)
+					.map { target -> async { loadOnce(target) } }
+					.awaitAll()
+			}
+		}
+	}
+
+	companion object {
+		/** So viele Wochen vor und zurück werden im Voraus geladen */
+		const val PRELOAD_RADIUS = 3
 	}
 
 	data class PagerState(

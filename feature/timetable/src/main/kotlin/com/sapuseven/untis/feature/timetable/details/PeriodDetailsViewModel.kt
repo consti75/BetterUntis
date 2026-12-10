@@ -60,11 +60,21 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 		): PeriodDetailsViewModel
 	}
 
+	/** Zeitpunkt des Öffnens – Änderungen warten, bis die Ansicht fertig hereingeglitten ist */
+	private val openedAt = android.os.SystemClock.uptimeMillis()
+
+	// MEGA Untis: Stunde und (falls schon einmal geladen) Lehrstoff sofort anzeigen
 	private val _uiState = MutableStateFlow(
-		PeriodDetailsUiState(
-			periods = periodIds.map { null },
-			initialPeriod = initialPeriod,
-		)
+		periodIds.map { PeriodDetailsSeed.period(it) }.let { seeded ->
+			PeriodDetailsUiState(
+				periods = seeded,
+				initialPeriod = initialPeriod,
+				details = seeded.filterNotNull().associate { period ->
+					period.id to (PeriodDetailsSeed.details(period.id)?.let { LessonDetailsState.Loaded(it) }
+						?: LessonDetailsState.Loading)
+				}
+			)
+		}
 	)
 	val uiState: StateFlow<PeriodDetailsUiState> = _uiState
 
@@ -83,8 +93,13 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 				timetable.periods.find { it.id == periodId }
 			}
 
-			_uiState.update { it.copy(periods = periods) }
-			loadLessonDetails(periods.filterNotNull())
+			// Vorab übergebene Stunden behalten, nur fehlende ergänzen (kein Umbau, wenn alles da ist)
+			val merged = _uiState.value.periods.zip(periods) { seeded, loaded -> seeded ?: loaded }
+			if (merged != _uiState.value.periods) {
+				waitUntilShown()
+				_uiState.update { it.copy(periods = merged) }
+			}
+			loadLessonDetails(merged.filterNotNull())
 		}
 	}
 
@@ -92,13 +107,33 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 	private suspend fun loadLessonDetails(periods: List<Period>) {
 		if (periods.isEmpty()) return
 		val user = userRepository.getActiveUser()
-		_uiState.update { state -> state.copy(details = periods.associate { it.id to LessonDetailsState.Loading }) }
+		val missing = periods.filter { it.id !in _uiState.value.details }
+		if (missing.isNotEmpty()) _uiState.update { state ->
+			state.copy(details = state.details + missing.associate { it.id to LessonDetailsState.Loading })
+		}
 		val result = getLessonDetails(user, periods)
+		result.forEach { (id, details) -> details?.let { PeriodDetailsSeed.putDetails(id, it) } }
+		waitUntilShown()
 		_uiState.update { state ->
-			state.copy(details = state.details + result.mapValues { (_, details) ->
-				details?.let { LessonDetailsState.Loaded(it) } ?: LessonDetailsState.Error
+			state.copy(details = state.details + result.mapNotNull { (id, details) ->
+				when {
+					details != null -> id to LessonDetailsState.Loaded(details)
+					// Fehler: zwischengespeicherte Daten stehen lassen
+					state.details[id] is LessonDetailsState.Loaded -> null
+					else -> id to LessonDetailsState.Error
+				}
 			})
 		}
+	}
+
+	/** Wartet, bis die Ansicht fertig hereingeglitten ist, damit sie sich nicht währenddessen umbaut */
+	private suspend fun waitUntilShown() {
+		val remaining = ENTER_ANIMATION_MILLIS - (android.os.SystemClock.uptimeMillis() - openedAt)
+		if (remaining > 0) kotlinx.coroutines.delay(remaining)
+	}
+
+	private companion object {
+		const val ENTER_ANIMATION_MILLIS = 450L
 	}
 
 	/** Hausaufgabe abhaken / wieder öffnen – gespeichert auf dem Handy, Erinnerungen werden angepasst */
@@ -112,6 +147,9 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 					})
 				) else detail
 			})
+		}
+		_uiState.value.details.forEach { (id, detail) ->
+			if (detail is LessonDetailsState.Loaded) PeriodDetailsSeed.putDetails(id, detail.details)
 		}
 		viewModelScope.launch {
 			completion.setCompleted(userRepository.getActiveUser().id, homework.id, done)

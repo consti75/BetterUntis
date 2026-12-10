@@ -146,6 +146,8 @@ internal fun TimetableScreen(
 				val latestOnPeriodDetails by rememberUpdatedState(onPeriodDetails)
 				val onItemClick: (List<Period>, Int) -> Unit = remember {
 					{ periods, initialPeriod ->
+						// Stunden direkt an die Detailansicht übergeben (kein Nachladen beim Öffnen)
+						com.sapuseven.untis.feature.timetable.details.PeriodDetailsSeed.putPeriods(periods)
 						latestUiState.currentElement?.let { element ->
 							latestOnPeriodDetails(
 								element.id,

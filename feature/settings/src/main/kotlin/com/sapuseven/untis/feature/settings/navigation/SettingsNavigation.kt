@@ -142,8 +142,8 @@ fun NavGraphBuilder.settingsScreen(
 			SettingsCategoryScreen(
 				navController = navController,
 				title = stringResource(id = R.string.feature_settings_preferences_info)
-			) {
-				SettingsCategoryAbout(navController)
+			) { viewModel ->
+				SettingsCategoryAbout(navController, viewModel)
 			}
 		}
 

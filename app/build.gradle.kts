@@ -28,6 +28,8 @@ android {
 		applicationId = "de.consti75.stundenplan"
 		versionCode = generateVersionCode()
 		versionName = "2.0.5"
+		// MEGA Untis: Build-Nummer aus GitHub Actions (für den Update-Vergleich, 0 = selbst gebaut)
+		buildConfigField("int", "CI_BUILD", (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0).toString())
 
 		testInstrumentationRunner = "com.sapuseven.untis.HiltTestRunner"
 	}

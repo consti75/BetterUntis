@@ -30,6 +30,9 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.sapuseven.compose.protostore.ui.preferences.Preference
 import com.sapuseven.compose.protostore.ui.preferences.PreferenceGroup
+import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
+import com.sapuseven.untis.core.ui.update.AppUpdateCheckDialog
+import com.sapuseven.untis.core.ui.update.AppUpdater
 import com.sapuseven.untis.feature.settings.R
 import com.sapuseven.untis.feature.settings.model.GitHubApi.URL_GITHUB_PRIVACY_POLICY
 import com.sapuseven.untis.feature.settings.model.GitHubApi.URL_GITHUB_REPOSITORY
@@ -40,7 +43,7 @@ private const val DEBUG_TAPS = 7
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SettingsCategoryAbout(navController: NavController) {
+fun SettingsCategoryAbout(navController: NavController, viewModel: com.sapuseven.untis.feature.settings.SettingsViewModel) {
 	val uriHandler = LocalUriHandler.current
 
 	/*Preference(
@@ -99,6 +102,46 @@ fun SettingsCategoryAbout(navController: NavController) {
 				)
 			}
 		)
+
+		// MEGA Untis: Updates aus den GitHub-Releases (nur in der selbst verteilten Version)
+		if (AppUpdater.enabled) {
+			var showUpdateCheck by remember { mutableStateOf(false) }
+			Preference(
+				title = { Text(stringResource(R.string.feature_settings_preference_info_update_check)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_preference_info_update_check),
+				summary = { Text(stringResource(R.string.feature_settings_preference_info_update_check_desc)) },
+				onClick = { showUpdateCheck = true },
+				leadingContent = {
+					Icon(
+						painter = painterResource(R.drawable.settings_info_update),
+						contentDescription = null
+					)
+				}
+			)
+
+			SwitchPreference(
+				title = { Text(stringResource(R.string.feature_settings_preference_info_update_auto)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_preference_info_update_auto),
+				summary = { Text(stringResource(R.string.feature_settings_preference_info_update_auto_desc)) },
+				leadingContent = {
+					Icon(
+						painter = painterResource(R.drawable.settings_schedule),
+						contentDescription = null
+					)
+				},
+				settingsDataSource = viewModel.globalSettingsDataSource,
+				value = { it.updateCheckEnable },
+				onValueChange = { updateCheckEnable = it }
+			)
+
+			if (showUpdateCheck) {
+				val scope = rememberCoroutineScope()
+				AppUpdateCheckDialog(
+					onDismiss = { showUpdateCheck = false },
+					onSkip = { info -> scope.launch { viewModel.globalSettingsDataSource.updateSettings { updateSkippedTag = info.tag } } }
+				)
+			}
+		}
 
 		val externalSourceDialog = remember { mutableStateOf(false) }
 

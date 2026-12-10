@@ -176,6 +176,10 @@ message GlobalSettings {
   bool autoBackupEnable = 5;
   string autoBackupFolder = 6; // content://-Adresse des Ordners (Storage Access Framework)
   int64 autoBackupLast = 7;    // Zeitpunkt der letzten automatischen Sicherung (Epoch-Millis)
+  // MEGA Untis: Updates aus den GitHub-Releases
+  bool updateCheckEnable = 8 [default = true]; // beim Start höchstens einmal am Tag nachsehen
+  int64 updateCheckLast = 9;                   // letzte automatische Prüfung (Epoch-Millis)
+  string updateSkippedTag = 10;                // „Diese Version überspringen“ (Release-Tag, z. B. build-45)
 }
 
 message Settings {

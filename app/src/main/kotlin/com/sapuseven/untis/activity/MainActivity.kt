@@ -27,6 +27,7 @@ import com.sapuseven.untis.util.isSystemInDarkTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
@@ -152,6 +153,21 @@ class MainActivity : ComponentActivity() {
 					if (pendingCrash && reportingEnabled) {
 						ErrorReportDialog(afterCrash = true, onDismiss = { pendingCrash = false })
 					}
+
+					// MEGA Untis: beim Start höchstens einmal am Tag nach Updates suchen (abschaltbar)
+					var update by remember { mutableStateOf<com.sapuseven.untis.core.ui.update.UpdateInfo?>(null) }
+					androidx.compose.runtime.LaunchedEffect(Unit) {
+						update = checkForUpdateOnStart()
+					}
+					update?.let { info ->
+						if (!pendingCrash || !reportingEnabled) {
+							com.sapuseven.untis.core.ui.update.AppUpdateDialog(
+								info = info,
+								onDismiss = { update = null },
+								onSkip = { skipped -> lifecycleScope.launch { globalSettings.updateSettings { updateSkippedTag = skipped.tag } } },
+							)
+						}
+					}
 				}
 			}
 
@@ -178,6 +194,19 @@ class MainActivity : ComponentActivity() {
 		}
 	}
 
+
+	private suspend fun checkForUpdateOnStart(): com.sapuseven.untis.core.ui.update.UpdateInfo? {
+		val updater = com.sapuseven.untis.core.ui.update.AppUpdater
+		if (!updater.enabled) return null
+		val settings = runCatching { globalSettings.getSettings().first() }.getOrNull() ?: return null
+		if (!settings.updateCheckEnable) return null
+		val now = System.currentTimeMillis()
+		if (now - settings.updateCheckLast in 0 until updater.CHECK_INTERVAL_MILLIS) return null
+		return runCatching { updater.check(this) }
+			.onSuccess { globalSettings.updateSettings { updateCheckLast = now } }
+			.getOrNull()
+			?.takeIf { it.tag != settings.updateSkippedTag }
+	}
 
 	override fun onNewIntent(intent: Intent) {
 		super.onNewIntent(intent)

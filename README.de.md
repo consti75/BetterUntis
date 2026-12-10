@@ -93,6 +93,12 @@
 3. Die APK auf dem Handy öffnen und installieren (ggf. „Installation aus unbekannten
    Quellen“ für den Browser bzw. Dateimanager erlauben).
 
+**Automatische Updates:** Die App sucht einmal am Tag auf GitHub nach neuen Versionen (abschaltbar
+unter Einstellungen → Über → „Automatisch nach Updates suchen“) und installiert sie auf Wunsch.
+Alternativ kann [Obtainium](https://github.com/ImranR98/Obtainium) MEGA Untis aktuell halten:
+
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22de.consti75.stundenplan%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fconsti75%2FBetterUntis%22%2C%22author%22%3A%22consti75%22%2C%22name%22%3A%22MEGA%20Untis%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5EMEGA-Untis-%5B0-9%5D%5C%22%7D%22%7D"><img src="docs/badge_obtainium.png" alt="Get it on Obtainium" height="56"/></a>
+
 Neue Versionen lassen sich direkt über die alte Version installieren. Die App hat die
 Paket-ID `de.consti75.stundenplan` und kann daher **neben** dem originalen BetterUntis
 installiert werden.

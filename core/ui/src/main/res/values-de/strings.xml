@@ -44,4 +44,23 @@
 	<string name="core_ui_button_copy">Kopieren</string>
 	<string name="core_ui_action_close">Schließen</string>
 	<string name="core_ui_profiles_show">Benutzerliste anzeigen</string>
+    <string name="core_ui_update_checking">Suche nach Updates …</string>
+    <string name="core_ui_update_up_to_date">Kein Update verfügbar</string>
+    <string name="core_ui_update_up_to_date_desc">Du hast die neueste Version (%1$s).</string>
+    <string name="core_ui_update_failed_title">Update fehlgeschlagen</string>
+    <string name="core_ui_update_check_failed">Es konnte nicht nach Updates gesucht werden. Bitte prüfe die Internetverbindung.</string>
+    <string name="core_ui_update_download_failed">Der Download hat nicht geklappt. Du kannst es nochmal versuchen oder die Download-Seite öffnen.</string>
+    <string name="core_ui_update_available">Version %1$s verfügbar</string>
+    <string name="core_ui_update_installed">Installiert: %1$s</string>
+    <string name="core_ui_update_changes">Was ist neu</string>
+    <string name="core_ui_update_downloading">Update wird heruntergeladen …</string>
+    <string name="core_ui_update_ready">Bereit zur Installation</string>
+    <string name="core_ui_update_ready_desc">Der Android-Installer öffnet sich. Deine Daten bleiben erhalten.</string>
+    <string name="core_ui_update_permission">Bitte erlaube MEGA Untis in den gerade geöffneten Einstellungen, Apps zu installieren. Danach zurückkommen und auf „Installieren“ tippen.</string>
+    <string name="core_ui_update_now">Jetzt aktualisieren</string>
+    <string name="core_ui_update_later">Später</string>
+    <string name="core_ui_update_skip">Diese Version überspringen</string>
+    <string name="core_ui_update_retry">Nochmal versuchen</string>
+    <string name="core_ui_update_install">Installieren</string>
+    <string name="core_ui_update_open_page">Download-Seite öffnen</string>
 </resources>

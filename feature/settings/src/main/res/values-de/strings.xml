@@ -678,4 +678,8 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_preference_info_export_logs">Protokolle exportieren</string>
     <string name="feature_settings_preference_info_export_logs_desc">Protokoll der App als Textdatei speichern und teilen (Passwörter und Tokens werden entfernt)</string>
     <string name="feature_settings_preference_info_export_logs_failed">Das Protokoll konnte nicht exportiert werden</string>
+    <string name="feature_settings_preference_info_update_check">Nach Updates suchen</string>
+    <string name="feature_settings_preference_info_update_check_desc">Auf GitHub nach einer neuen Version suchen und direkt installieren</string>
+    <string name="feature_settings_preference_info_update_auto">Automatisch nach Updates suchen</string>
+    <string name="feature_settings_preference_info_update_auto_desc">Höchstens einmal am Tag beim Öffnen der App</string>
 </resources>

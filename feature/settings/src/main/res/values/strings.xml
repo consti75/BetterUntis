@@ -703,4 +703,8 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_preference_info_export_logs">Export logs</string>
     <string name="feature_settings_preference_info_export_logs_desc">Save the app\'s log as a text file and share it (passwords and tokens are removed)</string>
     <string name="feature_settings_preference_info_export_logs_failed">The log could not be exported</string>
+    <string name="feature_settings_preference_info_update_check">Check for updates</string>
+    <string name="feature_settings_preference_info_update_check_desc">Look for a new version on GitHub and install it directly</string>
+    <string name="feature_settings_preference_info_update_auto">Check for updates automatically</string>
+    <string name="feature_settings_preference_info_update_auto_desc">At most once a day when the app starts</string>
 </resources>

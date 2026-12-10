@@ -474,4 +474,23 @@
 	<string name="core_ui_app_icon_hint">Note: after switching, the icon may move to a different place on the home screen.</string>
 	<string name="core_ui_link_open">Open link</string>
 	<string name="core_ui_link_loading">Loading preview …</string>
+    <string name="core_ui_update_checking">Checking for updates…</string>
+    <string name="core_ui_update_up_to_date">No update available</string>
+    <string name="core_ui_update_up_to_date_desc">You are using the latest version (%1$s).</string>
+    <string name="core_ui_update_failed_title">Update failed</string>
+    <string name="core_ui_update_check_failed">Could not check for updates. Please check your internet connection.</string>
+    <string name="core_ui_update_download_failed">The download failed. You can try again or open the download page.</string>
+    <string name="core_ui_update_available">Version %1$s available</string>
+    <string name="core_ui_update_installed">Installed: %1$s</string>
+    <string name="core_ui_update_changes">What\'s new</string>
+    <string name="core_ui_update_downloading">Downloading update…</string>
+    <string name="core_ui_update_ready">Ready to install</string>
+    <string name="core_ui_update_ready_desc">The Android installer opens. Your data is kept.</string>
+    <string name="core_ui_update_permission">Please allow MEGA Untis to install apps in the settings that just opened, then come back and tap “Install”.</string>
+    <string name="core_ui_update_now">Update now</string>
+    <string name="core_ui_update_later">Later</string>
+    <string name="core_ui_update_skip">Skip this version</string>
+    <string name="core_ui_update_retry">Try again</string>
+    <string name="core_ui_update_install">Install</string>
+    <string name="core_ui_update_open_page">Open download page</string>
 </resources>

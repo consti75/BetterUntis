@@ -74,6 +74,8 @@ private fun MegaUserList(
 	onBackClick: () -> Unit,
 	onUserEdit: (userId: Long?) -> Unit,
 	onUserDelete: (userId: Long) -> Unit,
+) = androidx.compose.runtime.CompositionLocalProvider(
+	androidx.compose.material3.LocalContentColor provides MaterialTheme.colorScheme.onBackground
 ) {
 	LazyColumn(
 		modifier = Modifier

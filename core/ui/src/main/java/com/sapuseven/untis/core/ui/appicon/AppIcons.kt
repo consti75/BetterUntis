@@ -33,7 +33,10 @@ enum class AppIcon(
 	@StringRes val label: Int,
 	@ColorRes val background: Int,
 	@DrawableRes val foreground: Int,
+	/** Hintergrund als Bild (Farbverlauf) statt einfarbig */
+	@DrawableRes val backgroundDrawable: Int? = null,
 ) {
+	MEGA("Mega", R.string.core_ui_app_icon_mega, R.color.app_icon_bg_u_purple, R.drawable.app_icon_fg_mega, R.drawable.app_icon_bg_mega),
 	CLASSIC("Classic", R.string.core_ui_app_icon_classic, R.color.app_icon_bg_classic, R.drawable.app_icon_fg_classic),
 	CLASSIC_DARK("ClassicDark", R.string.core_ui_app_icon_classic_dark, R.color.app_icon_bg_classic_dark, R.drawable.app_icon_fg_classic),
 	CLASSIC_RED("ClassicRed", R.string.core_ui_app_icon_classic_red, R.color.app_icon_bg_classic_red, R.drawable.app_icon_fg_classic_white),
@@ -55,16 +58,32 @@ enum class AppIcon(
 		const val ALIAS_PACKAGE = "com.sapuseven.untis.icon"
 		private const val MAIN_ACTIVITY = "com.sapuseven.untis.activity.MainActivity"
 
+		/** Symbol nach der Installation (im Manifest als einziges aktiv) */
+		val DEFAULT = MEGA
+
+		/**
+		 * Einmalig nach dem Update auf 2.0.4: alle bekommen das neue MEGA-Symbol.
+		 * Das alte Symbol kann danach in den Einstellungen wieder gewählt werden.
+		 */
+		fun migrate(context: Context) {
+			val prefs = context.getSharedPreferences("app_icon", Context.MODE_PRIVATE)
+			if (prefs.getBoolean(MIGRATION_KEY, false)) return
+			if (current(context) != DEFAULT) apply(context, DEFAULT)
+			prefs.edit().putBoolean(MIGRATION_KEY, true).apply()
+		}
+
+		private const val MIGRATION_KEY = "mega_icon_2_0_4"
+
 		/** Aktuell aktives Symbol */
 		fun current(context: Context): AppIcon {
 			val pm = context.packageManager
 			return entries.firstOrNull { icon ->
 				when (pm.getComponentEnabledSetting(icon.component(context))) {
 					PackageManager.COMPONENT_ENABLED_STATE_ENABLED -> true
-					PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> icon == CLASSIC // im Manifest nur "Klassik" aktiv
+					PackageManager.COMPONENT_ENABLED_STATE_DEFAULT -> icon == DEFAULT // im Manifest nur das Standard-Symbol aktiv
 					else -> false
 				}
-			} ?: CLASSIC
+			} ?: DEFAULT
 		}
 
 		/** Wechselt das App-Symbol. Der Startbildschirm braucht manchmal ein paar Sekunden. */

@@ -36,6 +36,8 @@ class MainApplication : Application(), Configuration.Provider {
 	@OptIn(DelicateCoroutinesApi::class)
 	override fun onCreate() {
 		super.onCreate()
+		// Neues Standard-Symbol (2.0.4): selbst gewählte Symbole bleiben erhalten
+		runCatching { com.sapuseven.untis.core.ui.appicon.AppIcon.migrate(this) }
 
 		// Abstürze speichern, damit beim nächsten Start ein Fehlerbericht angeboten werden kann
 		ErrorReport.install(this)

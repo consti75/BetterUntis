@@ -57,6 +57,14 @@ internal fun AppIconPreview(icon: AppIcon, size: Int = 56) {
 			.clip(CircleShape)
 			.background(colorResource(icon.background))
 	) {
+		icon.backgroundDrawable?.let {
+			Image(
+				painter = painterResource(it),
+				contentDescription = null,
+				contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+				modifier = Modifier.matchParentSize()
+			)
+		}
 		// Vordergrund ist 108x108 groß; sichtbar ist (wie beim echten Symbol) die Mitte
 		Image(
 			painter = painterResource(icon.foreground),

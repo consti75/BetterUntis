@@ -87,6 +87,10 @@ internal fun MoreScreen(
 	val schoolRoutes = routes.filter { it.group == FeatureRouteGroup.SCHOOL }
 	val otherRoutes = routes.filter { it.group != FeatureRouteGroup.SCHOOL }
 
+	// Grundfarbe für Schrift und Symbole – ohne sie wäre der Text im dunklen Design schwarz
+	androidx.compose.runtime.CompositionLocalProvider(
+		androidx.compose.material3.LocalContentColor provides MaterialTheme.colorScheme.onBackground
+	) {
 	Box(
 		Modifier
 			.fillMaxSize()
@@ -189,6 +193,7 @@ internal fun MoreScreen(
 			Spacer(Modifier.height(LocalMegaDesign.current.bottomBarSpace + 8.dp))
 			Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
 		}
+	}
 	}
 
 	AnimatedVisibility(

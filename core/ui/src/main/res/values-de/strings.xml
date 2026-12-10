@@ -12,6 +12,7 @@
 	<string name="core_ui_report_send_email">E-Mail</string>
 	<string name="core_ui_report_cancel">Abbrechen</string>
 	<string name="core_ui_report_not_now">Nicht jetzt</string>
+	<string name="core_ui_app_icon_mega">MEGA (neu)</string>
 	<string name="core_ui_app_icon_classic">Klassik</string>
 	<string name="core_ui_app_icon_classic_dark">Klassik dunkel</string>
 	<string name="core_ui_app_icon_classic_red">Klassik rot</string>

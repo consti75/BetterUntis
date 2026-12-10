@@ -8,7 +8,7 @@
 		<item name="android:windowLightStatusBar">true</item>
 		<item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
 
-		<item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+		<item name="windowSplashScreenAnimatedIcon">@mipmap/app_icon_mega</item>
 		<item name="postSplashScreenTheme">@style/Theme.BetterUntis</item>
 	</style>
 </resources>

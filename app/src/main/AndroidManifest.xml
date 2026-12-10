@@ -28,9 +28,9 @@
 		android:enableOnBackInvokedCallback="true"
 		android:fullBackupContent="@xml/backup_descriptor"
 		android:hardwareAccelerated="true"
-		android:icon="@mipmap/ic_launcher"
+		android:icon="@mipmap/app_icon_mega"
 		android:label="@string/app_name"
-		android:roundIcon="@mipmap/ic_launcher_round"
+		android:roundIcon="@mipmap/app_icon_mega"
 		android:supportsRtl="true"
 		android:theme="@style/Theme.BetterUntis.Splash">
 
@@ -65,8 +65,21 @@
 			Immer genau einer ist aktiv; die Namen müssen zu core/ui/.../appicon/AppIcons.kt passen.
 		-->
 		<activity-alias
-			android:name="com.sapuseven.untis.icon.Classic"
+			android:name="com.sapuseven.untis.icon.Mega"
 			android:enabled="true"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega"
+			android:roundIcon="@mipmap/app_icon_mega"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.Classic"
+			android:enabled="false"
 			android:exported="true"
 			android:icon="@mipmap/app_icon_classic"
 			android:roundIcon="@mipmap/app_icon_classic"

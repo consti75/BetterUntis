@@ -1,38 +1,85 @@
-# MEGA Untis
+<p align="center">
+  <img src="docs/logo.png" alt="MEGA Untis" width="140"/>
+</p>
 
-Eine eigene Android-Stundenplan-App für WebUntis.
+<h1 align="center">MEGA Untis</h1>
+
+<p align="center">
+  <b>Dein Stundenplan, Hausaufgaben, Prüfungen und Noten – schön, schnell und übersichtlich.</b><br/>
+  Eine Android-App (mit Uhr-App für Wear OS) für WebUntis.
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/consti75/BetterUntis?label=Neueste%20Version&style=for-the-badge&color=7C3AED" alt="Neueste Version"/></a>
+  <img src="https://img.shields.io/badge/Android-6%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 6+"/>
+  <img src="https://img.shields.io/badge/Wear%20OS-Uhr--App-4285F4?style=for-the-badge&logo=wearos&logoColor=white" alt="Wear OS"/>
+  <img src="https://img.shields.io/badge/Lizenz-GPLv3-blue?style=for-the-badge" alt="GPLv3"/>
+</p>
 
 > **Basiert auf [BetterUntis](https://github.com/SapuSeven/BetterUntis) von [SapuSeven](https://github.com/SapuSeven).**
 > MEGA Untis ist ein Fork von BetterUntis und steht – wie das Original – unter der
 > [GNU General Public License v3.0](LICENSE). Vielen Dank an SapuSeven und alle
 > Mitwirkenden von BetterUntis!
+>
+> Dies ist ein privates Projekt und steht in keiner Verbindung zu Untis GmbH oder zum
+> Original-Projekt BetterUntis. Bitte melde Probleme mit dieser App **nicht** beim
+> Original-Projekt.
 
-Dies ist ein privates Projekt und steht in keiner Verbindung zu Untis GmbH oder zum
-Original-Projekt BetterUntis. Bitte melde Probleme mit dieser App **nicht** beim
-Original-Projekt.
+## Funktionen
 
-## Ziel
+### 📅 Stundenplan
+- Modernes Design mit schwebender Glas-Leiste, Wochenansicht und Zoom
+- **Jetzt / Nächste Stunde** als Kästchen oben (oder als Markierung im Plan – umschaltbar)
+- **Ferien-Countdown:** „Weihnachtsferien in 9 Schultagen“, in den Ferien „in 5 Tagen ist wieder Schule“
+- Vertretung, Raumänderung, Ausfall, fehlende Lehrkraft und Prüfungen farbig markiert
+- Stunden-Details mit Lehrstoff, Hausaufgaben und anklickbaren Links
+- Eigene Farben und Bilder pro Fach, Farbvorlagen („Pro Fach“ / „Eine Farbe“)
+- Echtzeit-Modus: Benachrichtigung, sobald sich der Stundenplan ändert
 
-Der Stundenplan soll genauso detailliert angezeigt werden wie in der offiziellen
-Untis-App bzw. der WebUntis-Webansicht, insbesondere:
+### 🏠 Hausaufgaben
+- Nach Fälligkeit sortiert, mit Fach und Lehrkraft
+- Selbst **abhaken** (wird nur auf dem Handy gespeichert)
+- Kleines Haus im Stundenplan an Stunden mit Hausaufgaben (Farbe einstellbar)
+- Erinnerungen, z. B. 1 Tag vorher um 18:00
 
-- Lehrkraft fehlt, aber noch keine Vertretung → grün markiert
-- Prüfung / Klassenarbeit → orange
-- Ausfall → rot bzw. durchgestrichen
-- Vertretung / Raumänderung inkl. Vertretungstext
+### 📝 Prüfungen & Noten
+- Alle Prüfungen mit Countdown – **vom Lehrer eingetragen** oder **selbst eingetragen**
+- **Noten** pro Fach eintragen: mündlich, Vokabeltest, Kurztest, Referat, schriftlich
+- Haupt- und Nebenfach werden erkannt (Hauptfach 50/50, Nebenfach 70 % mündlich / 30 % schriftlich)
+- Schnitt pro Fach, Verteilung, voraussichtliche Zeugnisnote und Gesamtschnitt
+- Eigene **Prüfungs-Erinnerungen**, getrennt von den Hausaufgaben schaltbar
+
+### 🛏️ Fehlzeiten
+- Alle Abwesenheiten des Schuljahres: entschuldigt, nicht entschuldigt, offen
+- Verspätungen in **Minuten** und umgerechnet in Schulstunden (45 Minuten)
+
+### ⌚ Uhr-App (Wear OS)
+- Stundenplan des Tages, nächste Stunde als Kachel und Komplikation
+- Hausaufgaben vom Handy
+
+### ⚙️ Außerdem
+- Suche in den Einstellungen
+- Mehrere Profile, Anmeldung per Benutzername/Passwort oder **QR-Code**
+- Freie Räume finden, Nachrichten lesen und schreiben
+- Neues App-Symbol – das klassische BetterUntis-Symbol und weitere sind in den Einstellungen wählbar
+- Deutsch und Englisch, Hell, Dunkel und OLED-Schwarz
 
 ## Installation
 
-1. Im Repository rechts auf **Releases** tippen.
-2. Beim obersten Eintrag (neuester Build) die Datei `MEGA-Untis-….apk` herunterladen.
+1. Rechts auf **[Releases](../../releases/latest)** tippen.
+2. Beim neuesten Release die Datei `MEGA-Untis-….apk` herunterladen
+   (für die Uhr: `MEGA-Untis-Uhr-….apk`).
 3. Die APK auf dem Handy öffnen und installieren (ggf. „Installation aus unbekannten
    Quellen“ für den Browser bzw. Dateimanager erlauben).
 
-Neue Versionen lassen sich direkt über die alte Version installieren, solange sie mit
-demselben Schlüssel signiert sind (siehe unten).
+Neue Versionen lassen sich direkt über die alte Version installieren. Die App hat die
+Paket-ID `de.consti75.stundenplan` und kann daher **neben** dem originalen BetterUntis
+installiert werden.
 
-Die App hat die Paket-ID `de.consti75.stundenplan` und kann daher **neben** dem
-originalen BetterUntis installiert werden.
+### Versionen
+
+Versionen werden fortlaufend nummeriert: 2.0 → 2.0.1 → 2.0.2 → … Jeder Build erscheint als
+Release mit dem Namen der Version.
 
 ## Build
 

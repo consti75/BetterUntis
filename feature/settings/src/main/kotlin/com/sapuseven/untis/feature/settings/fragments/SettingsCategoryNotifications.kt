@@ -69,6 +69,8 @@ fun SettingsCategoryNotifications(viewModel: SettingsViewModel) {
 
 	SettingsHomeworkReminders(viewModel)
 
+	SettingsWakeUpAlarm(viewModel)
+
 	PreferenceGroup(
 		title = stringResource(R.string.feature_settings_preference_category_notifications_break)
 	) {

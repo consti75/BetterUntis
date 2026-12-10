@@ -21,6 +21,21 @@ interface NotificationModule {
 	fun timetableUpdateListeners(): Set<com.sapuseven.untis.core.domain.changes.TimetableUpdateListener>
 
 	@Binds
+	@IntoSet
+	fun bindWakeUpAlarmHandler(impl: com.sapuseven.untis.feature.notifications.wakeup.WakeUpAlarmControllerImpl): TimetableHandler
+
+	@Binds
+	@IntoSet
+	fun bindWakeUpAlarmUpdateListener(
+		impl: com.sapuseven.untis.feature.notifications.wakeup.WakeUpAlarmControllerImpl
+	): com.sapuseven.untis.core.domain.changes.TimetableUpdateListener
+
+	@Binds
+	fun bindWakeUpAlarmController(
+		impl: com.sapuseven.untis.feature.notifications.wakeup.WakeUpAlarmControllerImpl
+	): com.sapuseven.untis.core.domain.wakeup.WakeUpAlarmController
+
+	@Binds
 	fun bindChangeWatchController(impl: ChangeWatchControllerImpl): ChangeWatchController
 
 	@Binds

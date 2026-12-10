@@ -15,4 +15,12 @@
     <string name="feature_notifications_text_title">Break until %1$s</string>
     <string name="feature_notifications_text_motd_title">Today\'s school messages</string>
     <string name="feature_notifications_text_motd_message">%1$d messages</string>
+    <string name="feature_notifications_mega_wake_up_channel">Wake-up alarm</string>
+    <string name="feature_notifications_mega_wake_up_channel_desc">Alarm before the first lesson of the day</string>
+    <string name="feature_notifications_mega_wake_up_title">Time to get up!</string>
+    <string name="feature_notifications_mega_wake_up_text">First lesson at %1$s</string>
+    <string name="feature_notifications_mega_wake_up_text_subject">First lesson at %1$s: %2$s</string>
+    <string name="feature_notifications_mega_wake_up_text_test">This is how your wake-up alarm sounds.</string>
+    <string name="feature_notifications_mega_wake_up_snooze">Snooze</string>
+    <string name="feature_notifications_mega_wake_up_dismiss">Dismiss</string>
 </resources>

@@ -12,6 +12,10 @@
 	<uses-permission android:name="android.permission.WAKE_LOCK" />
 	<uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
+	<!-- MEGA Untis: Wecker vor der ersten Stunde -->
+	<uses-permission android:name="android.permission.VIBRATE" />
+	<uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
 	<application>
 		<receiver android:name=".receiver.NotificationReceiver" />
 
@@ -48,5 +52,28 @@
 				<action android:name="android.intent.action.QUICKBOOT_POWERON" />
 			</intent-filter>
 		</receiver>
+
+		<!-- MEGA Untis: Wecker vor der ersten Stunde -->
+		<receiver
+			android:name=".wakeup.WakeUpAlarmReceiver"
+			android:exported="true">
+			<intent-filter>
+				<action android:name="android.intent.action.BOOT_COMPLETED" />
+				<action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+				<action android:name="android.intent.action.QUICKBOOT_POWERON" />
+				<action android:name="android.intent.action.TIME_SET" />
+				<action android:name="android.intent.action.TIMEZONE_CHANGED" />
+				<action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+			</intent-filter>
+		</receiver>
+
+		<service
+			android:name=".wakeup.WakeUpAlarmService"
+			android:exported="false"
+			android:foregroundServiceType="specialUse">
+			<property
+				android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+				android:value="Alarm clock that rings before the user's first school lesson of the day" />
+		</service>
 	</application>
 </manifest>

@@ -672,4 +672,23 @@ Replace: the data of these profiles is replaced by the backup.</string>
         <item quantity="one">%1$d hidden: %2$s</item>
         <item quantity="other">%1$d hidden: %2$s</item>
     </plurals>
+    <string name="feature_settings_mega_wake_up_category">Wake-up alarm</string>
+    <string name="feature_settings_mega_wake_up_enable">Wake-up alarm before the first lesson</string>
+    <string name="feature_settings_mega_wake_up_enable_desc">Rings before the first lesson that actually takes place. Cancelled lessons, holidays and free days are taken into account.</string>
+    <string name="feature_settings_mega_wake_up_next">Next alarm</string>
+    <string name="feature_settings_mega_wake_up_next_off">Switched off</string>
+    <string name="feature_settings_mega_wake_up_next_none">No lessons in the next days</string>
+    <string name="feature_settings_mega_wake_up_next_value">%1$s (first lesson %2$s: %3$s)</string>
+    <string name="feature_settings_mega_wake_up_next_snoozed">%1$s (snoozed)</string>
+    <string name="feature_settings_mega_wake_up_minutes">Minutes before the first lesson</string>
+    <string name="feature_settings_mega_wake_up_sound">Sound</string>
+    <string name="feature_settings_mega_wake_up_sound_desc">Plays your alarm sound at alarm volume</string>
+    <string name="feature_settings_mega_wake_up_vibrate">Vibration</string>
+    <string name="feature_settings_mega_wake_up_snooze">Snooze duration</string>
+    <string name="feature_settings_mega_wake_up_fullscreen">Show on the lock screen</string>
+    <string name="feature_settings_mega_wake_up_fullscreen_desc">Allow full-screen notifications so the alarm appears over the lock screen</string>
+    <string name="feature_settings_mega_wake_up_test">Test the alarm</string>
+    <string name="feature_settings_mega_wake_up_test_desc">Rings right now</string>
+    <string name="feature_settings_mega_wake_up_exact_alarms">Exact alarms are not allowed</string>
+    <string name="feature_settings_mega_wake_up_exact_alarms_desc">Without this permission the alarm may ring a few minutes late. Tap to allow it.</string>
 </resources>

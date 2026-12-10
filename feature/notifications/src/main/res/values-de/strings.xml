@@ -15,4 +15,12 @@
     <string name="feature_notifications_text_motd_message">%1$d Nachrichten</string>
     <string name="feature_notifications_channel_firstlesson">Erste Stunde</string>
     <string name="feature_notifications_channel_firstlesson_desc">Informationen über die erste Stunde und tägliche Nachrichten anzeigen</string>
+    <string name="feature_notifications_mega_wake_up_channel">Wecker</string>
+    <string name="feature_notifications_mega_wake_up_channel_desc">Wecker vor der ersten Stunde des Tages</string>
+    <string name="feature_notifications_mega_wake_up_title">Zeit zum Aufstehen!</string>
+    <string name="feature_notifications_mega_wake_up_text">Erste Stunde um %1$s</string>
+    <string name="feature_notifications_mega_wake_up_text_subject">Erste Stunde um %1$s: %2$s</string>
+    <string name="feature_notifications_mega_wake_up_text_test">So klingt dein Wecker.</string>
+    <string name="feature_notifications_mega_wake_up_snooze">Schlummern</string>
+    <string name="feature_notifications_mega_wake_up_dismiss">Ausschalten</string>
 </resources>

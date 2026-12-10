@@ -647,4 +647,23 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
         <item quantity="one">%1$d ausgeblendet: %2$s</item>
         <item quantity="other">%1$d ausgeblendet: %2$s</item>
     </plurals>
+    <string name="feature_settings_mega_wake_up_category">Wecker</string>
+    <string name="feature_settings_mega_wake_up_enable">Wecker vor der ersten Stunde</string>
+    <string name="feature_settings_mega_wake_up_enable_desc">Klingelt vor der ersten Stunde, die wirklich stattfindet. Ausfälle, Ferien und freie Tage werden berücksichtigt.</string>
+    <string name="feature_settings_mega_wake_up_next">Nächster Wecker</string>
+    <string name="feature_settings_mega_wake_up_next_off">Ausgeschaltet</string>
+    <string name="feature_settings_mega_wake_up_next_none">Keine Stunden in den nächsten Tagen</string>
+    <string name="feature_settings_mega_wake_up_next_value">%1$s (erste Stunde %2$s: %3$s)</string>
+    <string name="feature_settings_mega_wake_up_next_snoozed">%1$s (geschlummert)</string>
+    <string name="feature_settings_mega_wake_up_minutes">Minuten vor der ersten Stunde</string>
+    <string name="feature_settings_mega_wake_up_sound">Ton</string>
+    <string name="feature_settings_mega_wake_up_sound_desc">Spielt deinen Weckton in Weckerlautstärke</string>
+    <string name="feature_settings_mega_wake_up_vibrate">Vibration</string>
+    <string name="feature_settings_mega_wake_up_snooze">Schlummerdauer</string>
+    <string name="feature_settings_mega_wake_up_fullscreen">Auf dem Sperrbildschirm anzeigen</string>
+    <string name="feature_settings_mega_wake_up_fullscreen_desc">Vollbild-Benachrichtigungen erlauben, damit der Wecker über dem Sperrbildschirm erscheint</string>
+    <string name="feature_settings_mega_wake_up_test">Wecker ausprobieren</string>
+    <string name="feature_settings_mega_wake_up_test_desc">Klingelt sofort</string>
+    <string name="feature_settings_mega_wake_up_exact_alarms">Genaue Wecker sind nicht erlaubt</string>
+    <string name="feature_settings_mega_wake_up_exact_alarms_desc">Ohne diese Erlaubnis kann der Wecker einige Minuten zu spät klingeln. Tippe hier, um sie zu erteilen.</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings
 
+import kotlinx.coroutines.flow.flatMapLatest
 import android.annotation.SuppressLint
 import android.app.NotificationManager
 import android.content.Context
@@ -44,6 +45,7 @@ class SettingsViewModel @AssistedInject constructor(
 	private val homeworkReminderController: com.sapuseven.untis.core.domain.homework.HomeworkReminderController,
 	private val getOwnSubjects: com.sapuseven.untis.core.domain.timetable.GetOwnSubjectsUseCase,
 	val backupManager: com.sapuseven.untis.feature.settings.backup.BackupManager,
+	private val wakeUpAlarmController: com.sapuseven.untis.core.domain.wakeup.WakeUpAlarmController,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -163,6 +165,37 @@ class SettingsViewModel @AssistedInject constructor(
 	fun sendTestReminder(exams: Boolean) =
 		if (exams) homeworkReminderController.sendTestExamNotification() else homeworkReminderController.sendTestNotification()
 
+	// --- Wecker vor der ersten Stunde (MEGA Untis) ---
+
+	/** Der gestellte Wecker des aktiven Profils (null = keiner) */
+	@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+	val nextWakeUpAlarm: StateFlow<com.sapuseven.untis.core.domain.wakeup.WakeUpAlarmInfo?> =
+		userRepository.observeActiveUser()
+			.flatMapLatest { user ->
+				if (user == null) kotlinx.coroutines.flow.flowOf(null) else wakeUpAlarmController.nextAlarm(user.id)
+			}
+			.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+	/** Wecker-Einstellung ändern und den Wecker danach neu stellen */
+	suspend fun updateWakeUpAlarm(block: com.sapuseven.untis.core.datastore.model.UserSettings.Builder.() -> Unit) {
+		userSettingsDataSource.updateSettings(block)
+		wakeUpAlarmController.refresh()
+	}
+
+	/** Nach Änderungen direkt in den Einstellungen (Minuten): Wecker kurz danach neu stellen */
+	fun refreshWakeUpAlarm() {
+		viewModelScope.launch {
+			kotlinx.coroutines.delay(500)
+			wakeUpAlarmController.refresh()
+		}
+	}
+
+	fun testWakeUpAlarm() {
+		viewModelScope.launch {
+			userRepository.observeActiveUser().firstOrNull()?.let { wakeUpAlarmController.test(it.id) }
+		}
+	}
+
 	/** Ausgeblendete Fächer speichern und alles, was davon abhängt, neu einrichten (MEGA Untis) */
 	suspend fun setHiddenSubjects(subjects: Set<String>) {
 		userSettingsDataSource.updateSettings {
@@ -173,6 +206,7 @@ class SettingsViewModel @AssistedInject constructor(
 		userRepository.observeActiveUser().firstOrNull()?.let { runCatching { timetableActionService.triggerActions(it) } }
 		homeworkReminderController.refresh()
 		changeWatchController.refresh()
+		wakeUpAlarmController.refresh()
 	}
 
 	fun profileCount(): Int = runCatching { userRepository.getAllUsers().size }.getOrDefault(0)

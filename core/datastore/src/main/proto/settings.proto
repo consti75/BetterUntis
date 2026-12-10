@@ -146,6 +146,12 @@ message UserSettings {
   bool examRemindersCustomized = 86; // false = Standard (3 Tage und 1 Tag vorher um 18:00)
   // MEGA Untis: ausgeblendete Fächer (Kürzel), z. B. nicht gewählte Kurse
   repeated string hiddenSubjects = 87;
+  // MEGA Untis: Wecker vor der ersten tatsächlich stattfindenden Stunde
+  bool wakeUpAlarmEnable = 88;
+  int32 wakeUpAlarmMinutes = 89 [default = 60];
+  bool wakeUpAlarmSound = 90 [default = true];
+  bool wakeUpAlarmVibrate = 91 [default = true];
+  int32 wakeUpAlarmSnoozeMinutes = 92 [default = 5];
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

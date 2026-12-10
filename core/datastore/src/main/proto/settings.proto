@@ -152,6 +152,8 @@ message UserSettings {
   bool wakeUpAlarmSound = 90 [default = true];
   bool wakeUpAlarmVibrate = 91 [default = true];
   int32 wakeUpAlarmSnoozeMinutes = 92 [default = 5];
+  // MEGA Untis: Nachrichten-Anhänge automatisch in Downloads/MEGA Untis speichern
+  bool messageAttachmentsAutoSave = 93;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

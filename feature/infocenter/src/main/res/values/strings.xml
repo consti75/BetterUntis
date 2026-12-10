@@ -568,4 +568,11 @@
         <item quantity="one">%d subject</item>
         <item quantity="other">%d subjects</item>
     </plurals>
+    <string name="feature_infocenter_mega_attachment_no_app">No app found to open this file</string>
+    <string name="feature_infocenter_mega_attachment_failed">Could not load the attachment. Tap to try again.</string>
+    <string name="feature_infocenter_mega_attachment_share">Share</string>
+    <string name="feature_infocenter_mega_attachment_open">Open with another app</string>
+    <string name="feature_infocenter_mega_attachment_save">Save to Downloads</string>
+    <string name="feature_infocenter_mega_attachment_saved">Saved to Downloads/MEGA Untis</string>
+    <string name="feature_infocenter_mega_attachment_save_failed">Could not save the file</string>
 </resources>

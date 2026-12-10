@@ -27,6 +27,10 @@ import crocodile8.universal_cache.time.TimeProvider
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.io.File
+import io.ktor.client.request.header
+import io.ktor.client.request.prepareGet
+import io.ktor.client.statement.bodyAsChannel
+import io.ktor.utils.io.readAvailable
 import javax.inject.Inject
 import javax.inject.Named
 
@@ -39,6 +43,7 @@ class UntisDirectMessageRepository @Inject constructor(
 	private val restSessionManager: RestSessionManager,
 	@Named("cacheDir") cacheDir: File,
 	timeProvider: TimeProvider,
+	private val engineFactory: io.ktor.client.engine.HttpClientEngineFactory<*>,
 ) : BaseCachedRepository(cacheDir, timeProvider), DirectMessageRepository {
 	override fun getMessage(user: User, id: Long): Flow<DirectMessage> =
 		cached<Long, Message>("messenger/message") { rest(user, listOf("view", "v1", "messages", it.toString())) }
@@ -99,6 +104,57 @@ class UntisDirectMessageRepository @Inject constructor(
 		}
 	}
 
+	override suspend fun downloadAttachment(user: User, attachment: com.sapuseven.untis.core.model.timetable.Attachment, target: File) {
+		// Speicher-Anhänge: zuerst eine kurz gültige Download-Adresse holen (wie die WebUntis-App)
+		val (url, headers) = attachment.storageId?.let { id ->
+			val body = restSessionManager.request(user) { client, headers ->
+				client.get(listOf("view", "v1", "messages", id, "attachmentstorageurl"), headers = headers)
+			}.body
+			parseStorageUrl(body) ?: throw Exception("Keine Download-Adresse für ${attachment.name}")
+		} ?: (attachment.url to emptyMap())
+
+		require(url.startsWith("https://", ignoreCase = true) || url.startsWith("http://", ignoreCase = true)) {
+			"Anhang ${attachment.name} kann nicht geladen werden"
+		}
+
+		val engine = engineFactory.create()
+		val client = io.ktor.client.HttpClient(engine) {
+			expectSuccess = false
+			install(io.ktor.client.plugins.HttpTimeout) {
+				requestTimeoutMillis = 120_000
+				connectTimeoutMillis = 20_000
+			}
+		}
+		try {
+			target.parentFile?.mkdirs()
+			val tmp = File(target.parentFile, target.name + ".part")
+			client.prepareGet(url) { headers.forEach { (k, v) -> header(k, v) } }.execute { response ->
+				if (response.status.value !in 200..299)
+					throw UntisRestException("HTTP ${response.status.value} beim Laden von ${attachment.name}", response.status.value)
+				val channel = response.bodyAsChannel()
+				tmp.outputStream().use { out ->
+					val buffer = ByteArray(64 * 1024)
+					var total = 0L
+					while (true) {
+						val read = channel.readAvailable(buffer, 0, buffer.size)
+						if (read == -1) break
+						total += read
+						if (total > MAX_ATTACHMENT_BYTES) throw Exception("Anhang ist zu groß")
+						out.write(buffer, 0, read)
+					}
+				}
+			}
+			if (!tmp.renameTo(target)) {
+				tmp.copyTo(target, overwrite = true)
+				tmp.delete()
+			}
+		} finally {
+			File(target.parentFile, target.name + ".part").delete()
+			client.close()
+			engine.close()
+		}
+	}
+
 	/** Probiert die API-Versionen der Reihe nach – nur bei "gibt es nicht" (404/405) geht es weiter */
 	private suspend fun <T> firstAvailable(versions: List<String>, block: suspend (String) -> T): T {
 		var last: UntisRestException? = null
@@ -120,6 +176,19 @@ class UntisDirectMessageRepository @Inject constructor(
 
 	internal companion object {
 		const val DEFAULT_RECIPIENT_OPTION = "TEACHER"
+		private const val MAX_ATTACHMENT_BYTES = 100L * 1024 * 1024
+
+		/** Antwort von …/attachmentstorageurl: Adresse und nötige Kopfzeilen */
+		fun parseStorageUrl(body: String): Pair<String, Map<String, String>>? {
+			val obj = json.parseToJsonElement(body) as? JsonObject ?: return null
+			val url = obj.string("downloadUrl")?.takeIf { it.isNotBlank() } ?: return null
+			val headers = (obj["additionalHeaders"] as? JsonArray).orEmpty().mapNotNull { h ->
+				val o = h as? JsonObject ?: return@mapNotNull null
+				val key = o.string("key")?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+				key to o.string("value").orEmpty()
+			}.toMap()
+			return url to headers
+		}
 
 		/** Liest die Empfängerliste (Gruppen mit Personen) tolerant aus */
 		fun parseRecipientGroups(body: String): List<MessageRecipientGroup> {

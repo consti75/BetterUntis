@@ -100,7 +100,7 @@ class InfoCenterViewModel @Inject constructor(
 				getDirectMessages(user, message.id.removePrefix("direct-").toLong())
 					.map { result ->
 						result.fold(
-							onSuccess = { MessageDetailsState.Success(message, it.body) },
+							onSuccess = { MessageDetailsState.Success(message, it.body, it.attachments) },
 							onFailure = {
 								MessageDetailsState.Error(
 									message,

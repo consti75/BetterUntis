@@ -19,4 +19,7 @@ interface DirectMessageRepository {
 
 	/** Verschickt eine neue Nachricht. Wirft eine Ausnahme mit verständlichem Text, wenn es nicht klappt. */
 	suspend fun sendMessage(user: User, subject: String, content: String, recipientIds: List<Long>)
+
+	/** Lädt einen Nachrichten-Anhang in die Datei [target] (MEGA Untis) */
+	suspend fun downloadAttachment(user: User, attachment: com.sapuseven.untis.core.model.timetable.Attachment, target: java.io.File)
 }

@@ -183,6 +183,18 @@ fun SettingsCategoryGeneral(viewModel: SettingsViewModel) {
 		)
 	}
 
+	// MEGA Untis: Nachrichten-Anhänge
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_messages)) {
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_attachments_autosave)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_attachments_autosave),
+			summary = { Text(stringResource(R.string.feature_settings_mega_attachments_autosave_desc)) },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.messageAttachmentsAutoSave },
+			onValueChange = { messageAttachmentsAutoSave = it }
+		)
+	}
+
 	PreferenceGroup(stringResource(R.string.feature_settings_preference_category_reports)) {
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_preference_reports_info)) },

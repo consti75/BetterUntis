@@ -194,8 +194,12 @@ sealed interface MessageDetailsState {
 	val message: Message
 
 	data class Loading(override val message: Message) : MessageDetailsState
-	data class Success(override val message: Message, val fullContent: String?) :
-		MessageDetailsState
+	data class Success(
+		override val message: Message,
+		val fullContent: String?,
+		/** MEGA Untis: Anhänge aus der vollständigen Nachricht (die Liste enthält sie nicht immer) */
+		val attachments: List<com.sapuseven.untis.core.model.timetable.Attachment>? = null,
+	) : MessageDetailsState
 
 	data class Error(override val message: Message, val error: String) : MessageDetailsState
 }

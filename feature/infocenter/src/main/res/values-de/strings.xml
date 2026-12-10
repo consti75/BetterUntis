@@ -547,4 +547,11 @@
         <item quantity="one">%d Fach</item>
         <item quantity="other">%d Fächer</item>
     </plurals>
+    <string name="feature_infocenter_mega_attachment_no_app">Keine App gefunden, die diese Datei öffnen kann</string>
+    <string name="feature_infocenter_mega_attachment_failed">Anhang konnte nicht geladen werden. Tippe, um es erneut zu versuchen.</string>
+    <string name="feature_infocenter_mega_attachment_share">Teilen</string>
+    <string name="feature_infocenter_mega_attachment_open">Mit anderer App öffnen</string>
+    <string name="feature_infocenter_mega_attachment_save">In Downloads speichern</string>
+    <string name="feature_infocenter_mega_attachment_saved">In Downloads/MEGA Untis gespeichert</string>
+    <string name="feature_infocenter_mega_attachment_save_failed">Datei konnte nicht gespeichert werden</string>
 </resources>

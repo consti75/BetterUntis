@@ -666,4 +666,7 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_wake_up_test_desc">Klingelt sofort</string>
     <string name="feature_settings_mega_wake_up_exact_alarms">Genaue Wecker sind nicht erlaubt</string>
     <string name="feature_settings_mega_wake_up_exact_alarms_desc">Ohne diese Erlaubnis kann der Wecker einige Minuten zu spät klingeln. Tippe hier, um sie zu erteilen.</string>
+    <string name="feature_settings_mega_category_messages">Mitteilungen</string>
+    <string name="feature_settings_mega_attachments_autosave">Anhänge automatisch speichern</string>
+    <string name="feature_settings_mega_attachments_autosave_desc">Legt jeden geöffneten Nachrichten-Anhang zusätzlich in Downloads/MEGA Untis ab</string>
 </resources>

@@ -128,14 +128,17 @@ internal fun SharedTransitionScope.MessageDetailsCard(
 								)
 
 								// Content with loading placeholder
-								AnimatedVisibility(targetState !is MessageDetailsState.Error) {
-									Column {
+								// MEGA Untis: Text und Anhänge gemeinsam scrollbar
+								AnimatedVisibility(
+									targetState !is MessageDetailsState.Error,
+									modifier = Modifier.weight(1f, fill = false)
+								) {
+									Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
 										// Body text
 										Text(
 											modifier = Modifier
 												.fillMaxWidth()
 												.padding(horizontal = 16.dp)
-												.verticalScroll(rememberScrollState())
 												.placeholder(
 													visible = targetState is MessageDetailsState.Loading,
 													color = PlaceholderDefaults.color(),
@@ -168,32 +171,14 @@ internal fun SharedTransitionScope.MessageDetailsCard(
 										}
 										Spacer(modifier = Modifier.height(12.dp))
 
-										// Attachments
-										LazyColumn(
-											modifier = Modifier.fillMaxWidth()
-										) {
-											items(messageState?.message?.attachments ?: emptyList()) {
-												ListItem(
-													colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-													headlineContent = { Text(
-														style = MaterialTheme.typography.labelLargeEmphasized,
-														color = MaterialTheme.colorScheme.onSecondaryContainer,
-														text = it.name
-													) },
-													leadingContent = {
-														Icon(
-															painter = painterResource(id = com.sapuseven.untis.core.ui.R.drawable.core_ui_document),
-															tint = MaterialTheme.colorScheme.onSecondaryContainer,
-															contentDescription = null
-														)
-													},
-													modifier = Modifier
-														.clickable {
-															uriHandler.openUri(it.url)
-														}
-												)
-											}
-										}
+										// Anhänge: Bilder direkt, andere Dateien als Liste (MEGA Untis)
+										val attachments = (targetState as? MessageDetailsState.Success)?.attachments
+											?.takeIf { it.isNotEmpty() }
+											?: targetState.message.attachments.orEmpty()
+										MessageAttachments(
+											messageId = targetState.message.id,
+											attachments = attachments,
+										)
 									}
 								}
 

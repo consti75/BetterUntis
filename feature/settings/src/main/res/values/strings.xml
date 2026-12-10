@@ -691,4 +691,7 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_wake_up_test_desc">Rings right now</string>
     <string name="feature_settings_mega_wake_up_exact_alarms">Exact alarms are not allowed</string>
     <string name="feature_settings_mega_wake_up_exact_alarms_desc">Without this permission the alarm may ring a few minutes late. Tap to allow it.</string>
+    <string name="feature_settings_mega_category_messages">Messages</string>
+    <string name="feature_settings_mega_attachments_autosave">Save attachments automatically</string>
+    <string name="feature_settings_mega_attachments_autosave_desc">Copies every opened message attachment to Downloads/MEGA Untis</string>
 </resources>

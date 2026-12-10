@@ -11,6 +11,8 @@ data class AbsenceReasonTotal(
 	/** Anzahl versäumter Stunden laut Stundenplan, falls für alle Einträge bekannt */
 	val lessons: Int?,
 	val count: Int,
+	/** Ausgeschriebener Name des Grundes (z. B. „Entschuldigt/Abwesenheit zählt“ statt „EAZ“); sonst = [reason] */
+	val name: String = reason,
 )
 
 /**
@@ -27,6 +29,7 @@ fun absenceTotalsByReason(entries: List<AbsenceEntry>, zone: TimeZone = TimeZone
 				minutes = list.sumOf { it.missedMinutes(zone) },
 				lessons = if (list.all { it.lessons != null }) list.sumOf { it.lessons ?: 0 } else null,
 				count = list.size,
+				name = list.firstNotNullOfOrNull { it.absence.absenceReasonLong?.trim()?.takeIf(String::isNotBlank) } ?: reason,
 			)
 		}
 		.sortedWith(compareByDescending<AbsenceReasonTotal> { it.minutes }.thenBy { it.reason })

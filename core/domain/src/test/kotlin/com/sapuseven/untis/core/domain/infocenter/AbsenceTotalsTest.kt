@@ -44,4 +44,17 @@ class AbsenceTotalsTest {
 		assertEquals(225L, totals[0].minutes)
 		assertEquals(5, totals[0].lessons)
 	}
+
+	@Test
+	fun usesLongReasonName() {
+		val totals = absenceTotalsByReason(
+			listOf(
+				AbsenceEntry(absence(1, "EAZ", 8, 10).copy(absenceReasonLong = "Entschuldigt/Abwesenheit zählt")),
+				AbsenceEntry(absence(2, "EAZ", 10, 11)),
+				AbsenceEntry(absence(3, "V", 8, 9)),
+			)
+		)
+		assertEquals(listOf("Entschuldigt/Abwesenheit zählt", "V"), totals.map { it.name })
+		assertEquals(2, totals.first().count)
+	}
 }

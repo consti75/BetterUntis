@@ -197,7 +197,7 @@ private fun AbsenceReasonTotals(absences: List<AbsenceEntry>) {
 				Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp)) {
 					Column(Modifier.weight(1f)) {
 						Text(
-							total.reason.ifBlank { stringResource(R.string.feature_infocenter_absence_reason_unknown) },
+							total.name.ifBlank { stringResource(R.string.feature_infocenter_absence_reason_unknown) },
 							style = MaterialTheme.typography.bodyLarge
 						)
 						Text(

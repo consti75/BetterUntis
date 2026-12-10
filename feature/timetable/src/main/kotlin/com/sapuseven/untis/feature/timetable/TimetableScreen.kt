@@ -19,6 +19,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -141,6 +142,22 @@ internal fun TimetableScreen(
 					onDismiss = { viewModel.feedbackDialog = false }
 				)*/
 
+				val latestUiState by rememberUpdatedState(uiState)
+				val latestOnPeriodDetails by rememberUpdatedState(onPeriodDetails)
+				val onItemClick: (List<Period>, Int) -> Unit = remember {
+					{ periods, initialPeriod ->
+						latestUiState.currentElement?.let { element ->
+							latestOnPeriodDetails(
+								element.id,
+								element.type,
+								latestUiState.currentPage,
+								periods.map(Period::id),
+								initialPeriod
+							)
+						}
+					}
+				}
+
 				WeekViewStyle(uiState.eventStyle) {
 					WeekView(
 						events = uiState.pagerState.events,
@@ -153,17 +170,8 @@ internal fun TimetableScreen(
 						onReload = { pageOffset ->
 							viewModel.onPageReload(pageOffset)
 						},
-						onItemClick = { periods, initialPeriod ->
-							uiState.currentElement?.let { element ->
-								onPeriodDetails(
-									element.id,
-									element.type,
-									uiState.currentPage,
-									periods.map(Period::id),
-									initialPeriod
-								)
-							}
-						},
+						// stabiler Klick-Handler: sonst würde jede Statusänderung alle Stunden neu aufbauen
+						onItemClick = onItemClick,
 						onZoom = { zoomLevel ->
 							viewModel.onZoom(zoomLevel)
 						},

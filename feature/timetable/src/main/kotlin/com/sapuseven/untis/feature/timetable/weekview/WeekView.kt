@@ -631,7 +631,6 @@ fun <T> WeekView(
 	eventContent: @Composable SharedTransitionScope.(event: WeekViewEvent<T>) -> Unit = { event ->
 		WeekViewEvent(
 			event = event,
-			currentTime = currentTime,
 			onClick = {
 				onItemClick(
 					event.simultaneousEvents.toList().mapNotNull { it.data }, event.simultaneousEvents.indexOf(event)
@@ -661,6 +660,7 @@ fun <T> WeekView(
 	var contentHeight by remember { mutableIntStateOf(0) }
 
 	var scale by remember { mutableFloatStateOf(initialScale) }
+	val currentTimeState = rememberUpdatedState(currentTime)
 	// Gespeicherten Zoom übernehmen (z. B. wenn er in den Einstellungen zurückgesetzt wurde),
 	// aber nicht den eigenen, gerade gespeicherten Wert zurückspielen.
 	var lastSavedScale by remember { mutableFloatStateOf(initialScale) }
@@ -672,9 +672,10 @@ fun <T> WeekView(
 	}
 
 	// MEGA Untis: nur die Stunden zeigen, in denen überhaupt Unterricht ist
-	val usedHours = remember(hourList, events, autoTrimHours) {
+	// rememberStable: gleiche Stunden = gleiche Liste, damit nicht jede Woche neu aufgebaut wird
+	val usedHours = rememberStable(remember(hourList, events, autoTrimHours) {
 		if (autoTrimHours) trimToUsedHours(hourList, events.values.flatten()) else hourList
-	}
+	})
 	@Suppress("NAME_SHADOWING")
 	val startTime = if (usedHours !== hourList) usedHours.first().startTime else startTime
 	@Suppress("NAME_SHADOWING")
@@ -802,7 +803,12 @@ fun <T> WeekView(
 						?.let { computeLessonHighlights(all, it) }.orEmpty()
 				}
 			}
-			CompositionLocalProvider(LocalLessonHighlights provides lessonHighlights) {
+			CompositionLocalProvider(
+				LocalLessonHighlights provides lessonHighlights,
+				// Uhrzeit nur beim Zeichnen lesen: der Fortschritt der laufenden Stunde wird neu gezeichnet,
+				// ohne alle Stunden alle 10 Sekunden neu aufzubauen
+				LocalWeekViewTime provides currentTimeState,
+			) {
 				// Nachbarwochen vorbereiten, damit das Wischen flüssig bleibt
 				HorizontalPager(state = pagerState, beyondViewportPageCount = 1) { index ->
 					val pageOffset = index - startPage
@@ -832,6 +838,8 @@ fun <T> WeekView(
 							}
 
 							val holidayEvents = remember(holidays, visibleStartDate, startTime, endTime) {
+								val weekStart = visibleStartDate.toKotlinLocalDate()
+								val weekEnd = visibleStartDate.plusDays(numDays.toLong() - 1).toKotlinLocalDate()
 								holidays.filter { holiday ->
 									!visibleStartDate.isAfter(holiday.end.toJavaLocalDate()) && visibleStartDate.plusDays(
 										numDays.toLong()
@@ -840,7 +848,10 @@ fun <T> WeekView(
 								}
 									// Pro Tag nur ein Eintrag (längster Zeitraum gewinnt, z. B. Ferien vor einzelnem Feiertag)
 									.sortedByDescending { it.end.toEpochDays() - it.start.toEpochDays() }
-									.flatMap { holiday -> (holiday.start..holiday.end).map { date -> date to holiday } }
+									// nur die Tage dieser Woche – sonst ragen Ferientage in die Nachbarwochen hinein
+									.flatMap { holiday ->
+										(maxOf(holiday.start, weekStart)..minOf(holiday.end, weekEnd)).map { date -> date to holiday }
+									}
 									.distinctBy { (date, _) -> date }
 									.map { (date, it) ->
 										WeekViewEvent<T>(
@@ -987,3 +998,13 @@ fun WeekViewPreview() {
 
 /** IDs für Ferien-Einträge (weit weg von echten und Vorschau-IDs) */
 private const val HOLIDAY_ID_BASE = Long.MIN_VALUE / 2
+
+/** Liefert den vorherigen Wert, solange der neue inhaltlich gleich ist (verhindert unnötiges Neuaufbauen) */
+@Composable
+private fun <V> rememberStable(value: V): V {
+	val holder = remember { arrayOfNulls<Any?>(1).also { it[0] = value } }
+	@Suppress("UNCHECKED_CAST")
+	if (holder[0] != value) holder[0] = value
+	@Suppress("UNCHECKED_CAST")
+	return holder[0] as V
+}

@@ -4,6 +4,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.State
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.unit.IntOffset
@@ -178,11 +180,13 @@ data class WeekViewHoliday(
 fun <T> WeekViewEvent(
 	event: WeekViewEvent<T>,
 	modifier: Modifier = Modifier,
-	currentTime: LocalDateTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()),
+	/** Feste Uhrzeit (Vorschau); sonst kommt sie aus [LocalWeekViewTime] und wird nur beim Zeichnen gelesen */
+	currentTime: LocalDateTime? = null,
 	innerPadding: Dp = 2.dp,
 	onClick: (() -> Unit)? = null,
 ) {
 	val textMeasurer = rememberTextMeasurer()
+	val timeState = LocalWeekViewTime.current
 	val eventStyle = LocalWeekViewEventStyle.current
 	val outerPadding = eventStyle.padding.dp
 
@@ -225,6 +229,8 @@ fun <T> WeekViewEvent(
 			.clip(RoundedCornerShape(eventStyle.cornerRadius.dp))
 			.drawBehind {
 				if (!isFullDayEvent) {
+					val currentTime = currentTime ?: timeState?.value
+						?: Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
 					drawVerticalSplitRect(
 						pastColor,
 						color,
@@ -412,6 +418,9 @@ fun <T> demoHighlightTime(events: Collection<WeekViewEvent<T>>, now: LocalDateTi
 	val seconds = (pick.time.toSecondOfDay() + 5 * 60).coerceAtMost(24 * 3600 - 1)
 	return LocalDateTime(pick.date, kotlinx.datetime.LocalTime.fromSecondOfDay(seconds))
 }
+
+/** Aktuelle Uhrzeit als State – wird von den Stunden nur beim Zeichnen gelesen */
+val LocalWeekViewTime = staticCompositionLocalOf<State<LocalDateTime>?> { null }
 
 /** Markierungen nach Event-ID, bereitgestellt von der Wochenansicht */
 val LocalLessonHighlights = compositionLocalOf<Map<Long, LessonHighlight>> { emptyMap() }

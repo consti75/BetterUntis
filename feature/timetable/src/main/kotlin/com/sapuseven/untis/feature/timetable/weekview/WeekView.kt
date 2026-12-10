@@ -683,7 +683,13 @@ fun <T> WeekViewContent(
 			val event = measurable.parentData as WeekViewEvent<*>
 			val eventDurationMinutes =
 				ChronoUnit.MINUTES.between(event.start.toJavaLocalDateTime(), event.end.toJavaLocalDateTime())
-			val eventHeight = ((eventDurationMinutes / 60f) * hourHeight.toPx()).roundToInt()
+			val timedHeight = ((eventDurationMinutes / 60f) * hourHeight.toPx()).roundToInt()
+			// MEGA Untis: Ferien/Feiertage reichen bis ganz nach unten (auch unter „Zuletzt aktualisiert“)
+			val eventHeight = if (event.data == null) {
+				val eventTop = (ChronoUnit.MINUTES.between(startTime, event.start.toJavaLocalDateTime().toLocalTime()) /
+						60f * hourHeight.toPx()).roundToInt()
+				maxOf(timedHeight, height - eventTop)
+			} else timedHeight
 			val placeable = measurable.measure(
 				constraints.copy(
 					minWidth = (dayWidth / event.numSimultaneous).toInt(),
@@ -987,8 +993,9 @@ fun <T> WeekView(
 							val weekEvents = events.getOrDefault(pageOffset, emptyList())
 							val pageEvents = remember(weekEvents, holidayEvents) { weekEvents + holidayEvents }
 
-							// Box statt Column: der Aktualisieren-Balken liegt über dem Plan, statt ihn zu verkleinern
-							// (sonst wurde beim Ziehen/Laden in jedem Bild alles neu vermessen und gezeichnet)
+							// Box statt Column: Beim Ziehen rutscht der Plan nur nach unten (verschoben, nicht verkleinert),
+							// darüber erscheint der Aktualisieren-Balken. So wird nichts neu vermessen oder umgebaut.
+							val pullOffset = remember { mutableStateOf(0.dp) }
 							Box(
 								modifier = Modifier
 									.background(MaterialTheme.colorScheme.surfaceContainerLowest)
@@ -1023,6 +1030,7 @@ fun <T> WeekView(
 									modifier = Modifier
 										.fillMaxHeight()
 										.onGloballyPositioned { contentHeight = it.size.height }
+										.graphicsLayer { translationY = pullOffset.value.toPx() }
 										.conditional(enableZoomGesture) {
 											pointerInput(Unit) {
 												detectZoomGesture { centroid, zoom ->
@@ -1049,6 +1057,7 @@ fun <T> WeekView(
 								WeekViewPullRefreshIndicator(
 									refreshing = loading ?: isRefreshing,
 									state = pullRefreshState,
+									offsetState = pullOffset,
 									modifier = Modifier
 										.fillMaxWidth()
 								)

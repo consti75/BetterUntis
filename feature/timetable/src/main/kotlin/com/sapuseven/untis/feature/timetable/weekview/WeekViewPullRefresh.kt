@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.timetable.weekview
 
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.unit.Dp
+
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.VectorConverter
@@ -89,7 +93,9 @@ fun WeekViewPullRefreshIndicator(
 	containerColor: Color = MaterialTheme.colorScheme.primaryContainer,
 	collapsedHeight: Int = 4,
 	triggerHeight: Int = 32,
-	modifier: Modifier = Modifier
+	modifier: Modifier = Modifier,
+	/** MEGA Untis: aktuelle Höhe des Balkens, damit der Plan genau so weit nach unten rutscht */
+	offsetState: MutableState<Dp>? = null,
 ) {
 	val pullDistance by animateDpAsState(
 		targetValue = when {
@@ -97,6 +103,7 @@ fun WeekViewPullRefreshIndicator(
 			else -> (state.distanceFraction * triggerHeight).dp
 		}, label = "pullDistance"
 	)
+	if (offsetState != null) SideEffect { offsetState.value = pullDistance }
 	val iconRotation by animateFloatAsState(
 		targetValue = when {
 			state.distanceFraction in 0f..1f -> (state.distanceFraction * 180f)

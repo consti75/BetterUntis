@@ -662,4 +662,14 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_backup_category_android">Android backup</string>
     <string name="feature_settings_mega_backup_android_info">Also in the Google backup</string>
     <string name="feature_settings_mega_backup_android_info_desc">If Android backup is turned on, grades, your own exams, check marks and settings are also saved in your Google account. Subject images are only copied when you transfer data directly to a new phone.</string>
+    <string name="feature_settings_mega_hidden_subjects">Hide subjects</string>
+    <string name="feature_settings_mega_hidden_subjects_desc">Selected subjects (e.g. courses you didn\'t choose) won\'t appear in the timetable, the widget, Now/Next or on the watch, and there are no notifications or auto mute for them.</string>
+    <string name="feature_settings_mega_hidden_subjects_none">All subjects are shown</string>
+    <string name="feature_settings_mega_hidden_subjects_empty">No subjects found in your timetable.</string>
+    <string name="feature_settings_mega_select_all">Select all</string>
+    <string name="feature_settings_mega_select_none">Select none</string>
+    <plurals name="feature_settings_mega_hidden_subjects_count">
+        <item quantity="one">%1$d hidden: %2$s</item>
+        <item quantity="other">%1$d hidden: %2$s</item>
+    </plurals>
 </resources>

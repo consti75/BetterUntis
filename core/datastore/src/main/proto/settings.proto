@@ -144,6 +144,8 @@ message UserSettings {
   bool examReminderEnable = 84 [default = true];
   repeated HomeworkReminder examReminders = 85;
   bool examRemindersCustomized = 86; // false = Standard (3 Tage und 1 Tag vorher um 18:00)
+  // MEGA Untis: ausgeblendete Fächer (Kürzel), z. B. nicht gewählte Kurse
+  repeated string hiddenSubjects = 87;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

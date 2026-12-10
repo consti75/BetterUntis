@@ -103,8 +103,18 @@ class HomeworkReminderEngine @Inject constructor(
 	}
 
 	/** Erinnerungszeiten eines Nutzers; leer = ausgeschaltet */
-	private data class UserTimes(val user: User, val homework: List<ReminderTime>, val exams: List<ReminderTime>) {
-		fun timesFor(entry: Entry) = if (entry.isExam) exams else homework
+	private data class UserTimes(
+		val user: User,
+		val homework: List<ReminderTime>,
+		val exams: List<ReminderTime>,
+		/** Ausgeblendete Fächer (Kürzel): dafür gibt es keine Erinnerungen */
+		val hiddenSubjects: Set<String> = emptySet(),
+	) {
+		fun timesFor(entry: Entry) = when {
+			entry.subjectShort != null && entry.subjectShort in hiddenSubjects -> emptyList()
+			entry.isExam -> exams
+			else -> homework
+		}
 	}
 
 	private val mutex = Mutex()
@@ -126,7 +136,7 @@ class HomeworkReminderEngine @Inject constructor(
 			else if (settings.examRemindersCustomized)
 				settings.examRemindersList.map { ReminderTime(it.daysBefore, it.minuteOfDay) }
 			else ReminderTime.EXAM_DEFAULT
-			if (homework.isEmpty() && exams.isEmpty()) null else UserTimes(user, homework, exams)
+			if (homework.isEmpty() && exams.isEmpty()) null else UserTimes(user, homework, exams, settings.hiddenSubjectsList.toSet())
 		}
 
 	/** Hausaufgaben und Prüfungen neu laden (mit Zeitlimit), fällige Erinnerungen zeigen, nächsten Wecker stellen */

@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.automute
 
+import com.sapuseven.untis.core.domain.timetable.isHiddenBy
 import android.util.Log
 import com.sapuseven.untis.core.datastore.UserSettingsDataSource
 import com.sapuseven.untis.core.domain.timetable.isCancelled
@@ -31,6 +32,7 @@ class ScheduleAutoMuteUseCase @Inject constructor(
 			if (!settings.automuteEnable) return@let
 
 			val preparedItems = timetable.periods
+				.filterNot { it.isHiddenBy(settings.hiddenSubjectsList) } // MEGA Untis: ausgeblendete Fächer
 				.merged()
 				.sortedBy { it.startDateTime }
 				.zipWithNext()

@@ -72,3 +72,14 @@ fun <E> List<Pair<E, E?>>.withLast(): List<Pair<E, E?>> =
 	if (this.isEmpty() || this.last().second == null) this
 	else this.toMutableList().apply { add(Pair(this.last().second!!, null)) }.toList()
 fun Period.isProjected(): Boolean = states.contains(PeriodState.PROJECTED)
+
+/**
+ * MEGA Untis: Stunde gehört nur zu ausgeblendeten Fächern ([hiddenSubjects] = Kürzel) und wird
+ * deshalb nirgends gezeigt (Stundenplan, Widget, Uhr, Benachrichtigungen, Auto-Stumm, Wecker).
+ * Stunden ohne Fach (z. B. Veranstaltungen) bleiben immer sichtbar.
+ */
+fun Period.isHiddenBy(hiddenSubjects: Collection<String>): Boolean {
+	if (hiddenSubjects.isEmpty()) return false
+	val current = subjects.filter { !it.replaced }.ifEmpty { subjects }
+	return current.isNotEmpty() && current.all { it.shortName in hiddenSubjects }
+}

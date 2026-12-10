@@ -21,6 +21,7 @@ import com.sapuseven.untis.core.ui.timetable.TimetableColors
 import com.sapuseven.untis.core.ui.timetable.TimetableColorDefaults
 import androidx.compose.ui.graphics.Color
 import com.sapuseven.untis.core.domain.timetable.isCancelled
+import com.sapuseven.untis.core.domain.timetable.isHiddenBy
 import com.sapuseven.untis.core.domain.timetable.isProjected
 import kotlinx.coroutines.flow.distinctUntilChanged
 import com.sapuseven.untis.feature.timetable.weekview.WeekViewColorScheme
@@ -155,9 +156,21 @@ class TimetableViewModel @AssistedInject constructor(
 				state.currentElement.id == user?.element?.id && state.currentElement.type == user?.element?.type)
 	}.distinctUntilChanged()
 
-	private val eventDecoration = combine(timetableColors, homeworkDue, isPersonal) { look, due, personal ->
-		Triple(look, due, personal)
+	// MEGA Untis: ausgeblendete Fächer (Kürzel)
+	private val hiddenSubjects = userSettings
+		.map { it?.hiddenSubjectsList?.toSet().orEmpty() }
+		.distinctUntilChanged()
+
+	private val eventDecoration = combine(timetableColors, homeworkDue, isPersonal, hiddenSubjects) { look, due, personal, hidden ->
+		EventDecoration(look, due, personal, hidden)
 	}
+
+	private data class EventDecoration(
+		val look: Triple<TimetableColors, Boolean, Boolean>,
+		val due: Map<LocalDate, List<Element>>,
+		val personal: Boolean,
+		val hidden: Set<String>,
+	)
 
 	private val decoratedPages = java.util.concurrent.ConcurrentHashMap<Int, Pair<List<PageEvent>, List<PageEvent>>>()
 	private var lastDecoration: Any? = null
@@ -167,7 +180,7 @@ class TimetableViewModel @AssistedInject constructor(
 		.flatMapLatest { it.pagerState }
 		.onStart { emit(TimetablePageManager.PagerState()) }
 		.combine(eventDecoration) { state, decoration ->
-			val (look, due, personal) = decoration
+			val (look, due, personal, hidden) = decoration
 			val (colors, hideCancelled, longNames) = look
 			// MEGA Untis: unveränderte Wochen nicht neu aufbereiten – sonst muss jede sichtbare Woche
 			// komplett neu gezeichnet werden, sobald irgendeine andere Woche nachgeladen wurde (Ruckeln)
@@ -178,6 +191,7 @@ class TimetableViewModel @AssistedInject constructor(
 			state.copy(events = state.events.mapValues { (page, events) ->
 				decoratedPages[page]?.takeIf { it.first == events }?.second ?: events
 					.filter { !(hideCancelled && it.data?.isCancelled() == true) }
+					.filter { it.data?.isHiddenBy(hidden) != true }
 					.map { event ->
 						event.data?.let { period ->
 							val image = timetableMapper.subjectImageFor(period, colors)

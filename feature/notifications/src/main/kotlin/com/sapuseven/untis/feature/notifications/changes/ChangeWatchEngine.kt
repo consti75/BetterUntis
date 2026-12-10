@@ -5,6 +5,7 @@ import android.util.Log
 import com.sapuseven.untis.core.datastore.UserSettingsDataSource
 import com.sapuseven.untis.core.domain.cache.FromCache
 import com.sapuseven.untis.core.domain.repository.TimetableRepository
+import com.sapuseven.untis.core.domain.timetable.isHiddenBy
 import com.sapuseven.untis.core.domain.repository.UserRepository
 import com.sapuseven.untis.core.model.user.User
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -114,7 +115,9 @@ class ChangeWatchEngine @Inject constructor(
 			FromCache.NEVER
 		).firstOrNull() ?: throw IllegalStateException("Keine Antwort vom Server")
 
-		val newSnapshot = TimetableChangeDetector.snapshot(timetable.periods, start, end)
+		// MEGA Untis: Änderungen bei ausgeblendeten Fächern nicht melden
+		val hidden = userSettingsDataSource.getSettings(user.id).first().hiddenSubjectsList
+		val newSnapshot = TimetableChangeDetector.snapshot(timetable.periods.filter { !it.isHiddenBy(hidden) }, start, end)
 		val file = File(dir, "${user.id}.json")
 		val oldSnapshot = file.takeIf { it.exists() }?.let {
 			runCatching { json.decodeFromString(TimetableSnapshot.serializer(), it.readText()) }.getOrNull()

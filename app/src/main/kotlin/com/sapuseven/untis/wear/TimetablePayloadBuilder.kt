@@ -16,6 +16,7 @@ import com.sapuseven.untis.core.domain.repository.UserRepository
 import com.sapuseven.untis.core.domain.timetable.GetTimetableUseCase
 import com.sapuseven.untis.core.domain.timetable.WeekLogicService
 import com.sapuseven.untis.core.domain.timetable.isCancelled
+import com.sapuseven.untis.core.domain.timetable.isHiddenBy
 import com.sapuseven.untis.core.domain.timetable.isExam
 import com.sapuseven.untis.core.domain.timetable.isIrregular
 import com.sapuseven.untis.core.domain.timetable.isProjected
@@ -102,6 +103,7 @@ class TimetablePayloadBuilder @Inject constructor(
 		val last = weekLogicService.dateRangeForPageIndex(pages.last).second
 		val byDate = periods
 			.filter { !(settings.timetableHideCancelled && it.isCancelled()) }
+			.filter { !it.isHiddenBy(settings.hiddenSubjectsList) }
 			.groupBy { it.startDateTime.date }
 
 		val days = generateSequence(first) { it.plus(1, DateTimeUnit.DAY) }

@@ -163,6 +163,18 @@ class SettingsViewModel @AssistedInject constructor(
 	fun sendTestReminder(exams: Boolean) =
 		if (exams) homeworkReminderController.sendTestExamNotification() else homeworkReminderController.sendTestNotification()
 
+	/** Ausgeblendete Fächer speichern und alles, was davon abhängt, neu einrichten (MEGA Untis) */
+	suspend fun setHiddenSubjects(subjects: Set<String>) {
+		userSettingsDataSource.updateSettings {
+			clearHiddenSubjects()
+			addAllHiddenSubjects(subjects.sorted())
+		}
+		// Pausen-Benachrichtigungen, Auto-Stumm, Erinnerungen und Echtzeit-Stand neu aufbauen
+		userRepository.observeActiveUser().firstOrNull()?.let { runCatching { timetableActionService.triggerActions(it) } }
+		homeworkReminderController.refresh()
+		changeWatchController.refresh()
+	}
+
 	fun profileCount(): Int = runCatching { userRepository.getAllUsers().size }.getOrDefault(0)
 
 	fun clearNotifications() {

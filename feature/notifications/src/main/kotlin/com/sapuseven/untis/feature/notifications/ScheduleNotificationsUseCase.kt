@@ -4,6 +4,7 @@ import android.util.Log
 import com.sapuseven.untis.core.datastore.UserSettingsDataSource
 import com.sapuseven.untis.core.domain.timetable.equalsIgnoreTime
 import com.sapuseven.untis.core.domain.timetable.isCancelled
+import com.sapuseven.untis.core.domain.timetable.isHiddenBy
 import com.sapuseven.untis.core.domain.timetable.merged
 import com.sapuseven.untis.core.model.timetable.Period
 import com.sapuseven.untis.core.model.timetable.Timetable
@@ -37,6 +38,7 @@ class ScheduleNotificationsUseCase @Inject constructor(
 
 			val preparedItems = timetable.periods
 				.filterNot(Period::isCancelled)
+				.filterNot { it.isHiddenBy(settings.hiddenSubjectsList) } // MEGA Untis: ausgeblendete Fächer
 				.merged()
 				.sortedBy { it.startDateTime }
 

@@ -42,6 +42,7 @@ import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.key
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.derivedStateOf
@@ -506,6 +507,11 @@ fun <T> WeekViewContent(
 	dividerWidth: Float = Stroke.HairlineWidth,
 	currentTime: kotlinx.datetime.LocalDateTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()),
 	sharedTransitionScope: SharedTransitionScope,
+	/**
+	 * MEGA Untis: Stunden nach und nach (Tag für Tag, ein Tag pro Bild) aufbauen statt alle auf einmal.
+	 * Für Nachbarwochen, die im Hintergrund vorbereitet werden – so ruckelt das Wischen nicht.
+	 */
+	progressive: Boolean = false,
 	eventContent: @Composable (event: WeekViewEvent<T>) -> Unit = {
 		WeekViewEvent(
 			event = it
@@ -523,9 +529,24 @@ fun <T> WeekViewContent(
 		events.sortedBy(WeekViewEvent<*>::start)
 	}
 
+	// Anzahl der Tage, deren Stunden schon aufgebaut sind
+	var readyDays by remember { mutableIntStateOf(if (progressive) 0 else Int.MAX_VALUE) }
+	if (progressive) LaunchedEffect(Unit) {
+		// erst ein paar Bilder warten (die sichtbare Woche hat Vorrang), dann ein Tag pro Bild
+		repeat(PROGRESSIVE_START_FRAMES) { withFrameNanos { } }
+		while (readyDays < numDays) {
+			readyDays++
+			withFrameNanos { }
+		}
+		readyDays = Int.MAX_VALUE
+	}
+
 	Layout(
 		content = {
 			sortedEvents.forEach { event ->
+				if (readyDays != Int.MAX_VALUE &&
+					ChronoUnit.DAYS.between(startDate, event.start.toJavaLocalDateTime().toLocalDate()) >= readyDays
+				) return@forEach
 				key(event.id) {
 					Box(modifier = Modifier.eventData(event)) {
 						eventContent(event)
@@ -868,7 +889,9 @@ fun <T> WeekView(
 							val weekEvents = events.getOrDefault(pageOffset, emptyList())
 							val pageEvents = remember(weekEvents, holidayEvents) { weekEvents + holidayEvents }
 
-							Column(
+							// Box statt Column: der Aktualisieren-Balken liegt über dem Plan, statt ihn zu verkleinern
+							// (sonst wurde beim Ziehen/Laden in jedem Bild alles neu vermessen und gezeichnet)
+							Box(
 								modifier = Modifier
 									.background(MaterialTheme.colorScheme.surfaceContainerLowest)
 									.pullToRefresh(
@@ -878,16 +901,13 @@ fun <T> WeekView(
 										onRefresh = onRefresh
 									)
 							) {
-								WeekViewPullRefreshIndicator(
-									refreshing = loading ?: isRefreshing,
-									state = pullRefreshState,
-									modifier = Modifier
-										.fillMaxWidth()
-								)
 
+								// Nicht sichtbare (vorbereitete) Wochen bauen sich nach und nach auf
+								val progressive = remember { index != pagerState.currentPage }
 								WeekViewContent(
 									// Potential improvement: Map the event list by individual days to reduce the number of events passed to be rendered
 									events = pageEvents,
+									progressive = progressive,
 									eventContent = { sharedTransitionScope.eventContent(it) },
 									currentTime = currentTime,
 									startDate = visibleStartDate,
@@ -927,6 +947,13 @@ fun <T> WeekView(
 										}
 										.verticalScroll(verticalScrollState)
 								)
+
+								WeekViewPullRefreshIndicator(
+									refreshing = loading ?: isRefreshing,
+									state = pullRefreshState,
+									modifier = Modifier
+										.fillMaxWidth()
+								)
 							}
 						}
 					}
@@ -956,6 +983,9 @@ fun <T> WeekView(
 
 /** Mindesthöhe einer Stunde beim Anpassen an den Bildschirm */
 private val MIN_FIT_HOUR_HEIGHT = 40.dp
+
+/** So viele Bilder wartet eine Nachbarwoche, bevor sie ihre Stunden aufbaut */
+private const val PROGRESSIVE_START_FRAMES = 3
 
 /**
  * Schneidet leere Stunden am Anfang und Ende ab. Gibt dieselbe Liste zurück, wenn nichts zu kürzen ist.

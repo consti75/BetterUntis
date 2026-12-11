@@ -244,6 +244,11 @@ private fun SummaryCard(result: TimetableStatisticsResult, missingWeeks: Int) {
 				NumberTile(result.substituted, stringResource(R.string.feature_timetable_mega_stats_substituted), SubstitutedColor, Modifier.weight(1f))
 				NumberTile(result.absent, stringResource(R.string.feature_timetable_mega_stats_absent), AbsentColor, Modifier.weight(1f))
 			}
+			Text(
+				stringResource(R.string.feature_timetable_mega_stats_units),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant
+			)
 			if (result.roomChanges > 0) Text(
 				pluralStringResource(R.plurals.feature_timetable_mega_stats_room_changes, result.roomChanges, result.roomChanges),
 				style = MaterialTheme.typography.bodySmall,

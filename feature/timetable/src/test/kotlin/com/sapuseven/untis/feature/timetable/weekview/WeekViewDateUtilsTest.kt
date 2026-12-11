@@ -34,6 +34,17 @@ internal class WeekViewDateUtilsTest {
 		assertEquals(-2, pageIndexForDate(nowDate.minus(2, DateTimeUnit.WEEK), mondayClock)) // Monday 2 weeks ago
 	}
 
+	/** MEGA Untis: Wochen, die mehr als einen Monat entfernt sind (früher nur der Tagesanteil gezählt) */
+	@Test
+	fun pageIndexForDate_monthsAway() {
+		val nowDate = mondayClock.todayIn(zone)
+
+		assertEquals(-17, pageIndexForDate(nowDate.minus(17, DateTimeUnit.WEEK), mondayClock))
+		assertEquals(-17, pageIndexForDate(nowDate.minus(17, DateTimeUnit.WEEK).plus(2, DateTimeUnit.DAY), mondayClock))
+		assertEquals(9, pageIndexForDate(nowDate.plus(9, DateTimeUnit.WEEK), mondayClock))
+		assertEquals(-52, pageIndexForDate(nowDate.minus(52, DateTimeUnit.WEEK), mondayClock))
+	}
+
 	@Test
 	fun pageIndexForDate_dateIsWeekend() {
 		val nowDate = mondayClock.todayIn(zone)

@@ -556,18 +556,18 @@
     <string name="feature_timetable_mega_stats_no_timetable">Statistics need your own timetable. Log in with a personal account.</string>
     <string name="feature_timetable_mega_stats_empty">No lessons in this period yet.</string>
     <string name="feature_timetable_mega_stats_period">%1$s – %2$s</string>
-    <string name="feature_timetable_mega_stats_regular">of lessons as planned</string>
+    <string name="feature_timetable_mega_stats_regular">of school lessons as planned</string>
     <string name="feature_timetable_mega_stats_lessons">Lessons</string>
     <string name="feature_timetable_mega_stats_cancelled">Cancelled</string>
     <string name="feature_timetable_mega_stats_substituted">Substituted</string>
     <string name="feature_timetable_mega_stats_absent">Teacher away</string>
     <string name="feature_timetable_mega_stats_teachers">Who was away the most?</string>
-    <string name="feature_timetable_mega_stats_teacher_missed">Away for %1$d of %2$d lessons</string>
+    <string name="feature_timetable_mega_stats_teacher_missed">Away for %1$d of %2$d school lessons</string>
     <string name="feature_timetable_mega_stats_part_cancelled">%1$d cancelled</string>
     <string name="feature_timetable_mega_stats_part_substituted">%1$d substituted</string>
     <string name="feature_timetable_mega_stats_part_absent">%1$d without substitute</string>
     <string name="feature_timetable_mega_stats_covered_title">Who covered the most?</string>
-    <string name="feature_timetable_mega_stats_subjects">Cancellations per subject</string>
+    <string name="feature_timetable_mega_stats_subjects">Missed school lessons per subject</string>
     <string name="feature_timetable_mega_stats_subject_line">%1$d of %2$d</string>
     <string name="feature_timetable_mega_stats_hint">Counted from your own timetable, double lessons count twice. Untis does not say why a lesson didn\'t happen (illness, school trip, training) – so “away” only means the lesson wasn\'t held as planned. Everything is calculated on your phone.</string>
     <plurals name="feature_timetable_mega_stats_room_changes">
@@ -600,4 +600,5 @@
     <string name="feature_timetable_mega_note_reminder_morning">In the morning (7 am)</string>
     <string name="feature_timetable_mega_note_reminder_before">10 minutes before the lesson</string>
     <string name="feature_timetable_mega_note_icon">Note</string>
+    <string name="feature_timetable_mega_stats_units">All numbers are school lessons (45 min.) – a double lesson counts as 2.</string>
 </resources>

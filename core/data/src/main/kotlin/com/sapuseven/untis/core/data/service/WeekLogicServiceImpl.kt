@@ -6,6 +6,7 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.daysUntil
 import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
 import kotlinx.datetime.plus
@@ -40,7 +41,9 @@ class WeekLogicServiceImpl @Inject constructor(
 		val weekStart = date.weekStart(firstDayOfWeek)
 		val todayWeekStart = today.weekStart(firstDayOfWeek)
 
-		val weeks = (weekStart - todayWeekStart).days / 7
+		// MEGA Untis: daysUntil statt „(a - b).days“ – Letzteres ist nur der Tagesanteil neben den Monaten
+		// (z. B. „3 Monate und 28 Tage“ → 28), dadurch lagen weiter entfernte Wochen völlig falsch
+		val weeks = todayWeekStart.daysUntil(weekStart) / 7
 		val dayOffsetFromWeekStart = (date - weekStart).days
 		val additionalWeeks = if (dayOffsetFromWeekStart >= weekLength && defaultToNext) 1 else 0
 

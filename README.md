@@ -52,7 +52,8 @@
 - **Adjustable glass look:** match the app theme, match the timetable, colourful, own colours or plain – plus colour strength, opacity, blur, light edge and tinted glass, with live preview (ideas from the glass menus in Morphe for YouTube/YouTube Music)
 - **Pop-ups and pickers in the new design:** with the glass look every pop-up becomes a glass pane with a blurred background (Android 12+); the class/teacher/room picker has a search field, tiles and lists timetables you can't open separately with a lock
 - **Clearer settings:** design settings split into sub-pages (Glass look, Lesson colours, Background & holidays, Size & font), all groups shown as cards
-- **Now / Next lesson** as boxes at the top (or highlighted in the timetable – switchable)
+- **Now / Next lesson** as boxes at the top (or highlighted in the timetable – switchable), with a small **"12 min left" / "in 5 min"**
+- **Own notes per lesson:** tap a lesson → "My note", optionally with a reminder the evening before, in the morning or shortly before the lesson; lessons with a note get a small yellow mark
 - **Holiday countdown:** "Christmas holidays in 9 school days", during holidays "school starts again in 5 days"
 - Substitutions, room changes, cancellations, missing teachers and exams highlighted in colour
 - Lesson details with lesson topic, homework and clickable links
@@ -62,6 +63,7 @@
 - **Hide subjects** you don't take (e.g. another religion or language)
 - Holidays and days of absence highlighted in the timetable
 - Real-time mode: get a notification as soon as your timetable changes – optionally **on Wi-Fi only**
+- **Alerts for new messages, homework and exams:** the app checks in the background (every 30 minutes to 4 hours, only with internet) and only reports what is new
 - **Wake-up alarm** before the first lesson that actually takes place (if the 1st lesson is cancelled, it rings later)
 - Home screen **widgets**
 
@@ -76,6 +78,7 @@
 - Enter **grades** per subject: oral, vocabulary test, short test, presentation, written exam
 - Main and minor subjects are detected (main subject 50/50, minor subject 70 % oral / 30 % written)
 - Average per subject, distribution, expected report grade and overall average
+- **Grade calculator "What do I need?":** choose your target grade and see which grade you need in the next test – plus "what if" for every grade
 - Separate **exam reminders**, switchable independently of homework reminders
 
 ### 🛏️ Absences
@@ -83,6 +86,7 @@
 - Late arrivals in **minutes** and converted into lessons (45 minutes)
 - **Teacher lateness:** tap "Teacher is here now" during the lesson – the app counts the minutes and shows the average per teacher. Notification at the start of **every lesson** or only for **chosen teachers** (Settings → Notifications) – with the watch app also **on your watch**: short vibration, tap "Here now", done
 - **Totals by reason** (e.g. illness, doctor's appointment)
+- **Statistics** (under "More"): for the last month, since the half-year or the whole school year – e.g. "German teacher was absent for 10 of 40 lessons", who covered most, cancellations per subject
 
 ### ⌚ Watch app (Wear OS)
 - Today's timetable, next lesson as a tile and complication
@@ -91,6 +95,8 @@
 
 ### ⚙️ More
 - Search in settings
+- **Short introduction** on first start (can be opened again under Settings → Info)
+- **Tidy notifications page:** overview at the top (allowed? what is on?), then clear sections for news, changes, reminders, alarm, teacher and breaks
 - Multiple profiles, login with username/password or **QR code**
 - **Demo mode:** tap "Try the demo" on the login screen to try the app with an invented school – no WebUntis account and no internet needed
 - Find free rooms, read and write messages – open **attachments**, view images directly, save and share them

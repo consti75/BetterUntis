@@ -53,7 +53,8 @@
 - **Glas-Optik einstellbar:** passend zum App-Design, passend zum Stundenplan, bunt, eigene Farben oder schlicht – dazu Farbstärke, Deckkraft, Unschärfe, Lichtkante und getöntes Glas, mit Live-Vorschau (Ideen von den Glas-Menüs in Morphe für YouTube/YouTube Music)
 - **Pop-up-Fenster und Auswahl im neuen Design:** mit Glas-Optik werden alle Pop-ups zu Glasscheiben mit unscharfem Hintergrund (ab Android 12); die Auswahl von Klassen, Lehrkräften und Räumen hat Suchfeld, Kacheln und zeigt nicht freigegebene Stundenpläne getrennt mit Schloss
 - **Übersichtliche Einstellungen:** Design-Einstellungen auf Unterseiten aufgeteilt (Glas-Optik, Stundenfarben, Hintergrund & Ferien, Größe & Schrift), alle Gruppen als Karten
-- **Jetzt / Nächste Stunde** als Kästchen oben (oder als Markierung im Plan – umschaltbar)
+- **Jetzt / Nächste Stunde** als Kästchen oben (oder als Markierung im Plan – umschaltbar), mit kleinem **„noch 12 Min“ / „in 5 Min“**
+- **Eigene Notizen zu Stunden:** Stunde antippen → „Meine Notiz“, auf Wunsch mit Erinnerung am Vorabend, morgens oder kurz vor der Stunde; Stunden mit Notiz bekommen ein kleines gelbes Zeichen
 - **Ferien-Countdown:** „Weihnachtsferien in 9 Schultagen“, in den Ferien „in 5 Tagen ist wieder Schule“
 - Vertretung, Raumänderung, Ausfall, fehlende Lehrkraft und Prüfungen farbig markiert
 - Stunden-Details mit Lehrstoff, Hausaufgaben und anklickbaren Links
@@ -63,6 +64,7 @@
 - **Fächer ausblenden**, die man nicht hat (z. B. andere Religion oder Sprache)
 - Ferien- und Fehltage im Plan farbig hinterlegt
 - Echtzeit-Modus: Benachrichtigung, sobald sich der Stundenplan ändert – auf Wunsch **nur im WLAN**
+- **Meldungen bei neuen Nachrichten, Hausaufgaben und Prüfungen:** die App schaut im Hintergrund nach (alle 30 Minuten bis 4 Stunden, nur mit Internet) und meldet nur, was neu ist
 - **Wecker** vor der ersten Stunde, die wirklich stattfindet (fällt die 1. Stunde aus, klingelt er später)
 - **Widgets** für den Startbildschirm
 
@@ -77,6 +79,7 @@
 - **Noten** pro Fach eintragen: mündlich, Vokabeltest, Kurztest, Referat, schriftlich
 - Haupt- und Nebenfach werden erkannt (Hauptfach 50/50, Nebenfach 70 % mündlich / 30 % schriftlich)
 - Schnitt pro Fach, Verteilung, voraussichtliche Zeugnisnote und Gesamtschnitt
+- **Notenrechner „Was brauche ich?“:** Wunschnote wählen und sehen, welche Note du in der nächsten Prüfung brauchst – dazu „Was wäre, wenn“ für jede Note
 - Eigene **Prüfungs-Erinnerungen**, getrennt von den Hausaufgaben schaltbar
 
 ### 🛏️ Fehlzeiten
@@ -84,6 +87,7 @@
 - Verspätungen in **Minuten** und umgerechnet in Schulstunden (45 Minuten)
 - **Verspätung der Lehrkraft:** in der Stunde auf „Lehrkraft ist jetzt da“ tippen – die App zählt die Minuten und zeigt den Durchschnitt pro Lehrkraft. Benachrichtigung zu Stundenbeginn **bei jeder Stunde** oder nur bei **ausgewählten Lehrkräften** (Einstellungen → Benachrichtigungen) – mit Uhr-App auch **auf der Uhr**: kurz vibrieren, „Jetzt da“ tippen, fertig
 - **Summen nach Grund** (z. B. Krankheit, Arzttermin)
+- **Statistik** (unter „Mehr“): für den letzten Monat, seit Halbjahresbeginn oder das ganze Schuljahr – z. B. „Deutschlehrerin war 10 von 40 Stunden nicht da“, wer am meisten vertreten hat, Ausfälle pro Fach
 
 ### ⌚ Uhr-App (Wear OS)
 - Stundenplan des Tages, nächste Stunde als Kachel und Komplikation
@@ -92,6 +96,8 @@
 
 ### ⚙️ Außerdem
 - Suche in den Einstellungen
+- **Kurze Einführung** beim ersten Start (jederzeit wieder unter Einstellungen → Info)
+- **Aufgeräumte Benachrichtigungs-Seite:** Überblick oben (erlaubt? was ist an?), dann klare Bereiche für Neuigkeiten, Änderungen, Erinnerungen, Wecker, Lehrkraft und Pausen
 - Mehrere Profile, Anmeldung per Benutzername/Passwort oder **QR-Code**
 - **Demo-Modus:** Auf dem Anmeldebildschirm „Demo ausprobieren“ antippen und die App mit einer erfundenen Schule testen – ganz ohne WebUntis-Zugang und ohne Internet
 - Freie Räume finden, Nachrichten lesen und schreiben – **Anhänge** öffnen, Bilder direkt ansehen, speichern und teilen

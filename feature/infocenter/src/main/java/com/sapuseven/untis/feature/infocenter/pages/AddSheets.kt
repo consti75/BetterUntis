@@ -48,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
@@ -394,42 +395,92 @@ internal fun MainSubjectToggle(main: Boolean, onChange: (Boolean) -> Unit) {
 /** Kleines Auswahlmenü „Hauptfach / Nebenfach“ für die Fach-Karte (statt der großen Umschaltfläche) */
 @Composable
 internal fun MainSubjectDropdown(main: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+	// MEGA Untis: runde Pille wie die übrigen Chips; das Menü als abgerundete (Glas-)Fläche im Stil der Pop-ups
 	var open by remember { mutableStateOf(false) }
+	val arrow by androidx.compose.animation.core.animateFloatAsState(if (open) 180f else 0f, label = "mainSubjectArrow")
+	val glass = com.sapuseven.untis.core.ui.mega.megaGlassEverywhere()
+	val pillColor = if (glass) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else MaterialTheme.colorScheme.secondaryContainer
 	Box(modifier) {
-		OutlinedButton(
+		androidx.compose.material3.Surface(
 			onClick = { open = true },
-			contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 4.dp),
-			modifier = Modifier.height(34.dp)
+			shape = RoundedCornerShape(50),
+			color = pillColor,
+			border = com.sapuseven.untis.core.ui.mega.megaCardBorder()
 		) {
-			Text(
-				stringResource(if (main) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject) +
-					" · " + stringResource(if (main) R.string.feature_infocenter_mega_main_subject_desc else R.string.feature_infocenter_mega_side_subject_desc),
-				style = MaterialTheme.typography.labelMedium
-			)
-			androidx.compose.material3.Icon(
-				Icons.Outlined.KeyboardArrowDown,
-				contentDescription = null,
-				modifier = Modifier.padding(start = 2.dp)
-			)
+			Row(
+				verticalAlignment = Alignment.CenterVertically,
+				modifier = Modifier.padding(start = 14.dp, end = 8.dp, top = 7.dp, bottom = 7.dp)
+			) {
+				Text(
+					stringResource(if (main) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject),
+					style = MaterialTheme.typography.labelLarge,
+					fontWeight = FontWeight.Bold
+				)
+				Text(
+					"  ·  " + stringResource(if (main) R.string.feature_infocenter_mega_main_subject_desc else R.string.feature_infocenter_mega_side_subject_desc),
+					style = MaterialTheme.typography.labelMedium,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					maxLines = 1
+				)
+				Icon(
+					Icons.Outlined.KeyboardArrowDown,
+					contentDescription = null,
+					modifier = Modifier
+						.padding(start = 4.dp)
+						.size(20.dp)
+						.rotate(arrow)
+				)
+			}
 		}
-		androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-			listOf(true, false).forEach { value ->
-				androidx.compose.material3.DropdownMenuItem(
-					text = {
-						Column {
-							Text(stringResource(if (value) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject))
+		androidx.compose.material3.DropdownMenu(
+			expanded = open,
+			onDismissRequest = { open = false },
+			offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp),
+			shape = RoundedCornerShape(22.dp),
+			containerColor = if (glass) com.sapuseven.untis.core.ui.mega.megaDialogContainerColor() else MaterialTheme.colorScheme.surfaceContainerHighest,
+			border = com.sapuseven.untis.core.ui.mega.megaCardBorder()
+				?: androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
+			shadowElevation = 10.dp,
+			tonalElevation = 0.dp
+		) {
+			Column(
+				verticalArrangement = Arrangement.spacedBy(4.dp),
+				modifier = Modifier.padding(horizontal = 6.dp)
+			) {
+				listOf(true, false).forEach { value ->
+					val selected = value == main
+					Row(
+						verticalAlignment = Alignment.CenterVertically,
+						modifier = Modifier
+							.clip(RoundedCornerShape(16.dp))
+							.background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f) else Color.Transparent)
+							.clickable {
+								open = false
+								if (!selected) onChange(value)
+							}
+							.padding(horizontal = 14.dp, vertical = 10.dp)
+					) {
+						Box(
+							Modifier
+								.size(10.dp)
+								.clip(RoundedCornerShape(50))
+								.background(if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant)
+						)
+						Column(Modifier.padding(start = 12.dp, end = 8.dp)) {
+							Text(
+								stringResource(if (value) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject),
+								style = MaterialTheme.typography.titleSmall,
+								fontWeight = FontWeight.Bold,
+								color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+							)
 							Text(
 								stringResource(if (value) R.string.feature_infocenter_mega_main_subject_desc else R.string.feature_infocenter_mega_side_subject_desc),
 								style = MaterialTheme.typography.bodySmall,
 								color = MaterialTheme.colorScheme.onSurfaceVariant
 							)
 						}
-					},
-					onClick = {
-						open = false
-						if (value != main) onChange(value)
 					}
-				)
+				}
 			}
 		}
 	}

@@ -6,7 +6,6 @@ import com.sapuseven.untis.core.ui.mega.megaCardBorder
 import com.sapuseven.untis.core.ui.mega.megaCardColors
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -156,7 +155,8 @@ fun GradesPage(
 		verticalArrangement = Arrangement.spacedBy(10.dp),
 		modifier = Modifier.fillMaxSize()
 	) {
-		item(key = "overview") { OverviewCard(subjects, book.grades.size, Modifier.animateItem()) }
+		// MEGA Untis: nur Ein-/Ausblenden animieren, kein verzögertes Nachrutschen beim Auf-/Zuklappen
+		item(key = "overview") { OverviewCard(subjects, book.grades.size, Modifier.animateItem(placementSpec = null)) }
 		items(subjects, key = { "subject-${it.subject.short}" }) { item ->
 			SubjectGradeCard(
 				item = item,
@@ -166,7 +166,7 @@ fun GradesPage(
 				onAddGrade = { onAddGrade(item.subject) },
 				onDeleteGrade = onDeleteGrade,
 				onSetMainSubject = { onSetMainSubject(item.subject.short, it) },
-				modifier = Modifier.animateItem()
+				modifier = Modifier.animateItem(placementSpec = null)
 			)
 		}
 		item(key = "hint") {
@@ -248,7 +248,6 @@ private fun SubjectGradeCard(
 		border = megaCardBorder(),
 		modifier = modifier
 			.fillMaxWidth()
-			.animateContentSize()
 	) {
 		Row(
 			verticalAlignment = Alignment.CenterVertically,

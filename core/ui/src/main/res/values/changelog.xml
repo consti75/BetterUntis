@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
-    <string-array name="core_ui_changelog_2_8_0">
+    <string-array name="core_ui_changelog_2_7_1">
         <item>Alerts for new messages, homework and exams (Settings → Notifications → News from school)</item>
         <item>Notifications page tidied up: overview at the top, clear sections</item>
         <item>Own notes for lessons with reminders (evening before, morning or shortly before)</item>

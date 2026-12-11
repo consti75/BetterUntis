@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
-    <string-array name="core_ui_changelog_2_8_0">
+    <string-array name="core_ui_changelog_2_7_1">
         <item>Meldungen bei neuen Nachrichten, Hausaufgaben und Prüfungen (Einstellungen → Benachrichtigungen → Neuigkeiten von der Schule)</item>
         <item>Benachrichtigungs-Seite aufgeräumt: Überblick oben, klare Bereiche</item>
         <item>Eigene Notizen zu Stunden mit Erinnerung (Vorabend, morgens oder kurz vorher)</item>
         <item>Statistik unter „Mehr“: welche Lehrkraft wie oft nicht da war (Monat, Halbjahr, Schuljahr)</item>
         <item>Notenrechner „Was brauche ich?“ bei den Noten</item>
         <item>„noch 12 Min“ / „in 5 Min“ in den Jetzt- und Nächste-Kästchen</item>
-        <item>Kurze Einführung beim ersten Start, jederzeit wieder unter Einstellungen → Info</item>
+        <item>Kurze Einführung beim ersten Start, jederzeit wieder unter Einstellungen → Informationen</item>
         <item>Behoben: Hausaufgaben-Erinnerungen und die Uhr haben keine neuen Hausaufgaben mehr geladen</item>
     </string-array>
     <string-array name="core_ui_changelog_2_7_0">
         <item>„Was ist neu?“-Fenster: Nach einem Update zeigt die App einmal alle Neuerungen seit deiner letzten Version</item>
         <item>Das Update-Fenster zeigt die Änderungen aller verpassten Versionen, nicht nur der neuesten</item>
-        <item>Kompletter Versionsverlauf jederzeit unter Einstellungen → Info</item>
+        <item>Kompletter Versionsverlauf jederzeit unter Einstellungen → Informationen</item>
     </string-array>
     <string-array name="core_ui_changelog_2_6_0">
         <item>Pop-up-Fenster in neuer Glas-Optik (mit experimentellem Glas-Modus), Knöpfe auf Deutsch</item>

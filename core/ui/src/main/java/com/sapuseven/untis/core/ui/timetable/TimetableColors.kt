@@ -114,6 +114,52 @@ object TimetableColorDefaults {
 		0xFF212121.toInt(), 0xFF757575.toInt(), 0xFFFAFAFA.toInt(), 0xFF000000.toInt(),
 	)
 
+	/**
+	 * Grundfarbtöne für den großen Farbwähler (MEGA Untis): von Rot über Gelb, Grün, Blau
+	 * bis Violett, dazu Braun und Grau. Zu jedem Farbton gibt es [SHADES] Abstufungen ([shadesOf]).
+	 */
+	val HUES = intArrayOf(
+		0xFFF44336.toInt(), // Rot
+		0xFFE91E63.toInt(), // Pink
+		0xFFFF4081.toInt(), // Rosa
+		0xFF9C27B0.toInt(), // Lila
+		0xFF673AB7.toInt(), // Violett
+		0xFF3F51B5.toInt(), // Indigo
+		0xFF2196F3.toInt(), // Blau
+		0xFF03A9F4.toInt(), // Hellblau
+		0xFF00BCD4.toInt(), // Cyan
+		0xFF009688.toInt(), // Türkis
+		0xFF4CAF50.toInt(), // Grün
+		0xFF8BC34A.toInt(), // Hellgrün
+		0xFFCDDC39.toInt(), // Limette
+		0xFFFFEB3B.toInt(), // Gelb
+		0xFFFFC107.toInt(), // Bernstein
+		0xFFFF9800.toInt(), // Orange
+		0xFFFF5722.toInt(), // Tieforange
+		0xFF795548.toInt(), // Braun
+		0xFF607D8B.toInt(), // Blaugrau
+		0xFF9E9E9E.toInt(), // Grau
+	)
+
+	/** Anzahl der Abstufungen pro Farbton (hell → dunkel) */
+	const val SHADES = 9
+
+	/**
+	 * Abstufungen eines Farbtons: vier hellere (mit Weiß gemischt), der Farbton selbst
+	 * und vier dunklere (mit Schwarz gemischt). Immer deckend.
+	 */
+	fun shadesOf(base: Int): List<Int> {
+		fun mix(target: Int, amount: Float): Int {
+			fun ch(shift: Int) = Math.round(((base shr shift) and 0xFF) * (1 - amount) + ((target shr shift) and 0xFF) * amount)
+			return (0xFF shl 24) or (ch(16) shl 16) or (ch(8) shl 8) or ch(0)
+		}
+		val white = 0xFFFFFFFF.toInt()
+		val black = 0xFF000000.toInt()
+		return listOf(0.8f, 0.6f, 0.4f, 0.2f).map { mix(white, it) } +
+				(base or (0xFF shl 24)) +
+				listOf(0.2f, 0.4f, 0.6f, 0.75f).map { mix(black, it) }
+	}
+
 	/** Ist die Farbe (teilweise) durchsichtig? */
 	fun isTransparent(color: Int): Boolean = (color ushr 24) != 0xFF
 
@@ -194,7 +240,49 @@ object SubjectPalettes {
 		0x8C651FFF, 0x8CC6FF00, 0x8C00B0FF, 0x8CF50057, 0x8C64FFDA, 0x8CFFC400, 0x8CEA80FC, 0x8C18FFFF,
 	).map { it.toInt() })
 
-	val ALL = listOf(STANDARD, VIBRANT, PASTEL, CANDY, AUTUMN, SEA, PASTEL_GLASS, NEON_GLASS)
+	/** Wald: Grün- und Holztöne */
+	val FOREST = SubjectPalette(8, listOf(
+		0xFF2D6A4F, 0xFF40916C, 0xFF52B788, 0xFF74C69D, 0xFF95D5B2, 0xFF1B4332, 0xFF6B9080, 0xFFA4C3B2,
+		0xFF588157, 0xFF3A5A40, 0xFFA3B18A, 0xFF8D6E63, 0xFF6F4E37, 0xFFB7B7A4, 0xFF7F8C5A, 0xFF99A88C,
+	).map { it.toInt() })
+
+	/** Sonnenuntergang: Rot, Orange, Rosa und Abendblau */
+	val SUNSET = SubjectPalette(9, listOf(
+		0xFFFF6B6B, 0xFFFF8E72, 0xFFFFA45B, 0xFFFFC15E, 0xFFFFD97D, 0xFFF7A1C4, 0xFFE56B6F, 0xFFB56576,
+		0xFF6D597A, 0xFF355070, 0xFFEAAC8B, 0xFFF4845F, 0xFFF27059, 0xFFF25C54, 0xFFFFB4A2, 0xFFE5989B,
+	).map { it.toInt() })
+
+	/** Beeren: Pink, Magenta und Violett */
+	val BERRY = SubjectPalette(10, listOf(
+		0xFF9D174D, 0xFFBE185D, 0xFFDB2777, 0xFFEC4899, 0xFFF472B6, 0xFF7E22CE, 0xFF9333EA, 0xFFA855F7,
+		0xFFC084FC, 0xFF6B21A8, 0xFF86198F, 0xFFC026D3, 0xFFE879F9, 0xFF4C1D95, 0xFFF9A8D4, 0xFFD8B4FE,
+	).map { it.toInt() })
+
+	/** Eis: kühle, helle Blau-, Türkis- und Fliedertöne */
+	val ICE = SubjectPalette(11, listOf(
+		0xFFE0F7FA, 0xFFB2EBF2, 0xFF80DEEA, 0xFFB3E5FC, 0xFF81D4FA, 0xFFBBDEFB, 0xFF90CAF9, 0xFFC5CAE9,
+		0xFF9FA8DA, 0xFFD1C4E9, 0xFFB39DDB, 0xFFCFD8DC, 0xFFB0BEC5, 0xFFE1F5FE, 0xFFA7FFEB, 0xFFCCE3F0,
+	).map { it.toInt() })
+
+	/** Regenbogen: alle Farben, gut zu unterscheiden */
+	val RAINBOW = SubjectPalette(12, listOf(
+		0xFFEF5350, 0xFFFF7043, 0xFFFFA726, 0xFFFFCA28, 0xFFFFEE58, 0xFFD4E157, 0xFF9CCC65, 0xFF66BB6A,
+		0xFF26A69A, 0xFF26C6DA, 0xFF29B6F6, 0xFF42A5F5, 0xFF5C6BC0, 0xFF7E57C2, 0xFFAB47BC, 0xFFEC407A,
+	).map { it.toInt() })
+
+	/** Nacht: dunkle, gedeckte Farben (passt gut zu Dunkel/OLED) */
+	val NIGHT = SubjectPalette(13, listOf(
+		0xFF1E3A5F, 0xFF2C3E50, 0xFF34495E, 0xFF4A235A, 0xFF512E5F, 0xFF1B4F72, 0xFF154360, 0xFF0E6251,
+		0xFF145A32, 0xFF7E5109, 0xFF78281F, 0xFF4D5656, 0xFF283747, 0xFF5B2C6F, 0xFF186A3B, 0xFF6E2C00,
+	).map { it.toInt() })
+
+	/** Retro: warme 70er-Jahre-Töne */
+	val RETRO = SubjectPalette(14, listOf(
+		0xFFE07A5F, 0xFF3D405B, 0xFF81B29A, 0xFFF2CC8F, 0xFFD4A373, 0xFF264653, 0xFF2A9D8F, 0xFFE9C46A,
+		0xFFF4A261, 0xFFE76F51, 0xFF8AB17D, 0xFFB56576, 0xFF6D6875, 0xFFCB997E, 0xFF457B9D, 0xFFA8DADC,
+	).map { it.toInt() })
+
+	val ALL = listOf(STANDARD, VIBRANT, PASTEL, CANDY, AUTUMN, SEA, PASTEL_GLASS, NEON_GLASS, FOREST, SUNSET, BERRY, ICE, RAINBOW, NIGHT, RETRO)
 
 	fun byId(id: Int): SubjectPalette = ALL.firstOrNull { it.id == id } ?: STANDARD
 }

@@ -26,6 +26,22 @@ class TransparentColorsTest {
 		assertTrue(SubjectPalettes.NEON_GLASS.colors.all { TimetableColorDefaults.isTransparent(it) })
 		assertFalse(SubjectPalettes.STANDARD.colors.any { TimetableColorDefaults.isTransparent(it) })
 		// gespeicherte IDs dürfen sich nicht verschieben
-		assertEquals(listOf(0, 1, 2, 3, 4, 5, 6, 7), SubjectPalettes.ALL.map { it.id })
+		assertEquals((0..14).toList(), SubjectPalettes.ALL.map { it.id })
+	}
+
+	@Test
+	fun palettesHaveSixteenOpaqueOrGlassColors() {
+		SubjectPalettes.ALL.forEach { assertEquals("Palette ${it.id}", 16, it.colors.size) }
+	}
+
+	@Test
+	fun shadesGoFromLightToDark() {
+		TimetableColorDefaults.HUES.forEach { hue ->
+			val shades = TimetableColorDefaults.shadesOf(hue)
+			assertEquals(TimetableColorDefaults.SHADES, shades.size)
+			assertTrue(shades.none { TimetableColorDefaults.isTransparent(it) })
+			fun brightness(c: Int) = ((c shr 16) and 0xFF) + ((c shr 8) and 0xFF) + (c and 0xFF)
+			assertTrue(shades.zipWithNext().all { (a, b) -> brightness(a) >= brightness(b) })
+		}
 	}
 }

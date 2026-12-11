@@ -583,6 +583,13 @@
         <item>Meer</item>
         <item>Pastell transparent</item>
         <item>Neon transparent</item>
+        <item>Wald</item>
+        <item>Sonnenuntergang</item>
+        <item>Beeren</item>
+        <item>Eis</item>
+        <item>Regenbogen</item>
+        <item>Nacht</item>
+        <item>Retro</item>
     </string-array>
     <string name="feature_settings_mega_highlight_style">Darstellung</string>
     <string-array name="feature_settings_mega_highlight_style_entries">
@@ -691,4 +698,21 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_presets_tab_transparent">Transparent</string>
     <string name="feature_settings_mega_presets_desc_transparent">Durchsichtige Farben – Hintergrund, Fächer-Bilder und Dunkel/OLED scheinen durch</string>
     <string name="feature_settings_mega_subject_opacity">Deckkraft: %1$d %%</string>
+    <string name="feature_settings_mega_preset_forest_subjects">Waldlichtung</string>
+    <string name="feature_settings_mega_preset_sunset_subjects">Sonnenuntergang</string>
+    <string name="feature_settings_mega_preset_berry_subjects">Beerenmix</string>
+    <string name="feature_settings_mega_preset_ice">Eis</string>
+    <string name="feature_settings_mega_preset_rainbow">Regenbogen</string>
+    <string name="feature_settings_mega_preset_night_subjects">Nachthimmel</string>
+    <string name="feature_settings_mega_preset_retro">Retro</string>
+    <string name="feature_settings_mega_preset_lavender">Lavendel</string>
+    <string name="feature_settings_mega_preset_mint">Minze</string>
+    <string name="feature_settings_mega_preset_coffee">Kaffee</string>
+    <string name="feature_settings_mega_preset_sky">Himmel</string>
+    <string name="feature_settings_mega_preset_rose">Rose</string>
+    <string name="feature_settings_mega_subject_more_colors">Mehr Farben</string>
+    <string name="feature_settings_mega_subject_suggestions">Vorschläge</string>
+    <string name="feature_settings_mega_subject_custom_color">Beliebige Farbe wählen …</string>
+    <string name="feature_settings_mega_subject_custom_color_title">Farbe wählen</string>
+    <string name="feature_settings_mega_subject_apply">Übernehmen</string>
 </resources>

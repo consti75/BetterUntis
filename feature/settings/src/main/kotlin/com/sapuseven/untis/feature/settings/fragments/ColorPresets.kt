@@ -154,6 +154,41 @@ data class ColorPreset(
 				c(0xFF6A4C93), c(0xFF2D6A4F), c(0xFFF77F00), c(0xFFC1121F), null,
 				homework = c(0xFFFFD166), palette = SubjectPalettes.AUTUMN
 			),
+			ColorPreset(
+				"forest_subjects", R.string.feature_settings_mega_preset_forest_subjects, null,
+				c(0xFF7B2CBF), c(0xFF00B4D8), c(0xFFFF9F1C), c(0xFFD62828), null,
+				homework = c(0xFFFFD60A), palette = SubjectPalettes.FOREST
+			),
+			ColorPreset(
+				"sunset_subjects", R.string.feature_settings_mega_preset_sunset_subjects, null,
+				c(0xFF7209B7), c(0xFF2A9D8F), c(0xFFFFB703), c(0xFFC1121F), null,
+				homework = c(0xFF00B4D8), palette = SubjectPalettes.SUNSET
+			),
+			ColorPreset(
+				"berry_subjects", R.string.feature_settings_mega_preset_berry_subjects, null,
+				c(0xFF0077B6), c(0xFF2B9348), c(0xFFFF9F1C), c(0xFFE63946), null,
+				homework = c(0xFFFFD60A), palette = SubjectPalettes.BERRY
+			),
+			ColorPreset(
+				"ice", R.string.feature_settings_mega_preset_ice, null,
+				c(0xFF7E57C2), c(0xFF43A047), c(0xFFFFA000), c(0xFFE53935), c(0xFFECEFF1),
+				homework = c(0xFFFF7043), palette = SubjectPalettes.ICE
+			),
+			ColorPreset(
+				"rainbow", R.string.feature_settings_mega_preset_rainbow, null,
+				c(0xFF6A1B9A), c(0xFF1B5E20), c(0xFFE65100), c(0xFFB71C1C), null,
+				homework = c(0xFFFFFFFF), palette = SubjectPalettes.RAINBOW
+			),
+			ColorPreset(
+				"night_subjects", R.string.feature_settings_mega_preset_night_subjects, null,
+				c(0xFF9C27B0), c(0xFF2E7D32), c(0xFFFF8F00), c(0xFFD32F2F), null,
+				homework = c(0xFFFFD740), palette = SubjectPalettes.NIGHT
+			),
+			ColorPreset(
+				"retro", R.string.feature_settings_mega_preset_retro, null,
+				c(0xFF6D597A), c(0xFF2A9D8F), c(0xFFF4A261), c(0xFFE63946), null,
+				homework = c(0xFFFFD166), palette = SubjectPalettes.RETRO
+			),
 		)
 
 		/** Eine Farbe für alle normalen Stunden */
@@ -204,6 +239,29 @@ data class ColorPreset(
 			ColorPreset(
 				"mono", R.string.feature_settings_mega_preset_mono, c(0xFF616161),
 				c(0xFF1565C0), c(0xFF2E7D32), c(0xFFEF6C00), c(0xFFC62828), c(0xFFBDBDBD)
+			),
+			ColorPreset(
+				"lavender", R.string.feature_settings_mega_preset_lavender, c(0xFF7E57C2),
+				c(0xFF00897B), c(0xFF7CB342), c(0xFFFFA000), c(0xFFE53935), c(0xFFD1C4E9),
+				homework = c(0xFFFFD740)
+			),
+			ColorPreset(
+				"mint", R.string.feature_settings_mega_preset_mint, c(0xFF26A69A),
+				c(0xFF5C6BC0), c(0xFF9CCC65), c(0xFFFFA726), c(0xFFEF5350), c(0xFFB2DFDB)
+			),
+			ColorPreset(
+				"coffee", R.string.feature_settings_mega_preset_coffee, c(0xFF6D4C41),
+				c(0xFF5E35B1), c(0xFF558B2F), c(0xFFFFA000), c(0xFFC62828), c(0xFFD7CCC8),
+				homework = c(0xFFFFD54F)
+			),
+			ColorPreset(
+				"sky", R.string.feature_settings_mega_preset_sky, c(0xFF039BE5),
+				c(0xFF8E24AA), c(0xFF43A047), c(0xFFFFB300), c(0xFFE53935), c(0xFFB3E5FC)
+			),
+			ColorPreset(
+				"rose", R.string.feature_settings_mega_preset_rose, c(0xFFEC407A),
+				c(0xFF7E57C2), c(0xFF26A69A), c(0xFFFFA726), c(0xFF424242), c(0xFFF8BBD0),
+				homework = c(0xFF64FFDA)
 			),
 		)
 

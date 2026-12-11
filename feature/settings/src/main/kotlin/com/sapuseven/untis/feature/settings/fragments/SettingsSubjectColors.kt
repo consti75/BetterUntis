@@ -39,6 +39,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.ui.graphics.toArgb
+import com.sapuseven.compose.protostore.ui.utils.colorpicker.ColorPicker
 import androidx.compose.material3.Slider
 import kotlin.math.roundToInt
 import androidx.compose.runtime.remember
@@ -81,6 +87,7 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 		.sortedBy { it.longName.ifBlank { it.shortName }.lowercase() }
 
 	var editing by remember { mutableStateOf<Pair<String, String>?>(null) }
+	var customColorFor by remember { mutableStateOf<String?>(null) }
 	var pickingFor by rememberSaveable { mutableStateOf<String?>(null) }
 	val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
 		val subject = pickingFor
@@ -151,6 +158,9 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 
 	editing?.let { (shortName, longName) ->
 		val current = colors.subjectColors[shortName]
+		var chosenHue by remember(shortName) {
+			mutableIntStateOf(nearestHue(current ?: colors.subjectColorFor(shortName)))
+		}
 		var opacity by remember(shortName) {
 			mutableFloatStateOf((((current ?: colors.subjectColorFor(shortName)) ushr 24) and 0xFF) / 255f)
 		}
@@ -233,30 +243,62 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 					stringResource(R.string.feature_settings_mega_subject_color),
 					style = MaterialTheme.typography.titleSmall,
 					color = MaterialTheme.colorScheme.primary,
-					modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
+					modifier = Modifier.padding(top = 16.dp)
+				)
+
+				// Vorschläge (ruhige Farben, die sich gut von den Statusfarben abheben)
+				Text(
+					stringResource(R.string.feature_settings_mega_subject_suggestions),
+					style = MaterialTheme.typography.labelMedium,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					modifier = Modifier.padding(top = 8.dp, bottom = 6.dp)
 				)
 				FlowRow(
-					horizontalArrangement = Arrangement.spacedBy(8.dp),
-					verticalArrangement = Arrangement.spacedBy(8.dp),
+					horizontalArrangement = Arrangement.spacedBy(6.dp),
+					verticalArrangement = Arrangement.spacedBy(6.dp),
 				) {
 					TimetableColorDefaults.PICKER_COLORS.forEach { argb ->
-						val selected = current != null && (current and 0xFFFFFF) == (argb and 0xFFFFFF)
-						Box(
-							modifier = Modifier
-								.size(40.dp)
-								.clip(CircleShape)
-								.background(Color(argb))
-								.border(
-									width = if (selected) 3.dp else 1.dp,
-									color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
-									shape = CircleShape
-								)
-								.clickable {
-									viewModel.setSubjectColor(shortName, withAlpha(argb, opacity))
-									editing = null
-								}
-						)
+						ColorDot(argb, selected = current.sameColor(argb), size = 36.dp) {
+							viewModel.setSubjectColor(shortName, withAlpha(argb, opacity))
+							editing = null
+						}
 					}
+				}
+
+				// Mehr Farben: erst den Farbton wählen, dann hell bis dunkel
+				Text(
+					stringResource(R.string.feature_settings_mega_subject_more_colors),
+					style = MaterialTheme.typography.labelMedium,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					modifier = Modifier.padding(top = 14.dp, bottom = 6.dp)
+				)
+				LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+					items(TimetableColorDefaults.HUES.toList()) { hue ->
+						ColorDot(hue, selected = hue == chosenHue, size = 32.dp) { chosenHue = hue }
+					}
+				}
+				Row(
+					horizontalArrangement = Arrangement.spacedBy(4.dp),
+					modifier = Modifier
+						.fillMaxWidth()
+						.padding(top = 8.dp)
+				) {
+					TimetableColorDefaults.shadesOf(chosenHue).forEach { argb ->
+						Box(Modifier.weight(1f)) {
+							ColorDot(argb, selected = current.sameColor(argb), size = null) {
+								viewModel.setSubjectColor(shortName, withAlpha(argb, opacity))
+								editing = null
+							}
+						}
+					}
+				}
+
+				// Freie Wahl aus dem ganzen Farbspektrum (mit Farbcode)
+				OutlinedButton(
+					onClick = { customColorFor = shortName },
+					modifier = Modifier.padding(top = 12.dp)
+				) {
+					Text(stringResource(R.string.feature_settings_mega_subject_custom_color))
 				}
 				}
 			},
@@ -272,6 +314,72 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 				}
 			}
 		)
+	}
+
+	// Ganzes Farbspektrum mit Helligkeit, Deckkraft und Farbcode
+	customColorFor?.let { shortName ->
+		var picked by remember(shortName) {
+			mutableStateOf(Color(colors.subjectColors[shortName] ?: colors.subjectColorFor(shortName)))
+		}
+		AlertDialog(
+			onDismissRequest = { customColorFor = null },
+			title = { Text(stringResource(R.string.feature_settings_mega_subject_custom_color_title)) },
+			text = {
+				Column(Modifier.verticalScroll(rememberScrollState())) {
+					ColorPicker(
+						alphaChannel = true,
+						initialColor = picked,
+						onColorChanged = { picked = it },
+						showPreviewText = true,
+					)
+				}
+			},
+			confirmButton = {
+				TextButton(onClick = {
+					viewModel.setSubjectColor(shortName, picked.toArgb())
+					customColorFor = null
+					editing = null
+				}) { Text(stringResource(R.string.feature_settings_mega_subject_apply)) }
+			},
+			dismissButton = {
+				TextButton(onClick = { customColorFor = null }) {
+					Text(stringResource(R.string.feature_settings_mega_cancel))
+				}
+			}
+		)
+	}
+}
+
+/** Runder Farbknopf; [size] = null füllt die verfügbare Breite */
+@Composable
+private fun ColorDot(argb: Int, selected: Boolean, size: androidx.compose.ui.unit.Dp?, onClick: () -> Unit) {
+	Box(
+		modifier = Modifier
+			.then(if (size != null) Modifier.size(size) else Modifier.fillMaxWidth().aspectRatio(1f))
+			.clip(CircleShape)
+			.background(Color(argb))
+			.border(
+				width = if (selected) 3.dp else 1.dp,
+				color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
+				shape = CircleShape
+			)
+			.clickable(onClick = onClick)
+	)
+}
+
+/** Gleiche Farbe (ohne Deckkraft verglichen)? */
+private fun Int?.sameColor(argb: Int): Boolean = this != null && (this and 0xFFFFFF) == (argb and 0xFFFFFF)
+
+/** Farbton aus [TimetableColorDefaults.HUES], der [argb] am nächsten kommt (für den Startwert) */
+private fun nearestHue(argb: Int): Int {
+	fun hsv(c: Int) = FloatArray(3).also { android.graphics.Color.colorToHSV(c, it) }
+	val target = hsv(argb)
+	// Fast ohne Farbe: Grau
+	if (target[1] < 0.15f) return TimetableColorDefaults.HUES.last()
+	return TimetableColorDefaults.HUES.dropLast(2).minBy { hue ->
+		val h = hsv(hue)[0]
+		val d = kotlin.math.abs(h - target[0])
+		minOf(d, 360f - d)
 	}
 }
 

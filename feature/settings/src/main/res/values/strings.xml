@@ -608,6 +608,13 @@
         <item>Sea</item>
         <item>Pastel transparent</item>
         <item>Neon transparent</item>
+        <item>Forest</item>
+        <item>Sunset</item>
+        <item>Berry</item>
+        <item>Ice</item>
+        <item>Rainbow</item>
+        <item>Night</item>
+        <item>Retro</item>
     </string-array>
     <string name="feature_settings_mega_highlight_style">How to show it</string>
     <string-array name="feature_settings_mega_highlight_style_entries">
@@ -716,4 +723,21 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_presets_tab_transparent">Transparent</string>
     <string name="feature_settings_mega_presets_desc_transparent">See-through colours – the background, subject images and dark/OLED mode shine through</string>
     <string name="feature_settings_mega_subject_opacity">Opacity: %1$d %%</string>
+    <string name="feature_settings_mega_preset_forest_subjects">Forest glade</string>
+    <string name="feature_settings_mega_preset_sunset_subjects">Sunset glow</string>
+    <string name="feature_settings_mega_preset_berry_subjects">Berry mix</string>
+    <string name="feature_settings_mega_preset_ice">Ice</string>
+    <string name="feature_settings_mega_preset_rainbow">Rainbow</string>
+    <string name="feature_settings_mega_preset_night_subjects">Night sky</string>
+    <string name="feature_settings_mega_preset_retro">Retro</string>
+    <string name="feature_settings_mega_preset_lavender">Lavender</string>
+    <string name="feature_settings_mega_preset_mint">Mint</string>
+    <string name="feature_settings_mega_preset_coffee">Coffee</string>
+    <string name="feature_settings_mega_preset_sky">Sky</string>
+    <string name="feature_settings_mega_preset_rose">Rose</string>
+    <string name="feature_settings_mega_subject_more_colors">More colours</string>
+    <string name="feature_settings_mega_subject_suggestions">Suggestions</string>
+    <string name="feature_settings_mega_subject_custom_color">Pick any colour…</string>
+    <string name="feature_settings_mega_subject_custom_color_title">Pick a colour</string>
+    <string name="feature_settings_mega_subject_apply">Apply</string>
 </resources>

@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.timetable
 
+import com.sapuseven.untis.core.ui.mega.MegaGlassDefaults
+import com.sapuseven.untis.core.ui.mega.megaGlassEverywhere
+import com.sapuseven.untis.core.ui.mega.megaScreenColor
+import com.sapuseven.untis.core.ui.mega.megaBackdrop
 import com.sapuseven.untis.feature.timetable.weekview.demoHighlightTime
 import com.sapuseven.untis.feature.timetable.weekview.LocalHighlightBadges
 import com.sapuseven.untis.feature.timetable.mega.nextHolidays
@@ -114,6 +118,10 @@ internal fun TimetableScreen(
 
 	Box(Modifier.fillMaxSize()) {
 		Scaffold(
+			// MEGA Untis: „Glas-Optik überall“ – Farbverlauf hinter dem Stundenplan
+			modifier = Modifier.megaBackdrop(),
+			containerColor = megaScreenColor(),
+			contentColor = MaterialTheme.colorScheme.onBackground,
 			topBar = {
 				run {
 					val zone = TimeZone.currentSystemDefault()
@@ -398,7 +406,8 @@ private fun MegaTimetableTopBar(
 	Column(
 		modifier = Modifier
 			.fillMaxWidth()
-			.background(MaterialTheme.colorScheme.surfaceContainer)
+			// mit „Glas-Optik überall“ getönte Glasfläche über dem Farbverlauf
+			.background(if (megaGlassEverywhere()) MegaGlassDefaults.containerColor() else MaterialTheme.colorScheme.surfaceContainer)
 			.statusBarsPadding()
 			.animateContentSize()
 	) {
@@ -448,7 +457,7 @@ private fun MegaTimetableTopBar(
 				modifier = Modifier
 					.padding(horizontal = 4.dp)
 					.pressScale(interaction)
-					.glassCard(CircleShape, selected = true)
+					.glassCard(CircleShape, selected = true, panel = true)
 					.clickable(interaction, ripple(), onClick = onToday)
 					.padding(horizontal = 16.dp, vertical = 8.dp)
 			)

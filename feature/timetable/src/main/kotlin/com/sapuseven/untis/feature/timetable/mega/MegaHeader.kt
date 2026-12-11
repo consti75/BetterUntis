@@ -227,7 +227,7 @@ private fun GlanceCard(
 			.fillMaxWidth()
 			.fillMaxHeight()
 			.then(if (onClick != null) Modifier.pressScale(interaction, 0.97f) else Modifier)
-			.glassCard(shape, selected = highlighted)
+			.glassCard(shape, selected = highlighted, panel = true)
 			.then(if (onClick != null) Modifier.clickable(interaction, ripple(), onClick = onClick) else Modifier)
 	) {
 		Row(Modifier.padding(start = 8.dp, end = 10.dp, top = 8.dp, bottom = if (progress != null) 10.dp else 8.dp)) {

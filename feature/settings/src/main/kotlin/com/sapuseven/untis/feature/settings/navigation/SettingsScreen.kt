@@ -47,9 +47,13 @@ fun SettingsScreen(
 	onBackPressed: () -> Unit,
 	onNavigate: (route: Any) -> Unit,
 ) {
+	com.sapuseven.untis.core.ui.mega.MegaGlassPage {
 	Scaffold(
+		containerColor = com.sapuseven.untis.core.ui.mega.megaScreenColor(),
+		contentColor = MaterialTheme.colorScheme.onBackground,
 		topBar = {
 			CenterAlignedTopAppBar(
+				colors = com.sapuseven.untis.core.ui.mega.megaTopBarColors(androidx.compose.material3.TopAppBarDefaults.centerAlignedTopAppBarColors()),
 				title = {
 					Text(stringResource(id = R.string.feature_settings_activity_title_settings))
 				},
@@ -183,6 +187,7 @@ fun SettingsScreen(
 				isLast = true
 			)
 		}
+	}
 	}
 }
 

@@ -87,6 +87,8 @@ data class MegaDesign(
 	val glassBlur: Boolean = true,
 	/** Beschriftung unter den Symbolen der Leiste (aus = größere Symbole) */
 	val barLabels: Boolean = true,
+	/** Experimentell: Glas-Optik der Leiste in der ganzen App (siehe MegaGlassEverywhere.kt) */
+	val glassEverywhere: Boolean = false,
 ) {
 	/** Platz über der Navigationsleiste des Systems, den die schwebende Leiste belegt. */
 	val bottomBarSpace get() = MegaGlassDefaults.BarHeight + MegaGlassDefaults.BarBottomMargin + 8.dp
@@ -167,12 +169,22 @@ fun Modifier.glassFill(
 		}
 }
 
-/** Glasfläche mit Rand – für Karten, Knöpfe und Leisten im neuen Design (ohne Unschärfe). */
+/**
+ * Glasfläche mit Rand – für Karten, Knöpfe und Leisten im neuen Design (ohne Unschärfe).
+ *
+ * [panel] = große Fläche auf dem Seitenhintergrund: Mit „Glas-Optik überall“ bleibt sie durchscheinend,
+ * damit der Farbverlauf dahinter durchschimmert. Knöpfe über anderem Inhalt bleiben deckend.
+ */
 @Composable
-fun Modifier.glassCard(shape: Shape, selected: Boolean = false): Modifier = this
-	.background(MegaGlassDefaults.containerColor(selected).compositeOver(MaterialTheme.colorScheme.background), shape)
-	.border(MegaGlassDefaults.EdgeWidth, MegaGlassDefaults.borderColor(selected), shape)
-	.clip(shape)
+fun Modifier.glassCard(shape: Shape, selected: Boolean = false, panel: Boolean = false): Modifier {
+	val fill = MegaGlassDefaults.containerColor(selected)
+	val color = if (panel && LocalMegaDesign.current.glassEverywhere) fill
+	else fill.compositeOver(MaterialTheme.colorScheme.background)
+	return this
+		.background(color, shape)
+		.border(MegaGlassDefaults.EdgeWidth, MegaGlassDefaults.borderColor(selected), shape)
+		.clip(shape)
+}
 
 /** Knöpfe geben beim Drücken leicht nach. */
 @Composable

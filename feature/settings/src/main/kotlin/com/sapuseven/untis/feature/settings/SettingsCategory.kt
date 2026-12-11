@@ -10,6 +10,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import com.sapuseven.untis.core.ui.mega.glassCard
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 
@@ -29,18 +31,21 @@ fun <T : Any> SettingsCategory(
 	val innerRadius = 4.dp
 	val outerRadius = 24.dp
 
+	val shape = RoundedCornerShape(
+		if (isFirst) outerRadius else innerRadius,
+		if (isFirst) outerRadius else innerRadius,
+		if (isLast) outerRadius else innerRadius,
+		if (isLast) outerRadius else innerRadius
+	)
+	// MEGA Untis: mit „Glas-Optik überall“ getönte Glasfläche mit feinem Rand
+	val glass = com.sapuseven.untis.core.ui.mega.megaGlassEverywhere()
 	Surface(
 		modifier = Modifier
 			.padding(horizontal = 16.dp, vertical = 1.dp)
-			.clip(
-				RoundedCornerShape(
-					if (isFirst) outerRadius else innerRadius,
-					if (isFirst) outerRadius else innerRadius,
-					if (isLast) outerRadius else innerRadius,
-					if (isLast) outerRadius else innerRadius
-				)
-			),
-		tonalElevation = 3.dp
+			.then(if (glass) Modifier.glassCard(shape, panel = true) else Modifier.clip(shape)),
+		color = if (glass) Color.Transparent else MaterialTheme.colorScheme.surface,
+		contentColor = MaterialTheme.colorScheme.onSurface,
+		tonalElevation = if (glass) 0.dp else 3.dp
 	) {
 		ListItem(
 			headlineContent = {

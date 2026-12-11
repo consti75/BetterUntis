@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.infocenter.pages.messages
 
+import com.sapuseven.untis.core.ui.mega.megaScreenColor
+import com.sapuseven.untis.core.ui.mega.megaBackdrop
+import com.sapuseven.untis.core.ui.mega.megaCardBorder
+import com.sapuseven.untis.core.ui.mega.megaCardColors
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -82,9 +86,16 @@ internal fun SharedTransitionScope.MessageDetailsCard(
 			modifier = Modifier.fillMaxSize()
 		) {
 			targetState?.let {
-				Surface(modifier = Modifier.fillMaxSize()) {
+				// MEGA Untis: mit „Glas-Optik überall“ deckender Farbverlauf (liegt über der Nachrichtenliste)
+				Surface(
+					modifier = Modifier.fillMaxSize().megaBackdrop(),
+					color = megaScreenColor(MaterialTheme.colorScheme.surface),
+					contentColor = MaterialTheme.colorScheme.onSurface,
+				) {
 					Column {
 						Card(
+							colors = megaCardColors(),
+							border = megaCardBorder(),
 							modifier = Modifier
 								.padding(horizontal = 16.dp, vertical = 8.dp)
 								.sharedBounds(

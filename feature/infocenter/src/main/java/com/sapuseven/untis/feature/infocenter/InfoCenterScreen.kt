@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.infocenter
 
+import androidx.compose.material3.MaterialTheme
+import com.sapuseven.untis.core.ui.mega.megaBackdrop
+import com.sapuseven.untis.core.ui.mega.megaScreenColor
+import com.sapuseven.untis.core.ui.mega.megaTopBarColors
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -69,8 +73,12 @@ fun InfoCenterScreen(
 		currentRoute?.destination?.route == route::class.qualifiedName
 
 	Scaffold(
+		// MEGA Untis: „Glas-Optik überall“ – Farbverlauf hinter der Seite
+		modifier = Modifier.megaBackdrop(),
+		containerColor = megaScreenColor(),
+		contentColor = MaterialTheme.colorScheme.onBackground,
 		topBar = {
-			CenterAlignedTopAppBar(title = {
+			CenterAlignedTopAppBar(colors = megaTopBarColors(androidx.compose.material3.TopAppBarDefaults.centerAlignedTopAppBarColors()), title = {
 				Text(stringResource(id = when {
 					isCurrentRoute(InfoCenterRoute.Absences) -> R.string.feature_infocenter_page_absences
 					isCurrentRoute(InfoCenterRoute.OfficeHours) -> R.string.feature_infocenter_page_officehours

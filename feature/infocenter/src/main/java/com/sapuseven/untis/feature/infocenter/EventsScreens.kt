@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.infocenter
 
+import com.sapuseven.untis.core.ui.mega.megaTopBarColors
+import com.sapuseven.untis.core.ui.mega.megaScreenColor
+import com.sapuseven.untis.core.ui.mega.megaBackdrop
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.foundation.layout.Box
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
@@ -152,7 +156,7 @@ private fun PageSwitcher(page: Int, onChange: (Int) -> Unit) {
 			.padding(horizontal = 16.dp, vertical = 4.dp)
 			.fillMaxWidth()
 			.height(48.dp)
-			.glassCard(CircleShape)
+			.glassCard(CircleShape, panel = true)
 			.padding(4.dp)
 	) {
 		labels.forEachIndexed { index, label ->
@@ -228,9 +232,14 @@ fun AbsencesScreen(viewModel: InfoCenterViewModel = hiltViewModel(), onBackClick
 @Composable
 private fun EventsScaffold(title: String, onBackClick: () -> Unit, content: @Composable BoxScope.() -> Unit) {
 	Scaffold(
+		// MEGA Untis: „Glas-Optik überall“ – Farbverlauf hinter der Seite (deckend, liegt über dem Stundenplan)
+		modifier = Modifier.megaBackdrop(),
+		containerColor = megaScreenColor(),
+		contentColor = MaterialTheme.colorScheme.onBackground,
 		topBar = {
 			CenterAlignedTopAppBar(
 				title = { Text(title) },
+				colors = megaTopBarColors(TopAppBarDefaults.centerAlignedTopAppBarColors()),
 			)
 		}
 	) { padding ->

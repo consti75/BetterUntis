@@ -1,6 +1,8 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
 //import com.sapuseven.untis.feature.infocenter.ErrorPreviewParameterProvider
+import com.sapuseven.untis.core.ui.mega.megaCardBorder
+import com.sapuseven.untis.core.ui.mega.megaCardColors
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -28,6 +30,8 @@ import io.github.fornewid.placeholder.material3.shimmerHighlightColor
 @Composable
 internal fun CardLoading() {
 	Card(
+		colors = megaCardColors(),
+		border = megaCardBorder(),
 		modifier = Modifier
 			.fillMaxWidth()
 			.height(96.dp)

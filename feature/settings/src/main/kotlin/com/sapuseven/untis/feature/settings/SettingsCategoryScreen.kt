@@ -42,10 +42,14 @@ fun SettingsCategoryScreen(
 ) {
 	val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
+	com.sapuseven.untis.core.ui.mega.MegaGlassPage {
 	Scaffold(
+		containerColor = com.sapuseven.untis.core.ui.mega.megaScreenColor(),
+		contentColor = MaterialTheme.colorScheme.onBackground,
 		modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
 		topBar = {
 			CenterAlignedTopAppBar(
+				colors = com.sapuseven.untis.core.ui.mega.megaTopBarColors(androidx.compose.material3.TopAppBarDefaults.centerAlignedTopAppBarColors()),
 				title = {
 					Text(
 						title
@@ -74,5 +78,6 @@ fun SettingsCategoryScreen(
 		) {
 			content(viewModel)
 		}
+	}
 	}
 }

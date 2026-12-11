@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.megaCardBorder
+import com.sapuseven.untis.core.ui.mega.megaCardColors
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.runtime.setValue
@@ -231,7 +233,8 @@ private fun HomeworkCard(
 ) {
 	val alpha by animateFloatAsState(if (item.completed) 0.55f else 1f, label = "homeworkDone")
 	Card(
-		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+		colors = megaCardColors(CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)),
+		border = megaCardBorder(),
 		modifier = modifier
 			.fillMaxWidth()
 			.graphicsLayer { this.alpha = alpha }
@@ -309,7 +312,8 @@ private fun ExamCard(item: Exam, colors: TimetableColors, today: LocalDate, show
 	val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
 
 	Card(
-		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+		colors = megaCardColors(CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)),
+		border = megaCardBorder(),
 		modifier = modifier.fillMaxWidth()
 	) {
 		Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -348,7 +352,8 @@ private fun ExamCard(item: Exam, colors: TimetableColors, today: LocalDate, show
 private fun OwnExamCard(item: OwnExam, colors: TimetableColors, today: LocalDate, onDelete: () -> Unit, modifier: Modifier = Modifier) {
 	val days = today.daysUntil(item.date)
 	Card(
-		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+		colors = megaCardColors(CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)),
+		border = megaCardBorder(),
 		modifier = modifier.fillMaxWidth()
 	) {
 		Row(Modifier.padding(start = 14.dp, top = 14.dp, bottom = 14.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {

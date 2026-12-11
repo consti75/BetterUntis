@@ -77,9 +77,13 @@ fun RoomFinderScreen(
 
 	var showElementPicker by rememberSaveable { mutableStateOf(false) }
 
+	com.sapuseven.untis.core.ui.mega.MegaGlassPage {
 	Scaffold(
+		containerColor = com.sapuseven.untis.core.ui.mega.megaScreenColor(),
+		contentColor = MaterialTheme.colorScheme.onBackground,
 		topBar = {
 			CenterAlignedTopAppBar(
+				colors = com.sapuseven.untis.core.ui.mega.megaTopBarColors(androidx.compose.material3.TopAppBarDefaults.centerAlignedTopAppBarColors()),
 				title = {
 					Text(stringResource(id = R.string.feature_roomfinder_title))
 				},
@@ -169,6 +173,7 @@ fun RoomFinderScreen(
 				elements = uiState.elements
 			)
 		}
+	}
 	}
 }
 

@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.timetable.user
 
+import com.sapuseven.untis.core.ui.mega.megaBackdrop
 import com.sapuseven.untis.core.ui.mega.pressScale
 import com.sapuseven.untis.core.ui.mega.glassCard
 import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
@@ -84,7 +85,8 @@ private fun MegaUserList(
 	LazyColumn(
 		modifier = Modifier
 			.fillMaxSize()
-			.background(MaterialTheme.colorScheme.background),
+			.background(MaterialTheme.colorScheme.background)
+			.megaBackdrop(),
 		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
 		verticalArrangement = Arrangement.spacedBy(10.dp)
 	) {
@@ -97,7 +99,7 @@ private fun MegaUserList(
 						modifier = Modifier
 							.size(44.dp)
 							.pressScale(interaction)
-							.glassCard(CircleShape)
+							.glassCard(CircleShape, panel = true)
 							.clickable(interaction, ripple(), onClick = onBackClick)
 					) {
 						Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.feature_timetable_close))
@@ -128,7 +130,7 @@ private fun MegaUserList(
 					.animateItem()
 					.fillMaxWidth()
 					.pressScale(interaction, 0.97f)
-					.glassCard(shape, selected = active)
+					.glassCard(shape, selected = active, panel = true)
 					.clickable(interaction, ripple()) { onUserEdit(user.id) }
 					.padding(14.dp)
 			) {
@@ -203,7 +205,7 @@ private fun MegaUserList(
 					.animateItem()
 					.fillMaxWidth()
 					.pressScale(interaction, 0.97f)
-					.glassCard(RoundedCornerShape(24.dp))
+					.glassCard(RoundedCornerShape(24.dp), panel = true)
 					.clickable(interaction, ripple()) { onUserEdit(null) }
 					.padding(vertical = 16.dp)
 			) {

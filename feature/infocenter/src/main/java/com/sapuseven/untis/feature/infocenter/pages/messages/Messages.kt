@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.infocenter.pages.messages
 
+import com.sapuseven.untis.core.ui.mega.megaCardBorder
+import com.sapuseven.untis.core.ui.mega.megaCardColors
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -98,6 +100,8 @@ fun InfoCenterMessages(
 						} else {
 							items(state.messages) { message ->
 								Card(
+									colors = megaCardColors(),
+									border = megaCardBorder(),
 									modifier = Modifier
 										.padding(horizontal = 16.dp, vertical = 8.dp)
 										.sharedBounds(

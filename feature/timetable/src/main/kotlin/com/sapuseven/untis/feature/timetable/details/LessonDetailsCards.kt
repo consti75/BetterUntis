@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.timetable.details
 
+import com.sapuseven.untis.core.ui.mega.megaCardBorder
+import com.sapuseven.untis.core.ui.mega.megaCardColors
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -337,7 +339,8 @@ internal fun SectionCard(
 ) {
 	Card(
 		shape = RoundedCornerShape(20.dp),
-		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+		colors = megaCardColors(CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)),
+		border = megaCardBorder(),
 		modifier = Modifier.fillMaxWidth()
 	) {
 		Column(Modifier.padding(16.dp)) {

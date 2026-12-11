@@ -161,6 +161,8 @@ message UserSettings {
   uint32 backgroundAbsence = 96 [default = 0x33E53935];
   // MEGA Untis: „Ist die Lehrkraft schon da?“ zu Beginn jeder Stunde fragen (sonst nur bei ausgewählten Lehrkräften)
   bool teacherLatenessAskAll = 97;
+  // MEGA Untis (experimentell): Glas-Optik der schwebenden Leiste für Karten und Seiten in der ganzen App
+  bool megaGlassEverywhere = 98;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

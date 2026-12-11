@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.timetable.details
 
+import com.sapuseven.untis.core.ui.mega.megaTopBarColors
+import com.sapuseven.untis.core.ui.mega.megaScreenColor
+import com.sapuseven.untis.core.ui.mega.megaBackdrop
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
@@ -93,8 +97,12 @@ internal fun PeriodDetailsScreen(
 	val pagerState = rememberPagerState(uiState.initialPeriod) { uiState.periods.size }
 
 	Scaffold(
+		// MEGA Untis: „Glas-Optik überall“ – deckender Farbverlauf (die Details liegen über dem Stundenplan)
+		containerColor = megaScreenColor(),
+		contentColor = MaterialTheme.colorScheme.onBackground,
 		topBar = {
 			CenterAlignedTopAppBar(
+				colors = megaTopBarColors(TopAppBarDefaults.centerAlignedTopAppBarColors()),
 				title = {
 					Text(
 						/*absenceCheckUiState.detailedPerson?.fullName()
@@ -121,17 +129,18 @@ internal fun PeriodDetailsScreen(
 			)
 		},
 		contentWindowInsets = WindowInsets.None,
-		modifier = if (useSharedBounds) Modifier
+		modifier = (if (useSharedBounds) Modifier
 			.sharedBounds(
 				sharedContentState = rememberSharedContentState(key = "period-${uiState.periods[pagerState.currentPage]?.id ?: initialPeriodId}"),
 				animatedVisibilityScope = animatedVisibilityScope
-			) else Modifier
+			) else Modifier).megaBackdrop()
 	) { paddingValues ->
 		Surface(
 			modifier = Modifier
 				.fillMaxSize()
 				.padding(paddingValues),
-			color = MaterialTheme.colorScheme.background,
+			color = megaScreenColor(),
+			contentColor = MaterialTheme.colorScheme.onBackground,
 		) {
 			Column(
 				horizontalAlignment = Alignment.CenterHorizontally,

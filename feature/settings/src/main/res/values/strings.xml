@@ -755,4 +755,6 @@ Replace: the data of these profiles is replaced by the backup.</string>
         <item quantity="one">%d teacher chosen</item>
         <item quantity="other">%d teachers chosen</item>
     </plurals>
+    <string name="feature_settings_mega_glass_everywhere">Glass look everywhere (experimental)</string>
+    <string name="feature_settings_mega_glass_everywhere_desc">Uses the look of the floating bar in the whole app: see-through glass cards with a fine edge on a soft colour gradient</string>
 </resources>

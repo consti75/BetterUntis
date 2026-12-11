@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.timetable.more
 
+import com.sapuseven.untis.core.ui.mega.megaBackdrop
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -96,6 +97,7 @@ internal fun MoreScreen(
 		Modifier
 			.fillMaxSize()
 			.background(MaterialTheme.colorScheme.background)
+			.megaBackdrop()
 	) {
 		Column(
 			modifier = Modifier
@@ -269,7 +271,7 @@ private fun ProfileCard(name: String, school: String, onClick: () -> Unit) {
 		modifier = Modifier
 			.fillMaxWidth()
 			.pressScale(interaction, 0.98f)
-			.glassCard(shape, selected = true)
+			.glassCard(shape, selected = true, panel = true)
 			.clickable(interaction, ripple(), onClick = onClick)
 			.padding(16.dp)
 	) {
@@ -338,7 +340,7 @@ private fun GlassGroup(content: @Composable () -> Unit) {
 	Column(
 		Modifier
 			.fillMaxWidth()
-			.glassCard(RoundedCornerShape(24.dp))
+			.glassCard(RoundedCornerShape(24.dp), panel = true)
 	) {
 		content()
 	}
@@ -408,7 +410,7 @@ private fun GlassTile(tile: Tile, modifier: Modifier = Modifier) {
 	Column(
 		modifier = modifier
 			.pressScale(interaction)
-			.glassCard(RoundedCornerShape(24.dp))
+			.glassCard(RoundedCornerShape(24.dp), panel = true)
 			.clickable(interaction, ripple(), onClick = tile.onClick)
 			.padding(16.dp)
 	) {

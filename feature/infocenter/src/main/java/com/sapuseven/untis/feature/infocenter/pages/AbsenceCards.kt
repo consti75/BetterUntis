@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.megaCardBorder
+import com.sapuseven.untis.core.ui.mega.megaCardColors
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -135,7 +137,8 @@ private fun AbsenceSummary(absences: List<AbsenceEntry>) {
 	val late = absences.count { it.isLate() }
 	val hours = absences.sumOf { it.missedMinutes() } / 60.0
 	Card(
-		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+		colors = megaCardColors(CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)),
+		border = megaCardBorder(),
 		modifier = Modifier.fillMaxWidth()
 	) {
 		Column(Modifier.padding(16.dp)) {
@@ -183,7 +186,8 @@ private fun AbsenceReasonTotals(absences: List<AbsenceEntry>) {
 	val totals = androidx.compose.runtime.remember(absences) { absenceTotalsByReason(absences) }
 	if (totals.isEmpty()) return
 	Card(
-		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+		colors = megaCardColors(CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)),
+		border = megaCardBorder(),
 		modifier = Modifier.fillMaxWidth()
 	) {
 		Column(Modifier.padding(16.dp)) {
@@ -294,7 +298,8 @@ private fun AbsenceCard(entry: AbsenceEntry) {
 	}
 
 	Card(
-		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+		colors = megaCardColors(CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)),
+		border = megaCardBorder(),
 		modifier = Modifier.fillMaxWidth()
 	) {
 		Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {

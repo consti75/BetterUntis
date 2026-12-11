@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.megaCardBorder
+import com.sapuseven.untis.core.ui.mega.megaCardColors
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -192,7 +194,8 @@ private fun OverviewCard(subjects: List<SubjectGrades>, count: Int, modifier: Mo
 	val totals = subjects.mapNotNull { it.average.total }
 	val overall = if (totals.isEmpty()) null else totals.average()
 	Card(
-		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
+		colors = megaCardColors(CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer), selected = true),
+		border = megaCardBorder(selected = true),
 		modifier = modifier.fillMaxWidth()
 	) {
 		Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(18.dp)) {
@@ -236,7 +239,8 @@ private fun SubjectGradeCard(
 	var deleting by remember { mutableStateOf<Grade?>(null) }
 
 	Card(
-		colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+		colors = megaCardColors(CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)),
+		border = megaCardBorder(),
 		modifier = modifier
 			.fillMaxWidth()
 			.animateContentSize()

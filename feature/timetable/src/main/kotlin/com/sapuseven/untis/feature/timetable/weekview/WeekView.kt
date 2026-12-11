@@ -2,6 +2,7 @@
 
 package com.sapuseven.untis.feature.timetable.weekview
 
+import com.sapuseven.untis.core.ui.mega.megaScreenColor
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -926,7 +927,8 @@ fun <T> WeekView(
 	}
 
 	with(sharedTransitionScope) {
-		Row(modifier = modifier.background(MaterialTheme.colorScheme.surfaceContainer)) {
+		// MEGA Untis: mit „Glas-Optik überall“ durchsichtig, der Farbverlauf der Seite scheint durch
+		Row(modifier = modifier.background(megaScreenColor(MaterialTheme.colorScheme.surfaceContainer))) {
 			Column {
 				Box(
 					contentAlignment = Alignment.Center,
@@ -1066,7 +1068,7 @@ fun <T> WeekView(
 							val pullOffset = remember { mutableStateOf(0.dp) }
 							Box(
 								modifier = Modifier
-									.background(MaterialTheme.colorScheme.surfaceContainerLowest)
+									.background(megaScreenColor(MaterialTheme.colorScheme.surfaceContainerLowest))
 									.pullToRefresh(
 										state = pullRefreshState,
 										enabled = verticalScrollState.value == 0, // Prevent refreshing when flinging to top

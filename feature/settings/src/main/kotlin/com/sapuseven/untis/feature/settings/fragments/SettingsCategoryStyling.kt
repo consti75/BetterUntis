@@ -88,6 +88,16 @@ fun SettingsCategoryStyling(
 			onValueChange = { megaGlassBlur = it }
 		)
 
+		// Experimentell: Glas-Optik der Leiste in der ganzen App
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_glass_everywhere)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_everywhere),
+			summary = { Text(stringResource(R.string.feature_settings_mega_glass_everywhere_desc)) },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.megaGlassEverywhere },
+			onValueChange = { megaGlassEverywhere = it }
+		)
+
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_bar_labels)) },
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_bar_labels),
@@ -426,7 +436,7 @@ private fun TimetablePreview(settings: UserSettings?) {
 			"PH", "WIN", "12-14",
 			colors.projected?.let { Color(it) }
 				?: lerp(colors.regularColorFor("PH")?.let { Color(it) } ?: MaterialTheme.colorScheme.primary,
-					MaterialTheme.colorScheme.surface, TimetableColorDefaults.PROJECTED_DIM_FRACTION),
+					MaterialTheme.colorScheme.surface.copy(alpha = 1f), TimetableColorDefaults.PROJECTED_DIM_FRACTION),
 			R.string.feature_settings_mega_status_projected, italic = true
 		),
 	)

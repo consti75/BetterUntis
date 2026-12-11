@@ -35,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -137,8 +138,7 @@ internal fun EmptyScreen(syncing: Boolean) {
 						Spacer(Modifier.size(8.dp))
 					}
 					Text(
-						text = if (syncing) "Hole Stundenplan vom Handy …"
-						else "Noch keine Daten.\nÖffne MEGA Untis auf dem Handy.",
+						text = stringResource(if (syncing) R.string.wear_syncing else R.string.wear_no_data),
 						textAlign = TextAlign.Center,
 						style = MaterialTheme.typography.bodyMedium,
 					)
@@ -184,11 +184,11 @@ private fun DayScreen(payload: WearPayload, day: WearDay, onLessonClick: (WearDa
 				ListHeader {
 					Column(horizontalAlignment = Alignment.CenterHorizontally) {
 						Text(
-							text = date?.let { Schedule.dayLabel(it, today) } ?: day.date,
+							text = date?.let { Schedule.dayLabel(context, it, today) } ?: day.date,
 							style = MaterialTheme.typography.titleMedium,
 							color = if (date == today) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
 						)
-						if (date != null && Schedule.dayLabel(date, today) != Schedule.shortDate(date)) {
+						if (date != null && Schedule.dayLabel(context, date, today) != Schedule.shortDate(date)) {
 							Text(
 								text = Schedule.shortDate(date),
 								style = MaterialTheme.typography.labelSmall,
@@ -204,7 +204,7 @@ private fun DayScreen(payload: WearPayload, day: WearDay, onLessonClick: (WearDa
 			}
 
 			if (day.lessons.isEmpty() && day.holiday == null) {
-				item { InfoBox("Kein Unterricht") }
+				item { InfoBox(stringResource(R.string.wear_no_lessons)) }
 			}
 
 			day.lessons.forEach { lesson ->
@@ -216,7 +216,7 @@ private fun DayScreen(payload: WearPayload, day: WearDay, onLessonClick: (WearDa
 			if (homeworks.isNotEmpty()) {
 				item {
 					ListHeader {
-						Text("Hausaufgaben fällig", style = MaterialTheme.typography.labelMedium)
+						Text(stringResource(R.string.wear_homework_due_list), style = MaterialTheme.typography.labelMedium)
 					}
 				}
 				homeworks.forEach { hw ->
@@ -228,8 +228,11 @@ private fun DayScreen(payload: WearPayload, day: WearDay, onLessonClick: (WearDa
 
 			item {
 				Text(
-					text = "Stand: " + Instant.ofEpochMilli(payload.generatedAt).atZone(ZoneId.systemDefault())
-						.format(DateTimeFormatter.ofPattern("dd.MM. HH:mm")),
+					text = stringResource(
+						R.string.wear_updated,
+						Instant.ofEpochMilli(payload.generatedAt).atZone(ZoneId.systemDefault())
+							.format(DateTimeFormatter.ofLocalizedDateTime(java.time.format.FormatStyle.SHORT))
+					),
 					style = MaterialTheme.typography.labelSmall,
 					color = MaterialTheme.colorScheme.onSurfaceVariant,
 					textAlign = TextAlign.Center,
@@ -273,7 +276,7 @@ private fun LessonCard(lesson: WearLesson, payload: WearPayload, isNow: Boolean,
 					color = content.copy(alpha = 0.85f),
 					modifier = Modifier.weight(1f)
 				)
-				if (isNow) Badge("JETZT", content)
+				if (isNow) Badge(stringResource(R.string.wear_now), content)
 				if (lesson.hasHomework) {
 					Spacer(Modifier.width(4.dp))
 					HomeworkBadge()
@@ -298,7 +301,7 @@ private fun LessonCard(lesson: WearLesson, payload: WearPayload, isNow: Boolean,
 					overflow = TextOverflow.Ellipsis,
 				)
 			}
-			Schedule.stateLabel(lesson.state)?.let { label ->
+			Schedule.stateLabel(LocalContext.current, lesson.state)?.let { label ->
 				Text(
 					text = label + (lesson.info?.let { " – $it" } ?: ""),
 					style = MaterialTheme.typography.labelSmall,
@@ -337,7 +340,7 @@ internal fun HomeworkBadge() {
 	) {
 		Icon(
 			painter = painterResource(R.drawable.ic_homework),
-			contentDescription = "Hausaufgabe fällig",
+			contentDescription = stringResource(R.string.wear_homework_due),
 			tint = Color(0xFF3E2A00),
 			modifier = Modifier.size(12.dp)
 		)

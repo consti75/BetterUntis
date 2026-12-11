@@ -26,13 +26,13 @@ class NextLessonComplicationService : SuspendingComplicationDataSourceService() 
 
 	override suspend fun onComplicationRequest(request: ComplicationRequest): ComplicationData? {
 		val next = WatchStore.load(this)?.upcoming()
-			?: return build(request.complicationType, short = "–", title = "frei", long = "Keine weiteren Stunden")
+			?: return build(request.complicationType, short = "–", title = getString(R.string.wear_free), long = getString(R.string.wear_no_more_lessons))
 		val lesson = next.lesson
 		val subject = lesson.title.substringBefore('\n').let { if (it.length > 7) it.take(6) + "." else it }
 		val time = when {
-			next.running -> "bis ${lesson.end}"
+			next.running -> getString(R.string.wear_until, lesson.end)
 			next.date == LocalDate.now() -> lesson.start
-			else -> "${Schedule.dayLabel(next.date)} ${lesson.start}"
+			else -> "${Schedule.dayLabel(this, next.date)} ${lesson.start}"
 		}
 		val long = listOf(lesson.title.replace('\n', ' '), lesson.rooms, time).filter { it.isNotBlank() }.joinToString(" · ")
 		return build(request.complicationType, short = subject, title = time, long = long)
@@ -58,7 +58,7 @@ class NextLessonComplicationService : SuspendingComplicationDataSourceService() 
 				PlainComplicationText.Builder(long).build(),
 				PlainComplicationText.Builder(long).build()
 			)
-				.setTitle(PlainComplicationText.Builder("Nächste Stunde").build())
+				.setTitle(PlainComplicationText.Builder(getString(R.string.complication_label)).build())
 				.setMonochromaticImage(icon)
 				.setTapAction(tap)
 				.build()

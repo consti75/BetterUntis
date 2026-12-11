@@ -22,6 +22,7 @@ import androidx.wear.tiles.TileService
 import com.google.common.util.concurrent.ListenableFuture
 import com.sapuseven.untis.core.model.wear.WearLessonState
 import com.sapuseven.untis.wear.MainActivity
+import com.sapuseven.untis.wear.R
 import com.sapuseven.untis.wear.Schedule
 import com.sapuseven.untis.wear.Schedule.upcoming
 import com.sapuseven.untis.wear.WatchStore
@@ -81,7 +82,7 @@ class NextLessonTileService : TileService() {
 
 		val builder = PrimaryLayout.Builder(device)
 			.setPrimaryChipContent(
-				CompactChip.Builder(this, "Stundenplan", openApp(), device)
+				CompactChip.Builder(this, getString(R.string.wear_timetable), openApp(), device)
 					.setChipColors(ChipColors.primaryChipColors(androidx.wear.protolayout.material.Colors.DEFAULT))
 					.build()
 			)
@@ -91,7 +92,7 @@ class NextLessonTileService : TileService() {
 				.setPrimaryLabelTextContent(text("MEGA Untis", Typography.TYPOGRAPHY_CAPTION1, MUTED))
 				.setContent(
 					text(
-						if (payload == null) "Öffne die App auf dem Handy" else "Keine weiteren Stunden",
+						getString(if (payload == null) R.string.wear_open_phone_app else R.string.wear_no_more_lessons),
 						Typography.TYPOGRAPHY_BODY1, 0xFFFFFFFF.toInt(), 3
 					)
 				)
@@ -100,9 +101,9 @@ class NextLessonTileService : TileService() {
 
 		val lesson = next.lesson
 		val label = when {
-			next.running -> "Jetzt · bis ${lesson.end}"
-			next.date == LocalDate.now() -> "Gleich · ${lesson.start}"
-			else -> "${Schedule.dayLabel(next.date)} · ${lesson.start}"
+			next.running -> getString(R.string.wear_tile_now_until, lesson.end)
+			next.date == LocalDate.now() -> getString(R.string.wear_tile_soon, lesson.start)
+			else -> "${Schedule.dayLabel(this, next.date)} · ${lesson.start}"
 		}
 		val color = lesson.color ?: DEFAULT_COLOR
 		val onColor = Schedule.onColor(color)
@@ -126,10 +127,10 @@ class NextLessonTileService : TileService() {
 			.addContent(text(lesson.title.replace('\n', ' '), Typography.TYPOGRAPHY_TITLE2, onColor, 2))
 			.apply {
 				if (details.isNotBlank()) addContent(text(details, Typography.TYPOGRAPHY_CAPTION1, onColor))
-				Schedule.stateLabel(lesson.state)?.takeIf { lesson.state != WearLessonState.NORMAL }?.let {
+				Schedule.stateLabel(this@NextLessonTileService, lesson.state)?.takeIf { lesson.state != WearLessonState.NORMAL }?.let {
 					addContent(text(it, Typography.TYPOGRAPHY_CAPTION2, onColor))
 				}
-				if (lesson.hasHomework) addContent(text("🏠 Hausaufgabe fällig", Typography.TYPOGRAPHY_CAPTION2, onColor))
+				if (lesson.hasHomework) addContent(text("🏠 " + this@NextLessonTileService.getString(R.string.wear_homework_due), Typography.TYPOGRAPHY_CAPTION2, onColor))
 			}
 			.build()
 

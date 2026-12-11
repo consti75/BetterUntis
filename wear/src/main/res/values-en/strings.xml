@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-	<string name="lateness_channel">Teacher lateness</string>
-	<string name="lateness_channel_desc">Asks at the start of a lesson whether the teacher has arrived yet (short vibration)</string>
-</resources>

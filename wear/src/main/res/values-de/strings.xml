@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="tile_label">Nächste Stunde</string>
+	<string name="complication_label">Nächste Stunde</string>
+	<string name="lateness_channel">Verspätung der Lehrkraft</string>
+	<string name="lateness_channel_desc">Fragt zu Stundenbeginn, ob die Lehrkraft schon da ist (kurzes Vibrieren)</string>
+	<string name="wear_today">Heute</string>
+	<string name="wear_tomorrow">Morgen</string>
+	<string name="wear_yesterday">Gestern</string>
+	<string name="wear_state_cancelled">Entfällt</string>
+	<string name="wear_state_irregular">Vertretung</string>
+	<string name="wear_state_exam">Prüfung</string>
+	<string name="wear_state_teacher_absent">Lehrkraft fehlt</string>
+	<string name="wear_state_preview">Vorschau</string>
+	<string name="wear_syncing">Hole Stundenplan vom Handy …</string>
+	<string name="wear_no_data">Noch keine Daten.\nÖffne MEGA Untis auf dem Handy.</string>
+	<string name="wear_no_lessons">Kein Unterricht</string>
+	<string name="wear_homework_due_list">Hausaufgaben fällig</string>
+	<string name="wear_homework_due">Hausaufgabe fällig</string>
+	<string name="wear_updated">Stand: %1$s</string>
+	<string name="wear_now">JETZT</string>
+	<string name="wear_teacher">Lehrkraft</string>
+	<string name="wear_room">Raum</string>
+	<string name="wear_info">Info</string>
+	<string name="wear_topic">Lehrstoff</string>
+	<string name="wear_loading_from_phone">Wird vom Handy geladen …</string>
+	<string name="wear_phone_unreachable">Handy nicht erreichbar oder keine Antwort.</string>
+	<string name="wear_retry">Nochmal versuchen</string>
+	<string name="wear_no_topic">Noch kein Lehrstoff eingetragen</string>
+	<string name="wear_teacher_note">Notiz der Lehrkraft</string>
+	<string name="wear_homework">Hausaufgaben</string>
+	<string name="wear_free">frei</string>
+	<string name="wear_no_more_lessons">Keine weiteren Stunden</string>
+	<string name="wear_until">bis %1$s</string>
+	<string name="wear_timetable">Stundenplan</string>
+	<string name="wear_open_phone_app">Öffne die App auf dem Handy</string>
+	<string name="wear_tile_now_until">Jetzt · bis %1$s</string>
+	<string name="wear_tile_soon">Gleich · %1$s</string>
+</resources>

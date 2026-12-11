@@ -8,12 +8,12 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import java.time.format.TextStyle
+import android.content.Context
+import android.text.format.DateFormat
 import java.util.Locale
 
 /** Hilfsfunktionen rund um Tage und Stunden auf der Uhr */
 object Schedule {
-	val GERMAN: Locale = Locale.GERMANY
 
 	fun WearDay.localDate(): LocalDate? = runCatching { LocalDate.parse(date) }.getOrNull()
 	fun WearLesson.startTime(): LocalTime? = runCatching { LocalTime.parse(start) }.getOrNull()
@@ -44,27 +44,25 @@ object Schedule {
 		return null
 	}
 
-	/** "Heute", "Morgen", "Gestern" oder "Mo, 07.12." */
-	fun dayLabel(date: LocalDate, today: LocalDate = LocalDate.now()): String = when (date) {
-		today -> "Heute"
-		today.plusDays(1) -> "Morgen"
-		today.minusDays(1) -> "Gestern"
+	/** "Heute", "Morgen", "Gestern" oder z. B. "Mo., 07.12." – in der Sprache der Uhr */
+	fun dayLabel(context: Context, date: LocalDate, today: LocalDate = LocalDate.now()): String = when (date) {
+		today -> context.getString(R.string.wear_today)
+		today.plusDays(1) -> context.getString(R.string.wear_tomorrow)
+		today.minusDays(1) -> context.getString(R.string.wear_yesterday)
 		else -> shortDate(date)
 	}
 
-	fun shortDate(date: LocalDate): String =
-		date.dayOfWeek.getDisplayName(TextStyle.SHORT, GERMAN).removeSuffix(".") + ", " + date.format(DateTimeFormatter.ofPattern("dd.MM."))
+	/** Kurzes Datum mit Wochentag im Format der Sprache, z. B. „Mo., 07.12.“ / „Mon, 12/07“ */
+	fun shortDate(date: LocalDate, locale: Locale = Locale.getDefault()): String =
+		date.format(DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEddMM"), locale))
 
-	fun longDate(date: LocalDate): String =
-		date.dayOfWeek.getDisplayName(TextStyle.FULL, GERMAN) + ", " + date.format(DateTimeFormatter.ofPattern("d. MMMM", GERMAN))
-
-	fun stateLabel(state: WearLessonState): String? = when (state) {
+	fun stateLabel(context: Context, state: WearLessonState): String? = when (state) {
 		WearLessonState.NORMAL -> null
-		WearLessonState.CANCELLED -> "Entfällt"
-		WearLessonState.IRREGULAR -> "Vertretung"
-		WearLessonState.EXAM -> "Prüfung"
-		WearLessonState.TEACHER_ABSENT -> "Lehrkraft fehlt"
-		WearLessonState.PREVIEW -> "Vorschau"
+		WearLessonState.CANCELLED -> context.getString(R.string.wear_state_cancelled)
+		WearLessonState.IRREGULAR -> context.getString(R.string.wear_state_irregular)
+		WearLessonState.EXAM -> context.getString(R.string.wear_state_exam)
+		WearLessonState.TEACHER_ABSENT -> context.getString(R.string.wear_state_teacher_absent)
+		WearLessonState.PREVIEW -> context.getString(R.string.wear_state_preview)
 	}
 
 	/** Lesbare Textfarbe (schwarz/weiß) auf einer Hintergrundfarbe */

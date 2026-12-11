@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -53,6 +54,7 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 	private val homeworkReminders: HomeworkReminderController,
 	private val latenessRepository: com.sapuseven.untis.core.domain.lateness.TeacherLatenessRepository,
 	private val latenessPrompts: com.sapuseven.untis.core.domain.lateness.TeacherLatenessPromptController,
+	private val userSettingsDataSource: com.sapuseven.untis.core.datastore.UserSettingsDataSource,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -145,6 +147,11 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 	val lateness: StateFlow<com.sapuseven.untis.core.domain.lateness.TeacherLatenessData?> = kotlinx.coroutines.flow.flow {
 		emitAll(latenessRepository.observe(userRepository.getActiveUser().id))
 	}.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+	/** Einstellung „Bei jeder Stunde nachfragen“ */
+	val latenessAskAll: StateFlow<Boolean> = userSettingsDataSource.getSettings()
+		.map { it.teacherLatenessAskAll }
+		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
 	/** Lehrkraft kam [minutes] Minuten nach Stundenbeginn */
 	fun saveLateness(period: Period, minutes: Int) {

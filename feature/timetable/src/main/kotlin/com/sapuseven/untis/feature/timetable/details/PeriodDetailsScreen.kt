@@ -89,6 +89,7 @@ internal fun PeriodDetailsScreen(
 ) = with(sharedTransitionScope) {
 	val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 	val lateness by viewModel.lateness.collectAsStateWithLifecycle()
+	val latenessAskAll by viewModel.latenessAskAll.collectAsStateWithLifecycle()
 	val pagerState = rememberPagerState(uiState.initialPeriod) { uiState.periods.size }
 
 	Scaffold(
@@ -149,6 +150,7 @@ internal fun PeriodDetailsScreen(
 							details = uiState.details[period.id],
 							onToggleHomework = viewModel::toggleHomework,
 							lateness = lateness,
+							latenessAskAll = latenessAskAll,
 							onSaveLateness = { viewModel.saveLateness(period, it) },
 							onRemoveLateness = { viewModel.removeLateness(period) },
 							onLatenessAsk = { viewModel.setLatenessAsk(period, it) },
@@ -185,6 +187,7 @@ private fun TimetableItemDetailsDialogPage(
 	details: LessonDetailsState? = null,
 	onToggleHomework: (com.sapuseven.untis.core.model.timetable.LessonHomework) -> Unit = {},
 	lateness: com.sapuseven.untis.core.domain.lateness.TeacherLatenessData? = null,
+	latenessAskAll: Boolean = false,
 	onSaveLateness: (Int) -> Unit = {},
 	onRemoveLateness: () -> Unit = {},
 	onLatenessAsk: (Boolean) -> Unit = {},
@@ -329,6 +332,7 @@ private fun TimetableItemDetailsDialogPage(
 		com.sapuseven.untis.feature.timetable.lateness.TeacherLatenessCard(
 			period = period,
 			data = lateness,
+			askAll = latenessAskAll,
 			onSave = onSaveLateness,
 			onRemove = onRemoveLateness,
 			onAsk = onLatenessAsk,

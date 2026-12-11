@@ -521,4 +521,5 @@
         <item quantity="other">%d× erfasst</item>
     </plurals>
     <string name="feature_timetable_mega_lateness_tile">Lehrer-Verspätung</string>
+    <string name="feature_timetable_mega_lateness_ask_all_on">Für jede Stunde eingeschaltet (Einstellungen → Benachrichtigungen)</string>
 </resources>

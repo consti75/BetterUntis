@@ -715,4 +715,19 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_subject_custom_color">Beliebige Farbe wählen …</string>
     <string name="feature_settings_mega_subject_custom_color_title">Farbe wählen</string>
     <string name="feature_settings_mega_subject_apply">Übernehmen</string>
+    <string name="feature_settings_mega_lateness_category">Verspätung der Lehrkraft</string>
+    <string name="feature_settings_mega_lateness_ask_all">Bei jeder Stunde nachfragen</string>
+    <string name="feature_settings_mega_lateness_ask_all_desc">Zu Beginn jeder Stunde fragt eine leise Benachrichtigung „Ist die Lehrkraft schon da?“. Ein Tipp auf „Jetzt da“ speichert die Minuten.</string>
+    <string name="feature_settings_mega_lateness_teachers">Lehrkräfte auswählen</string>
+    <string name="feature_settings_mega_lateness_teachers_desc">Nur zu Beginn der Stunden dieser Lehrkräfte wird nachgefragt.</string>
+    <string name="feature_settings_mega_lateness_teachers_all">Es wird bei jeder Stunde nachgefragt (siehe oben)</string>
+    <string name="feature_settings_mega_lateness_teachers_none">Keine Lehrkraft ausgewählt – keine Benachrichtigungen</string>
+    <string name="feature_settings_mega_lateness_teachers_empty">Im Stundenplan wurden keine Lehrkräfte gefunden. Öffne den Stundenplan einmal mit Internet und versuche es dann noch einmal.</string>
+    <string name="feature_settings_mega_lateness_teacher_unknown">Lehrkraft nicht im aktuellen Stundenplan</string>
+    <string name="feature_settings_mega_lateness_how">So funktioniert’s</string>
+    <string name="feature_settings_mega_lateness_how_desc">Ausfälle, ausgeblendete Fächer und die zweite Hälfte einer Doppelstunde werden übersprungen. Durchschnitt pro Lehrkraft: Mehr → Lehrer-Verspätung. Alles bleibt nur auf deinem Handy.</string>
+    <plurals name="feature_settings_mega_lateness_teachers_count">
+        <item quantity="one">%d Lehrkraft ausgewählt</item>
+        <item quantity="other">%d Lehrkräfte ausgewählt</item>
+    </plurals>
 </resources>

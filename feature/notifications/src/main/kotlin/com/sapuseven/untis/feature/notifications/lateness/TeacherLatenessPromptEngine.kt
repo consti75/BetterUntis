@@ -46,7 +46,8 @@ import javax.inject.Singleton
  * MEGA Untis: fragt zu Beginn einer Stunde per Benachrichtigung „Ist die Lehrkraft schon da?“.
  * Ein Tipp auf „Jetzt da“ speichert, wie viele Minuten nach Stundenbeginn sie gekommen ist.
  *
- * Nur für Lehrkräfte, bei denen man das in den Stunden-Details eingeschaltet hat.
+ * Bei jeder Stunde (Einstellung „Bei jeder Stunde nachfragen“) oder nur für Lehrkräfte,
+ * die man in den Einstellungen oder in den Stunden-Details ausgewählt hat.
  * Ausfälle, ausgeblendete Fächer und die zweite Hälfte einer Doppelstunde werden übersprungen.
  */
 @Singleton
@@ -134,9 +135,11 @@ class TeacherLatenessPromptEngine @Inject constructor(
 
 	private suspend fun reschedule(user: User, loadTimeoutMillis: Long) = mutex.withLock {
 		val data = repository.observe(user.id).first()
+		val settings = userSettingsDataSource.getSettings(user.id).first()
+		val askAll = settings.teacherLatenessAskAll
 		val element = user.element
 		val stored = read(user.id)
-		if (data.askTeachers.isEmpty() || user.isAnonymous || element == null) {
+		if ((!askAll && data.askTeachers.isEmpty()) || user.isAnonymous || element == null) {
 			cancelAlarm(user.id)
 			write(user.id, stored.copy(next = null))
 			return@withLock
@@ -155,10 +158,10 @@ class TeacherLatenessPromptEngine @Inject constructor(
 			Log.w(TAG, "Kein Stundenplan für Profil ${user.id}; Nachfragen bleiben unverändert")
 			return@withLock
 		}
-		val hidden = userSettingsDataSource.getSettings(user.id).first().hiddenSubjectsList
+		val hidden = settings.hiddenSubjectsList
 		val recorded = data.entries.map { it.periodId }.toSet()
 		val next = TeacherLatenessCalculator.nextPrompt(
-			periods.filter { it.id !in recorded }, now, data.askTeachers, hidden, zone
+			periods.filter { it.id !in recorded }, now, data.askTeachers, hidden, zone, askAll
 		)
 		if (next == null) {
 			cancelAlarm(user.id)

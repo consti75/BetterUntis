@@ -89,4 +89,22 @@ class TeacherLatenessCalculatorTest {
 		assertEquals(later.id, TeacherLatenessCalculator.nextPrompt(periods, afterFirst, setOf(7), emptySet(), zone)?.id)
 		assertNull(TeacherLatenessCalculator.nextPrompt(periods, now, emptySet(), emptySet(), zone))
 	}
+
+	@Test
+	fun askAllAsksForEveryTeacherButNotWithoutTeacher() {
+		val noTeacher = period(7, 10, teachers = emptyList())
+		val first = period(8)                     // Lehrkraft 7
+		val second = period(8, 45)                // Doppelstunde → nicht fragen
+		val other = period(9, 50, teachers = listOf(teacher(9, "Herr B")))
+		val cancelled = period(10, 40, cancelled = true)
+		val periods = listOf(noTeacher, first, second, other, cancelled)
+		val now = LocalDateTime(2026, 12, 11, 7, 0)
+		// ohne „Alle“ und ohne ausgewählte Lehrkraft: nie fragen
+		assertNull(TeacherLatenessCalculator.nextPrompt(periods, now, emptySet(), emptySet(), zone))
+		assertEquals(first.id, TeacherLatenessCalculator.nextPrompt(periods, now, emptySet(), emptySet(), zone, askAll = true)?.id)
+		val afterFirst = LocalDateTime(2026, 12, 11, 8, 1)
+		assertEquals(other.id, TeacherLatenessCalculator.nextPrompt(periods, afterFirst, emptySet(), emptySet(), zone, askAll = true)?.id)
+		val afterOther = LocalDateTime(2026, 12, 11, 9, 51)
+		assertNull(TeacherLatenessCalculator.nextPrompt(periods, afterOther, emptySet(), emptySet(), zone, askAll = true))
+	}
 }

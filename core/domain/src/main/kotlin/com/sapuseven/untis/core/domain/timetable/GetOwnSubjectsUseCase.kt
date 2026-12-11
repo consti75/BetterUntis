@@ -11,11 +11,13 @@ import javax.inject.Inject
 /**
  * Die eigenen Fächer aus dem Stundenplan der letzten und nächsten Wochen (MEGA Untis).
  * Vertretungsfächer anderer Klassen gehören nicht dazu.
+ *
+ * Mit [ElementType.TEACHER] statt der Fächer die eigenen Lehrkräfte (ohne Vertretungen).
  */
 class GetOwnSubjectsUseCase @Inject constructor(
 	private val getTimetable: GetTimetableUseCase,
 ) {
-	suspend operator fun invoke(user: User): List<Element> = runCatching {
+	suspend operator fun invoke(user: User, type: ElementType = ElementType.SUBJECT): List<Element> = runCatching {
 		val element = user.element ?: return@runCatching emptyList()
 		suspend fun load(page: Int, from: FromCache) = runCatching {
 			withTimeoutOrNull(20_000) { getTimetable(user, element, page, from).firstOrNull() }?.periods
@@ -27,7 +29,7 @@ class GetOwnSubjectsUseCase @Inject constructor(
 		}
 		val regular = periods.filterNot { it.isIrregular() || it.isCancelled() }
 		val source = regular.ifEmpty { periods }
-		source.flatMap { period -> period.elements.filter { it.type == ElementType.SUBJECT && !it.replaced } }
-			.distinctBy { it.shortName }
+		source.flatMap { period -> period.elements.filter { it.type == type && !it.replaced } }
+			.distinctBy { if (type == ElementType.SUBJECT) it.shortName else it.id.toString() }
 	}.getOrDefault(emptyList())
 }

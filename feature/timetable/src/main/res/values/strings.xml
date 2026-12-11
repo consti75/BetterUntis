@@ -542,4 +542,5 @@
         <item quantity="other">recorded %d times</item>
     </plurals>
     <string name="feature_timetable_mega_lateness_tile">Teacher lateness</string>
+    <string name="feature_timetable_mega_lateness_ask_all_on">On for every lesson (Settings → Notifications)</string>
 </resources>

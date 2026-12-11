@@ -24,6 +24,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -46,6 +47,8 @@ class SettingsViewModel @AssistedInject constructor(
 	private val getOwnSubjects: com.sapuseven.untis.core.domain.timetable.GetOwnSubjectsUseCase,
 	val backupManager: com.sapuseven.untis.feature.settings.backup.BackupManager,
 	private val wakeUpAlarmController: com.sapuseven.untis.core.domain.wakeup.WakeUpAlarmController,
+	private val latenessRepository: com.sapuseven.untis.core.domain.lateness.TeacherLatenessRepository,
+	private val latenessPrompts: com.sapuseven.untis.core.domain.lateness.TeacherLatenessPromptController,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -207,6 +210,44 @@ class SettingsViewModel @AssistedInject constructor(
 		homeworkReminderController.refresh()
 		changeWatchController.refresh()
 		wakeUpAlarmController.refresh()
+		latenessPrompts.refresh()
+	}
+
+	// --- Verspätung der Lehrkraft (MEGA Untis) ---
+
+	/** Erfasste Verspätungen und ausgewählte Lehrkräfte des aktiven Profils (null = wird geladen) */
+	@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+	val latenessData: StateFlow<com.sapuseven.untis.core.domain.lateness.TeacherLatenessData?> =
+		userRepository.observeActiveUser()
+			.flatMapLatest { user ->
+				if (user == null) kotlinx.coroutines.flow.flowOf(null) else latenessRepository.observe(user.id)
+			}
+			.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+	/** Lehrkräfte aus dem eigenen Stundenplan, ±4 Wochen um heute (`null` = wird noch geladen) */
+	private val _myTeachers = kotlinx.coroutines.flow.MutableStateFlow<List<Element>?>(null)
+	val myTeachers: StateFlow<List<Element>?> = _myTeachers
+
+	fun loadMyTeachers() {
+		if (_myTeachers.value != null) return
+		viewModelScope.launch {
+			_myTeachers.value = runCatching { getOwnSubjects(userRepository.getActiveUser(), ElementType.TEACHER) }.getOrDefault(emptyList())
+		}
+	}
+
+	/** „Bei jeder Stunde nachfragen“ ein-/ausschalten und die Nachfragen neu planen */
+	suspend fun setLatenessAskAll(enabled: Boolean) {
+		userSettingsDataSource.updateSettings { teacherLatenessAskAll = enabled }
+		latenessPrompts.refresh()
+	}
+
+	/** Nur bei diesen Lehrkräften nachfragen */
+	suspend fun setLatenessTeachers(selected: Set<Long>) {
+		val userId = userRepository.getActiveUser().id
+		val current = latenessRepository.observe(userId).first().askTeachers
+		(current - selected).takeIf { it.isNotEmpty() }?.let { latenessRepository.setAsk(userId, it, false) }
+		(selected - current).takeIf { it.isNotEmpty() }?.let { latenessRepository.setAsk(userId, it, true) }
+		latenessPrompts.refresh()
 	}
 
 	fun profileCount(): Int = runCatching { userRepository.getAllUsers().size }.getOrDefault(0)

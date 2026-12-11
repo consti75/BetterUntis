@@ -74,6 +74,7 @@ import kotlinx.datetime.toLocalDateTime
 internal fun TeacherLatenessCard(
 	period: Period,
 	data: TeacherLatenessData?,
+	askAll: Boolean,
 	onSave: (minutes: Int) -> Unit,
 	onRemove: () -> Unit,
 	onAsk: (Boolean) -> Unit,
@@ -137,7 +138,7 @@ internal fun TeacherLatenessCard(
 					)
 				}
 
-				AskSwitch(checked = teachers.any { it.id in data.askTeachers }, onAsk = onAsk)
+				AskSwitch(checked = askAll || teachers.any { it.id in data.askTeachers }, askAll = askAll, onAsk = onAsk)
 
 				TextButton(onClick = { showAll = true }, modifier = Modifier.align(Alignment.End)) {
 					Text(stringResource(R.string.feature_timetable_mega_lateness_show_all))
@@ -234,7 +235,7 @@ private fun ManualEntry(initial: Int, onSave: (Int) -> Unit) {
 
 /** Schalter „Zu Stundenbeginn nachfragen“ – fragt vorher (Android 13+) nach der Erlaubnis für Benachrichtigungen */
 @Composable
-private fun AskSwitch(checked: Boolean, onAsk: (Boolean) -> Unit) {
+private fun AskSwitch(checked: Boolean, askAll: Boolean, onAsk: (Boolean) -> Unit) {
 	val context = LocalContext.current
 	val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
 		if (granted) onAsk(true)
@@ -249,13 +250,14 @@ private fun AskSwitch(checked: Boolean, onAsk: (Boolean) -> Unit) {
 		Column(Modifier.weight(1f)) {
 			Text(stringResource(R.string.feature_timetable_mega_lateness_ask), style = MaterialTheme.typography.bodyLarge)
 			Text(
-				stringResource(R.string.feature_timetable_mega_lateness_ask_desc),
+				// „Bei jeder Stunde nachfragen“ ist in den Einstellungen an – dann gilt der Schalter hier nicht
+				stringResource(if (askAll) R.string.feature_timetable_mega_lateness_ask_all_on else R.string.feature_timetable_mega_lateness_ask_desc),
 				style = MaterialTheme.typography.bodySmall,
 				color = MaterialTheme.colorScheme.onSurfaceVariant
 			)
 		}
 		Spacer(Modifier.width(8.dp))
-		Switch(checked = checked, onCheckedChange = { if (it) enable() else onAsk(false) })
+		Switch(checked = checked, enabled = !askAll, onCheckedChange = { if (it) enable() else onAsk(false) })
 	}
 }
 

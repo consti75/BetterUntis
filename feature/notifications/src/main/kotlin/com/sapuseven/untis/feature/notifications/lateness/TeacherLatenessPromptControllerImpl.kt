@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.notifications.lateness
 
+import com.sapuseven.untis.core.datastore.UserSettingsDataSource
 import com.sapuseven.untis.core.domain.changes.TimetableUpdateListener
 import com.sapuseven.untis.core.domain.lateness.TeacherLatenessPromptController
 import com.sapuseven.untis.core.domain.lateness.TeacherLatenessRepository
@@ -22,6 +23,7 @@ import javax.inject.Singleton
 class TeacherLatenessPromptControllerImpl @Inject constructor(
 	private val engine: TeacherLatenessPromptEngine,
 	private val repository: TeacherLatenessRepository,
+	private val userSettingsDataSource: UserSettingsDataSource,
 ) : TeacherLatenessPromptController, TimetableHandler, TimetableUpdateListener {
 	private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -29,14 +31,18 @@ class TeacherLatenessPromptControllerImpl @Inject constructor(
 		scope.launch { runCatching { engine.rescheduleAll() } }
 	}
 
-	override suspend fun isEnabled(user: User): Boolean =
-		repository.observe(user.id).first().askTeachers.isNotEmpty()
+	override suspend fun isEnabled(user: User): Boolean = isEnabled(user.id)
 
 	override suspend fun onNewTimetable(user: User, timetable: Timetable) {
 		engine.reschedule(user.id)
 	}
 
 	override suspend fun onTimetableChanged(userId: Long) {
-		if (repository.observe(userId).first().askTeachers.isNotEmpty()) engine.reschedule(userId)
+		if (isEnabled(userId)) engine.reschedule(userId)
 	}
+
+	/** Eingeschaltet: „Bei jeder Stunde nachfragen“ oder mindestens eine Lehrkraft ausgewählt */
+	private suspend fun isEnabled(userId: Long): Boolean =
+		userSettingsDataSource.getSettings(userId).first().teacherLatenessAskAll ||
+				repository.observe(userId).first().askTeachers.isNotEmpty()
 }

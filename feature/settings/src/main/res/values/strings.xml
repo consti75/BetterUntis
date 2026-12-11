@@ -740,4 +740,19 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_subject_custom_color">Pick any colour…</string>
     <string name="feature_settings_mega_subject_custom_color_title">Pick a colour</string>
     <string name="feature_settings_mega_subject_apply">Apply</string>
+    <string name="feature_settings_mega_lateness_category">Teacher lateness</string>
+    <string name="feature_settings_mega_lateness_ask_all">Ask at every lesson</string>
+    <string name="feature_settings_mega_lateness_ask_all_desc">At the start of every lesson, a silent notification asks “Is the teacher here yet?”. One tap on “Here now” saves the minutes.</string>
+    <string name="feature_settings_mega_lateness_teachers">Choose teachers</string>
+    <string name="feature_settings_mega_lateness_teachers_desc">You will only be asked at the start of lessons with these teachers.</string>
+    <string name="feature_settings_mega_lateness_teachers_all">Every lesson is asked about (see above)</string>
+    <string name="feature_settings_mega_lateness_teachers_none">No teacher chosen – no notifications</string>
+    <string name="feature_settings_mega_lateness_teachers_empty">No teachers found in your timetable. Open your timetable once while online and try again.</string>
+    <string name="feature_settings_mega_lateness_teacher_unknown">Teacher not in the current timetable</string>
+    <string name="feature_settings_mega_lateness_how">How it works</string>
+    <string name="feature_settings_mega_lateness_how_desc">Lessons that are cancelled, hidden subjects and the second half of a double lesson are skipped. Averages per teacher: More → Teacher lateness. Everything stays on your phone.</string>
+    <plurals name="feature_settings_mega_lateness_teachers_count">
+        <item quantity="one">%d teacher chosen</item>
+        <item quantity="other">%d teachers chosen</item>
+    </plurals>
 </resources>

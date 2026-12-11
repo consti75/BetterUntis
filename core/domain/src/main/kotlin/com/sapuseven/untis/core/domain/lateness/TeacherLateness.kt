@@ -79,7 +79,10 @@ interface TeacherLatenessRepository {
 	suspend fun importJson(userId: Long, json: String, replace: Boolean)
 }
 
-/** Plant die Benachrichtigungen zu Stundenbeginn neu (nach Änderungen an [TeacherLatenessData.askTeachers]) */
+/**
+ * Plant die Benachrichtigungen zu Stundenbeginn neu (nach Änderungen an [TeacherLatenessData.askTeachers]
+ * oder an der Einstellung „Bei jeder Stunde nachfragen“).
+ */
 interface TeacherLatenessPromptController {
 	fun refresh()
 }
@@ -160,13 +163,23 @@ object TeacherLatenessCalculator {
 	}
 
 	/**
-	 * Soll zu Beginn dieser Stunde nachgefragt werden? Nicht bei Ausfall, ausgeblendeten Fächern
-	 * und nicht in der zweiten Hälfte einer Doppelstunde (die Lehrkraft ist dann schon da).
+	 * Soll zu Beginn dieser Stunde nachgefragt werden? Nicht bei Ausfall, ausgeblendeten Fächern,
+	 * Stunden ohne Lehrkraft und nicht in der zweiten Hälfte einer Doppelstunde (die Lehrkraft ist dann schon da).
+	 *
+	 * [askAll] = bei jeder Stunde fragen, sonst nur bei den Lehrkräften in [askTeachers].
 	 */
-	fun shouldAsk(period: Period, previous: Period?, askTeachers: Set<Long>, hiddenSubjects: Collection<String>, zone: TimeZone): Boolean {
+	fun shouldAsk(
+		period: Period,
+		previous: Period?,
+		askTeachers: Set<Long>,
+		hiddenSubjects: Collection<String>,
+		zone: TimeZone,
+		askAll: Boolean = false,
+	): Boolean {
 		if (period.isCancelled() || period.isHiddenBy(hiddenSubjects)) return false
 		val teachers = activeTeachers(period).map { it.id }
-		if (teachers.none { it in askTeachers }) return false
+		if (teachers.isEmpty()) return false
+		if (!askAll && teachers.none { it in askTeachers }) return false
 		if (previous != null && !previous.isCancelled()) {
 			val gap = period.startDateTime.toInstant(zone) - previous.endDateTime.toInstant(zone)
 			val sameTeacher = activeTeachers(previous).any { it.id in teachers }
@@ -176,12 +189,19 @@ object TeacherLatenessCalculator {
 	}
 
 	/** Nächste Stunde ab [now], zu deren Beginn nachgefragt werden soll */
-	fun nextPrompt(periods: List<Period>, now: LocalDateTime, askTeachers: Set<Long>, hiddenSubjects: Collection<String>, zone: TimeZone): Period? {
-		if (askTeachers.isEmpty()) return null
+	fun nextPrompt(
+		periods: List<Period>,
+		now: LocalDateTime,
+		askTeachers: Set<Long>,
+		hiddenSubjects: Collection<String>,
+		zone: TimeZone,
+		askAll: Boolean = false,
+	): Period? {
+		if (!askAll && askTeachers.isEmpty()) return null
 		val sorted = periods.sortedBy { it.startDateTime }
 		return sorted.withIndex().firstOrNull { (index, period) ->
 			period.startDateTime > now &&
-					shouldAsk(period, previousOf(sorted, index), askTeachers, hiddenSubjects, zone)
+					shouldAsk(period, previousOf(sorted, index), askTeachers, hiddenSubjects, zone, askAll)
 		}?.value
 	}
 

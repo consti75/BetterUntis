@@ -117,7 +117,7 @@ fun InfoCenterMessages(
 								) {
 									MessagePreview(
 										subject = message.subject
-											?: "(no subject)", // TODO proper fallback
+											?: stringResource(R.string.feature_infocenter_mega_no_subject),
 										body = if (showSent && message is Message.Direct)
 											sentToText(message.directMessage) + (message.content?.let { "\n$it" } ?: "")
 										else message.content,

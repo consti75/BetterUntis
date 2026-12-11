@@ -428,4 +428,7 @@
     <string name="automute_zen_rule_name">School - %1$s</string>
 	<string name="preference_automute_preferences">Auto-mute preferences</string>
     <string name="infocenter_messages_details_error">Error loading message details</string>
+    <string name="mega_wear_homework_due_here">Due in this lesson</string>
+    <string name="mega_wear_homework_assigned_here">Assigned in this lesson</string>
+    <string name="mega_wear_homework">Homework</string>
 </resources>

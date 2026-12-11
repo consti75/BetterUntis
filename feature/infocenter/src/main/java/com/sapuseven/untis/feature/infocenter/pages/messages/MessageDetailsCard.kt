@@ -227,7 +227,7 @@ internal fun SharedTransitionScope.MessageDetailsCard(
 														showDeleteConfirmation = true
 												}
 											) {
-												Text(text = if (showDeleteConfirmation) "Confirm" else "Delete")
+												Text(text = stringResource(if (showDeleteConfirmation) R.string.feature_infocenter_mega_confirm else R.string.feature_infocenter_mega_delete))
 											}
 										}
 									}

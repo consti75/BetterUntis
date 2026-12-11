@@ -504,7 +504,7 @@ private fun GradeRow(grade: Grade, onDelete: () -> Unit) {
 		) {
 			Text(stringResource(grade.type.gradeLabel()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
 			Text(
-				grade.date.toJavaLocalDate().format(DateTimeFormatter.ofPattern("EEE, d. MMM yyyy")) + " · " +
+				grade.date.toJavaLocalDate().format(com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("EEEdMMMyyyy")) + " · " +
 					stringResource(if (grade.type.written) R.string.feature_infocenter_mega_grade_counts_written else R.string.feature_infocenter_mega_grade_counts_oral),
 				style = MaterialTheme.typography.bodySmall,
 				color = MaterialTheme.colorScheme.onSurfaceVariant

@@ -580,4 +580,9 @@
     <string name="feature_timetable_mega_note_reminder_before">10 Minuten vor der Stunde</string>
     <string name="feature_timetable_mega_note_icon">Notiz</string>
     <string name="feature_timetable_mega_stats_units">Alle Zahlen sind Schulstunden (45 Min.) – eine Doppelstunde zählt 2.</string>
+    <string name="feature_timetable_mega_refresh">Aktualisieren</string>
+    <string name="feature_timetable_mega_absence_absent">Abwesend</string>
+    <string name="feature_timetable_mega_absence_present">Anwesend</string>
+    <string name="feature_timetable_mega_absence_start">Beginn der Abwesenheit</string>
+    <string name="feature_timetable_mega_absence_end">Ende der Abwesenheit</string>
 </resources>

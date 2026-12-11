@@ -378,7 +378,7 @@ internal fun SectionCard(
 }
 
 private fun LocalDate.pretty(): String =
-	toJavaLocalDate().format(DateTimeFormatter.ofPattern("EEE, dd.MM."))
+	toJavaLocalDate().format(com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("EEEddMM"))
 
 @Composable
 private fun bodyStyle() = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface)

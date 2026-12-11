@@ -573,4 +573,11 @@
     <string name="feature_infocenter_mega_need_close">Schließen</string>
     <string name="feature_infocenter_mega_grade_add_title_for">Neue Note in %1$s</string>
     <string name="feature_infocenter_mega_grade_subject_graded_hint">Fächer, die schon Noten haben, fehlen hier – neue Noten dafür trägst du direkt im Fach ein.</string>
+    <string name="feature_infocenter_mega_no_subject">(kein Betreff)</string>
+    <string name="feature_infocenter_mega_confirm">Bestätigen</string>
+    <string name="feature_infocenter_mega_compose_error_not_allowed">Deine Schule erlaubt dir nicht, Nachrichten zu schreiben.</string>
+    <string name="feature_infocenter_mega_compose_error_not_supported">Dein WebUntis-Server bietet das Schreiben von Nachrichten nicht an.</string>
+    <string name="feature_infocenter_mega_compose_error_recipients">Empfänger konnten nicht geladen werden. Bitte Internetverbindung prüfen.</string>
+    <string name="feature_infocenter_mega_compose_error_send">Nachricht konnte nicht gesendet werden</string>
+    <string name="feature_infocenter_mega_compose_error_code">Fehler %1$d</string>
 </resources>

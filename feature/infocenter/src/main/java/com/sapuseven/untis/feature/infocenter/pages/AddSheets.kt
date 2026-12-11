@@ -492,7 +492,7 @@ private fun DateButton(date: LocalDate, onChange: (LocalDate) -> Unit) {
 	OutlinedButton(onClick = { picker = true }) {
 		Icon(Icons.Outlined.DateRange, contentDescription = null, modifier = Modifier.size(18.dp))
 		Spacer(Modifier.size(8.dp))
-		Text(date.toJavaLocalDate().format(DateTimeFormatter.ofPattern("EEEE, d. MMMM yyyy")))
+		Text(date.toJavaLocalDate().format(com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("EEEEdMMMMyyyy")))
 	}
 	if (picker) DatePickerDialog(
 		initialSelection = date.toJavaLocalDate(),

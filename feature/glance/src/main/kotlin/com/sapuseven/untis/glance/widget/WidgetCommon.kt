@@ -78,7 +78,7 @@ internal fun WidgetFrame(
 			) {
 				Image(
 					provider = ImageProvider(R.drawable.feature_glance_refresh),
-					contentDescription = context.getString(R.string.feature_glance_refresh),
+					contentDescription = com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_refresh),
 					colorFilter = ColorFilter.tint(GlanceTheme.colors.onSurfaceVariant),
 					modifier = GlanceModifier.size(20.dp)
 				)

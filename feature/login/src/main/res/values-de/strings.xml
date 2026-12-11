@@ -6,4 +6,6 @@
 	<string name="feature_login_method_password_desc">Unten deine WebUntis-Zugangsdaten eingeben</string>
 	<string name="feature_login_method_qr_desc">Am schnellsten – ohne Tippen</string>
 	<string name="feature_login_method_qr_hint">Den QR-Code findest du in WebUntis im Browser: Profil → Freigaben → Zugriff über Untis Mobile → Anzeigen.</string>
+    <string name="feature_login_mega_new_school_year">Ein neues Schuljahr hat begonnen.</string>
+    <string name="feature_login_mega_new_school_year_loading">Bitte warten, MEGA Untis lädt die neuen Stundenplandaten.\nDas kann einen Moment dauern.</string>
 </resources>

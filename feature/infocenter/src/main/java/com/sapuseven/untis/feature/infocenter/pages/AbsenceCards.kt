@@ -101,7 +101,7 @@ fun AbsenceList(state: Result<List<AbsenceEntry>>?) {
 				}
 				return
 			}
-			val month = DateTimeFormatter.ofPattern("LLLL yyyy")
+			val month = com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("LLLLyyyy")
 			LazyColumn(
 				contentPadding = PaddingValues(
 					start = 16.dp, end = 16.dp, top = 8.dp,
@@ -277,10 +277,10 @@ private fun AbsenceCard(entry: AbsenceEntry) {
 		val a = from.toJavaLocalDateTime()
 		val b = to.toJavaLocalDateTime()
 		return if (from.date == to.date) a.format(time) + " – " + b.format(time)
-		else a.format(DateTimeFormatter.ofPattern("d. MMM ")) + a.format(time) + " – " + b.format(DateTimeFormatter.ofPattern("d. MMM ")) + b.format(time)
+		else a.format(com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("dMMM")) + " " + a.format(time) + " – " + b.format(com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("dMMM")) + " " + b.format(time)
 	}
 	val start = item.startDateTime.toJavaLocalDateTime()
-	val day = start.format(DateTimeFormatter.ofPattern("EEEE, d. MMMM"))
+	val day = start.format(com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("EEEEdMMMM"))
 	// Zeiten laut Stundenplan (echter Unterricht), sonst wie eingetragen
 	val realRange = if (entry.lessonStart != null && entry.lessonEnd != null) range(entry.lessonStart!!, entry.lessonEnd!!) else null
 	val enteredRange = range(item.startDateTime, item.endDateTime)

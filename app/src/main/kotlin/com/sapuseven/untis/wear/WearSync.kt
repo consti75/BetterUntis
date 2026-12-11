@@ -140,6 +140,7 @@ class WearSync @Inject constructor(
 				val period = getTimetable(user, element, page, FromCache.IF_HAVE).firstOrNull()?.periods
 					?.firstOrNull { it.id == lessonId && it.startDateTime.date == day }
 					?: error("Stunde nicht gefunden")
+				val res = com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context)
 				val loaded = withTimeoutOrNull(25_000) { getLessonDetails(user, period) }
 					?: return@runCatching WearLessonDetails(date, lessonId, ok = false)
 				WearLessonDetails(
@@ -150,7 +151,13 @@ class WearSync @Inject constructor(
 					homeworks = loaded.homeworks.map {
 						WearHomework(
 							id = it.id,
-							subject = if (it.due == day) "Fällig in dieser Stunde" else if (it.assigned == day) "In dieser Stunde aufgegeben" else "Hausaufgabe",
+							subject = res.getString(
+								when (day) {
+									it.due -> com.sapuseven.untis.R.string.mega_wear_homework_due_here
+									it.assigned -> com.sapuseven.untis.R.string.mega_wear_homework_assigned_here
+									else -> com.sapuseven.untis.R.string.mega_wear_homework
+								}
+							),
 							text = listOfNotNull(it.text.trim(), it.remark?.trim()).joinToString("\n"),
 							due = it.due?.toString() ?: "",
 							completed = it.completed,

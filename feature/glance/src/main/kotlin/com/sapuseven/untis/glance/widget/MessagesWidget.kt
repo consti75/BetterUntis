@@ -51,17 +51,17 @@ class MessagesWidget : GlanceAppWidget() {
 		val context = LocalContext.current
 		val open = MegaWidgets.launchIntent(context)
 		WidgetFrame(
-			title = context.getString(R.string.feature_glance_messages_widget_name),
+			title = com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_messages_widget_name),
 			subtitle = data?.let {
-				context.getString(if (it.stale) R.string.feature_glance_offline else R.string.feature_glance_updated, formatTime(context, it.generatedAt))
+				com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(if (it.stale) R.string.feature_glance_offline else R.string.feature_glance_updated, formatTime(context, it.generatedAt))
 			},
 			icon = R.drawable.feature_glance_message,
 		) {
 			val messages = data?.messages
 			when {
-				userId == null -> WidgetMessage(context.getString(R.string.feature_glance_widget_no_profile))
-				messages == null -> WidgetMessage(context.getString(R.string.feature_glance_widget_loading))
-				messages.isEmpty() -> WidgetMessage(context.getString(R.string.feature_glance_no_messages))
+				userId == null -> WidgetMessage(com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_widget_no_profile))
+				messages == null -> WidgetMessage(com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_widget_loading))
+				messages.isEmpty() -> WidgetMessage(com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_no_messages))
 				else -> LazyColumn {
 					itemsIndexed(messages) { _, message ->
 						Column {

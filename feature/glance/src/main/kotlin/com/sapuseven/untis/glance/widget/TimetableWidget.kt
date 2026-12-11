@@ -83,14 +83,14 @@ class TimetableWidget : GlanceAppWidget() {
 			else -> listOf(dayLabel(context, day), payload.profileName).filter { it.isNotBlank() }.joinToString(" · ")
 		}
 		WidgetFrame(
-			title = context.getString(R.string.feature_glance_timetable_widget_name),
+			title = com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_timetable_widget_name),
 			subtitle = subtitle,
 			icon = R.drawable.feature_glance_schedule,
 		) {
 			when {
-				userId == null -> WidgetMessage(context.getString(R.string.feature_glance_widget_no_profile))
-				payload == null -> WidgetMessage(context.getString(R.string.feature_glance_widget_loading))
-				day == null -> WidgetMessage(context.getString(R.string.feature_glance_no_lessons))
+				userId == null -> WidgetMessage(com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_widget_no_profile))
+				payload == null -> WidgetMessage(com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_widget_loading))
+				day == null -> WidgetMessage(com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_no_lessons))
 				else -> DayContent(data, day, payload.style.homeworkColor ?: 0xFFFFC107.toInt())
 			}
 		}
@@ -104,7 +104,7 @@ class TimetableWidget : GlanceAppWidget() {
 			day.holiday?.let { holiday ->
 				item {
 					Text(
-						if (day.lessons.isEmpty()) holiday else "$holiday · ${context.getString(R.string.feature_glance_free_day)}",
+						if (day.lessons.isEmpty()) holiday else "$holiday · ${com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_free_day)}",
 						style = TextStyle(color = GlanceTheme.colors.primary, fontSize = 14.sp, fontWeight = FontWeight.Bold),
 						modifier = GlanceModifier.padding(vertical = 4.dp)
 					)
@@ -119,7 +119,7 @@ class TimetableWidget : GlanceAppWidget() {
 			if (data.stale) {
 				item {
 					Text(
-						context.getString(R.string.feature_glance_offline, formatDateTime(data.generatedAt)),
+						com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_offline, formatDateTime(data.generatedAt)),
 						style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 11.sp),
 						modifier = GlanceModifier.padding(top = 2.dp)
 					)
@@ -153,7 +153,7 @@ class TimetableWidget : GlanceAppWidget() {
 			Column(modifier = GlanceModifier.width(52.dp)) {
 				if (item.isCurrent) {
 					Text(
-						context.getString(R.string.feature_glance_now),
+						com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_now),
 						style = TextStyle(color = GlanceTheme.colors.primary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
 					)
 				}
@@ -198,7 +198,7 @@ class TimetableWidget : GlanceAppWidget() {
 				if (lesson.hasHomework) {
 					Image(
 						provider = ImageProvider(R.drawable.feature_glance_homework),
-						contentDescription = context.getString(R.string.feature_glance_homework),
+						contentDescription = com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_homework),
 						colorFilter = ColorFilter.tint(ColorProvider(day = WidgetColors.color(homeworkColor), night = WidgetColors.color(homeworkColor))),
 						modifier = GlanceModifier.size(18.dp)
 					)
@@ -210,8 +210,8 @@ class TimetableWidget : GlanceAppWidget() {
 	private fun dayLabel(context: Context, day: WidgetDay): String {
 		val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date
 		return when (day.date) {
-			today -> context.getString(R.string.feature_glance_today)
-			today.plus(1, DateTimeUnit.DAY) -> context.getString(R.string.feature_glance_tomorrow)
+			today -> com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_today)
+			today.plus(1, DateTimeUnit.DAY) -> com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(R.string.feature_glance_tomorrow)
 			else -> day.date.toJavaLocalDate().format(DateTimeFormatter.ofPattern("EEEE, ").withLocale(java.util.Locale.getDefault())) +
 				day.date.toJavaLocalDate().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))
 		}

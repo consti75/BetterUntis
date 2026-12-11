@@ -122,7 +122,8 @@ private class EventDataModifier(
 private fun Modifier.eventData(event: WeekViewEvent<*>) = this.then(EventDataModifier(event))
 
 private val dayNameFormat = DateTimeFormatter.ofPattern("EEE")
-private val dayDateFormat = DateTimeFormatter.ofPattern("d. MMM")
+/** MEGA Untis: „3. Nov.“ / „Nov 3“ / „3 nov.“ je nach Sprache */
+private val dayDateFormat get() = com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("dMMM")
 private val timeFormat12h = DateTimeFormatter.ofPattern("h:mm a")
 private val timeFormat24h = DateTimeFormatter.ofPattern("H:mm")
 

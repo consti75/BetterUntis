@@ -24,13 +24,13 @@ internal fun ProfileUpdateScreen() {
 			modifier = Modifier.fillMaxSize()
 		) {
 			Text(
-				text = "A new school year has begun.",
+				text = androidx.compose.ui.res.stringResource(com.sapuseven.untis.feature.login.R.string.feature_login_mega_new_school_year),
 				style = MaterialTheme.typography.titleLarge,
 				textAlign = TextAlign.Center,
 				modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
 			)
 			Text(
-				text = "Please wait, BetterUntis is loading the new timetable data.\nThis may take a moment.",
+				text = androidx.compose.ui.res.stringResource(com.sapuseven.untis.feature.login.R.string.feature_login_mega_new_school_year_loading),
 				style = MaterialTheme.typography.bodyMedium,
 				textAlign = TextAlign.Center,
 				modifier = Modifier.padding(horizontal = 8.dp, vertical = 16.dp)

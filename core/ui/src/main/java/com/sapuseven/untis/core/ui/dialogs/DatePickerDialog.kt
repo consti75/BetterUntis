@@ -58,7 +58,7 @@ fun DatePickerDialog(
 					)
 
 					Text(
-						text = selectedDay.value.format(DateTimeFormatter.ofPattern("EE, MMM d")),
+						text = selectedDay.value.format(com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("EEMMMd")),
 						style = MaterialTheme.typography.headlineMedium,
 						color = MaterialTheme.colorScheme.onSurface,
 						modifier = Modifier.padding(top = 16.dp),

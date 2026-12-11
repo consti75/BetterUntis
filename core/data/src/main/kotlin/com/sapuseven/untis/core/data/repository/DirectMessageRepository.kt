@@ -100,7 +100,7 @@ class UntisDirectMessageRepository @Inject constructor(
 				}
 			}
 		} catch (e: UntisRestException) {
-			throw Exception(sendErrorText(e), e)
+			throw com.sapuseven.untis.core.domain.repository.MessageSendException(e.status, serverMessage(e), e)
 		}
 	}
 
@@ -233,19 +233,14 @@ class UntisDirectMessageRepository @Inject constructor(
 				putJsonArray("recipientGroups") {}
 			}.toString()
 
-		/** Fehlermeldung des Servers verständlich machen */
-		fun sendErrorText(e: UntisRestException): String {
+		/** Begründung des Servers aus der Fehlerantwort (z. B. „Betreff fehlt“), sonst null */
+		fun serverMessage(e: UntisRestException): String? {
 			val body = e.message.orEmpty().substringAfter(": ", "")
-			val server = runCatching {
+			return runCatching {
 				val obj = json.parseToJsonElement(body) as? JsonObject
 				obj?.string("errorMessage")
 					?: (obj?.get("validationErrors") as? JsonArray)?.mapNotNull { (it as? JsonObject)?.string("errorMessage") }?.joinToString(" ")
 			}.getOrNull()?.takeIf { it.isNotBlank() }
-			return when (e.status) {
-				401, 403 -> "Deine Schule erlaubt dir nicht, Nachrichten zu schreiben."
-				404, 405 -> "Dein WebUntis-Server bietet das Senden von Nachrichten nicht an."
-				else -> "Nachricht konnte nicht gesendet werden" + (e.status?.let { " (Fehler $it)" } ?: "") + (server?.let { ": $it" } ?: ".")
-			}
 		}
 
 		private fun JsonObject.string(key: String) = (this[key] as? JsonPrimitive)?.contentOrNull

@@ -408,4 +408,7 @@
     <string name="preferences_general_summary">Automatische Stummschaltung, Fehlermeldungen</string>
     <string name="errormessagedictionary_second_factor_requried">2FA-Token erforderlich.</string>
     <string name="infocenter_messages_details_error">Fehler beim Laden der Nachrichtendetails</string>
+    <string name="mega_wear_homework_due_here">Fällig in dieser Stunde</string>
+    <string name="mega_wear_homework_assigned_here">In dieser Stunde aufgegeben</string>
+    <string name="mega_wear_homework">Hausaufgabe</string>
 </resources>

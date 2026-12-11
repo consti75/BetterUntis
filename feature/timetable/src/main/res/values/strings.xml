@@ -601,4 +601,9 @@
     <string name="feature_timetable_mega_note_reminder_before">10 minutes before the lesson</string>
     <string name="feature_timetable_mega_note_icon">Note</string>
     <string name="feature_timetable_mega_stats_units">All numbers are school lessons (45 min.) – a double lesson counts as 2.</string>
+    <string name="feature_timetable_mega_refresh">Refresh</string>
+    <string name="feature_timetable_mega_absence_absent">Absent</string>
+    <string name="feature_timetable_mega_absence_present">Present</string>
+    <string name="feature_timetable_mega_absence_start">Absence start time</string>
+    <string name="feature_timetable_mega_absence_end">Absence end time</string>
 </resources>

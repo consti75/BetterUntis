@@ -53,7 +53,7 @@ class DirectMessageSendTest {
 	@Test
 	fun explainsErrors() {
 		val e = UntisRestException("HTTP 400 bei https://x.webuntis.com/WebUntis/api/rest/view/v2/messages: {\"errorMessage\":\"Betreff fehlt\"}", 400)
-		assertTrue(companion.sendErrorText(e), companion.sendErrorText(e).endsWith("Betreff fehlt"))
-		assertTrue(companion.sendErrorText(UntisRestException("x", 403)).contains("erlaubt"))
+		assertEquals("Betreff fehlt", companion.serverMessage(e))
+		assertEquals(null, companion.serverMessage(UntisRestException("x", 403)))
 	}
 }

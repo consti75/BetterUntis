@@ -153,12 +153,12 @@ internal fun AbsenceCheck(
 						else if (existingAbsence != null)
 							Icon(
 								painterResource(id = R.drawable.all_cross),
-								contentDescription = "Absent"
+								contentDescription = androidx.compose.ui.res.stringResource(com.sapuseven.untis.feature.timetable.R.string.feature_timetable_mega_absence_absent)
 							)
 						else
 							Icon(
 								painterResource(id = R.drawable.all_check),
-								contentDescription = "Present"
+								contentDescription = androidx.compose.ui.res.stringResource(com.sapuseven.untis.feature.timetable.R.string.feature_timetable_mega_absence_present)
 							)
 					},
 					modifier = Modifier.combinedClickable(
@@ -215,7 +215,7 @@ internal fun AbsenceCheck(
 					showStartTimePicker = true
 				},
 				headlineContent = {
-					Text(text = "Absence start time") // TODO Extract string resource
+					Text(text = androidx.compose.ui.res.stringResource(com.sapuseven.untis.feature.timetable.R.string.feature_timetable_mega_absence_start))
 				},
 				trailingContent = {
 					Text(
@@ -230,7 +230,7 @@ internal fun AbsenceCheck(
 					showEndTimePicker = true
 				},
 				headlineContent = {
-					Text(text = "Absence end time") // TODO Extract string resource
+					Text(text = androidx.compose.ui.res.stringResource(com.sapuseven.untis.feature.timetable.R.string.feature_timetable_mega_absence_end))
 				},
 				trailingContent = {
 					Text(

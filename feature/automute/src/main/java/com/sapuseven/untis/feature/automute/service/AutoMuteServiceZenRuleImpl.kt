@@ -102,14 +102,14 @@ class AutoMuteServiceZenRuleImpl @Inject constructor(
 	override fun autoMuteStateOn() {
 		notificationManager.setAutomaticZenRuleState(
 			ruleId,
-			Condition(conditionUri, "Active", Condition.STATE_TRUE)
+			Condition(conditionUri, com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(com.sapuseven.untis.feature.automute.R.string.feature_automute_mega_active), Condition.STATE_TRUE)
 		)
 	}
 
 	override fun autoMuteStateOff() {
 		notificationManager.setAutomaticZenRuleState(
 			ruleId,
-			Condition(conditionUri, "Inactive", Condition.STATE_FALSE)
+			Condition(conditionUri, com.sapuseven.untis.core.ui.utils.AppLanguage.localized(context).getString(com.sapuseven.untis.feature.automute.R.string.feature_automute_mega_inactive), Condition.STATE_FALSE)
 		)
 	}
 

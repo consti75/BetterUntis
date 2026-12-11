@@ -129,11 +129,10 @@ fun WeekViewPullRefreshIndicator(
 				)
 				.requiredHeight(IntrinsicSize.Max)
 		) {
-			// TODO: Localize
 			if (!refreshing || collapsing) {
 				Icon(
 					imageVector = Icons.Outlined.Refresh,
-					contentDescription = "Refresh",
+					contentDescription = androidx.compose.ui.res.stringResource(com.sapuseven.untis.feature.timetable.R.string.feature_timetable_mega_refresh),
 					tint = contentColor,
 					modifier = Modifier.rotate(iconRotation)
 				)
@@ -144,7 +143,7 @@ fun WeekViewPullRefreshIndicator(
 			}
 
 			Text(
-				text = "Refresh",
+				text = androidx.compose.ui.res.stringResource(com.sapuseven.untis.feature.timetable.R.string.feature_timetable_mega_refresh),
 				color = contentColor,
 				fontWeight = FontWeight.Bold,
 				modifier = Modifier.padding(start = 8.dp)

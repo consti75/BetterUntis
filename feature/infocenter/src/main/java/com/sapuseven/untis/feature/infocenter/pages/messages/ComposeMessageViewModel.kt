@@ -6,6 +6,9 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sapuseven.untis.core.domain.repository.DirectMessageRepository
+import com.sapuseven.untis.core.domain.repository.MessageSendException
+import com.sapuseven.untis.core.ui.utils.AppLanguage
+import com.sapuseven.untis.feature.infocenter.R
 import com.sapuseven.untis.core.domain.repository.UserRepository
 import com.sapuseven.untis.core.model.messages.MessageRecipient
 import com.sapuseven.untis.core.model.messages.MessageRecipientGroup
@@ -18,6 +21,7 @@ import javax.inject.Inject
 /** Neue Nachricht an Lehrkräfte schreiben (MEGA Untis) */
 @HiltViewModel
 class ComposeMessageViewModel @Inject constructor(
+	@dagger.hilt.android.qualifiers.ApplicationContext private val context: android.content.Context,
 	private val userRepository: UserRepository,
 	private val repository: DirectMessageRepository,
 ) : ViewModel() {
@@ -90,7 +94,7 @@ class ComposeMessageViewModel @Inject constructor(
 				repository.sendMessage(user, subject, content, selected.map { it.id })
 				SendState.Sent
 			} catch (e: Exception) {
-				SendState.Error(e.message ?: "Nachricht konnte nicht gesendet werden.")
+				SendState.Error(sendErrorText(e))
 			}
 		}
 	}
@@ -99,12 +103,30 @@ class ComposeMessageViewModel @Inject constructor(
 		if (sendState is SendState.Error) sendState = SendState.Idle
 	}
 
+	/** Texte in der Sprache der App */
+	private val res get() = AppLanguage.localized(context)
+
 	private fun friendly(e: Exception): String {
 		val text = e.message.orEmpty()
-		return when {
-			"HTTP 401" in text || "HTTP 403" in text -> "Deine Schule erlaubt dir nicht, Nachrichten zu schreiben."
-			"HTTP 404" in text -> "Dein WebUntis-Server bietet das Schreiben von Nachrichten nicht an."
-			else -> "Empfänger konnten nicht geladen werden. Bitte Internetverbindung prüfen."
+		return res.getString(
+			when {
+				"HTTP 401" in text || "HTTP 403" in text -> R.string.feature_infocenter_mega_compose_error_not_allowed
+				"HTTP 404" in text -> R.string.feature_infocenter_mega_compose_error_not_supported
+				else -> R.string.feature_infocenter_mega_compose_error_recipients
+			}
+		)
+	}
+
+	private fun sendErrorText(e: Exception): String {
+		val send = e as? MessageSendException
+		return when (send?.status) {
+			401, 403 -> res.getString(R.string.feature_infocenter_mega_compose_error_not_allowed)
+			404, 405 -> res.getString(R.string.feature_infocenter_mega_compose_error_not_supported)
+			else -> {
+				val code = send?.status?.let { " (" + res.getString(R.string.feature_infocenter_mega_compose_error_code, it) + ")" }.orEmpty()
+				res.getString(R.string.feature_infocenter_mega_compose_error_send) + code +
+					(send?.serverMessage?.let { ": $it" } ?: ".")
+			}
 		}
 	}
 }

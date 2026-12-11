@@ -9,4 +9,6 @@
 	<string name="feature_automute_minimum_break_length_summary">Don\'t unmute the device during breaks shorter than the specified length (in minutes)</string>
 	<string name="feature_automute_mute_priority">Don\'t allow priority events to ignore aute-mute</string>
 	<string name="feature_automute_allow_priority">Allow priority events to ignore aute-mute</string>
+    <string name="feature_automute_mega_active">Active</string>
+    <string name="feature_automute_mega_inactive">Inactive</string>
 </resources>

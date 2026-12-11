@@ -9,4 +9,6 @@
 	<string name="feature_automute_minimum_break_length_summary">In Pausen, die kürzer sind (in Minuten), bleibt das Handy stumm</string>
 	<string name="feature_automute_mute_priority">Prioritäts-Benachrichtigungen nicht durchlassen</string>
 	<string name="feature_automute_allow_priority">Prioritäts-Benachrichtigungen durchlassen</string>
+    <string name="feature_automute_mega_active">Aktiv</string>
+    <string name="feature_automute_mega_inactive">Inaktiv</string>
 </resources>

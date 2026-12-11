@@ -219,7 +219,7 @@ private fun <T> EventList(
 @Composable
 private fun DueHeader(due: LocalDate, today: LocalDate, modifier: Modifier = Modifier) {
 	val days = today.daysUntil(due)
-	val date = due.toJavaLocalDate().format(DateTimeFormatter.ofPattern("EEEE, d. MMMM"))
+	val date = due.toJavaLocalDate().format(com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("EEEEdMMMM"))
 	Text(
 		text = when (days) {
 			0 -> stringResource(R.string.feature_infocenter_mega_due_today)
@@ -333,7 +333,7 @@ private fun ExamCard(item: Exam, colors: TimetableColors, today: LocalDate, show
 				if (subjectName != null && subjectName != title)
 					Text(subjectName, style = MaterialTheme.typography.bodyMedium)
 				Text(
-					start.format(DateTimeFormatter.ofPattern("EEE, d. MMM yyyy")) + " · " + start.format(time) + " – " + end.format(time),
+					start.format(com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("EEEdMMMyyyy")) + " · " + start.format(time) + " – " + end.format(time),
 					style = MaterialTheme.typography.bodySmall,
 					color = MaterialTheme.colorScheme.onSurfaceVariant,
 					modifier = Modifier.padding(top = 2.dp)
@@ -372,7 +372,7 @@ private fun OwnExamCard(item: OwnExam, colors: TimetableColors, today: LocalDate
 				Text(stringResource(item.type.examLabel()), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
 				Text(item.subjectLong.ifBlank { item.subject }, style = MaterialTheme.typography.bodyMedium)
 				Text(
-					item.date.toJavaLocalDate().format(DateTimeFormatter.ofPattern("EEE, d. MMM yyyy")),
+					item.date.toJavaLocalDate().format(com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("EEEdMMMyyyy")),
 					style = MaterialTheme.typography.bodySmall,
 					color = MaterialTheme.colorScheme.onSurfaceVariant,
 					modifier = Modifier.padding(top = 2.dp)

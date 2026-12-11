@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.rememberCoroutineScope
@@ -123,6 +124,38 @@ fun SettingsCategoryAbout(navController: NavController, viewModel: com.sapuseven
 				entries = remember { com.sapuseven.untis.core.ui.changelog.Changelog.between(null, versionName) },
 				afterUpdate = false,
 				onDismiss = { showChangelog = false }
+			)
+		}
+
+		// MEGA Untis: Einführung vom ersten Start noch einmal ansehen
+		var showOnboarding by remember { mutableStateOf(false) }
+		Preference(
+			title = { Text(stringResource(R.string.feature_settings_preference_info_onboarding)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_info_onboarding),
+			summary = { Text(stringResource(R.string.feature_settings_preference_info_onboarding_desc)) },
+			onClick = { showOnboarding = true },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.feature_settings_info),
+					contentDescription = null
+				)
+			}
+		)
+		if (showOnboarding) {
+			val onboardingScope = androidx.compose.runtime.rememberCoroutineScope()
+			val settings by viewModel.userSettingsDataSource.getSettings().collectAsState(initial = null)
+			com.sapuseven.untis.core.ui.onboarding.OnboardingDialog(
+				onDismiss = { showOnboarding = false },
+				onEnableNews = {
+					onboardingScope.launch {
+						viewModel.updateNewContent {
+							newContentMessages = true
+							newContentHomework = true
+							newContentExams = true
+						}
+					}
+				},
+				newsEnabled = settings?.let { it.newContentMessages && it.newContentHomework && it.newContentExams } ?: false,
 			)
 		}
 

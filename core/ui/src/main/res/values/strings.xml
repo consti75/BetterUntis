@@ -544,4 +544,52 @@
     <string name="core_ui_whats_new_version">Version %1$s</string>
     <string name="core_ui_update_more_versions">Changes in all versions since yours:</string>
     <string name="core_ui_update_after_hint">After the update the app shows all new features once more.</string>
+    <string name="core_ui_onboarding_skip">Skip</string>
+    <string name="core_ui_onboarding_back">Back</string>
+    <string name="core_ui_onboarding_next">Next</string>
+    <string name="core_ui_onboarding_start">Let\'s go!</string>
+    <string name="core_ui_onboarding_welcome_title">Welcome to MEGA Untis</string>
+    <string name="core_ui_onboarding_welcome_text">Your timetable – nicer and smarter. Here is a quick tour of the most important things. It only takes a minute.</string>
+    <string name="core_ui_onboarding_timetable_title">Your timetable</string>
+    <string name="core_ui_onboarding_timetable_text">Everything for your week at a glance.</string>
+    <string name="core_ui_onboarding_now_title">Now &amp; next</string>
+    <string name="core_ui_onboarding_now_text">At the top you see which lesson is running right now and what comes next – with a small “12 min left” or “in 5 min”, so you always know how long it takes.</string>
+    <string name="core_ui_onboarding_notes_title">Your own notes</string>
+    <string name="core_ui_onboarding_notes_text">Tap a lesson → “My note”. Write e.g. “Bring sports kit” and get reminded the evening before, in the morning or shortly before the lesson. A small yellow mark shows lessons with a note.</string>
+    <string name="core_ui_onboarding_more_title">Much more</string>
+    <string name="core_ui_onboarding_more_text">You will find even more under “More” and in the Info Center.</string>
+    <string name="core_ui_onboarding_notify_title">Always up to date</string>
+    <string name="core_ui_onboarding_notify_text">The app can notify you – you decide what about. Everything can be changed in Settings → Notifications.</string>
+    <string name="core_ui_onboarding_news_enable">🔔 Notify me about new messages, homework and exams</string>
+    <string name="core_ui_onboarding_news_enabled">✓ Switched on</string>
+    <string name="core_ui_onboarding_settings_title">Make it your app</string>
+    <string name="core_ui_onboarding_settings_text">In the settings you can adjust almost everything.</string>
+    <string-array name="core_ui_onboarding_timetable_points">
+        <item>Swipe left or right for other weeks</item>
+        <item>Tap a lesson for all details: teacher, room, homework, lesson topic</item>
+        <item>Cancelled lessons, substitutions and room changes are marked in colour</item>
+        <item>Pull down to refresh</item>
+        <item>The little house shows lessons with homework due</item>
+    </string-array>
+    <string-array name="core_ui_onboarding_more_points">
+        <item>Statistics: which teacher was absent how often (last month, half-year or school year)</item>
+        <item>Teacher lateness: note how late a teacher arrives and see the average</item>
+        <item>Timetables of other classes, teachers and rooms, plus free rooms</item>
+        <item>Info Center: messages, homework (tick off!), exams and absences</item>
+        <item>Grades with the calculator “What do I need?” – shows which grade you need for your goal</item>
+    </string-array>
+    <string-array name="core_ui_onboarding_notify_points">
+        <item>Timetable changes in real time (cancellation, substitution, room change)</item>
+        <item>New messages, homework and exams</item>
+        <item>Reminders for homework, exams and your notes</item>
+        <item>Alarm before the first lesson – adjusts itself when the first lesson is cancelled</item>
+    </string-array>
+    <string-array name="core_ui_onboarding_settings_points">
+        <item>Colours, colour packs and the glass look</item>
+        <item>Choose your own app icon</item>
+        <item>Hide subjects you don\'t take</item>
+        <item>Home screen widgets and the Wear OS watch</item>
+        <item>The search at the top finds every setting</item>
+        <item>You can open this tour again any time: Settings → About</item>
+    </string-array>
 </resources>

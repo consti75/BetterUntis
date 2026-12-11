@@ -114,4 +114,52 @@
     <string name="core_ui_whats_new_version">Version %1$s</string>
     <string name="core_ui_update_more_versions">Änderungen aller Versionen seit deiner:</string>
     <string name="core_ui_update_after_hint">Nach dem Update zeigt die App alle Neuerungen noch einmal im Überblick.</string>
+    <string name="core_ui_onboarding_skip">Überspringen</string>
+    <string name="core_ui_onboarding_back">Zurück</string>
+    <string name="core_ui_onboarding_next">Weiter</string>
+    <string name="core_ui_onboarding_start">Los geht\'s!</string>
+    <string name="core_ui_onboarding_welcome_title">Willkommen bei MEGA Untis</string>
+    <string name="core_ui_onboarding_welcome_text">Dein Stundenplan – schöner und schlauer. Hier eine kurze Tour durch das Wichtigste. Dauert nur eine Minute.</string>
+    <string name="core_ui_onboarding_timetable_title">Dein Stundenplan</string>
+    <string name="core_ui_onboarding_timetable_text">Alles für deine Woche auf einen Blick.</string>
+    <string name="core_ui_onboarding_now_title">Jetzt &amp; Nächste</string>
+    <string name="core_ui_onboarding_now_text">Oben siehst du, welche Stunde gerade läuft und was als Nächstes kommt – mit einem kleinen „noch 12 Min“ oder „in 5 Min“. So weißt du immer, wie lange es noch dauert.</string>
+    <string name="core_ui_onboarding_notes_title">Eigene Notizen</string>
+    <string name="core_ui_onboarding_notes_text">Tippe auf eine Stunde → „Meine Notiz“. Schreib z. B. „Sportzeug mitnehmen“ und lass dich am Vorabend, morgens oder kurz vor der Stunde erinnern. Ein kleines gelbes Zeichen zeigt Stunden mit Notiz.</string>
+    <string name="core_ui_onboarding_more_title">Noch viel mehr</string>
+    <string name="core_ui_onboarding_more_text">Unter „Mehr“ und im Info-Center findest du noch viel mehr.</string>
+    <string name="core_ui_onboarding_notify_title">Immer Bescheid wissen</string>
+    <string name="core_ui_onboarding_notify_text">Die App kann dir Bescheid geben – du entscheidest, worüber. Alles einstellbar unter Einstellungen → Benachrichtigungen.</string>
+    <string name="core_ui_onboarding_news_enable">🔔 Bei neuen Nachrichten, Hausaufgaben und Prüfungen melden</string>
+    <string name="core_ui_onboarding_news_enabled">✓ Eingeschaltet</string>
+    <string name="core_ui_onboarding_settings_title">Mach sie zu deiner App</string>
+    <string name="core_ui_onboarding_settings_text">In den Einstellungen kannst du fast alles anpassen.</string>
+    <string-array name="core_ui_onboarding_timetable_points">
+        <item>Wische nach links oder rechts für andere Wochen</item>
+        <item>Tippe auf eine Stunde für alle Details: Lehrkraft, Raum, Hausaufgaben, Lehrstoff</item>
+        <item>Ausfall, Vertretung und Raumänderung sind farbig markiert</item>
+        <item>Zum Aktualisieren nach unten ziehen</item>
+        <item>Das kleine Haus zeigt Stunden, für die Hausaufgaben fällig sind</item>
+    </string-array>
+    <string-array name="core_ui_onboarding_more_points">
+        <item>Statistik: welche Lehrkraft wie oft nicht da war (letzter Monat, Halbjahr oder Schuljahr)</item>
+        <item>Lehrer-Verspätung: eintragen, wie spät die Lehrkraft kommt, und den Schnitt sehen</item>
+        <item>Stundenpläne anderer Klassen, Lehrkräfte und Räume, dazu freie Räume</item>
+        <item>Info-Center: Nachrichten, Hausaufgaben (abhaken!), Prüfungen und Fehlzeiten</item>
+        <item>Noten mit Notenrechner „Was brauche ich?“ – zeigt, welche Note du für dein Ziel brauchst</item>
+    </string-array>
+    <string-array name="core_ui_onboarding_notify_points">
+        <item>Stundenplan-Änderungen in Echtzeit (Ausfall, Vertretung, Raumänderung)</item>
+        <item>Neue Nachrichten, Hausaufgaben und Prüfungen</item>
+        <item>Erinnerungen an Hausaufgaben, Prüfungen und deine Notizen</item>
+        <item>Wecker vor der ersten Stunde – passt sich an, wenn die erste Stunde ausfällt</item>
+    </string-array>
+    <string-array name="core_ui_onboarding_settings_points">
+        <item>Farben, Farbpakete und die Glas-Optik</item>
+        <item>Eigenes App-Symbol auswählen</item>
+        <item>Fächer ausblenden, die du nicht hast</item>
+        <item>Widgets für den Startbildschirm und die Wear-OS-Uhr</item>
+        <item>Die Suche oben findet jede Einstellung</item>
+        <item>Diese Tour findest du jederzeit wieder: Einstellungen → Info</item>
+    </string-array>
 </resources>

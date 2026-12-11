@@ -843,4 +843,6 @@ Replace: the data of these profiles is replaced by the backup.</string>
         <item>Every 2 hours</item>
         <item>Every 4 hours</item>
     </string-array>
+    <string name="feature_settings_preference_info_onboarding">Introduction</string>
+    <string name="feature_settings_preference_info_onboarding_desc">Show the short tour of the app again</string>
 </resources>

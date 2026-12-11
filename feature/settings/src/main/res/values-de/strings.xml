@@ -826,4 +826,6 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
         <item>Alle 2 Stunden</item>
         <item>Alle 4 Stunden</item>
     </string-array>
+    <string name="feature_settings_preference_info_onboarding">Einführung</string>
+    <string name="feature_settings_preference_info_onboarding_desc">Die kurze Tour durch die App noch einmal ansehen</string>
 </resources>

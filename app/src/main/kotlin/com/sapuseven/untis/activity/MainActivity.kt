@@ -47,6 +47,9 @@ class MainActivity : ComponentActivity() {
 	lateinit var newContentController: com.sapuseven.untis.core.domain.newcontent.NewContentController
 
 	@javax.inject.Inject
+	lateinit var userSettingsDataSource: com.sapuseven.untis.core.datastore.UserSettingsDataSource
+
+	@javax.inject.Inject
 	lateinit var globalSettings: com.sapuseven.untis.core.datastore.GlobalSettingsDataSource
 
 	private val viewModel: MainActivityViewModel by viewModels()
@@ -159,11 +162,51 @@ class MainActivity : ComponentActivity() {
 						ErrorReportDialog(afterCrash = true, onDismiss = { pendingCrash = false })
 					}
 
+					// MEGA Untis: Einführung beim ersten Start (nach der Anmeldung)
+					val successState = uiState as? MainActivityUiState.Success
+					var onboarding by remember { mutableStateOf(com.sapuseven.untis.core.ui.onboarding.Onboarding.pending(this@MainActivity)) }
+					val enableNews = {
+						lifecycleScope.launch {
+							userSettingsDataSource.updateSettings {
+								newContentMessages = true
+								newContentHomework = true
+								newContentExams = true
+							}
+							newContentController.refresh()
+						}
+						Unit
+					}
+					val notificationPermission = androidx.activity.compose.rememberLauncherForActivityResult(
+						androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+					) { granted -> if (granted) enableNews() }
+					if (onboarding && successState != null) {
+						androidx.compose.runtime.CompositionLocalProvider(
+							com.sapuseven.untis.core.ui.mega.LocalMegaDesign provides com.sapuseven.untis.core.ui.mega.megaDesignOf(successState.userSettings)
+						) {
+							com.sapuseven.untis.core.ui.onboarding.OnboardingDialog(
+								onDismiss = {
+									com.sapuseven.untis.core.ui.onboarding.Onboarding.markDone(this@MainActivity)
+									onboarding = false
+								},
+								onEnableNews = {
+									if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU &&
+										androidx.core.content.ContextCompat.checkSelfPermission(
+											this@MainActivity, android.Manifest.permission.POST_NOTIFICATIONS
+										) != android.content.pm.PackageManager.PERMISSION_GRANTED
+									) notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+									else enableNews()
+								},
+								newsEnabled = successState.userSettings.let { it.newContentMessages && it.newContentHomework && it.newContentExams },
+							)
+						}
+					}
+					val onboardingVisible = onboarding && successState != null
+
 					// MEGA Untis: nach einem Update einmal „Was ist neu?“ mit allen Versionen seit der zuletzt gesehenen
 					var whatsNew by remember {
 						mutableStateOf(com.sapuseven.untis.core.ui.changelog.Changelog.pendingAfterUpdate(this@MainActivity))
 					}
-					if (whatsNew.isNotEmpty() && (!pendingCrash || !reportingEnabled)) {
+					if (whatsNew.isNotEmpty() && (!pendingCrash || !reportingEnabled) && !onboardingVisible) {
 						com.sapuseven.untis.core.ui.changelog.WhatsNewDialog(
 							entries = whatsNew,
 							afterUpdate = true,
@@ -180,7 +223,7 @@ class MainActivity : ComponentActivity() {
 						update = checkForUpdateOnStart()
 					}
 					update?.let { info ->
-						if ((!pendingCrash || !reportingEnabled) && whatsNew.isEmpty()) {
+						if ((!pendingCrash || !reportingEnabled) && whatsNew.isEmpty() && !onboardingVisible) {
 							com.sapuseven.untis.core.ui.update.AppUpdateDialog(
 								info = info,
 								onDismiss = { update = null },

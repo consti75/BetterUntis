@@ -47,6 +47,7 @@ import javax.inject.Singleton
  * profiles/<id>/settings.pb     Einstellungen (Protobuf, Bildpfade relativ: images/<name>)
  * profiles/<id>/grades.json     Noten und eigene Prüfungen
  * profiles/<id>/homework_done.json  selbst abgehakte Hausaufgaben
+ * profiles/<id>/teacher_lateness.json  erfasste Verspätungen der Lehrkräfte (falls vorhanden)
  * images/<name>                 Fach-Bilder
  * ```
  * Spätere App-Versionen lesen ältere Formate weiter; unbekannte Dateien werden übersprungen.
@@ -58,6 +59,8 @@ class BackupManager @Inject constructor(
 	private val userRepository: UserRepository,
 	private val gradeBookRepository: GradeBookRepository,
 	private val homeworkCompletion: HomeworkCompletionRepository,
+	private val teacherLateness: com.sapuseven.untis.core.domain.lateness.TeacherLatenessRepository,
+	private val teacherLatenessPrompts: com.sapuseven.untis.core.domain.lateness.TeacherLatenessPromptController,
 	private val changeWatchController: ChangeWatchController,
 	private val homeworkReminderController: HomeworkReminderController,
 ) {
@@ -105,6 +108,10 @@ class BackupManager @Inject constructor(
 
 				val done = homeworkCompletion.observe(user.id).first()
 				zip.putFile("profiles/${user.id}/homework_done.json", json.encodeToString(doneSerializer, done).toByteArray())
+
+				teacherLateness.exportJson(user.id)?.let {
+					zip.putFile("profiles/${user.id}/teacher_lateness.json", it.toByteArray())
+				}
 
 				BackupProfile(
 					id = user.id,
@@ -182,11 +189,15 @@ class BackupManager @Inject constructor(
 				val current = homeworkCompletion.observe(target.id).first()
 				homeworkCompletion.replaceAll(target.id, if (replace) backup else backup + current)
 			}
+			content.files[prefix + "teacher_lateness.json"]?.let { bytes ->
+				runCatching { teacherLateness.importJson(target.id, bytes.decodeToString(), replace) }
+			}
 			count++
 		}
 
 		runCatching { changeWatchController.refresh() }
 		runCatching { homeworkReminderController.refresh() }
+		runCatching { teacherLatenessPrompts.refresh() }
 		count
 	}
 

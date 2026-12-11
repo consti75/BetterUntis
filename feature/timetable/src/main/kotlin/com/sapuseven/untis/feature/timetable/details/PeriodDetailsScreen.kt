@@ -88,6 +88,7 @@ internal fun PeriodDetailsScreen(
 	//absenceCheckViewModel: AbsenceCheckViewModel = hiltViewModel()
 ) = with(sharedTransitionScope) {
 	val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+	val lateness by viewModel.lateness.collectAsStateWithLifecycle()
 	val pagerState = rememberPagerState(uiState.initialPeriod) { uiState.periods.size }
 
 	Scaffold(
@@ -147,6 +148,10 @@ internal fun PeriodDetailsScreen(
 							periodData = null,//uiState.periodDataMap[periodItem.id],
 							details = uiState.details[period.id],
 							onToggleHomework = viewModel::toggleHomework,
+							lateness = lateness,
+							onSaveLateness = { viewModel.saveLateness(period, it) },
+							onRemoveLateness = { viewModel.removeLateness(period) },
+							onLatenessAsk = { viewModel.setLatenessAsk(period, it) },
 							//error = error,
 							//viewModel = viewModel,
 							onElementClick = { onElementClick(it.id, it.type) },
@@ -179,6 +184,10 @@ private fun TimetableItemDetailsDialogPage(
 	periodData: Nothing?,//PeriodData?,
 	details: LessonDetailsState? = null,
 	onToggleHomework: (com.sapuseven.untis.core.model.timetable.LessonHomework) -> Unit = {},
+	lateness: com.sapuseven.untis.core.domain.lateness.TeacherLatenessData? = null,
+	onSaveLateness: (Int) -> Unit = {},
+	onRemoveLateness: () -> Unit = {},
+	onLatenessAsk: (Boolean) -> Unit = {},
 	error: Throwable? = null,
 	onElementClick: (element: Element) -> Unit,
 	//onAbsenceCheck: (periodData: PeriodData) -> Unit,
@@ -315,6 +324,15 @@ private fun TimetableItemDetailsDialogPage(
 
 		// MEGA Untis: Lehrstoff, Notiz und Hausaufgaben
 		LessonExtras(details, period, Modifier.padding(top = 4.dp), onToggleHomework)
+
+		// MEGA Untis: Wie spät kommt die Lehrkraft?
+		com.sapuseven.untis.feature.timetable.lateness.TeacherLatenessCard(
+			period = period,
+			data = lateness,
+			onSave = onSaveLateness,
+			onRemove = onRemoveLateness,
+			onAsk = onLatenessAsk,
+		)
 
 		// Lesson homeworks
 		period.homeworks.forEach { homeWork ->

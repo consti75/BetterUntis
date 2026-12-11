@@ -33,6 +33,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 @HiltViewModel(assistedFactory = PeriodDetailsViewModel.Factory::class)
@@ -48,6 +51,8 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 	private val getLessonDetails: GetLessonDetailsUseCase,
 	private val completion: HomeworkCompletionRepository,
 	private val homeworkReminders: HomeworkReminderController,
+	private val latenessRepository: com.sapuseven.untis.core.domain.lateness.TeacherLatenessRepository,
+	private val latenessPrompts: com.sapuseven.untis.core.domain.lateness.TeacherLatenessPromptController,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -134,6 +139,41 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 
 	private companion object {
 		const val ENTER_ANIMATION_MILLIS = 450L
+	}
+
+	/** MEGA Untis: erfasste Verspätungen der Lehrkräfte (nur auf dem Handy gespeichert) */
+	val lateness: StateFlow<com.sapuseven.untis.core.domain.lateness.TeacherLatenessData?> = kotlinx.coroutines.flow.flow {
+		emitAll(latenessRepository.observe(userRepository.getActiveUser().id))
+	}.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+	/** Lehrkraft kam [minutes] Minuten nach Stundenbeginn */
+	fun saveLateness(period: Period, minutes: Int) {
+		viewModelScope.launch {
+			latenessRepository.record(
+				userRepository.getActiveUser().id,
+				com.sapuseven.untis.core.domain.lateness.TeacherLatenessCalculator.entriesFor(period, minutes)
+			)
+			latenessPrompts.refresh()
+		}
+	}
+
+	fun removeLateness(period: Period) {
+		viewModelScope.launch {
+			latenessRepository.removeLesson(userRepository.getActiveUser().id, period.id)
+			latenessPrompts.refresh()
+		}
+	}
+
+	/** Zu Beginn der Stunden dieser Lehrkräfte nachfragen (Benachrichtigung) */
+	fun setLatenessAsk(period: Period, ask: Boolean) {
+		viewModelScope.launch {
+			latenessRepository.setAsk(
+				userRepository.getActiveUser().id,
+				com.sapuseven.untis.core.domain.lateness.TeacherLatenessCalculator.activeTeachers(period).map { it.id },
+				ask
+			)
+			latenessPrompts.refresh()
+		}
 	}
 
 	/** Hausaufgabe abhaken / wieder öffnen – gespeichert auf dem Handy, Erinnerungen werden angepasst */

@@ -487,4 +487,38 @@
     <string name="feature_timetable_mega_qr_cancel">Abbrechen</string>
     <string name="feature_timetable_mega_qr_hint">Auf dem anderen Gerät in MEGA Untis oder der Untis-App scannen (Anmeldung › QR-Code scannen).</string>
     <string name="feature_timetable_mega_qr_close">Schließen</string>
+    <string name="feature_timetable_mega_lateness_title">Verspätung der Lehrkraft</string>
+    <string name="feature_timetable_mega_lateness_arrived_now">Lehrkraft ist jetzt da</string>
+    <string name="feature_timetable_mega_lateness_now_on_time">Die Stunde beginnt gerade – tippe, sobald die Lehrkraft kommt.</string>
+    <string name="feature_timetable_mega_lateness_later">Der Knopf erscheint, wenn die Stunde beginnt.</string>
+    <string name="feature_timetable_mega_lateness_none_yet">Noch nichts erfasst</string>
+    <string name="feature_timetable_mega_lateness_average">Im Schnitt %1$d Min. zu spät</string>
+    <string name="feature_timetable_mega_lateness_average_on_time">Im Schnitt pünktlich</string>
+    <string name="feature_timetable_mega_lateness_usually">in 4 von 5 Stunden mindestens %1$d Min.</string>
+    <string name="feature_timetable_mega_lateness_range">%1$d–%2$d Min.</string>
+    <string name="feature_timetable_mega_lateness_this_lesson">Diese Stunde: %1$d Min. zu spät</string>
+    <string name="feature_timetable_mega_lateness_this_on_time">Diese Stunde: pünktlich</string>
+    <string name="feature_timetable_mega_lateness_add_later">Wie spät kam die Lehrkraft?</string>
+    <string name="feature_timetable_mega_lateness_minutes">%1$d Min.</string>
+    <string name="feature_timetable_mega_lateness_save">Speichern</string>
+    <string name="feature_timetable_mega_lateness_was_on_time">War pünktlich</string>
+    <string name="feature_timetable_mega_lateness_delete">Löschen</string>
+    <string name="feature_timetable_mega_lateness_ask">Zu Stundenbeginn nachfragen</string>
+    <string name="feature_timetable_mega_lateness_ask_desc">Lautlose Benachrichtigung mit dem Knopf „Jetzt da“ – bei jeder Stunde dieser Lehrkraft</string>
+    <string name="feature_timetable_mega_lateness_show_all">Alle Lehrkräfte</string>
+    <string name="feature_timetable_mega_lateness_overview">Verspätungen der Lehrkräfte</string>
+    <string name="feature_timetable_mega_lateness_overview_empty">Noch nichts erfasst. Öffne eine Stunde und tippe auf „Lehrkraft ist jetzt da“, sobald die Lehrkraft hereinkommt. Die App zählt die Minuten seit Stundenbeginn und berechnet daraus den Durchschnitt.</string>
+    <string name="feature_timetable_mega_lateness_overview_hint">Nur auf diesem Handy gespeichert. Je mehr Stunden du erfasst, desto genauer wird der Durchschnitt.</string>
+    <string name="feature_timetable_mega_lateness_close">Schließen</string>
+    <string name="feature_timetable_mega_lateness_delete_title">Alle Einträge zu %1$s löschen?</string>
+    <string name="feature_timetable_mega_lateness_delete_desc">Der Durchschnitt dieser Lehrkraft beginnt dann wieder bei null.</string>
+    <plurals name="feature_timetable_mega_lateness_now_minutes">
+        <item quantity="one">Die Stunde läuft seit %d Minute</item>
+        <item quantity="other">Die Stunde läuft seit %d Minuten</item>
+    </plurals>
+    <plurals name="feature_timetable_mega_lateness_count">
+        <item quantity="one">%d× erfasst</item>
+        <item quantity="other">%d× erfasst</item>
+    </plurals>
+    <string name="feature_timetable_mega_lateness_tile">Lehrer-Verspätung</string>
 </resources>

@@ -23,4 +23,16 @@
     <string name="feature_notifications_mega_wake_up_text_test">This is how your wake-up alarm sounds.</string>
     <string name="feature_notifications_mega_wake_up_snooze">Snooze</string>
     <string name="feature_notifications_mega_wake_up_dismiss">Dismiss</string>
+    <string name="feature_notifications_mega_lateness_channel">Teacher lateness</string>
+    <string name="feature_notifications_mega_lateness_channel_desc">Asks at the start of a lesson whether the teacher has arrived yet (silent)</string>
+    <string name="feature_notifications_mega_lateness_title">Is %1$s here yet?</string>
+    <string name="feature_notifications_mega_lateness_text">%1$s · %2$s – tap “Here now” when the teacher arrives</string>
+    <string name="feature_notifications_mega_lateness_arrived">Here now</string>
+    <string name="feature_notifications_mega_lateness_skip">Don\'t record</string>
+    <string name="feature_notifications_mega_lateness_saved_on_time">Saved: on time</string>
+    <string name="feature_notifications_mega_lateness_average">Average now: %1$d min late</string>
+    <plurals name="feature_notifications_mega_lateness_saved">
+        <item quantity="one">Saved: %d minute late</item>
+        <item quantity="other">Saved: %d minutes late</item>
+    </plurals>
 </resources>

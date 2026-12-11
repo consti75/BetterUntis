@@ -508,4 +508,38 @@
     <string name="feature_timetable_mega_qr_cancel">Cancel</string>
     <string name="feature_timetable_mega_qr_hint">Scan it in MEGA Untis or the Untis app on your other device (login › scan QR code).</string>
     <string name="feature_timetable_mega_qr_close">Close</string>
+    <string name="feature_timetable_mega_lateness_title">Teacher lateness</string>
+    <string name="feature_timetable_mega_lateness_arrived_now">Teacher is here now</string>
+    <string name="feature_timetable_mega_lateness_now_on_time">The lesson is just starting – tap when the teacher comes in.</string>
+    <string name="feature_timetable_mega_lateness_later">The button appears when the lesson starts.</string>
+    <string name="feature_timetable_mega_lateness_none_yet">Nothing recorded yet</string>
+    <string name="feature_timetable_mega_lateness_average">On average %1$d min late</string>
+    <string name="feature_timetable_mega_lateness_average_on_time">On average on time</string>
+    <string name="feature_timetable_mega_lateness_usually">in 4 of 5 lessons at least %1$d min</string>
+    <string name="feature_timetable_mega_lateness_range">%1$d–%2$d min</string>
+    <string name="feature_timetable_mega_lateness_this_lesson">This lesson: %1$d min late</string>
+    <string name="feature_timetable_mega_lateness_this_on_time">This lesson: on time</string>
+    <string name="feature_timetable_mega_lateness_add_later">How late was the teacher?</string>
+    <string name="feature_timetable_mega_lateness_minutes">%1$d min</string>
+    <string name="feature_timetable_mega_lateness_save">Save</string>
+    <string name="feature_timetable_mega_lateness_was_on_time">Was on time</string>
+    <string name="feature_timetable_mega_lateness_delete">Delete</string>
+    <string name="feature_timetable_mega_lateness_ask">Ask at the start of the lesson</string>
+    <string name="feature_timetable_mega_lateness_ask_desc">A silent notification with the button “Here now” – for every lesson with this teacher</string>
+    <string name="feature_timetable_mega_lateness_show_all">All teachers</string>
+    <string name="feature_timetable_mega_lateness_overview">Teacher lateness</string>
+    <string name="feature_timetable_mega_lateness_overview_empty">Nothing recorded yet. Open a lesson and tap “Teacher is here now” as soon as the teacher comes in. The app counts the minutes since the lesson started and calculates the average.</string>
+    <string name="feature_timetable_mega_lateness_overview_hint">Stored only on this phone. The more lessons you record, the more accurate the average.</string>
+    <string name="feature_timetable_mega_lateness_close">Close</string>
+    <string name="feature_timetable_mega_lateness_delete_title">Delete all entries for %1$s?</string>
+    <string name="feature_timetable_mega_lateness_delete_desc">The average for this teacher starts again from zero.</string>
+    <plurals name="feature_timetable_mega_lateness_now_minutes">
+        <item quantity="one">The lesson started %d minute ago</item>
+        <item quantity="other">The lesson started %d minutes ago</item>
+    </plurals>
+    <plurals name="feature_timetable_mega_lateness_count">
+        <item quantity="one">recorded %d time</item>
+        <item quantity="other">recorded %d times</item>
+    </plurals>
+    <string name="feature_timetable_mega_lateness_tile">Teacher lateness</string>
 </resources>

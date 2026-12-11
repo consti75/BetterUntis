@@ -23,4 +23,16 @@
     <string name="feature_notifications_mega_wake_up_text_test">So klingt dein Wecker.</string>
     <string name="feature_notifications_mega_wake_up_snooze">Schlummern</string>
     <string name="feature_notifications_mega_wake_up_dismiss">Ausschalten</string>
+    <string name="feature_notifications_mega_lateness_channel">Verspätung der Lehrkraft</string>
+    <string name="feature_notifications_mega_lateness_channel_desc">Fragt zu Stundenbeginn, ob die Lehrkraft schon da ist (lautlos)</string>
+    <string name="feature_notifications_mega_lateness_title">Ist %1$s schon da?</string>
+    <string name="feature_notifications_mega_lateness_text">%1$s · %2$s – tippe auf „Jetzt da“, sobald die Lehrkraft kommt</string>
+    <string name="feature_notifications_mega_lateness_arrived">Jetzt da</string>
+    <string name="feature_notifications_mega_lateness_skip">Nicht erfassen</string>
+    <string name="feature_notifications_mega_lateness_saved_on_time">Gespeichert: pünktlich</string>
+    <string name="feature_notifications_mega_lateness_average">Schnitt jetzt: %1$d Min. zu spät</string>
+    <plurals name="feature_notifications_mega_lateness_saved">
+        <item quantity="one">Gespeichert: %d Minute zu spät</item>
+        <item quantity="other">Gespeichert: %d Minuten zu spät</item>
+    </plurals>
 </resources>

@@ -69,6 +69,22 @@
 			</intent-filter>
 		</receiver>
 
+		<!-- MEGA Untis: „Ist die Lehrkraft schon da?“ zu Stundenbeginn -->
+		<receiver
+			android:name=".lateness.TeacherLatenessPromptReceiver"
+			android:exported="false" />
+		<receiver
+			android:name=".lateness.TeacherLatenessBootReceiver"
+			android:exported="true">
+			<intent-filter>
+				<action android:name="android.intent.action.BOOT_COMPLETED" />
+				<action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+				<action android:name="android.intent.action.QUICKBOOT_POWERON" />
+				<action android:name="android.intent.action.TIME_SET" />
+				<action android:name="android.intent.action.TIMEZONE_CHANGED" />
+			</intent-filter>
+		</receiver>
+
 		<service
 			android:name=".wakeup.WakeUpAlarmService"
 			android:exported="false"

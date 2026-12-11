@@ -39,6 +39,23 @@ interface NotificationModule {
 	fun bindChangeWatchController(impl: ChangeWatchControllerImpl): ChangeWatchController
 
 	@Binds
+	@IntoSet
+	fun bindTeacherLatenessHandler(
+		impl: com.sapuseven.untis.feature.notifications.lateness.TeacherLatenessPromptControllerImpl
+	): TimetableHandler
+
+	@Binds
+	@IntoSet
+	fun bindTeacherLatenessUpdateListener(
+		impl: com.sapuseven.untis.feature.notifications.lateness.TeacherLatenessPromptControllerImpl
+	): com.sapuseven.untis.core.domain.changes.TimetableUpdateListener
+
+	@Binds
+	fun bindTeacherLatenessPromptController(
+		impl: com.sapuseven.untis.feature.notifications.lateness.TeacherLatenessPromptControllerImpl
+	): com.sapuseven.untis.core.domain.lateness.TeacherLatenessPromptController
+
+	@Binds
 	fun bindHomeworkReminderController(
 		impl: com.sapuseven.untis.feature.notifications.homework.HomeworkReminderControllerImpl
 	): com.sapuseven.untis.core.domain.homework.HomeworkReminderController

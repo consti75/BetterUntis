@@ -28,6 +28,11 @@ import dagger.hilt.components.SingletonComponent
 @InstallIn(SingletonComponent::class)
 internal interface RepositoryModule {
 	@Binds
+	fun bindTeacherLatenessRepository(
+		repository: com.sapuseven.untis.core.data.repository.TeacherLatenessRepositoryImpl
+	): com.sapuseven.untis.core.domain.lateness.TeacherLatenessRepository
+
+	@Binds
 	fun bindHomeworkCompletionRepository(
 		repository: com.sapuseven.untis.core.data.repository.HomeworkCompletionRepositoryImpl
 	): com.sapuseven.untis.core.domain.homework.HomeworkCompletionRepository

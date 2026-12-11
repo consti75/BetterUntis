@@ -329,7 +329,7 @@ private fun normalizeForCompare(text: String): String =
 		.replace(Regex("[^\\p{L}\\p{N}]+"), "")
 
 @Composable
-private fun SectionCard(
+internal fun SectionCard(
 	icon: Painter,
 	title: String,
 	count: Int? = null,

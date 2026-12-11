@@ -828,4 +828,6 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     </string-array>
     <string name="feature_settings_preference_info_onboarding">Einführung</string>
     <string name="feature_settings_preference_info_onboarding_desc">Die kurze Tour durch die App noch einmal ansehen</string>
+    <string name="feature_settings_preference_info_update_test">Test-Versionen anbieten</string>
+    <string name="feature_settings_preference_info_update_test_desc">Auch neue Versionen anbieten, die noch getestet werden (können Fehler haben). Aus: nur stabile Versionen</string>
 </resources>

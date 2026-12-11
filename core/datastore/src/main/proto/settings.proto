@@ -217,6 +217,7 @@ message GlobalSettings {
   bool updateCheckEnable = 8 [default = true]; // beim Start höchstens einmal am Tag nachsehen
   int64 updateCheckLast = 9;                   // letzte automatische Prüfung (Epoch-Millis)
   string updateSkippedTag = 10;                // „Diese Version überspringen“ (Release-Tag, z. B. build-45)
+  bool updateTestVersions = 11;                // auch Test-Versionen (GitHub-Vorabversionen) anbieten
 }
 
 message Settings {

@@ -127,8 +127,13 @@ New versions can be installed directly over the old one. The app uses the packag
 
 ### Versions
 
-Versions are numbered consecutively: 2.0 → 2.0.1 → 2.0.2 → … Every build is published as a
-release named after its version.
+There are two kinds of versions:
+
+- **Stable versions** (e.g. 2.8.0) – tested, marked as the latest release. Only these are offered by
+  the in-app update check and by Obtainium.
+- **Test versions** (e.g. 2.7.1, marked as “Pre-release” and “(Test)”) – new features that are still
+  being tested. They are **not** offered automatically. Testers can switch them on under
+  Settings → About → “Offer test versions”, or download them manually from the releases.
 
 ## ☕ Support
 

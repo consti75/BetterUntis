@@ -141,6 +141,14 @@ private fun UpdateDialogContent(
 					UpdateState.CheckFailed -> Text(stringResource(R.string.core_ui_update_check_failed))
 					is UpdateState.DownloadFailed -> Text(stringResource(R.string.core_ui_update_download_failed))
 					is UpdateState.Available -> {
+						if (current.info.prerelease) {
+							// MEGA Untis: Test-Versionen deutlich kennzeichnen
+							Text(
+								stringResource(R.string.core_ui_update_test_hint),
+								style = MaterialTheme.typography.bodyMedium,
+								color = MaterialTheme.colorScheme.tertiary
+							)
+						}
 						Text(
 							stringResource(R.string.core_ui_update_installed, AppUpdater.currentVersion(context)),
 							style = MaterialTheme.typography.bodySmall

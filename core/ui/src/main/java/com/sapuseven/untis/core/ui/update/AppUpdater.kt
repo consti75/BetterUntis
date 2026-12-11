@@ -28,6 +28,8 @@ data class UpdateInfo(
 	val pageUrl: String,
 	/** Änderungen aller neueren Versionen (Version → Text), neueste zuerst; leer = nur [notes] */
 	val history: List<Pair<String, String>> = emptyList(),
+	/** Test-Version (auf GitHub als „Vorabversion“ markiert) */
+	val prerelease: Boolean = false,
 )
 
 /**
@@ -48,13 +50,19 @@ object AppUpdater {
 	/** Build-Nummer aus GitHub Actions (0 = selbst gebaut) */
 	var currentBuild: Int = 0
 
+	/**
+	 * Auch Test-Versionen anbieten (Einstellungen → Info). Aus = nur stabile Versionen – so bekommen
+	 * Freunde nicht jede Test-Version angeboten. Wird beim App-Start aus den Einstellungen gesetzt.
+	 */
+	@Volatile
+	var includeTestVersions: Boolean = false
+
 	fun currentVersion(context: Context): String = runCatching {
 		context.packageManager.getPackageInfo(context.packageName, 0).versionName
 	}.getOrNull() ?: "0"
 
-	/** Neuestes Release; wirft bei Netzwerkfehlern */
-	suspend fun fetchLatest(): UpdateInfo? = withContext(Dispatchers.IO) {
-		val connection = (URL(LATEST_URL).openConnection() as HttpURLConnection).apply {
+	private fun get(url: String): String {
+		val connection = (URL(url).openConnection() as HttpURLConnection).apply {
 			connectTimeout = 15_000
 			readTimeout = 15_000
 			setRequestProperty("Accept", "application/vnd.github+json")
@@ -62,60 +70,68 @@ object AppUpdater {
 		}
 		try {
 			if (connection.responseCode != HttpURLConnection.HTTP_OK) throw IOException("HTTP ${connection.responseCode}")
-			val json = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
-			val assets = json.optJSONArray("assets")
-			val list = (0 until (assets?.length() ?: 0)).map { assets!!.getJSONObject(it) }
-			val name = UpdateVersion.phoneApk(list.map { it.optString("name") }) ?: return@withContext null
-			val asset = list.first { it.optString("name") == name }
-			UpdateInfo(
-				tag = json.optString("tag_name"),
-				version = UpdateVersion.versionOf(json.optString("name"))?.joinToString(".")
-					?: UpdateVersion.versionOf(name.removePrefix("MEGA-Untis-"))?.joinToString(".")
-					?: json.optString("tag_name"),
-				notes = UpdateVersion.cleanNotes(json.optString("body")),
-				apkName = name,
-				apkUrl = asset.optString("browser_download_url"),
-				apkSize = asset.optLong("size"),
-				pageUrl = json.optString("html_url").ifBlank { RELEASES_PAGE },
-			)
+			return connection.inputStream.bufferedReader().use { it.readText() }
 		} finally {
 			connection.disconnect()
 		}
+	}
+
+	/** Ein Release aus der GitHub-Antwort; null, wenn es keine Handy-APK enthält */
+	private fun infoOf(json: JSONObject): UpdateInfo? {
+		val assets = json.optJSONArray("assets")
+		val list = (0 until (assets?.length() ?: 0)).map { assets!!.getJSONObject(it) }
+		val name = UpdateVersion.phoneApk(list.map { it.optString("name") }) ?: return null
+		val asset = list.first { it.optString("name") == name }
+		return UpdateInfo(
+			tag = json.optString("tag_name"),
+			version = UpdateVersion.versionOf(json.optString("name"))?.joinToString(".")
+				?: UpdateVersion.versionOf(name.removePrefix("MEGA-Untis-"))?.joinToString(".")
+				?: json.optString("tag_name"),
+			notes = UpdateVersion.cleanNotes(json.optString("body")),
+			apkName = name,
+			apkUrl = asset.optString("browser_download_url"),
+			apkSize = asset.optLong("size"),
+			pageUrl = json.optString("html_url").ifBlank { RELEASES_PAGE },
+			prerelease = json.optBoolean("prerelease"),
+		)
+	}
+
+	/**
+	 * Neuestes Release; wirft bei Netzwerkfehlern.
+	 * Ohne [includeTest] nur die neueste stabile Version (GitHub zählt Vorabversionen dort nicht mit).
+	 */
+	suspend fun fetchLatest(includeTest: Boolean = includeTestVersions): UpdateInfo? = withContext(Dispatchers.IO) {
+		if (!includeTest) return@withContext infoOf(JSONObject(get(LATEST_URL)))
+		val array = org.json.JSONArray(get(LIST_URL))
+		(0 until array.length()).map { array.getJSONObject(it) }
+			.filter { !it.optBoolean("draft") }
+			.mapNotNull { infoOf(it) }
+			.maxByOrNull { UpdateVersion.buildOf(it.tag) ?: 0 }
 	}
 
 	/** Neues Release, falls neuer als die installierte App; sonst null */
 	suspend fun check(context: Context): UpdateInfo? {
-		val info = fetchLatest() ?: return null
+		val includeTest = includeTestVersions
+		val info = fetchLatest(includeTest) ?: return null
 		val installed = currentVersion(context)
 		if (!UpdateVersion.isNewer(info.tag, info.version, installed, currentBuild)) return null
 		// Änderungen aller verpassten Versionen dazuholen; klappt das nicht, bleibt es bei den neuesten
-		val history = runCatching { fetchHistory(installed) }.getOrNull().orEmpty()
+		val history = runCatching { fetchHistory(installed, includeTest) }.getOrNull().orEmpty()
 		return if (history.size > 1) info.copy(history = history) else info
 	}
 
 	/** Release-Texte aller Versionen, die neuer als die installierte sind (je Version das neueste Release) */
-	private suspend fun fetchHistory(installed: String): List<Pair<String, String>> = withContext(Dispatchers.IO) {
-		val connection = (URL(LIST_URL).openConnection() as HttpURLConnection).apply {
-			connectTimeout = 15_000
-			readTimeout = 15_000
-			setRequestProperty("Accept", "application/vnd.github+json")
-			setRequestProperty("User-Agent", "MEGA-Untis-App")
-		}
-		try {
-			if (connection.responseCode != HttpURLConnection.HTTP_OK) throw IOException("HTTP ${connection.responseCode}")
-			val array = org.json.JSONArray(connection.inputStream.bufferedReader().use { it.readText() })
-			val releases = (0 until array.length()).map { array.getJSONObject(it) }
-				.filter { !it.optBoolean("draft") && !it.optBoolean("prerelease") }
-				.mapNotNull { json ->
-					val tag = json.optString("tag_name")
-					val version = UpdateVersion.versionOf(json.optString("name"))?.joinToString(".") ?: return@mapNotNull null
-					if (!UpdateVersion.isNewer(tag, version, installed, currentBuild)) return@mapNotNull null
-					Triple(UpdateVersion.buildOf(tag) ?: 0, version, UpdateVersion.cleanNotes(json.optString("body")))
-				}
-			UpdateVersion.historyOf(releases)
-		} finally {
-			connection.disconnect()
-		}
+	private suspend fun fetchHistory(installed: String, includeTest: Boolean): List<Pair<String, String>> = withContext(Dispatchers.IO) {
+		val array = org.json.JSONArray(get(LIST_URL))
+		val releases = (0 until array.length()).map { array.getJSONObject(it) }
+			.filter { !it.optBoolean("draft") && (includeTest || !it.optBoolean("prerelease")) }
+			.mapNotNull { json ->
+				val tag = json.optString("tag_name")
+				val version = UpdateVersion.versionOf(json.optString("name"))?.joinToString(".") ?: return@mapNotNull null
+				if (!UpdateVersion.isNewer(tag, version, installed, currentBuild)) return@mapNotNull null
+				Triple(UpdateVersion.buildOf(tag) ?: 0, version, UpdateVersion.cleanNotes(json.optString("body")))
+			}
+		UpdateVersion.historyOf(releases)
 	}
 
 	/** Lädt die APK in den Cache; [onProgress] bekommt 0..1 (oder -1, wenn die Größe unbekannt ist) */

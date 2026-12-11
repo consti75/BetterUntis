@@ -160,6 +160,7 @@
         <item>Fächer ausblenden, die du nicht hast</item>
         <item>Widgets für den Startbildschirm und die Wear-OS-Uhr</item>
         <item>Die Suche oben findet jede Einstellung</item>
-        <item>Diese Tour findest du jederzeit wieder: Einstellungen → Info</item>
+        <item>Diese Tour findest du jederzeit wieder: Einstellungen → Informationen</item>
     </string-array>
+    <string name="core_ui_update_test_hint">🧪 Test-Version – neue Funktionen, die noch getestet werden. Kann noch Fehler haben.</string>
 </resources>

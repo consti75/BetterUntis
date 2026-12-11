@@ -80,6 +80,19 @@ jobs:
           name: ${{ steps.apk.outputs.name }}
           path: dist/*.apk
 
+      - name: Einmalige Korrektur – 2.8.0 (build-51) war versehentlich für alle freigegeben
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # build-51 ist eine Test-Version (heißt jetzt 2.7.1). Bis eine neue stabile Version kommt,
+          # bleibt 2.7.0 (build-50) die Version für alle. Tut nichts mehr, sobald build-51 weg oder schon Test ist.
+          if [ "$(gh release view build-51 --json isPrerelease --jq .isPrerelease 2>/dev/null)" = "false" ]; then
+            gh release edit build-51 --prerelease --latest=false --title "MEGA Untis 2.8.0 (Test – jetzt 2.7.1)"
+            if [ "$(gh release view build-50 --json isPrerelease --jq .isPrerelease 2>/dev/null)" = "false" ]; then
+              gh release edit build-50 --latest
+            fi
+          fi
+
       - name: GitHub-Release erstellen
         env:
           GH_TOKEN: ${{ github.token }}
@@ -90,7 +103,17 @@ jobs:
         run: |
           TAG="build-${GITHUB_RUN_NUMBER}"
           MSG=$(git log -1 --pretty=%s)
-          # Ab Version 2.0.4 sind die Builds richtige Releases (nicht mehr "Vorabversion")
+          # Stabil oder Test? Nur mit „[stabil]“ in der Commit-Nachricht wird es die neue Version für alle.
+          # Alles andere erscheint als „Vorabversion“ (Test): Die App und Obtainium bieten sie nur an,
+          # wenn „Test-Versionen anbieten“ eingeschaltet ist – Freunde bekommen nicht jeden Test-Build.
+          if echo "$MSG" | grep -qiE '\[(stabil|stable)\]'; then
+            CHANNEL="stable"
+            TITLE="MEGA Untis ${VERSION}"
+            MSG=$(echo "$MSG" | sed -E 's/ *\[(stabil|stable)\]//I')
+          else
+            CHANNEL="test"
+            TITLE="MEGA Untis ${VERSION} (Test)"
+          fi
           BODY=$(git log -1 --pretty=%b | sed '/^Co-Authored-By:/d;/^Claude-Session:/d')
           {
             echo "## ${MSG}"
@@ -102,13 +125,24 @@ jobs:
             echo
             echo "<sub>Build ${GITHUB_RUN_NUMBER} · Commit ${GITHUB_SHA::7} · Branch \`${GITHUB_REF_NAME}\`</sub>"
           } > notes.md
+          if [ "$CHANNEL" = "stable" ]; then
+            FLAGS=(--latest)
+          else
+            FLAGS=(--prerelease --latest=false)
+          fi
           gh release create "$TAG" "dist/$NAME" "dist/$WEAR" \
             --target "$GITHUB_SHA" \
-            --latest \
-            --title "MEGA Untis ${VERSION}" \
+            "${FLAGS[@]}" \
+            --title "$TITLE" \
             --notes-file notes.md
 
-          # Aufräumen: nur die 10 neuesten automatischen Builds behalten
-          gh release list --limit 100 --json tagName --jq '.[].tagName' \
-            | grep '^build-' | sort -t- -k2 -n -r | tail -n +11 \
-            | while read -r OLD; do gh release delete "$OLD" --yes --cleanup-tag || true; done
+          # Aufräumen: nur die 10 neuesten automatischen Builds behalten –
+          # die 3 neuesten stabilen Versionen bleiben aber immer (sonst fände die App kein Update mehr)
+          gh release list --limit 100 --json tagName,isPrerelease --jq '.[] | "\(.tagName) \(.isPrerelease)"' \
+            | grep '^build-' | sort -t- -k2 -n -r > releases.txt
+          KEEP=$(awk '$2 == "false" { print $1 }' releases.txt | head -n 3)
+          awk '{ print $1 }' releases.txt | tail -n +11 \
+            | while read -r OLD; do
+                if echo "$KEEP" | grep -qx "$OLD"; then continue; fi
+                gh release delete "$OLD" --yes --cleanup-tag || true
+              done

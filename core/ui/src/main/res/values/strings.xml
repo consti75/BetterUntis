@@ -592,4 +592,5 @@
         <item>The search at the top finds every setting</item>
         <item>You can open this tour again any time: Settings → About</item>
     </string-array>
+    <string name="core_ui_update_test_hint">🧪 Test version – new features that are still being tested. It may contain bugs.</string>
 </resources>

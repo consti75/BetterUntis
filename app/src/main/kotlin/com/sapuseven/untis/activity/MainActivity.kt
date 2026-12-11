@@ -75,6 +75,12 @@ class MainActivity : ComponentActivity() {
 		homeworkReminderController.refresh()
 		// Nachfragen „Ist die Lehrkraft schon da?“ neu planen
 		teacherLatenessPrompts.refresh()
+		// Update-Suche: nur stabile Versionen, außer „Test-Versionen anbieten“ ist eingeschaltet
+		lifecycleScope.launch {
+			globalSettings.getSettings().collect {
+				com.sapuseven.untis.core.ui.update.AppUpdater.includeTestVersions = it.updateTestVersions
+			}
+		}
 		// Meldungen bei neuen Nachrichten/Hausaufgaben/Prüfungen planen
 		newContentController.refresh()
 

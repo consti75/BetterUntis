@@ -96,7 +96,7 @@
 
 ### ⚙️ Außerdem
 - Suche in den Einstellungen
-- **Kurze Einführung** beim ersten Start (jederzeit wieder unter Einstellungen → Info)
+- **Kurze Einführung** beim ersten Start (jederzeit wieder unter Einstellungen → Informationen)
 - **Aufgeräumte Benachrichtigungs-Seite:** Überblick oben (erlaubt? was ist an?), dann klare Bereiche für Neuigkeiten, Änderungen, Erinnerungen, Wecker, Lehrkraft und Pausen
 - Mehrere Profile, Anmeldung per Benutzername/Passwort oder **QR-Code**
 - **Demo-Modus:** Auf dem Anmeldebildschirm „Demo ausprobieren“ antippen und die App mit einer erfundenen Schule testen – ganz ohne WebUntis-Zugang und ohne Internet
@@ -104,7 +104,7 @@
 - **Sicherung:** Einstellungen, Farben, Fach-Bilder, Noten, eigene Prüfungen und abgehakte Hausaufgaben exportieren/importieren (ohne Passwörter), auf Wunsch automatisch jede Woche
 - **Profil per QR-Code** auf ein anderes Gerät übertragen
 - **Updates direkt in der App** (einmal am Tag, abschaltbar) – oder über Obtainium
-- **Was ist neu?** Nach einem Update zeigt die App einmal alle Änderungen seit deiner letzten Version – auch aus allen übersprungenen Versionen. Den kompletten Versionsverlauf gibt es unter Einstellungen → Info
+- **Was ist neu?** Nach einem Update zeigt die App einmal alle Änderungen seit deiner letzten Version – auch aus allen übersprungenen Versionen. Den kompletten Versionsverlauf gibt es unter Einstellungen → Informationen
 - **Protokolle exportieren** zur Fehlersuche (Passwörter und Tokens werden entfernt)
 - **App-Symbol wählbar** (wie bei Firefox): MEGA-Logo in 21 Varianten – Vorgestellt (Glas, Neon, Verpixelt, Minimalistisch, Sternennacht, Regenbogen, Flamme), Einfarbig und Verläufe – plus die klassischen Symbole
 - Deutsch und Englisch, Hell, Dunkel und OLED-Schwarz
@@ -118,7 +118,7 @@
    Quellen“ für den Browser bzw. Dateimanager erlauben).
 
 **Automatische Updates:** Die App sucht einmal am Tag auf GitHub nach neuen Versionen (abschaltbar
-unter Einstellungen → Über → „Automatisch nach Updates suchen“) und installiert sie auf Wunsch.
+unter Einstellungen → Informationen → „Automatisch nach Updates suchen“) und installiert sie auf Wunsch.
 Alternativ kann [Obtainium](https://github.com/ImranR98/Obtainium) MEGA Untis aktuell halten:
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22de.consti75.stundenplan%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fconsti75%2FBetterUntis%22%2C%22author%22%3A%22consti75%22%2C%22name%22%3A%22MEGA%20Untis%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5EMEGA-Untis-%5B0-9%5D%5C%22%7D%22%7D"><img src="docs/badge_obtainium.png" alt="Get it on Obtainium" height="56"/></a>
@@ -129,8 +129,13 @@ installiert werden.
 
 ### Versionen
 
-Versionen werden fortlaufend nummeriert: 2.0 → 2.0.1 → 2.0.2 → … Jeder Build erscheint als
-Release mit dem Namen der Version.
+Es gibt zwei Arten von Versionen:
+
+- **Stabile Versionen** (z. B. 2.8.0) – getestet und als neuestes Release markiert. Nur diese bietet
+  die Update-Suche in der App und Obtainium an.
+- **Test-Versionen** (z. B. 2.7.1, als „Vorabversion“ und „(Test)“ markiert) – neue Funktionen, die
+  noch getestet werden. Sie werden **nicht** automatisch angeboten. Wer testen möchte, schaltet sie unter
+  Einstellungen → Informationen → „Test-Versionen anbieten“ ein oder lädt sie selbst bei den Releases herunter.
 
 ## ☕ Unterstützen
 

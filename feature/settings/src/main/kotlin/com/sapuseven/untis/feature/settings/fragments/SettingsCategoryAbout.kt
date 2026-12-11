@@ -190,6 +190,25 @@ fun SettingsCategoryAbout(navController: NavController, viewModel: com.sapuseven
 				onValueChange = { updateCheckEnable = it }
 			)
 
+			// MEGA Untis: Test-Versionen nur für Tester – Freunde bekommen nur stabile Versionen angeboten
+			SwitchPreference(
+				title = { Text(stringResource(R.string.feature_settings_preference_info_update_test)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_preference_info_update_test),
+				summary = { Text(stringResource(R.string.feature_settings_preference_info_update_test_desc)) },
+				leadingContent = {
+					Icon(
+						painter = painterResource(R.drawable.settings_info_update),
+						contentDescription = null
+					)
+				},
+				settingsDataSource = viewModel.globalSettingsDataSource,
+				value = { it.updateTestVersions },
+				onValueChange = {
+					updateTestVersions = it
+					AppUpdater.includeTestVersions = it
+				}
+			)
+
 			if (showUpdateCheck) {
 				val scope = rememberCoroutineScope()
 				AppUpdateCheckDialog(

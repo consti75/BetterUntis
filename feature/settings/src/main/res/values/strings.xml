@@ -845,4 +845,6 @@ Replace: the data of these profiles is replaced by the backup.</string>
     </string-array>
     <string name="feature_settings_preference_info_onboarding">Introduction</string>
     <string name="feature_settings_preference_info_onboarding_desc">Show the short tour of the app again</string>
+    <string name="feature_settings_preference_info_update_test">Offer test versions</string>
+    <string name="feature_settings_preference_info_update_test_desc">Also offer new versions that are still being tested (may contain bugs). Off: only stable versions</string>
 </resources>

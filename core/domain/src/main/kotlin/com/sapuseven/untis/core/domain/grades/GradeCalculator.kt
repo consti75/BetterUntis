@@ -88,5 +88,45 @@ object GradeCalculator {
 	/** Schnitt als Text mit zwei Nachkommastellen, z. B. "2,35" */
 	fun formatAverage(value: Double): String = "%.2f".format(value).replace('.', ',')
 
+	/** Mögliche Einzelnoten von 1 bis 6 in Schritten von +/- (1, 1-, 2+, 2, 2-, …) */
+	val gradeSteps: List<Double> = (4..24).map { it / 4.0 }.filterNot { abs(it % 1.0 - 0.5) < 0.001 }
+
+	/** Gesamtschnitt, wenn noch eine Note [value] der Art „schriftlich“ ([written]) dazukommt */
+	fun averageWith(grades: List<Grade>, mainSubject: Boolean, written: Boolean, value: Double): Double {
+		val type = if (written) com.sapuseven.untis.core.model.grades.GradeType.WRITTEN else com.sapuseven.untis.core.model.grades.GradeType.ORAL
+		val extra = Grade(id = -1, subject = "", type = type, value = value, date = kotlinx.datetime.LocalDate(2000, 1, 1))
+		return average(grades + extra, mainSubject).total ?: value
+	}
+
+	/**
+	 * Notenrechner „Was brauche ich?“ (MEGA Untis): Welche Note muss die nächste
+	 * schriftliche bzw. mündliche Note mindestens sein, damit im Zeugnis [targetReport] steht?
+	 *
+	 * @return die schlechteste Note, die noch reicht; [NeededGrade.Always] wenn jede Note reicht,
+	 * [NeededGrade.Impossible] wenn nicht einmal eine 1 reicht
+	 */
+	fun neededGrade(grades: List<Grade>, mainSubject: Boolean, written: Boolean, targetReport: Int): NeededGrade {
+		// Genau ,5 entscheidet die Lehrkraft – sicher ist die Wunschnote nur darunter
+		val limit = targetReport + 0.5 - 0.0001
+		val reaching = gradeSteps.filter { averageWith(grades, mainSubject, written, it) <= limit }
+		return when {
+			reaching.isEmpty() -> NeededGrade.Impossible(averageWith(grades, mainSubject, written, 1.0))
+			reaching.max() >= 6.0 -> NeededGrade.Always
+			else -> NeededGrade.AtLeast(reaching.max())
+		}
+	}
+
 	private fun List<Double>.averageOrNull(): Double? = if (isEmpty()) null else average()
+}
+
+/** Ergebnis des Notenrechners */
+sealed interface NeededGrade {
+	/** Jede Note reicht */
+	data object Always : NeededGrade
+
+	/** Mindestens diese Note (oder besser) */
+	data class AtLeast(val value: Double) : NeededGrade
+
+	/** Nicht erreichbar; [bestAverage] = Schnitt selbst mit einer 1 */
+	data class Impossible(val bestAverage: Double) : NeededGrade
 }

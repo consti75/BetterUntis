@@ -579,4 +579,17 @@
     <string name="feature_infocenter_mega_duration_hours_minutes">%1$d h %2$d min</string>
     <string name="feature_infocenter_mega_duration_hours">%1$d h</string>
     <string name="feature_infocenter_mega_duration_minutes">%1$d min</string>
+    <string name="feature_infocenter_mega_need_button">What do I need? (grade calculator)</string>
+    <string name="feature_infocenter_mega_need_title">What do I need?</string>
+    <string name="feature_infocenter_mega_need_current">%1$s: current average %2$s</string>
+    <string name="feature_infocenter_mega_need_target">Desired grade on the report</string>
+    <string name="feature_infocenter_mega_need_next">Next grade</string>
+    <string name="feature_infocenter_mega_need_written">Written</string>
+    <string name="feature_infocenter_mega_need_oral">Oral</string>
+    <string name="feature_infocenter_mega_need_always">Safe! You get a %1$d with any grade.</string>
+    <string name="feature_infocenter_mega_need_at_least">You need at least a %1$s for a %2$d.</string>
+    <string name="feature_infocenter_mega_need_impossible">Not possible with one grade: even with a 1 your average is %2$s (needed for a %1$d: below x.5).</string>
+    <string name="feature_infocenter_mega_need_what_if">What if … (new average)</string>
+    <string name="feature_infocenter_mega_need_hint">Calculated with your own grades, written counts %1$d %%. Exactly x.5 is decided by the teacher, so the calculator stays below.</string>
+    <string name="feature_infocenter_mega_need_close">Close</string>
 </resources>

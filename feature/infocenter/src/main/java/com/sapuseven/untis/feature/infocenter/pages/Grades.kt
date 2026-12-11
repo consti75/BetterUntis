@@ -238,6 +238,10 @@ private fun SubjectGradeCard(
 	val lastOral = item.grades.firstOrNull { !it.type.written }
 	val lastWritten = item.grades.firstOrNull { it.type.written }
 	var deleting by remember { mutableStateOf<Grade?>(null) }
+	var calculator by remember { mutableStateOf(false) }
+	if (calculator) {
+		GradeNeedDialog(item.subject.displayName, item.grades, item.main, onDismiss = { calculator = false })
+	}
 
 	Card(
 		colors = megaCardColors(CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)),
@@ -351,6 +355,14 @@ private fun SubjectGradeCard(
 					Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
 					Text(
 						stringResource(R.string.feature_infocenter_mega_grades_add_for, item.subject.displayName),
+						modifier = Modifier.padding(start = 6.dp)
+					)
+				}
+				// MEGA Untis: Notenrechner „Was brauche ich?“
+				TextButton(onClick = { calculator = true }) {
+					Text("🎯")
+					Text(
+						stringResource(R.string.feature_infocenter_mega_need_button),
 						modifier = Modifier.padding(start = 6.dp)
 					)
 				}

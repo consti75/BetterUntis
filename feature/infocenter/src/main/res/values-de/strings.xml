@@ -558,4 +558,17 @@
     <string name="feature_infocenter_mega_duration_hours_minutes">%1$d Std. %2$d Min.</string>
     <string name="feature_infocenter_mega_duration_hours">%1$d Std.</string>
     <string name="feature_infocenter_mega_duration_minutes">%1$d Min.</string>
+    <string name="feature_infocenter_mega_need_button">Was brauche ich? (Notenrechner)</string>
+    <string name="feature_infocenter_mega_need_title">Was brauche ich?</string>
+    <string name="feature_infocenter_mega_need_current">%1$s: aktueller Schnitt %2$s</string>
+    <string name="feature_infocenter_mega_need_target">Wunschnote im Zeugnis</string>
+    <string name="feature_infocenter_mega_need_next">Nächste Note</string>
+    <string name="feature_infocenter_mega_need_written">Schriftlich</string>
+    <string name="feature_infocenter_mega_need_oral">Mündlich</string>
+    <string name="feature_infocenter_mega_need_always">Sicher! Mit jeder Note reicht es für eine %1$d.</string>
+    <string name="feature_infocenter_mega_need_at_least">Du brauchst mindestens eine %1$s für eine %2$d.</string>
+    <string name="feature_infocenter_mega_need_impossible">Mit einer Note nicht erreichbar: Selbst mit einer 1 wäre dein Schnitt %2$s (für eine %1$d: unter x,5).</string>
+    <string name="feature_infocenter_mega_need_what_if">Was wäre, wenn … (neuer Schnitt)</string>
+    <string name="feature_infocenter_mega_need_hint">Gerechnet mit deinen eingetragenen Noten, schriftlich zählt %1$d %%. Bei genau x,5 entscheidet die Lehrkraft – darum rechnet der Rechner sicher darunter.</string>
+    <string name="feature_infocenter_mega_need_close">Schließen</string>
 </resources>

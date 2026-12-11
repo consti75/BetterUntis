@@ -79,4 +79,16 @@ class GradeCalculatorTest {
 		assertEquals("3", GradeCalculator.format(3.0))
 		assertEquals("2,40", GradeCalculator.format(2.4))
 	}
+
+	@Test
+	fun neededGradeForTarget() {
+		// Nebenfach: mündlich 2, 2 – schriftlich 3 → Schnitt 2,3
+		val grades = listOf(grade(2.0, GradeType.ORAL), grade(2.0, GradeType.ORAL), grade(3.0, GradeType.WRITTEN))
+		assertEquals(NeededGrade.AtLeast(4.25), GradeCalculator.neededGrade(grades, mainSubject = false, written = true, targetReport = 2))
+		assertEquals(NeededGrade.Always, GradeCalculator.neededGrade(grades, mainSubject = false, written = true, targetReport = 3))
+		val impossible = GradeCalculator.neededGrade(grades, mainSubject = false, written = true, targetReport = 1)
+		assertTrue(impossible is NeededGrade.Impossible)
+		assertEquals(2.0, (impossible as NeededGrade.Impossible).bestAverage, 0.001)
+		assertFalse(GradeCalculator.gradeSteps.any { kotlin.math.abs(it % 1.0 - 0.5) < 0.001 })
+	}
 }

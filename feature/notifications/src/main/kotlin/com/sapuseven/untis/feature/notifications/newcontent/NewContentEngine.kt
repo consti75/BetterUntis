@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.notifications.newcontent
 
+import com.sapuseven.untis.core.ui.utils.AppLanguage
 import android.annotation.SuppressLint
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -160,15 +161,15 @@ class NewContentEngine @Inject constructor(
 			val sender = m.sender?.name?.takeIf { it.isNotBlank() }
 			Item(
 				id = "m${m.id}",
-				title = if (sender != null) context.getString(R.string.feature_notifications_mega_new_message_from, sender)
-				else context.getString(R.string.feature_notifications_mega_new_message),
+				title = if (sender != null) AppLanguage.localized(context).getString(R.string.feature_notifications_mega_new_message_from, sender)
+				else AppLanguage.localized(context).getString(R.string.feature_notifications_mega_new_message),
 				text = listOfNotNull(m.subject?.takeIf { it.isNotBlank() }, m.body?.takeIf { it.isNotBlank() }?.let(::plain))
 					.joinToString("\n")
 			)
 		} + ofDay.map { m ->
 			Item(
 				id = "d${m.id}",
-				title = context.getString(R.string.feature_notifications_mega_new_message_of_day),
+				title = AppLanguage.localized(context).getString(R.string.feature_notifications_mega_new_message_of_day),
 				text = listOf(m.subject, plain(m.body)).filter { it.isNotBlank() }.joinToString("\n")
 			)
 		}
@@ -180,8 +181,8 @@ class NewContentEngine @Inject constructor(
 			val subject = hw.subject?.let { it.longName.ifBlank { it.shortName } } ?: "–"
 			Item(
 				id = "h${hw.id}",
-				title = context.getString(R.string.feature_notifications_mega_new_homework, subject),
-				text = context.getString(R.string.feature_notifications_mega_new_homework_text, date(hw.endDate), hw.text.trim())
+				title = AppLanguage.localized(context).getString(R.string.feature_notifications_mega_new_homework, subject),
+				text = AppLanguage.localized(context).getString(R.string.feature_notifications_mega_new_homework_text, date(hw.endDate), hw.text.trim())
 			)
 		}
 	}
@@ -191,11 +192,11 @@ class NewContentEngine @Inject constructor(
 		return list.filter { it.subject?.shortName !in config.hiddenSubjects }.map { exam ->
 			val subject = exam.subject?.let { it.longName.ifBlank { it.shortName } } ?: "–"
 			val name = exam.name?.takeIf { it.isNotBlank() } ?: exam.type?.takeIf { it.isNotBlank() }
-				?: context.getString(R.string.feature_notifications_mega_new_exam_default)
+				?: AppLanguage.localized(context).getString(R.string.feature_notifications_mega_new_exam_default)
 			Item(
 				id = "e${exam.id}",
-				title = context.getString(R.string.feature_notifications_mega_new_exam, subject),
-				text = context.getString(R.string.feature_notifications_mega_new_exam_text, name, date(exam.startDateTime.date)) +
+				title = AppLanguage.localized(context).getString(R.string.feature_notifications_mega_new_exam, subject),
+				text = AppLanguage.localized(context).getString(R.string.feature_notifications_mega_new_exam_text, name, date(exam.startDateTime.date)) +
 					(exam.text?.takeIf { it.isNotBlank() }?.let { "\n" + it.trim() } ?: "")
 			)
 		}
@@ -225,8 +226,8 @@ class NewContentEngine @Inject constructor(
 			Triple(CHANNEL_EXAMS, R.string.feature_notifications_mega_channel_new_exams, R.string.feature_notifications_mega_channel_new_exams_desc),
 		).forEach { (id, name, desc) ->
 			manager.createNotificationChannel(
-				NotificationChannel(id, context.getString(name), NotificationManager.IMPORTANCE_DEFAULT).apply {
-					description = context.getString(desc)
+				NotificationChannel(id, AppLanguage.localized(context).getString(name), NotificationManager.IMPORTANCE_DEFAULT).apply {
+					description = AppLanguage.localized(context).getString(desc)
 				}
 			)
 		}
@@ -247,7 +248,7 @@ class NewContentEngine @Inject constructor(
 		if (items.size <= MAX_SINGLE) {
 			items.forEach { item -> nm.notify(notificationId(userId, kind, item.id), build(channel, item.title, item.text)) }
 		} else {
-			val title = context.getString(summaryRes, items.size)
+			val title = AppLanguage.localized(context).getString(summaryRes, items.size)
 			val style = NotificationCompat.InboxStyle().also { s -> items.take(7).forEach { s.addLine(it.title) } }
 			val notification = builder(channel, title, items.joinToString(" · ") { it.title }).setStyle(style).build()
 			nm.notify(notificationId(userId, kind, "summary"), notification)
@@ -274,8 +275,8 @@ class NewContentEngine @Inject constructor(
 			NOTIFICATION_BASE - 1,
 			build(
 				CHANNEL_MESSAGES,
-				context.getString(R.string.feature_notifications_mega_new_test_title),
-				context.getString(R.string.feature_notifications_mega_new_test_text)
+				AppLanguage.localized(context).getString(R.string.feature_notifications_mega_new_test_title),
+				AppLanguage.localized(context).getString(R.string.feature_notifications_mega_new_test_text)
 			)
 		)
 	}

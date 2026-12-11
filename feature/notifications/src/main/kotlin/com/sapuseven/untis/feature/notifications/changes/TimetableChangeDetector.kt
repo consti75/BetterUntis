@@ -83,7 +83,12 @@ object TimetableChangeDetector {
 	 * Vergleicht zwei Stände. Berücksichtigt nur Stunden, die noch nicht vorbei sind
 	 * und in beiden Ständen im abgefragten Zeitraum liegen.
 	 */
-	fun diff(old: TimetableSnapshot, new: TimetableSnapshot, now: LocalDateTime): List<LessonChange> {
+	fun diff(
+		old: TimetableSnapshot,
+		new: TimetableSnapshot,
+		now: LocalDateTime,
+		texts: ChangeTexts = ChangeTexts.GERMAN,
+	): List<LessonChange> {
 		val from = maxOf(old.rangeStart, new.rangeStart)
 		val to = minOf(old.rangeEnd, new.rangeEnd)
 		fun relevant(l: LessonState) = l.end > now && l.start.date >= from && l.start.date <= to
@@ -97,59 +102,59 @@ object TimetableChangeDetector {
 			val o = oldMap[n.key]
 			when {
 				o == null && n.cancelled ->
-					changes += LessonChange(n, "fällt aus", emptyList(), LessonChange.Kind.CANCELLED)
+					changes += LessonChange(n, texts.cancelled, emptyList(), LessonChange.Kind.CANCELLED)
 
 				o == null -> changes += LessonChange(
-					n, "zusätzliche Stunde",
+					n, texts.added,
 					listOfNotNull(
-						n.teachers.takeIf { it.isNotEmpty() }?.let { "Lehrkraft: ${it.joinToString()}" },
-						n.rooms.takeIf { it.isNotEmpty() }?.let { "Raum: ${it.joinToString()}" },
-						n.info.takeIf { it.isNotEmpty() }?.let { "Info: ${it.joinToString(" / ")}" },
+						n.teachers.takeIf { it.isNotEmpty() }?.let { "${texts.labelTeacher}: ${it.joinToString()}" },
+						n.rooms.takeIf { it.isNotEmpty() }?.let { "${texts.labelRoom}: ${it.joinToString()}" },
+						n.info.takeIf { it.isNotEmpty() }?.let { "${texts.labelInfo}: ${it.joinToString(" / ")}" },
 					),
 					LessonChange.Kind.ADDED
 				)
 
-				else -> compare(o, n)?.let { changes += it }
+				else -> compare(o, n, texts)?.let { changes += it }
 			}
 		}
 
 		oldMap.values.filter { it.key !in newMap && !it.cancelled }.forEach { o ->
-			changes += LessonChange(o, "nicht mehr im Plan", emptyList(), LessonChange.Kind.REMOVED)
+			changes += LessonChange(o, texts.removed, emptyList(), LessonChange.Kind.REMOVED)
 		}
 
 		return changes.sortedBy { it.lesson.start }
 	}
 
-	private fun compare(o: LessonState, n: LessonState): LessonChange? {
+	private fun compare(o: LessonState, n: LessonState, texts: ChangeTexts): LessonChange? {
 		val details = mutableListOf<String>()
 
 		if (o.subject != n.subject && !n.cancelled)
-			details += "Fach: ${o.subject.ifBlank { "–" }} → ${n.subject.ifBlank { "–" }}"
+			details += "${texts.labelSubject}: ${o.subject.ifBlank { "–" }} → ${n.subject.ifBlank { "–" }}"
 		if (o.teachers != n.teachers && !n.cancelled) {
-			details += if (n.teachers.isEmpty()) "Lehrkraft: ${o.teachers.joinToString()} fehlt"
-			else "Lehrkraft: ${o.teachers.joinToString().ifBlank { "–" }} → ${n.teachers.joinToString()}"
+			details += if (n.teachers.isEmpty()) texts.teacherMissing(o.teachers.joinToString())
+			else "${texts.labelTeacher}: ${o.teachers.joinToString().ifBlank { "–" }} → ${n.teachers.joinToString()}"
 		}
 		if (o.rooms != n.rooms && !n.cancelled)
-			details += "Raum: ${o.rooms.joinToString().ifBlank { "–" }} → ${n.rooms.joinToString().ifBlank { "–" }}"
-		if (o.info != n.info && n.info.isNotEmpty())
-			details += "Info: ${n.info.joinToString(" / ")}"
+			details += "${texts.labelRoom}: ${o.rooms.joinToString().ifBlank { "–" }} → ${n.rooms.joinToString().ifBlank { "–" }}"
+		val info = if (o.info != n.info && n.info.isNotEmpty()) "${texts.labelInfo}: ${n.info.joinToString(" / ")}" else null
+		info?.let { details += it }
 
 		return when {
-			!o.cancelled && n.cancelled -> LessonChange(n, "fällt aus", details.filter { it.startsWith("Info") }, LessonChange.Kind.CANCELLED)
-			o.cancelled && !n.cancelled -> LessonChange(n, "findet wieder statt", details, LessonChange.Kind.RESTORED)
-			!o.exam && n.exam -> LessonChange(n, "Prüfung eingetragen", details, LessonChange.Kind.EXAM)
+			!o.cancelled && n.cancelled -> LessonChange(n, texts.cancelled, listOfNotNull(info), LessonChange.Kind.CANCELLED)
+			o.cancelled && !n.cancelled -> LessonChange(n, texts.restored, details, LessonChange.Kind.RESTORED)
+			!o.exam && n.exam -> LessonChange(n, texts.examAdded, details, LessonChange.Kind.EXAM)
 			!o.teacherAbsent && n.teacherAbsent && !n.cancelled ->
-				LessonChange(n, "Lehrkraft fehlt (noch keine Vertretung)", details, LessonChange.Kind.TEACHER_ABSENT)
-			o.exam && !n.exam -> LessonChange(n, "Prüfung entfernt", details, LessonChange.Kind.CHANGED)
-			details.isNotEmpty() -> LessonChange(n, headlineFor(o, n), details, LessonChange.Kind.CHANGED)
+				LessonChange(n, texts.teacherAbsent, details, LessonChange.Kind.TEACHER_ABSENT)
+			o.exam && !n.exam -> LessonChange(n, texts.examRemoved, details, LessonChange.Kind.CHANGED)
+			details.isNotEmpty() -> LessonChange(n, headlineFor(o, n, texts), details, LessonChange.Kind.CHANGED)
 			else -> null
 		}
 	}
 
-	private fun headlineFor(o: LessonState, n: LessonState): String = when {
-		o.subject != n.subject -> "Fachänderung"
-		o.teachers != n.teachers -> "Vertretung"
-		o.rooms != n.rooms -> "Raumänderung"
-		else -> "neue Info"
+	private fun headlineFor(o: LessonState, n: LessonState, texts: ChangeTexts): String = when {
+		o.subject != n.subject -> texts.subjectChange
+		o.teachers != n.teachers -> texts.substitution
+		o.rooms != n.rooms -> texts.roomChange
+		else -> texts.newInfo
 	}
 }

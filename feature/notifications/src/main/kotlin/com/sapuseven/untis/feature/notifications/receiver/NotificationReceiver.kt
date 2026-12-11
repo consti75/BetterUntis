@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.notifications.receiver
 
+import com.sapuseven.untis.core.ui.utils.AppLanguage
 import android.Manifest
 import android.app.PendingIntent
 import android.app.PendingIntent.FLAG_IMMUTABLE
@@ -97,9 +98,9 @@ class NotificationReceiver : BroadcastReceiver() {
 
 	private fun sendMessagesNotification(context: Context, messages: List<MessageOfDay>) {
 		val builder = NotificationCompat.Builder(context, CHANNEL_ID_FIRSTLESSON)
-			.setContentTitle(context.getString(R.string.feature_notifications_text_motd_title))
+			.setContentTitle(AppLanguage.localized(context).getString(R.string.feature_notifications_text_motd_title))
 			.setContentText(
-				context.getString(
+				AppLanguage.localized(context).getString(
 					R.string.feature_notifications_text_motd_message,
 					messages.size
 				)
@@ -123,14 +124,14 @@ class NotificationReceiver : BroadcastReceiver() {
 	) {
 		val isFirst = intent.getBooleanExtra(EXTRA_BOOLEAN_FIRST, false)
 
-		val title = context.getString(
+		val title = AppLanguage.localized(context).getString(
 			if (isFirst) R.string.feature_notifications_text_first_title else R.string.feature_notifications_text_title,
 			intent.getStringExtra(EXTRA_STRING_BREAK_END_TIME)
 		)
 		val message = buildMessage(
 			null,
 			intent,
-			context.getString(R.string.feature_notifications_text_message_separator),
+			AppLanguage.localized(context).getString(R.string.feature_notifications_text_message_separator),
 			userSettings.notificationsVisibilitySubjects,
 			userSettings.notificationsVisibilityRooms,
 			userSettings.notificationsVisibilityTeachers,
@@ -203,13 +204,13 @@ class NotificationReceiver : BroadcastReceiver() {
 	) = listOfNotNull(
 		if (intent.getStringExtra(EXTRA_STRING_NEXT_SUBJECT)?.isBlank() != false) null else
 			when (visibilitySubjects) {
-				NotificationVisibility.SHORT -> context?.getString(
+				NotificationVisibility.SHORT -> context?.let { AppLanguage.localized(it) }?.getString(
 					R.string.feature_notifications_text_message_subjects,
 					intent.getStringExtra(EXTRA_STRING_NEXT_SUBJECT)
 				)
 					?: intent.getStringExtra(EXTRA_STRING_NEXT_SUBJECT)
 
-				NotificationVisibility.LONG -> context?.getString(
+				NotificationVisibility.LONG -> context?.let { AppLanguage.localized(it) }?.getString(
 					R.string.feature_notifications_text_message_subjects,
 					intent.getStringExtra(EXTRA_STRING_NEXT_SUBJECT_LONG)
 				)
@@ -219,13 +220,13 @@ class NotificationReceiver : BroadcastReceiver() {
 			},
 		if (intent.getStringExtra(EXTRA_STRING_NEXT_ROOM)?.isBlank() != false) null else
 			when (visibilityRooms) {
-				NotificationVisibility.SHORT -> context?.getString(
+				NotificationVisibility.SHORT -> context?.let { AppLanguage.localized(it) }?.getString(
 					R.string.feature_notifications_text_message_rooms,
 					intent.getStringExtra(EXTRA_STRING_NEXT_ROOM)
 				)
 					?: intent.getStringExtra(EXTRA_STRING_NEXT_ROOM)
 
-				NotificationVisibility.LONG -> context?.getString(
+				NotificationVisibility.LONG -> context?.let { AppLanguage.localized(it) }?.getString(
 					R.string.feature_notifications_text_message_rooms,
 					intent.getStringExtra(EXTRA_STRING_NEXT_ROOM_LONG)
 				)
@@ -235,13 +236,13 @@ class NotificationReceiver : BroadcastReceiver() {
 			},
 		if (intent.getStringExtra(EXTRA_STRING_NEXT_TEACHER)?.isBlank() != false) null else
 			when (visibilityTeachers) {
-				NotificationVisibility.SHORT -> context?.getString(
+				NotificationVisibility.SHORT -> context?.let { AppLanguage.localized(it) }?.getString(
 					R.string.feature_notifications_text_message_teachers,
 					intent.getStringExtra(EXTRA_STRING_NEXT_TEACHER)
 				)
 					?: intent.getStringExtra(EXTRA_STRING_NEXT_TEACHER)
 
-				NotificationVisibility.LONG -> context?.getString(
+				NotificationVisibility.LONG -> context?.let { AppLanguage.localized(it) }?.getString(
 					R.string.feature_notifications_text_message_teachers,
 					intent.getStringExtra(EXTRA_STRING_NEXT_TEACHER_LONG)
 				)
@@ -251,13 +252,13 @@ class NotificationReceiver : BroadcastReceiver() {
 			},
 		if (intent.getStringExtra(EXTRA_STRING_NEXT_CLASS)?.isBlank() != false) null else
 			when (visibilityClasses) {
-				NotificationVisibility.SHORT -> context?.getString(
+				NotificationVisibility.SHORT -> context?.let { AppLanguage.localized(it) }?.getString(
 					R.string.feature_notifications_text_message_classes,
 					intent.getStringExtra(EXTRA_STRING_NEXT_CLASS)
 				)
 					?: intent.getStringExtra(EXTRA_STRING_NEXT_CLASS)
 
-				NotificationVisibility.LONG -> context?.getString(
+				NotificationVisibility.LONG -> context?.let { AppLanguage.localized(it) }?.getString(
 					R.string.feature_notifications_text_message_classes,
 					intent.getStringExtra(EXTRA_STRING_NEXT_CLASS_LONG)
 				)

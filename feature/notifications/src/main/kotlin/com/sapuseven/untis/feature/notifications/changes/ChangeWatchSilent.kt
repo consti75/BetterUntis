@@ -98,10 +98,10 @@ class ChangeWatchWorker(context: Context, params: WorkerParameters) : CoroutineW
 		try {
 			val result = withTimeoutOrNull(75_000L) { engine.check() }
 			val time = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).time
-			engine.saveStatus(ChangeWatchEngine.statusText(result, "%02d:%02d".format(time.hour, time.minute)) + engine.restrictedSuffix())
+			engine.saveStatus(engine.statusText(result, "%02d:%02d".format(time.hour, time.minute)) + engine.restrictedSuffix())
 		} catch (e: Exception) {
 			Log.w("ChangeWatch", "Prüfung fehlgeschlagen", e)
-			engine.saveStatus("Fehler: ${e.message ?: e::class.simpleName}")
+			engine.saveStatus(engine.errorText(e.message ?: e::class.simpleName.orEmpty()))
 		} finally {
 			val saver = runCatching { engine.batterySaver() }.getOrDefault(false)
 			val restricted = runCatching { engine.restricted() }.getOrDefault(false)
@@ -112,7 +112,7 @@ class ChangeWatchWorker(context: Context, params: WorkerParameters) : CoroutineW
 
 	/** Nur für Android < 12 nötig, wenn die Aufgabe als „eilig“ läuft */
 	override suspend fun getForegroundInfo(): ForegroundInfo {
-		val notification = ChangeNotifier.buildServiceNotification(applicationContext, "Prüft auf Änderungen …")
+		val notification = ChangeNotifier.buildServiceNotification(applicationContext, engine.checkingText())
 		return ForegroundInfo(7_000_002, notification)
 	}
 }

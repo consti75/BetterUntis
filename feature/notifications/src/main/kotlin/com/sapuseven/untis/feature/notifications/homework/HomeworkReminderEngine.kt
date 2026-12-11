@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.notifications.homework
 
+import com.sapuseven.untis.core.ui.utils.AppLanguage
 import com.sapuseven.untis.core.domain.homework.HomeworkCompletionRepository
 
 import android.annotation.SuppressLint
@@ -98,6 +99,8 @@ class HomeworkReminderEngine @Inject constructor(
 		val kind: String = KIND_HOMEWORK,
 		/** Bei Prüfungen: Art oder Name der Prüfung */
 		val title: String? = null,
+		/** Bei selbst eingetragenen Prüfungen: Art (GradeType-Name), Text kommt erst beim Anzeigen in der App-Sprache */
+		val ownType: String? = null,
 	) {
 		val isExam get() = kind != KIND_HOMEWORK
 	}
@@ -211,7 +214,7 @@ class HomeworkReminderEngine @Inject constructor(
 					due = exam.date.toString(),
 					completed = false,
 					kind = KIND_OWN_EXAM,
-					title = ownExamTitle(exam.type)
+					ownType = exam.type.name
 				)
 			}
 		}
@@ -219,14 +222,16 @@ class HomeworkReminderEngine @Inject constructor(
 		runCatching { snapshotFile.writeText(json.encodeToString(ListSerializer(Entry.serializer()), entries)) }
 	}
 
-	private fun ownExamTitle(type: GradeType) = when (type) {
-		GradeType.WRITTEN -> "Klassenarbeit / Test"
-		GradeType.SHORT_TEST -> "Kurztest / Ex"
-		GradeType.VOCAB -> "Vokabeltest"
-		GradeType.PRESENTATION -> "Referat"
-		GradeType.ORAL -> "Mündliche Abfrage"
-		GradeType.OTHER -> "Prüfung"
-	}
+	private fun ownExamTitle(res: Context, type: GradeType) = res.getString(
+		when (type) {
+			GradeType.WRITTEN -> R.string.feature_notifications_mega_exam_type_written
+			GradeType.SHORT_TEST -> R.string.feature_notifications_mega_exam_type_short
+			GradeType.VOCAB -> R.string.feature_notifications_mega_exam_type_vocab
+			GradeType.PRESENTATION -> R.string.feature_notifications_mega_exam_type_presentation
+			GradeType.ORAL -> R.string.feature_notifications_mega_exam_type_oral
+			GradeType.OTHER -> R.string.feature_notifications_mega_exam_type_other
+		}
+	)
 
 	private fun snapshot(): List<Entry> = runCatching {
 		json.decodeFromString(ListSerializer(Entry.serializer()), snapshotFile.readText())
@@ -329,14 +334,15 @@ class HomeworkReminderEngine @Inject constructor(
 	fun setupChannel() {
 		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
 		val manager = context.getSystemService(NotificationManager::class.java) ?: return
+		val res = AppLanguage.localized(context)
 		manager.createNotificationChannel(
-			NotificationChannel(CHANNEL, "Hausaufgaben-Erinnerungen", NotificationManager.IMPORTANCE_HIGH).apply {
-				description = "Erinnert an Hausaufgaben vor dem Fälligkeitstag"
+			NotificationChannel(CHANNEL, res.getString(R.string.feature_notifications_mega_channel_homework_reminders), NotificationManager.IMPORTANCE_HIGH).apply {
+				description = res.getString(R.string.feature_notifications_mega_channel_homework_reminders_desc)
 			}
 		)
 		manager.createNotificationChannel(
-			NotificationChannel(CHANNEL_EXAMS, "Prüfungs-Erinnerungen", NotificationManager.IMPORTANCE_HIGH).apply {
-				description = "Erinnert vor Klassenarbeiten, Tests und anderen Prüfungen"
+			NotificationChannel(CHANNEL_EXAMS, res.getString(R.string.feature_notifications_mega_channel_exam_reminders), NotificationManager.IMPORTANCE_HIGH).apply {
+				description = res.getString(R.string.feature_notifications_mega_channel_exam_reminders_desc)
 			}
 		)
 	}
@@ -349,26 +355,30 @@ class HomeworkReminderEngine @Inject constructor(
 			?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
 			?.let { PendingIntent.getActivity(context, 1, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT) }
 
+		val res = AppLanguage.localized(context)
 		val title: String
 		val text: String
 		if (entry.isExam) {
-			val subject = entry.subjectLong?.takeIf { it.isNotBlank() } ?: entry.subjectShort ?: "Prüfung"
-			val whenText = when {
-				daysLeft <= 0 -> "heute"
-				daysLeft == 1 -> "morgen"
-				else -> "in $daysLeft Tagen"
+			val exam = res.getString(R.string.feature_notifications_mega_exam_type_other)
+			val subject = entry.subjectLong?.takeIf { it.isNotBlank() } ?: entry.subjectShort ?: exam
+			val type = entry.title
+				?: entry.ownType?.let { t -> runCatching { ownExamTitle(res, GradeType.valueOf(t)) }.getOrNull() }
+				?: exam
+			title = "📝 " + when {
+				daysLeft <= 0 -> res.getString(R.string.feature_notifications_mega_exam_reminder_today, subject, type)
+				daysLeft == 1 -> res.getString(R.string.feature_notifications_mega_exam_reminder_tomorrow, subject, type)
+				else -> res.resources.getQuantityString(R.plurals.feature_notifications_mega_exam_reminder_days, daysLeft, subject, type, daysLeft)
 			}
-			title = "📝 $subject – ${entry.title ?: "Prüfung"} $whenText"
-			text = entry.text.trim().ifBlank { "Viel Erfolg beim Lernen!" }
+			text = entry.text.trim().ifBlank { res.getString(R.string.feature_notifications_mega_exam_reminder_good_luck) }
 		} else {
-			val subject = entry.subjectLong?.takeIf { it.isNotBlank() } ?: entry.subjectShort ?: "Hausaufgabe"
-			val whenText = when {
-				daysLeft <= 0 -> "heute fällig"
-				daysLeft == 1 -> "morgen fällig"
-				else -> "fällig in $daysLeft Tagen"
+			val subject = entry.subjectLong?.takeIf { it.isNotBlank() } ?: entry.subjectShort
+				?: res.getString(R.string.feature_notifications_mega_homework_reminder_fallback)
+			title = "📚 " + when {
+				daysLeft <= 0 -> res.getString(R.string.feature_notifications_mega_homework_reminder_today, subject)
+				daysLeft == 1 -> res.getString(R.string.feature_notifications_mega_homework_reminder_tomorrow, subject)
+				else -> res.resources.getQuantityString(R.plurals.feature_notifications_mega_homework_reminder_days, daysLeft, subject, daysLeft)
 			}
-			title = "📚 $subject – $whenText"
-			text = entry.text.trim().ifBlank { "Keine Beschreibung" }
+			text = entry.text.trim().ifBlank { res.getString(R.string.feature_notifications_mega_homework_reminder_no_description) }
 		}
 		val notification = NotificationCompat.Builder(context, if (entry.isExam) CHANNEL_EXAMS else CHANNEL)
 			.setSmallIcon(R.drawable.feature_notifications_clock)

@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.notifications.changes
 
+import com.sapuseven.untis.core.ui.utils.AppLanguage
+import com.sapuseven.untis.feature.notifications.R
 import android.content.Context
 import android.util.Log
 import com.sapuseven.untis.core.datastore.UserSettingsDataSource
@@ -38,13 +40,25 @@ class ChangeWatchEngine @Inject constructor(
 	companion object {
 		private const val TAG = "ChangeWatch"
 		const val DAYS_AHEAD = 7
-
-		fun statusText(result: Result?, hhmm: String): String = when {
-			result == null -> "Zuletzt um $hhmm: Zeitüberschreitung"
-			result.ok -> "Zuletzt geprüft um $hhmm · ${result.message}"
-			else -> "Zuletzt um $hhmm: ${result.message}"
-		}
 	}
+
+	/** Texte in der Sprache der App */
+	private val res get() = AppLanguage.localized(context)
+
+	fun statusText(result: Result?, hhmm: String): String = when {
+		result == null -> res.getString(R.string.feature_notifications_mega_change_status_timeout, hhmm)
+		result.ok -> res.getString(R.string.feature_notifications_mega_change_status_ok, hhmm, result.message)
+		else -> res.getString(R.string.feature_notifications_mega_change_status_error, hhmm, result.message)
+	}
+
+	/** „Prüft auf Änderungen …“ */
+	fun checkingText(): String = res.getString(R.string.feature_notifications_mega_change_checking)
+
+	/** „Wird gestartet …“ */
+	fun startingText(): String = res.getString(R.string.feature_notifications_mega_change_starting)
+
+	/** „Fehler: …“ */
+	fun errorText(message: String): String = res.getString(R.string.feature_notifications_mega_change_error, message)
 
 	/** Status-Benachrichtigung gewünscht? (sobald ein eingeschalteter Nutzer sie will) */
 	suspend fun showStatus(): Boolean =
@@ -87,11 +101,12 @@ class ChangeWatchEngine @Inject constructor(
 	}
 
 	/** Zusatz für den Status, wenn gerade wegen „Nur im WLAN“ seltener geprüft wird */
-	suspend fun restrictedSuffix(): String = if (runCatching { restricted() }.getOrDefault(false)) " · nur WLAN: seltener" else ""
+	suspend fun restrictedSuffix(): String =
+		if (runCatching { restricted() }.getOrDefault(false)) " · " + res.getString(R.string.feature_notifications_mega_change_wifi_only) else ""
 
 	suspend fun check(): Result = mutex.withLock {
 		val users = enabledUsers()
-		if (users.isEmpty()) return Result(true, 0, "Echtzeit-Modus ist aus")
+		if (users.isEmpty()) return Result(true, 0, res.getString(R.string.feature_notifications_mega_change_off))
 
 		var total = 0
 		val errors = mutableListOf<String>()
@@ -105,9 +120,13 @@ class ChangeWatchEngine @Inject constructor(
 		}
 
 		if (errors.isEmpty())
-			Result(true, total, if (total == 0) "Keine Änderungen" else "$total Änderung(en) gefunden")
+			Result(
+				true, total,
+				if (total == 0) res.getString(R.string.feature_notifications_mega_change_none)
+				else res.resources.getQuantityString(R.plurals.feature_notifications_mega_change_found, total, total)
+			)
 		else
-			Result(false, total, "Fehler: ${errors.first().take(120)}")
+			Result(false, total, errorText(errors.first().take(120)))
 	}
 
 	private suspend fun checkUser(user: User): Int {
@@ -126,7 +145,7 @@ class ChangeWatchEngine @Inject constructor(
 				endDate = end,
 			),
 			FromCache.NEVER
-		).firstOrNull() ?: throw IllegalStateException("Keine Antwort vom Server")
+		).firstOrNull() ?: throw IllegalStateException(res.getString(R.string.feature_notifications_mega_change_no_response))
 
 		// MEGA Untis: Änderungen bei ausgeblendeten Fächern nicht melden
 		val hidden = userSettingsDataSource.getSettings(user.id).first().hiddenSubjectsList
@@ -136,7 +155,7 @@ class ChangeWatchEngine @Inject constructor(
 			runCatching { json.decodeFromString(TimetableSnapshot.serializer(), it.readText()) }.getOrNull()
 		}
 
-		val changes = oldSnapshot?.let { TimetableChangeDetector.diff(it, newSnapshot, now) }.orEmpty()
+		val changes = oldSnapshot?.let { TimetableChangeDetector.diff(it, newSnapshot, now, ChangeTexts.from(context)) }.orEmpty()
 
 		// Erst speichern, dann benachrichtigen: so gibt es keine doppelten Meldungen
 		val tmp = File(dir, "${user.id}.json.tmp")

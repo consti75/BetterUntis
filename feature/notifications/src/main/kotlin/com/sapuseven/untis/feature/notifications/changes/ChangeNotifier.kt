@@ -14,7 +14,7 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.sapuseven.untis.core.model.timetable.TimeGrid
 import com.sapuseven.untis.feature.notifications.R
-import kotlinx.datetime.DayOfWeek
+import com.sapuseven.untis.core.ui.utils.AppLanguage
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
@@ -33,15 +33,16 @@ object ChangeNotifier {
 	fun setupChannels(context: Context) {
 		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
 		val manager = context.getSystemService(NotificationManager::class.java) ?: return
+		val c = AppLanguage.localized(context)
 		manager.createNotificationChannel(
-			NotificationChannel(CHANNEL_CHANGES, "Stundenplan-Änderungen", NotificationManager.IMPORTANCE_HIGH).apply {
-				description = "Ausfall, Vertretung, Raumänderung, Prüfung …"
+			NotificationChannel(CHANNEL_CHANGES, c.getString(R.string.feature_notifications_mega_channel_changes), NotificationManager.IMPORTANCE_HIGH).apply {
+				description = c.getString(R.string.feature_notifications_mega_channel_changes_desc)
 				enableVibration(true)
 			}
 		)
 		manager.createNotificationChannel(
-			NotificationChannel(CHANNEL_SERVICE, "Echtzeit-Modus (Hintergrund)", NotificationManager.IMPORTANCE_MIN).apply {
-				description = "Dauerhafte, stumme Anzeige, solange der Echtzeit-Modus läuft"
+			NotificationChannel(CHANNEL_SERVICE, c.getString(R.string.feature_notifications_mega_channel_change_service), NotificationManager.IMPORTANCE_MIN).apply {
+				description = c.getString(R.string.feature_notifications_mega_channel_change_service_desc)
 				setShowBadge(false)
 				setSound(null, null)
 				enableVibration(false)
@@ -65,9 +66,11 @@ object ChangeNotifier {
 		if (changes.isEmpty() || !canPost(context)) return
 		setupChannels(context)
 		val nm = NotificationManagerCompat.from(context)
+		val texts = ChangeTexts.from(context)
+		val c = AppLanguage.localized(context)
 
 		changes.forEach { change ->
-			val title = title(change, timeGrid, now.date)
+			val title = title(change, timeGrid, now.date, texts)
 			val text = text(change)
 			val notification = NotificationCompat.Builder(context, CHANNEL_CHANGES)
 				.setSmallIcon(R.drawable.feature_notifications_clock)
@@ -87,10 +90,10 @@ object ChangeNotifier {
 		if (changes.size > 1) {
 			val summary = NotificationCompat.Builder(context, CHANNEL_CHANGES)
 				.setSmallIcon(R.drawable.feature_notifications_clock)
-				.setContentTitle("Stundenplan geändert")
-				.setContentText("${changes.size} Änderungen")
+				.setContentTitle(c.getString(R.string.feature_notifications_mega_changes_summary_title))
+				.setContentText(c.resources.getQuantityString(R.plurals.feature_notifications_mega_changes_summary, changes.size, changes.size))
 				.setStyle(NotificationCompat.InboxStyle().also { style ->
-					changes.take(6).forEach { style.addLine(title(it, timeGrid, now.date) + " – " + it.headline) }
+					changes.take(6).forEach { style.addLine(title(it, timeGrid, now.date, texts) + " – " + it.headline) }
 				})
 				.setGroup(GROUP_CHANGES)
 				.setGroupSummary(true)
@@ -105,7 +108,7 @@ object ChangeNotifier {
 		setupChannels(context)
 		return NotificationCompat.Builder(context, CHANNEL_SERVICE)
 			.setSmallIcon(R.drawable.feature_notifications_clock)
-			.setContentTitle("Echtzeit-Modus aktiv")
+			.setContentTitle(AppLanguage.localized(context).getString(R.string.feature_notifications_mega_change_service_title))
 			.setContentText(status)
 			.setOngoing(true)
 			.setSilent(true)
@@ -127,42 +130,32 @@ object ChangeNotifier {
 	}
 
 	/** z. B. "Morgen, 3. Std · Geschichte" */
-	fun title(change: LessonChange, timeGrid: TimeGrid?, today: LocalDate): String {
+	fun title(change: LessonChange, timeGrid: TimeGrid?, today: LocalDate, texts: ChangeTexts = ChangeTexts.GERMAN): String {
 		val l = change.lesson
-		val subject = l.subjectLong.ifBlank { l.subject }.ifBlank { "Stunde" }
-		return "${dayLabel(l.start.date, today)}, ${hourLabel(l.start, timeGrid)} · $subject"
+		val subject = l.subjectLong.ifBlank { l.subject }.ifBlank { texts.lesson }
+		return "${dayLabel(l.start.date, today, texts)}, ${hourLabel(l.start, timeGrid, texts)} · $subject"
 	}
 
 	/** z. B. "Fällt aus" oder "Vertretung · Lehrkraft: MÜL → SCH" */
 	fun text(change: LessonChange): String =
 		(listOf(change.headline.replaceFirstChar { it.uppercase() }) + change.details).joinToString(" · ")
 
-	fun dayLabel(date: LocalDate, today: LocalDate): String = when (date) {
-		today -> "Heute"
-		today.plus(DatePeriod(days = 1)) -> "Morgen"
-		today.plus(DatePeriod(days = 2)) -> "Übermorgen"
-		else -> "${weekdayShort(date.dayOfWeek)} ${date.dayOfMonth.toString().padStart(2, '0')}.${date.monthNumber.toString().padStart(2, '0')}."
-	}
-
-	private fun weekdayShort(day: DayOfWeek) = when (day) {
-		DayOfWeek.MONDAY -> "Mo"
-		DayOfWeek.TUESDAY -> "Di"
-		DayOfWeek.WEDNESDAY -> "Mi"
-		DayOfWeek.THURSDAY -> "Do"
-		DayOfWeek.FRIDAY -> "Fr"
-		DayOfWeek.SATURDAY -> "Sa"
-		else -> "So"
+	fun dayLabel(date: LocalDate, today: LocalDate, texts: ChangeTexts = ChangeTexts.GERMAN): String = when (date) {
+		today -> texts.today
+		today.plus(DatePeriod(days = 1)) -> texts.tomorrow
+		today.plus(DatePeriod(days = 2)) -> texts.dayAfterTomorrow
+		else -> texts.dateLabel(date)
 	}
 
 	/** "3. Std" wenn die Startzeit im Stundenraster vorkommt, sonst die Uhrzeit */
-	fun hourLabel(start: LocalDateTime, timeGrid: TimeGrid?): String {
+	fun hourLabel(start: LocalDateTime, timeGrid: TimeGrid?, texts: ChangeTexts = ChangeTexts.GERMAN): String {
 		val unit = timeGrid?.days
 			?.firstOrNull { it.dayOfWeek == start.dayOfWeek }
 			?.units?.firstOrNull { it.startTime == start.time }
 			?: timeGrid?.days?.flatMap { it.units }?.firstOrNull { it.startTime == start.time }
 		val label = unit?.label?.trim().orEmpty()
 		return when {
-			label.isNotEmpty() && label.all { it.isDigit() } -> "$label. Std"
+			label.isNotEmpty() && label.all { it.isDigit() } -> texts.period(label)
 			label.isNotEmpty() -> label
 			else -> start.time.hhmm()
 		}

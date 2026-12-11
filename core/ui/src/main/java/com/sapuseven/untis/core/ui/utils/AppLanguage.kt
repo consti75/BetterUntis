@@ -74,6 +74,18 @@ object AppLanguage {
 		return base.createConfigurationContext(config)
 	}
 
+	/**
+	 * Context in der gewählten App-Sprache für Texte außerhalb einer Activity
+	 * (Benachrichtigungen, Hintergrund-Aufgaben). Ab Android 13 macht das schon das System.
+	 */
+	fun localized(context: Context): Context {
+		if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return context
+		val tag = stored(context)
+		if (tag == SYSTEM) return context
+		val config = Configuration(context.resources.configuration).apply { setLocale(Locale.forLanguageTag(tag)) }
+		return context.createConfigurationContext(config)
+	}
+
 	private fun stored(context: Context): String =
 		context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, SYSTEM) ?: SYSTEM
 }

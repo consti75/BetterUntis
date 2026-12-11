@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.notifications.newcontent
 
+import com.sapuseven.untis.core.ui.utils.AppLanguage
 import android.content.Context
 import android.util.Log
 import androidx.work.Constraints
@@ -71,10 +72,10 @@ class NewContentControllerImpl @Inject constructor(
 
 	override suspend fun checkNow(): String {
 		val outcome = runCatching { engine.check() }.getOrElse { NewContentEngine.Outcome(enabled = true, failed = true) }
-		return context.getString(
+		return AppLanguage.localized(context).getString(
 			when {
 				!outcome.enabled -> com.sapuseven.untis.feature.notifications.R.string.feature_notifications_mega_new_check_off
-				outcome.found > 0 -> return context.resources.getQuantityString(
+				outcome.found > 0 -> return AppLanguage.localized(context).resources.getQuantityString(
 					com.sapuseven.untis.feature.notifications.R.plurals.feature_notifications_mega_new_check_found, outcome.found, outcome.found
 				)
 				outcome.failed -> com.sapuseven.untis.feature.notifications.R.string.feature_notifications_mega_new_check_failed

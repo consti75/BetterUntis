@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.notifications.changes
 
+import com.sapuseven.untis.core.ui.utils.AppLanguage
+import com.sapuseven.untis.feature.notifications.R
 import android.content.Context
 import com.sapuseven.untis.core.domain.changes.ChangeWatchController
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -47,22 +49,32 @@ class ChangeWatchControllerImpl @Inject constructor(
 
 	override suspend fun checkNow(): String = withContext(Dispatchers.IO) {
 		val result = engine.check()
-		if (result.ok) "${result.message} (heute + ${ChangeWatchEngine.DAYS_AHEAD} Tage geprüft)" else result.message
+		if (result.ok) AppLanguage.localized(context).getString(
+			R.string.feature_notifications_mega_change_checked_range, result.message, ChangeWatchEngine.DAYS_AHEAD
+		) else result.message
 	}
 
 	override fun lastStatus(): String? = engine.lastStatus()
 
 	override fun sendTestNotification() {
+		val res = AppLanguage.localized(context)
 		val now = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
 		val tomorrow = LocalDateTime(now.date.plus(DatePeriod(days = 1)), LocalTime(9, 40))
 		val lesson = LessonState(
 			key = "test", start = tomorrow, end = tomorrow,
-			subject = "GE", subjectLong = "Geschichte", teachers = emptyList(), rooms = listOf("A104"),
+			subject = "GE", subjectLong = res.getString(R.string.feature_notifications_mega_change_test_subject), teachers = emptyList(), rooms = listOf("A104"),
 			cancelled = true, exam = false, teacherAbsent = false, irregular = false, info = emptyList()
 		)
 		ChangeNotifier.notifyChanges(
 			context, 0L,
-			listOf(LessonChange(lesson, "fällt aus (Test)", listOf("So sieht eine Änderungs-Benachrichtigung aus"), LessonChange.Kind.CANCELLED)),
+			listOf(
+				LessonChange(
+					lesson,
+					res.getString(R.string.feature_notifications_mega_change_test_headline),
+					listOf(res.getString(R.string.feature_notifications_mega_change_test_detail)),
+					LessonChange.Kind.CANCELLED
+				)
+			),
 			null, now
 		)
 	}

@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.notifications
 
+import com.sapuseven.untis.core.ui.utils.AppLanguage
 import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -74,27 +75,27 @@ class NotificationRepository @Inject constructor(
 				else null,
 				NotificationChannel(
 					CHANNEL_ID_BACKGROUNDERRORS,
-					context.getString(R.string.feature_notifications_channel_backgrounderrors),
+					AppLanguage.localized(context).getString(R.string.feature_notifications_channel_backgrounderrors),
 					NotificationManager.IMPORTANCE_MIN
 				).apply {
 					description =
-						context.getString(R.string.feature_notifications_channel_backgrounderrors_desc)
+						AppLanguage.localized(context).getString(R.string.feature_notifications_channel_backgrounderrors_desc)
 				},
 				NotificationChannel(
 					CHANNEL_ID_BREAKINFO,
-					context.getString(R.string.feature_notifications_channel_breakinfo),
+					AppLanguage.localized(context).getString(R.string.feature_notifications_channel_breakinfo),
 					NotificationManager.IMPORTANCE_LOW
 				).apply {
 					description =
-						context.getString(R.string.feature_notifications_channel_breakinfo_desc)
+						AppLanguage.localized(context).getString(R.string.feature_notifications_channel_breakinfo_desc)
 				},
 				NotificationChannel(
 					CHANNEL_ID_FIRSTLESSON,
-					context.getString(R.string.feature_notifications_channel_firstlesson),
+					AppLanguage.localized(context).getString(R.string.feature_notifications_channel_firstlesson),
 					NotificationManager.IMPORTANCE_LOW
 				).apply {
 					description =
-						context.getString(R.string.feature_notifications_channel_firstlesson_desc)
+						AppLanguage.localized(context).getString(R.string.feature_notifications_channel_firstlesson_desc)
 				},
 			).forEach {
 				notificationManager.createNotificationChannel(it)

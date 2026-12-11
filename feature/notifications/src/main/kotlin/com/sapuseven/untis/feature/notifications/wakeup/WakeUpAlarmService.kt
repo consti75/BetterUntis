@@ -56,6 +56,11 @@ class WakeUpAlarmService : Service() {
 		}
 	}
 
+	/** Texte der Wecker-Meldung in der gewählten App-Sprache */
+	override fun attachBaseContext(newBase: Context) {
+		super.attachBaseContext(com.sapuseven.untis.core.ui.utils.AppLanguage.localized(newBase))
+	}
+
 	@Inject
 	lateinit var engine: WakeUpAlarmEngine
 

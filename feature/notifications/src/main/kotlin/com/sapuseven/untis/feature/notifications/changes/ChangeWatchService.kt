@@ -46,7 +46,7 @@ class ChangeWatchService : Service() {
 
 	private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 	private var checkJob: Job? = null
-	private var lastStatus = "Wird gestartet …"
+	private var lastStatus: String? = null
 
 	companion object {
 		private const val TAG = "ChangeWatch"
@@ -144,7 +144,7 @@ class ChangeWatchService : Service() {
 			stopSelf()
 			return START_NOT_STICKY
 		}
-		goForeground(lastStatus)
+		goForeground(lastStatus ?: engine.startingText())
 
 		if (checkJob?.isActive == true) return START_STICKY
 
@@ -166,16 +166,17 @@ class ChangeWatchService : Service() {
 				val result = withTimeoutOrNull(75_000L) { engine.check() }
 				val time = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).time
 				val hhmm = "%02d:%02d".format(time.hour, time.minute)
-				lastStatus = ChangeWatchEngine.statusText(result, hhmm) + engine.restrictedSuffix()
-				engine.saveStatus(lastStatus)
+				val status = engine.statusText(result, hhmm) + engine.restrictedSuffix()
+				lastStatus = status
+				engine.saveStatus(status)
 			} catch (e: Exception) {
 				Log.w(TAG, "Prüfung fehlgeschlagen", e)
-				lastStatus = "Fehler: ${e.message ?: e::class.simpleName}"
+				lastStatus = engine.errorText(e.message ?: e::class.simpleName.orEmpty())
 			} finally {
 				val saver = runCatching { engine.batterySaver() }.getOrDefault(false)
 				val restricted = runCatching { engine.restricted() }.getOrDefault(false)
 				scheduleNext(this@ChangeWatchService, batterySaver = saver, restricted = restricted)
-				goForeground(lastStatus)
+				goForeground(lastStatus ?: engine.startingText())
 				if (wakeLock.isHeld) wakeLock.release()
 			}
 		}

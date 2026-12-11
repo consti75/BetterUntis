@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.notifications.lateness
 
+import com.sapuseven.untis.core.ui.utils.AppLanguage
 import android.Manifest
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -112,10 +113,10 @@ class TeacherLatenessPromptEngine @Inject constructor(
 		// Leise: man sitzt dabei im Unterricht
 		val channel = NotificationChannel(
 			CHANNEL,
-			context.getString(R.string.feature_notifications_mega_lateness_channel),
+			AppLanguage.localized(context).getString(R.string.feature_notifications_mega_lateness_channel),
 			NotificationManager.IMPORTANCE_DEFAULT
 		).apply {
-			description = context.getString(R.string.feature_notifications_mega_lateness_channel_desc)
+			description = AppLanguage.localized(context).getString(R.string.feature_notifications_mega_lateness_channel_desc)
 			setSound(null, null)
 			enableVibration(false)
 		}
@@ -243,7 +244,7 @@ class TeacherLatenessPromptEngine @Inject constructor(
 			TeacherLatenessCalculator.statsFor(data.entries, prompt.teachers.first().id)?.averageRounded
 		}
 		val title = savedText(minutes)
-		val text = average?.let { context.getString(R.string.feature_notifications_mega_lateness_average, it) }.orEmpty()
+		val text = average?.let { AppLanguage.localized(context).getString(R.string.feature_notifications_mega_lateness_average, it) }.orEmpty()
 		val onWatch = sendDoneToWatch(WearLatenessDone(userId, periodId, saved = true, title = title, text = text))
 		showSaved(userId, title, text, localOnly = onWatch)
 	}
@@ -268,9 +269,9 @@ class TeacherLatenessPromptEngine @Inject constructor(
 			endMillis = endMillis,
 			title = promptTitle(prompt),
 			text = promptText(prompt, startMillis),
-			arrivedLabel = context.getString(R.string.feature_notifications_mega_lateness_arrived),
-			skipLabel = context.getString(R.string.feature_notifications_mega_lateness_skip),
-			savingText = context.getString(R.string.feature_notifications_mega_lateness_saving),
+			arrivedLabel = AppLanguage.localized(context).getString(R.string.feature_notifications_mega_lateness_arrived),
+			skipLabel = AppLanguage.localized(context).getString(R.string.feature_notifications_mega_lateness_skip),
+			savingText = AppLanguage.localized(context).getString(R.string.feature_notifications_mega_lateness_saving),
 		)
 		return runCatching { withTimeoutOrNull(WATCH_TIMEOUT) { watch.sendPrompt(message) } }.getOrNull() == true
 	}
@@ -296,16 +297,16 @@ class TeacherLatenessPromptEngine @Inject constructor(
 				ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
 	private fun promptTitle(prompt: Prompt): String =
-		context.getString(R.string.feature_notifications_mega_lateness_title, prompt.teachers.joinToString(", ") { it.name })
+		AppLanguage.localized(context).getString(R.string.feature_notifications_mega_lateness_title, prompt.teachers.joinToString(", ") { it.name })
 
 	private fun promptText(prompt: Prompt, startMillis: Long): String {
 		val time = android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(startMillis))
-		return context.getString(R.string.feature_notifications_mega_lateness_text, prompt.subject.ifBlank { time }, time)
+		return AppLanguage.localized(context).getString(R.string.feature_notifications_mega_lateness_text, prompt.subject.ifBlank { time }, time)
 	}
 
 	private fun savedText(minutes: Int): String =
-		if (minutes == 0) context.getString(R.string.feature_notifications_mega_lateness_saved_on_time)
-		else context.resources.getQuantityString(R.plurals.feature_notifications_mega_lateness_saved, minutes, minutes)
+		if (minutes == 0) AppLanguage.localized(context).getString(R.string.feature_notifications_mega_lateness_saved_on_time)
+		else AppLanguage.localized(context).resources.getQuantityString(R.plurals.feature_notifications_mega_lateness_saved, minutes, minutes)
 
 	/** [localOnly] = nicht auf die Uhr spiegeln (die Uhr-App zeigt die Nachfrage selbst) */
 	private fun showPrompt(userId: Long, prompt: Prompt, localOnly: Boolean) {
@@ -328,8 +329,8 @@ class TeacherLatenessPromptEngine @Inject constructor(
 			.setUsesChronometer(true)
 			.setTimeoutAfter((endMillis - System.currentTimeMillis()).coerceAtLeast(60_000L))
 			.setContentIntent(openApp())
-			.addAction(0, context.getString(R.string.feature_notifications_mega_lateness_arrived), action(ACTION_ARRIVED, userId, prompt.periodId))
-			.addAction(0, context.getString(R.string.feature_notifications_mega_lateness_skip), action(ACTION_SKIP, userId, prompt.periodId))
+			.addAction(0, AppLanguage.localized(context).getString(R.string.feature_notifications_mega_lateness_arrived), action(ACTION_ARRIVED, userId, prompt.periodId))
+			.addAction(0, AppLanguage.localized(context).getString(R.string.feature_notifications_mega_lateness_skip), action(ACTION_SKIP, userId, prompt.periodId))
 			.setDeleteIntent(action(ACTION_SKIP, userId, prompt.periodId))
 			.build()
 		runCatching { NotificationManagerCompat.from(context).notify(notificationId(userId), notification) }

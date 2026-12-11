@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.notifications.notes
 
+import com.sapuseven.untis.core.ui.utils.AppLanguage
 import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -113,8 +114,8 @@ class LessonNoteReminderEngine @Inject constructor(
 		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
 		val manager = context.getSystemService(NotificationManager::class.java) ?: return
 		manager.createNotificationChannel(
-			NotificationChannel(CHANNEL, context.getString(R.string.feature_notifications_mega_channel_notes), NotificationManager.IMPORTANCE_HIGH).apply {
-				description = context.getString(R.string.feature_notifications_mega_channel_notes_desc)
+			NotificationChannel(CHANNEL, AppLanguage.localized(context).getString(R.string.feature_notifications_mega_channel_notes), NotificationManager.IMPORTANCE_HIGH).apply {
+				description = AppLanguage.localized(context).getString(R.string.feature_notifications_mega_channel_notes_desc)
 			}
 		)
 	}
@@ -127,7 +128,7 @@ class LessonNoteReminderEngine @Inject constructor(
 			?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
 			?.let { PendingIntent.getActivity(context, 1, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT) }
 		val time = note.start.time.toJavaLocalTime().format(DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT))
-		val title = "📌 " + context.getString(R.string.feature_notifications_mega_note_title, note.subjectName, time)
+		val title = "📌 " + AppLanguage.localized(context).getString(R.string.feature_notifications_mega_note_title, note.subjectName, time)
 		val notification = NotificationCompat.Builder(context, CHANNEL)
 			.setSmallIcon(R.drawable.feature_notifications_clock)
 			.setContentTitle(title)

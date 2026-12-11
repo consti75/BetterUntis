@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.notifications.wakeup
 
+import com.sapuseven.untis.core.ui.utils.AppLanguage
 import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -94,10 +95,10 @@ class WakeUpAlarmEngine @Inject constructor(
 		// Der Ton kommt vom Wecker selbst (Weckerlautstärke), nicht vom Kanal
 		val channel = NotificationChannel(
 			CHANNEL,
-			context.getString(R.string.feature_notifications_mega_wake_up_channel),
+			AppLanguage.localized(context).getString(R.string.feature_notifications_mega_wake_up_channel),
 			NotificationManager.IMPORTANCE_HIGH
 		).apply {
-			description = context.getString(R.string.feature_notifications_mega_wake_up_channel_desc)
+			description = AppLanguage.localized(context).getString(R.string.feature_notifications_mega_wake_up_channel_desc)
 			setSound(null, null)
 			enableVibration(false)
 			lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC

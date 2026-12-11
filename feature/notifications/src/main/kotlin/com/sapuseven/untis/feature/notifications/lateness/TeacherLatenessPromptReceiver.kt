@@ -29,7 +29,7 @@ class TeacherLatenessPromptReceiver : BroadcastReceiver() {
 				when (intent.action) {
 					TeacherLatenessPromptEngine.ACTION_PROMPT -> if (userId >= 0) engine.onPrompt(userId)
 					TeacherLatenessPromptEngine.ACTION_ARRIVED -> if (userId >= 0) engine.onArrived(userId, periodId)
-					TeacherLatenessPromptEngine.ACTION_SKIP -> if (userId >= 0) engine.onSkip(userId)
+					TeacherLatenessPromptEngine.ACTION_SKIP -> if (userId >= 0) engine.onSkip(userId, periodId.takeIf { it >= 0 })
 				}
 			} catch (_: Exception) {
 			} finally {

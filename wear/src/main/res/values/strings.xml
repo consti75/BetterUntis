@@ -3,4 +3,6 @@
 	<string name="app_name">MEGA Untis</string>
 	<string name="tile_label">Nächste Stunde</string>
 	<string name="complication_label">Nächste Stunde</string>
+	<string name="lateness_channel">Verspätung der Lehrkraft</string>
+	<string name="lateness_channel_desc">Fragt zu Stundenbeginn, ob die Lehrkraft schon da ist (kurzes Vibrieren)</string>
 </resources>

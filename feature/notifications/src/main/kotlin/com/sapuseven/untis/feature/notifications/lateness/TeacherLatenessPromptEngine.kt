@@ -22,14 +22,19 @@ import com.sapuseven.untis.core.domain.repository.TimetableRepository
 import com.sapuseven.untis.core.domain.repository.UserRepository
 import com.sapuseven.untis.core.model.timetable.Period
 import com.sapuseven.untis.core.model.user.User
+import com.sapuseven.untis.core.model.wear.WearLatenessDone
+import com.sapuseven.untis.core.model.wear.WearLatenessPrompt
 import com.sapuseven.untis.feature.notifications.R
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.datetime.Clock
+import kotlinx.datetime.Instant
 import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -49,6 +54,10 @@ import javax.inject.Singleton
  * Bei jeder Stunde (Einstellung „Bei jeder Stunde nachfragen“) oder nur für Lehrkräfte,
  * die man in den Einstellungen oder in den Stunden-Details ausgewählt hat.
  * Ausfälle, ausgeblendete Fächer und die zweite Hälfte einer Doppelstunde werden übersprungen.
+ *
+ * Ist eine Uhr mit MEGA Untis verbunden, zeigt die Uhr-App die Nachfrage selbst (mit kurzem
+ * Vibrieren); die Antwort von der Uhr wird hier gespeichert. Die Handy-Benachrichtigung bleibt
+ * dann auf dem Handy, damit sie nicht doppelt auf der Uhr erscheint.
  */
 @Singleton
 class TeacherLatenessPromptEngine @Inject constructor(
@@ -57,6 +66,7 @@ class TeacherLatenessPromptEngine @Inject constructor(
 	private val userSettingsDataSource: UserSettingsDataSource,
 	private val timetableRepository: TimetableRepository,
 	private val repository: TeacherLatenessRepository,
+	private val watch: TeacherLatenessWatch,
 ) {
 	companion object {
 		private const val TAG = "TeacherLateness"
@@ -69,6 +79,7 @@ class TeacherLatenessPromptEngine @Inject constructor(
 		private const val REQUEST_BASE = 7_700_000
 		private const val NOTIFICATION_BASE = 7_800_000
 		private const val DAYS_AHEAD = 7
+		private const val WATCH_TIMEOUT = 5_000L
 	}
 
 	@Serializable
@@ -182,22 +193,47 @@ class TeacherLatenessPromptEngine @Inject constructor(
 			write(userId, Stored(next = null, active = prompt))
 			prompt
 		}
-		if (prompt != null) showPrompt(userId, prompt)
-		reschedule(userId, loadTimeoutMillis = 6_000)
+		coroutineScope {
+			// Nächste Stunde planen, während die Uhr gefragt wird (ein Empfänger hat nur wenige Sekunden)
+			val next = async { reschedule(userId, loadTimeoutMillis = 6_000) }
+			if (prompt != null && canNotify()) {
+				val onWatch = sendToWatch(userId, prompt)
+				showPrompt(userId, prompt, localOnly = onWatch)
+			}
+			next.await()
+		}
 	}
 
-	/** „Jetzt da“: Minuten seit Stundenbeginn speichern */
-	suspend fun onArrived(userId: Long, periodId: Long) {
+	/** Die Uhr kann die Nachfrage nicht zeigen → Handy-Benachrichtigung doch auf die Uhr spiegeln */
+	fun onWatchCannotShow(userId: Long, periodId: Long) {
+		val prompt = runCatching { read(userId).active }.getOrNull()?.takeIf { it.periodId == periodId } ?: return
+		showPrompt(userId, prompt, localOnly = false)
+	}
+
+	/**
+	 * „Jetzt da“: Minuten seit Stundenbeginn speichern.
+	 * [atMillis] = Zeitpunkt des Tippens (von der Uhr); sonst jetzt.
+	 */
+	suspend fun onArrived(userId: Long, periodId: Long, atMillis: Long? = null) {
+		var otherActive = false
 		val prompt = mutex.withLock {
 			val stored = read(userId)
+			otherActive = stored.active != null && stored.active.periodId != periodId
 			stored.active?.takeIf { it.periodId == periodId }?.also { write(userId, stored.copy(active = null)) }
-		} ?: return cancelNotification(userId)
+		}
+		if (prompt == null) {
+			// Schon beantwortet; eine neuere Nachfrage bleibt stehen
+			if (!otherActive) cancelNotification(userId)
+			sendDoneToWatch(WearLatenessDone(userId, periodId, saved = false))
+			return
+		}
 		val start = LocalDateTime.parse(prompt.start)
 		val end = LocalDateTime.parse(prompt.end)
-		val now = Clock.System.now().toLocalDateTime(zone)
+		val now = (atMillis?.let { Instant.fromEpochMilliseconds(it) } ?: Clock.System.now()).toLocalDateTime(zone)
 		val minutes = TeacherLatenessCalculator.minutesLate(start, end, now, zone)
 		if (minutes == null) {
 			cancelNotification(userId)
+			sendDoneToWatch(WearLatenessDone(userId, periodId, saved = false))
 			return
 		}
 		repository.record(userId, prompt.teachers.map {
@@ -206,13 +242,41 @@ class TeacherLatenessPromptEngine @Inject constructor(
 		val average = repository.observe(userId).first().let { data ->
 			TeacherLatenessCalculator.statsFor(data.entries, prompt.teachers.first().id)?.averageRounded
 		}
-		showSaved(userId, minutes, average)
+		val title = savedText(minutes)
+		val text = average?.let { context.getString(R.string.feature_notifications_mega_lateness_average, it) }.orEmpty()
+		val onWatch = sendDoneToWatch(WearLatenessDone(userId, periodId, saved = true, title = title, text = text))
+		showSaved(userId, title, text, localOnly = onWatch)
 	}
 
-	fun onSkip(userId: Long) {
+	/** „Nicht erfassen“ oder weggewischt. [periodId] = zu welcher Stunde (null = die aktuelle) */
+	suspend fun onSkip(userId: Long, periodId: Long? = null) {
+		val active = runCatching { read(userId).active }.getOrNull()
+		// Eine neuere Nachfrage nicht wegen einer alten Antwort entfernen
+		if (periodId != null && active != null && active.periodId != periodId) return
 		cancelNotification(userId)
 		runCatching { write(userId, read(userId).copy(active = null)) }
+		sendDoneToWatch(WearLatenessDone(userId, periodId ?: active?.periodId ?: -1, saved = false))
 	}
+
+	private suspend fun sendToWatch(userId: Long, prompt: Prompt): Boolean {
+		val startMillis = LocalDateTime.parse(prompt.start).toInstant(zone).toEpochMilliseconds()
+		val endMillis = LocalDateTime.parse(prompt.end).toInstant(zone).toEpochMilliseconds()
+		val message = WearLatenessPrompt(
+			userId = userId,
+			periodId = prompt.periodId,
+			startMillis = startMillis,
+			endMillis = endMillis,
+			title = promptTitle(prompt),
+			text = promptText(prompt, startMillis),
+			arrivedLabel = context.getString(R.string.feature_notifications_mega_lateness_arrived),
+			skipLabel = context.getString(R.string.feature_notifications_mega_lateness_skip),
+			savingText = context.getString(R.string.feature_notifications_mega_lateness_saving),
+		)
+		return runCatching { withTimeoutOrNull(WATCH_TIMEOUT) { watch.sendPrompt(message) } }.getOrNull() == true
+	}
+
+	private suspend fun sendDoneToWatch(done: WearLatenessDone): Boolean =
+		runCatching { withTimeoutOrNull(WATCH_TIMEOUT) { watch.sendDone(done) } }.getOrNull() == true
 
 	private fun Period.toPrompt(ask: Set<Long>): Prompt {
 		val teachers = TeacherLatenessCalculator.activeTeachers(this)
@@ -231,22 +295,29 @@ class TeacherLatenessPromptEngine @Inject constructor(
 		Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
 				ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
-	private fun showPrompt(userId: Long, prompt: Prompt) {
+	private fun promptTitle(prompt: Prompt): String =
+		context.getString(R.string.feature_notifications_mega_lateness_title, prompt.teachers.joinToString(", ") { it.name })
+
+	private fun promptText(prompt: Prompt, startMillis: Long): String {
+		val time = android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(startMillis))
+		return context.getString(R.string.feature_notifications_mega_lateness_text, prompt.subject.ifBlank { time }, time)
+	}
+
+	private fun savedText(minutes: Int): String =
+		if (minutes == 0) context.getString(R.string.feature_notifications_mega_lateness_saved_on_time)
+		else context.resources.getQuantityString(R.plurals.feature_notifications_mega_lateness_saved, minutes, minutes)
+
+	/** [localOnly] = nicht auf die Uhr spiegeln (die Uhr-App zeigt die Nachfrage selbst) */
+	private fun showPrompt(userId: Long, prompt: Prompt, localOnly: Boolean) {
 		if (!canNotify()) return
 		setupChannel()
 		val startMillis = LocalDateTime.parse(prompt.start).toInstant(zone).toEpochMilliseconds()
 		val endMillis = LocalDateTime.parse(prompt.end).toInstant(zone).toEpochMilliseconds()
-		val names = prompt.teachers.joinToString(", ") { it.name }
-		val time = android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(startMillis))
 		val notification = NotificationCompat.Builder(context, CHANNEL)
 			.setSmallIcon(R.drawable.feature_notifications_clock)
-			.setContentTitle(context.getString(R.string.feature_notifications_mega_lateness_title, names))
-			.setContentText(
-				context.getString(
-					R.string.feature_notifications_mega_lateness_text,
-					prompt.subject.ifBlank { time }, time
-				)
-			)
+			.setContentTitle(promptTitle(prompt))
+			.setContentText(promptText(prompt, startMillis))
+			.setLocalOnly(localOnly)
 			.setCategory(NotificationCompat.CATEGORY_REMINDER)
 			.setPriority(NotificationCompat.PRIORITY_DEFAULT)
 			.setSilent(true)
@@ -264,16 +335,13 @@ class TeacherLatenessPromptEngine @Inject constructor(
 		runCatching { NotificationManagerCompat.from(context).notify(notificationId(userId), notification) }
 	}
 
-	private fun showSaved(userId: Long, minutes: Int, average: Int?) {
+	private fun showSaved(userId: Long, title: String, text: String, localOnly: Boolean) {
 		if (!canNotify()) return
-		val text = if (minutes == 0) context.getString(R.string.feature_notifications_mega_lateness_saved_on_time)
-		else context.resources.getQuantityString(R.plurals.feature_notifications_mega_lateness_saved, minutes, minutes)
 		val notification = NotificationCompat.Builder(context, CHANNEL)
 			.setSmallIcon(R.drawable.feature_notifications_clock)
-			.setContentTitle(text)
-			.apply {
-				average?.let { setContentText(context.getString(R.string.feature_notifications_mega_lateness_average, it)) }
-			}
+			.setContentTitle(title)
+			.apply { if (text.isNotEmpty()) setContentText(text) }
+			.setLocalOnly(localOnly)
 			.setSilent(true)
 			.setAutoCancel(true)
 			.setTimeoutAfter(15_000L)

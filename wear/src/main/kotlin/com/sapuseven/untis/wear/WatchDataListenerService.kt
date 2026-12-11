@@ -7,14 +7,26 @@ import com.google.android.gms.wearable.DataMapItem
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.Wearable
 import com.google.android.gms.wearable.WearableListenerService
+import com.sapuseven.untis.core.model.wear.WearLateness
 import com.sapuseven.untis.core.model.wear.WearPayload
 import java.util.concurrent.TimeUnit
 
-/** Wird von Wear OS gestartet, sobald das Handy neue Daten schickt */
+/** Wird von Wear OS gestartet, sobald das Handy neue Daten oder eine Nachfrage schickt */
 class WatchDataListenerService : WearableListenerService() {
 	override fun onMessageReceived(event: MessageEvent) {
-		if (event.path == WearPayload.PATH_LESSON_DETAILS_RESULT) {
-			WearPayload.decodeDetails(event.data)?.let(WatchStore::onDetails)
+		when (event.path) {
+			WearPayload.PATH_LESSON_DETAILS_RESULT -> WearPayload.decodeDetails(event.data)?.let(WatchStore::onDetails)
+			// „Ist die Lehrkraft schon da?“
+			WearLateness.PATH_PROMPT -> {
+				val prompt = WearLateness.decodePrompt(event.data) ?: return
+				if (!LatenessNotifier.showPrompt(this, prompt)) {
+					// Uhr darf nichts zeigen → Handy soll seine Benachrichtigung auf die Uhr spiegeln
+					WatchStore.sendToPhoneBlocking(
+						this, WearLateness.PATH_NOT_SHOWN, WearLateness.notShownMessage(prompt.userId, prompt.periodId)
+					)
+				}
+			}
+			WearLateness.PATH_DONE -> WearLateness.decodeDone(event.data)?.let { LatenessNotifier.showDone(this, it) }
 		}
 	}
 

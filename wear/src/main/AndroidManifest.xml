@@ -3,6 +3,9 @@
 
 	<uses-feature android:name="android.hardware.type.watch" />
 	<uses-permission android:name="android.permission.WAKE_LOCK" />
+	<!-- Nachfrage „Ist die Lehrkraft schon da?“ auf der Uhr -->
+	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+	<uses-permission android:name="android.permission.VIBRATE" />
 
 	<application
 		android:allowBackup="true"
@@ -40,6 +43,11 @@
 					android:scheme="wear" />
 			</intent-filter>
 		</service>
+
+		<!-- Knöpfe „Jetzt da“ / „Nicht erfassen“ -->
+		<receiver
+			android:name=".LatenessActionReceiver"
+			android:exported="false" />
 
 		<!-- Kachel: nächste Stunde -->
 		<service

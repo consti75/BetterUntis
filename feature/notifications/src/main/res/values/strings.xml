@@ -35,4 +35,5 @@
         <item quantity="one">Saved: %d minute late</item>
         <item quantity="other">Saved: %d minutes late</item>
     </plurals>
+    <string name="feature_notifications_mega_lateness_saving">Saving …</string>
 </resources>

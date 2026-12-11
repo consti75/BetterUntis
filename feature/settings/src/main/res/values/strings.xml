@@ -750,7 +750,7 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_lateness_teachers_empty">No teachers found in your timetable. Open your timetable once while online and try again.</string>
     <string name="feature_settings_mega_lateness_teacher_unknown">Teacher not in the current timetable</string>
     <string name="feature_settings_mega_lateness_how">How it works</string>
-    <string name="feature_settings_mega_lateness_how_desc">Lessons that are cancelled, hidden subjects and the second half of a double lesson are skipped. Averages per teacher: More → Teacher lateness. Everything stays on your phone.</string>
+    <string name="feature_settings_mega_lateness_how_desc">Lessons that are cancelled, hidden subjects and the second half of a double lesson are skipped. With the MEGA Untis watch app the question also appears on your watch (short vibration) – just tap “Here now” there. Averages per teacher: More → Teacher lateness. Everything stays on your phone.</string>
     <plurals name="feature_settings_mega_lateness_teachers_count">
         <item quantity="one">%d teacher chosen</item>
         <item quantity="other">%d teachers chosen</item>

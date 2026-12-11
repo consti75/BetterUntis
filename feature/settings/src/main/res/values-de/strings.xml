@@ -725,7 +725,7 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_lateness_teachers_empty">Im Stundenplan wurden keine Lehrkräfte gefunden. Öffne den Stundenplan einmal mit Internet und versuche es dann noch einmal.</string>
     <string name="feature_settings_mega_lateness_teacher_unknown">Lehrkraft nicht im aktuellen Stundenplan</string>
     <string name="feature_settings_mega_lateness_how">So funktioniert’s</string>
-    <string name="feature_settings_mega_lateness_how_desc">Ausfälle, ausgeblendete Fächer und die zweite Hälfte einer Doppelstunde werden übersprungen. Durchschnitt pro Lehrkraft: Mehr → Lehrer-Verspätung. Alles bleibt nur auf deinem Handy.</string>
+    <string name="feature_settings_mega_lateness_how_desc">Ausfälle, ausgeblendete Fächer und die zweite Hälfte einer Doppelstunde werden übersprungen. Mit der MEGA-Untis-Uhr-App kommt die Frage auch auf die Uhr (kurzes Vibrieren) – „Jetzt da“ dort tippen genügt. Durchschnitt pro Lehrkraft: Mehr → Lehrer-Verspätung. Alles bleibt nur auf deinem Handy.</string>
     <plurals name="feature_settings_mega_lateness_teachers_count">
         <item quantity="one">%d Lehrkraft ausgewählt</item>
         <item quantity="other">%d Lehrkräfte ausgewählt</item>

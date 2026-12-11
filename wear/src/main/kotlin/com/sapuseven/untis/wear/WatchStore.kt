@@ -157,6 +157,9 @@ object WatchStore {
 		}
 	}
 
+	/** Nachricht ans Handy (blockiert kurz – nur aus Hintergrund-Threads aufrufen) */
+	fun sendToPhoneBlocking(context: Context, path: String, data: ByteArray): Boolean = sendToPhone(context, path, data)
+
 	private fun sendToPhone(context: Context, path: String, data: ByteArray): Boolean = runCatching {
 		val nodes = Tasks.await(Wearable.getNodeClient(context).connectedNodes, 10, TimeUnit.SECONDS)
 		nodes.forEach { node ->

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_3">
+        <item>Noten: Auf- und Zuklappen eines Fachs lässt die Liste nicht mehr springen oder Lücken zeigen</item>
+        <item>Noten: Haupt-/Nebenfach-Menü neu gestaltet – abgerundet, im Stil der App (mit Glas-Optik als Glasfläche)</item>
+        <item>Fehlzeiten und Prüfungen: die Seite zeigt beim Öffnen nicht mehr kurz unfertige Zahlen oder Einträge</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_2">
         <item>Jetzt-Kästchen: die Uhrzeit steht wieder vollständig da („bis 11:40 Uhr“), die Restzeit unten rechts</item>
         <item>Ferien-Countdown: der heutige Tag zählt nicht mehr mit, sobald die letzte Stunde vorbei ist</item>

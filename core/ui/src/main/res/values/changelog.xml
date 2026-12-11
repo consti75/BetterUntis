@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_3">
+        <item>Grades: opening and closing a subject no longer makes the list jump or leave gaps</item>
+        <item>Grades: main/minor subject menu redesigned – rounded, in the app\'s look (with glass look as a glass panel)</item>
+        <item>Absences and exams: the page no longer briefly shows unfinished numbers or entries when opened</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_2">
         <item>Now box: the end time is shown in full again (“until 11:40”), the remaining time sits at the bottom right</item>
         <item>Holiday countdown: today no longer counts as soon as today\'s last lesson is over</item>

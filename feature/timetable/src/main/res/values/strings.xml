@@ -543,4 +543,6 @@
     </plurals>
     <string name="feature_timetable_mega_lateness_tile">Teacher lateness</string>
     <string name="feature_timetable_mega_lateness_ask_all_on">On for every lesson (Settings → Notifications)</string>
+    <string name="feature_timetable_mega_glance_left">%1$d min left</string>
+    <string name="feature_timetable_mega_glance_in">in %1$d min</string>
 </resources>

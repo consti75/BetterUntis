@@ -164,6 +164,15 @@ private fun LessonCard(item: LessonGlanceItem, isNow: Boolean, now: LocalDateTim
 		if (total > 0f) (done / total).coerceIn(0f, 1f) else null
 	} else null
 
+	// MEGA Untis: klein und deutlich, wie lange die Stunde noch geht bzw. wann die nächste anfängt
+	val badge = if (isNow) {
+		val left = minutesBetween(now, event.end)
+		if (left > 0) stringResource(R.string.feature_timetable_mega_glance_left, left) else null
+	} else {
+		val until = minutesBetween(now, event.start)
+		if (event.start.date == now.date && until in 1..60) stringResource(R.string.feature_timetable_mega_glance_in, until) else null
+	}
+
 	GlanceCard(
 		label = label,
 		title = title,
@@ -172,7 +181,15 @@ private fun LessonCard(item: LessonGlanceItem, isNow: Boolean, now: LocalDateTim
 		highlighted = isNow,
 		progress = progress,
 		onClick = onClick,
+		badge = badge,
 	)
+}
+
+/** Ganze Minuten von [from] bis [to] (aufgerundet, damit „noch 1 Min“ bis zum Schluss stehen bleibt) */
+internal fun minutesBetween(from: LocalDateTime, to: LocalDateTime): Int {
+	val zone = TimeZone.currentSystemDefault()
+	val seconds = (to.toInstant(zone) - from.toInstant(zone)).inWholeSeconds
+	return if (seconds <= 0) 0 else ((seconds + 59) / 60).toInt()
 }
 
 /** Gerade keine Stunde: Pause oder Schluss für heute */
@@ -219,6 +236,7 @@ private fun GlanceCard(
 	highlighted: Boolean,
 	progress: Float?,
 	onClick: (() -> Unit)?,
+	badge: String? = null,
 ) {
 	val shape = RoundedCornerShape(16.dp)
 	val interaction = remember { MutableInteractionSource() }
@@ -241,14 +259,31 @@ private fun GlanceCard(
 			)
 			Spacer(Modifier.width(8.dp))
 			Column(Modifier.weight(1f)) {
-				Text(
-					text = label,
-					style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, letterSpacing = 0.3.sp),
-					fontWeight = FontWeight.Black,
-					color = if (highlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-					maxLines = 1,
-					overflow = TextOverflow.Ellipsis
-				)
+				Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+					Text(
+						text = label,
+						style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, letterSpacing = 0.3.sp),
+						fontWeight = FontWeight.Black,
+						color = if (highlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+						maxLines = 1,
+						overflow = TextOverflow.Ellipsis,
+						modifier = Modifier.weight(1f, fill = false)
+					)
+					if (badge != null) {
+						Spacer(Modifier.width(4.dp))
+						Text(
+							text = badge,
+							style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+							fontWeight = FontWeight.Bold,
+							color = if (highlighted) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSecondaryContainer,
+							maxLines = 1,
+							modifier = Modifier
+								.clip(RoundedCornerShape(50))
+								.background(if (highlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer)
+								.padding(horizontal = 6.dp, vertical = 1.dp)
+						)
+					}
+				}
 				Text(
 					text = title,
 					style = MaterialTheme.typography.titleSmall,

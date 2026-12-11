@@ -522,4 +522,6 @@
     </plurals>
     <string name="feature_timetable_mega_lateness_tile">Lehrer-Verspätung</string>
     <string name="feature_timetable_mega_lateness_ask_all_on">Für jede Stunde eingeschaltet (Einstellungen → Benachrichtigungen)</string>
+    <string name="feature_timetable_mega_glance_left">noch %1$d Min</string>
+    <string name="feature_timetable_mega_glance_in">in %1$d Min</string>
 </resources>

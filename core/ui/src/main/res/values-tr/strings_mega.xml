@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="all_datepicker_month_next">Sonraki ay</string>
+	<string name="all_datepicker_month_previous">Önceki ay</string>
+	<string name="all_datepicker_select">Tarih seç</string>
+	<string name="all_timepicker_select">Saat seç</string>
+	<string name="core_ui_action_close">Kapat</string>
+	<string name="core_ui_app_icon_calendar">Takvim</string>
+	<string name="core_ui_app_icon_category_classic">Klasik simgeler</string>
+	<string name="core_ui_app_icon_category_featured">Öne çıkanlar</string>
+	<string name="core_ui_app_icon_category_gradient">Renk geçişleri</string>
+	<string name="core_ui_app_icon_category_solid">Düz renk</string>
+	<string name="core_ui_app_icon_changed">Uygulama simgesi değiştirildi. Ana ekranın birkaç saniyeye ihtiyacı olabilir.</string>
+	<string name="core_ui_app_icon_classic">Klasik</string>
+	<string name="core_ui_app_icon_classic_dark">Klasik koyu</string>
+	<string name="core_ui_app_icon_classic_red">Klasik kırmızı</string>
+	<string name="core_ui_app_icon_close">Kapat</string>
+	<string name="core_ui_app_icon_custom">Kısayol olarak kendi resmin…</string>
+	<string name="core_ui_app_icon_custom_desc">Galerinden bir fotoğraf ana ekrana kısayol olarak yerleştirilir. (Android, rastgele resimlerin gerçek uygulama simgesi olmasına izin vermez.)</string>
+	<string name="core_ui_app_icon_custom_failed">Kısayol oluşturulamadı. Xiaomi\'de: Uygulama bilgisi → Diğer izinler → \"Ana ekran kısayolları\"na izin ver.</string>
+	<string name="core_ui_app_icon_custom_requested">Kısayolu ana ekranında onayla. Hiçbir şey görünmezse: Uygulama bilgisi → Diğer izinler → \"Ana ekran kısayolları\"na izin ver.</string>
+	<string name="core_ui_app_icon_desc">MEGA Untis\'in ana ekranında nasıl görüneceğini seç</string>
+	<string name="core_ui_app_icon_grid_dark">Ders programı koyu</string>
+	<string name="core_ui_app_icon_grid_light">Ders programı açık</string>
+	<string name="core_ui_app_icon_hint">Not: değiştirdikten sonra simge ana ekranda başka bir yere taşınabilir.</string>
+	<string name="core_ui_app_icon_mega">MEGA (varsayılan)</string>
+	<string name="core_ui_app_icon_mega_aurora">Kuzey ışıkları</string>
+	<string name="core_ui_app_icon_mega_blue">Mavi</string>
+	<string name="core_ui_app_icon_mega_bluehour">Mavi saat</string>
+	<string name="core_ui_app_icon_mega_dark">Koyu</string>
+	<string name="core_ui_app_icon_mega_dusk">Alacakaranlık</string>
+	<string name="core_ui_app_icon_mega_flame">Alev</string>
+	<string name="core_ui_app_icon_mega_glass">Cam</string>
+	<string name="core_ui_app_icon_mega_golden">Altın saat</string>
+	<string name="core_ui_app_icon_mega_green">Yeşil</string>
+	<string name="core_ui_app_icon_mega_light">Açık</string>
+	<string name="core_ui_app_icon_mega_midnight">Gece yarısı</string>
+	<string name="core_ui_app_icon_mega_minimal">Minimalist</string>
+	<string name="core_ui_app_icon_mega_neon">Neon</string>
+	<string name="core_ui_app_icon_mega_night">Yıldızlı gece</string>
+	<string name="core_ui_app_icon_mega_ocean">Okyanus</string>
+	<string name="core_ui_app_icon_mega_pixel">Pikselli</string>
+	<string name="core_ui_app_icon_mega_rainbow">Gökkuşağı</string>
+	<string name="core_ui_app_icon_mega_red">Kırmızı</string>
+	<string name="core_ui_app_icon_mega_sunrise">Gün doğumu</string>
+	<string name="core_ui_app_icon_mega_sunset">Gün batımı</string>
+	<string name="core_ui_app_icon_mega_violet">Mor</string>
+	<string name="core_ui_app_icon_open_app_info">Uygulama bilgisini aç</string>
+	<string name="core_ui_app_icon_title">Uygulama simgesi</string>
+	<string name="core_ui_app_icon_u_black">U siyah</string>
+	<string name="core_ui_app_icon_u_blue">U mavi</string>
+	<string name="core_ui_app_icon_u_green">U yeşil</string>
+	<string name="core_ui_app_icon_u_pink">U pembe</string>
+	<string name="core_ui_app_icon_u_purple">U mor</string>
+	<string name="core_ui_app_icon_u_red">U kırmızı</string>
+	<string name="core_ui_app_icon_u_teal">U turkuaz</string>
+	<string name="core_ui_button_cancel">İptal</string>
+	<string name="core_ui_button_copy">Kopyala</string>
+	<string name="core_ui_button_ok">Tamam</string>
+	<string name="core_ui_link_open">Bağlantıyı aç</string>
+	<string name="core_ui_onboarding_back">Geri</string>
+	<string-array name="core_ui_onboarding_more_points">
+		<item>İstatistikler: hangi öğretmen ne sıklıkla yoktu (son ay, yarıyıl veya öğretim yılı)</item>
+		<item>Öğretmen gecikmesi: bir öğretmenin ne kadar geç geldiğini not et ve ortalamayı gör</item>
+		<item>Diğer sınıfların, öğretmenlerin ve dersliklerin programları ile boş derslikler</item>
+		<item>Bilgi Merkezi: mesajlar, ödevler (işaretle!), sınavlar ve devamsızlıklar</item>
+		<item>“Neye ihtiyacım var?” hesaplayıcısıyla notlar – hedefin için hangi nota ihtiyacın olduğunu gösterir</item>
+	</string-array>
+	<string name="core_ui_onboarding_more_text">Daha fazlasını “Daha fazla” bölümünde ve Bilgi Merkezi\'nde bulabilirsin.</string>
+	<string name="core_ui_onboarding_more_title">Çok daha fazlası</string>
+	<string name="core_ui_onboarding_news_enable">🔔 Yeni mesajlar, ödevler ve sınavlar için bana bildir</string>
+	<string name="core_ui_onboarding_news_enabled">✓ Açık</string>
+	<string name="core_ui_onboarding_next">İleri</string>
+	<string name="core_ui_onboarding_notes_text">Bir derse dokun → “Notum”. Örneğin “Spor kıyafetini getir” yaz ve bir önceki akşam, sabah ya da dersten kısa süre önce hatırlatma al. Küçük sarı bir işaret notu olan dersleri gösterir.</string>
+	<string name="core_ui_onboarding_notes_title">Kendi notların</string>
+	<string-array name="core_ui_onboarding_notify_points">
+		<item>Gerçek zamanlı program değişiklikleri (iptal, yerine ders, derslik değişikliği)</item>
+		<item>Yeni mesajlar, ödevler ve sınavlar</item>
+		<item>Ödevler, sınavlar ve notların için hatırlatıcılar</item>
+		<item>İlk dersten önce alarm – ilk ders iptal olursa kendini ayarlar</item>
+	</string-array>
+	<string name="core_ui_onboarding_notify_text">Uygulama sana bildirim gönderebilir – neyle ilgili olacağına sen karar verirsin. Her şey Ayarlar → Bildirimler\'den değiştirilebilir.</string>
+	<string name="core_ui_onboarding_notify_title">Her zaman güncel</string>
+	<string name="core_ui_onboarding_now_text">Üstte şu anda hangi dersin olduğunu ve sırada ne olduğunu görürsün – küçük bir “12 dk kaldı” ya da “5 dk sonra” ile, böylece ne kadar kaldığını hep bilirsin.</string>
+	<string name="core_ui_onboarding_now_title">Şimdi ve sonra</string>
+	<string-array name="core_ui_onboarding_settings_points">
+		<item>Renkler, renk paketleri ve cam görünümü</item>
+		<item>Kendi uygulama simgeni seç</item>
+		<item>Almadığın dersleri gizle</item>
+		<item>Ana ekran widget\'ları ve Wear OS saat</item>
+		<item>Üstteki arama her ayarı bulur</item>
+		<item>Bu turu istediğin zaman yeniden açabilirsin: Ayarlar → Hakkında</item>
+	</string-array>
+	<string name="core_ui_onboarding_settings_text">Ayarlarda neredeyse her şeyi değiştirebilirsin.</string>
+	<string name="core_ui_onboarding_settings_title">Uygulamayı kendine göre yap</string>
+	<string name="core_ui_onboarding_skip">Atla</string>
+	<string name="core_ui_onboarding_start">Hadi başlayalım!</string>
+	<string-array name="core_ui_onboarding_timetable_points">
+		<item>Diğer haftalar için sola veya sağa kaydır</item>
+		<item>Tüm ayrıntılar için bir derse dokun: öğretmen, derslik, ödev, konu</item>
+		<item>İptal edilen dersler, yerine dersler ve derslik değişiklikleri renkle işaretlenir</item>
+		<item>Yenilemek için aşağı çek</item>
+		<item>Küçük ev, ödevi olan dersleri gösterir</item>
+	</string-array>
+	<string name="core_ui_onboarding_timetable_text">Haftanla ilgili her şey bir bakışta.</string>
+	<string name="core_ui_onboarding_timetable_title">Ders programın</string>
+	<string name="core_ui_onboarding_welcome_text">Ders programın – daha güzel ve daha akıllı. İşte en önemli şeylerin kısa bir turu. Sadece bir dakika sürer.</string>
+	<string name="core_ui_onboarding_welcome_title">MEGA Untis\'e hoş geldin</string>
+	<string name="core_ui_picker_available">Kullanılabilir (%1$d)</string>
+	<string name="core_ui_picker_classes">Sınıflar</string>
+	<string name="core_ui_picker_close">Kapat</string>
+	<string name="core_ui_picker_done">Tamam</string>
+	<string name="core_ui_picker_empty">Burada bir şey yok</string>
+	<string name="core_ui_picker_locked">Erişim yok (%1$d)</string>
+	<string name="core_ui_picker_locked_desc">Okulun bu programları hesabınla paylaşmadı.</string>
+	<string name="core_ui_picker_locked_item">Erişim yok</string>
+	<string name="core_ui_picker_no_results">Hiçbir şey bulunamadı</string>
+	<string name="core_ui_picker_personal">Ders programım</string>
+	<string name="core_ui_picker_rooms">Derslikler</string>
+	<string name="core_ui_picker_search">Ara…</string>
+	<string name="core_ui_picker_search_classes">Sınıf ara…</string>
+	<string name="core_ui_picker_search_clear">Aramayı temizle</string>
+	<string name="core_ui_picker_search_rooms">Derslik ara…</string>
+	<string name="core_ui_picker_search_teachers">Öğretmen ara…</string>
+	<string name="core_ui_picker_select_type">Yukarıdan sınıf, öğretmen veya derslik seç</string>
+	<string name="core_ui_picker_selected">Seçildi</string>
+	<string name="core_ui_picker_teachers">Öğretmenler</string>
+	<string name="core_ui_profiles_show">Kullanıcı listesini göster</string>
+	<string name="core_ui_report_cancel">İptal</string>
+	<string name="core_ui_report_crash_text">Üzgünüz! Uygulama geçen sefer çöktü. Sorunun giderilebilmesi için kısa bir rapor göndermek ister misin?</string>
+	<string name="core_ui_report_crash_title">MEGA Untis çöktü</string>
+	<string name="core_ui_report_description">Ne oldu?</string>
+	<string name="core_ui_report_description_hint">örn. \"Pazartesi 3. derse dokundum ve uygulama kapandı\"</string>
+	<string name="core_ui_report_include_technical">Teknik bilgileri ekle (cihaz, uygulama sürümü, hata kaydı)</string>
+	<string name="core_ui_report_not_now">Şimdi değil</string>
+	<string name="core_ui_report_privacy">Şifreler, token\'lar ve diğer giriş bilgileri otomatik olarak kaldırılır. Ders programın gönderilmez.</string>
+	<string name="core_ui_report_send">Gönder…</string>
+	<string name="core_ui_report_send_email">E-posta</string>
+	<string name="core_ui_report_text">Neyin ters gittiğini anlat. Rapor WhatsApp, e-posta veya seçtiğin başka bir uygulamayla gönderilir – göndermeden önce tüm metni görebilirsin.</string>
+	<string name="core_ui_report_title">Sorun bildir</string>
+	<string name="core_ui_update_after_hint">Güncellemeden sonra uygulama tüm yenilikleri bir kez daha gösterir.</string>
+	<string name="core_ui_update_available">%1$s sürümü mevcut</string>
+	<string name="core_ui_update_changes">Yenilikler</string>
+	<string name="core_ui_update_check_failed">Güncellemeler kontrol edilemedi. İnternet bağlantını kontrol et.</string>
+	<string name="core_ui_update_checking">Güncellemeler kontrol ediliyor…</string>
+	<string name="core_ui_update_download_failed">İndirme başarısız oldu. Tekrar deneyebilir veya indirme sayfasını açabilirsin.</string>
+	<string name="core_ui_update_downloading">Güncelleme indiriliyor…</string>
+	<string name="core_ui_update_failed_title">Güncelleme başarısız</string>
+	<string name="core_ui_update_install">Yükle</string>
+	<string name="core_ui_update_installed">Yüklü: %1$s</string>
+	<string name="core_ui_update_later">Sonra</string>
+	<string name="core_ui_update_more_versions">Senin sürümünden bu yana tüm sürümlerdeki değişiklikler:</string>
+	<string name="core_ui_update_now">Şimdi güncelle</string>
+	<string name="core_ui_update_open_page">İndirme sayfasını aç</string>
+	<string name="core_ui_update_permission">Az önce açılan ayarlarda MEGA Untis\'in uygulama yüklemesine izin ver, sonra geri gel ve “Yükle”ye dokun.</string>
+	<string name="core_ui_update_ready">Yüklemeye hazır</string>
+	<string name="core_ui_update_ready_desc">Android yükleyicisi açılır. Verilerin korunur.</string>
+	<string name="core_ui_update_retry">Tekrar dene</string>
+	<string name="core_ui_update_skip">Bu sürümü atla</string>
+	<string name="core_ui_update_test_hint">🧪 Test sürümü – hâlâ test edilen yeni özellikler. Hata içerebilir.</string>
+	<string name="core_ui_update_up_to_date">Güncelleme yok</string>
+	<string name="core_ui_update_up_to_date_desc">En son sürümü kullanıyorsun (%1$s).</string>
+	<string name="core_ui_whats_new_history">Sürüm geçmişi</string>
+	<string name="core_ui_whats_new_ok">Anladım</string>
+	<string name="core_ui_whats_new_since">Son güncellemenden bu yana %1$d sürümde değişen her şey:</string>
+	<string name="core_ui_whats_new_title">Neler yeni?</string>
+	<string name="core_ui_whats_new_version">Sürüm %1$s</string>
+	<string name="login_demo">Demoyu dene</string>
+</resources>

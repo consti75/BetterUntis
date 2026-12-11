@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="all_cancel">Annuleren</string>
+	<string name="all_datepicker_month_next">Volgende maand</string>
+	<string name="all_datepicker_month_previous">Vorige maand</string>
+	<string name="all_datepicker_select">Datum kiezen</string>
+	<string name="all_ok">OK</string>
+	<string name="all_teachers">Docenten</string>
+	<string name="all_timepicker_select">Tijd kiezen</string>
+	<string name="core_ui_action_close">Sluiten</string>
+	<string name="core_ui_app_icon_calendar">Kalender</string>
+	<string name="core_ui_app_icon_category_classic">Klassieke pictogrammen</string>
+	<string name="core_ui_app_icon_category_featured">Uitgelicht</string>
+	<string name="core_ui_app_icon_category_gradient">Kleurverlopen</string>
+	<string name="core_ui_app_icon_category_solid">Effen kleur</string>
+	<string name="core_ui_app_icon_changed">App-pictogram gewijzigd. Het startscherm kan een paar seconden nodig hebben.</string>
+	<string name="core_ui_app_icon_classic">Klassiek</string>
+	<string name="core_ui_app_icon_classic_dark">Klassiek donker</string>
+	<string name="core_ui_app_icon_classic_red">Klassiek rood</string>
+	<string name="core_ui_app_icon_close">Sluiten</string>
+	<string name="core_ui_app_icon_custom">Eigen afbeelding als snelkoppeling…</string>
+	<string name="core_ui_app_icon_custom_desc">Een foto uit je galerij wordt als snelkoppeling op het startscherm gezet. (Android staat niet toe dat willekeurige afbeeldingen een echt app-pictogram worden.)</string>
+	<string name="core_ui_app_icon_custom_failed">Kon de snelkoppeling niet maken. Op Xiaomi: App-info → Andere machtigingen → \"Snelkoppelingen op startscherm\" toestaan.</string>
+	<string name="core_ui_app_icon_custom_requested">Bevestig de snelkoppeling op je startscherm. Verschijnt er niets: App-info → Andere machtigingen → \"Snelkoppelingen op startscherm\" toestaan.</string>
+	<string name="core_ui_app_icon_desc">Kies hoe MEGA Untis eruitziet op je startscherm</string>
+	<string name="core_ui_app_icon_grid_dark">Rooster donker</string>
+	<string name="core_ui_app_icon_grid_light">Rooster licht</string>
+	<string name="core_ui_app_icon_hint">Let op: na het wisselen kan het pictogram op een andere plek op het startscherm staan.</string>
+	<string name="core_ui_app_icon_mega">MEGA (standaard)</string>
+	<string name="core_ui_app_icon_mega_aurora">Noorderlicht</string>
+	<string name="core_ui_app_icon_mega_blue">Blauw</string>
+	<string name="core_ui_app_icon_mega_bluehour">Blauw uur</string>
+	<string name="core_ui_app_icon_mega_dark">Donker</string>
+	<string name="core_ui_app_icon_mega_dusk">Schemering</string>
+	<string name="core_ui_app_icon_mega_flame">Vlam</string>
+	<string name="core_ui_app_icon_mega_glass">Glas</string>
+	<string name="core_ui_app_icon_mega_golden">Gouden uur</string>
+	<string name="core_ui_app_icon_mega_green">Groen</string>
+	<string name="core_ui_app_icon_mega_light">Licht</string>
+	<string name="core_ui_app_icon_mega_midnight">Middernacht</string>
+	<string name="core_ui_app_icon_mega_minimal">Minimalistisch</string>
+	<string name="core_ui_app_icon_mega_neon">Neon</string>
+	<string name="core_ui_app_icon_mega_night">Sterrennacht</string>
+	<string name="core_ui_app_icon_mega_ocean">Oceaan</string>
+	<string name="core_ui_app_icon_mega_pixel">Gepixeld</string>
+	<string name="core_ui_app_icon_mega_rainbow">Regenboog</string>
+	<string name="core_ui_app_icon_mega_red">Rood</string>
+	<string name="core_ui_app_icon_mega_sunrise">Zonsopgang</string>
+	<string name="core_ui_app_icon_mega_sunset">Zonsondergang</string>
+	<string name="core_ui_app_icon_mega_violet">Violet</string>
+	<string name="core_ui_app_icon_open_app_info">App-info openen</string>
+	<string name="core_ui_app_icon_title">App-pictogram</string>
+	<string name="core_ui_app_icon_u_black">U zwart</string>
+	<string name="core_ui_app_icon_u_blue">U blauw</string>
+	<string name="core_ui_app_icon_u_green">U groen</string>
+	<string name="core_ui_app_icon_u_pink">U roze</string>
+	<string name="core_ui_app_icon_u_purple">U paars</string>
+	<string name="core_ui_app_icon_u_red">U rood</string>
+	<string name="core_ui_app_icon_u_teal">U turquoise</string>
+	<string name="core_ui_button_cancel">Annuleren</string>
+	<string name="core_ui_button_copy">Kopiëren</string>
+	<string name="core_ui_button_ok">OK</string>
+	<string name="core_ui_link_open">Link openen</string>
+	<string name="core_ui_onboarding_back">Terug</string>
+	<string-array name="core_ui_onboarding_more_points">
+		<item>Statistieken: welke docent hoe vaak afwezig was (afgelopen maand, halfjaar of schooljaar)</item>
+		<item>Te laat komende docenten: noteer hoeveel te laat een docent komt en bekijk het gemiddelde</item>
+		<item>Roosters van andere klassen, docenten en lokalen, plus vrije lokalen</item>
+		<item>Info Center: berichten, huiswerk (afvinken!), toetsen en absenties</item>
+		<item>Cijfers met de rekenhulp “Wat heb ik nodig?” – laat zien welk cijfer je voor je doel nodig hebt</item>
+	</string-array>
+	<string name="core_ui_onboarding_more_text">Nog veel meer vind je onder “Meer” en in het Info Center.</string>
+	<string name="core_ui_onboarding_more_title">Nog veel meer</string>
+	<string name="core_ui_onboarding_news_enable">🔔 Meld me nieuwe berichten, huiswerk en toetsen</string>
+	<string name="core_ui_onboarding_news_enabled">✓ Ingeschakeld</string>
+	<string name="core_ui_onboarding_next">Volgende</string>
+	<string name="core_ui_onboarding_notes_text">Tik op een les → “Mijn notitie”. Schrijf bijv. “Gymspullen meenemen” en krijg een herinnering de avond ervoor, ’s ochtends of kort voor de les. Een klein geel teken laat lessen met een notitie zien.</string>
+	<string name="core_ui_onboarding_notes_title">Je eigen notities</string>
+	<string-array name="core_ui_onboarding_notify_points">
+		<item>Roosterwijzigingen in realtime (uitval, vervanging, lokaalwijziging)</item>
+		<item>Nieuwe berichten, huiswerk en toetsen</item>
+		<item>Herinneringen voor huiswerk, toetsen en je notities</item>
+		<item>Wekker voor het eerste lesuur – past zich vanzelf aan als het eerste uur uitvalt</item>
+	</string-array>
+	<string name="core_ui_onboarding_notify_text">De app kan je meldingen sturen – jij bepaalt waarover. Alles is aan te passen via Instellingen → Meldingen.</string>
+	<string name="core_ui_onboarding_notify_title">Altijd up-to-date</string>
+	<string name="core_ui_onboarding_now_text">Bovenaan zie je welke les nu bezig is en wat er daarna komt – met een kleine “nog 12 min” of “over 5 min”, zodat je altijd weet hoelang het nog duurt.</string>
+	<string name="core_ui_onboarding_now_title">Nu en straks</string>
+	<string-array name="core_ui_onboarding_settings_points">
+		<item>Kleuren, kleurpakketten en het glaseffect</item>
+		<item>Kies je eigen app-pictogram</item>
+		<item>Verberg vakken die je niet volgt</item>
+		<item>Widgets voor het startscherm en het Wear OS-horloge</item>
+		<item>De zoekfunctie bovenaan vindt elke instelling</item>
+		<item>Je kunt deze rondleiding altijd opnieuw openen: Instellingen → Over</item>
+	</string-array>
+	<string name="core_ui_onboarding_settings_text">In de instellingen kun je bijna alles aanpassen.</string>
+	<string name="core_ui_onboarding_settings_title">Maak de app van jou</string>
+	<string name="core_ui_onboarding_skip">Overslaan</string>
+	<string name="core_ui_onboarding_start">Aan de slag!</string>
+	<string-array name="core_ui_onboarding_timetable_points">
+		<item>Veeg naar links of rechts voor andere weken</item>
+		<item>Tik op een les voor alle details: docent, lokaal, huiswerk, lesstof</item>
+		<item>Uitval, vervanging en lokaalwijzigingen worden in kleur gemarkeerd</item>
+		<item>Trek omlaag om te vernieuwen</item>
+		<item>Het huisje toont lessen met huiswerk</item>
+	</string-array>
+	<string name="core_ui_onboarding_timetable_text">Alles voor je week in één oogopslag.</string>
+	<string name="core_ui_onboarding_timetable_title">Je rooster</string>
+	<string name="core_ui_onboarding_welcome_text">Je rooster – mooier en slimmer. Hier is een korte rondleiding langs de belangrijkste dingen. Het duurt maar een minuut.</string>
+	<string name="core_ui_onboarding_welcome_title">Welkom bij MEGA Untis</string>
+	<string name="core_ui_picker_available">Beschikbaar (%1$d)</string>
+	<string name="core_ui_picker_classes">Klassen</string>
+	<string name="core_ui_picker_close">Sluiten</string>
+	<string name="core_ui_picker_done">Klaar</string>
+	<string name="core_ui_picker_empty">Niets hier</string>
+	<string name="core_ui_picker_locked">Geen toegang (%1$d)</string>
+	<string name="core_ui_picker_locked_desc">Je school heeft deze roosters niet met je account gedeeld.</string>
+	<string name="core_ui_picker_locked_item">Geen toegang</string>
+	<string name="core_ui_picker_no_results">Niets gevonden</string>
+	<string name="core_ui_picker_personal">Mijn rooster</string>
+	<string name="core_ui_picker_rooms">Lokalen</string>
+	<string name="core_ui_picker_search">Zoeken…</string>
+	<string name="core_ui_picker_search_classes">Klassen zoeken…</string>
+	<string name="core_ui_picker_search_clear">Zoekopdracht wissen</string>
+	<string name="core_ui_picker_search_rooms">Lokalen zoeken…</string>
+	<string name="core_ui_picker_search_teachers">Docenten zoeken…</string>
+	<string name="core_ui_picker_select_type">Kies hierboven klassen, docenten of lokalen</string>
+	<string name="core_ui_picker_selected">Geselecteerd</string>
+	<string name="core_ui_picker_teachers">Docenten</string>
+	<string name="core_ui_profiles_show">Gebruikerslijst tonen</string>
+	<string name="core_ui_report_cancel">Annuleren</string>
+	<string name="core_ui_report_crash_text">Sorry! De app is de vorige keer gecrasht. Wil je een kort rapport sturen zodat het probleem opgelost kan worden?</string>
+	<string name="core_ui_report_crash_title">MEGA Untis is gecrasht</string>
+	<string name="core_ui_report_description">Wat is er gebeurd?</string>
+	<string name="core_ui_report_description_hint">bijv. \"Ik tikte op maandag het 3e uur en de app sloot\"</string>
+	<string name="core_ui_report_include_technical">Technische informatie bijvoegen (apparaat, app-versie, foutlogboek)</string>
+	<string name="core_ui_report_not_now">Niet nu</string>
+	<string name="core_ui_report_privacy">Wachtwoorden, tokens en andere inloggegevens worden automatisch verwijderd. Je rooster wordt niet verstuurd.</string>
+	<string name="core_ui_report_send">Versturen…</string>
+	<string name="core_ui_report_send_email">E-mail</string>
+	<string name="core_ui_report_text">Beschrijf wat er misging. Het rapport wordt verstuurd via WhatsApp, e-mail of een andere app naar keuze – je ziet de volledige tekst vóór het versturen.</string>
+	<string name="core_ui_report_title">Probleem melden</string>
+	<string name="core_ui_update_after_hint">Na de update laat de app alle nieuwe functies nog een keer zien.</string>
+	<string name="core_ui_update_available">Versie %1$s beschikbaar</string>
+	<string name="core_ui_update_changes">Nieuw</string>
+	<string name="core_ui_update_check_failed">Kon niet op updates controleren. Controleer je internetverbinding.</string>
+	<string name="core_ui_update_checking">Zoeken naar updates…</string>
+	<string name="core_ui_update_download_failed">Het downloaden is mislukt. Je kunt het opnieuw proberen of de downloadpagina openen.</string>
+	<string name="core_ui_update_downloading">Update downloaden…</string>
+	<string name="core_ui_update_failed_title">Update mislukt</string>
+	<string name="core_ui_update_install">Installeren</string>
+	<string name="core_ui_update_installed">Geïnstalleerd: %1$s</string>
+	<string name="core_ui_update_later">Later</string>
+	<string name="core_ui_update_more_versions">Wijzigingen in alle versies sinds de jouwe:</string>
+	<string name="core_ui_update_now">Nu bijwerken</string>
+	<string name="core_ui_update_open_page">Downloadpagina openen</string>
+	<string name="core_ui_update_permission">Sta MEGA Untis toe om apps te installeren in de instellingen die net geopend zijn, kom dan terug en tik op “Installeren”.</string>
+	<string name="core_ui_update_ready">Klaar om te installeren</string>
+	<string name="core_ui_update_ready_desc">Het Android-installatieprogramma wordt geopend. Je gegevens blijven behouden.</string>
+	<string name="core_ui_update_retry">Opnieuw proberen</string>
+	<string name="core_ui_update_skip">Deze versie overslaan</string>
+	<string name="core_ui_update_test_hint">🧪 Testversie – nieuwe functies die nog getest worden. Kan fouten bevatten.</string>
+	<string name="core_ui_update_up_to_date">Geen update beschikbaar</string>
+	<string name="core_ui_update_up_to_date_desc">Je gebruikt de nieuwste versie (%1$s).</string>
+	<string name="core_ui_userlist">Gebruikers beheren</string>
+	<string name="core_ui_whats_new_history">Versiegeschiedenis</string>
+	<string name="core_ui_whats_new_ok">Begrepen</string>
+	<string name="core_ui_whats_new_since">Alles wat er veranderd is in de %1$d versies sinds je laatste update:</string>
+	<string name="core_ui_whats_new_title">Wat is er nieuw?</string>
+	<string name="core_ui_whats_new_version">Versie %1$s</string>
+	<string name="errormessagedictionary_no_right">Geen recht voor rooster</string>
+	<string name="errormessagedictionary_second_factor_requried">2FA-token vereist.</string>
+	<string name="login_demo">Demo proberen</string>
+	<string name="login_manual_data_input">Gegevens handmatig invoeren</string>
+	<string name="login_no_results">Geen resultaten</string>
+	<string name="login_scan_code">QR-code scannen</string>
+	<string name="login_search_by_school_name_or_address">Zoek op schoolnaam of adres</string>
+	<string name="login_welcome">Welkom bij MEGA Untis!</string>
+	<string name="logindatainput_2fa">Tweestapsverificatie</string>
+	<string name="logindatainput_anonymous_login">Anoniem inloggen</string>
+	<string name="logindatainput_api_url">Untis-API-pad</string>
+	<string name="logindatainput_dialog_qrcodeinvalid_text">De gescande QR-code heeft een ongeldig formaat of wordt niet ondersteund door MEGA Untis.</string>
+	<string name="logindatainput_dialog_qrcodeinvalid_title">Ongeldige QR-code</string>
+	<string name="logindatainput_error_field_empty">Dit veld mag niet leeg zijn!</string>
+	<string name="logindatainput_error_invalid_url">Ongeldige URL!</string>
+	<string name="logindatainput_key">Sleutel of wachtwoord</string>
+	<string name="logindatainput_key_saved">Sleutel of wachtwoord (opgeslagen)</string>
+	<string name="logindatainput_login">Inloggen</string>
+	<string name="logindatainput_profilename">Profielnaam (optioneel)</string>
+	<string name="logindatainput_school">Schoolnaam of -ID</string>
+	<string name="logindatainput_show_advanced">Geavanceerde instellingen tonen</string>
+	<string name="logindatainput_title_add">Profiel toevoegen</string>
+	<string name="logindatainput_title_edit">Profiel bewerken</string>
+	<string name="logindatainput_username">Gebruikersnaam</string>
+	<string name="preference_dark_theme_auto">Systeem volgen</string>
+	<string name="preference_dark_theme_off">Altijd uit</string>
+	<string name="preference_dark_theme_on">Altijd aan</string>
+	<string name="preference_info_app_version_desc">Versie %1$s (%2$d)</string>
+	<string name="preference_notifications_visibility_hidden">Verborgen</string>
+	<string name="preference_notifications_visibility_long">Lange naam</string>
+	<string name="preference_notifications_visibility_short">Korte naam</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="tile_label">Volgende les</string>
+	<string name="complication_label">Volgende les</string>
+	<string name="lateness_channel">Te laat gekomen docent</string>
+	<string name="lateness_channel_desc">Vraagt aan het begin van een les of de docent er al is (korte trilling)</string>
+	<string name="wear_today">Vandaag</string>
+	<string name="wear_tomorrow">Morgen</string>
+	<string name="wear_yesterday">Gisteren</string>
+	<string name="wear_state_cancelled">Vervalt</string>
+	<string name="wear_state_irregular">Vervanging</string>
+	<string name="wear_state_exam">Toets</string>
+	<string name="wear_state_teacher_absent">Docent afwezig</string>
+	<string name="wear_state_preview">Voorbeeld</string>
+	<string name="wear_syncing">Rooster ophalen van je telefoon …</string>
+	<string name="wear_no_data">Nog geen gegevens.\nOpen MEGA Untis op je telefoon.</string>
+	<string name="wear_no_lessons">Geen lessen</string>
+	<string name="wear_homework_due_list">Huiswerk in te leveren</string>
+	<string name="wear_homework_due">Huiswerk in te leveren</string>
+	<string name="wear_updated">Stand: %1$s</string>
+	<string name="wear_now">NU</string>
+	<string name="wear_teacher">Docent</string>
+	<string name="wear_room">Lokaal</string>
+	<string name="wear_info">Info</string>
+	<string name="wear_topic">Lesonderwerp</string>
+	<string name="wear_loading_from_phone">Laden van je telefoon …</string>
+	<string name="wear_phone_unreachable">Telefoon niet bereikbaar of geen antwoord.</string>
+	<string name="wear_retry">Opnieuw proberen</string>
+	<string name="wear_no_topic">Nog geen lesonderwerp ingevuld</string>
+	<string name="wear_teacher_note">Notitie van de docent</string>
+	<string name="wear_homework">Huiswerk</string>
+	<string name="wear_free">vrij</string>
+	<string name="wear_no_more_lessons">Geen lessen meer</string>
+	<string name="wear_until">tot %1$s</string>
+	<string name="wear_timetable">Rooster</string>
+	<string name="wear_open_phone_app">Open de app op je telefoon</string>
+	<string name="wear_tile_now_until">Nu · tot %1$s</string>
+	<string name="wear_tile_soon">Straks · %1$s</string>
+</resources>

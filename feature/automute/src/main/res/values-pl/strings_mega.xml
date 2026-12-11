@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_automute_cancelled_lessons">Wyciszaj także podczas odwołanych lekcji</string>
+	<string name="feature_automute_enable">Włącz automatyczne wyciszanie</string>
+	<string name="feature_automute_mega_active">Aktywne</string>
+	<string name="feature_automute_mega_inactive">Nieaktywne</string>
+	<string name="feature_automute_minimum_break_length">Minimalna długość przerwy</string>
+	<string name="feature_automute_minimum_break_length_summary">Nie włączaj dźwięku podczas przerw krótszych niż podana długość (w minutach)</string>
+	<string name="feature_automute_title">Automatyczne wyciszanie</string>
+	<string name="feature_automute_zen_rule_name">Szkoła - %1$s</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="mega_wear_homework">Devoirs</string>
+	<string name="mega_wear_homework_assigned_here">Donnés pendant ce cours</string>
+	<string name="mega_wear_homework_due_here">À rendre pour ce cours</string>
+</resources>

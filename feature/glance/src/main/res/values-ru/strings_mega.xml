@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_glance_config_active">Всегда активный профиль</string>
+	<string name="feature_glance_config_title">Какой профиль показывать в виджете?</string>
+	<string name="feature_glance_free_day">Нет уроков</string>
+	<string name="feature_glance_homework">Домашние задания к сдаче</string>
+	<string name="feature_glance_messages_widget_description">Сегодняшние сообщения вашей школы</string>
+	<string name="feature_glance_messages_widget_name">Сообщения дня</string>
+	<string name="feature_glance_no_lessons">Больше нет уроков</string>
+	<string name="feature_glance_no_messages">Сегодня сообщений нет</string>
+	<string name="feature_glance_now">СЕЙЧАС</string>
+	<string name="feature_glance_offline">Офлайн · данные на %1$s</string>
+	<string name="feature_glance_refresh">Обновить</string>
+	<string name="feature_glance_timetable_widget_description">Оставшиеся уроки на сегодня и следующий учебный день в ваших цветах</string>
+	<string name="feature_glance_timetable_widget_name">Расписание на сегодня</string>
+	<string name="feature_glance_today">Сегодня</string>
+	<string name="feature_glance_tomorrow">Завтра</string>
+	<string name="feature_glance_updated">Данные на %1$s</string>
+	<string name="feature_glance_widget_loading">Загрузка …</string>
+	<string name="feature_glance_widget_no_profile">Сначала войдите в MEGA Untis</string>
+</resources>

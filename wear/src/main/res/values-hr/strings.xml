@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="tile_label">Sljedeći sat</string>
+	<string name="complication_label">Sljedeći sat</string>
+	<string name="lateness_channel">Kašnjenje nastavnika</string>
+	<string name="lateness_channel_desc">Na početku sata pita je li nastavnik već stigao (kratka vibracija)</string>
+	<string name="wear_today">Danas</string>
+	<string name="wear_tomorrow">Sutra</string>
+	<string name="wear_yesterday">Jučer</string>
+	<string name="wear_state_cancelled">Otkazano</string>
+	<string name="wear_state_irregular">Zamjena</string>
+	<string name="wear_state_exam">Ispit</string>
+	<string name="wear_state_teacher_absent">Nastavnik odsutan</string>
+	<string name="wear_state_preview">Pregled</string>
+	<string name="wear_syncing">Dohvaćanje rasporeda s mobitela …</string>
+	<string name="wear_no_data">Još nema podataka.\nOtvori MEGA Untis na mobitelu.</string>
+	<string name="wear_no_lessons">Nema nastave</string>
+	<string name="wear_homework_due_list">Zadaća za predaju</string>
+	<string name="wear_homework_due">Zadaća za predaju</string>
+	<string name="wear_updated">Stanje: %1$s</string>
+	<string name="wear_now">SADA</string>
+	<string name="wear_teacher">Nastavnik</string>
+	<string name="wear_room">Prostorija</string>
+	<string name="wear_info">Info</string>
+	<string name="wear_topic">Tema sata</string>
+	<string name="wear_loading_from_phone">Učitavanje s mobitela …</string>
+	<string name="wear_phone_unreachable">Mobitel nije dostupan ili nema odgovora.</string>
+	<string name="wear_retry">Pokušaj ponovno</string>
+	<string name="wear_no_topic">Tema sata još nije unesena</string>
+	<string name="wear_teacher_note">Bilješka nastavnika</string>
+	<string name="wear_homework">Zadaća</string>
+	<string name="wear_free">slobodno</string>
+	<string name="wear_no_more_lessons">Nema više nastave</string>
+	<string name="wear_until">do %1$s</string>
+	<string name="wear_timetable">Raspored</string>
+	<string name="wear_open_phone_app">Otvori aplikaciju na mobitelu</string>
+	<string name="wear_tile_now_until">Sada · do %1$s</string>
+	<string name="wear_tile_soon">Uskoro · %1$s</string>
+</resources>

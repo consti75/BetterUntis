@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_infocenter_mega_absence">Devamsızlık</string>
+	<string name="feature_infocenter_mega_absence_entered">girildi: %1$s</string>
+	<string name="feature_infocenter_mega_absence_excused">Özürlü</string>
+	<plurals name="feature_infocenter_mega_absence_minutes">
+		<item quantity="one">%1$d dakika geç</item>
+		<item quantity="other">%1$d dakika geç</item>
+	</plurals>
+	<string name="feature_infocenter_mega_absence_no_lessons">ders yok</string>
+	<string name="feature_infocenter_mega_absence_open">Açık</string>
+	<string name="feature_infocenter_mega_absence_unexcused">Özürsüz</string>
+	<plurals name="feature_infocenter_mega_absences_count">
+		<item quantity="one">%1$d devamsızlık</item>
+		<item quantity="other">%1$d devamsızlık</item>
+	</plurals>
+	<string name="feature_infocenter_mega_absences_empty">Bu öğretim yılında devamsızlık yok 🎉</string>
+	<string name="feature_infocenter_mega_absences_hours">Toplam %1$s saat</string>
+	<plurals name="feature_infocenter_mega_absences_late">
+		<item quantity="one">%1$d kez geç</item>
+		<item quantity="other">%1$d kez geç</item>
+	</plurals>
+	<plurals name="feature_infocenter_mega_absences_lessons">
+		<item quantity="one">%1$d ders</item>
+		<item quantity="other">%1$d ders</item>
+	</plurals>
+	<string name="feature_infocenter_mega_absences_title">Devamsızlıklar</string>
+	<string name="feature_infocenter_mega_absences_totals_title">Nedene göre toplamlar</string>
+	<string name="feature_infocenter_mega_attachment_failed">Ek yüklenemedi. Tekrar denemek için dokun.</string>
+	<string name="feature_infocenter_mega_attachment_no_app">Bu dosyayı açacak uygulama bulunamadı</string>
+	<string name="feature_infocenter_mega_attachment_open">Başka bir uygulamayla aç</string>
+	<string name="feature_infocenter_mega_attachment_save">İndirilenler\'e kaydet</string>
+	<string name="feature_infocenter_mega_attachment_save_failed">Dosya kaydedilemedi</string>
+	<string name="feature_infocenter_mega_attachment_saved">İndirilenler/MEGA Untis klasörüne kaydedildi</string>
+	<string name="feature_infocenter_mega_attachment_share">Paylaş</string>
+	<plurals name="feature_infocenter_mega_attachments">
+		<item quantity="one">%d ek</item>
+		<item quantity="other">%d ek</item>
+	</plurals>
+	<string name="feature_infocenter_mega_cancel">İptal</string>
+	<string name="feature_infocenter_mega_compose_cancel">İptal</string>
+	<string name="feature_infocenter_mega_compose_change">Değiştir</string>
+	<string name="feature_infocenter_mega_compose_content">Mesaj</string>
+	<string name="feature_infocenter_mega_compose_error_code">hata %1$d</string>
+	<string name="feature_infocenter_mega_compose_error_not_allowed">Okulun mesaj yazmana izin vermiyor.</string>
+	<string name="feature_infocenter_mega_compose_error_not_supported">WebUntis sunucun mesaj yazmayı desteklemiyor.</string>
+	<string name="feature_infocenter_mega_compose_error_recipients">Alıcılar yüklenemedi. İnternet bağlantını kontrol et.</string>
+	<string name="feature_infocenter_mega_compose_error_send">Mesaj gönderilemedi</string>
+	<string name="feature_infocenter_mega_compose_new">Yeni mesaj</string>
+	<string name="feature_infocenter_mega_compose_next">İleri (%1$d seçildi)</string>
+	<string name="feature_infocenter_mega_compose_no_recipients">Şu anda kimseye mesaj yazamazsın.</string>
+	<string name="feature_infocenter_mega_compose_pick_hint">Alıcıları seç</string>
+	<string name="feature_infocenter_mega_compose_pick_title">Öğretmene mesaj</string>
+	<string name="feature_infocenter_mega_compose_retry">Tekrar dene</string>
+	<string name="feature_infocenter_mega_compose_send">Gönder</string>
+	<string name="feature_infocenter_mega_compose_sent">Mesaj gönderildi ✓</string>
+	<string name="feature_infocenter_mega_compose_subject">Konu</string>
+	<string name="feature_infocenter_mega_compose_title">Yeni mesaj</string>
+	<string name="feature_infocenter_mega_compose_to">Alıcı</string>
+	<string name="feature_infocenter_mega_confirm">Onayla</string>
+	<string name="feature_infocenter_mega_date">Tarih</string>
+	<string name="feature_infocenter_mega_delete">Sil</string>
+	<string name="feature_infocenter_mega_done">Tamam</string>
+	<string name="feature_infocenter_mega_due_on">Teslim: %1$s</string>
+	<string name="feature_infocenter_mega_due_today">Teslim: bugün</string>
+	<string name="feature_infocenter_mega_due_tomorrow">Teslim: yarın</string>
+	<string name="feature_infocenter_mega_duration_hours">%1$d sa</string>
+	<string name="feature_infocenter_mega_duration_hours_minutes">%1$d sa %2$d dk</string>
+	<string name="feature_infocenter_mega_duration_minutes">%1$d dk</string>
+	<string name="feature_infocenter_mega_exam_add_hint">WebUntis\'te olmayan sınavlar için. Yalnızca bu telefonda kaydedilir.</string>
+	<string name="feature_infocenter_mega_exam_add_title">Sınav ekle</string>
+	<string name="feature_infocenter_mega_exam_by_me">senin eklediğin</string>
+	<string name="feature_infocenter_mega_exam_by_teacher">öğretmenin eklediği</string>
+	<string name="feature_infocenter_mega_exam_delete">Sınavı sil</string>
+	<string name="feature_infocenter_mega_exam_delete_text">Eklediğin bu sınav silinsin mi?</string>
+	<string name="feature_infocenter_mega_exam_note">Konu / not (isteğe bağlı)</string>
+	<string name="feature_infocenter_mega_exam_type_oral">Sözlü sınav</string>
+	<string name="feature_infocenter_mega_exam_type_written">Yazılı sınav</string>
+	<string name="feature_infocenter_mega_exams_empty_own">Sınav yok.\nBir öğretmen girmediyse sınavları kendin eklemek için + simgesine dokun.</string>
+	<string name="feature_infocenter_mega_exams_title">Sınavlar ve notlar</string>
+	<string name="feature_infocenter_mega_grade_add_title">Not ekle</string>
+	<string name="feature_infocenter_mega_grade_add_title_for">%1$s dersinde yeni not</string>
+	<string name="feature_infocenter_mega_grade_counts_oral">sözlü sayılır</string>
+	<string name="feature_infocenter_mega_grade_counts_written">yazılı sayılır</string>
+	<string name="feature_infocenter_mega_grade_kind">Ana ders mi yan ders mi?</string>
+	<string name="feature_infocenter_mega_grade_kind_hint">Otomatik algılandı – okulunda farklıysa değiştir.</string>
+	<string name="feature_infocenter_mega_grade_plain">+/− olmadan</string>
+	<string name="feature_infocenter_mega_grade_save">%s notunu kaydet</string>
+	<string name="feature_infocenter_mega_grade_subject">Ders</string>
+	<string name="feature_infocenter_mega_grade_subject_graded_hint">Zaten notu olan dersler burada listelenmez – yeni notları doğrudan derste ekle.</string>
+	<string name="feature_infocenter_mega_grade_subject_name">Ders adı</string>
+	<string name="feature_infocenter_mega_grade_subject_other">Başka ders …</string>
+	<string name="feature_infocenter_mega_grade_subjects_loading">Derslerin yükleniyor …</string>
+	<string name="feature_infocenter_mega_grade_type">Tür</string>
+	<string name="feature_infocenter_mega_grade_type_oral">Sözlü</string>
+	<string name="feature_infocenter_mega_grade_type_other">Diğer</string>
+	<string name="feature_infocenter_mega_grade_type_presentation">Sunum</string>
+	<string name="feature_infocenter_mega_grade_type_short">Kısa sınav</string>
+	<string name="feature_infocenter_mega_grade_type_vocab">Kelime sınavı</string>
+	<string name="feature_infocenter_mega_grade_type_written">Yazılı</string>
+	<string name="feature_infocenter_mega_grade_value">Not</string>
+	<string name="feature_infocenter_mega_grades_add_for">%s dersine not ekle</string>
+	<string name="feature_infocenter_mega_grades_all">Tüm notlar</string>
+	<string name="feature_infocenter_mega_grades_avg_oral">Sözlü</string>
+	<string name="feature_infocenter_mega_grades_avg_total">Toplam</string>
+	<string name="feature_infocenter_mega_grades_avg_written">Yazılı</string>
+	<plurals name="feature_infocenter_mega_grades_count">
+		<item quantity="one">%d not</item>
+		<item quantity="other">%d not</item>
+	</plurals>
+	<string name="feature_infocenter_mega_grades_delete_text">%1$s notu (%2$s) silinecek.</string>
+	<string name="feature_infocenter_mega_grades_delete_title">Not silinsin mi?</string>
+	<string name="feature_infocenter_mega_grades_distribution">Dağılım</string>
+	<string name="feature_infocenter_mega_grades_empty">Henüz not yok.\n+ simgesine dokun, dersini seç ve notunu gir.</string>
+	<string name="feature_infocenter_mega_grades_last_oral">Sözlü: %s</string>
+	<string name="feature_infocenter_mega_grades_last_written">Yazılı: %s</string>
+	<string name="feature_infocenter_mega_grades_local_hint">Notların yalnızca bu telefonda kalır.</string>
+	<string name="feature_infocenter_mega_grades_overall">Genel ortalama</string>
+	<string name="feature_infocenter_mega_grades_report_short">Karne ≈ %s</string>
+	<plurals name="feature_infocenter_mega_grades_subjects">
+		<item quantity="one">%d ders</item>
+		<item quantity="other">%d ders</item>
+	</plurals>
+	<string name="feature_infocenter_mega_group_class_teachers">Sınıf öğretmeni</string>
+	<string name="feature_infocenter_mega_group_classes">Sınıflar</string>
+	<string name="feature_infocenter_mega_group_others">Diğerleri</string>
+	<string name="feature_infocenter_mega_group_staff">Okul personeli</string>
+	<string name="feature_infocenter_mega_group_students">Öğrenciler</string>
+	<string name="feature_infocenter_mega_group_teachers">Öğretmenlerim</string>
+	<string name="feature_infocenter_mega_in_days">%1$d gün içinde</string>
+	<string name="feature_infocenter_mega_inbox">Gelen kutusu</string>
+	<plurals name="feature_infocenter_mega_late_lessons">
+		<item quantity="one">= %1$d ders saati (45 dk)</item>
+		<item quantity="other">= %1$d ders saati (45 dk)</item>
+	</plurals>
+	<plurals name="feature_infocenter_mega_late_minutes">
+		<item quantity="one">Toplam %1$d dakika geç</item>
+		<item quantity="other">Toplam %1$d dakika geç</item>
+	</plurals>
+	<plurals name="feature_infocenter_mega_late_rest">
+		<item quantity="one">Bir sonrakine %1$d dakika daha</item>
+		<item quantity="other">Bir sonrakine %1$d dakika daha</item>
+	</plurals>
+	<string name="feature_infocenter_mega_main_subject">Ana ders</string>
+	<string name="feature_infocenter_mega_main_subject_desc">%50 sözlü · %50 yazılı</string>
+	<string name="feature_infocenter_mega_mark_done">Yapıldı olarak işaretle</string>
+	<string name="feature_infocenter_mega_need_always">Kesin! Hangi notu alırsan al %1$d olur.</string>
+	<string name="feature_infocenter_mega_need_at_least">%2$d için en az %1$s gerekiyor.</string>
+	<string name="feature_infocenter_mega_need_button">Neye ihtiyacım var? (not hesaplayıcı)</string>
+	<string name="feature_infocenter_mega_need_close">Kapat</string>
+	<string name="feature_infocenter_mega_need_current">%1$s: güncel ortalama %2$s</string>
+	<string name="feature_infocenter_mega_need_hint">Kendi notlarınla hesaplandı, yazılı %%%1$d sayılır. Tam x,5\'e öğretmen karar verir, bu yüzden hesaplayıcı altında kalır.</string>
+	<string name="feature_infocenter_mega_need_impossible">Tek notla mümkün değil: 1 alsan bile ortalaman %2$s olur (%1$d için: x,5\'in altında).</string>
+	<string name="feature_infocenter_mega_need_next">Sonraki not</string>
+	<string name="feature_infocenter_mega_need_oral">Sözlü</string>
+	<string name="feature_infocenter_mega_need_target">Karnede istenen not</string>
+	<string name="feature_infocenter_mega_need_title">Neye ihtiyacım var?</string>
+	<string name="feature_infocenter_mega_need_what_if">Ya … olursa? (yeni ortalama)</string>
+	<string name="feature_infocenter_mega_need_written">Yazılı</string>
+	<string name="feature_infocenter_mega_no_subject">(konu yok)</string>
+	<string name="feature_infocenter_mega_note">Not (isteğe bağlı)</string>
+	<string name="feature_infocenter_mega_reply">Yanıtla</string>
+	<string name="feature_infocenter_mega_save">Kaydet</string>
+	<string name="feature_infocenter_mega_sent">Gönderilenler</string>
+	<string name="feature_infocenter_mega_sent_empty">Henüz gönderilmiş mesaj yok</string>
+	<string name="feature_infocenter_mega_sent_to">Alıcı: %1$s</string>
+	<string name="feature_infocenter_mega_side_subject">Yan ders</string>
+	<string name="feature_infocenter_mega_side_subject_desc">%70 sözlü · %30 yazılı</string>
+	<string name="feature_infocenter_mega_tab_exams">Sınavlar</string>
+	<string name="feature_infocenter_mega_tab_grades">Notlar</string>
+	<string name="feature_infocenter_mega_today">Bugün</string>
+	<string name="feature_infocenter_mega_tomorrow">Yarın</string>
+	<string name="feature_infocenter_mega_unknown_subject">Bilinmeyen ders</string>
+	<string name="feature_infocenter_messages_details_error">Mesaj ayrıntıları yüklenirken hata oluştu</string>
+</resources>

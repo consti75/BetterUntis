@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_settings_mega_app_language_system">Автоматически (язык телефона)</string>
+	<string name="feature_settings_mega_attachments_autosave">Автоматически сохранять вложения</string>
+	<string name="feature_settings_mega_attachments_autosave_desc">Копирует каждое открытое вложение сообщения в Загрузки/MEGA Untis</string>
+	<string name="feature_settings_mega_background_absence">Пропуски</string>
+	<string name="feature_settings_mega_background_absence_desc">Отмечает в вашем расписании время, когда вы отсутствовали (например, по болезни) (прозрачный = выкл.)</string>
+	<string name="feature_settings_mega_background_cancelled">Отменён</string>
+	<string name="feature_settings_mega_background_exam">Контрольная / тест</string>
+	<string name="feature_settings_mega_background_holiday">Каникулы и выходные</string>
+	<string name="feature_settings_mega_background_holiday_desc">Фон каникул в расписании (прозрачный = как раньше)</string>
+	<string name="feature_settings_mega_background_irregular">Замена / смена кабинета</string>
+	<string name="feature_settings_mega_background_irregular_desc">Также дополнительные уроки и другие изменения</string>
+	<string name="feature_settings_mega_background_projected">Цвет уроков в предпросмотре</string>
+	<string name="feature_settings_mega_background_projected_custom">Свой цвет</string>
+	<string name="feature_settings_mega_background_projected_default">Осветлённый цвет урока</string>
+	<string name="feature_settings_mega_background_projected_desc">По умолчанию: обычный цвет урока, осветлённый</string>
+	<string name="feature_settings_mega_background_teacher_absent">Учитель отсутствует</string>
+	<string name="feature_settings_mega_background_teacher_absent_desc">Замены пока нет</string>
+	<string name="feature_settings_mega_backup">Резервная копия</string>
+	<string name="feature_settings_mega_backup_android_info">Также в резервной копии Google</string>
+	<string name="feature_settings_mega_backup_android_info_desc">Если резервное копирование Android включено, оценки, ваши контрольные, отметки и настройки также сохраняются в вашем аккаунте Google. Изображения предметов копируются только при прямом переносе данных на новый телефон.</string>
+	<string name="feature_settings_mega_backup_auto">Еженедельная копия</string>
+	<string name="feature_settings_mega_backup_auto_desc">Раз в неделю создаёт резервную копию в выбранной папке. Хранятся только 5 последних автоматических копий.</string>
+	<string name="feature_settings_mega_backup_category_android">Резервное копирование Android</string>
+	<string name="feature_settings_mega_backup_category_auto">Автоматическая резервная копия</string>
+	<string name="feature_settings_mega_backup_category_manual">Файл резервной копии</string>
+	<string name="feature_settings_mega_backup_error_no_profiles">Ни одного профиля из этой копии нет на этом телефоне. Сначала войдите, затем импортируйте снова.</string>
+	<string name="feature_settings_mega_backup_error_not_backup">Этот файл не является резервной копией MEGA Untis.</string>
+	<string name="feature_settings_mega_backup_error_too_new">Эта копия создана более новой версией приложения. Сначала обновите MEGA Untis.</string>
+	<string name="feature_settings_mega_backup_error_unreadable">Не удалось прочитать файл.</string>
+	<string name="feature_settings_mega_backup_export">Экспорт резервной копии</string>
+	<string name="feature_settings_mega_backup_export_desc">Сохраняет в файл оценки, ваши контрольные, отмеченные домашние задания, изображения предметов и настройки. Пароли и ключи доступа не включаются.</string>
+	<string name="feature_settings_mega_backup_exported">Копия сохранена (профилей: %1$d)</string>
+	<string name="feature_settings_mega_backup_failed">Не удалось создать копию</string>
+	<string name="feature_settings_mega_backup_file_name">MEGA-Untis-Backup-%1$s.zip</string>
+	<string name="feature_settings_mega_backup_folder">Папка для копий</string>
+	<string name="feature_settings_mega_backup_folder_none">Папка не выбрана</string>
+	<string name="feature_settings_mega_backup_import">Импорт резервной копии</string>
+	<string name="feature_settings_mega_backup_import_desc">Восстанавливает файл резервной копии, например на новом телефоне. Сначала войдите в свои профили.</string>
+	<string name="feature_settings_mega_backup_imported">Копия восстановлена (профилей: %1$d)</string>
+	<string name="feature_settings_mega_backup_last">Последняя автоматическая копия: %1$s</string>
+	<string name="feature_settings_mega_backup_last_never">Автоматической копии пока нет</string>
+	<string name="feature_settings_mega_backup_merge">Объединить</string>
+	<string name="feature_settings_mega_backup_now">Создать копию в папке сейчас</string>
+	<string name="feature_settings_mega_backup_preview_contents">Оценок: %1$d · своих контрольных: %2$d · отмеченных заданий: %3$d · изображений предметов: %4$d · цветов предметов: %5$d</string>
+	<string name="feature_settings_mega_backup_preview_created">Создано %1$s, версия %2$s</string>
+	<string name="feature_settings_mega_backup_preview_hint">Объединить: ваши текущие данные остаются, новые данные из копии добавляются.\nЗаменить: данные этих профилей заменяются копией.</string>
+	<string name="feature_settings_mega_backup_preview_no_target">На этом телефоне нет подходящего профиля — будет пропущено. Сначала войдите в эту школу.</string>
+	<string name="feature_settings_mega_backup_preview_target">→ в профиль «%1$s»</string>
+	<string name="feature_settings_mega_backup_preview_title">Восстановить резервную копию?</string>
+	<string name="feature_settings_mega_backup_replace">Заменить</string>
+	<string name="feature_settings_mega_backup_summary">Экспорт и импорт оценок, отметок и настроек</string>
+	<string name="feature_settings_mega_backup_working">Подождите …</string>
+	<string name="feature_settings_mega_bar_labels">Подписи на панели</string>
+	<string name="feature_settings_mega_bar_labels_desc">Показывать названия под значками. Выкл.: только более крупные значки</string>
+	<string name="feature_settings_mega_cancel">Отмена</string>
+	<string name="feature_settings_mega_category_background">Фон и линия времени</string>
+	<string name="feature_settings_mega_category_display">Отображение</string>
+	<string name="feature_settings_mega_category_glass">Эффект стекла</string>
+	<string name="feature_settings_mega_category_highlight">Текущий урок</string>
+	<string name="feature_settings_mega_category_holidays">Праздники и каникулы</string>
+	<string name="feature_settings_mega_category_messages">Сообщения</string>
+	<string name="feature_settings_mega_category_more_design">Больше дизайна</string>
+	<string name="feature_settings_mega_category_my_timetable">Моё расписание</string>
+	<string name="feature_settings_mega_category_projected">Уроки в предпросмотре (неделя ещё не опубликована)</string>
+	<string name="feature_settings_mega_category_regular">Обычные уроки</string>
+	<string name="feature_settings_mega_category_size">Размер</string>
+	<string name="feature_settings_mega_category_status">Цвета изменений</string>
+	<string name="feature_settings_mega_changes_autostart">Разрешить автозапуск (Xiaomi / HyperOS)</string>
+	<string name="feature_settings_mega_changes_autostart_desc">Нужно на телефонах Xiaomi, чтобы режим реального времени продолжал работать после перезагрузки</string>
+	<string name="feature_settings_mega_changes_autostart_toast">Включите «MEGA Untis» в списке (если список не открывается: О приложении → Автозапуск)</string>
+	<string name="feature_settings_mega_changes_battery">Отключить оптимизацию батареи</string>
+	<string name="feature_settings_mega_changes_battery_desc">Важно: иначе система может остановить режим реального времени. Нажмите и выберите «Разрешить» / «Без ограничений».</string>
+	<string name="feature_settings_mega_changes_battery_ok">Готово — приложению разрешено работать в фоне ✓</string>
+	<string name="feature_settings_mega_changes_category">Изменения расписания</string>
+	<string name="feature_settings_mega_changes_check_now">Проверить сейчас</string>
+	<string name="feature_settings_mega_changes_check_now_desc">Сразу загрузить расписание и сравнить</string>
+	<string name="feature_settings_mega_changes_checking">Проверка …</string>
+	<string name="feature_settings_mega_changes_enable">Режим реального времени</string>
+	<string name="feature_settings_mega_changes_enable_desc">Уведомляет об отменах, заменах, сменах кабинета и контрольных (сегодня + 7 дней). Проверяет каждую минуту с 6 до 8, каждые 2 минуты с 8 до 22 и каждые 15 минут ночью.</string>
+	<string name="feature_settings_mega_changes_saver">Режим реального времени (экономия батареи)</string>
+	<string name="feature_settings_mega_changes_saver_desc">Как режим реального времени, но реже: каждую минуту с 6 до 8, каждые 15 минут с 8 до 22 и каждый час ночью. Одновременно может быть включён только один из двух режимов.</string>
+	<string name="feature_settings_mega_changes_status">Показывать постоянное уведомление</string>
+	<string name="feature_settings_mega_changes_status_desc">Выкл.: режим реального времени тихо проверяет в фоне, без уведомления «режим реального времени активен». Включайте, только если телефон иначе закрывает приложение и изменения перестают приходить.</string>
+	<string name="feature_settings_mega_changes_test">Отправить тестовое уведомление</string>
+	<string name="feature_settings_mega_changes_test_desc">Показывает, как выглядит уведомление об изменении</string>
+	<string name="feature_settings_mega_changes_wifi_only">Только по Wi-Fi</string>
+	<string name="feature_settings_mega_changes_wifi_only_desc">При мобильном интернете и в режиме экономии проверяет только каждые 30 минут (ночью каждый час) вместо каждых нескольких минут</string>
+	<string name="feature_settings_mega_colors_reset_desc">Сбросить все цвета уроков и предметов</string>
+	<string name="feature_settings_mega_colors_reset_dialog">Все цвета уроков и предметов будут сброшены к значениям по умолчанию.</string>
+	<string name="feature_settings_mega_dialog_cancel">Отмена</string>
+	<string name="feature_settings_mega_exam_add">Добавить напоминание о контрольной</string>
+	<string name="feature_settings_mega_exam_category">Напоминания о контрольных</string>
+	<string name="feature_settings_mega_exam_enable">Напоминать о контрольных</string>
+	<string name="feature_settings_mega_exam_enable_desc">Уведомление перед контрольными — и для тех, что вы добавили сами. Не зависит от напоминаний о домашних заданиях.</string>
+	<string name="feature_settings_mega_exam_option_same_day">В день контрольной</string>
+	<string name="feature_settings_mega_exam_same_day">В день контрольной в %1$s</string>
+	<string name="feature_settings_mega_exam_test">Отправить тестовое напоминание о контрольной</string>
+	<string name="feature_settings_mega_exam_test_desc">Показывает, как выглядит напоминание о контрольной</string>
+	<string name="feature_settings_mega_fit_screen">По размеру экрана</string>
+	<string name="feature_settings_mega_fit_screen_desc">Расписание автоматически заполняет всю высоту на любом телефоне. Без своего диапазона пустые часы в начале и в конце скрываются.</string>
+	<string name="feature_settings_mega_glass_blur">Размытие стекла</string>
+	<string name="feature_settings_mega_glass_blur_desc">Нижняя панель размывает содержимое за ней. Отключите, если приложение работает медленно</string>
+	<string name="feature_settings_mega_glass_blur_radius">Сила размытия</string>
+	<string name="feature_settings_mega_glass_blur_radius_desc">Насколько размыто содержимое за плавающей панелью (в dp, 0 = чётко)</string>
+	<string name="feature_settings_mega_glass_color1">Свой цвет 1</string>
+	<string name="feature_settings_mega_glass_color2">Свой цвет 2</string>
+	<string name="feature_settings_mega_glass_color3">Свой цвет 3</string>
+	<string name="feature_settings_mega_glass_color_strength">Насыщенность цвета</string>
+	<string name="feature_settings_mega_glass_color_strength_desc">Насколько ярко светятся цвета за стеклом (в %)</string>
+	<string name="feature_settings_mega_glass_colors">Цвета за стеклом</string>
+	<string-array name="feature_settings_mega_glass_colors_entries">
+		<item>По теме приложения</item>
+		<item>По расписанию</item>
+		<item>Разноцветно</item>
+		<item>Свои цвета</item>
+		<item>Нейтрально (без цветов)</item>
+	</string-array>
+	<string name="feature_settings_mega_glass_everywhere">Эффект стекла везде (экспериментально)</string>
+	<string name="feature_settings_mega_glass_everywhere_desc">Эффект стекла во всём приложении: карточки из матового стекла со светящимся краем на ярких цветовых бликах в тоне вашей темы</string>
+	<string name="feature_settings_mega_glass_group_colors">Цвета за стеклом</string>
+	<string name="feature_settings_mega_glass_group_general">Общие</string>
+	<string name="feature_settings_mega_glass_group_glass">Стекло и свет</string>
+	<string name="feature_settings_mega_glass_opacity">Непрозрачность</string>
+	<string name="feature_settings_mega_glass_opacity_desc">Насколько стекло закрывает то, что за ним (0 = прозрачно, 100 = непрозрачно)</string>
+	<string name="feature_settings_mega_glass_preview_text">С вашими настройками — вживую</string>
+	<string name="feature_settings_mega_glass_preview_title">Предпросмотр стекла</string>
+	<string name="feature_settings_mega_glass_reset">Сбросить настройки стекла</string>
+	<string name="feature_settings_mega_glass_reset_desc">Возвращает цвета и ползунки эффекта стекла к стандартным</string>
+	<string name="feature_settings_mega_glass_reset_done">Настройки стекла сброшены</string>
+	<string name="feature_settings_mega_glass_rim">Светящийся край</string>
+	<string name="feature_settings_mega_glass_rim_desc">Яркость светящегося края стекла (0 = без края)</string>
+	<string name="feature_settings_mega_glass_tint">Тонировать стекло</string>
+	<string name="feature_settings_mega_glass_tint_desc">Тонирует стекло цветом темы вместо белого или дымчато-серого</string>
+	<string name="feature_settings_mega_hidden_subjects">Скрыть предметы</string>
+	<plurals name="feature_settings_mega_hidden_subjects_count">
+		<item quantity="one">Скрыт %1$d: %2$s</item>
+		<item quantity="few">Скрыто %1$d: %2$s</item>
+		<item quantity="many">Скрыто %1$d: %2$s</item>
+		<item quantity="other">Скрыто %1$d: %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_hidden_subjects_desc">Выбранные предметы (например, курсы, которые вы не выбирали) не будут показаны в расписании, виджете, «Сейчас/Далее» и на часах, и для них не будет уведомлений и автоотключения звука.</string>
+	<string name="feature_settings_mega_hidden_subjects_empty">В вашем расписании не найдено предметов.</string>
+	<string name="feature_settings_mega_hidden_subjects_none">Показаны все предметы</string>
+	<string name="feature_settings_mega_hide_cancelled_desc">Вообще не показывать отменённые уроки</string>
+	<string name="feature_settings_mega_highlight_current">Отмечать «сейчас» и «далее»</string>
+	<string name="feature_settings_mega_highlight_current_desc">Выделять текущий и следующий урок</string>
+	<string name="feature_settings_mega_highlight_demo">Проверить отметку</string>
+	<string name="feature_settings_mega_highlight_demo_desc">Показывает отметку 2 минуты, как будто сейчас идёт 2-й урок сегодня (в выходные — следующего учебного дня)</string>
+	<string name="feature_settings_mega_highlight_demo_started">Тестовый режим длится 2 минуты — откройте расписание сейчас</string>
+	<string name="feature_settings_mega_highlight_style">Как показывать</string>
+	<string-array name="feature_settings_mega_highlight_style_entries">
+		<item>Карточки вверху + рамка в расписании (новый дизайн)</item>
+		<item>Только карточки вверху (новый дизайн)</item>
+		<item>В расписании с меткой «СЕЙЧАС»</item>
+	</string-array>
+	<string name="feature_settings_mega_holiday_countdown">Отсчёт до каникул</string>
+	<string name="feature_settings_mega_holiday_countdown_desc">Показывает рядом с номером недели, сколько осталось до следующих каникул</string>
+	<string name="feature_settings_mega_holiday_illustrations">Каникулы с картинками</string>
+	<string name="feature_settings_mega_holiday_illustrations_off">Показывается только название каникул</string>
+	<string name="feature_settings_mega_holiday_illustrations_on">Картинки по теме каникул: подарки и леденцы на Рождество, солнце и мороженое летом, яйца на Пасху …</string>
+	<string name="feature_settings_mega_homework_add">Добавить напоминание</string>
+	<string name="feature_settings_mega_homework_add_confirm">Добавить</string>
+	<string name="feature_settings_mega_homework_cancel">Отмена</string>
+	<string name="feature_settings_mega_homework_category">Напоминания о домашних заданиях</string>
+	<plurals name="feature_settings_mega_homework_days_before">
+		<item quantity="one">За %1$d день в %2$s</item>
+		<item quantity="few">За %1$d дня в %2$s</item>
+		<item quantity="many">За %1$d дней в %2$s</item>
+		<item quantity="other">За %1$d дня в %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_enable">Напоминать о домашних заданиях</string>
+	<string name="feature_settings_mega_homework_enable_desc">Уведомление до срока сдачи. Работает, даже когда приложение закрыто.</string>
+	<string name="feature_settings_mega_homework_icon_color">Цвет домика домашних заданий</string>
+	<string name="feature_settings_mega_homework_icon_color_desc">Домик на уроках с домашним заданием</string>
+	<string name="feature_settings_mega_homework_none">Время напоминания не задано</string>
+	<plurals name="feature_settings_mega_homework_option_days">
+		<item quantity="one">За %1$d день</item>
+		<item quantity="few">За %1$d дня</item>
+		<item quantity="many">За %1$d дней</item>
+		<item quantity="other">За %1$d дня</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_option_same_day">В день сдачи</string>
+	<string name="feature_settings_mega_homework_remove">Удалить напоминание</string>
+	<string name="feature_settings_mega_homework_same_day">В день сдачи в %1$s</string>
+	<string name="feature_settings_mega_homework_test">Отправить тестовое уведомление</string>
+	<string name="feature_settings_mega_homework_test_desc">Показывает, как выглядит напоминание о домашнем задании</string>
+	<string name="feature_settings_mega_homework_time">Время</string>
+	<string name="feature_settings_mega_homework_when">Когда?</string>
+	<string name="feature_settings_mega_lateness_ask_all">Спрашивать на каждом уроке</string>
+	<string name="feature_settings_mega_lateness_ask_all_desc">В начале каждого урока беззвучное уведомление спрашивает: «Учитель уже пришёл?». Одно нажатие на «Уже здесь» сохраняет минуты.</string>
+	<string name="feature_settings_mega_lateness_category">Опоздания учителя</string>
+	<string name="feature_settings_mega_lateness_how">Как это работает</string>
+	<string name="feature_settings_mega_lateness_how_desc">Отменённые уроки, скрытые предметы и вторая половина сдвоенного урока пропускаются. С приложением MEGA Untis для часов вопрос появляется и на часах (короткая вибрация) — просто нажмите там «Уже здесь». Средние по учителям: Ещё → Опоздания учителя. Всё остаётся на вашем телефоне.</string>
+	<string name="feature_settings_mega_lateness_teacher_unknown">Учителя нет в текущем расписании</string>
+	<string name="feature_settings_mega_lateness_teachers">Выбрать учителей</string>
+	<string name="feature_settings_mega_lateness_teachers_all">Вопрос задаётся на каждом уроке (см. выше)</string>
+	<plurals name="feature_settings_mega_lateness_teachers_count">
+		<item quantity="one">Выбран %d учитель</item>
+		<item quantity="few">Выбрано %d учителя</item>
+		<item quantity="many">Выбрано %d учителей</item>
+		<item quantity="other">Выбрано %d учителя</item>
+	</plurals>
+	<string name="feature_settings_mega_lateness_teachers_desc">Вопрос будет только в начале уроков этих учителей.</string>
+	<string name="feature_settings_mega_lateness_teachers_empty">В вашем расписании не найдено учителей. Откройте расписание один раз при подключении к интернету и попробуйте снова.</string>
+	<string name="feature_settings_mega_lateness_teachers_none">Учителя не выбраны — уведомлений не будет</string>
+	<string name="feature_settings_mega_long_subject_names">Полные названия предметов</string>
+	<string name="feature_settings_mega_long_subject_names_desc">Показывать «Математика» вместо «М» в расписании</string>
+	<string name="feature_settings_mega_marker">Линия текущего времени</string>
+	<string name="feature_settings_mega_new_category">Новости школы</string>
+	<string name="feature_settings_mega_new_check">Проверить сейчас</string>
+	<string name="feature_settings_mega_new_check_desc">Сразу искать новые сообщения, домашние задания и контрольные</string>
+	<string name="feature_settings_mega_new_exams">Новые контрольные</string>
+	<string name="feature_settings_mega_new_exams_desc">Уведомлять, как только внесена новая контрольная</string>
+	<string name="feature_settings_mega_new_homework">Новые домашние задания</string>
+	<string name="feature_settings_mega_new_homework_desc">Уведомлять, как только учитель задаёт новое домашнее задание</string>
+	<string name="feature_settings_mega_new_interval">Как часто проверять</string>
+	<string name="feature_settings_mega_new_interval_desc">только при наличии интернета, Android может немного откладывать проверку для экономии батареи</string>
+	<string-array name="feature_settings_mega_new_interval_labels">
+		<item>Каждые 30 минут</item>
+		<item>Каждый час</item>
+		<item>Каждые 2 часа</item>
+		<item>Каждые 4 часа</item>
+	</string-array>
+	<string name="feature_settings_mega_new_messages">Новые сообщения</string>
+	<string name="feature_settings_mega_new_messages_desc">Уведомлять о новом сообщении или сообщении дня</string>
+	<string name="feature_settings_mega_new_test">Отправить тестовое уведомление</string>
+	<string name="feature_settings_mega_new_test_desc">Показывает, как выглядит уведомление</string>
+	<string name="feature_settings_mega_notif_notes_category">Заметки к урокам</string>
+	<string name="feature_settings_mega_notif_notes_info">Напоминания о ваших заметках</string>
+	<string name="feature_settings_mega_notif_notes_info_desc">Настраивается прямо в заметке: нажмите на урок → «Моя заметка» → выберите, когда напомнить</string>
+	<string name="feature_settings_mega_notif_other_category">Другое</string>
+	<string name="feature_settings_mega_notif_overview_active_title">Включено</string>
+	<string name="feature_settings_mega_notif_overview_allowed">Разрешено ✓ — здесь можно отключить отдельные типы (например, только сообщения)</string>
+	<string name="feature_settings_mega_notif_overview_category">Обзор</string>
+	<string name="feature_settings_mega_notif_overview_denied">Не разрешено — нажмите, чтобы разрешить уведомления приложения</string>
+	<string name="feature_settings_mega_notif_overview_none">Пока ничего — выберите ниже, о чём хотите получать уведомления</string>
+	<string name="feature_settings_mega_notif_overview_system">Уведомления в настройках Android</string>
+	<string name="feature_settings_mega_notif_short_breaks">Информация о переменах</string>
+	<string name="feature_settings_mega_notif_short_changes">Изменения расписания</string>
+	<string name="feature_settings_mega_notif_short_exams">Напоминания о контрольных</string>
+	<string name="feature_settings_mega_notif_short_homework">Напоминания о домашних заданиях</string>
+	<string name="feature_settings_mega_notif_short_messages">Новые сообщения</string>
+	<string name="feature_settings_mega_notif_short_new_exams">Новые контрольные</string>
+	<string name="feature_settings_mega_notif_short_new_homework">Новые домашние задания</string>
+	<string name="feature_settings_mega_notif_short_wake_up">Будильник</string>
+	<string name="feature_settings_mega_page_background">Фон и каникулы</string>
+	<string name="feature_settings_mega_page_background_desc">Цвета фона, линия времени и картинки каникул</string>
+	<string name="feature_settings_mega_page_colors">Цвета уроков</string>
+	<string name="feature_settings_mega_page_colors_desc">Обычные уроки, уроки в предпросмотре, изменения, контрольные и отмены</string>
+	<string name="feature_settings_mega_page_glass_off">Эффект стекла везде, цвета, непрозрачность и размытие</string>
+	<string name="feature_settings_mega_page_glass_on">Вкл. — %1$s</string>
+	<string name="feature_settings_mega_page_layout">Размер и шрифт</string>
+	<string name="feature_settings_mega_page_layout_desc">Отступы, углы и текст уроков</string>
+	<string name="feature_settings_mega_preset_autumn">Осень</string>
+	<string name="feature_settings_mega_preset_berry">Ягода</string>
+	<string name="feature_settings_mega_preset_berry_subjects">Ягодный микс</string>
+	<string name="feature_settings_mega_preset_candy">Конфета</string>
+	<string name="feature_settings_mega_preset_cherry">Вишня</string>
+	<string name="feature_settings_mega_preset_coffee">Кофе</string>
+	<string name="feature_settings_mega_preset_forest">Лес</string>
+	<string name="feature_settings_mega_preset_forest_subjects">Лесная поляна</string>
+	<string name="feature_settings_mega_preset_glass_dark">Тёмное стекло</string>
+	<string name="feature_settings_mega_preset_glass_light">Светлое стекло</string>
+	<string name="feature_settings_mega_preset_ice">Лёд</string>
+	<string name="feature_settings_mega_preset_lagoon">Лагуна</string>
+	<string name="feature_settings_mega_preset_lavender">Лаванда</string>
+	<string name="feature_settings_mega_preset_mega">MEGA по умолчанию</string>
+	<string name="feature_settings_mega_preset_midnight">Полночь</string>
+	<string name="feature_settings_mega_preset_mint">Мята</string>
+	<string name="feature_settings_mega_preset_mono">Простой</string>
+	<string name="feature_settings_mega_preset_neon">Неон</string>
+	<string name="feature_settings_mega_preset_neon_glass">Прозрачный неон</string>
+	<string name="feature_settings_mega_preset_night">Ночь</string>
+	<string name="feature_settings_mega_preset_night_subjects">Ночное небо</string>
+	<string name="feature_settings_mega_preset_ocean">Океан</string>
+	<string name="feature_settings_mega_preset_pastel">Пастель</string>
+	<string name="feature_settings_mega_preset_pastel_glass">Прозрачная пастель</string>
+	<string name="feature_settings_mega_preset_rainbow">Радуга</string>
+	<string name="feature_settings_mega_preset_retro">Ретро</string>
+	<string name="feature_settings_mega_preset_rose">Роза</string>
+	<string name="feature_settings_mega_preset_sea">Море</string>
+	<string name="feature_settings_mega_preset_sky">Небо</string>
+	<string name="feature_settings_mega_preset_sunset">Закат</string>
+	<string name="feature_settings_mega_preset_sunset_subjects">Закатное сияние</string>
+	<string name="feature_settings_mega_preset_vibrant">Яркий</string>
+	<string name="feature_settings_mega_presets">Цветовые пакеты</string>
+	<string name="feature_settings_mega_presets_desc_subject">Каждый предмет автоматически получает свой цвет (например, математика синяя, немецкий жёлтый). Изменения, такие как отмены, сохраняют свои цвета. Домик домашних заданий получает подходящий цвет.</string>
+	<string name="feature_settings_mega_presets_desc_transparent">Полупрозрачные цвета — сквозь них видны фон, изображения предметов и тёмный/OLED-режим</string>
+	<string name="feature_settings_mega_presets_desc_uniform">Все обычные уроки одного цвета, поэтому изменения — отмены, замены или контрольные — выделяются. Домик домашних заданий получает подходящий цвет.</string>
+	<string name="feature_settings_mega_presets_tab_subject">По предметам</string>
+	<string name="feature_settings_mega_presets_tab_transparent">Прозрачный</string>
+	<string name="feature_settings_mega_presets_tab_uniform">Один цвет</string>
+	<string name="feature_settings_mega_preview">Предпросмотр</string>
+	<string name="feature_settings_mega_regular_custom">Свой цвет</string>
+	<string name="feature_settings_mega_regular_mode">Цвет обычных уроков</string>
+	<string-array name="feature_settings_mega_regular_mode_entries">
+		<item>Автоматически по предметам</item>
+		<item>Цвет темы приложения (Material You)</item>
+		<item>Один свой цвет</item>
+	</string-array>
+	<string name="feature_settings_mega_report_now">Сообщить о проблеме</string>
+	<string name="feature_settings_mega_report_now_desc">Кратко опишите, что не работает, и отправьте разработчику</string>
+	<string name="feature_settings_mega_reports_enable_desc">После сбоя приложение при следующем запуске спросит, хотите ли вы отправить отчёт</string>
+	<string name="feature_settings_mega_search">Поиск в настройках</string>
+	<string name="feature_settings_mega_search_clear">Очистить поиск</string>
+	<string name="feature_settings_mega_search_empty">Настройка не найдена</string>
+	<string name="feature_settings_mega_select_all">Выбрать все</string>
+	<string name="feature_settings_mega_select_none">Снять выбор</string>
+	<string name="feature_settings_mega_standard">По умолчанию</string>
+	<string name="feature_settings_mega_status_cancelled">Отменён</string>
+	<string name="feature_settings_mega_status_exam">Контрольная</string>
+	<string name="feature_settings_mega_status_irregular">Изменение</string>
+	<string name="feature_settings_mega_status_projected">Предпросмотр</string>
+	<string name="feature_settings_mega_status_regular">Обычный</string>
+	<string name="feature_settings_mega_status_teacher_absent">Учитель отсутствует</string>
+	<string name="feature_settings_mega_strike_cancelled">Зачёркивать отменённые уроки</string>
+	<string name="feature_settings_mega_subject_apply">Применить</string>
+	<string name="feature_settings_mega_subject_auto">Автоматически</string>
+	<string name="feature_settings_mega_subject_color">Цвет</string>
+	<string name="feature_settings_mega_subject_colors">Цвета и изображения предметов</string>
+	<string name="feature_settings_mega_subject_colors_desc">Задайте каждому предмету свой цвет или изображение</string>
+	<string name="feature_settings_mega_subject_colors_empty">Предметы ещё не загружены. Сначала откройте расписание один раз.</string>
+	<string name="feature_settings_mega_subject_colors_hint">Нажмите на предмет, чтобы выбрать цвет. Цвета предметов используются, когда для «Цвет обычных уроков» выбрано «Автоматически по предметам».</string>
+	<string name="feature_settings_mega_subject_colors_title">Цвета и изображения предметов</string>
+	<string name="feature_settings_mega_subject_custom">Свой цвет</string>
+	<string name="feature_settings_mega_subject_custom_color">Выбрать любой цвет…</string>
+	<string name="feature_settings_mega_subject_custom_color_title">Выберите цвет</string>
+	<string name="feature_settings_mega_subject_image">Своё изображение</string>
+	<string name="feature_settings_mega_subject_image_change">Другое изображение</string>
+	<string name="feature_settings_mega_subject_image_desc">Изображение заменяет цвет обычных уроков. Отменённые уроки, замены, контрольные и отсутствие учителя сохраняют свой цвет статуса.</string>
+	<string name="feature_settings_mega_subject_image_pick">Выбрать изображение</string>
+	<string name="feature_settings_mega_subject_image_remove">Удалить</string>
+	<string name="feature_settings_mega_subject_more_colors">Больше цветов</string>
+	<string name="feature_settings_mega_subject_opacity">Непрозрачность: %1$d %%</string>
+	<string name="feature_settings_mega_subject_palette">Цветовая палитра предметов</string>
+	<string-array name="feature_settings_mega_subject_palette_entries">
+		<item>Спокойная (стандарт)</item>
+		<item>Яркая</item>
+		<item>Пастельная</item>
+		<item>Конфетная</item>
+		<item>Осень</item>
+		<item>Море</item>
+		<item>Прозрачная пастель</item>
+		<item>Прозрачный неон</item>
+		<item>Лес</item>
+		<item>Закат</item>
+		<item>Ягода</item>
+		<item>Лёд</item>
+		<item>Радуга</item>
+		<item>Ночь</item>
+		<item>Ретро</item>
+	</string-array>
+	<string name="feature_settings_mega_subject_suggestions">Предложения</string>
+	<string name="feature_settings_mega_subjects_all">Все предметы школы</string>
+	<string name="feature_settings_mega_subjects_mine">Мои предметы</string>
+	<string name="feature_settings_mega_subjects_show_all">Показать все предметы школы (%d)</string>
+	<string name="feature_settings_mega_subjects_show_mine">Показывать только мои предметы</string>
+	<string name="feature_settings_mega_theme_color_desc">Цвет кнопок и меню</string>
+	<string name="feature_settings_mega_wake_up_category">Будильник</string>
+	<string name="feature_settings_mega_wake_up_enable">Будильник перед первым уроком</string>
+	<string name="feature_settings_mega_wake_up_enable_desc">Звонит перед первым уроком, который действительно состоится. Учитываются отменённые уроки, каникулы и выходные.</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms">Точные будильники не разрешены</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms_desc">Без этого разрешения будильник может прозвонить на несколько минут позже. Нажмите, чтобы разрешить.</string>
+	<string name="feature_settings_mega_wake_up_fullscreen">Показывать на экране блокировки</string>
+	<string name="feature_settings_mega_wake_up_fullscreen_desc">Разрешите полноэкранные уведомления, чтобы будильник появлялся поверх экрана блокировки</string>
+	<string name="feature_settings_mega_wake_up_minutes">Минут до первого урока</string>
+	<string name="feature_settings_mega_wake_up_next">Следующий будильник</string>
+	<string name="feature_settings_mega_wake_up_next_none">В ближайшие дни уроков нет</string>
+	<string name="feature_settings_mega_wake_up_next_off">Выключен</string>
+	<string name="feature_settings_mega_wake_up_next_snoozed">%1$s (отложен)</string>
+	<string name="feature_settings_mega_wake_up_next_value">%1$s (первый урок %2$s: %3$s)</string>
+	<string name="feature_settings_mega_wake_up_snooze">Интервал повтора</string>
+	<string name="feature_settings_mega_wake_up_sound">Звук</string>
+	<string name="feature_settings_mega_wake_up_sound_desc">Воспроизводит звук будильника с громкостью будильника</string>
+	<string name="feature_settings_mega_wake_up_test">Проверить будильник</string>
+	<string name="feature_settings_mega_wake_up_test_desc">Звонит прямо сейчас</string>
+	<string name="feature_settings_mega_wake_up_vibrate">Вибрация</string>
+	<string name="feature_settings_mega_zoom_default">100 % (по умолчанию)</string>
+	<string name="feature_settings_mega_zoom_gesture">Масштаб щипком</string>
+	<string name="feature_settings_mega_zoom_gesture_desc">Сведите или разведите два пальца в расписании, чтобы увеличить или уменьшить его. Размер запоминается.</string>
+	<string name="feature_settings_mega_zoom_level">Размер расписания</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable">Точное автоотключение звука недоступно</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable_desc">Чтобы автоотключение звука срабатывало вовремя, разрешите приложению %1$s планировать точные будильники.\nНажмите, чтобы перейти в настройки.</string>
+	<string name="feature_settings_preference_automute_preferences">Настройки автоотключения звука</string>
+	<string name="feature_settings_preference_info_based_on">На основе BetterUntis</string>
+	<string name="feature_settings_preference_info_based_on_desc">Это приложение основано на BetterUntis от SapuSeven (GPL-3.0)</string>
+	<string name="feature_settings_preference_info_changelog">Что нового? (история версий)</string>
+	<string name="feature_settings_preference_info_changelog_desc">Все изменения каждой версии MEGA Untis</string>
+	<string name="feature_settings_preference_info_debug_taps">Ещё %d нажатий, чтобы открыть диагностику API</string>
+	<string name="feature_settings_preference_info_export_logs">Экспорт журналов</string>
+	<string name="feature_settings_preference_info_export_logs_desc">Сохранить журнал приложения как текстовый файл и поделиться им (пароли и токены удаляются)</string>
+	<string name="feature_settings_preference_info_export_logs_failed">Не удалось экспортировать журнал</string>
+	<string name="feature_settings_preference_info_onboarding">Введение</string>
+	<string name="feature_settings_preference_info_onboarding_desc">Снова показать краткий обзор приложения</string>
+	<string name="feature_settings_preference_info_update_auto">Автоматически проверять обновления</string>
+	<string name="feature_settings_preference_info_update_auto_desc">Не чаще раза в день при запуске приложения</string>
+	<string name="feature_settings_preference_info_update_check">Проверить обновления</string>
+	<string name="feature_settings_preference_info_update_check_desc">Найти новую версию на GitHub и сразу установить</string>
+	<string name="feature_settings_preference_info_update_test">Предлагать тестовые версии</string>
+	<string name="feature_settings_preference_info_update_test_desc">Предлагать и новые версии, которые ещё тестируются (могут содержать ошибки). Выкл.: только стабильные версии</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable">Точные уведомления недоступны</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable_desc">Чтобы все уведомления приходили вовремя, разрешите приложению %1$s планировать точные будильники.\nНажмите, чтобы перейти в настройки.</string>
+	<string name="feature_settings_preference_reports_enable">Предлагать отчёт после сбоя</string>
+	<string name="feature_settings_preferences_general_summary">Язык, тишина на уроках, отчёты об ошибках</string>
+	<string name="feature_settings_preferences_info_summary">Версия, лицензия, участники</string>
+	<string name="feature_settings_preferences_notifications_summary">Режим реального времени, напоминания о домашних заданиях, информация о переменах</string>
+	<string name="feature_settings_preferences_styling_summary">Цветовые пакеты, цвета, изображения предметов, текст и размер, тёмная тема, значок приложения</string>
+	<string name="feature_settings_preferences_timetable_summary">Личное расписание, отменённые уроки, показываемые часы, сейчас и далее</string>
+</resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_roomfinder_current_hour">%1$s, %2$s. ordua</string>
+	<string name="feature_roomfinder_item_desc_free_day">Gela hau libre dago egunaren gainerakoan.</string>
+	<string name="feature_roomfinder_item_desc_free_week">Gela hau libre dago astearen gainerakoan.</string>
+	<string name="feature_roomfinder_title">Gela libreak</string>
+</resources>

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="all_back">Atzera</string>
+	<string name="all_datepicker_month_next">Hurrengo hilabetea</string>
+	<string name="all_datepicker_month_previous">Aurreko hilabetea</string>
+	<string name="all_datepicker_select">Hautatu data</string>
+	<string name="all_timepicker_select">Hautatu ordua</string>
+	<string name="core_ui_action_close">Itxi</string>
+	<string name="core_ui_app_icon_calendar">Egutegia</string>
+	<string name="core_ui_app_icon_category_classic">Ikono klasikoak</string>
+	<string name="core_ui_app_icon_category_featured">Nabarmenduak</string>
+	<string name="core_ui_app_icon_category_gradient">Gradienteak</string>
+	<string name="core_ui_app_icon_category_solid">Kolore lisoa</string>
+	<string name="core_ui_app_icon_changed">Aplikazioaren ikonoa aldatu da. Hasierako pantailak segundo batzuk behar ditzake.</string>
+	<string name="core_ui_app_icon_classic">Klasikoa</string>
+	<string name="core_ui_app_icon_classic_dark">Klasiko iluna</string>
+	<string name="core_ui_app_icon_classic_red">Klasiko gorria</string>
+	<string name="core_ui_app_icon_close">Itxi</string>
+	<string name="core_ui_app_icon_custom">Irudi propioa lasterbide gisa…</string>
+	<string name="core_ui_app_icon_custom_desc">Zure galeriako argazki bat hasierako pantailan jartzen da lasterbide gisa. (Androidek ez du uzten edozein irudi aplikazioaren benetako ikono gisa erabiltzen.)</string>
+	<string name="core_ui_app_icon_custom_failed">Ezin izan da lasterbidea sortu. Xiaomi-n: Aplikazioaren informazioa → Beste baimen batzuk → baimendu \"Hasierako pantailako lasterbideak\".</string>
+	<string name="core_ui_app_icon_custom_requested">Berretsi lasterbidea hasierako pantailan. Ezer agertzen ez bada: Aplikazioaren informazioa → Beste baimen batzuk → baimendu \"Hasierako pantailako lasterbideak\".</string>
+	<string name="core_ui_app_icon_desc">Aukeratu MEGA Untis nola ikusiko den hasierako pantailan</string>
+	<string name="core_ui_app_icon_grid_dark">Ordutegia iluna</string>
+	<string name="core_ui_app_icon_grid_light">Ordutegia argia</string>
+	<string name="core_ui_app_icon_hint">Oharra: aldatu ondoren, ikonoa hasierako pantailako beste leku batera joan daiteke.</string>
+	<string name="core_ui_app_icon_mega">MEGA (lehenetsia)</string>
+	<string name="core_ui_app_icon_mega_aurora">Iparraldeko argiak</string>
+	<string name="core_ui_app_icon_mega_blue">Urdina</string>
+	<string name="core_ui_app_icon_mega_bluehour">Ordu urdina</string>
+	<string name="core_ui_app_icon_mega_dark">Iluna</string>
+	<string name="core_ui_app_icon_mega_dusk">Ilunabarra</string>
+	<string name="core_ui_app_icon_mega_flame">Sugarra</string>
+	<string name="core_ui_app_icon_mega_glass">Beira</string>
+	<string name="core_ui_app_icon_mega_golden">Urrezko ordua</string>
+	<string name="core_ui_app_icon_mega_green">Berdea</string>
+	<string name="core_ui_app_icon_mega_light">Argia</string>
+	<string name="core_ui_app_icon_mega_midnight">Gauerdia</string>
+	<string name="core_ui_app_icon_mega_minimal">Minimalista</string>
+	<string name="core_ui_app_icon_mega_neon">Neoia</string>
+	<string name="core_ui_app_icon_mega_night">Gau izartsua</string>
+	<string name="core_ui_app_icon_mega_ocean">Ozeanoa</string>
+	<string name="core_ui_app_icon_mega_pixel">Pixelatua</string>
+	<string name="core_ui_app_icon_mega_rainbow">Ostadarra</string>
+	<string name="core_ui_app_icon_mega_red">Gorria</string>
+	<string name="core_ui_app_icon_mega_sunrise">Egunsentia</string>
+	<string name="core_ui_app_icon_mega_sunset">Ilunabarra</string>
+	<string name="core_ui_app_icon_mega_violet">Morea</string>
+	<string name="core_ui_app_icon_open_app_info">Ireki aplikazioaren informazioa</string>
+	<string name="core_ui_app_icon_title">Aplikazioaren ikonoa</string>
+	<string name="core_ui_app_icon_u_black">U beltza</string>
+	<string name="core_ui_app_icon_u_blue">U urdina</string>
+	<string name="core_ui_app_icon_u_green">U berdea</string>
+	<string name="core_ui_app_icon_u_pink">U arrosa</string>
+	<string name="core_ui_app_icon_u_purple">U morea</string>
+	<string name="core_ui_app_icon_u_red">U gorria</string>
+	<string name="core_ui_app_icon_u_teal">U turkesa</string>
+	<string name="core_ui_button_cancel">Utzi</string>
+	<string name="core_ui_button_copy">Kopiatu</string>
+	<string name="core_ui_button_ok">Ados</string>
+	<string name="core_ui_link_open">Ireki esteka</string>
+	<string name="core_ui_onboarding_back">Atzera</string>
+	<string-array name="core_ui_onboarding_more_points">
+		<item>Estatistikak: zein irakasle egon den falta eta zenbatetan (azken hilabetea, seihilekoa edo ikasturtea)</item>
+		<item>Irakaslearen berandutzea: idatzi zenbat berandu iristen den eta ikusi batez bestekoa</item>
+		<item>Beste klase, irakasle eta gelen ordutegiak, baita gela libreak ere</item>
+		<item>Informazio-zentroa: mezuak, etxeko lanak (markatu!), azterketak eta hutsegiteak</item>
+		<item>Notak “Zer behar dut?” kalkulagailuarekin: zure helbururako zein nota behar duzun erakusten du</item>
+	</string-array>
+	<string name="core_ui_onboarding_more_text">Are gehiago aurkituko duzu “Gehiago” atalean eta Informazio-zentroan.</string>
+	<string name="core_ui_onboarding_more_title">Askoz gehiago</string>
+	<string name="core_ui_onboarding_news_enable">🔔 Jakinarazi mezu, etxeko lan eta azterketa berriak</string>
+	<string name="core_ui_onboarding_news_enabled">✓ Aktibatuta</string>
+	<string name="core_ui_onboarding_next">Hurrengoa</string>
+	<string name="core_ui_onboarding_notes_text">Sakatu klase bat → “Nire oharra”. Idatzi, adibidez, “Kirol arropa ekarri” eta jaso gogorarazpena aurreko arratsaldean, goizean edo klasea baino lehentxeago. Marka hori txiki batek erakusten ditu oharra duten klaseak.</string>
+	<string name="core_ui_onboarding_notes_title">Zure oharrak</string>
+	<string-array name="core_ui_onboarding_notify_points">
+		<item>Ordutegiko aldaketak denbora errealean (bertan behera, ordezkapena, gela aldaketa)</item>
+		<item>Mezu, etxeko lan eta azterketa berriak</item>
+		<item>Etxeko lan, azterketa eta zure oharren gogorarazpenak</item>
+		<item>Alarma lehen klasearen aurretik: lehen klasea bertan behera geratzen bada, bere kabuz egokitzen da</item>
+	</string-array>
+	<string name="core_ui_onboarding_notify_text">Aplikazioak jakinarazpenak bidal diezazkizuke; zuk erabakitzen duzu zeri buruz. Dena alda daiteke Ezarpenak → Jakinarazpenak atalean.</string>
+	<string name="core_ui_onboarding_notify_title">Beti egunean</string>
+	<string name="core_ui_onboarding_now_text">Goian ikusten duzu orain zein klase dagoen eta zein datorren, “12 min falta dira” edo “5 min barru” txiki batekin, beti jakin dezazun zenbat falta den.</string>
+	<string name="core_ui_onboarding_now_title">Orain eta hurrengoa</string>
+	<string-array name="core_ui_onboarding_settings_points">
+		<item>Koloreak, kolore-paketeak eta beira itxura</item>
+		<item>Aukeratu zure aplikazio-ikonoa</item>
+		<item>Ezkutatu egiten ez dituzun irakasgaiak</item>
+		<item>Hasierako pantailako widgetak eta Wear OS erlojua</item>
+		<item>Goiko bilaketak edozein ezarpen aurkitzen du</item>
+		<item>Bisita hau edonoiz ireki dezakezu berriro: Ezarpenak → Honi buruz</item>
+	</string-array>
+	<string name="core_ui_onboarding_settings_text">Ezarpenetan ia dena egoki dezakezu.</string>
+	<string name="core_ui_onboarding_settings_title">Egin zure aplikazioa</string>
+	<string name="core_ui_onboarding_skip">Saltatu</string>
+	<string name="core_ui_onboarding_start">Goazen!</string>
+	<string-array name="core_ui_onboarding_timetable_points">
+		<item>Pasatu ezkerrera edo eskuinera beste asteetarako</item>
+		<item>Sakatu klase bat xehetasun guztiak ikusteko: irakaslea, gela, etxeko lanak, gaia</item>
+		<item>Bertan behera geratutako klaseak, ordezkapenak eta gela aldaketak kolorez markatzen dira</item>
+		<item>Tiratu behera eguneratzeko</item>
+		<item>Etxe txikiak etxeko lanak dituzten klaseak erakusten ditu</item>
+	</string-array>
+	<string name="core_ui_onboarding_timetable_text">Zure asteko guztia begirada batean.</string>
+	<string name="core_ui_onboarding_timetable_title">Zure ordutegia</string>
+	<string name="core_ui_onboarding_welcome_text">Zure ordutegia, politago eta adimentsuago. Hona hemen garrantzitsuenaren bisita labur bat. Minutu bat besterik ez da.</string>
+	<string name="core_ui_onboarding_welcome_title">Ongi etorri MEGA Untis-era</string>
+	<string name="core_ui_picker_available">Eskuragarri (%1$d)</string>
+	<string name="core_ui_picker_classes">Klaseak</string>
+	<string name="core_ui_picker_close">Itxi</string>
+	<string name="core_ui_picker_done">Eginda</string>
+	<string name="core_ui_picker_empty">Ez dago ezer hemen</string>
+	<string name="core_ui_picker_locked">Sarbiderik gabe (%1$d)</string>
+	<string name="core_ui_picker_locked_desc">Zure ikastetxeak ez ditu ordutegi hauek zure kontuarekin partekatu.</string>
+	<string name="core_ui_picker_locked_item">Sarbiderik gabe</string>
+	<string name="core_ui_picker_no_results">Ez da ezer aurkitu</string>
+	<string name="core_ui_picker_personal">Nire ordutegia</string>
+	<string name="core_ui_picker_rooms">Gelak</string>
+	<string name="core_ui_picker_search">Bilatu…</string>
+	<string name="core_ui_picker_search_classes">Bilatu klaseak…</string>
+	<string name="core_ui_picker_search_clear">Garbitu bilaketa</string>
+	<string name="core_ui_picker_search_rooms">Bilatu gelak…</string>
+	<string name="core_ui_picker_search_teachers">Bilatu irakasleak…</string>
+	<string name="core_ui_picker_select_type">Aukeratu klaseak, irakasleak edo gelak goian</string>
+	<string name="core_ui_picker_selected">Hautatuta</string>
+	<string name="core_ui_picker_teachers">Irakasleak</string>
+	<string name="core_ui_profiles_show">Erakutsi erabiltzaileen zerrenda</string>
+	<string name="core_ui_report_cancel">Utzi</string>
+	<string name="core_ui_report_crash_text">Barkatu! Aplikazioa itxi egin zen azken aldian. Txosten labur bat bidali nahi duzu arazoa konpontzeko?</string>
+	<string name="core_ui_report_crash_title">MEGA Untis itxi egin da</string>
+	<string name="core_ui_report_description">Zer gertatu da?</string>
+	<string name="core_ui_report_description_hint">adib. \"Astelehenaren 3. orduan sakatu nuen eta aplikazioa itxi egin zen\"</string>
+	<string name="core_ui_report_include_technical">Erantsi informazio teknikoa (gailua, aplikazioaren bertsioa, errore-erregistroa)</string>
+	<string name="core_ui_report_not_now">Orain ez</string>
+	<string name="core_ui_report_privacy">Pasahitzak, tokenak eta saioa hasteko beste datu batzuk automatikoki kentzen dira. Zure ordutegia ez da bidaltzen.</string>
+	<string name="core_ui_report_send">Bidali…</string>
+	<string name="core_ui_report_send_email">Posta elektronikoa</string>
+	<string name="core_ui_report_text">Deskribatu zer joan den gaizki. Txostena WhatsApp, posta elektroniko edo zuk aukeratutako beste aplikazio baten bidez bidaltzen da; bidali aurretik testu osoa ikus dezakezu.</string>
+	<string name="core_ui_report_title">Jakinarazi arazo bat</string>
+	<string name="core_ui_update_after_hint">Eguneratu ondoren, aplikazioak berrikuntza guztiak erakutsiko ditu berriro.</string>
+	<string name="core_ui_update_available">%1$s bertsioa eskuragarri</string>
+	<string name="core_ui_update_changes">Berrikuntzak</string>
+	<string name="core_ui_update_check_failed">Ezin izan dira eguneraketak bilatu. Egiaztatu interneteko konexioa.</string>
+	<string name="core_ui_update_checking">Eguneraketak bilatzen…</string>
+	<string name="core_ui_update_download_failed">Deskargak huts egin du. Berriro saia zaitezke edo deskarga-orria ireki.</string>
+	<string name="core_ui_update_downloading">Eguneraketa deskargatzen…</string>
+	<string name="core_ui_update_failed_title">Eguneraketak huts egin du</string>
+	<string name="core_ui_update_install">Instalatu</string>
+	<string name="core_ui_update_installed">Instalatuta: %1$s</string>
+	<string name="core_ui_update_later">Geroago</string>
+	<string name="core_ui_update_more_versions">Zure bertsiotik hona bertsio guztietako aldaketak:</string>
+	<string name="core_ui_update_now">Eguneratu orain</string>
+	<string name="core_ui_update_open_page">Ireki deskarga-orria</string>
+	<string name="core_ui_update_permission">Baimendu MEGA Untis-i aplikazioak instalatzea ireki berri diren ezarpenetan, gero itzuli eta sakatu “Instalatu”.</string>
+	<string name="core_ui_update_ready">Instalatzeko prest</string>
+	<string name="core_ui_update_ready_desc">Androiden instalatzailea irekitzen da. Zure datuak gordetzen dira.</string>
+	<string name="core_ui_update_retry">Saiatu berriro</string>
+	<string name="core_ui_update_skip">Saltatu bertsio hau</string>
+	<string name="core_ui_update_test_hint">🧪 Proba-bertsioa: oraindik probatzen ari diren funtzio berriak. Akatsak izan ditzake.</string>
+	<string name="core_ui_update_up_to_date">Ez dago eguneraketarik</string>
+	<string name="core_ui_update_up_to_date_desc">Azken bertsioa erabiltzen ari zara (%1$s).</string>
+	<string name="core_ui_userlist">Kudeatu erabiltzaileak</string>
+	<string name="core_ui_whats_new_history">Bertsioen historia</string>
+	<string name="core_ui_whats_new_ok">Ulertuta</string>
+	<string name="core_ui_whats_new_since">Zure azken eguneraketatik hona %1$d bertsioetan aldatu den guztia:</string>
+	<string name="core_ui_whats_new_title">Zer dago berri?</string>
+	<string name="core_ui_whats_new_version">%1$s bertsioa</string>
+	<string name="errormessagedictionary_second_factor_requried">2FA tokena behar da.</string>
+	<string name="login_demo">Probatu demoa</string>
+	<string name="logindatainput_2fa">Bi urratseko autentifikazioa</string>
+	<string name="logindatainput_dialog_qrcodeinvalid_text">Eskaneatutako QR kodeak formatu baliogabea du edo MEGA Untis-ek ez du onartzen.</string>
+	<string name="logindatainput_dialog_qrcodeinvalid_title">QR kode baliogabea</string>
+	<string name="logindatainput_key_saved">Gakoa edo pasahitza (gordeta)</string>
+	<string name="logindatainput_profilename">Profilaren izena (aukerakoa)</string>
+	<string name="preference_dark_theme_auto">Jarraitu sistemari</string>
+</resources>

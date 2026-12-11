@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="mega_wear_homework">作业</string>
+	<string name="mega_wear_homework_assigned_here">本节课布置</string>
+	<string name="mega_wear_homework_due_here">本节课截止</string>
+</resources>

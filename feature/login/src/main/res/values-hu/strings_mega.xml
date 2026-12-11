@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_login_mega_new_school_year">Új tanév kezdődött.</string>
+	<string name="feature_login_mega_new_school_year_loading">Kis türelmet, a MEGA Untis betölti az új órarend adatait.\nEz eltarthat egy ideig.</string>
+	<string name="feature_login_method_password">Felhasználónév és jelszó</string>
+	<string name="feature_login_method_password_desc">Add meg lent a WebUntis-bejelentkezési adataidat</string>
+	<string name="feature_login_method_qr_desc">A leggyorsabb mód – gépelés nélkül</string>
+	<string name="feature_login_method_qr_hint">A QR-kódot a WebUntisban találod a böngészőben: Profil → Megosztások (Freigaben) → Hozzáférés Untis Mobile-on keresztül → Megjelenítés.</string>
+	<string name="feature_login_method_title">Hogyan szeretnél bejelentkezni?</string>
+	<string name="feature_login_scan_code">QR-kód beolvasása</string>
+</resources>

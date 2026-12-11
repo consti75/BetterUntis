@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_automute_cancelled_lessons">Ook dempen bij uitgevallen lessen</string>
+	<string name="feature_automute_enable">Automatisch dempen inschakelen</string>
+	<string name="feature_automute_mega_active">Actief</string>
+	<string name="feature_automute_mega_inactive">Inactief</string>
+	<string name="feature_automute_minimum_break_length">Minimale pauzeduur</string>
+	<string name="feature_automute_minimum_break_length_summary">Het geluid niet weer aanzetten tijdens pauzes die korter zijn dan de opgegeven duur (in minuten)</string>
+	<string name="feature_automute_title">Automatisch dempen</string>
+	<string name="feature_automute_zen_rule_name">School - %1$s</string>
+</resources>

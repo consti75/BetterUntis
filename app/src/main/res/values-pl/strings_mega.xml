@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="mega_wear_homework">Zadanie domowe</string>
+	<string name="mega_wear_homework_assigned_here">Zadane na tej lekcji</string>
+	<string name="mega_wear_homework_due_here">Termin na tę lekcję</string>
+</resources>

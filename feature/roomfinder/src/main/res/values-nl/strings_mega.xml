@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_roomfinder_current_hour">%1$s, %2$se uur</string>
+	<string name="feature_roomfinder_current_hour_time">%1$s - %2$s</string>
+	<string name="feature_roomfinder_delete_item">Item verwijderen</string>
+	<string name="feature_roomfinder_image_availability_indicator">Indicator beschikbaarheid lokaal</string>
+	<string name="feature_roomfinder_image_next_hour">volgend uur</string>
+	<string name="feature_roomfinder_image_previous_hour">vorig uur</string>
+	<plurals name="feature_roomfinder_item_desc">
+		<item quantity="one">Dit lokaal is nu vrij.</item>
+		<item quantity="other">Dit lokaal is %d uur vrij.</item>
+	</plurals>
+	<string name="feature_roomfinder_item_desc_free_day">Dit lokaal is de rest van de dag vrij.</string>
+	<string name="feature_roomfinder_item_desc_free_week">Dit lokaal is de rest van de week vrij.</string>
+	<string name="feature_roomfinder_item_desc_occupied">Dit lokaal is bezet.</string>
+	<string name="feature_roomfinder_loading_data">Gegevens laden…</string>
+	<string name="feature_roomfinder_no_rooms">Geen lokalen om te tonen.\nTik op + om er een toe te voegen!</string>
+	<string name="feature_roomfinder_title">Vrije lokalen</string>
+</resources>

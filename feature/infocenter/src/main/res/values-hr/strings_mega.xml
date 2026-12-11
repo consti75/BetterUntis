@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_infocenter_mega_absence">Izostanak</string>
+	<string name="feature_infocenter_mega_absence_entered">uneseno: %1$s</string>
+	<string name="feature_infocenter_mega_absence_excused">Opravdano</string>
+	<plurals name="feature_infocenter_mega_absence_minutes">
+		<item quantity="one">%1$d minuta kašnjenja</item>
+		<item quantity="few">%1$d minute kašnjenja</item>
+		<item quantity="other">%1$d minuta kašnjenja</item>
+	</plurals>
+	<string name="feature_infocenter_mega_absence_no_lessons">nema nastave</string>
+	<string name="feature_infocenter_mega_absence_open">Otvoreno</string>
+	<string name="feature_infocenter_mega_absence_unexcused">Neopravdano</string>
+	<plurals name="feature_infocenter_mega_absences_count">
+		<item quantity="one">%1$d izostanak</item>
+		<item quantity="few">%1$d izostanka</item>
+		<item quantity="other">%1$d izostanaka</item>
+	</plurals>
+	<string name="feature_infocenter_mega_absences_empty">Nema izostanaka ove školske godine 🎉</string>
+	<string name="feature_infocenter_mega_absences_hours">Ukupno %1$s sati</string>
+	<plurals name="feature_infocenter_mega_absences_late">
+		<item quantity="one">%1$d kašnjenje</item>
+		<item quantity="few">%1$d kašnjenja</item>
+		<item quantity="other">%1$d kašnjenja</item>
+	</plurals>
+	<plurals name="feature_infocenter_mega_absences_lessons">
+		<item quantity="one">%1$d sat</item>
+		<item quantity="few">%1$d sata</item>
+		<item quantity="other">%1$d sati</item>
+	</plurals>
+	<string name="feature_infocenter_mega_absences_title">Izostanci</string>
+	<string name="feature_infocenter_mega_absences_totals_title">Zbroj po razlogu</string>
+	<string name="feature_infocenter_mega_attachment_failed">Privitak se nije mogao učitati. Dodirni za ponovni pokušaj.</string>
+	<string name="feature_infocenter_mega_attachment_no_app">Nije pronađena aplikacija za otvaranje ove datoteke</string>
+	<string name="feature_infocenter_mega_attachment_open">Otvori drugom aplikacijom</string>
+	<string name="feature_infocenter_mega_attachment_save">Spremi u Preuzimanja</string>
+	<string name="feature_infocenter_mega_attachment_save_failed">Datoteka se nije mogla spremiti</string>
+	<string name="feature_infocenter_mega_attachment_saved">Spremljeno u Preuzimanja/MEGA Untis</string>
+	<string name="feature_infocenter_mega_attachment_share">Dijeli</string>
+	<plurals name="feature_infocenter_mega_attachments">
+		<item quantity="one">%d privitak</item>
+		<item quantity="few">%d privitka</item>
+		<item quantity="other">%d privitaka</item>
+	</plurals>
+	<string name="feature_infocenter_mega_cancel">Odustani</string>
+	<string name="feature_infocenter_mega_compose_cancel">Odustani</string>
+	<string name="feature_infocenter_mega_compose_change">Promijeni</string>
+	<string name="feature_infocenter_mega_compose_content">Poruka</string>
+	<string name="feature_infocenter_mega_compose_error_code">greška %1$d</string>
+	<string name="feature_infocenter_mega_compose_error_not_allowed">Tvoja škola ti ne dopušta pisanje poruka.</string>
+	<string name="feature_infocenter_mega_compose_error_not_supported">Tvoj WebUntis poslužitelj ne podržava pisanje poruka.</string>
+	<string name="feature_infocenter_mega_compose_error_recipients">Primatelji se nisu mogli učitati. Provjeri internetsku vezu.</string>
+	<string name="feature_infocenter_mega_compose_error_send">Poruka nije poslana</string>
+	<string name="feature_infocenter_mega_compose_new">Nova poruka</string>
+	<string name="feature_infocenter_mega_compose_next">Dalje (odabrano: %1$d)</string>
+	<string name="feature_infocenter_mega_compose_no_recipients">Trenutačno nikome ne možeš pisati.</string>
+	<string name="feature_infocenter_mega_compose_pick_hint">Odaberi primatelje</string>
+	<string name="feature_infocenter_mega_compose_pick_title">Poruka nastavniku</string>
+	<string name="feature_infocenter_mega_compose_retry">Pokušaj ponovno</string>
+	<string name="feature_infocenter_mega_compose_send">Pošalji</string>
+	<string name="feature_infocenter_mega_compose_sent">Poruka poslana ✓</string>
+	<string name="feature_infocenter_mega_compose_subject">Predmet</string>
+	<string name="feature_infocenter_mega_compose_title">Nova poruka</string>
+	<string name="feature_infocenter_mega_compose_to">Prima</string>
+	<string name="feature_infocenter_mega_confirm">Potvrdi</string>
+	<string name="feature_infocenter_mega_date">Datum</string>
+	<string name="feature_infocenter_mega_delete">Izbriši</string>
+	<string name="feature_infocenter_mega_done">Gotovo</string>
+	<string name="feature_infocenter_mega_due_on">Rok: %1$s</string>
+	<string name="feature_infocenter_mega_due_today">Rok: danas</string>
+	<string name="feature_infocenter_mega_due_tomorrow">Rok: sutra</string>
+	<string name="feature_infocenter_mega_duration_hours">%1$d h</string>
+	<string name="feature_infocenter_mega_duration_hours_minutes">%1$d h %2$d min</string>
+	<string name="feature_infocenter_mega_duration_minutes">%1$d min</string>
+	<string name="feature_infocenter_mega_exam_add_hint">Za provjere koje nisu u WebUntisu. Spremaju se samo na ovom telefonu.</string>
+	<string name="feature_infocenter_mega_exam_add_title">Dodaj ispit</string>
+	<string name="feature_infocenter_mega_exam_by_me">dodao/la si ti</string>
+	<string name="feature_infocenter_mega_exam_by_teacher">dodao/la nastavnik</string>
+	<string name="feature_infocenter_mega_exam_delete">Izbriši ispit</string>
+	<string name="feature_infocenter_mega_exam_delete_text">Izbrisati ovaj ispit koji si dodao/la?</string>
+	<string name="feature_infocenter_mega_exam_note">Tema / bilješka (neobavezno)</string>
+	<string name="feature_infocenter_mega_exam_type_oral">Usmeni ispit</string>
+	<string name="feature_infocenter_mega_exam_type_written">Pismena provjera</string>
+	<string name="feature_infocenter_mega_exams_empty_own">Nema ispita.\nDodirni + za samostalno dodavanje provjera ako ih nastavnik nije unio.</string>
+	<string name="feature_infocenter_mega_exams_title">Ispiti i ocjene</string>
+	<string name="feature_infocenter_mega_grade_add_title">Dodaj ocjenu</string>
+	<string name="feature_infocenter_mega_grade_add_title_for">Nova ocjena iz predmeta %1$s</string>
+	<string name="feature_infocenter_mega_grade_counts_oral">računa se kao usmena</string>
+	<string name="feature_infocenter_mega_grade_counts_written">računa se kao pismena</string>
+	<string name="feature_infocenter_mega_grade_kind">Glavni ili sporedni predmet?</string>
+	<string name="feature_infocenter_mega_grade_kind_hint">Automatski prepoznato – promijeni ako je u tvojoj školi drukčije.</string>
+	<string name="feature_infocenter_mega_grade_plain">bez +/−</string>
+	<string name="feature_infocenter_mega_grade_save">Spremi ocjenu %s</string>
+	<string name="feature_infocenter_mega_grade_subject">Predmet</string>
+	<string name="feature_infocenter_mega_grade_subject_graded_hint">Predmeti koji već imaju ocjene ovdje nisu navedeni – nove ocjene dodaj izravno u predmetu.</string>
+	<string name="feature_infocenter_mega_grade_subject_name">Naziv predmeta</string>
+	<string name="feature_infocenter_mega_grade_subject_other">Drugi predmet …</string>
+	<string name="feature_infocenter_mega_grade_subjects_loading">Učitavanje tvojih predmeta …</string>
+	<string name="feature_infocenter_mega_grade_type">Vrsta</string>
+	<string name="feature_infocenter_mega_grade_type_oral">Usmeno</string>
+	<string name="feature_infocenter_mega_grade_type_other">Ostalo</string>
+	<string name="feature_infocenter_mega_grade_type_presentation">Prezentacija</string>
+	<string name="feature_infocenter_mega_grade_type_short">Kratka provjera</string>
+	<string name="feature_infocenter_mega_grade_type_vocab">Provjera vokabulara</string>
+	<string name="feature_infocenter_mega_grade_type_written">Pismeno</string>
+	<string name="feature_infocenter_mega_grade_value">Ocjena</string>
+	<string name="feature_infocenter_mega_grades_add_for">Dodaj ocjenu iz predmeta %s</string>
+	<string name="feature_infocenter_mega_grades_all">Sve ocjene</string>
+	<string name="feature_infocenter_mega_grades_avg_oral">Usmeno</string>
+	<string name="feature_infocenter_mega_grades_avg_total">Ukupno</string>
+	<string name="feature_infocenter_mega_grades_avg_written">Pismeno</string>
+	<plurals name="feature_infocenter_mega_grades_count">
+		<item quantity="one">%d ocjena</item>
+		<item quantity="few">%d ocjene</item>
+		<item quantity="other">%d ocjena</item>
+	</plurals>
+	<string name="feature_infocenter_mega_grades_delete_text">Ocjena %1$s (%2$s) bit će izbrisana.</string>
+	<string name="feature_infocenter_mega_grades_delete_title">Izbrisati ocjenu?</string>
+	<string name="feature_infocenter_mega_grades_distribution">Raspodjela</string>
+	<string name="feature_infocenter_mega_grades_empty">Još nema ocjena.\nDodirni +, odaberi predmet i unesi ocjenu.</string>
+	<string name="feature_infocenter_mega_grades_last_oral">Usmeno: %s</string>
+	<string name="feature_infocenter_mega_grades_last_written">Pismeno: %s</string>
+	<string name="feature_infocenter_mega_grades_local_hint">Tvoje ocjene ostaju samo na ovom telefonu.</string>
+	<string name="feature_infocenter_mega_grades_overall">Ukupni prosjek</string>
+	<string name="feature_infocenter_mega_grades_report_short">Svjedodžba ≈ %s</string>
+	<plurals name="feature_infocenter_mega_grades_subjects">
+		<item quantity="one">%d predmet</item>
+		<item quantity="few">%d predmeta</item>
+		<item quantity="other">%d predmeta</item>
+	</plurals>
+	<string name="feature_infocenter_mega_group_class_teachers">Razrednik</string>
+	<string name="feature_infocenter_mega_group_classes">Razredi</string>
+	<string name="feature_infocenter_mega_group_others">Ostali</string>
+	<string name="feature_infocenter_mega_group_staff">Školsko osoblje</string>
+	<string name="feature_infocenter_mega_group_students">Učenici</string>
+	<string name="feature_infocenter_mega_group_teachers">Moji nastavnici</string>
+	<string name="feature_infocenter_mega_in_days">za %1$d dana</string>
+	<string name="feature_infocenter_mega_inbox">Ulazna pošta</string>
+	<plurals name="feature_infocenter_mega_late_lessons">
+		<item quantity="one">= %1$d školski sat (45 min)</item>
+		<item quantity="few">= %1$d školska sata (45 min)</item>
+		<item quantity="other">= %1$d školskih sati (45 min)</item>
+	</plurals>
+	<plurals name="feature_infocenter_mega_late_minutes">
+		<item quantity="one">Ukupno %1$d minuta kašnjenja</item>
+		<item quantity="few">Ukupno %1$d minute kašnjenja</item>
+		<item quantity="other">Ukupno %1$d minuta kašnjenja</item>
+	</plurals>
+	<plurals name="feature_infocenter_mega_late_rest">
+		<item quantity="one">Još %1$d minuta do sljedećeg</item>
+		<item quantity="few">Još %1$d minute do sljedećeg</item>
+		<item quantity="other">Još %1$d minuta do sljedećeg</item>
+	</plurals>
+	<string name="feature_infocenter_mega_main_subject">Glavni predmet</string>
+	<string name="feature_infocenter_mega_main_subject_desc">50 % usmeno · 50 % pismeno</string>
+	<string name="feature_infocenter_mega_mark_done">Označi kao gotovo</string>
+	<string name="feature_infocenter_mega_need_always">Sigurno! S bilo kojom ocjenom dobivaš %1$d.</string>
+	<string name="feature_infocenter_mega_need_at_least">Trebaš barem %1$s za %2$d.</string>
+	<string name="feature_infocenter_mega_need_button">Što mi treba? (kalkulator ocjena)</string>
+	<string name="feature_infocenter_mega_need_close">Zatvori</string>
+	<string name="feature_infocenter_mega_need_current">%1$s: trenutačni prosjek %2$s</string>
+	<string name="feature_infocenter_mega_need_hint">Izračunato s tvojim ocjenama, pismeno vrijedi %1$d %%. O točno x,5 odlučuje nastavnik, pa kalkulator ostaje ispod.</string>
+	<string name="feature_infocenter_mega_need_impossible">Nije moguće s jednom ocjenom: čak i s 1 tvoj bi prosjek bio %2$s (za %1$d: ispod x,5).</string>
+	<string name="feature_infocenter_mega_need_next">Sljedeća ocjena</string>
+	<string name="feature_infocenter_mega_need_oral">Usmeno</string>
+	<string name="feature_infocenter_mega_need_target">Željena ocjena u svjedodžbi</string>
+	<string name="feature_infocenter_mega_need_title">Što mi treba?</string>
+	<string name="feature_infocenter_mega_need_what_if">Što ako … (novi prosjek)</string>
+	<string name="feature_infocenter_mega_need_written">Pismeno</string>
+	<string name="feature_infocenter_mega_no_subject">(bez predmeta)</string>
+	<string name="feature_infocenter_mega_note">Bilješka (neobavezno)</string>
+	<string name="feature_infocenter_mega_reply">Odgovori</string>
+	<string name="feature_infocenter_mega_save">Spremi</string>
+	<string name="feature_infocenter_mega_sent">Poslano</string>
+	<string name="feature_infocenter_mega_sent_empty">Još nema poslanih poruka</string>
+	<string name="feature_infocenter_mega_sent_to">Prima: %1$s</string>
+	<string name="feature_infocenter_mega_side_subject">Sporedni predmet</string>
+	<string name="feature_infocenter_mega_side_subject_desc">70 % usmeno · 30 % pismeno</string>
+	<string name="feature_infocenter_mega_tab_exams">Ispiti</string>
+	<string name="feature_infocenter_mega_tab_grades">Ocjene</string>
+	<string name="feature_infocenter_mega_today">Danas</string>
+	<string name="feature_infocenter_mega_tomorrow">Sutra</string>
+	<string name="feature_infocenter_mega_unknown_subject">Nepoznat predmet</string>
+</resources>

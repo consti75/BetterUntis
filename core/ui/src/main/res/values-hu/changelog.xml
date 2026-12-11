@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
+<resources>
+    <string-array name="core_ui_changelog_2_7_6">
+        <item>Javítva: az alkalmazás már nem omlik össze Android 6-on</item>
+        <item>Az értesítések (változások, emlékeztetők, ébresztő) mostantól az alkalmazás nyelvén jelennek meg, nem mindig németül</item>
+        <item>Órás alkalmazás: minden szöveg lefordítva, az óra nyelvét követi</item>
+        <item>Mind a 13 alkalmazásnyelv teljes: minden szöveg le van fordítva, ez a verziótörténet is</item>
+        <item>A dátumok a választott nyelv formátumában jelennek meg</item>
+        <item>Most/Következő dobozok: óraváltáskor az áttűnés most tényleg előbb a régi, aztán az új órát mutatja</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_5">
+        <item>A sávon a „Továbbiak” újbóli megérintése visszavisz a „Továbbiak” főoldalára (bezárja a statisztikát, az órarendválasztást stb.)</item>
+        <item>Üzenet a tanárnak: új megjelenés – lekerekített kártyák, kerek pipák, lekerekített mezők; üveghatással üveg háttéren</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_4">
+        <item>Statisztika: a „Tanév” és a „Félév” most tényleg minden hetet számol – korábban tévedésből csak az utolsó 5 hetet</item>
+        <item>Statisztika: minden szám tanórában szerepel (45 perc, dupla óra = 2)</item>
+        <item>Órarend: egy hónapnál távolabbi dátumra ugrás most a megfelelő hetet nyitja meg</item>
+        <item>Órarend választása: sima átmenet osztályok, tanárok és termek között váltáskor</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_3">
+        <item>Jegyek: egy tantárgy kinyitása és bezárása már nem ugráltatja a listát és nem hagy réseket</item>
+        <item>Jegyek: a fő-/melléktantárgy menü újratervezve – lekerekített, az alkalmazás stílusában (üveghatással üvegpanelként)</item>
+        <item>Hiányzások és dolgozatok: az oldal megnyitáskor már nem mutat egy pillanatra befejezetlen számokat vagy bejegyzéseket</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_2">
+        <item>Most doboz: a befejezési idő újra teljesen látszik („11:40-ig”), a hátralévő idő jobb alul van</item>
+        <item>Visszaszámlálás a szünetig: a mai nap már nem számít, amint véget ért a mai utolsó óra</item>
+        <item>Jegyek: a fő-/melléktantárgy most egy kis legördülő menü pipa nélkül; a „Jegy hozzáadása: …” rövid űrlapot nyit tantárgylista nélkül; a „+” csak olyan tantárgyakat kínál, amelyeknek még nincs jegye</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_1">
+        <item>Értesítések új üzenetekről, házi feladatokról és dolgozatokról (Beállítások → Értesítések → Hírek az iskolából)</item>
+        <item>Rendbe tett értesítésoldal: áttekintés felül, átlátható részek</item>
+        <item>Saját jegyzetek az órákhoz emlékeztetővel (előző este, reggel vagy röviddel előtte)</item>
+        <item>Statisztika a „Továbbiak” alatt: melyik tanár hányszor hiányzott (hónap, félév, tanév)</item>
+        <item>„Mi kell nekem?” jegykalkulátor a jegyeknél</item>
+        <item>„még 12 perc” / „5 perc múlva” a Most és Következő dobozokban</item>
+        <item>Rövid bemutató az első indításkor, bármikor újra a Beállítások → Információk alatt</item>
+        <item>Javítva: a házifeladat-emlékeztetők és az óra nem töltötték be az új házi feladatokat</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_0">
+        <item>„Mi az újdonság?” ablak: frissítés után az alkalmazás egyszer megmutatja az összes változást a legutóbbi verziód óta</item>
+        <item>A frissítési ablak az összes kihagyott verzió változásait mutatja, nem csak a legújabbét</item>
+        <item>Teljes verziótörténet bármikor a Beállítások → Információk alatt</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_6_0">
+        <item>Felugró ablakok az új üveghatással (a kísérleti üvegmóddal), lefordított gombok</item>
+        <item>Új órarendválasztó: keresés, csempék, típusválasztás felül és „Nincs hozzáférés” rész lakattal</item>
+        <item>Átláthatóbb beállítások: aloldalak az üveghez, színekhez, háttérhez és elrendezéshez, kártyákba csoportosítva</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_5_0">
+        <item>Állítható üveghatás: színek az üveg mögött, átlátszatlanság, elmosás, fényes szél, színezés és élő előnézet</item>
+        <item>20 új MEGA alkalmazásikon új ikonválasztóval</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_4_0">
+        <item>Tanári késés a Wear OS órán: a „Megérkezett” elmenti a késést</item>
+        <item>Átdolgozott üveghatás: élénk színek, matt üveg fényes széllel</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_3_0">
+        <item>A tanári késés beállításai: kérdezzen minden órán, vagy csak a kiválasztott tanároknál</item>
+        <item>Kísérleti „Üveghatás mindenhol”</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_2_0">
+        <item>Nagy színválasztó és hét új paletta színcsomagokkal</item>
+        <item>Tanári késés rögzítése egy koppintással, tanáronkénti átlaggal</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_1">
+        <item>Hiányzások: összesítés indok szerint teljes névvel rövidítés helyett</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_0">
+        <item>Biztonsági mentés: exportálás, importálás és automatikus mentések</item>
+        <item>„Mai órarend” és „A nap üzenetei” widgetek</item>
+        <item>Tantárgyak elrejtése</item>
+        <item>Ébresztő az első valódi óra előtt</item>
+        <item>Üzenetmellékletek: megtekintés, teljes képernyő és megosztás</item>
+        <item>Valós idejű mód „csak Wi-Fi-n”</item>
+        <item>Profilok átvitele QR-kóddal</item>
+        <item>Hiányzás-összesítések és színek a szüneti és hiányzási napokhoz</item>
+        <item>Naplók exportálása (a bejelentkezési adatok törlődnek)</item>
+        <item>Frissítések az alkalmazáson belül és Obtainium-támogatás</item>
+        <item>Átlátszó színcsomagok és átlátszatlanság-csúszka</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_5">
+        <item>Demómód beépített gyakorlószerverrel</item>
+        <item>Képernyőképek és adományozási link (Ko-fi) a README-ben, README németül és angolul</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_4">
+        <item>Új alkalmazáslogó</item>
+        <item>A „Továbbiak” fül olvasható sötét módban</item>
+        <item>Rendes kiadások a GitHubon</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_3">
+        <item>Az új dizájn most már alapértelmezett</item>
+        <item>Feliratok nélküli alsó sáv javítva</item>
+        <item>A szünetek tanítási napokon is megjelennek</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_2">
+        <item>Dolgozatok és jegyek, saját dolgozatok és dolgozat-emlékeztetők</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_1">
+        <item>Keresés a beállításokban</item>
+        <item>Profilok üvegkártyaként</item>
+        <item>Bejelentkezés kétféleképpen</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_0">
+        <item>Új dizájn: tömör fejléc, új óraoszlop, alsó sáv és „Továbbiak” oldal</item>
+        <item>Feliratok nélküli sáv, sima fülváltás, profilmenü</item>
+        <item>„Most/Következő” dobozok, visszaszámlálás a szünetig és késési percek</item>
+        <item>Házi feladat: a házikó látható marad, saját szín, kipipálás</item>
+        <item>Simább görgetés és előre betöltött hetek</item>
+        <item>Alkalmazás nyelve: automatikus vagy rögzített</item>
+        <item>Az órarend minden képernyőhöz igazodik, mérete állítható</item>
+        <item>A valós idejű értesítés kikapcsolható</item>
+    </string-array>
+    <string-array name="core_ui_changelog_1_0_0">
+        <item>A MEGA Untis első verziója</item>
+    </string-array>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="tile_label">下一节课</string>
+	<string name="complication_label">下一节课</string>
+	<string name="lateness_channel">老师迟到</string>
+	<string name="lateness_channel_desc">上课开始时询问老师是否已到（短振动）</string>
+	<string name="wear_today">今天</string>
+	<string name="wear_tomorrow">明天</string>
+	<string name="wear_yesterday">昨天</string>
+	<string name="wear_state_cancelled">取消</string>
+	<string name="wear_state_irregular">代课</string>
+	<string name="wear_state_exam">考试</string>
+	<string name="wear_state_teacher_absent">老师缺席</string>
+	<string name="wear_state_preview">预览</string>
+	<string name="wear_syncing">正在从手机获取课程表……</string>
+	<string name="wear_no_data">还没有数据。\n请在手机上打开 MEGA Untis。</string>
+	<string name="wear_no_lessons">没有课</string>
+	<string name="wear_homework_due_list">待交作业</string>
+	<string name="wear_homework_due">待交作业</string>
+	<string name="wear_updated">更新于 %1$s</string>
+	<string name="wear_now">现在</string>
+	<string name="wear_teacher">老师</string>
+	<string name="wear_room">教室</string>
+	<string name="wear_info">信息</string>
+	<string name="wear_topic">课程主题</string>
+	<string name="wear_loading_from_phone">正在从手机加载……</string>
+	<string name="wear_phone_unreachable">无法连接手机或没有响应。</string>
+	<string name="wear_retry">重试</string>
+	<string name="wear_no_topic">尚未填写课程主题</string>
+	<string name="wear_teacher_note">老师的备注</string>
+	<string name="wear_homework">作业</string>
+	<string name="wear_free">空闲</string>
+	<string name="wear_no_more_lessons">没有更多课了</string>
+	<string name="wear_until">到 %1$s</string>
+	<string name="wear_timetable">课程表</string>
+	<string name="wear_open_phone_app">在手机上打开应用</string>
+	<string name="wear_tile_now_until">现在 · 到 %1$s</string>
+	<string name="wear_tile_soon">即将 · %1$s</string>
+</resources>

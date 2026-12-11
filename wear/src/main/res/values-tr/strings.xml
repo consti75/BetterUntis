@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="tile_label">Sonraki ders</string>
+	<string name="complication_label">Sonraki ders</string>
+	<string name="lateness_channel">Öğretmen gecikmesi</string>
+	<string name="lateness_channel_desc">Ders başında öğretmenin gelip gelmediğini sorar (kısa titreşim)</string>
+	<string name="wear_today">Bugün</string>
+	<string name="wear_tomorrow">Yarın</string>
+	<string name="wear_yesterday">Dün</string>
+	<string name="wear_state_cancelled">İptal</string>
+	<string name="wear_state_irregular">Yerine ders</string>
+	<string name="wear_state_exam">Sınav</string>
+	<string name="wear_state_teacher_absent">Öğretmen yok</string>
+	<string name="wear_state_preview">Önizleme</string>
+	<string name="wear_syncing">Program telefondan alınıyor …</string>
+	<string name="wear_no_data">Henüz veri yok.\nTelefonunda MEGA Untis\'i aç.</string>
+	<string name="wear_no_lessons">Ders yok</string>
+	<string name="wear_homework_due_list">Teslim edilecek ödevler</string>
+	<string name="wear_homework_due">Teslim edilecek ödev</string>
+	<string name="wear_updated">Durum: %1$s</string>
+	<string name="wear_now">ŞİMDİ</string>
+	<string name="wear_teacher">Öğretmen</string>
+	<string name="wear_room">Derslik</string>
+	<string name="wear_info">Bilgi</string>
+	<string name="wear_topic">Ders konusu</string>
+	<string name="wear_loading_from_phone">Telefondan yükleniyor …</string>
+	<string name="wear_phone_unreachable">Telefona ulaşılamıyor veya yanıt yok.</string>
+	<string name="wear_retry">Tekrar dene</string>
+	<string name="wear_no_topic">Henüz ders konusu girilmedi</string>
+	<string name="wear_teacher_note">Öğretmenin notu</string>
+	<string name="wear_homework">Ödev</string>
+	<string name="wear_free">boş</string>
+	<string name="wear_no_more_lessons">Başka ders yok</string>
+	<string name="wear_until">bitiş %1$s</string>
+	<string name="wear_timetable">Ders programı</string>
+	<string name="wear_open_phone_app">Uygulamayı telefonunda aç</string>
+	<string name="wear_tile_now_until">Şimdi · bitiş %1$s</string>
+	<string name="wear_tile_soon">Yakında · %1$s</string>
+</resources>

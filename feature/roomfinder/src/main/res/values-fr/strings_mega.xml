@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_roomfinder_current_hour">%1$s, cours %2$s</string>
+	<string name="feature_roomfinder_item_desc_free_day">Cette salle est libre pour le reste de la journée.</string>
+	<string name="feature_roomfinder_item_desc_free_week">Cette salle est libre pour le reste de la semaine.</string>
+	<string name="feature_roomfinder_title">Salles libres</string>
+</resources>

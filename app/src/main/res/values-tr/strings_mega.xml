@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="mega_wear_homework">Ödev</string>
+	<string name="mega_wear_homework_assigned_here">Bu derste verildi</string>
+	<string name="mega_wear_homework_due_here">Bu derse kadar teslim</string>
+</resources>

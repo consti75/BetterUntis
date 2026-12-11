@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_settings_mega_app_language_system">Automatikoa (telefonoaren hizkuntza)</string>
+	<string name="feature_settings_mega_attachments_autosave">Gorde eranskinak automatikoki</string>
+	<string name="feature_settings_mega_attachments_autosave_desc">Irekitako mezu-eranskin guztiak Deskargak/MEGA Untis karpetara kopiatzen ditu</string>
+	<string name="feature_settings_mega_background_absence">Hutsegiteak</string>
+	<string name="feature_settings_mega_background_absence_desc">Zure ordutegian markatzen ditu falta izan zinen uneak (adib. gaixorik) (gardena = desaktibatuta)</string>
+	<string name="feature_settings_mega_background_cancelled">Bertan behera</string>
+	<string name="feature_settings_mega_background_exam">Azterketa / proba</string>
+	<string name="feature_settings_mega_background_holiday">Oporrak eta jai-egunak</string>
+	<string name="feature_settings_mega_background_holiday_desc">Oporren atzeko planoa ordutegian (gardena = lehen bezala)</string>
+	<string name="feature_settings_mega_background_irregular">Ordezkapena / gela aldaketa</string>
+	<string name="feature_settings_mega_background_irregular_desc">Baita klase gehigarriak eta beste aldaketa batzuk ere</string>
+	<string name="feature_settings_mega_background_projected">Aurrebistako klaseen kolorea</string>
+	<string name="feature_settings_mega_background_projected_custom">Kolore pertsonalizatua</string>
+	<string name="feature_settings_mega_background_projected_default">Klasearen kolore argitua</string>
+	<string name="feature_settings_mega_background_projected_desc">Lehenetsia: klasearen kolore arrunta, argituta</string>
+	<string name="feature_settings_mega_background_teacher_absent">Irakaslea falta da</string>
+	<string name="feature_settings_mega_background_teacher_absent_desc">Oraindik ordezkapenik gabe</string>
+	<string name="feature_settings_mega_backup">Babeskopia</string>
+	<string name="feature_settings_mega_backup_android_info">Baita Google-ren babeskopian ere</string>
+	<string name="feature_settings_mega_backup_android_info_desc">Androiden babeskopia aktibatuta badago, notak, zure azterketak, marka eginak eta ezarpenak zure Google kontuan ere gordetzen dira. Irakasgaien irudiak datuak zuzenean telefono berri batera transferitzen dituzunean bakarrik kopiatzen dira.</string>
+	<string name="feature_settings_mega_backup_auto">Astero babeskopia egin</string>
+	<string name="feature_settings_mega_backup_auto_desc">Astean behin babeskopia bat sortzen du zuk aukeratutako karpetan. Azken 5 babeskopia automatikoak bakarrik gordetzen dira.</string>
+	<string name="feature_settings_mega_backup_category_android">Androiden babeskopia</string>
+	<string name="feature_settings_mega_backup_category_auto">Babeskopia automatikoa</string>
+	<string name="feature_settings_mega_backup_category_manual">Babeskopia-fitxategia</string>
+	<string name="feature_settings_mega_backup_error_no_profiles">Babeskopia honetako profiletako bat ere ez dago telefono honetan. Hasi saioa lehenik eta inportatu berriro.</string>
+	<string name="feature_settings_mega_backup_error_not_backup">Fitxategi hau ez da MEGA Untis-en babeskopia bat.</string>
+	<string name="feature_settings_mega_backup_error_too_new">Babeskopia hau aplikazioaren bertsio berriago batekin sortu zen. Eguneratu MEGA Untis lehenik.</string>
+	<string name="feature_settings_mega_backup_error_unreadable">Ezin izan da fitxategia irakurri.</string>
+	<string name="feature_settings_mega_backup_export">Esportatu babeskopia</string>
+	<string name="feature_settings_mega_backup_export_desc">Notak, zure azterketak, markatutako etxeko lanak, irakasgaien irudiak eta zure ezarpenak fitxategi batean gordetzen ditu. Ez ditu pasahitzak eta sarbide-gakoak barne hartzen.</string>
+	<string name="feature_settings_mega_backup_exported">Babeskopia gordeta (%1$d profil)</string>
+	<string name="feature_settings_mega_backup_failed">Babeskopiak huts egin du</string>
+	<string name="feature_settings_mega_backup_file_name">MEGA-Untis-Backup-%1$s.zip</string>
+	<string name="feature_settings_mega_backup_folder">Babeskopien karpeta</string>
+	<string name="feature_settings_mega_backup_folder_none">Ez da karpetarik hautatu</string>
+	<string name="feature_settings_mega_backup_import">Inportatu babeskopia</string>
+	<string name="feature_settings_mega_backup_import_desc">Babeskopia-fitxategi bat leheneratzen du, adib. telefono berri batean. Hasi saioa zure profiletan lehenik.</string>
+	<string name="feature_settings_mega_backup_imported">Babeskopia leheneratuta (%1$d profil)</string>
+	<string name="feature_settings_mega_backup_last">Azken babeskopia automatikoa: %1$s</string>
+	<string name="feature_settings_mega_backup_last_never">Oraindik ez dago babeskopia automatikorik</string>
+	<string name="feature_settings_mega_backup_merge">Batu</string>
+	<string name="feature_settings_mega_backup_now">Egin babeskopia karpetan orain</string>
+	<string name="feature_settings_mega_backup_preview_contents">%1$d nota · %2$d azterketa propio · %3$d etxeko lan markatuta · %4$d irakasgai-irudi · %5$d irakasgai-kolore</string>
+	<string name="feature_settings_mega_backup_preview_created">%1$s(e)an sortua, %2$s bertsioarekin</string>
+	<string name="feature_settings_mega_backup_preview_hint">Batu: zure oraingo datuak mantentzen dira, eta babeskopiako datu berriak gehitzen dira.\nOrdeztu: profil hauen datuak babeskopiakoekin ordezten dira.</string>
+	<string name="feature_settings_mega_backup_preview_no_target">Ez dago profil bat datorrenik telefono honetan; saltatu egingo da. Hasi saioa ikastetxe honetan lehenik.</string>
+	<string name="feature_settings_mega_backup_preview_target">→ „%1$s“ profilera</string>
+	<string name="feature_settings_mega_backup_preview_title">Babeskopia leheneratu?</string>
+	<string name="feature_settings_mega_backup_replace">Ordeztu</string>
+	<string name="feature_settings_mega_backup_summary">Esportatu eta inportatu zure notak, markak eta ezarpenak</string>
+	<string name="feature_settings_mega_backup_working">Itxaron …</string>
+	<string name="feature_settings_mega_bar_labels">Barrako etiketak</string>
+	<string name="feature_settings_mega_bar_labels_desc">Erakutsi izenak ikonoen azpian. Desaktibatuta: ikono handiagoak bakarrik</string>
+	<string name="feature_settings_mega_cancel">Utzi</string>
+	<string name="feature_settings_mega_category_background">Atzeko planoa eta ordu-marra</string>
+	<string name="feature_settings_mega_category_display">Bistaratzea</string>
+	<string name="feature_settings_mega_category_glass">Beira itxura</string>
+	<string name="feature_settings_mega_category_highlight">Oraingo klasea</string>
+	<string name="feature_settings_mega_category_holidays">Jaiegunak eta oporrak</string>
+	<string name="feature_settings_mega_category_messages">Mezuak</string>
+	<string name="feature_settings_mega_category_more_design">Diseinu gehiago</string>
+	<string name="feature_settings_mega_category_my_timetable">Nire ordutegia</string>
+	<string name="feature_settings_mega_category_projected">Aurrebistako klaseak (astea oraindik argitaratu gabe)</string>
+	<string name="feature_settings_mega_category_regular">Ohiko klaseak</string>
+	<string name="feature_settings_mega_category_size">Tamaina</string>
+	<string name="feature_settings_mega_category_status">Aldaketen koloreak</string>
+	<string name="feature_settings_mega_changes_autostart">Baimendu abiarazte automatikoa (Xiaomi / HyperOS)</string>
+	<string name="feature_settings_mega_changes_autostart_desc">Xiaomi telefonoetan beharrezkoa, berrabiarazi ondoren denbora errealeko moduak funtzionatzen jarrai dezan</string>
+	<string name="feature_settings_mega_changes_autostart_toast">Gaitu \"MEGA Untis\" zerrendan (zerrenda irekitzen ez bada: Aplikazioaren informazioa → Abiarazte automatikoa)</string>
+	<string name="feature_settings_mega_changes_battery">Desgaitu bateriaren optimizazioa</string>
+	<string name="feature_settings_mega_changes_battery_desc">Garrantzitsua: bestela, sistemak denbora errealeko modua gelditu dezake. Sakatu eta aukeratu \"Baimendu\" / \"Murriztapenik gabe\".</string>
+	<string name="feature_settings_mega_changes_battery_ok">Eginda: aplikazioak atzeko planoan funtziona dezake ✓</string>
+	<string name="feature_settings_mega_changes_category">Ordutegiko aldaketak</string>
+	<string name="feature_settings_mega_changes_check_now">Egiaztatu orain</string>
+	<string name="feature_settings_mega_changes_check_now_desc">Kargatu ordutegia berehala eta alderatu</string>
+	<string name="feature_settings_mega_changes_checking">Egiaztatzen …</string>
+	<string name="feature_settings_mega_changes_enable">Denbora errealeko modua</string>
+	<string name="feature_settings_mega_changes_enable_desc">Bertan behera geratutakoak, ordezkapenak, gela aldaketak eta azterketak jakinarazten dizkizu (gaur + 7 egun). Minuturo egiaztatzen du 6etatik 8etara, 2 minuturo 8etatik 22etara eta 15 minuturo gauez.</string>
+	<string name="feature_settings_mega_changes_saver">Denbora errealeko modua bateria aurrezteko</string>
+	<string name="feature_settings_mega_changes_saver_desc">Denbora errealeko modua bezala, baina maiztasun txikiagoz: minuturo 6etatik 8etara, 15 minuturo 8etatik 22etara eta orduro gauez. Bi moduetako bat bakarrik egon daiteke aktibo.</string>
+	<string name="feature_settings_mega_changes_status">Erakutsi jakinarazpen iraunkorra</string>
+	<string name="feature_settings_mega_changes_status_desc">Desaktibatuta: denbora errealeko moduak isilean egiaztatzen du atzeko planoan, \"denbora errealeko modua aktibo\" jakinarazpenik gabe. Aktibatu bakarrik zure telefonoak aplikazioa ixten badu eta aldaketak iristen ez badira.</string>
+	<string name="feature_settings_mega_changes_test">Bidali proba-jakinarazpena</string>
+	<string name="feature_settings_mega_changes_test_desc">Aldaketa-jakinarazpen bat nolakoa den erakusten du</string>
+	<string name="feature_settings_mega_changes_wifi_only">Wi-Fi-arekin bakarrik</string>
+	<string name="feature_settings_mega_changes_wifi_only_desc">Datu mugikorrekin eta bateria aurrezteko moduan, 30 minuturo bakarrik egiaztatzen du (gauez orduro), minutu gutxiro egin beharrean</string>
+	<string name="feature_settings_mega_colors_reset_desc">Berrezarri klase eta irakasgaien kolore guztiak</string>
+	<string name="feature_settings_mega_colors_reset_dialog">Klase eta irakasgaien kolore guztiak balio lehenetsietara berrezarriko dira.</string>
+	<string name="feature_settings_mega_dialog_cancel">Utzi</string>
+	<string name="feature_settings_mega_exam_add">Gehitu azterketa-gogorarazlea</string>
+	<string name="feature_settings_mega_exam_category">Azterketen gogorarazleak</string>
+	<string name="feature_settings_mega_exam_enable">Gogorarazi azterketak</string>
+	<string name="feature_settings_mega_exam_enable_desc">Jakinarazpena azterketen aurretik, baita zuk gehitutako azterketetarako ere. Etxeko lanen gogorarazleetatik independentea.</string>
+	<string name="feature_settings_mega_exam_option_same_day">Azterketa egunean</string>
+	<string name="feature_settings_mega_exam_same_day">Azterketa egunean, %1$s-etan</string>
+	<string name="feature_settings_mega_exam_test">Bidali azterketa-proba jakinarazpena</string>
+	<string name="feature_settings_mega_exam_test_desc">Azterketa-gogorarazle bat nolakoa den erakusten du</string>
+	<string name="feature_settings_mega_fit_screen">Doitu pantailara</string>
+	<string name="feature_settings_mega_fit_screen_desc">Ordutegiak automatikoki betetzen du altuera osoa edozein telefonotan. Barruti pertsonalizaturik gabe, hasierako eta amaierako ordu hutsak ezkutatzen dira.</string>
+	<string name="feature_settings_mega_glass_blur">Beira lausotzea</string>
+	<string name="feature_settings_mega_glass_blur_desc">Beheko barrak atzean dagoen edukia lausotzen du. Desaktibatu aplikazioa motel badabil</string>
+	<string name="feature_settings_mega_glass_blur_radius">Lausotzearen indarra</string>
+	<string name="feature_settings_mega_glass_blur_radius_desc">Barra flotatzailearen atzeko edukia zenbat lausotzen den (dp-tan, 0 = garbia)</string>
+	<string name="feature_settings_mega_glass_color1">Kolore propioa 1</string>
+	<string name="feature_settings_mega_glass_color2">Kolore propioa 2</string>
+	<string name="feature_settings_mega_glass_color3">Kolore propioa 3</string>
+	<string name="feature_settings_mega_glass_color_strength">Kolorearen indarra</string>
+	<string name="feature_settings_mega_glass_color_strength_desc">Beiraren atzeko koloreek zenbat distiratzen duten (%-tan)</string>
+	<string name="feature_settings_mega_glass_colors">Beiraren atzeko koloreak</string>
+	<string-array name="feature_settings_mega_glass_colors_entries">
+		<item>Aplikazioaren gaiaren arabera</item>
+		<item>Ordutegiaren arabera</item>
+		<item>Koloretsua</item>
+		<item>Kolore propioak</item>
+		<item>Neutroa (kolorerik gabe)</item>
+	</string-array>
+	<string name="feature_settings_mega_glass_everywhere">Beira itxura aplikazio osoan (esperimentala)</string>
+	<string name="feature_settings_mega_glass_everywhere_desc">Beira itxura aplikazio osoan: beira lausoko txartelak argi-ertz batekin, zure gaiaren tonuko kolore-distira biziren gainean</string>
+	<string name="feature_settings_mega_glass_group_colors">Beiraren atzeko koloreak</string>
+	<string name="feature_settings_mega_glass_group_general">Orokorra</string>
+	<string name="feature_settings_mega_glass_group_glass">Beira eta argia</string>
+	<string name="feature_settings_mega_glass_opacity">Opakutasuna</string>
+	<string name="feature_settings_mega_glass_opacity_desc">Beirak atzean dagoena zenbat estaltzen duen (0 = gardena, 100 = opakua)</string>
+	<string name="feature_settings_mega_glass_preview_text">Zure ezarpenekin, zuzenean</string>
+	<string name="feature_settings_mega_glass_preview_title">Beiraren aurrebista</string>
+	<string name="feature_settings_mega_glass_reset">Berrezarri beiraren ezarpenak</string>
+	<string name="feature_settings_mega_glass_reset_desc">Beira itxuraren koloreak eta graduatzaileak balio estandarretara itzultzen ditu</string>
+	<string name="feature_settings_mega_glass_reset_done">Beiraren ezarpenak berrezarri dira</string>
+	<string name="feature_settings_mega_glass_rim">Argi-ertza</string>
+	<string name="feature_settings_mega_glass_rim_desc">Beiraren ertz distiratsuaren argitasuna (0 = ertzik ez)</string>
+	<string name="feature_settings_mega_glass_tint">Tindatu beira</string>
+	<string name="feature_settings_mega_glass_tint_desc">Beira zure gaiaren kolorez tindatzen du, zuriaren edo gris ketuaren ordez</string>
+	<string name="feature_settings_mega_hidden_subjects">Ezkutatu irakasgaiak</string>
+	<plurals name="feature_settings_mega_hidden_subjects_count">
+		<item quantity="one">%1$d ezkutatuta: %2$s</item>
+		<item quantity="other">%1$d ezkutatuta: %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_hidden_subjects_desc">Hautatutako irakasgaiak (adib. aukeratu ez dituzun ikastaroak) ez dira agertuko ordutegian, widgetean, Orain/Hurrengoan ezta erlojuan ere, eta ez da haientzako jakinarazpenik edo isilarazte automatikorik egongo.</string>
+	<string name="feature_settings_mega_hidden_subjects_empty">Ez da irakasgairik aurkitu zure ordutegian.</string>
+	<string name="feature_settings_mega_hidden_subjects_none">Irakasgai guztiak erakusten dira</string>
+	<string name="feature_settings_mega_hide_cancelled_desc">Ez erakutsi bertan behera geratutako klaseak inola ere</string>
+	<string name="feature_settings_mega_highlight_current">Markatu orain eta hurrengoa</string>
+	<string name="feature_settings_mega_highlight_current_desc">Nabarmendu oraingo klasea eta hurrengoa</string>
+	<string name="feature_settings_mega_highlight_demo">Probatu markatzea</string>
+	<string name="feature_settings_mega_highlight_demo_desc">Markatzea 2 minutuz erakusten du gaurko 2. ordua martxan balego bezala (asteburuetan: hurrengo eskola-egunekoa)</string>
+	<string name="feature_settings_mega_highlight_demo_started">Proba-moduak 2 minutu irauten du; ireki ordutegia orain</string>
+	<string name="feature_settings_mega_highlight_style">Nola erakutsi</string>
+	<string-array name="feature_settings_mega_highlight_style_entries">
+		<item>Laukiak goian + markoa ordutegian (diseinu berria)</item>
+		<item>Laukiak goian bakarrik (diseinu berria)</item>
+		<item>Ordutegian “ORAIN” etiketarekin</item>
+	</string-array>
+	<string name="feature_settings_mega_holiday_countdown">Oporretarako atzerako kontaketa</string>
+	<string name="feature_settings_mega_holiday_countdown_desc">Egutegiko astearen ondoan hurrengo oporrak arte zenbat falta den erakusten du</string>
+	<string name="feature_settings_mega_holiday_illustrations">Oporrak irudiekin</string>
+	<string name="feature_settings_mega_holiday_illustrations_off">Oporren izena bakarrik erakusten da</string>
+	<string name="feature_settings_mega_holiday_illustrations_on">Oporrei dagozkien irudiak: opariak eta goxoki-makilak Gabonetan, eguzkia eta izozkia udan, arrautzak Aste Santuan …</string>
+	<string name="feature_settings_mega_homework_add">Gehitu gogorarazlea</string>
+	<string name="feature_settings_mega_homework_add_confirm">Gehitu</string>
+	<string name="feature_settings_mega_homework_cancel">Utzi</string>
+	<string name="feature_settings_mega_homework_category">Etxeko lanen gogorarazleak</string>
+	<plurals name="feature_settings_mega_homework_days_before">
+		<item quantity="one">Egun %1$d lehenago, %2$s-etan</item>
+		<item quantity="other">%1$d egun lehenago, %2$s-etan</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_enable">Gogorarazi etxeko lanak</string>
+	<string name="feature_settings_mega_homework_enable_desc">Jakinarazpena entrega-data baino lehen. Aplikazioa itxita egonda ere funtzionatzen du.</string>
+	<string name="feature_settings_mega_homework_icon_color">Etxeko lanen etxetxoaren kolorea</string>
+	<string name="feature_settings_mega_homework_icon_color_desc">Etxetxoa etxeko lanak dituzten klaseetan</string>
+	<string name="feature_settings_mega_homework_none">Ez dago gogorarazteko ordurik ezarrita</string>
+	<plurals name="feature_settings_mega_homework_option_days">
+		<item quantity="one">Egun %1$d lehenago</item>
+		<item quantity="other">%1$d egun lehenago</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_option_same_day">Entrega egunean</string>
+	<string name="feature_settings_mega_homework_remove">Kendu gogorarazlea</string>
+	<string name="feature_settings_mega_homework_same_day">Entrega egunean, %1$s-etan</string>
+	<string name="feature_settings_mega_homework_test">Bidali proba-jakinarazpena</string>
+	<string name="feature_settings_mega_homework_test_desc">Etxeko lanen gogorarazle bat nolakoa den erakusten du</string>
+	<string name="feature_settings_mega_homework_time">Ordua</string>
+	<string name="feature_settings_mega_homework_when">Noiz?</string>
+	<string name="feature_settings_mega_lateness_ask_all">Galdetu klase bakoitzean</string>
+	<string name="feature_settings_mega_lateness_ask_all_desc">Klase bakoitzaren hasieran, jakinarazpen isil batek galdetzen du “Iritsi da irakaslea?”. “Iritsi da” sakatuta minutuak gordetzen dira.</string>
+	<string name="feature_settings_mega_lateness_category">Irakaslearen berandutzea</string>
+	<string name="feature_settings_mega_lateness_how">Nola funtzionatzen du</string>
+	<string name="feature_settings_mega_lateness_how_desc">Bertan behera geratutako klaseak, ezkutatutako irakasgaiak eta klase bikoitz baten bigarren erdia saltatzen dira. MEGA Untis erloju-aplikazioarekin galdera erlojuan ere agertzen da (bibrazio laburra); sakatu “Iritsi da” bertan. Irakasle bakoitzeko batez bestekoak: Gehiago → Irakaslearen berandutzea. Dena zure telefonoan geratzen da.</string>
+	<string name="feature_settings_mega_lateness_teacher_unknown">Oraingo ordutegian ez dagoen irakaslea</string>
+	<string name="feature_settings_mega_lateness_teachers">Aukeratu irakasleak</string>
+	<string name="feature_settings_mega_lateness_teachers_all">Klase guztietan galdetzen da (ikus goian)</string>
+	<plurals name="feature_settings_mega_lateness_teachers_count">
+		<item quantity="one">Irakasle %d aukeratuta</item>
+		<item quantity="other">%d irakasle aukeratuta</item>
+	</plurals>
+	<string name="feature_settings_mega_lateness_teachers_desc">Irakasle hauen klaseen hasieran bakarrik galdetuko zaizu.</string>
+	<string name="feature_settings_mega_lateness_teachers_empty">Ez da irakaslerik aurkitu zure ordutegian. Ireki ordutegia behin konexioarekin eta saiatu berriro.</string>
+	<string name="feature_settings_mega_lateness_teachers_none">Ez da irakaslerik aukeratu; ez dago jakinarazpenik</string>
+	<string name="feature_settings_mega_long_subject_names">Irakasgaien izen osoak</string>
+	<string name="feature_settings_mega_long_subject_names_desc">Erakutsi “Matematika” “M”-ren ordez ordutegian</string>
+	<string name="feature_settings_mega_marker">Oraingo orduaren marra</string>
+	<string name="feature_settings_mega_new_category">Ikastetxeko berriak</string>
+	<string name="feature_settings_mega_new_check">Egiaztatu orain</string>
+	<string name="feature_settings_mega_new_check_desc">Bilatu berehala mezu, etxeko lan eta azterketa berriak</string>
+	<string name="feature_settings_mega_new_exams">Azterketa berriak</string>
+	<string name="feature_settings_mega_new_exams_desc">Jakinarazi azterketa berri bat erregistratu bezain laster</string>
+	<string name="feature_settings_mega_new_homework">Etxeko lan berriak</string>
+	<string name="feature_settings_mega_new_homework_desc">Jakinarazi irakasle batek etxeko lan berriak erregistratu bezain laster</string>
+	<string name="feature_settings_mega_new_interval">Zenbatero egiaztatu</string>
+	<string name="feature_settings_mega_new_interval_desc">internetarekin bakarrik; Androidek pixka bat atzera dezake bateria aurrezteko</string>
+	<string-array name="feature_settings_mega_new_interval_labels">
+		<item>30 minuturo</item>
+		<item>Orduro</item>
+		<item>2 orduro</item>
+		<item>4 orduro</item>
+	</string-array>
+	<string name="feature_settings_mega_new_messages">Mezu berriak</string>
+	<string name="feature_settings_mega_new_messages_desc">Jakinarazi mezu berri bat edo eguneko mezu bat iristen denean</string>
+	<string name="feature_settings_mega_new_test">Bidali proba-jakinarazpena</string>
+	<string name="feature_settings_mega_new_test_desc">Jakinarazpen bat nolakoa den erakusten du</string>
+	<string name="feature_settings_mega_notif_notes_category">Klaseko oharrak</string>
+	<string name="feature_settings_mega_notif_notes_info">Zure oharren gogorarazleak</string>
+	<string name="feature_settings_mega_notif_notes_info_desc">Oharrean bertan ezartzen da: sakatu klase bat → “Nire oharra” → aukeratu noiz gogoratu nahi duzun</string>
+	<string name="feature_settings_mega_notif_other_category">Bestelakoak</string>
+	<string name="feature_settings_mega_notif_overview_active_title">Aktibatuta</string>
+	<string name="feature_settings_mega_notif_overview_allowed">Baimenduta ✓; hemen mota zehatzak isilaraz ditzakezu (adib. mezuak bakarrik)</string>
+	<string name="feature_settings_mega_notif_overview_category">Ikuspegi orokorra</string>
+	<string name="feature_settings_mega_notif_overview_denied">Ez dago baimenduta; sakatu aplikazioaren jakinarazpenak baimentzeko</string>
+	<string name="feature_settings_mega_notif_overview_none">Ezer ez oraindik; aukeratu behean zeri buruz jaso nahi dituzun jakinarazpenak</string>
+	<string name="feature_settings_mega_notif_overview_system">Jakinarazpenak Androiden ezarpenetan</string>
+	<string name="feature_settings_mega_notif_short_breaks">Atsedenaldien informazioa</string>
+	<string name="feature_settings_mega_notif_short_changes">Ordutegiko aldaketak</string>
+	<string name="feature_settings_mega_notif_short_exams">Azterketen gogorarazleak</string>
+	<string name="feature_settings_mega_notif_short_homework">Etxeko lanen gogorarazleak</string>
+	<string name="feature_settings_mega_notif_short_messages">Mezu berriak</string>
+	<string name="feature_settings_mega_notif_short_new_exams">Azterketa berriak</string>
+	<string name="feature_settings_mega_notif_short_new_homework">Etxeko lan berriak</string>
+	<string name="feature_settings_mega_notif_short_wake_up">Alarma</string>
+	<string name="feature_settings_mega_page_background">Atzeko planoa eta oporrak</string>
+	<string name="feature_settings_mega_page_background_desc">Atzeko planoaren koloreak, ordu-marra eta oporretako irudiak</string>
+	<string name="feature_settings_mega_page_colors">Klaseen koloreak</string>
+	<string name="feature_settings_mega_page_colors_desc">Klase arruntak, aurrebistako klaseak, aldaketak, azterketak eta bertan behera geratutakoak</string>
+	<string name="feature_settings_mega_page_glass_off">Beira itxura nonahi, koloreak, opakutasuna eta lausotzea</string>
+	<string name="feature_settings_mega_page_glass_on">Aktibatuta – %1$s</string>
+	<string name="feature_settings_mega_page_layout">Tamaina eta letra-tipoa</string>
+	<string name="feature_settings_mega_page_layout_desc">Klaseen tartea, ertzak eta testua</string>
+	<string name="feature_settings_mega_preset_autumn">Udazkena</string>
+	<string name="feature_settings_mega_preset_berry">Basa-fruitua</string>
+	<string name="feature_settings_mega_preset_berry_subjects">Basa-fruitu nahasketa</string>
+	<string name="feature_settings_mega_preset_candy">Gozokia</string>
+	<string name="feature_settings_mega_preset_cherry">Gerezia</string>
+	<string name="feature_settings_mega_preset_coffee">Kafea</string>
+	<string name="feature_settings_mega_preset_forest">Basoa</string>
+	<string name="feature_settings_mega_preset_forest_subjects">Baso-soilgunea</string>
+	<string name="feature_settings_mega_preset_glass_dark">Beira iluna</string>
+	<string name="feature_settings_mega_preset_glass_light">Beira argia</string>
+	<string name="feature_settings_mega_preset_ice">Izotza</string>
+	<string name="feature_settings_mega_preset_lagoon">Aintzira</string>
+	<string name="feature_settings_mega_preset_lavender">Izpilikua</string>
+	<string name="feature_settings_mega_preset_mega">MEGA lehenetsia</string>
+	<string name="feature_settings_mega_preset_midnight">Gauerdia</string>
+	<string name="feature_settings_mega_preset_mint">Menda</string>
+	<string name="feature_settings_mega_preset_mono">Soila</string>
+	<string name="feature_settings_mega_preset_neon">Neoia</string>
+	<string name="feature_settings_mega_preset_neon_glass">Neoi gardena</string>
+	<string name="feature_settings_mega_preset_night">Gaua</string>
+	<string name="feature_settings_mega_preset_night_subjects">Gaueko zerua</string>
+	<string name="feature_settings_mega_preset_ocean">Ozeanoa</string>
+	<string name="feature_settings_mega_preset_pastel">Pastela</string>
+	<string name="feature_settings_mega_preset_pastel_glass">Pastel gardena</string>
+	<string name="feature_settings_mega_preset_rainbow">Ostadarra</string>
+	<string name="feature_settings_mega_preset_retro">Retro</string>
+	<string name="feature_settings_mega_preset_rose">Arrosa</string>
+	<string name="feature_settings_mega_preset_sea">Itsasoa</string>
+	<string name="feature_settings_mega_preset_sky">Zerua</string>
+	<string name="feature_settings_mega_preset_sunset">Ilunabarra</string>
+	<string name="feature_settings_mega_preset_sunset_subjects">Ilunabarreko distira</string>
+	<string name="feature_settings_mega_preset_vibrant">Bizia</string>
+	<string name="feature_settings_mega_presets">Kolore-paketeak</string>
+	<string name="feature_settings_mega_presets_desc_subject">Irakasgai bakoitzak bere kolorea jasotzen du automatikoki (adib. matematika urdina, alemana horia). Bertan behera geratutakoak bezalako aldaketek beren koloreak mantentzen dituzte. Etxeko lanen etxetxoak kolore egokia jasotzen du.</string>
+	<string name="feature_settings_mega_presets_desc_transparent">Kolore gardenak: atzeko planoa, irakasgaien irudiak eta modu ilun/OLED-a ikusten dira zeharka</string>
+	<string name="feature_settings_mega_presets_desc_uniform">Klase arrunt guztiek kolore bera dute, horrela bertan behera geratutakoak, ordezkapenak edo azterketak nabarmentzen dira. Etxeko lanen etxetxoak kolore egokia jasotzen du.</string>
+	<string name="feature_settings_mega_presets_tab_subject">Irakasgaiaren arabera</string>
+	<string name="feature_settings_mega_presets_tab_transparent">Gardena</string>
+	<string name="feature_settings_mega_presets_tab_uniform">Kolore bat</string>
+	<string name="feature_settings_mega_preview">Aurrebista</string>
+	<string name="feature_settings_mega_regular_custom">Kolore pertsonalizatua</string>
+	<string name="feature_settings_mega_regular_mode">Ohiko klaseen kolorea</string>
+	<string-array name="feature_settings_mega_regular_mode_entries">
+		<item>Automatikoa irakasgaiaren arabera</item>
+		<item>Aplikazioaren gaiaren kolorea (Material You)</item>
+		<item>Kolore pertsonalizatu bat</item>
+	</string-array>
+	<string name="feature_settings_mega_report_now">Jakinarazi arazo bat</string>
+	<string name="feature_settings_mega_report_now_desc">Deskribatu laburki zer ez dabilen eta bidali garatzaileari</string>
+	<string name="feature_settings_mega_reports_enable_desc">Aplikazioa itxi egin ondoren, hurrengo abiaraztean txosten bat bidali nahi duzun galdetzen du</string>
+	<string name="feature_settings_mega_search">Bilatu ezarpenak</string>
+	<string name="feature_settings_mega_search_clear">Garbitu bilaketa</string>
+	<string name="feature_settings_mega_search_empty">Ez da ezarpenik aurkitu</string>
+	<string name="feature_settings_mega_select_all">Hautatu guztiak</string>
+	<string name="feature_settings_mega_select_none">Ez hautatu bat ere</string>
+	<string name="feature_settings_mega_standard">Lehenetsia</string>
+	<string name="feature_settings_mega_status_cancelled">Bertan behera</string>
+	<string name="feature_settings_mega_status_exam">Azterketa</string>
+	<string name="feature_settings_mega_status_irregular">Aldaketa</string>
+	<string name="feature_settings_mega_status_projected">Aurrebista</string>
+	<string name="feature_settings_mega_status_regular">Arrunta</string>
+	<string name="feature_settings_mega_status_teacher_absent">Irakaslea falta da</string>
+	<string name="feature_settings_mega_strike_cancelled">Marratu bertan behera geratutako klaseak</string>
+	<string name="feature_settings_mega_subject_apply">Aplikatu</string>
+	<string name="feature_settings_mega_subject_auto">Automatikoa</string>
+	<string name="feature_settings_mega_subject_color">Kolorea</string>
+	<string name="feature_settings_mega_subject_colors">Irakasgaien koloreak eta irudiak</string>
+	<string name="feature_settings_mega_subject_colors_desc">Eman irakasgai bakoitzari bere kolorea edo irudia</string>
+	<string name="feature_settings_mega_subject_colors_empty">Oraindik ez da irakasgairik kargatu. Ireki ordutegia behin lehenik.</string>
+	<string name="feature_settings_mega_subject_colors_hint">Sakatu irakasgai bat kolore bat aukeratzeko. Irakasgaien koloreak \"Ohiko klaseen kolorea\" \"Automatikoa irakasgaiaren arabera\" aukeran dagoenean erabiltzen dira.</string>
+	<string name="feature_settings_mega_subject_colors_title">Irakasgaien koloreak eta irudiak</string>
+	<string name="feature_settings_mega_subject_custom">Kolore pertsonalizatua</string>
+	<string name="feature_settings_mega_subject_custom_color">Aukeratu edozein kolore…</string>
+	<string name="feature_settings_mega_subject_custom_color_title">Aukeratu kolore bat</string>
+	<string name="feature_settings_mega_subject_image">Irudi pertsonalizatua</string>
+	<string name="feature_settings_mega_subject_image_change">Beste irudi bat</string>
+	<string name="feature_settings_mega_subject_image_desc">Irudiak ohiko klaseen kolorea ordezten du. Bertan behera geratutako, ordezkapen, azterketa eta irakaslea falta den klaseek beren egoera-kolorea mantentzen dute.</string>
+	<string name="feature_settings_mega_subject_image_pick">Aukeratu irudia</string>
+	<string name="feature_settings_mega_subject_image_remove">Kendu</string>
+	<string name="feature_settings_mega_subject_more_colors">Kolore gehiago</string>
+	<string name="feature_settings_mega_subject_opacity">Opakutasuna: %%%1$d</string>
+	<string name="feature_settings_mega_subject_palette">Irakasgaien kolore-paleta</string>
+	<string-array name="feature_settings_mega_subject_palette_entries">
+		<item>Lasaia (estandarra)</item>
+		<item>Bizia</item>
+		<item>Pastela</item>
+		<item>Gozokia</item>
+		<item>Udazkena</item>
+		<item>Itsasoa</item>
+		<item>Pastel gardena</item>
+		<item>Neoi gardena</item>
+		<item>Basoa</item>
+		<item>Ilunabarra</item>
+		<item>Basa-fruitua</item>
+		<item>Izotza</item>
+		<item>Ostadarra</item>
+		<item>Gaua</item>
+		<item>Retro</item>
+	</string-array>
+	<string name="feature_settings_mega_subject_suggestions">Iradokizunak</string>
+	<string name="feature_settings_mega_subjects_all">Ikastetxeko irakasgai guztiak</string>
+	<string name="feature_settings_mega_subjects_mine">Nire irakasgaiak</string>
+	<string name="feature_settings_mega_subjects_show_all">Erakutsi ikastetxeko irakasgai guztiak (%d)</string>
+	<string name="feature_settings_mega_subjects_show_mine">Erakutsi nire irakasgaiak bakarrik</string>
+	<string name="feature_settings_mega_theme_color_desc">Botoien eta menuen kolorea</string>
+	<string name="feature_settings_mega_wake_up_category">Iratzargailua</string>
+	<string name="feature_settings_mega_wake_up_enable">Iratzargailua lehen klasearen aurretik</string>
+	<string name="feature_settings_mega_wake_up_enable_desc">Benetan egiten den lehen klasearen aurretik jotzen du. Bertan behera geratutako klaseak, oporrak eta jai-egunak kontuan hartzen dira.</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms">Alarma zehatzak ez daude baimenduta</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms_desc">Baimen hau gabe alarmak minutu batzuk berandu jo dezake. Sakatu baimentzeko.</string>
+	<string name="feature_settings_mega_wake_up_fullscreen">Erakutsi blokeo-pantailan</string>
+	<string name="feature_settings_mega_wake_up_fullscreen_desc">Baimendu pantaila osoko jakinarazpenak alarma blokeo-pantailaren gainean ager dadin</string>
+	<string name="feature_settings_mega_wake_up_minutes">Lehen klasea baino minutu lehenago</string>
+	<string name="feature_settings_mega_wake_up_next">Hurrengo alarma</string>
+	<string name="feature_settings_mega_wake_up_next_none">Ez dago klaserik hurrengo egunetan</string>
+	<string name="feature_settings_mega_wake_up_next_off">Desaktibatuta</string>
+	<string name="feature_settings_mega_wake_up_next_snoozed">%1$s (atzeratuta)</string>
+	<string name="feature_settings_mega_wake_up_next_value">%1$s (lehen klasea %2$s: %3$s)</string>
+	<string name="feature_settings_mega_wake_up_snooze">Atzeratzearen iraupena</string>
+	<string name="feature_settings_mega_wake_up_sound">Soinua</string>
+	<string name="feature_settings_mega_wake_up_sound_desc">Zure alarma-soinua alarmaren bolumenean jotzen du</string>
+	<string name="feature_settings_mega_wake_up_test">Probatu alarma</string>
+	<string name="feature_settings_mega_wake_up_test_desc">Oraintxe jotzen du</string>
+	<string name="feature_settings_mega_wake_up_vibrate">Bibrazioa</string>
+	<string name="feature_settings_mega_zoom_default">% 100 (lehenetsia)</string>
+	<string name="feature_settings_mega_zoom_gesture">Atximurtu zooma egiteko</string>
+	<string name="feature_settings_mega_zoom_gesture_desc">Atximurtu bi hatzekin ordutegian handiagoa edo txikiagoa egiteko. Tamaina gogoratzen da.</string>
+	<string name="feature_settings_mega_zoom_level">Ordutegiaren tamaina</string>
+	<string name="feature_settings_preference_app_language">Aplikazioaren hizkuntza</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable">Isilarazte automatiko zehatza ez dago erabilgarri</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable_desc">Isilarazte automatikoa ordu zuzenean aktibatzeko, eman %1$s-i alarma zehatzak programatzeko baimena.\nSakatu ezarpenetara joateko.</string>
+	<string name="feature_settings_preference_automute_preferences">Isilarazte automatikoaren hobespenak</string>
+	<string name="feature_settings_preference_category_display_options">Bistaratze-aukerak</string>
+	<string name="feature_settings_preference_category_notifications_break">Atsedenaldiko jakinarazpenak</string>
+	<string name="feature_settings_preference_category_reports">Erroreen berri ematea</string>
+	<string name="feature_settings_preference_info_based_on">BetterUntis-en oinarritua</string>
+	<string name="feature_settings_preference_info_based_on_desc">Aplikazio hau SapuSeven-en BetterUntis-en oinarrituta dago (GPL-3.0)</string>
+	<string name="feature_settings_preference_info_changelog">Zer dago berri? (bertsioen historia)</string>
+	<string name="feature_settings_preference_info_changelog_desc">MEGA Untis bertsio bakoitzaren aldaketa guztiak</string>
+	<string name="feature_settings_preference_info_debug_taps">Beste %d sakatze API diagnostikoa irekitzeko</string>
+	<string name="feature_settings_preference_info_export_logs">Esportatu erregistroak</string>
+	<string name="feature_settings_preference_info_export_logs_desc">Gorde aplikazioaren erregistroa testu-fitxategi gisa eta partekatu (pasahitzak eta tokenak kentzen dira)</string>
+	<string name="feature_settings_preference_info_export_logs_failed">Ezin izan da erregistroa esportatu</string>
+	<string name="feature_settings_preference_info_license">Lizentzia</string>
+	<string name="feature_settings_preference_info_onboarding">Sarrera</string>
+	<string name="feature_settings_preference_info_onboarding_desc">Erakutsi berriro aplikazioaren bisita laburra</string>
+	<string name="feature_settings_preference_info_privacy">Kanpoko edukia</string>
+	<string name="feature_settings_preference_info_privacy_desc">Laguntzaileak GitHub-etik kargatzen dira. Irakurri haien pribatutasun-gidalerroak informazio gehiagorako.</string>
+	<string name="feature_settings_preference_info_privacy_policy">Pribatutasun-gidalerroak</string>
+	<string name="feature_settings_preference_info_update_auto">Bilatu eguneraketak automatikoki</string>
+	<string name="feature_settings_preference_info_update_auto_desc">Gehienez egunean behin aplikazioa abiaraztean</string>
+	<string name="feature_settings_preference_info_update_check">Bilatu eguneraketak</string>
+	<string name="feature_settings_preference_info_update_check_desc">Bilatu bertsio berri bat GitHub-en eta instalatu zuzenean</string>
+	<string name="feature_settings_preference_info_update_test">Eskaini proba-bertsioak</string>
+	<string name="feature_settings_preference_info_update_test_desc">Eskaini baita oraindik probatzen ari diren bertsio berriak ere (akatsak izan ditzakete). Desaktibatuta: bertsio egonkorrak bakarrik</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable">Jakinarazpen zehatzak ez daude erabilgarri</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable_desc">Jakinarazpen guztiak ordu zuzenean iristeko, eman %1$s-i alarma zehatzak programatzeko baimena.\nSakatu ezarpenetara joateko.</string>
+	<string name="feature_settings_preference_reports_enable">Eskaini txostena aplikazioa itxi ondoren</string>
+	<string name="feature_settings_preference_reports_info">Erroreen berri emateari buruz</string>
+	<string name="feature_settings_preference_reports_info_desc">Zerbaitek funtzionatzen ez badu edo aplikazioa itxi egiten bada, txosten bat bidal dezakezu hemendik. WhatsApp, posta elektroniko edo antzekoen bidez bidaltzen da; aurretik zehazki zer daraman ikus dezakezu. Pasahitzak eta saio-datuak automatikoki kentzen dira.</string>
+	<string name="feature_settings_preference_timetable_range_index_reset_desc">Orduen zenbakiak beti 1etik hasten dira</string>
+	<string name="feature_settings_preferences_default_color">Kolore lehenetsia</string>
+	<string name="feature_settings_preferences_general_summary">Hizkuntza, isilarazi klaseetan, errore-txostenak</string>
+	<string name="feature_settings_preferences_info_summary">Bertsioa, lizentzia, laguntzaileak</string>
+	<string name="feature_settings_preferences_notifications_summary">Denbora errealeko modua, etxeko lanen gogorarazleak, atsedenaldien informazioa</string>
+	<string name="feature_settings_preferences_styling_summary">Kolore-paketeak, koloreak, irakasgaien irudiak, testua eta tamaina, modu iluna, aplikazioaren ikonoa</string>
+	<string name="feature_settings_preferences_theme_color">Gaiaren kolorea</string>
+	<string name="feature_settings_preferences_theme_color_system">Sistemaren gaiaren kolorea</string>
+	<string name="feature_settings_preferences_timetable_summary">Ordutegi pertsonala, bertan behera geratutako klaseak, erakutsitako orduak, orain eta hurrengoa</string>
+</resources>

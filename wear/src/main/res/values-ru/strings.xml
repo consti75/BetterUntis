@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="tile_label">Следующий урок</string>
+	<string name="complication_label">Следующий урок</string>
+	<string name="lateness_channel">Опоздание учителя</string>
+	<string name="lateness_channel_desc">В начале урока спрашивает, пришёл ли уже учитель (короткая вибрация)</string>
+	<string name="wear_today">Сегодня</string>
+	<string name="wear_tomorrow">Завтра</string>
+	<string name="wear_yesterday">Вчера</string>
+	<string name="wear_state_cancelled">Отменён</string>
+	<string name="wear_state_irregular">Замена</string>
+	<string name="wear_state_exam">Контрольная</string>
+	<string name="wear_state_teacher_absent">Учитель отсутствует</string>
+	<string name="wear_state_preview">Предпросмотр</string>
+	<string name="wear_syncing">Получение расписания с телефона …</string>
+	<string name="wear_no_data">Данных пока нет.\nОткройте MEGA Untis на телефоне.</string>
+	<string name="wear_no_lessons">Нет уроков</string>
+	<string name="wear_homework_due_list">Домашние задания к сдаче</string>
+	<string name="wear_homework_due">Домашнее задание к сдаче</string>
+	<string name="wear_updated">На %1$s</string>
+	<string name="wear_now">СЕЙЧАС</string>
+	<string name="wear_teacher">Учитель</string>
+	<string name="wear_room">Кабинет</string>
+	<string name="wear_info">Инфо</string>
+	<string name="wear_topic">Тема урока</string>
+	<string name="wear_loading_from_phone">Загрузка с телефона …</string>
+	<string name="wear_phone_unreachable">Телефон недоступен или не отвечает.</string>
+	<string name="wear_retry">Повторить</string>
+	<string name="wear_no_topic">Тема урока ещё не указана</string>
+	<string name="wear_teacher_note">Заметка учителя</string>
+	<string name="wear_homework">Домашнее задание</string>
+	<string name="wear_free">свободно</string>
+	<string name="wear_no_more_lessons">Уроков больше нет</string>
+	<string name="wear_until">до %1$s</string>
+	<string name="wear_timetable">Расписание</string>
+	<string name="wear_open_phone_app">Откройте приложение на телефоне</string>
+	<string name="wear_tile_now_until">Сейчас · до %1$s</string>
+	<string name="wear_tile_soon">Скоро · %1$s</string>
+</resources>

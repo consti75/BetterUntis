@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="all_timepicker_select">Choisir l’heure</string>
+	<string name="core_ui_action_close">Fermer</string>
+	<string name="core_ui_app_icon_calendar">Calendrier</string>
+	<string name="core_ui_app_icon_category_classic">Icônes classiques</string>
+	<string name="core_ui_app_icon_category_featured">À la une</string>
+	<string name="core_ui_app_icon_category_gradient">Dégradés</string>
+	<string name="core_ui_app_icon_category_solid">Couleur unie</string>
+	<string name="core_ui_app_icon_changed">Icône de l’app modifiée. L’écran d’accueil peut avoir besoin de quelques secondes.</string>
+	<string name="core_ui_app_icon_classic">Classique</string>
+	<string name="core_ui_app_icon_classic_dark">Classique sombre</string>
+	<string name="core_ui_app_icon_classic_red">Classique rouge</string>
+	<string name="core_ui_app_icon_close">Fermer</string>
+	<string name="core_ui_app_icon_custom">Image personnelle comme raccourci…</string>
+	<string name="core_ui_app_icon_custom_desc">Une photo de ta galerie est placée sur l’écran d’accueil comme raccourci. (Android ne permet pas d’utiliser n’importe quelle image comme véritable icône d’app.)</string>
+	<string name="core_ui_app_icon_custom_failed">Impossible de créer le raccourci. Sur Xiaomi : Infos sur l’app → Autres autorisations → autoriser « Raccourcis sur l’écran d’accueil ».</string>
+	<string name="core_ui_app_icon_custom_requested">Confirme le raccourci sur ton écran d’accueil. Si rien n’apparaît : Infos sur l’app → Autres autorisations → autoriser « Raccourcis sur l’écran d’accueil ».</string>
+	<string name="core_ui_app_icon_desc">Choisis l’apparence de MEGA Untis sur ton écran d’accueil</string>
+	<string name="core_ui_app_icon_grid_dark">Emploi du temps sombre</string>
+	<string name="core_ui_app_icon_grid_light">Emploi du temps clair</string>
+	<string name="core_ui_app_icon_hint">Remarque : après le changement, l’icône peut se retrouver ailleurs sur l’écran d’accueil.</string>
+	<string name="core_ui_app_icon_mega">MEGA (par défaut)</string>
+	<string name="core_ui_app_icon_mega_aurora">Aurore boréale</string>
+	<string name="core_ui_app_icon_mega_blue">Bleu</string>
+	<string name="core_ui_app_icon_mega_bluehour">Heure bleue</string>
+	<string name="core_ui_app_icon_mega_dark">Sombre</string>
+	<string name="core_ui_app_icon_mega_dusk">Crépuscule</string>
+	<string name="core_ui_app_icon_mega_flame">Flamme</string>
+	<string name="core_ui_app_icon_mega_glass">Verre</string>
+	<string name="core_ui_app_icon_mega_golden">Heure dorée</string>
+	<string name="core_ui_app_icon_mega_green">Vert</string>
+	<string name="core_ui_app_icon_mega_light">Clair</string>
+	<string name="core_ui_app_icon_mega_midnight">Minuit</string>
+	<string name="core_ui_app_icon_mega_minimal">Minimaliste</string>
+	<string name="core_ui_app_icon_mega_neon">Néon</string>
+	<string name="core_ui_app_icon_mega_night">Nuit étoilée</string>
+	<string name="core_ui_app_icon_mega_ocean">Océan</string>
+	<string name="core_ui_app_icon_mega_pixel">Pixelisé</string>
+	<string name="core_ui_app_icon_mega_rainbow">Arc-en-ciel</string>
+	<string name="core_ui_app_icon_mega_red">Rouge</string>
+	<string name="core_ui_app_icon_mega_sunrise">Lever du soleil</string>
+	<string name="core_ui_app_icon_mega_sunset">Coucher du soleil</string>
+	<string name="core_ui_app_icon_mega_violet">Violet</string>
+	<string name="core_ui_app_icon_open_app_info">Ouvrir les infos de l’app</string>
+	<string name="core_ui_app_icon_title">Icône de l’app</string>
+	<string name="core_ui_app_icon_u_black">U noir</string>
+	<string name="core_ui_app_icon_u_blue">U bleu</string>
+	<string name="core_ui_app_icon_u_green">U vert</string>
+	<string name="core_ui_app_icon_u_pink">U rose</string>
+	<string name="core_ui_app_icon_u_purple">U violet</string>
+	<string name="core_ui_app_icon_u_red">U rouge</string>
+	<string name="core_ui_app_icon_u_teal">U turquoise</string>
+	<string name="core_ui_button_cancel">Annuler</string>
+	<string name="core_ui_button_copy">Copier</string>
+	<string name="core_ui_button_ok">OK</string>
+	<string name="core_ui_link_open">Ouvrir le lien</string>
+	<string name="core_ui_onboarding_back">Retour</string>
+	<string-array name="core_ui_onboarding_more_points">
+		<item>Statistiques : quel enseignant a été absent et combien de fois (dernier mois, semestre ou année scolaire)</item>
+		<item>Retard des enseignants : note avec combien de retard un enseignant arrive et consulte la moyenne</item>
+		<item>Emplois du temps d’autres classes, enseignants et salles, ainsi que les salles libres</item>
+		<item>Centre d’infos : messages, devoirs (à cocher !), examens et absences</item>
+		<item>Notes avec la calculatrice « De quoi ai-je besoin ? » : indique la note qu’il te faut pour ton objectif</item>
+	</string-array>
+	<string name="core_ui_onboarding_more_text">Tu trouveras encore plus dans « Plus » et dans le Centre d’infos.</string>
+	<string name="core_ui_onboarding_more_title">Bien plus encore</string>
+	<string name="core_ui_onboarding_news_enable">🔔 Me prévenir des nouveaux messages, devoirs et examens</string>
+	<string name="core_ui_onboarding_news_enabled">✓ Activé</string>
+	<string name="core_ui_onboarding_next">Suivant</string>
+	<string name="core_ui_onboarding_notes_text">Touche un cours → « Mon mémo ». Écris par ex. « Apporter les affaires de sport » et reçois un rappel la veille au soir, le matin ou peu avant le cours. Une petite marque jaune signale les cours avec un mémo.</string>
+	<string name="core_ui_onboarding_notes_title">Tes propres mémos</string>
+	<string-array name="core_ui_onboarding_notify_points">
+		<item>Changements d’emploi du temps en temps réel (annulation, remplacement, changement de salle)</item>
+		<item>Nouveaux messages, devoirs et examens</item>
+		<item>Rappels pour les devoirs, les examens et tes mémos</item>
+		<item>Réveil avant le premier cours : il s’adapte tout seul si le premier cours est annulé</item>
+	</string-array>
+	<string name="core_ui_onboarding_notify_text">L’app peut te prévenir – c’est toi qui décides de quoi. Tout se modifie dans Réglages → Notifications.</string>
+	<string name="core_ui_onboarding_notify_title">Toujours à jour</string>
+	<string name="core_ui_onboarding_now_text">En haut, tu vois quel cours a lieu en ce moment et lequel suit – avec un petit « encore 12 min » ou « dans 5 min », pour toujours savoir combien de temps il reste.</string>
+	<string name="core_ui_onboarding_now_title">Maintenant et ensuite</string>
+	<string-array name="core_ui_onboarding_settings_points">
+		<item>Couleurs, packs de couleurs et effet verre</item>
+		<item>Choisis ta propre icône d’app</item>
+		<item>Masque les matières que tu ne suis pas</item>
+		<item>Widgets d’écran d’accueil et montre Wear OS</item>
+		<item>La recherche en haut trouve chaque réglage</item>
+		<item>Tu peux rouvrir cette visite à tout moment : Réglages → À propos</item>
+	</string-array>
+	<string name="core_ui_onboarding_settings_text">Dans les réglages, tu peux adapter presque tout.</string>
+	<string name="core_ui_onboarding_settings_title">Personnalise ton app</string>
+	<string name="core_ui_onboarding_skip">Passer</string>
+	<string name="core_ui_onboarding_start">C’est parti !</string>
+	<string-array name="core_ui_onboarding_timetable_points">
+		<item>Balaye vers la gauche ou la droite pour les autres semaines</item>
+		<item>Touche un cours pour tous les détails : enseignant, salle, devoirs, contenu du cours</item>
+		<item>Les cours annulés, remplacements et changements de salle sont marqués en couleur</item>
+		<item>Tire vers le bas pour actualiser</item>
+		<item>La petite maison indique les cours avec des devoirs à rendre</item>
+	</string-array>
+	<string name="core_ui_onboarding_timetable_text">Toute ta semaine en un coup d’œil.</string>
+	<string name="core_ui_onboarding_timetable_title">Ton emploi du temps</string>
+	<string name="core_ui_onboarding_welcome_text">Ton emploi du temps – plus beau et plus malin. Voici une courte visite de l’essentiel. Ça ne prend qu’une minute.</string>
+	<string name="core_ui_onboarding_welcome_title">Bienvenue dans MEGA Untis</string>
+	<string name="core_ui_picker_available">Disponibles (%1$d)</string>
+	<string name="core_ui_picker_classes">Classes</string>
+	<string name="core_ui_picker_close">Fermer</string>
+	<string name="core_ui_picker_done">Terminé</string>
+	<string name="core_ui_picker_empty">Rien ici</string>
+	<string name="core_ui_picker_locked">Pas d’accès (%1$d)</string>
+	<string name="core_ui_picker_locked_desc">Ton établissement n’a pas partagé ces emplois du temps avec ton compte.</string>
+	<string name="core_ui_picker_locked_item">Pas d’accès</string>
+	<string name="core_ui_picker_no_results">Aucun résultat</string>
+	<string name="core_ui_picker_personal">Mon emploi du temps</string>
+	<string name="core_ui_picker_rooms">Salles</string>
+	<string name="core_ui_picker_search">Rechercher…</string>
+	<string name="core_ui_picker_search_classes">Rechercher des classes…</string>
+	<string name="core_ui_picker_search_clear">Effacer la recherche</string>
+	<string name="core_ui_picker_search_rooms">Rechercher des salles…</string>
+	<string name="core_ui_picker_search_teachers">Rechercher des enseignants…</string>
+	<string name="core_ui_picker_select_type">Choisis des classes, enseignants ou salles ci-dessus</string>
+	<string name="core_ui_picker_selected">Sélectionné</string>
+	<string name="core_ui_picker_teachers">Enseignants</string>
+	<string name="core_ui_profiles_show">Afficher la liste des utilisateurs</string>
+	<string name="core_ui_report_cancel">Annuler</string>
+	<string name="core_ui_report_crash_text">Désolé ! L’app a planté la dernière fois. Veux-tu envoyer un court rapport pour que le problème puisse être corrigé ?</string>
+	<string name="core_ui_report_crash_title">MEGA Untis a planté</string>
+	<string name="core_ui_report_description">Que s’est-il passé ?</string>
+	<string name="core_ui_report_description_hint">p. ex. « J’ai touché la 3e heure du lundi et l’app s’est fermée »</string>
+	<string name="core_ui_report_include_technical">Joindre des infos techniques (appareil, version de l’app, journal d’erreurs)</string>
+	<string name="core_ui_report_not_now">Pas maintenant</string>
+	<string name="core_ui_report_privacy">Les mots de passe, jetons et autres données de connexion sont retirés automatiquement. Ton emploi du temps n’est pas envoyé.</string>
+	<string name="core_ui_report_send">Envoyer…</string>
+	<string name="core_ui_report_send_email">E-mail</string>
+	<string name="core_ui_report_text">Décris ce qui n’a pas marché. Le rapport est envoyé par WhatsApp, e-mail ou une autre app de ton choix – tu vois le texte complet avant l’envoi.</string>
+	<string name="core_ui_report_title">Signaler un problème</string>
+	<string name="core_ui_update_after_hint">Après la mise à jour, l’app affiche à nouveau toutes les nouveautés.</string>
+	<string name="core_ui_update_available">Version %1$s disponible</string>
+	<string name="core_ui_update_changes">Nouveautés</string>
+	<string name="core_ui_update_check_failed">Impossible de vérifier les mises à jour. Vérifie ta connexion internet.</string>
+	<string name="core_ui_update_checking">Recherche de mises à jour…</string>
+	<string name="core_ui_update_download_failed">Le téléchargement a échoué. Tu peux réessayer ou ouvrir la page de téléchargement.</string>
+	<string name="core_ui_update_downloading">Téléchargement de la mise à jour…</string>
+	<string name="core_ui_update_failed_title">Échec de la mise à jour</string>
+	<string name="core_ui_update_install">Installer</string>
+	<string name="core_ui_update_installed">Installée : %1$s</string>
+	<string name="core_ui_update_later">Plus tard</string>
+	<string name="core_ui_update_more_versions">Changements de toutes les versions depuis la tienne :</string>
+	<string name="core_ui_update_now">Mettre à jour</string>
+	<string name="core_ui_update_open_page">Ouvrir la page de téléchargement</string>
+	<string name="core_ui_update_permission">Autorise MEGA Untis à installer des apps dans les réglages qui viennent de s’ouvrir, puis reviens et touche « Installer ».</string>
+	<string name="core_ui_update_ready">Prêt à installer</string>
+	<string name="core_ui_update_ready_desc">Le programme d’installation Android s’ouvre. Tes données sont conservées.</string>
+	<string name="core_ui_update_retry">Réessayer</string>
+	<string name="core_ui_update_skip">Ignorer cette version</string>
+	<string name="core_ui_update_test_hint">🧪 Version de test – nouvelles fonctions encore en test. Elle peut contenir des bugs.</string>
+	<string name="core_ui_update_up_to_date">Aucune mise à jour disponible</string>
+	<string name="core_ui_update_up_to_date_desc">Tu utilises la dernière version (%1$s).</string>
+	<string name="core_ui_whats_new_history">Historique des versions</string>
+	<string name="core_ui_whats_new_ok">Compris</string>
+	<string name="core_ui_whats_new_since">Tout ce qui a changé dans les %1$d versions depuis ta dernière mise à jour :</string>
+	<string name="core_ui_whats_new_title">Quoi de neuf ?</string>
+	<string name="core_ui_whats_new_version">Version %1$s</string>
+	<string name="logindatainput_2fa">Authentification à deux facteurs</string>
+</resources>

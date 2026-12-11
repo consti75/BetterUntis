@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_settings_mega_app_language_system">Automatikus (telefon nyelve)</string>
+	<string name="feature_settings_mega_attachments_autosave">Mellékletek automatikus mentése</string>
+	<string name="feature_settings_mega_attachments_autosave_desc">Minden megnyitott üzenetmellékletet a Letöltések/MEGA Untis mappába másol</string>
+	<string name="feature_settings_mega_background_absence">Hiányzások</string>
+	<string name="feature_settings_mega_background_absence_desc">Megjelöli az órarendedben, mikor hiányoztál (pl. betegség miatt) (átlátszó = kikapcsolva)</string>
+	<string name="feature_settings_mega_background_cancelled">Elmarad</string>
+	<string name="feature_settings_mega_background_exam">Dolgozat / számonkérés</string>
+	<string name="feature_settings_mega_background_holiday">Szünetek és szabadnapok</string>
+	<string name="feature_settings_mega_background_holiday_desc">A szünetek háttere az órarendben (átlátszó = mint eddig)</string>
+	<string name="feature_settings_mega_background_irregular">Helyettesítés / teremcsere</string>
+	<string name="feature_settings_mega_background_irregular_desc">A plusz órák és más változások is</string>
+	<string name="feature_settings_mega_background_projected">Előnézeti órák színe</string>
+	<string name="feature_settings_mega_background_projected_custom">Egyéni szín</string>
+	<string name="feature_settings_mega_background_projected_default">Világosított óraszín</string>
+	<string name="feature_settings_mega_background_projected_desc">Alapértelmezett: a szokásos óraszín, világosítva</string>
+	<string name="feature_settings_mega_background_teacher_absent">Tanár hiányzik</string>
+	<string name="feature_settings_mega_background_teacher_absent_desc">Még nincs helyettesítés</string>
+	<string name="feature_settings_mega_backup">Biztonsági mentés</string>
+	<string name="feature_settings_mega_backup_android_info">A Google-mentésben is</string>
+	<string name="feature_settings_mega_backup_android_info_desc">Ha az Android biztonsági mentés be van kapcsolva, a jegyek, a saját dolgozataid, a pipák és a beállítások a Google-fiókodba is mentésre kerülnek. A tantárgyképek csak akkor másolódnak, ha közvetlenül új telefonra viszed át az adatokat.</string>
+	<string name="feature_settings_mega_backup_auto">Heti mentés</string>
+	<string name="feature_settings_mega_backup_auto_desc">Hetente egyszer biztonsági mentést készít egy általad választott mappába. Csak az utolsó 5 automatikus mentés marad meg.</string>
+	<string name="feature_settings_mega_backup_category_android">Android biztonsági mentés</string>
+	<string name="feature_settings_mega_backup_category_auto">Automatikus biztonsági mentés</string>
+	<string name="feature_settings_mega_backup_category_manual">Mentési fájl</string>
+	<string name="feature_settings_mega_backup_error_no_profiles">A mentés egyik profilja sem létezik ezen a telefonon. Előbb jelentkezz be, majd importáld újra.</string>
+	<string name="feature_settings_mega_backup_error_not_backup">Ez a fájl nem MEGA Untis biztonsági mentés.</string>
+	<string name="feature_settings_mega_backup_error_too_new">Ez a mentés az alkalmazás egy újabb verziójával készült. Előbb frissítsd a MEGA Untist.</string>
+	<string name="feature_settings_mega_backup_error_unreadable">Nem sikerült beolvasni a fájlt.</string>
+	<string name="feature_settings_mega_backup_export">Mentés exportálása</string>
+	<string name="feature_settings_mega_backup_export_desc">A jegyeket, a saját dolgozataidat, a kipipált házi feladatokat, a tantárgyképeket és a beállításaidat fájlba menti. Jelszavakat és hozzáférési kulcsokat nem tartalmaz.</string>
+	<string name="feature_settings_mega_backup_exported">Mentés elkészült (%1$d profil)</string>
+	<string name="feature_settings_mega_backup_failed">A mentés sikertelen</string>
+	<string name="feature_settings_mega_backup_file_name">MEGA-Untis-Backup-%1$s.zip</string>
+	<string name="feature_settings_mega_backup_folder">Mentési mappa</string>
+	<string name="feature_settings_mega_backup_folder_none">Nincs kiválasztott mappa</string>
+	<string name="feature_settings_mega_backup_import">Mentés importálása</string>
+	<string name="feature_settings_mega_backup_import_desc">Visszaállít egy mentési fájlt, pl. új telefonon. Előbb jelentkezz be a profiljaidba.</string>
+	<string name="feature_settings_mega_backup_imported">Mentés visszaállítva (%1$d profil)</string>
+	<string name="feature_settings_mega_backup_last">Utolsó automatikus mentés: %1$s</string>
+	<string name="feature_settings_mega_backup_last_never">Még nincs automatikus mentés</string>
+	<string name="feature_settings_mega_backup_merge">Egyesítés</string>
+	<string name="feature_settings_mega_backup_now">Mentés a mappába most</string>
+	<string name="feature_settings_mega_backup_preview_contents">%1$d jegy · %2$d saját dolgozat · %3$d kipipált házi · %4$d tantárgykép · %5$d tantárgyszín</string>
+	<string name="feature_settings_mega_backup_preview_created">Készült: %1$s, %2$s verzióval</string>
+	<string name="feature_settings_mega_backup_preview_hint">Egyesítés: a jelenlegi adataid megmaradnak, a mentés új adatai hozzáadódnak.\nCsere: ezeknek a profiloknak az adatait a mentés váltja fel.</string>
+	<string name="feature_settings_mega_backup_preview_no_target">Nincs egyező profil ezen a telefonon – kimarad. Előbb jelentkezz be ebbe az iskolába.</string>
+	<string name="feature_settings_mega_backup_preview_target">→ a(z) „%1$s” profilba</string>
+	<string name="feature_settings_mega_backup_preview_title">Visszaállítod a mentést?</string>
+	<string name="feature_settings_mega_backup_replace">Csere</string>
+	<string name="feature_settings_mega_backup_summary">Jegyek, pipák és beállítások exportálása és importálása</string>
+	<string name="feature_settings_mega_backup_working">Kis türelmet …</string>
+	<string name="feature_settings_mega_bar_labels">Feliratok a sávon</string>
+	<string name="feature_settings_mega_bar_labels_desc">Nevek megjelenítése az ikonok alatt. Ki: csak nagyobb ikonok</string>
+	<string name="feature_settings_mega_cancel">Mégse</string>
+	<string name="feature_settings_mega_category_background">Háttér és idővonal</string>
+	<string name="feature_settings_mega_category_display">Megjelenítés</string>
+	<string name="feature_settings_mega_category_glass">Üveghatás</string>
+	<string name="feature_settings_mega_category_highlight">Aktuális óra</string>
+	<string name="feature_settings_mega_category_holidays">Ünnepek és szünetek</string>
+	<string name="feature_settings_mega_category_messages">Üzenetek</string>
+	<string name="feature_settings_mega_category_more_design">További dizájn</string>
+	<string name="feature_settings_mega_category_my_timetable">Saját órarend</string>
+	<string name="feature_settings_mega_category_projected">Előnézeti órák (a hét még nincs közzétéve)</string>
+	<string name="feature_settings_mega_category_regular">Rendes órák</string>
+	<string name="feature_settings_mega_category_size">Méret</string>
+	<string name="feature_settings_mega_category_status">Változások színei</string>
+	<string name="feature_settings_mega_changes_autostart">Automatikus indítás engedélyezése (Xiaomi / HyperOS)</string>
+	<string name="feature_settings_mega_changes_autostart_desc">Xiaomi telefonokon szükséges, hogy a valós idejű mód újraindítás után is fusson</string>
+	<string name="feature_settings_mega_changes_autostart_toast">Kapcsold be a „MEGA Untis”-t a listában (ha a lista nem nyílik meg: Alkalmazásinfó → Automatikus indítás)</string>
+	<string name="feature_settings_mega_changes_battery">Akkumulátor-optimalizálás kikapcsolása</string>
+	<string name="feature_settings_mega_changes_battery_desc">Fontos: különben a rendszer leállíthatja a valós idejű módot. Koppints rá, és válaszd az „Engedélyezés” / „Nincs korlátozás” lehetőséget.</string>
+	<string name="feature_settings_mega_changes_battery_ok">Kész – az alkalmazás futhat a háttérben ✓</string>
+	<string name="feature_settings_mega_changes_category">Órarend-változások</string>
+	<string name="feature_settings_mega_changes_check_now">Ellenőrzés most</string>
+	<string name="feature_settings_mega_changes_check_now_desc">Órarend azonnali betöltése és összehasonlítása</string>
+	<string name="feature_settings_mega_changes_checking">Ellenőrzés …</string>
+	<string name="feature_settings_mega_changes_enable">Valós idejű mód</string>
+	<string name="feature_settings_mega_changes_enable_desc">Értesít az elmaradó órákról, helyettesítésekről, teremcserékről és dolgozatokról (ma + 7 nap). 6 és 8 óra között percenként, 8 és 22 között 2 percenként, éjjel 15 percenként ellenőriz.</string>
+	<string name="feature_settings_mega_changes_saver">Valós idejű mód akkukímélő</string>
+	<string name="feature_settings_mega_changes_saver_desc">Mint a valós idejű mód, de ritkábban: 6 és 8 között percenként, 8 és 22 között 15 percenként, éjjel óránként. A két mód közül egyszerre csak az egyik lehet bekapcsolva.</string>
+	<string name="feature_settings_mega_changes_status">Állandó értesítés megjelenítése</string>
+	<string name="feature_settings_mega_changes_status_desc">Ki: a valós idejű mód némán ellenőriz a háttérben, a „valós idejű mód aktív” értesítés nélkül. Csak akkor kapcsold be, ha a telefonod különben leállítja az alkalmazást, és nem érkeznek a változások.</string>
+	<string name="feature_settings_mega_changes_test">Tesztértesítés küldése</string>
+	<string name="feature_settings_mega_changes_test_desc">Megmutatja, hogyan néz ki egy változásértesítés</string>
+	<string name="feature_settings_mega_changes_wifi_only">Csak Wi-Fi-n</string>
+	<string name="feature_settings_mega_changes_wifi_only_desc">Mobiladat-kapcsolaton és energiatakarékos módban csak 30 percenként (éjjel óránként) ellenőriz pár perc helyett</string>
+	<string name="feature_settings_mega_colors_reset_desc">Minden óra- és tantárgyszín visszaállítása</string>
+	<string name="feature_settings_mega_colors_reset_dialog">Minden óra- és tantárgyszín visszaáll az alapértelmezettre.</string>
+	<string name="feature_settings_mega_dialog_cancel">Mégse</string>
+	<string name="feature_settings_mega_exam_add">Dolgozat-emlékeztető hozzáadása</string>
+	<string name="feature_settings_mega_exam_category">Dolgozat-emlékeztetők</string>
+	<string name="feature_settings_mega_exam_enable">Emlékeztess a dolgozatokra</string>
+	<string name="feature_settings_mega_exam_enable_desc">Értesítés témazárók előtt – a magad által hozzáadott dolgozatoknál is. Független a házifeladat-emlékeztetőktől.</string>
+	<string name="feature_settings_mega_exam_option_same_day">A dolgozat napján</string>
+	<string name="feature_settings_mega_exam_same_day">A dolgozat napján %1$s-kor</string>
+	<string name="feature_settings_mega_exam_test">Dolgozat-tesztértesítés küldése</string>
+	<string name="feature_settings_mega_exam_test_desc">Megmutatja, hogyan néz ki egy dolgozat-emlékeztető</string>
+	<string name="feature_settings_mega_fit_screen">Képernyőhöz igazítás</string>
+	<string name="feature_settings_mega_fit_screen_desc">Az órarend minden telefonon automatikusan kitölti a teljes magasságot. Egyéni tartomány nélkül az elején és végén lévő üres órák rejtve maradnak.</string>
+	<string name="feature_settings_mega_glass_blur">Üvegelmosás</string>
+	<string name="feature_settings_mega_glass_blur_desc">Az alsó sáv elmossa a mögötte lévő tartalmat. Kapcsold ki, ha az alkalmazás lassúnak tűnik</string>
+	<string name="feature_settings_mega_glass_blur_radius">Elmosás erőssége</string>
+	<string name="feature_settings_mega_glass_blur_radius_desc">Mennyire legyen elmosva a lebegő sáv mögötti tartalom (dp-ben, 0 = éles)</string>
+	<string name="feature_settings_mega_glass_color1">Saját szín 1</string>
+	<string name="feature_settings_mega_glass_color2">Saját szín 2</string>
+	<string name="feature_settings_mega_glass_color3">Saját szín 3</string>
+	<string name="feature_settings_mega_glass_color_strength">Színerősség</string>
+	<string name="feature_settings_mega_glass_color_strength_desc">Milyen erősen világítanak a színek az üveg mögött (%-ban)</string>
+	<string name="feature_settings_mega_glass_colors">Színek az üveg mögött</string>
+	<string-array name="feature_settings_mega_glass_colors_entries">
+		<item>Az alkalmazás témája szerint</item>
+		<item>Az órarend szerint</item>
+		<item>Színes</item>
+		<item>Saját színek</item>
+		<item>Semleges (színek nélkül)</item>
+	</string-array>
+	<string name="feature_settings_mega_glass_everywhere">Üveghatás mindenhol (kísérleti)</string>
+	<string name="feature_settings_mega_glass_everywhere_desc">Üveghatás az egész alkalmazásban: matt üveg kártyák fényes széllel, élénk színfényeken a témád árnyalatában</string>
+	<string name="feature_settings_mega_glass_group_colors">Színek az üveg mögött</string>
+	<string name="feature_settings_mega_glass_group_general">Általános</string>
+	<string name="feature_settings_mega_glass_group_glass">Üveg és fény</string>
+	<string name="feature_settings_mega_glass_opacity">Átlátszatlanság</string>
+	<string name="feature_settings_mega_glass_opacity_desc">Mennyire takarja az üveg a mögötte lévőt (0 = átlátszó, 100 = átlátszatlan)</string>
+	<string name="feature_settings_mega_glass_preview_text">A beállításaiddal – élőben</string>
+	<string name="feature_settings_mega_glass_preview_title">Üveg előnézete</string>
+	<string name="feature_settings_mega_glass_reset">Üvegbeállítások visszaállítása</string>
+	<string name="feature_settings_mega_glass_reset_desc">Az üveghatás színeit és csúszkáit visszaállítja alapértelmezettre</string>
+	<string name="feature_settings_mega_glass_reset_done">Üvegbeállítások visszaállítva</string>
+	<string name="feature_settings_mega_glass_rim">Fényes szél</string>
+	<string name="feature_settings_mega_glass_rim_desc">Az üveg világító szélének fényereje (0 = nincs szél)</string>
+	<string name="feature_settings_mega_glass_tint">Üveg színezése</string>
+	<string name="feature_settings_mega_glass_tint_desc">Az üveget a témád színével színezi fehér vagy füstszürke helyett</string>
+	<string name="feature_settings_mega_hidden_subjects">Tantárgyak elrejtése</string>
+	<plurals name="feature_settings_mega_hidden_subjects_count">
+		<item quantity="one">%1$d elrejtve: %2$s</item>
+		<item quantity="other">%1$d elrejtve: %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_hidden_subjects_desc">A kiválasztott tantárgyak (pl. nem választott fakultációk) nem jelennek meg az órarendben, a widgetben, a Most/Következőben és az órán, és nem kapsz róluk értesítést, automatikus némítás sincs.</string>
+	<string name="feature_settings_mega_hidden_subjects_empty">Nem található tantárgy az órarendedben.</string>
+	<string name="feature_settings_mega_hidden_subjects_none">Minden tantárgy látható</string>
+	<string name="feature_settings_mega_hide_cancelled_desc">Az elmaradó órák egyáltalán ne jelenjenek meg</string>
+	<string name="feature_settings_mega_highlight_current">Most és következő jelölése</string>
+	<string name="feature_settings_mega_highlight_current_desc">Kiemeli a folyamatban lévő és a következő órát</string>
+	<string name="feature_settings_mega_highlight_demo">Jelölés tesztelése</string>
+	<string name="feature_settings_mega_highlight_demo_desc">2 percig úgy mutatja a jelölést, mintha a mai 2. óra zajlana (hétvégén: a következő tanítási napé)</string>
+	<string name="feature_settings_mega_highlight_demo_started">A tesztmód 2 percig tart – nyisd meg most az órarendet</string>
+	<string name="feature_settings_mega_highlight_style">Megjelenítés módja</string>
+	<string-array name="feature_settings_mega_highlight_style_entries">
+		<item>Dobozok fent + keret az órarendben (új dizájn)</item>
+		<item>Csak dobozok fent (új dizájn)</item>
+		<item>Az órarendben „MOST” címkével</item>
+	</string-array>
+	<string name="feature_settings_mega_holiday_countdown">Visszaszámlálás a szünetig</string>
+	<string name="feature_settings_mega_holiday_countdown_desc">A naptári hét mellett mutatja, mennyi van még hátra a következő szünetig</string>
+	<string name="feature_settings_mega_holiday_illustrations">Szünetek képekkel</string>
+	<string name="feature_settings_mega_holiday_illustrations_off">Csak a szünet neve látszik</string>
+	<string name="feature_settings_mega_holiday_illustrations_on">A szünethez illő képek: ajándékok és cukorpálcák karácsonykor, nap és fagyi nyáron, tojások húsvétkor …</string>
+	<string name="feature_settings_mega_homework_add">Emlékeztető hozzáadása</string>
+	<string name="feature_settings_mega_homework_add_confirm">Hozzáadás</string>
+	<string name="feature_settings_mega_homework_cancel">Mégse</string>
+	<string name="feature_settings_mega_homework_category">Házifeladat-emlékeztetők</string>
+	<plurals name="feature_settings_mega_homework_days_before">
+		<item quantity="one">%1$d nappal előtte, %2$s-kor</item>
+		<item quantity="other">%1$d nappal előtte, %2$s-kor</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_enable">Emlékeztess a házi feladatra</string>
+	<string name="feature_settings_mega_homework_enable_desc">Értesítés a határidő előtt. Akkor is működik, ha az alkalmazás be van zárva.</string>
+	<string name="feature_settings_mega_homework_icon_color">A házifeladat-házikó színe</string>
+	<string name="feature_settings_mega_homework_icon_color_desc">Kis ház a házi feladatos órákon</string>
+	<string name="feature_settings_mega_homework_none">Nincs beállítva emlékeztetési idő</string>
+	<plurals name="feature_settings_mega_homework_option_days">
+		<item quantity="one">%1$d nappal előtte</item>
+		<item quantity="other">%1$d nappal előtte</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_option_same_day">A határidő napján</string>
+	<string name="feature_settings_mega_homework_remove">Emlékeztető eltávolítása</string>
+	<string name="feature_settings_mega_homework_same_day">A határidő napján %1$s-kor</string>
+	<string name="feature_settings_mega_homework_test">Tesztértesítés küldése</string>
+	<string name="feature_settings_mega_homework_test_desc">Megmutatja, hogyan néz ki egy házifeladat-emlékeztető</string>
+	<string name="feature_settings_mega_homework_time">Időpont</string>
+	<string name="feature_settings_mega_homework_when">Mikor?</string>
+	<string name="feature_settings_mega_lateness_ask_all">Kérdezzen minden órán</string>
+	<string name="feature_settings_mega_lateness_ask_all_desc">Minden óra elején egy néma értesítés megkérdezi: „Itt van már a tanár?”. Egy koppintás a „Megérkezett” gombra elmenti a perceket.</string>
+	<string name="feature_settings_mega_lateness_category">Tanári késés</string>
+	<string name="feature_settings_mega_lateness_how">Hogyan működik</string>
+	<string name="feature_settings_mega_lateness_how_desc">Az elmaradó órák, az elrejtett tantárgyak és a dupla órák második fele kimarad. A MEGA Untis órás alkalmazással a kérdés az órádon is megjelenik (rövid rezgés) – ott is csak koppints a „Megérkezett” gombra. Tanáronkénti átlagok: Továbbiak → Tanári késés. Minden a telefonodon marad.</string>
+	<string name="feature_settings_mega_lateness_teacher_unknown">A tanár nincs az aktuális órarendben</string>
+	<string name="feature_settings_mega_lateness_teachers">Tanárok kiválasztása</string>
+	<string name="feature_settings_mega_lateness_teachers_all">Minden óránál kérdez (lásd fent)</string>
+	<plurals name="feature_settings_mega_lateness_teachers_count">
+		<item quantity="one">%d tanár kiválasztva</item>
+		<item quantity="other">%d tanár kiválasztva</item>
+	</plurals>
+	<string name="feature_settings_mega_lateness_teachers_desc">Csak ezeknek a tanároknak az órái elején kérdez.</string>
+	<string name="feature_settings_mega_lateness_teachers_empty">Nem található tanár az órarendedben. Nyisd meg egyszer az órarendet online, majd próbáld újra.</string>
+	<string name="feature_settings_mega_lateness_teachers_none">Nincs kiválasztott tanár – nincs értesítés</string>
+	<string name="feature_settings_mega_long_subject_names">Teljes tantárgynevek</string>
+	<string name="feature_settings_mega_long_subject_names_desc">„Matematika” megjelenítése „M” helyett az órarendben</string>
+	<string name="feature_settings_mega_marker">Az aktuális idő vonala</string>
+	<string name="feature_settings_mega_new_category">Hírek az iskolából</string>
+	<string name="feature_settings_mega_new_check">Ellenőrzés most</string>
+	<string name="feature_settings_mega_new_check_desc">Új üzenetek, házi feladatok és dolgozatok azonnali keresése</string>
+	<string name="feature_settings_mega_new_exams">Új dolgozatok</string>
+	<string name="feature_settings_mega_new_exams_desc">Értesítés, amint új dolgozatot visznek fel</string>
+	<string name="feature_settings_mega_new_homework">Új házi feladat</string>
+	<string name="feature_settings_mega_new_homework_desc">Értesítés, amint egy tanár új házi feladatot ad fel</string>
+	<string name="feature_settings_mega_new_interval">Milyen gyakran ellenőrizzen</string>
+	<string name="feature_settings_mega_new_interval_desc">csak internettel, az Android kissé késleltetheti az akkumulátor kímélése érdekében</string>
+	<string-array name="feature_settings_mega_new_interval_labels">
+		<item>30 percenként</item>
+		<item>Óránként</item>
+		<item>2 óránként</item>
+		<item>4 óránként</item>
+	</string-array>
+	<string name="feature_settings_mega_new_messages">Új üzenetek</string>
+	<string name="feature_settings_mega_new_messages_desc">Értesítés, ha új üzenet vagy a nap üzenete érkezik</string>
+	<string name="feature_settings_mega_new_test">Tesztértesítés küldése</string>
+	<string name="feature_settings_mega_new_test_desc">Megmutatja, hogyan néz ki egy értesítés</string>
+	<string name="feature_settings_mega_notif_notes_category">Órai jegyzetek</string>
+	<string name="feature_settings_mega_notif_notes_info">Emlékeztetők a jegyzeteidhez</string>
+	<string name="feature_settings_mega_notif_notes_info_desc">Közvetlenül a jegyzetnél állítható: koppints egy órára → „Saját jegyzet” → válaszd ki, mikor kérsz emlékeztetőt</string>
+	<string name="feature_settings_mega_notif_other_category">Egyéb</string>
+	<string name="feature_settings_mega_notif_overview_active_title">Bekapcsolva</string>
+	<string name="feature_settings_mega_notif_overview_allowed">Engedélyezve ✓ – itt egyes típusokat némíthatsz (pl. csak az üzeneteket)</string>
+	<string name="feature_settings_mega_notif_overview_category">Áttekintés</string>
+	<string name="feature_settings_mega_notif_overview_denied">Nincs engedélyezve – koppints az alkalmazás értesítéseinek engedélyezéséhez</string>
+	<string name="feature_settings_mega_notif_overview_none">Még semmi – válaszd ki lent, miről kérsz értesítést</string>
+	<string name="feature_settings_mega_notif_overview_system">Értesítések az Android beállításaiban</string>
+	<string name="feature_settings_mega_notif_short_breaks">Szünetinfó</string>
+	<string name="feature_settings_mega_notif_short_changes">Órarend-változások</string>
+	<string name="feature_settings_mega_notif_short_exams">Dolgozat-emlékeztetők</string>
+	<string name="feature_settings_mega_notif_short_homework">Házifeladat-emlékeztetők</string>
+	<string name="feature_settings_mega_notif_short_messages">Új üzenetek</string>
+	<string name="feature_settings_mega_notif_short_new_exams">Új dolgozatok</string>
+	<string name="feature_settings_mega_notif_short_new_homework">Új házi feladat</string>
+	<string name="feature_settings_mega_notif_short_wake_up">Ébresztő</string>
+	<string name="feature_settings_mega_page_background">Háttér és szünetek</string>
+	<string name="feature_settings_mega_page_background_desc">Háttérszínek, idővonal és szünetképek</string>
+	<string name="feature_settings_mega_page_colors">Óraszínek</string>
+	<string name="feature_settings_mega_page_colors_desc">Rendes órák, előnézeti órák, változások, dolgozatok és elmaradások</string>
+	<string name="feature_settings_mega_page_glass_off">Üveghatás mindenhol, színek, átlátszatlanság és elmosás</string>
+	<string name="feature_settings_mega_page_glass_on">Be – %1$s</string>
+	<string name="feature_settings_mega_page_layout">Méret és betűtípus</string>
+	<string name="feature_settings_mega_page_layout_desc">Az órák térköze, sarkai és szövege</string>
+	<string name="feature_settings_mega_preset_autumn">Ősz</string>
+	<string name="feature_settings_mega_preset_berry">Bogyó</string>
+	<string name="feature_settings_mega_preset_berry_subjects">Bogyós mix</string>
+	<string name="feature_settings_mega_preset_candy">Cukorka</string>
+	<string name="feature_settings_mega_preset_cherry">Cseresznye</string>
+	<string name="feature_settings_mega_preset_coffee">Kávé</string>
+	<string name="feature_settings_mega_preset_forest">Erdő</string>
+	<string name="feature_settings_mega_preset_forest_subjects">Erdei tisztás</string>
+	<string name="feature_settings_mega_preset_glass_dark">Sötét üveg</string>
+	<string name="feature_settings_mega_preset_glass_light">Világos üveg</string>
+	<string name="feature_settings_mega_preset_ice">Jég</string>
+	<string name="feature_settings_mega_preset_lagoon">Lagúna</string>
+	<string name="feature_settings_mega_preset_lavender">Levendula</string>
+	<string name="feature_settings_mega_preset_mega">MEGA alapértelmezett</string>
+	<string name="feature_settings_mega_preset_midnight">Éjfél</string>
+	<string name="feature_settings_mega_preset_mint">Menta</string>
+	<string name="feature_settings_mega_preset_mono">Egyszerű</string>
+	<string name="feature_settings_mega_preset_neon">Neon</string>
+	<string name="feature_settings_mega_preset_neon_glass">Átlátszó neon</string>
+	<string name="feature_settings_mega_preset_night">Éjszaka</string>
+	<string name="feature_settings_mega_preset_night_subjects">Éjszakai égbolt</string>
+	<string name="feature_settings_mega_preset_ocean">Óceán</string>
+	<string name="feature_settings_mega_preset_pastel">Pasztell</string>
+	<string name="feature_settings_mega_preset_pastel_glass">Átlátszó pasztell</string>
+	<string name="feature_settings_mega_preset_rainbow">Szivárvány</string>
+	<string name="feature_settings_mega_preset_retro">Retró</string>
+	<string name="feature_settings_mega_preset_rose">Rózsa</string>
+	<string name="feature_settings_mega_preset_sea">Tenger</string>
+	<string name="feature_settings_mega_preset_sky">Égbolt</string>
+	<string name="feature_settings_mega_preset_sunset">Naplemente</string>
+	<string name="feature_settings_mega_preset_sunset_subjects">Naplemente ragyogás</string>
+	<string name="feature_settings_mega_preset_vibrant">Élénk</string>
+	<string name="feature_settings_mega_presets">Színcsomagok</string>
+	<string name="feature_settings_mega_presets_desc_subject">Minden tantárgy automatikusan saját színt kap (pl. matek kék, német sárga). A változások, például az elmaradások, megtartják saját színüket. A házifeladat-házikó illő színt kap.</string>
+	<string name="feature_settings_mega_presets_desc_transparent">Áttetsző színek – a háttér, a tantárgyképek és a sötét/OLED mód átlátszik</string>
+	<string name="feature_settings_mega_presets_desc_uniform">Minden rendes óra ugyanolyan színű, így kitűnnek a változások, például elmaradások, helyettesítések vagy dolgozatok. A házifeladat-házikó illő színt kap.</string>
+	<string name="feature_settings_mega_presets_tab_subject">Tantárgyanként</string>
+	<string name="feature_settings_mega_presets_tab_transparent">Átlátszó</string>
+	<string name="feature_settings_mega_presets_tab_uniform">Egy szín</string>
+	<string name="feature_settings_mega_preview">Előnézet</string>
+	<string name="feature_settings_mega_regular_custom">Egyéni szín</string>
+	<string name="feature_settings_mega_regular_mode">Rendes órák színe</string>
+	<string-array name="feature_settings_mega_regular_mode_entries">
+		<item>Automatikus tantárgyanként</item>
+		<item>Az alkalmazás témaszíne (Material You)</item>
+		<item>Egy egyéni szín</item>
+	</string-array>
+	<string name="feature_settings_mega_report_now">Probléma jelentése</string>
+	<string name="feature_settings_mega_report_now_desc">Írd le röviden, mi nem működik, és küldd el a fejlesztőnek</string>
+	<string name="feature_settings_mega_reports_enable_desc">Összeomlás után az alkalmazás a következő indításkor megkérdezi, szeretnél-e jelentést küldeni</string>
+	<string name="feature_settings_mega_search">Keresés a beállításokban</string>
+	<string name="feature_settings_mega_search_clear">Keresés törlése</string>
+	<string name="feature_settings_mega_search_empty">Nincs ilyen beállítás</string>
+	<string name="feature_settings_mega_select_all">Összes kijelölése</string>
+	<string name="feature_settings_mega_select_none">Kijelölés törlése</string>
+	<string name="feature_settings_mega_standard">Alapértelmezett</string>
+	<string name="feature_settings_mega_status_cancelled">Elmarad</string>
+	<string name="feature_settings_mega_status_exam">Dolgozat</string>
+	<string name="feature_settings_mega_status_irregular">Változás</string>
+	<string name="feature_settings_mega_status_projected">Előnézet</string>
+	<string name="feature_settings_mega_status_regular">Normál</string>
+	<string name="feature_settings_mega_status_teacher_absent">Tanár hiányzik</string>
+	<string name="feature_settings_mega_strike_cancelled">Elmaradó órák áthúzása</string>
+	<string name="feature_settings_mega_subject_apply">Alkalmaz</string>
+	<string name="feature_settings_mega_subject_auto">Automatikus</string>
+	<string name="feature_settings_mega_subject_color">Szín</string>
+	<string name="feature_settings_mega_subject_colors">Tantárgyszínek és -képek</string>
+	<string name="feature_settings_mega_subject_colors_desc">Adj minden tantárgynak saját színt vagy képet</string>
+	<string name="feature_settings_mega_subject_colors_empty">Még nincsenek betöltve tantárgyak. Előbb nyisd meg egyszer az órarendet.</string>
+	<string name="feature_settings_mega_subject_colors_hint">Koppints egy tantárgyra a szín kiválasztásához. A tantárgyszínek akkor érvényesek, ha a „Rendes órák színe” beállítás „Automatikus tantárgyanként”.</string>
+	<string name="feature_settings_mega_subject_colors_title">Tantárgyszínek és -képek</string>
+	<string name="feature_settings_mega_subject_custom">Egyéni szín</string>
+	<string name="feature_settings_mega_subject_custom_color">Bármilyen szín választása…</string>
+	<string name="feature_settings_mega_subject_custom_color_title">Szín választása</string>
+	<string name="feature_settings_mega_subject_image">Egyéni kép</string>
+	<string name="feature_settings_mega_subject_image_change">Másik kép</string>
+	<string name="feature_settings_mega_subject_image_desc">A kép a rendes órák színét váltja fel. Az elmaradó, helyettesített, dolgozatos és tanárhiányos órák megtartják állapotszínüket.</string>
+	<string name="feature_settings_mega_subject_image_pick">Kép választása</string>
+	<string name="feature_settings_mega_subject_image_remove">Eltávolítás</string>
+	<string name="feature_settings_mega_subject_more_colors">Több szín</string>
+	<string name="feature_settings_mega_subject_opacity">Átlátszatlanság: %1$d%%</string>
+	<string name="feature_settings_mega_subject_palette">A tantárgyak színpalettája</string>
+	<string-array name="feature_settings_mega_subject_palette_entries">
+		<item>Nyugodt (alap)</item>
+		<item>Élénk</item>
+		<item>Pasztell</item>
+		<item>Cukorka</item>
+		<item>Ősz</item>
+		<item>Tenger</item>
+		<item>Átlátszó pasztell</item>
+		<item>Átlátszó neon</item>
+		<item>Erdő</item>
+		<item>Naplemente</item>
+		<item>Bogyó</item>
+		<item>Jég</item>
+		<item>Szivárvány</item>
+		<item>Éjszaka</item>
+		<item>Retró</item>
+	</string-array>
+	<string name="feature_settings_mega_subject_suggestions">Javaslatok</string>
+	<string name="feature_settings_mega_subjects_all">Az iskola összes tantárgya</string>
+	<string name="feature_settings_mega_subjects_mine">Saját tantárgyaim</string>
+	<string name="feature_settings_mega_subjects_show_all">Az iskola összes tantárgyának megjelenítése (%d)</string>
+	<string name="feature_settings_mega_subjects_show_mine">Csak a saját tantárgyaim</string>
+	<string name="feature_settings_mega_theme_color_desc">Gombok és menük színe</string>
+	<string name="feature_settings_mega_wake_up_category">Ébresztő</string>
+	<string name="feature_settings_mega_wake_up_enable">Ébresztő az első óra előtt</string>
+	<string name="feature_settings_mega_wake_up_enable_desc">Az első ténylegesen megtartott óra előtt szól. Figyelembe veszi az elmaradó órákat, a szüneteket és a szabadnapokat.</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms">A pontos ébresztések nincsenek engedélyezve</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms_desc">Engedély nélkül az ébresztő néhány perc késéssel szólhat. Koppints az engedélyezéshez.</string>
+	<string name="feature_settings_mega_wake_up_fullscreen">Megjelenítés a lezárási képernyőn</string>
+	<string name="feature_settings_mega_wake_up_fullscreen_desc">Teljes képernyős értesítések engedélyezése, hogy az ébresztő a lezárási képernyő fölött jelenjen meg</string>
+	<string name="feature_settings_mega_wake_up_minutes">Perccel az első óra előtt</string>
+	<string name="feature_settings_mega_wake_up_next">Következő ébresztés</string>
+	<string name="feature_settings_mega_wake_up_next_none">A következő napokban nincs óra</string>
+	<string name="feature_settings_mega_wake_up_next_off">Kikapcsolva</string>
+	<string name="feature_settings_mega_wake_up_next_snoozed">%1$s (szundi)</string>
+	<string name="feature_settings_mega_wake_up_next_value">%1$s (első óra %2$s: %3$s)</string>
+	<string name="feature_settings_mega_wake_up_snooze">Szundi időtartama</string>
+	<string name="feature_settings_mega_wake_up_sound">Hang</string>
+	<string name="feature_settings_mega_wake_up_sound_desc">Lejátssza az ébresztőhangot ébresztési hangerőn</string>
+	<string name="feature_settings_mega_wake_up_test">Ébresztő tesztelése</string>
+	<string name="feature_settings_mega_wake_up_test_desc">Azonnal szól</string>
+	<string name="feature_settings_mega_wake_up_vibrate">Rezgés</string>
+	<string name="feature_settings_mega_zoom_default">100% (alapértelmezett)</string>
+	<string name="feature_settings_mega_zoom_gesture">Csípéses nagyítás</string>
+	<string name="feature_settings_mega_zoom_gesture_desc">Két ujjal csípve nagyíthatod vagy kicsinyítheted az órarendet. A méret megmarad.</string>
+	<string name="feature_settings_mega_zoom_level">Órarend mérete</string>
+	<string name="feature_settings_preference_app_language">Alkalmazás nyelve</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable">A pontos automatikus némítás nem érhető el</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable_desc">Hogy az automatikus némítás a megfelelő időben kapcsoljon, engedélyezd a(z) %1$s számára a pontos ébresztések ütemezését.\nKoppints a beállítások megnyitásához.</string>
+	<string name="feature_settings_preference_automute_preferences">Automatikus némítás beállításai</string>
+	<string name="feature_settings_preference_background_past">Elmúlt napok háttere</string>
+	<string name="feature_settings_preference_category_display_options">Megjelenítési beállítások</string>
+	<string name="feature_settings_preference_category_general_automute">Automatikus némítás</string>
+	<string name="feature_settings_preference_category_notifications_break">Szüneti értesítések</string>
+	<string name="feature_settings_preference_category_notifications_visible_fields">Látható mezők</string>
+	<string name="feature_settings_preference_category_reports">Hibajelentés</string>
+	<string name="feature_settings_preference_category_styling_themes">Téma</string>
+	<string name="feature_settings_preference_category_timetable_item_appearance">Órák megjelenése</string>
+	<string name="feature_settings_preference_category_timetable_lesson_text">Óra szövege</string>
+	<string name="feature_settings_preference_dark_theme">Sötét mód</string>
+	<string name="feature_settings_preference_dark_theme_oled">Teljesen fekete háttér</string>
+	<string name="feature_settings_preference_dark_theme_oled_desc">OLED-kijelzőkhöz hasznos</string>
+	<string name="feature_settings_preference_dialog_colors_reset_title">Visszaállítod a színeket?</string>
+	<string name="feature_settings_preference_info_app_version">Alkalmazásverzió</string>
+	<string name="feature_settings_preference_info_based_on">BetterUntis alapján</string>
+	<string name="feature_settings_preference_info_based_on_desc">Ez az alkalmazás a SapuSeven által készített BetterUntison alapul (GPL-3.0)</string>
+	<string name="feature_settings_preference_info_changelog">Mi az újdonság? (verziótörténet)</string>
+	<string name="feature_settings_preference_info_changelog_desc">A MEGA Untis összes verziójának minden változása</string>
+	<string name="feature_settings_preference_info_contributors">Közreműködők</string>
+	<string name="feature_settings_preference_info_contributors_desc">A közreműködők listája</string>
+	<string name="feature_settings_preference_info_debug_taps">Még %d koppintás az API-diagnosztika megnyitásához</string>
+	<string name="feature_settings_preference_info_export_logs">Naplók exportálása</string>
+	<string name="feature_settings_preference_info_export_logs_desc">Az alkalmazás naplójának mentése szövegfájlként és megosztása (a jelszavak és tokenek eltávolítva)</string>
+	<string name="feature_settings_preference_info_export_logs_failed">Nem sikerült exportálni a naplót</string>
+	<string name="feature_settings_preference_info_general">Általános</string>
+	<string name="feature_settings_preference_info_github">GitHub-tároló</string>
+	<string name="feature_settings_preference_info_libraries">Könyvtárak</string>
+	<string name="feature_settings_preference_info_libraries_desc">Az összes használt könyvtár listája</string>
+	<string name="feature_settings_preference_info_license">Licenc</string>
+	<string name="feature_settings_preference_info_onboarding">Bemutató</string>
+	<string name="feature_settings_preference_info_onboarding_desc">Az alkalmazás rövid bemutatójának újbóli megjelenítése</string>
+	<string name="feature_settings_preference_info_privacy">Külső tartalom</string>
+	<string name="feature_settings_preference_info_privacy_desc">A közreműködők a GitHubról töltődnek be. További információért olvasd el az adatvédelmi irányelveit.</string>
+	<string name="feature_settings_preference_info_privacy_policy">Adatvédelmi irányelvek</string>
+	<string name="feature_settings_preference_info_update_auto">Frissítések automatikus keresése</string>
+	<string name="feature_settings_preference_info_update_auto_desc">Legfeljebb naponta egyszer az alkalmazás indításakor</string>
+	<string name="feature_settings_preference_info_update_check">Frissítések keresése</string>
+	<string name="feature_settings_preference_info_update_check_desc">Új verzió keresése a GitHubon és közvetlen telepítése</string>
+	<string name="feature_settings_preference_info_update_test">Tesztverziók felajánlása</string>
+	<string name="feature_settings_preference_info_update_test_desc">A még tesztelés alatt álló új verziók felajánlása is (hibákat tartalmazhatnak). Ki: csak stabil verziók</string>
+	<string name="feature_settings_preference_notifications_clear">Összes értesítés törlése</string>
+	<string name="feature_settings_preference_notifications_enable">Szüneti értesítések bekapcsolása</string>
+	<string name="feature_settings_preference_notifications_enable_desc">A szünetekben értesítést jelenít meg a következő óra adataival</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable">A pontos értesítések nem érhetők el</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable_desc">Hogy minden értesítés a megfelelő időben érkezzen, engedélyezd a(z) %1$s számára a pontos ébresztések ütemezését.\nKoppints a beállítások megnyitásához.</string>
+	<string name="feature_settings_preference_notifications_first_lesson">Értesítés az első óra előtt</string>
+	<string name="feature_settings_preference_notifications_first_lesson_desc">Értesítés közvetlenül a tanítás kezdete előtt</string>
+	<string name="feature_settings_preference_notifications_first_lesson_time">Értesítés időpontja</string>
+	<string name="feature_settings_preference_notifications_first_lesson_time_unit">perccel az első óra előtt</string>
+	<string name="feature_settings_preference_notifications_multiple">Bekapcsolás többórás óráknál</string>
+	<string name="feature_settings_preference_notifications_multiple_desc">Az értesítések a többórás órákon belüli szünetekben is megjelennek</string>
+	<string name="feature_settings_preference_reports_enable">Jelentés felajánlása összeomlás után</string>
+	<string name="feature_settings_preference_reports_info">A hibajelentésről</string>
+	<string name="feature_settings_preference_reports_info_desc">Ha valami nem működik, vagy az alkalmazás összeomlik, itt küldhetsz jelentést. WhatsAppon, e-mailben vagy hasonló módon megy el – előtte pontosan látod, mit tartalmaz. A jelszavak és bejelentkezési adatok automatikusan törlődnek.</string>
+	<string name="feature_settings_preference_timetable_bold_lesson_name">Félkövér óranév</string>
+	<string name="feature_settings_preference_timetable_centered_lesson_info">Órainfók középre igazítása</string>
+	<string name="feature_settings_preference_timetable_colors_reset">Óraszínek visszaállítása</string>
+	<string name="feature_settings_preference_timetable_hide_cancelled">Elmaradó órák elrejtése</string>
+	<string name="feature_settings_preference_timetable_item_corner_radius">Órák sarkainak lekerekítése</string>
+	<string name="feature_settings_preference_timetable_item_padding">Órák belső margója</string>
+	<string name="feature_settings_preference_timetable_lesson_info_font_size">Órainfók betűmérete</string>
+	<string name="feature_settings_preference_timetable_lesson_name_font_size">Óranév betűmérete</string>
+	<string name="feature_settings_preference_timetable_personal_timetable">Egyéni saját órarend</string>
+	<string name="feature_settings_preference_timetable_range">Megjelenített órák tartománya</string>
+	<string name="feature_settings_preference_timetable_range_index_reset">Óraszámozás újrakezdése</string>
+	<string name="feature_settings_preference_timetable_range_index_reset_desc">Az óraszámok mindig 1-től kezdődnek</string>
+	<string name="feature_settings_preferences_default_color">Alapértelmezett szín</string>
+	<string name="feature_settings_preferences_general">Általános</string>
+	<string name="feature_settings_preferences_general_summary">Nyelv, némítás órán, hibajelentések</string>
+	<string name="feature_settings_preferences_info">Névjegy</string>
+	<string name="feature_settings_preferences_info_summary">Verzió, licenc, közreműködők</string>
+	<string name="feature_settings_preferences_notifications">Értesítések</string>
+	<string name="feature_settings_preferences_notifications_summary">Valós idejű mód, házifeladat-emlékeztetők, szünetinfó</string>
+	<string name="feature_settings_preferences_styling">Téma</string>
+	<string name="feature_settings_preferences_styling_summary">Színcsomagok, színek, tantárgyképek, szöveg és méret, sötét mód, alkalmazásikon</string>
+	<string name="feature_settings_preferences_theme_color">Témaszín</string>
+	<string name="feature_settings_preferences_theme_color_system">Rendszer témaszíne</string>
+	<string name="feature_settings_preferences_timetable">Órarend</string>
+	<string name="feature_settings_preferences_timetable_summary">Saját órarend, elmaradó órák, megjelenített órák, most és következő</string>
+</resources>

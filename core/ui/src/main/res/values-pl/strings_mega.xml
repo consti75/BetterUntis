@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="all_datepicker_month_next">Następny miesiąc</string>
+	<string name="all_datepicker_month_previous">Poprzedni miesiąc</string>
+	<string name="all_datepicker_select">Wybierz datę</string>
+	<string name="all_timepicker_select">Wybierz godzinę</string>
+	<string name="core_ui_action_close">Zamknij</string>
+	<string name="core_ui_app_icon_calendar">Kalendarz</string>
+	<string name="core_ui_app_icon_category_classic">Klasyczne ikony</string>
+	<string name="core_ui_app_icon_category_featured">Wyróżnione</string>
+	<string name="core_ui_app_icon_category_gradient">Gradienty</string>
+	<string name="core_ui_app_icon_category_solid">Jednolity kolor</string>
+	<string name="core_ui_app_icon_changed">Ikona aplikacji została zmieniona. Ekran główny może potrzebować kilku sekund.</string>
+	<string name="core_ui_app_icon_classic">Klasyczna</string>
+	<string name="core_ui_app_icon_classic_dark">Klasyczna ciemna</string>
+	<string name="core_ui_app_icon_classic_red">Klasyczna czerwona</string>
+	<string name="core_ui_app_icon_close">Zamknij</string>
+	<string name="core_ui_app_icon_custom">Własny obraz jako skrót…</string>
+	<string name="core_ui_app_icon_custom_desc">Zdjęcie z galerii zostanie umieszczone na ekranie głównym jako skrót. (Android nie pozwala używać dowolnych obrazów jako prawdziwej ikony aplikacji.)</string>
+	<string name="core_ui_app_icon_custom_failed">Nie udało się utworzyć skrótu. Na Xiaomi: Informacje o aplikacji → Inne uprawnienia → zezwól na \"Skróty na ekranie głównym\".</string>
+	<string name="core_ui_app_icon_custom_requested">Potwierdź skrót na ekranie głównym. Jeśli nic się nie pojawi: Informacje o aplikacji → Inne uprawnienia → zezwól na \"Skróty na ekranie głównym\".</string>
+	<string name="core_ui_app_icon_desc">Wybierz, jak MEGA Untis ma wyglądać na ekranie głównym</string>
+	<string name="core_ui_app_icon_grid_dark">Plan lekcji ciemny</string>
+	<string name="core_ui_app_icon_grid_light">Plan lekcji jasny</string>
+	<string name="core_ui_app_icon_hint">Uwaga: po zmianie ikona może pojawić się w innym miejscu ekranu głównego.</string>
+	<string name="core_ui_app_icon_mega">MEGA (domyślna)</string>
+	<string name="core_ui_app_icon_mega_aurora">Zorza polarna</string>
+	<string name="core_ui_app_icon_mega_blue">Niebieska</string>
+	<string name="core_ui_app_icon_mega_bluehour">Niebieska godzina</string>
+	<string name="core_ui_app_icon_mega_dark">Ciemna</string>
+	<string name="core_ui_app_icon_mega_dusk">Zmierzch</string>
+	<string name="core_ui_app_icon_mega_flame">Płomień</string>
+	<string name="core_ui_app_icon_mega_glass">Szkło</string>
+	<string name="core_ui_app_icon_mega_golden">Złota godzina</string>
+	<string name="core_ui_app_icon_mega_green">Zielona</string>
+	<string name="core_ui_app_icon_mega_light">Jasna</string>
+	<string name="core_ui_app_icon_mega_midnight">Północ</string>
+	<string name="core_ui_app_icon_mega_minimal">Minimalistyczna</string>
+	<string name="core_ui_app_icon_mega_neon">Neon</string>
+	<string name="core_ui_app_icon_mega_night">Gwiaździsta noc</string>
+	<string name="core_ui_app_icon_mega_ocean">Ocean</string>
+	<string name="core_ui_app_icon_mega_pixel">Pikselowa</string>
+	<string name="core_ui_app_icon_mega_rainbow">Tęcza</string>
+	<string name="core_ui_app_icon_mega_red">Czerwona</string>
+	<string name="core_ui_app_icon_mega_sunrise">Wschód słońca</string>
+	<string name="core_ui_app_icon_mega_sunset">Zachód słońca</string>
+	<string name="core_ui_app_icon_mega_violet">Fioletowa</string>
+	<string name="core_ui_app_icon_open_app_info">Otwórz informacje o aplikacji</string>
+	<string name="core_ui_app_icon_title">Ikona aplikacji</string>
+	<string name="core_ui_app_icon_u_black">U czarne</string>
+	<string name="core_ui_app_icon_u_blue">U niebieskie</string>
+	<string name="core_ui_app_icon_u_green">U zielone</string>
+	<string name="core_ui_app_icon_u_pink">U różowe</string>
+	<string name="core_ui_app_icon_u_purple">U fioletowe</string>
+	<string name="core_ui_app_icon_u_red">U czerwone</string>
+	<string name="core_ui_app_icon_u_teal">U turkusowe</string>
+	<string name="core_ui_button_cancel">Anuluj</string>
+	<string name="core_ui_button_copy">Kopiuj</string>
+	<string name="core_ui_button_ok">OK</string>
+	<string name="core_ui_link_open">Otwórz link</string>
+	<string name="core_ui_onboarding_back">Wstecz</string>
+	<string-array name="core_ui_onboarding_more_points">
+		<item>Statystyki: który nauczyciel ile razy był nieobecny (ostatni miesiąc, półrocze lub rok szkolny)</item>
+		<item>Spóźnienia nauczycieli: zapisuj, jak bardzo nauczyciel się spóźnia, i sprawdzaj średnią</item>
+		<item>Plany innych klas, nauczycieli i sal oraz wolne sale</item>
+		<item>Centrum informacji: wiadomości, zadania domowe (odhaczaj!), sprawdziany i nieobecności</item>
+		<item>Oceny z kalkulatorem „Czego potrzebuję?” – pokazuje, jakiej oceny potrzebujesz do celu</item>
+	</string-array>
+	<string name="core_ui_onboarding_more_text">Jeszcze więcej znajdziesz w „Więcej” i w Centrum informacji.</string>
+	<string name="core_ui_onboarding_more_title">Dużo więcej</string>
+	<string name="core_ui_onboarding_news_enable">🔔 Powiadamiaj mnie o nowych wiadomościach, zadaniach i sprawdzianach</string>
+	<string name="core_ui_onboarding_news_enabled">✓ Włączone</string>
+	<string name="core_ui_onboarding_next">Dalej</string>
+	<string name="core_ui_onboarding_notes_text">Dotknij lekcji → „Moja notatka”. Napisz np. „Zabrać strój na WF” i otrzymaj przypomnienie wieczorem dzień wcześniej, rano lub tuż przed lekcją. Mały żółty znaczek pokazuje lekcje z notatką.</string>
+	<string name="core_ui_onboarding_notes_title">Twoje własne notatki</string>
+	<string-array name="core_ui_onboarding_notify_points">
+		<item>Zmiany w planie w czasie rzeczywistym (odwołanie, zastępstwo, zmiana sali)</item>
+		<item>Nowe wiadomości, zadania domowe i sprawdziany</item>
+		<item>Przypomnienia o zadaniach, sprawdzianach i twoich notatkach</item>
+		<item>Budzik przed pierwszą lekcją – sam się dostosowuje, gdy pierwsza lekcja zostanie odwołana</item>
+	</string-array>
+	<string name="core_ui_onboarding_notify_text">Aplikacja może cię powiadamiać – ty decydujesz, o czym. Wszystko zmienisz w Ustawienia → Powiadomienia.</string>
+	<string name="core_ui_onboarding_notify_title">Zawsze na bieżąco</string>
+	<string name="core_ui_onboarding_now_text">Na górze widzisz, która lekcja trwa teraz i co będzie dalej – z małym „jeszcze 12 min” lub „za 5 min”, żebyś zawsze wiedział, ile jeszcze zostało.</string>
+	<string name="core_ui_onboarding_now_title">Teraz i dalej</string>
+	<string-array name="core_ui_onboarding_settings_points">
+		<item>Kolory, pakiety kolorów i efekt szkła</item>
+		<item>Wybierz własną ikonę aplikacji</item>
+		<item>Ukryj przedmioty, na które nie chodzisz</item>
+		<item>Widżety na ekran główny i zegarek Wear OS</item>
+		<item>Wyszukiwarka u góry znajdzie każde ustawienie</item>
+		<item>Ten przewodnik możesz otworzyć ponownie w każdej chwili: Ustawienia → O aplikacji</item>
+	</string-array>
+	<string name="core_ui_onboarding_settings_text">W ustawieniach możesz dostosować niemal wszystko.</string>
+	<string name="core_ui_onboarding_settings_title">Dopasuj aplikację do siebie</string>
+	<string name="core_ui_onboarding_skip">Pomiń</string>
+	<string name="core_ui_onboarding_start">Zaczynamy!</string>
+	<string-array name="core_ui_onboarding_timetable_points">
+		<item>Przesuń w lewo lub w prawo, aby zobaczyć inne tygodnie</item>
+		<item>Dotknij lekcji, aby zobaczyć szczegóły: nauczyciel, sala, zadanie, temat lekcji</item>
+		<item>Odwołane lekcje, zastępstwa i zmiany sal są oznaczone kolorem</item>
+		<item>Pociągnij w dół, aby odświeżyć</item>
+		<item>Domek oznacza lekcje z zadaniem domowym</item>
+	</string-array>
+	<string name="core_ui_onboarding_timetable_text">Cały twój tydzień w jednym spojrzeniu.</string>
+	<string name="core_ui_onboarding_timetable_title">Twój plan lekcji</string>
+	<string name="core_ui_onboarding_welcome_text">Twój plan lekcji – ładniejszy i mądrzejszy. Oto krótki przewodnik po najważniejszych rzeczach. Zajmie tylko minutę.</string>
+	<string name="core_ui_onboarding_welcome_title">Witaj w MEGA Untis</string>
+	<string name="core_ui_picker_available">Dostępne (%1$d)</string>
+	<string name="core_ui_picker_classes">Klasy</string>
+	<string name="core_ui_picker_close">Zamknij</string>
+	<string name="core_ui_picker_done">Gotowe</string>
+	<string name="core_ui_picker_empty">Nic tu nie ma</string>
+	<string name="core_ui_picker_locked">Brak dostępu (%1$d)</string>
+	<string name="core_ui_picker_locked_desc">Twoja szkoła nie udostępniła tych planów twojemu kontu.</string>
+	<string name="core_ui_picker_locked_item">Brak dostępu</string>
+	<string name="core_ui_picker_no_results">Nic nie znaleziono</string>
+	<string name="core_ui_picker_personal">Mój plan lekcji</string>
+	<string name="core_ui_picker_rooms">Sale</string>
+	<string name="core_ui_picker_search">Szukaj…</string>
+	<string name="core_ui_picker_search_classes">Szukaj klas…</string>
+	<string name="core_ui_picker_search_clear">Wyczyść wyszukiwanie</string>
+	<string name="core_ui_picker_search_rooms">Szukaj sal…</string>
+	<string name="core_ui_picker_search_teachers">Szukaj nauczycieli…</string>
+	<string name="core_ui_picker_select_type">Wybierz powyżej klasy, nauczycieli lub sale</string>
+	<string name="core_ui_picker_selected">Wybrane</string>
+	<string name="core_ui_picker_teachers">Nauczyciele</string>
+	<string name="core_ui_profiles_show">Pokaż listę użytkowników</string>
+	<string name="core_ui_report_cancel">Anuluj</string>
+	<string name="core_ui_report_crash_text">Przepraszamy! Ostatnio aplikacja uległa awarii. Czy chcesz wysłać krótki raport, aby można było naprawić problem?</string>
+	<string name="core_ui_report_crash_title">MEGA Untis uległ awarii</string>
+	<string name="core_ui_report_description">Co się stało?</string>
+	<string name="core_ui_report_description_hint">np. \"Dotknąłem 3. lekcji w poniedziałek i aplikacja się zamknęła\"</string>
+	<string name="core_ui_report_include_technical">Dołącz informacje techniczne (urządzenie, wersja aplikacji, dziennik błędów)</string>
+	<string name="core_ui_report_not_now">Nie teraz</string>
+	<string name="core_ui_report_privacy">Hasła, tokeny i inne dane logowania są usuwane automatycznie. Twój plan lekcji nie jest wysyłany.</string>
+	<string name="core_ui_report_send">Wyślij…</string>
+	<string name="core_ui_report_send_email">E-mail</string>
+	<string name="core_ui_report_text">Opisz, co poszło nie tak. Raport zostanie wysłany przez WhatsApp, e-mail lub inną wybraną aplikację – przed wysłaniem zobaczysz cały tekst.</string>
+	<string name="core_ui_report_title">Zgłoś problem</string>
+	<string name="core_ui_update_after_hint">Po aktualizacji aplikacja jeszcze raz pokaże wszystkie nowości.</string>
+	<string name="core_ui_update_available">Dostępna wersja %1$s</string>
+	<string name="core_ui_update_changes">Nowości</string>
+	<string name="core_ui_update_check_failed">Nie udało się sprawdzić aktualizacji. Sprawdź połączenie z internetem.</string>
+	<string name="core_ui_update_checking">Sprawdzanie aktualizacji…</string>
+	<string name="core_ui_update_download_failed">Pobieranie nie powiodło się. Możesz spróbować ponownie lub otworzyć stronę pobierania.</string>
+	<string name="core_ui_update_downloading">Pobieranie aktualizacji…</string>
+	<string name="core_ui_update_failed_title">Aktualizacja nie powiodła się</string>
+	<string name="core_ui_update_install">Zainstaluj</string>
+	<string name="core_ui_update_installed">Zainstalowana: %1$s</string>
+	<string name="core_ui_update_later">Później</string>
+	<string name="core_ui_update_more_versions">Zmiany we wszystkich wersjach od twojej:</string>
+	<string name="core_ui_update_now">Aktualizuj teraz</string>
+	<string name="core_ui_update_open_page">Otwórz stronę pobierania</string>
+	<string name="core_ui_update_permission">Zezwól MEGA Untis na instalowanie aplikacji w ustawieniach, które właśnie się otworzyły, a potem wróć i dotknij „Zainstaluj”.</string>
+	<string name="core_ui_update_ready">Gotowe do instalacji</string>
+	<string name="core_ui_update_ready_desc">Otworzy się instalator Androida. Twoje dane zostaną zachowane.</string>
+	<string name="core_ui_update_retry">Spróbuj ponownie</string>
+	<string name="core_ui_update_skip">Pomiń tę wersję</string>
+	<string name="core_ui_update_test_hint">🧪 Wersja testowa – nowe funkcje, które są jeszcze testowane. Może zawierać błędy.</string>
+	<string name="core_ui_update_up_to_date">Brak dostępnych aktualizacji</string>
+	<string name="core_ui_update_up_to_date_desc">Używasz najnowszej wersji (%1$s).</string>
+	<string name="core_ui_userlist">Zarządzaj użytkownikami</string>
+	<string name="core_ui_whats_new_history">Historia wersji</string>
+	<string name="core_ui_whats_new_ok">Rozumiem</string>
+	<string name="core_ui_whats_new_since">Wszystko, co zmieniło się w %1$d wersjach od twojej ostatniej aktualizacji:</string>
+	<string name="core_ui_whats_new_title">Co nowego?</string>
+	<string name="core_ui_whats_new_version">Wersja %1$s</string>
+	<string name="errormessagedictionary_second_factor_requried">Wymagany token 2FA.</string>
+	<string name="infocenter_messages_attachments">Załączniki</string>
+	<string name="login_demo">Wypróbuj wersję demo</string>
+	<string name="login_manual_data_input">Ręczne wprowadzanie danych</string>
+	<string name="logindatainput_2fa">Uwierzytelnianie dwuskładnikowe</string>
+	<string name="logindatainput_api_url">Ścieżka API Untis</string>
+	<string name="logindatainput_dialog_qrcodeinvalid_text">Zeskanowany kod QR ma nieprawidłowy format lub nie jest obsługiwany przez MEGA Untis.</string>
+	<string name="logindatainput_dialog_qrcodeinvalid_title">Nieprawidłowy kod QR</string>
+	<string name="logindatainput_error_field_empty">To pole nie może być puste!</string>
+	<string name="logindatainput_error_invalid_url">Nieprawidłowy URL!</string>
+	<string name="logindatainput_key">Klucz lub hasło</string>
+	<string name="logindatainput_key_saved">Klucz lub hasło (zapisane)</string>
+	<string name="logindatainput_profilename">Nazwa profilu (opcjonalnie)</string>
+	<string name="logindatainput_school">Nazwa lub ID szkoły</string>
+	<string name="logindatainput_show_advanced">Pokaż ustawienia zaawansowane</string>
+	<string name="logindatainput_title_add">Dodaj profil</string>
+	<string name="logindatainput_title_edit">Edytuj profil</string>
+	<string name="logindatainput_username">Nazwa użytkownika</string>
+	<string name="preference_dark_theme_auto">Zgodnie z systemem</string>
+	<string name="preference_dark_theme_off">Zawsze wyłączony</string>
+	<string name="preference_dark_theme_on">Zawsze włączony</string>
+	<string name="preference_info_app_version_desc">Wersja %1$s (%2$d)</string>
+	<string name="preference_notifications_visibility_hidden">Ukryte</string>
+	<string name="preference_notifications_visibility_long">Pełna nazwa</string>
+	<string name="preference_notifications_visibility_short">Krótka nazwa</string>
+</resources>

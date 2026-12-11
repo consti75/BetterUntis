@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_infocenter_mega_absence">Hiányzás</string>
+	<string name="feature_infocenter_mega_absence_entered">rögzítve: %1$s</string>
+	<string name="feature_infocenter_mega_absence_excused">Igazolt</string>
+	<plurals name="feature_infocenter_mega_absence_minutes">
+		<item quantity="one">%1$d perc késés</item>
+		<item quantity="other">%1$d perc késés</item>
+	</plurals>
+	<string name="feature_infocenter_mega_absence_no_lessons">nincs óra</string>
+	<string name="feature_infocenter_mega_absence_open">Nyitott</string>
+	<string name="feature_infocenter_mega_absence_unexcused">Igazolatlan</string>
+	<plurals name="feature_infocenter_mega_absences_count">
+		<item quantity="one">%1$d hiányzás</item>
+		<item quantity="other">%1$d hiányzás</item>
+	</plurals>
+	<string name="feature_infocenter_mega_absences_empty">Ebben a tanévben nincs hiányzás 🎉</string>
+	<string name="feature_infocenter_mega_absences_hours">Összesen %1$s óra</string>
+	<plurals name="feature_infocenter_mega_absences_late">
+		<item quantity="one">%1$d késés</item>
+		<item quantity="other">%1$d késés</item>
+	</plurals>
+	<plurals name="feature_infocenter_mega_absences_lessons">
+		<item quantity="one">%1$d óra</item>
+		<item quantity="other">%1$d óra</item>
+	</plurals>
+	<string name="feature_infocenter_mega_absences_title">Hiányzások</string>
+	<string name="feature_infocenter_mega_absences_totals_title">Összesítés indok szerint</string>
+	<string name="feature_infocenter_mega_attachment_failed">Nem sikerült betölteni a mellékletet. Koppints az újrapróbáláshoz.</string>
+	<string name="feature_infocenter_mega_attachment_no_app">Nincs alkalmazás a fájl megnyitásához</string>
+	<string name="feature_infocenter_mega_attachment_open">Megnyitás másik alkalmazással</string>
+	<string name="feature_infocenter_mega_attachment_save">Mentés a Letöltések mappába</string>
+	<string name="feature_infocenter_mega_attachment_save_failed">Nem sikerült menteni a fájlt</string>
+	<string name="feature_infocenter_mega_attachment_saved">Mentve: Letöltések/MEGA Untis</string>
+	<string name="feature_infocenter_mega_attachment_share">Megosztás</string>
+	<plurals name="feature_infocenter_mega_attachments">
+		<item quantity="one">%d melléklet</item>
+		<item quantity="other">%d melléklet</item>
+	</plurals>
+	<string name="feature_infocenter_mega_cancel">Mégse</string>
+	<string name="feature_infocenter_mega_compose_cancel">Mégse</string>
+	<string name="feature_infocenter_mega_compose_change">Módosítás</string>
+	<string name="feature_infocenter_mega_compose_content">Üzenet</string>
+	<string name="feature_infocenter_mega_compose_error_code">%1$d. hiba</string>
+	<string name="feature_infocenter_mega_compose_error_not_allowed">Az iskolád nem engedi, hogy üzeneteket írj.</string>
+	<string name="feature_infocenter_mega_compose_error_not_supported">A WebUntis-szervered nem támogatja az üzenetírást.</string>
+	<string name="feature_infocenter_mega_compose_error_recipients">Nem sikerült betölteni a címzetteket. Ellenőrizd az internetkapcsolatot.</string>
+	<string name="feature_infocenter_mega_compose_error_send">Nem sikerült elküldeni az üzenetet</string>
+	<string name="feature_infocenter_mega_compose_new">Új üzenet</string>
+	<string name="feature_infocenter_mega_compose_next">Tovább (%1$d kiválasztva)</string>
+	<string name="feature_infocenter_mega_compose_no_recipients">Jelenleg senkinek sem írhatsz.</string>
+	<string name="feature_infocenter_mega_compose_pick_hint">Címzettek kiválasztása</string>
+	<string name="feature_infocenter_mega_compose_pick_title">Üzenet a tanárnak</string>
+	<string name="feature_infocenter_mega_compose_retry">Újra</string>
+	<string name="feature_infocenter_mega_compose_send">Küldés</string>
+	<string name="feature_infocenter_mega_compose_sent">Üzenet elküldve ✓</string>
+	<string name="feature_infocenter_mega_compose_subject">Tárgy</string>
+	<string name="feature_infocenter_mega_compose_title">Új üzenet</string>
+	<string name="feature_infocenter_mega_compose_to">Címzett</string>
+	<string name="feature_infocenter_mega_confirm">Megerősítés</string>
+	<string name="feature_infocenter_mega_date">Dátum</string>
+	<string name="feature_infocenter_mega_delete">Törlés</string>
+	<string name="feature_infocenter_mega_done">Kész</string>
+	<string name="feature_infocenter_mega_due_on">Határidő: %1$s</string>
+	<string name="feature_infocenter_mega_due_today">Határidő: ma</string>
+	<string name="feature_infocenter_mega_due_tomorrow">Határidő: holnap</string>
+	<string name="feature_infocenter_mega_duration_hours">%1$d ó</string>
+	<string name="feature_infocenter_mega_duration_hours_minutes">%1$d ó %2$d perc</string>
+	<string name="feature_infocenter_mega_duration_minutes">%1$d perc</string>
+	<string name="feature_infocenter_mega_exam_add_hint">Olyan dolgozatokhoz, amelyek nincsenek a WebUntisban. Csak ezen a telefonon tárolódnak.</string>
+	<string name="feature_infocenter_mega_exam_add_title">Dolgozat hozzáadása</string>
+	<string name="feature_infocenter_mega_exam_by_me">te adtad hozzá</string>
+	<string name="feature_infocenter_mega_exam_by_teacher">a tanár adta hozzá</string>
+	<string name="feature_infocenter_mega_exam_delete">Dolgozat törlése</string>
+	<string name="feature_infocenter_mega_exam_delete_text">Törlöd ezt a saját magad által hozzáadott dolgozatot?</string>
+	<string name="feature_infocenter_mega_exam_note">Téma / megjegyzés (nem kötelező)</string>
+	<string name="feature_infocenter_mega_exam_type_oral">Szóbeli felelet</string>
+	<string name="feature_infocenter_mega_exam_type_written">Témazáró dolgozat</string>
+	<string name="feature_infocenter_mega_exams_empty_own">Nincs dolgozat.\nKoppints a + gombra, ha magad szeretnél dolgozatot hozzáadni, mert a tanár nem vitte fel.</string>
+	<string name="feature_infocenter_mega_exams_title">Dolgozatok és jegyek</string>
+	<string name="feature_infocenter_mega_grade_add_title">Jegy hozzáadása</string>
+	<string name="feature_infocenter_mega_grade_add_title_for">Új jegy: %1$s</string>
+	<string name="feature_infocenter_mega_grade_counts_oral">szóbelinek számít</string>
+	<string name="feature_infocenter_mega_grade_counts_written">írásbelinek számít</string>
+	<string name="feature_infocenter_mega_grade_kind">Fő- vagy melléktantárgy?</string>
+	<string name="feature_infocenter_mega_grade_kind_hint">Automatikusan felismerve – módosítsd, ha az iskoládban másként van.</string>
+	<string name="feature_infocenter_mega_grade_plain">+/− nélkül</string>
+	<string name="feature_infocenter_mega_grade_save">%s jegy mentése</string>
+	<string name="feature_infocenter_mega_grade_subject">Tantárgy</string>
+	<string name="feature_infocenter_mega_grade_subject_graded_hint">A már jeggyel rendelkező tantárgyak itt nem jelennek meg – az új jegyeket közvetlenül a tantárgyban add hozzá.</string>
+	<string name="feature_infocenter_mega_grade_subject_name">Tantárgy neve</string>
+	<string name="feature_infocenter_mega_grade_subject_other">Másik tantárgy …</string>
+	<string name="feature_infocenter_mega_grade_subjects_loading">Tantárgyak betöltése …</string>
+	<string name="feature_infocenter_mega_grade_type">Típus</string>
+	<string name="feature_infocenter_mega_grade_type_oral">Szóbeli</string>
+	<string name="feature_infocenter_mega_grade_type_other">Egyéb</string>
+	<string name="feature_infocenter_mega_grade_type_presentation">Kiselőadás</string>
+	<string name="feature_infocenter_mega_grade_type_short">Röpdolgozat</string>
+	<string name="feature_infocenter_mega_grade_type_vocab">Szódolgozat</string>
+	<string name="feature_infocenter_mega_grade_type_written">Írásbeli</string>
+	<string name="feature_infocenter_mega_grade_value">Jegy</string>
+	<string name="feature_infocenter_mega_grades_add_for">Jegy hozzáadása: %s</string>
+	<string name="feature_infocenter_mega_grades_all">Összes jegy</string>
+	<string name="feature_infocenter_mega_grades_avg_oral">Szóbeli</string>
+	<string name="feature_infocenter_mega_grades_avg_total">Összesen</string>
+	<string name="feature_infocenter_mega_grades_avg_written">Írásbeli</string>
+	<plurals name="feature_infocenter_mega_grades_count">
+		<item quantity="one">%d jegy</item>
+		<item quantity="other">%d jegy</item>
+	</plurals>
+	<string name="feature_infocenter_mega_grades_delete_text">A(z) %1$s jegy (%2$s) törlődik.</string>
+	<string name="feature_infocenter_mega_grades_delete_title">Törlöd a jegyet?</string>
+	<string name="feature_infocenter_mega_grades_distribution">Eloszlás</string>
+	<string name="feature_infocenter_mega_grades_empty">Még nincs jegy.\nKoppints a + gombra, válaszd ki a tantárgyat, és add meg a jegyet.</string>
+	<string name="feature_infocenter_mega_grades_last_oral">Szóbeli: %s</string>
+	<string name="feature_infocenter_mega_grades_last_written">Írásbeli: %s</string>
+	<string name="feature_infocenter_mega_grades_local_hint">A jegyeid csak ezen a telefonon maradnak.</string>
+	<string name="feature_infocenter_mega_grades_overall">Összesített átlag</string>
+	<string name="feature_infocenter_mega_grades_report_short">Bizonyítvány ≈ %s</string>
+	<plurals name="feature_infocenter_mega_grades_subjects">
+		<item quantity="one">%d tantárgy</item>
+		<item quantity="other">%d tantárgy</item>
+	</plurals>
+	<string name="feature_infocenter_mega_group_class_teachers">Osztályfőnök</string>
+	<string name="feature_infocenter_mega_group_classes">Osztályok</string>
+	<string name="feature_infocenter_mega_group_others">Egyebek</string>
+	<string name="feature_infocenter_mega_group_staff">Iskolai dolgozók</string>
+	<string name="feature_infocenter_mega_group_students">Diákok</string>
+	<string name="feature_infocenter_mega_group_teachers">Tanáraim</string>
+	<string name="feature_infocenter_mega_in_days">%1$d nap múlva</string>
+	<string name="feature_infocenter_mega_inbox">Beérkezett üzenetek</string>
+	<plurals name="feature_infocenter_mega_late_lessons">
+		<item quantity="one">= %1$d tanóra (45 perc)</item>
+		<item quantity="other">= %1$d tanóra (45 perc)</item>
+	</plurals>
+	<plurals name="feature_infocenter_mega_late_minutes">
+		<item quantity="one">Összesen %1$d perc késés</item>
+		<item quantity="other">Összesen %1$d perc késés</item>
+	</plurals>
+	<plurals name="feature_infocenter_mega_late_rest">
+		<item quantity="one">Még %1$d perc a következőig</item>
+		<item quantity="other">Még %1$d perc a következőig</item>
+	</plurals>
+	<string name="feature_infocenter_mega_main_subject">Főtantárgy</string>
+	<string name="feature_infocenter_mega_main_subject_desc">50% szóbeli · 50% írásbeli</string>
+	<string name="feature_infocenter_mega_mark_done">Megjelölés késznek</string>
+	<string name="feature_infocenter_mega_need_always">Biztos! Bármilyen jeggyel meglesz a(z) %1$d.</string>
+	<string name="feature_infocenter_mega_need_at_least">Legalább %1$s kell a(z) %2$d-hoz/-hez.</string>
+	<string name="feature_infocenter_mega_need_button">Mi kell nekem? (jegykalkulátor)</string>
+	<string name="feature_infocenter_mega_need_close">Bezárás</string>
+	<string name="feature_infocenter_mega_need_current">%1$s: jelenlegi átlag %2$s</string>
+	<string name="feature_infocenter_mega_need_hint">A saját jegyeid alapján számolva, az írásbeli %1$d%%-ot ér. Pontosan x,5 esetén a tanár dönt, ezért a kalkulátor alatta marad.</string>
+	<string name="feature_infocenter_mega_need_impossible">Egy jeggyel nem érhető el: még egy 1-essel is %2$s lenne az átlagod (a(z) %1$d-hoz/-hez: x,5 alatt).</string>
+	<string name="feature_infocenter_mega_need_next">Következő jegy</string>
+	<string name="feature_infocenter_mega_need_oral">Szóbeli</string>
+	<string name="feature_infocenter_mega_need_target">Kívánt jegy a bizonyítványban</string>
+	<string name="feature_infocenter_mega_need_title">Mi kell nekem?</string>
+	<string name="feature_infocenter_mega_need_what_if">Mi lenne, ha … (új átlag)</string>
+	<string name="feature_infocenter_mega_need_written">Írásbeli</string>
+	<string name="feature_infocenter_mega_no_subject">(nincs tárgy)</string>
+	<string name="feature_infocenter_mega_note">Jegyzet (nem kötelező)</string>
+	<string name="feature_infocenter_mega_reply">Válasz</string>
+	<string name="feature_infocenter_mega_save">Mentés</string>
+	<string name="feature_infocenter_mega_sent">Elküldött</string>
+	<string name="feature_infocenter_mega_sent_empty">Még nincs elküldött üzenet</string>
+	<string name="feature_infocenter_mega_sent_to">Címzett: %1$s</string>
+	<string name="feature_infocenter_mega_side_subject">Melléktantárgy</string>
+	<string name="feature_infocenter_mega_side_subject_desc">70% szóbeli · 30% írásbeli</string>
+	<string name="feature_infocenter_mega_tab_exams">Dolgozatok</string>
+	<string name="feature_infocenter_mega_tab_grades">Jegyek</string>
+	<string name="feature_infocenter_mega_today">Ma</string>
+	<string name="feature_infocenter_mega_tomorrow">Holnap</string>
+	<string name="feature_infocenter_mega_unknown_subject">Ismeretlen tantárgy</string>
+	<string name="feature_infocenter_messages_details_error">Hiba az üzenet részleteinek betöltésekor</string>
+</resources>

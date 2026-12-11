@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<plurals name="feature_roomfinder_item_desc">
+		<item quantity="one">Esta aula está libre ahora mismo.</item>
+		<item quantity="other">Esta aula está libre durante %d horas.</item>
+	</plurals>
+	<string name="feature_roomfinder_title">Aulas libres</string>
+</resources>

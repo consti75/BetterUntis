@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_glance_config_active">Altijd het actieve profiel</string>
+	<string name="feature_glance_config_title">Welk profiel moet de widget tonen?</string>
+	<string name="feature_glance_free_day">Geen lessen</string>
+	<string name="feature_glance_homework">Huiswerk in te leveren</string>
+	<string name="feature_glance_messages_widget_description">Berichten van vandaag van je school</string>
+	<string name="feature_glance_messages_widget_name">Berichten van de dag</string>
+	<string name="feature_glance_no_lessons">Geen lessen meer</string>
+	<string name="feature_glance_no_messages">Vandaag geen berichten</string>
+	<string name="feature_glance_now">NU</string>
+	<string name="feature_glance_offline">Offline · stand van %1$s</string>
+	<string name="feature_glance_refresh">Vernieuwen</string>
+	<string name="feature_glance_timetable_widget_description">De resterende lessen van vandaag en de volgende schooldag, in jouw kleuren</string>
+	<string name="feature_glance_timetable_widget_name">Rooster van vandaag</string>
+	<string name="feature_glance_today">Vandaag</string>
+	<string name="feature_glance_tomorrow">Morgen</string>
+	<string name="feature_glance_updated">Stand: %1$s</string>
+	<string name="feature_glance_widget_loading">Laden …</string>
+	<string name="feature_glance_widget_no_profile">Log eerst in bij MEGA Untis</string>
+</resources>

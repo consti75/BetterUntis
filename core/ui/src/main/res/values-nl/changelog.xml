@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
+<resources>
+    <string-array name="core_ui_changelog_2_7_6">
+        <item>Opgelost: de app crasht niet meer op Android 6</item>
+        <item>Meldingen (wijzigingen, herinneringen, wekker) verschijnen nu in de app-taal in plaats van altijd in het Duits</item>
+        <item>Horloge-app: alle teksten vertaald, volgt de taal van het horloge</item>
+        <item>Alle 13 app-talen compleet: elke tekst is nu vertaald, ook deze versiegeschiedenis</item>
+        <item>Datums worden getoond in het formaat van de gekozen taal</item>
+        <item>Nu/Straks-vakjes: de overgang bij een lesswissel toont nu echt eerst de oude en dan de nieuwe les</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_5">
+        <item>Nogmaals op „Meer” in de balk tikken brengt je terug naar de hoofdpagina van „Meer” (sluit statistieken, roosterkeuze enz.)</item>
+        <item>Bericht aan docent: nieuwe look – afgeronde kaarten, ronde vinkjes, afgeronde invoervelden; met glaseffect op glazen achtergrond</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_4">
+        <item>Statistieken: „Schooljaar” en „Halfjaar” tellen nu echt alle weken – eerder werden per ongeluk alleen de laatste 5 weken geteld</item>
+        <item>Statistieken: alle getallen worden getoond als lesuren (45 min, blokuur = 2)</item>
+        <item>Rooster: springen naar een datum die meer dan een maand weg is, opent nu de juiste week</item>
+        <item>Rooster kiezen: vloeiende overgang bij het wisselen tussen klassen, docenten en lokalen</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_3">
+        <item>Cijfers: een vak open- en dichtklappen laat de lijst niet meer verspringen of gaten tonen</item>
+        <item>Cijfers: menu hoofd-/bijvak opnieuw ontworpen – afgerond, in de stijl van de app (met glaseffect als glaspaneel)</item>
+        <item>Afwezigheden en toetsen: de pagina toont bij het openen niet meer kort onvolledige getallen of items</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_2">
+        <item>Nu-vakje: de eindtijd staat weer volledig („tot 11:40”), de resterende tijd rechtsonder</item>
+        <item>Aftellen tot de vakantie: vandaag telt niet meer mee zodra de laatste les van vandaag voorbij is</item>
+        <item>Cijfers: hoofd-/bijvak is nu een klein keuzemenu zonder vinkje; „Cijfer toevoegen voor …” opent een kort formulier zonder vakkenlijst; „+” biedt alleen vakken aan die nog geen cijfers hebben</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_1">
+        <item>Meldingen bij nieuwe berichten, huiswerk en toetsen (Instellingen → Meldingen → Nieuws van school)</item>
+        <item>Meldingenpagina opgeruimd: overzicht bovenaan, duidelijke secties</item>
+        <item>Eigen notities bij lessen met herinnering (de avond ervoor, \'s ochtends of kort ervoor)</item>
+        <item>Statistieken onder „Meer”: welke docent hoe vaak afwezig was (maand, halfjaar, schooljaar)</item>
+        <item>Cijfercalculator „Wat heb ik nodig?” bij de cijfers</item>
+        <item>„nog 12 min” / „over 5 min” in de Nu- en Straks-vakjes</item>
+        <item>Korte introductie bij de eerste start, altijd opnieuw te bekijken via Instellingen → Info</item>
+        <item>Opgelost: huiswerkherinneringen en het horloge laadden geen nieuw huiswerk meer</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_0">
+        <item>Venster „Wat is er nieuw?”: na een update toont de app eenmalig alle wijzigingen sinds je laatste versie</item>
+        <item>Het updatevenster toont de wijzigingen van alle overgeslagen versies, niet alleen van de nieuwste</item>
+        <item>Volledige versiegeschiedenis altijd via Instellingen → Info</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_6_0">
+        <item>Pop-upvensters in het nieuwe glaseffect (met de experimentele glasmodus), knoppen vertaald</item>
+        <item>Nieuwe roosterkeuze: zoeken, tegels, typekeuze bovenaan en een sectie „Geen toegang” met slotje</item>
+        <item>Overzichtelijkere instellingen: subpagina\'s voor glas, kleuren, achtergrond en indeling, gegroepeerd in kaarten</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_5_0">
+        <item>Instelbaar glaseffect: kleuren achter het glas, dekking, vervaging, lichtrand, tint en live voorbeeld</item>
+        <item>20 nieuwe MEGA-app-pictogrammen met een nieuwe pictogramkeuze</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_4_0">
+        <item>Te laat komen van docent op het Wear OS-horloge: „Nu hier” slaat de vertraging op</item>
+        <item>Vernieuwd glaseffect: levendige kleuren, matglas met lichtrand</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_3_0">
+        <item>Instellingen voor te laat komen van docent: bij elke les vragen of alleen bij gekozen docenten</item>
+        <item>Experimenteel „Glaseffect overal”</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_2_0">
+        <item>Grote kleurkiezer en zeven nieuwe paletten met kleurpakketten</item>
+        <item>Te laat komen van docent met één tik vastleggen, met gemiddelde per docent</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_1">
+        <item>Afwezigheden: totalen per reden met de volledige naam in plaats van de afkorting</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_0">
+        <item>Back-up: exporteren, importeren en automatische back-ups</item>
+        <item>Widgets „Rooster van vandaag” en „Berichten van de dag”</item>
+        <item>Vakken verbergen</item>
+        <item>Wekker vóór de eerste echte les</item>
+        <item>Bijlagen bij berichten: bekijken, volledig scherm en delen</item>
+        <item>Realtimemodus „alleen via wifi”</item>
+        <item>Profielen overzetten via QR-code</item>
+        <item>Totalen van afwezigheden en kleuren voor vakantie- en afwezigheidsdagen</item>
+        <item>Logboeken exporteren (inloggegevens worden verwijderd)</item>
+        <item>Updates in de app en ondersteuning voor Obtainium</item>
+        <item>Transparante kleurpakketten en een schuifregelaar voor dekking</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_5">
+        <item>Demomodus met een ingebouwde oefenserver</item>
+        <item>Screenshots en donatielink (Ko-fi) in de README, README in het Duits en Engels</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_4">
+        <item>Nieuw app-logo</item>
+        <item>Tabblad „Meer” leesbaar in donkere modus</item>
+        <item>Echte releases op GitHub</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_3">
+        <item>Nieuw ontwerp is nu standaard</item>
+        <item>Onderste balk zonder labels gerepareerd</item>
+        <item>Vakanties worden op schooldagen getoond</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_2">
+        <item>Toetsen &amp; cijfers, eigen toetsen en toetsherinneringen</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_1">
+        <item>Zoeken in de instellingen</item>
+        <item>Profielen als glazen kaarten</item>
+        <item>Inloggen op twee manieren</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_0">
+        <item>Nieuw ontwerp: compacte kop, nieuwe urenkolom, balk onderaan en pagina „Meer”</item>
+        <item>Balk zonder labels, vloeiende tabwissel, profielmenu</item>
+        <item>„Nu/Straks”-vakjes, aftellen tot de vakantie en minuten te laat</item>
+        <item>Huiswerk: huisje blijft zichtbaar, eigen kleur, afvinken</item>
+        <item>Vloeiender scrollen en weken vooraf geladen</item>
+        <item>App-taal: automatisch of vast</item>
+        <item>Rooster past op elk scherm, grootte instelbaar</item>
+        <item>Realtimemelding kan worden uitgeschakeld</item>
+    </string-array>
+    <string-array name="core_ui_changelog_1_0_0">
+        <item>Eerste versie van MEGA Untis</item>
+    </string-array>
+</resources>

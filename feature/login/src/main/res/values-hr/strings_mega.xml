@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_login_mega_new_school_year">Počela je nova školska godina.</string>
+	<string name="feature_login_mega_new_school_year_loading">Pričekaj, MEGA Untis učitava podatke novog rasporeda.\nTo može potrajati.</string>
+	<string name="feature_login_method_password">Korisničko ime i lozinka</string>
+	<string name="feature_login_method_password_desc">Ispod unesi svoje podatke za prijavu u WebUntis</string>
+	<string name="feature_login_method_qr_desc">Najbrži način – bez tipkanja</string>
+	<string name="feature_login_method_qr_hint">QR kôd naći ćeš u WebUntisu u pregledniku: Profil → Dijeljenja (Freigaben) → Pristup putem Untis Mobile → Prikaži.</string>
+	<string name="feature_login_method_title">Kako se želiš prijaviti?</string>
+	<string name="feature_login_scan_code">Skeniraj QR kôd</string>
+</resources>

@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_settings_mega_app_language_system">Automatisk (telefonens språk)</string>
+	<string name="feature_settings_mega_attachments_autosave">Lagre vedlegg automatisk</string>
+	<string name="feature_settings_mega_attachments_autosave_desc">Kopierer hvert åpnet meldingsvedlegg til Nedlastinger/MEGA Untis</string>
+	<string name="feature_settings_mega_background_absence">Fravær</string>
+	<string name="feature_settings_mega_background_absence_desc">Markerer tidene du var borte (f.eks. syk) i din egen timeplan (gjennomsiktig = av)</string>
+	<string name="feature_settings_mega_background_cancelled">Avlyst</string>
+	<string name="feature_settings_mega_background_exam">Prøve / test</string>
+	<string name="feature_settings_mega_background_holiday">Ferier og fridager</string>
+	<string name="feature_settings_mega_background_holiday_desc">Bakgrunn for ferier i timeplanen (gjennomsiktig = som før)</string>
+	<string name="feature_settings_mega_background_irregular">Vikar / romendring</string>
+	<string name="feature_settings_mega_background_irregular_desc">Også ekstratimer og andre endringer</string>
+	<string name="feature_settings_mega_background_projected">Farge på forhåndsvisningstimer</string>
+	<string name="feature_settings_mega_background_projected_custom">Egendefinert farge</string>
+	<string name="feature_settings_mega_background_projected_default">Lysere timefarge</string>
+	<string name="feature_settings_mega_background_projected_desc">Standard: den vanlige timefargen, lysere</string>
+	<string name="feature_settings_mega_background_teacher_absent">Lærer borte</string>
+	<string name="feature_settings_mega_background_teacher_absent_desc">Ingen vikar ennå</string>
+	<string name="feature_settings_mega_backup">Sikkerhetskopi</string>
+	<string name="feature_settings_mega_backup_android_info">Også i Google-sikkerhetskopien</string>
+	<string name="feature_settings_mega_backup_android_info_desc">Hvis Android-sikkerhetskopi er slått på, lagres også karakterer, egne prøver, avkrysninger og innstillinger i Google-kontoen din. Fagbilder kopieres bare når du overfører data direkte til en ny telefon.</string>
+	<string name="feature_settings_mega_backup_auto">Ukentlig sikkerhetskopi</string>
+	<string name="feature_settings_mega_backup_auto_desc">Lager en sikkerhetskopi i en mappe du velger, én gang i uken. Bare de siste 5 automatiske kopiene beholdes.</string>
+	<string name="feature_settings_mega_backup_category_android">Android-sikkerhetskopi</string>
+	<string name="feature_settings_mega_backup_category_auto">Automatisk sikkerhetskopi</string>
+	<string name="feature_settings_mega_backup_category_manual">Sikkerhetskopifil</string>
+	<string name="feature_settings_mega_backup_error_no_profiles">Ingen av profilene i denne sikkerhetskopien finnes på denne telefonen. Logg inn først, og importer på nytt.</string>
+	<string name="feature_settings_mega_backup_error_not_backup">Denne filen er ikke en MEGA Untis-sikkerhetskopi.</string>
+	<string name="feature_settings_mega_backup_error_too_new">Denne sikkerhetskopien ble laget med en nyere appversjon. Oppdater MEGA Untis først.</string>
+	<string name="feature_settings_mega_backup_error_unreadable">Filen kunne ikke leses.</string>
+	<string name="feature_settings_mega_backup_export">Eksporter sikkerhetskopi</string>
+	<string name="feature_settings_mega_backup_export_desc">Lagrer karakterer, egne prøver, avkryssede lekser, fagbilder og innstillingene dine i en fil. Passord og tilgangsnøkler er ikke med.</string>
+	<string name="feature_settings_mega_backup_exported">Sikkerhetskopi lagret (%1$d profiler)</string>
+	<string name="feature_settings_mega_backup_failed">Sikkerhetskopiering mislyktes</string>
+	<string name="feature_settings_mega_backup_file_name">MEGA-Untis-Backup-%1$s.zip</string>
+	<string name="feature_settings_mega_backup_folder">Mappe for sikkerhetskopier</string>
+	<string name="feature_settings_mega_backup_folder_none">Ingen mappe valgt</string>
+	<string name="feature_settings_mega_backup_import">Importer sikkerhetskopi</string>
+	<string name="feature_settings_mega_backup_import_desc">Gjenoppretter en sikkerhetskopifil, f.eks. på en ny telefon. Logg inn på profilene dine først.</string>
+	<string name="feature_settings_mega_backup_imported">Sikkerhetskopi gjenopprettet (%1$d profiler)</string>
+	<string name="feature_settings_mega_backup_last">Siste automatiske sikkerhetskopi: %1$s</string>
+	<string name="feature_settings_mega_backup_last_never">Ingen automatisk sikkerhetskopi ennå</string>
+	<string name="feature_settings_mega_backup_merge">Slå sammen</string>
+	<string name="feature_settings_mega_backup_now">Sikkerhetskopier til mappe nå</string>
+	<string name="feature_settings_mega_backup_preview_contents">%1$d karakterer · %2$d egne prøver · %3$d avkryssede lekser · %4$d fagbilder · %5$d fagfarger</string>
+	<string name="feature_settings_mega_backup_preview_created">Laget %1$s med versjon %2$s</string>
+	<string name="feature_settings_mega_backup_preview_hint">Slå sammen: dine nåværende data beholdes, nye data fra sikkerhetskopien legges til.\nErstatt: dataene til disse profilene erstattes av sikkerhetskopien.</string>
+	<string name="feature_settings_mega_backup_preview_no_target">Ingen samsvarende profil på denne telefonen – blir hoppet over. Logg inn på denne skolen først.</string>
+	<string name="feature_settings_mega_backup_preview_target">→ til profilen «%1$s»</string>
+	<string name="feature_settings_mega_backup_preview_title">Gjenopprette sikkerhetskopi?</string>
+	<string name="feature_settings_mega_backup_replace">Erstatt</string>
+	<string name="feature_settings_mega_backup_summary">Eksporter og importer karakterer, avkrysninger og innstillinger</string>
+	<string name="feature_settings_mega_backup_working">Vent litt …</string>
+	<string name="feature_settings_mega_bar_labels">Etiketter i linjen</string>
+	<string name="feature_settings_mega_bar_labels_desc">Vis navn under ikonene. Av: bare større ikoner</string>
+	<string name="feature_settings_mega_cancel">Avbryt</string>
+	<string name="feature_settings_mega_category_background">Bakgrunn og tidslinje</string>
+	<string name="feature_settings_mega_category_display">Visning</string>
+	<string name="feature_settings_mega_category_glass">Glasseffekt</string>
+	<string name="feature_settings_mega_category_highlight">Nåværende time</string>
+	<string name="feature_settings_mega_category_holidays">Helligdager og ferier</string>
+	<string name="feature_settings_mega_category_messages">Meldinger</string>
+	<string name="feature_settings_mega_category_more_design">Mer design</string>
+	<string name="feature_settings_mega_category_my_timetable">Min timeplan</string>
+	<string name="feature_settings_mega_category_projected">Forhåndsvisningstimer (uken er ikke publisert ennå)</string>
+	<string name="feature_settings_mega_category_regular">Vanlige timer</string>
+	<string name="feature_settings_mega_category_size">Størrelse</string>
+	<string name="feature_settings_mega_category_status">Farger for endringer</string>
+	<string name="feature_settings_mega_changes_autostart">Tillat autostart (Xiaomi / HyperOS)</string>
+	<string name="feature_settings_mega_changes_autostart_desc">Nødvendig på Xiaomi-telefoner for at sanntidsmodus skal fortsette etter omstart</string>
+	<string name="feature_settings_mega_changes_autostart_toast">Slå på «MEGA Untis» i listen (hvis listen ikke åpnes: Appinfo → Autostart)</string>
+	<string name="feature_settings_mega_changes_battery">Slå av batterioptimalisering</string>
+	<string name="feature_settings_mega_changes_battery_desc">Viktig: ellers kan systemet stoppe sanntidsmodus. Trykk og velg «Tillat» / «Ingen begrensninger».</string>
+	<string name="feature_settings_mega_changes_battery_ok">Ferdig – appen kan kjøre i bakgrunnen ✓</string>
+	<string name="feature_settings_mega_changes_category">Timeplanendringer</string>
+	<string name="feature_settings_mega_changes_check_now">Sjekk nå</string>
+	<string name="feature_settings_mega_changes_check_now_desc">Last inn timeplanen med en gang og sammenlign</string>
+	<string name="feature_settings_mega_changes_checking">Sjekker …</string>
+	<string name="feature_settings_mega_changes_enable">Sanntidsmodus</string>
+	<string name="feature_settings_mega_changes_enable_desc">Varsler deg om avlysninger, vikartimer, romendringer og prøver (i dag + 7 dager). Sjekker hvert minutt fra 6–8, hvert 2. minutt fra 8–22 og hvert 15. minutt om natten.</string>
+	<string name="feature_settings_mega_changes_saver">Sanntidsmodus batterisparing</string>
+	<string name="feature_settings_mega_changes_saver_desc">Som sanntidsmodus, men sjeldnere: hvert minutt fra 6–8, hvert 15. minutt fra 8–22 og hver time om natten. Bare én av de to modusene kan være på samtidig.</string>
+	<string name="feature_settings_mega_changes_status">Vis permanent varsel</string>
+	<string name="feature_settings_mega_changes_status_desc">Av: sanntidsmodus sjekker lydløst i bakgrunnen, uten varselet «sanntidsmodus aktiv». Slå bare på hvis telefonen ellers stopper appen og endringer slutter å komme.</string>
+	<string name="feature_settings_mega_changes_test">Send testvarsel</string>
+	<string name="feature_settings_mega_changes_test_desc">Viser hvordan et endringsvarsel ser ut</string>
+	<string name="feature_settings_mega_changes_wifi_only">Bare på Wi-Fi</string>
+	<string name="feature_settings_mega_changes_wifi_only_desc">På mobildata og i batterisparing sjekkes det bare hvert 30. minutt (om natten hver time) i stedet for med noen minutters mellomrom</string>
+	<string name="feature_settings_mega_colors_reset_desc">Tilbakestill alle time- og fagfarger</string>
+	<string name="feature_settings_mega_colors_reset_dialog">Alle time- og fagfarger blir tilbakestilt til standard.</string>
+	<string name="feature_settings_mega_dialog_cancel">Avbryt</string>
+	<string name="feature_settings_mega_exam_add">Legg til prøvepåminnelse</string>
+	<string name="feature_settings_mega_exam_category">Prøvepåminnelser</string>
+	<string name="feature_settings_mega_exam_enable">Minn meg på prøver</string>
+	<string name="feature_settings_mega_exam_enable_desc">Varsel før skriftlige prøver – også for prøver du har lagt til selv. Uavhengig av leksepåminnelser.</string>
+	<string name="feature_settings_mega_exam_option_same_day">På prøvedagen</string>
+	<string name="feature_settings_mega_exam_same_day">På prøvedagen kl. %1$s</string>
+	<string name="feature_settings_mega_exam_test">Send testvarsel for prøve</string>
+	<string name="feature_settings_mega_exam_test_desc">Viser hvordan en prøvepåminnelse ser ut</string>
+	<string name="feature_settings_mega_fit_screen">Tilpass skjermen</string>
+	<string name="feature_settings_mega_fit_screen_desc">Timeplanen fyller automatisk hele høyden på alle telefoner. Uten egendefinert område skjules tomme timer i starten og slutten.</string>
+	<string name="feature_settings_mega_glass_blur">Glassuskarphet</string>
+	<string name="feature_settings_mega_glass_blur_desc">Linjen nederst gjør innholdet bak den uskarpt. Slå av hvis appen føles treg</string>
+	<string name="feature_settings_mega_glass_blur_radius">Styrke på uskarphet</string>
+	<string name="feature_settings_mega_glass_blur_radius_desc">Hvor uskarpt innholdet bak den flytende linjen ser ut (i dp, 0 = skarpt)</string>
+	<string name="feature_settings_mega_glass_color1">Egen farge 1</string>
+	<string name="feature_settings_mega_glass_color2">Egen farge 2</string>
+	<string name="feature_settings_mega_glass_color3">Egen farge 3</string>
+	<string name="feature_settings_mega_glass_color_strength">Fargestyrke</string>
+	<string name="feature_settings_mega_glass_color_strength_desc">Hvor sterkt fargene bak glasset gløder (i %)</string>
+	<string name="feature_settings_mega_glass_colors">Farger bak glasset</string>
+	<string-array name="feature_settings_mega_glass_colors_entries">
+		<item>Som apptemaet</item>
+		<item>Som timeplanen</item>
+		<item>Fargerik</item>
+		<item>Egne farger</item>
+		<item>Nøytral (ingen farger)</item>
+	</string-array>
+	<string name="feature_settings_mega_glass_everywhere">Glasseffekt overalt (eksperimentell)</string>
+	<string name="feature_settings_mega_glass_everywhere_desc">Glasseffekt i hele appen: matte glasskort med lys kant på sterke fargeskjær i tonen til temaet ditt</string>
+	<string name="feature_settings_mega_glass_group_colors">Farger bak glasset</string>
+	<string name="feature_settings_mega_glass_group_general">Generelt</string>
+	<string name="feature_settings_mega_glass_group_glass">Glass og lys</string>
+	<string name="feature_settings_mega_glass_opacity">Dekkevne</string>
+	<string name="feature_settings_mega_glass_opacity_desc">Hvor mye glasset dekker det som er bak (0 = klart, 100 = ugjennomsiktig)</string>
+	<string name="feature_settings_mega_glass_preview_text">Med dine innstillinger – live</string>
+	<string name="feature_settings_mega_glass_preview_title">Forhåndsvisning av glass</string>
+	<string name="feature_settings_mega_glass_reset">Tilbakestill glassinnstillinger</string>
+	<string name="feature_settings_mega_glass_reset_desc">Setter farger og glidebrytere for glasseffekten tilbake til standard</string>
+	<string name="feature_settings_mega_glass_reset_done">Glassinnstillinger tilbakestilt</string>
+	<string name="feature_settings_mega_glass_rim">Lys kant</string>
+	<string name="feature_settings_mega_glass_rim_desc">Lysstyrken på den glødende kanten av glasset (0 = ingen kant)</string>
+	<string name="feature_settings_mega_glass_tint">Farg glasset</string>
+	<string name="feature_settings_mega_glass_tint_desc">Farger glasset i temafargen din i stedet for hvitt eller røykgrått</string>
+	<string name="feature_settings_mega_hidden_subjects">Skjul fag</string>
+	<plurals name="feature_settings_mega_hidden_subjects_count">
+		<item quantity="one">%1$d skjult: %2$s</item>
+		<item quantity="other">%1$d skjult: %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_hidden_subjects_desc">Valgte fag (f.eks. valgfag du ikke tar) vises ikke i timeplanen, widgeten, Nå/Neste eller på klokken, og det kommer ingen varsler eller automatisk demping for dem.</string>
+	<string name="feature_settings_mega_hidden_subjects_empty">Fant ingen fag i timeplanen din.</string>
+	<string name="feature_settings_mega_hidden_subjects_none">Alle fag vises</string>
+	<string name="feature_settings_mega_hide_cancelled_desc">Ikke vis avlyste timer i det hele tatt</string>
+	<string name="feature_settings_mega_highlight_current">Marker nå og neste</string>
+	<string name="feature_settings_mega_highlight_current_desc">Fremhev pågående og neste time</string>
+	<string name="feature_settings_mega_highlight_demo">Test markeringen</string>
+	<string name="feature_settings_mega_highlight_demo_desc">Viser markeringen i 2 minutter som om dagens 2. time pågikk (i helgen: neste skoledag)</string>
+	<string name="feature_settings_mega_highlight_demo_started">Testmodus varer i 2 minutter – åpne timeplanen nå</string>
+	<string name="feature_settings_mega_highlight_style">Slik vises det</string>
+	<string-array name="feature_settings_mega_highlight_style_entries">
+		<item>Bokser øverst + ramme i timeplanen (nytt design)</item>
+		<item>Bare bokser øverst (nytt design)</item>
+		<item>I timeplanen med etiketten «NÅ»</item>
+	</string-array>
+	<string name="feature_settings_mega_holiday_countdown">Nedtelling til ferien</string>
+	<string name="feature_settings_mega_holiday_countdown_desc">Viser ved siden av kalenderuken hvor lenge det er til neste ferie</string>
+	<string name="feature_settings_mega_holiday_illustrations">Ferier med bilder</string>
+	<string name="feature_settings_mega_holiday_illustrations_off">Bare navnet på ferien vises</string>
+	<string name="feature_settings_mega_holiday_illustrations_on">Bilder som passer til ferien: gaver og polkagriser til jul, sol og is om sommeren, egg til påske …</string>
+	<string name="feature_settings_mega_homework_add">Legg til påminnelse</string>
+	<string name="feature_settings_mega_homework_add_confirm">Legg til</string>
+	<string name="feature_settings_mega_homework_cancel">Avbryt</string>
+	<string name="feature_settings_mega_homework_category">Leksepåminnelser</string>
+	<plurals name="feature_settings_mega_homework_days_before">
+		<item quantity="one">%1$d dag før kl. %2$s</item>
+		<item quantity="other">%1$d dager før kl. %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_enable">Minn meg på lekser</string>
+	<string name="feature_settings_mega_homework_enable_desc">Varsel før fristen. Fungerer også når appen er lukket.</string>
+	<string name="feature_settings_mega_homework_icon_color">Farge på leksehuset</string>
+	<string name="feature_settings_mega_homework_icon_color_desc">Lite hus på timer med lekser</string>
+	<string name="feature_settings_mega_homework_none">Ingen påminnelsestid er satt</string>
+	<plurals name="feature_settings_mega_homework_option_days">
+		<item quantity="one">%1$d dag før</item>
+		<item quantity="other">%1$d dager før</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_option_same_day">På fristdagen</string>
+	<string name="feature_settings_mega_homework_remove">Fjern påminnelse</string>
+	<string name="feature_settings_mega_homework_same_day">På fristdagen kl. %1$s</string>
+	<string name="feature_settings_mega_homework_test">Send testvarsel</string>
+	<string name="feature_settings_mega_homework_test_desc">Viser hvordan en leksepåminnelse ser ut</string>
+	<string name="feature_settings_mega_homework_time">Tid</string>
+	<string name="feature_settings_mega_homework_when">Når?</string>
+	<string name="feature_settings_mega_lateness_ask_all">Spør i hver time</string>
+	<string name="feature_settings_mega_lateness_ask_all_desc">Ved starten av hver time spør et lydløst varsel «Er læreren her ennå?». Ett trykk på «Er her nå» lagrer minuttene.</string>
+	<string name="feature_settings_mega_lateness_category">Lærerens forsinkelse</string>
+	<string name="feature_settings_mega_lateness_how">Slik fungerer det</string>
+	<string name="feature_settings_mega_lateness_how_desc">Avlyste timer, skjulte fag og andre halvdel av en dobbelttime hoppes over. Med MEGA Untis-klokkeappen vises spørsmålet også på klokken (kort vibrasjon) – bare trykk «Er her nå» der. Snitt per lærer: Mer → Lærerens forsinkelse. Alt blir på telefonen din.</string>
+	<string name="feature_settings_mega_lateness_teacher_unknown">Lærer som ikke er i gjeldende timeplan</string>
+	<string name="feature_settings_mega_lateness_teachers">Velg lærere</string>
+	<string name="feature_settings_mega_lateness_teachers_all">Det spørres i hver time (se over)</string>
+	<plurals name="feature_settings_mega_lateness_teachers_count">
+		<item quantity="one">%d lærer valgt</item>
+		<item quantity="other">%d lærere valgt</item>
+	</plurals>
+	<string name="feature_settings_mega_lateness_teachers_desc">Du blir bare spurt ved starten av timer med disse lærerne.</string>
+	<string name="feature_settings_mega_lateness_teachers_empty">Fant ingen lærere i timeplanen din. Åpne timeplanen én gang mens du er på nett, og prøv igjen.</string>
+	<string name="feature_settings_mega_lateness_teachers_none">Ingen lærer valgt – ingen varsler</string>
+	<string name="feature_settings_mega_long_subject_names">Fullstendige fagnavn</string>
+	<string name="feature_settings_mega_long_subject_names_desc">Vis «Matematikk» i stedet for «M» i timeplanen</string>
+	<string name="feature_settings_mega_marker">Linje for nåværende tid</string>
+	<string name="feature_settings_mega_new_category">Nytt fra skolen</string>
+	<string name="feature_settings_mega_new_check">Sjekk nå</string>
+	<string name="feature_settings_mega_new_check_desc">Se etter nye meldinger, lekser og prøver med en gang</string>
+	<string name="feature_settings_mega_new_exams">Nye prøver</string>
+	<string name="feature_settings_mega_new_exams_desc">Varsel så snart en ny prøve blir registrert</string>
+	<string name="feature_settings_mega_new_homework">Nye lekser</string>
+	<string name="feature_settings_mega_new_homework_desc">Varsel så snart en lærer legger inn nye lekser</string>
+	<string name="feature_settings_mega_new_interval">Hvor ofte det skal sjekkes</string>
+	<string name="feature_settings_mega_new_interval_desc">bare med internett, Android kan utsette det litt for å spare batteri</string>
+	<string-array name="feature_settings_mega_new_interval_labels">
+		<item>Hvert 30. minutt</item>
+		<item>Hver time</item>
+		<item>Hver 2. time</item>
+		<item>Hver 4. time</item>
+	</string-array>
+	<string name="feature_settings_mega_new_messages">Nye meldinger</string>
+	<string name="feature_settings_mega_new_messages_desc">Varsel når en ny melding eller dagens melding kommer</string>
+	<string name="feature_settings_mega_new_test">Send testvarsel</string>
+	<string name="feature_settings_mega_new_test_desc">Viser hvordan et varsel ser ut</string>
+	<string name="feature_settings_mega_notif_notes_category">Timenotater</string>
+	<string name="feature_settings_mega_notif_notes_info">Påminnelser for notatene dine</string>
+	<string name="feature_settings_mega_notif_notes_info_desc">Stilles inn direkte på notatet: trykk på en time → «Mitt notat» → velg når du vil bli påminnet</string>
+	<string name="feature_settings_mega_notif_other_category">Annet</string>
+	<string name="feature_settings_mega_notif_overview_active_title">Slått på</string>
+	<string name="feature_settings_mega_notif_overview_allowed">Tillatt ✓ – her kan du dempe enkelte typer (f.eks. bare meldinger)</string>
+	<string name="feature_settings_mega_notif_overview_category">Oversikt</string>
+	<string name="feature_settings_mega_notif_overview_denied">Ikke tillatt – trykk for å tillate varsler for appen</string>
+	<string name="feature_settings_mega_notif_overview_none">Ingenting ennå – velg nedenfor hva du vil bli varslet om</string>
+	<string name="feature_settings_mega_notif_overview_system">Varsler i Android-innstillingene</string>
+	<string name="feature_settings_mega_notif_short_breaks">Pauseinfo</string>
+	<string name="feature_settings_mega_notif_short_changes">Timeplanendringer</string>
+	<string name="feature_settings_mega_notif_short_exams">Prøvepåminnelser</string>
+	<string name="feature_settings_mega_notif_short_homework">Leksepåminnelser</string>
+	<string name="feature_settings_mega_notif_short_messages">Nye meldinger</string>
+	<string name="feature_settings_mega_notif_short_new_exams">Nye prøver</string>
+	<string name="feature_settings_mega_notif_short_new_homework">Nye lekser</string>
+	<string name="feature_settings_mega_notif_short_wake_up">Alarm</string>
+	<string name="feature_settings_mega_page_background">Bakgrunn og ferier</string>
+	<string name="feature_settings_mega_page_background_desc">Bakgrunnsfarger, tidslinje og feriebilder</string>
+	<string name="feature_settings_mega_page_colors">Timefarger</string>
+	<string name="feature_settings_mega_page_colors_desc">Vanlige timer, forhåndsvisningstimer, endringer, prøver og avlysninger</string>
+	<string name="feature_settings_mega_page_glass_off">Glasseffekt overalt, farger, dekkevne og uskarphet</string>
+	<string name="feature_settings_mega_page_glass_on">På – %1$s</string>
+	<string name="feature_settings_mega_page_layout">Størrelse og skrift</string>
+	<string name="feature_settings_mega_page_layout_desc">Avstand, hjørner og tekst i timene</string>
+	<string name="feature_settings_mega_preset_autumn">Høst</string>
+	<string name="feature_settings_mega_preset_berry">Bær</string>
+	<string name="feature_settings_mega_preset_berry_subjects">Bærmiks</string>
+	<string name="feature_settings_mega_preset_candy">Godteri</string>
+	<string name="feature_settings_mega_preset_cherry">Kirsebær</string>
+	<string name="feature_settings_mega_preset_coffee">Kaffe</string>
+	<string name="feature_settings_mega_preset_forest">Skog</string>
+	<string name="feature_settings_mega_preset_forest_subjects">Skoglysning</string>
+	<string name="feature_settings_mega_preset_glass_dark">Mørkt glass</string>
+	<string name="feature_settings_mega_preset_glass_light">Lyst glass</string>
+	<string name="feature_settings_mega_preset_ice">Is</string>
+	<string name="feature_settings_mega_preset_lagoon">Lagune</string>
+	<string name="feature_settings_mega_preset_lavender">Lavendel</string>
+	<string name="feature_settings_mega_preset_mega">MEGA standard</string>
+	<string name="feature_settings_mega_preset_midnight">Midnatt</string>
+	<string name="feature_settings_mega_preset_mint">Mynte</string>
+	<string name="feature_settings_mega_preset_mono">Enkel</string>
+	<string name="feature_settings_mega_preset_neon">Neon</string>
+	<string name="feature_settings_mega_preset_neon_glass">Gjennomsiktig neon</string>
+	<string name="feature_settings_mega_preset_night">Natt</string>
+	<string name="feature_settings_mega_preset_night_subjects">Nattehimmel</string>
+	<string name="feature_settings_mega_preset_ocean">Hav</string>
+	<string name="feature_settings_mega_preset_pastel">Pastell</string>
+	<string name="feature_settings_mega_preset_pastel_glass">Gjennomsiktig pastell</string>
+	<string name="feature_settings_mega_preset_rainbow">Regnbue</string>
+	<string name="feature_settings_mega_preset_retro">Retro</string>
+	<string name="feature_settings_mega_preset_rose">Rose</string>
+	<string name="feature_settings_mega_preset_sea">Sjø</string>
+	<string name="feature_settings_mega_preset_sky">Himmel</string>
+	<string name="feature_settings_mega_preset_sunset">Solnedgang</string>
+	<string name="feature_settings_mega_preset_sunset_subjects">Solnedgangsglød</string>
+	<string name="feature_settings_mega_preset_vibrant">Livlig</string>
+	<string name="feature_settings_mega_presets">Fargepakker</string>
+	<string name="feature_settings_mega_presets_desc_subject">Hvert fag får automatisk sin egen farge (f.eks. matte blå, tysk gul). Endringer som avlysninger beholder sine egne farger. Leksehuset får en passende farge.</string>
+	<string name="feature_settings_mega_presets_desc_transparent">Gjennomsiktige farger – bakgrunnen, fagbilder og mørk/OLED-modus skinner gjennom</string>
+	<string name="feature_settings_mega_presets_desc_uniform">Alle vanlige timer har samme farge, slik at endringer som avlysninger, vikartimer eller prøver skiller seg ut. Leksehuset får en passende farge.</string>
+	<string name="feature_settings_mega_presets_tab_subject">Per fag</string>
+	<string name="feature_settings_mega_presets_tab_transparent">Gjennomsiktig</string>
+	<string name="feature_settings_mega_presets_tab_uniform">Én farge</string>
+	<string name="feature_settings_mega_preview">Forhåndsvisning</string>
+	<string name="feature_settings_mega_regular_custom">Egendefinert farge</string>
+	<string name="feature_settings_mega_regular_mode">Farge på vanlige timer</string>
+	<string-array name="feature_settings_mega_regular_mode_entries">
+		<item>Automatisk per fag</item>
+		<item>Appens temafarge (Material You)</item>
+		<item>Én egendefinert farge</item>
+	</string-array>
+	<string name="feature_settings_mega_report_now">Rapporter et problem</string>
+	<string name="feature_settings_mega_report_now_desc">Beskriv kort hva som ikke fungerer, og send det til utvikleren</string>
+	<string name="feature_settings_mega_reports_enable_desc">Etter et krasj spør appen ved neste oppstart om du vil sende en rapport</string>
+	<string name="feature_settings_mega_search">Søk i innstillinger</string>
+	<string name="feature_settings_mega_search_clear">Tøm søket</string>
+	<string name="feature_settings_mega_search_empty">Fant ingen innstilling</string>
+	<string name="feature_settings_mega_select_all">Velg alle</string>
+	<string name="feature_settings_mega_select_none">Velg ingen</string>
+	<string name="feature_settings_mega_standard">Standard</string>
+	<string name="feature_settings_mega_status_cancelled">Avlyst</string>
+	<string name="feature_settings_mega_status_exam">Prøve</string>
+	<string name="feature_settings_mega_status_irregular">Endring</string>
+	<string name="feature_settings_mega_status_projected">Forhåndsvisning</string>
+	<string name="feature_settings_mega_status_regular">Vanlig</string>
+	<string name="feature_settings_mega_status_teacher_absent">Lærer borte</string>
+	<string name="feature_settings_mega_strike_cancelled">Stryk over avlyste timer</string>
+	<string name="feature_settings_mega_subject_apply">Bruk</string>
+	<string name="feature_settings_mega_subject_auto">Automatisk</string>
+	<string name="feature_settings_mega_subject_color">Farge</string>
+	<string name="feature_settings_mega_subject_colors">Fagfarger og -bilder</string>
+	<string name="feature_settings_mega_subject_colors_desc">Gi hvert fag sin egen farge eller sitt eget bilde</string>
+	<string name="feature_settings_mega_subject_colors_empty">Ingen fag er lastet ennå. Åpne timeplanen én gang først.</string>
+	<string name="feature_settings_mega_subject_colors_hint">Trykk på et fag for å velge en farge. Fagfarger brukes når «Farge på vanlige timer» er satt til «Automatisk per fag».</string>
+	<string name="feature_settings_mega_subject_colors_title">Fagfarger og -bilder</string>
+	<string name="feature_settings_mega_subject_custom">Egendefinert farge</string>
+	<string name="feature_settings_mega_subject_custom_color">Velg hvilken som helst farge…</string>
+	<string name="feature_settings_mega_subject_custom_color_title">Velg en farge</string>
+	<string name="feature_settings_mega_subject_image">Eget bilde</string>
+	<string name="feature_settings_mega_subject_image_change">Annet bilde</string>
+	<string name="feature_settings_mega_subject_image_desc">Bildet erstatter fargen på vanlige timer. Avlyste timer, vikartimer, prøver og timer der læreren er borte, beholder statusfargen sin.</string>
+	<string name="feature_settings_mega_subject_image_pick">Velg bilde</string>
+	<string name="feature_settings_mega_subject_image_remove">Fjern</string>
+	<string name="feature_settings_mega_subject_more_colors">Flere farger</string>
+	<string name="feature_settings_mega_subject_opacity">Dekkevne: %1$d %%</string>
+	<string name="feature_settings_mega_subject_palette">Fargepalett for fagene</string>
+	<string-array name="feature_settings_mega_subject_palette_entries">
+		<item>Rolig (standard)</item>
+		<item>Livlig</item>
+		<item>Pastell</item>
+		<item>Godteri</item>
+		<item>Høst</item>
+		<item>Sjø</item>
+		<item>Gjennomsiktig pastell</item>
+		<item>Gjennomsiktig neon</item>
+		<item>Skog</item>
+		<item>Solnedgang</item>
+		<item>Bær</item>
+		<item>Is</item>
+		<item>Regnbue</item>
+		<item>Natt</item>
+		<item>Retro</item>
+	</string-array>
+	<string name="feature_settings_mega_subject_suggestions">Forslag</string>
+	<string name="feature_settings_mega_subjects_all">Alle fag på skolen</string>
+	<string name="feature_settings_mega_subjects_mine">Mine fag</string>
+	<string name="feature_settings_mega_subjects_show_all">Vis alle fag på skolen (%d)</string>
+	<string name="feature_settings_mega_subjects_show_mine">Vis bare mine fag</string>
+	<string name="feature_settings_mega_theme_color_desc">Farge på knapper og menyer</string>
+	<string name="feature_settings_mega_wake_up_category">Vekkerklokke</string>
+	<string name="feature_settings_mega_wake_up_enable">Vekkerklokke før første time</string>
+	<string name="feature_settings_mega_wake_up_enable_desc">Ringer før den første timen som faktisk blir holdt. Avlyste timer, ferier og fridager tas med i beregningen.</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms">Nøyaktige alarmer er ikke tillatt</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms_desc">Uten denne tillatelsen kan alarmen ringe noen minutter for sent. Trykk for å tillate.</string>
+	<string name="feature_settings_mega_wake_up_fullscreen">Vis på låseskjermen</string>
+	<string name="feature_settings_mega_wake_up_fullscreen_desc">Tillat fullskjermvarsler slik at alarmen vises over låseskjermen</string>
+	<string name="feature_settings_mega_wake_up_minutes">Minutter før første time</string>
+	<string name="feature_settings_mega_wake_up_next">Neste alarm</string>
+	<string name="feature_settings_mega_wake_up_next_none">Ingen timer de neste dagene</string>
+	<string name="feature_settings_mega_wake_up_next_off">Slått av</string>
+	<string name="feature_settings_mega_wake_up_next_snoozed">%1$s (slumret)</string>
+	<string name="feature_settings_mega_wake_up_next_value">%1$s (første time %2$s: %3$s)</string>
+	<string name="feature_settings_mega_wake_up_snooze">Slumretid</string>
+	<string name="feature_settings_mega_wake_up_sound">Lyd</string>
+	<string name="feature_settings_mega_wake_up_sound_desc">Spiller alarmlyden din med alarmvolum</string>
+	<string name="feature_settings_mega_wake_up_test">Test alarmen</string>
+	<string name="feature_settings_mega_wake_up_test_desc">Ringer med en gang</string>
+	<string name="feature_settings_mega_wake_up_vibrate">Vibrasjon</string>
+	<string name="feature_settings_mega_zoom_default">100 % (standard)</string>
+	<string name="feature_settings_mega_zoom_gesture">Klyp for å zoome</string>
+	<string name="feature_settings_mega_zoom_gesture_desc">Klyp med to fingre i timeplanen for å gjøre den større eller mindre. Størrelsen huskes.</string>
+	<string name="feature_settings_mega_zoom_level">Størrelse på timeplanen</string>
+	<string name="feature_settings_preference_app_language">Appspråk</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable">Nøyaktig automatisk demping er ikke tilgjengelig</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable_desc">For at automatisk demping skal slås på til riktig tid, gi %1$s tillatelse til å planlegge nøyaktige alarmer.\nTrykk for å gå til innstillingene.</string>
+	<string name="feature_settings_preference_automute_preferences">Innstillinger for automatisk demping</string>
+	<string name="feature_settings_preference_category_display_options">Visningsalternativer</string>
+	<string name="feature_settings_preference_category_notifications_break">Pausevarsler</string>
+	<string name="feature_settings_preference_category_reports">Feilrapportering</string>
+	<string name="feature_settings_preference_info_based_on">Basert på BetterUntis</string>
+	<string name="feature_settings_preference_info_based_on_desc">Denne appen er basert på BetterUntis av SapuSeven (GPL-3.0)</string>
+	<string name="feature_settings_preference_info_changelog">Hva er nytt? (versjonshistorikk)</string>
+	<string name="feature_settings_preference_info_changelog_desc">Alle endringer i hver MEGA Untis-versjon</string>
+	<string name="feature_settings_preference_info_debug_taps">%d trykk til for å åpne API-diagnostikken</string>
+	<string name="feature_settings_preference_info_export_logs">Eksporter logger</string>
+	<string name="feature_settings_preference_info_export_logs_desc">Lagre appens logg som tekstfil og del den (passord og tokener fjernes)</string>
+	<string name="feature_settings_preference_info_export_logs_failed">Loggen kunne ikke eksporteres</string>
+	<string name="feature_settings_preference_info_license">Lisens</string>
+	<string name="feature_settings_preference_info_onboarding">Introduksjon</string>
+	<string name="feature_settings_preference_info_onboarding_desc">Vis den korte omvisningen i appen igjen</string>
+	<string name="feature_settings_preference_info_privacy">Eksternt innhold</string>
+	<string name="feature_settings_preference_info_privacy_desc">Bidragsytere lastes fra GitHub. Les personvernerklæringen deres for mer informasjon.</string>
+	<string name="feature_settings_preference_info_privacy_policy">Personvernerklæring</string>
+	<string name="feature_settings_preference_info_update_auto">Se etter oppdateringer automatisk</string>
+	<string name="feature_settings_preference_info_update_auto_desc">Høyst én gang om dagen når appen starter</string>
+	<string name="feature_settings_preference_info_update_check">Se etter oppdateringer</string>
+	<string name="feature_settings_preference_info_update_check_desc">Se etter en ny versjon på GitHub og installer den direkte</string>
+	<string name="feature_settings_preference_info_update_test">Tilby testversjoner</string>
+	<string name="feature_settings_preference_info_update_test_desc">Tilby også nye versjoner som fortsatt testes (kan inneholde feil). Av: bare stabile versjoner</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable">Nøyaktige varsler er ikke tilgjengelige</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable_desc">For at alle varsler skal komme til riktig tid, gi %1$s tillatelse til å planlegge nøyaktige alarmer.\nTrykk for å gå til innstillingene.</string>
+	<string name="feature_settings_preference_reports_enable">Tilby rapport etter krasj</string>
+	<string name="feature_settings_preference_reports_info">Om feilrapportering</string>
+	<string name="feature_settings_preference_reports_info_desc">Hvis noe ikke fungerer eller appen krasjer, kan du sende en rapport her. Den sendes via WhatsApp, e-post eller lignende – du ser nøyaktig hva den inneholder på forhånd. Passord og innloggingsdata fjernes automatisk.</string>
+	<string name="feature_settings_preference_timetable_range_index_reset_desc">Timenumrene starter alltid på 1</string>
+	<string name="feature_settings_preferences_default_color">Standardfarge</string>
+	<string name="feature_settings_preferences_general_summary">Språk, lydløs i timene, feilrapporter</string>
+	<string name="feature_settings_preferences_info_summary">Versjon, lisens, bidragsytere</string>
+	<string name="feature_settings_preferences_notifications_summary">Sanntidsmodus, leksepåminnelser, pauseinfo</string>
+	<string name="feature_settings_preferences_styling_summary">Fargepakker, farger, fagbilder, tekst og størrelse, mørk modus, appikon</string>
+	<string name="feature_settings_preferences_theme_color">Temafarge</string>
+	<string name="feature_settings_preferences_theme_color_system">Systemets temafarge</string>
+	<string name="feature_settings_preferences_timetable_summary">Personlig timeplan, avlyste timer, viste timer, nå og neste</string>
+</resources>

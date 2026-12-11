@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="all_back">返回</string>
+	<string name="all_datepicker_month_next">下个月</string>
+	<string name="all_datepicker_month_previous">上个月</string>
+	<string name="all_datepicker_select">选择日期</string>
+	<string name="all_timepicker_select">选择时间</string>
+	<string name="core_ui_action_close">关闭</string>
+	<string name="core_ui_app_icon_calendar">日历</string>
+	<string name="core_ui_app_icon_category_classic">经典图标</string>
+	<string name="core_ui_app_icon_category_featured">精选</string>
+	<string name="core_ui_app_icon_category_gradient">渐变</string>
+	<string name="core_ui_app_icon_category_solid">纯色</string>
+	<string name="core_ui_app_icon_changed">应用图标已更改。主屏幕可能需要几秒钟。</string>
+	<string name="core_ui_app_icon_classic">经典</string>
+	<string name="core_ui_app_icon_classic_dark">经典深色</string>
+	<string name="core_ui_app_icon_classic_red">经典红色</string>
+	<string name="core_ui_app_icon_close">关闭</string>
+	<string name="core_ui_app_icon_custom">自定义图片作为快捷方式…</string>
+	<string name="core_ui_app_icon_custom_desc">从相册中选一张照片，作为快捷方式放到主屏幕上。（Android 不允许把任意图片设为真正的应用图标。）</string>
+	<string name="core_ui_app_icon_custom_failed">无法创建快捷方式。小米手机：应用信息 → 其他权限 → 允许\"桌面快捷方式\"。</string>
+	<string name="core_ui_app_icon_custom_requested">请在主屏幕上确认快捷方式。如果没有出现：应用信息 → 其他权限 → 允许\"桌面快捷方式\"。</string>
+	<string name="core_ui_app_icon_desc">选择 MEGA Untis 在主屏幕上的样子</string>
+	<string name="core_ui_app_icon_grid_dark">课程表深色</string>
+	<string name="core_ui_app_icon_grid_light">课程表浅色</string>
+	<string name="core_ui_app_icon_hint">注意：切换后，图标可能会出现在主屏幕的其他位置。</string>
+	<string name="core_ui_app_icon_mega">MEGA（默认）</string>
+	<string name="core_ui_app_icon_mega_aurora">北极光</string>
+	<string name="core_ui_app_icon_mega_blue">蓝色</string>
+	<string name="core_ui_app_icon_mega_bluehour">蓝调时刻</string>
+	<string name="core_ui_app_icon_mega_dark">深色</string>
+	<string name="core_ui_app_icon_mega_dusk">黄昏</string>
+	<string name="core_ui_app_icon_mega_flame">火焰</string>
+	<string name="core_ui_app_icon_mega_glass">玻璃</string>
+	<string name="core_ui_app_icon_mega_golden">黄金时刻</string>
+	<string name="core_ui_app_icon_mega_green">绿色</string>
+	<string name="core_ui_app_icon_mega_light">浅色</string>
+	<string name="core_ui_app_icon_mega_midnight">午夜</string>
+	<string name="core_ui_app_icon_mega_minimal">极简</string>
+	<string name="core_ui_app_icon_mega_neon">霓虹</string>
+	<string name="core_ui_app_icon_mega_night">星夜</string>
+	<string name="core_ui_app_icon_mega_ocean">海洋</string>
+	<string name="core_ui_app_icon_mega_pixel">像素风</string>
+	<string name="core_ui_app_icon_mega_rainbow">彩虹</string>
+	<string name="core_ui_app_icon_mega_red">红色</string>
+	<string name="core_ui_app_icon_mega_sunrise">日出</string>
+	<string name="core_ui_app_icon_mega_sunset">日落</string>
+	<string name="core_ui_app_icon_mega_violet">紫罗兰</string>
+	<string name="core_ui_app_icon_open_app_info">打开应用信息</string>
+	<string name="core_ui_app_icon_title">应用图标</string>
+	<string name="core_ui_app_icon_u_black">U 黑色</string>
+	<string name="core_ui_app_icon_u_blue">U 蓝色</string>
+	<string name="core_ui_app_icon_u_green">U 绿色</string>
+	<string name="core_ui_app_icon_u_pink">U 粉色</string>
+	<string name="core_ui_app_icon_u_purple">U 紫色</string>
+	<string name="core_ui_app_icon_u_red">U 红色</string>
+	<string name="core_ui_app_icon_u_teal">U 青色</string>
+	<string name="core_ui_button_cancel">取消</string>
+	<string name="core_ui_button_copy">复制</string>
+	<string name="core_ui_button_ok">确定</string>
+	<string name="core_ui_link_open">打开链接</string>
+	<string name="core_ui_onboarding_back">返回</string>
+	<string-array name="core_ui_onboarding_more_points">
+		<item>统计：哪位老师缺勤了多少次（最近一个月、半学年或整个学年）</item>
+		<item>老师迟到：记录老师迟到多久并查看平均值</item>
+		<item>其他班级、老师和教室的课程表，以及空闲教室</item>
+		<item>信息中心：消息、作业（可勾选！）、考试和缺勤</item>
+		<item>成绩和“我还需要多少？”计算器——显示达到目标所需的分数</item>
+	</string-array>
+	<string name="core_ui_onboarding_more_text">更多功能请看“更多”和信息中心。</string>
+	<string name="core_ui_onboarding_more_title">还有更多</string>
+	<string name="core_ui_onboarding_news_enable">🔔 有新消息、作业和考试时通知我</string>
+	<string name="core_ui_onboarding_news_enabled">✓ 已开启</string>
+	<string name="core_ui_onboarding_next">下一步</string>
+	<string name="core_ui_onboarding_notes_text">点击一节课 → “我的笔记”。例如写下“带运动服”，并在前一天晚上、早上或上课前不久收到提醒。有笔记的课会显示一个黄色小标记。</string>
+	<string name="core_ui_onboarding_notes_title">你自己的笔记</string>
+	<string-array name="core_ui_onboarding_notify_points">
+		<item>实时课程表变动（取消、代课、换教室）</item>
+		<item>新消息、作业和考试</item>
+		<item>作业、考试和笔记提醒</item>
+		<item>第一节课前的闹钟——第一节课取消时会自动调整</item>
+	</string-array>
+	<string name="core_ui_onboarding_notify_text">应用可以给你发通知——内容由你决定。所有设置都可在 设置 → 通知 中更改。</string>
+	<string name="core_ui_onboarding_notify_title">随时掌握最新动态</string>
+	<string name="core_ui_onboarding_now_text">顶部显示当前正在上的课和下一节课，并带有“还剩 12 分钟”或“5 分钟后”等小提示，让你随时知道还有多久。</string>
+	<string name="core_ui_onboarding_now_title">现在和接下来</string>
+	<string-array name="core_ui_onboarding_settings_points">
+		<item>颜色、配色包和玻璃效果</item>
+		<item>选择你自己的应用图标</item>
+		<item>隐藏你不上的科目</item>
+		<item>主屏幕小组件和 Wear OS 手表</item>
+		<item>顶部搜索可以找到每一项设置</item>
+		<item>你可以随时再次打开本导览：设置 → 关于</item>
+	</string-array>
+	<string name="core_ui_onboarding_settings_text">在设置中几乎可以调整一切。</string>
+	<string name="core_ui_onboarding_settings_title">打造你的专属应用</string>
+	<string name="core_ui_onboarding_skip">跳过</string>
+	<string name="core_ui_onboarding_start">开始吧！</string>
+	<string-array name="core_ui_onboarding_timetable_points">
+		<item>向左或向右滑动查看其他周</item>
+		<item>点击一节课查看全部详情：老师、教室、作业、教学内容</item>
+		<item>取消的课、代课和换教室会用颜色标出</item>
+		<item>下拉刷新</item>
+		<item>小房子表示有作业的课</item>
+	</string-array>
+	<string name="core_ui_onboarding_timetable_text">一周安排，一目了然。</string>
+	<string name="core_ui_onboarding_timetable_title">你的课程表</string>
+	<string name="core_ui_onboarding_welcome_text">你的课程表——更好看，更聪明。下面带你快速了解最重要的功能，只需一分钟。</string>
+	<string name="core_ui_onboarding_welcome_title">欢迎使用 MEGA Untis</string>
+	<string name="core_ui_picker_available">可用（%1$d）</string>
+	<string name="core_ui_picker_classes">班级</string>
+	<string name="core_ui_picker_close">关闭</string>
+	<string name="core_ui_picker_done">完成</string>
+	<string name="core_ui_picker_empty">这里什么都没有</string>
+	<string name="core_ui_picker_locked">无权访问（%1$d）</string>
+	<string name="core_ui_picker_locked_desc">你的学校没有把这些课程表开放给你的账号。</string>
+	<string name="core_ui_picker_locked_item">无权访问</string>
+	<string name="core_ui_picker_no_results">未找到任何内容</string>
+	<string name="core_ui_picker_personal">我的课程表</string>
+	<string name="core_ui_picker_rooms">教室</string>
+	<string name="core_ui_picker_search">搜索…</string>
+	<string name="core_ui_picker_search_classes">搜索班级…</string>
+	<string name="core_ui_picker_search_clear">清除搜索</string>
+	<string name="core_ui_picker_search_rooms">搜索教室…</string>
+	<string name="core_ui_picker_search_teachers">搜索老师…</string>
+	<string name="core_ui_picker_select_type">在上方选择班级、老师或教室</string>
+	<string name="core_ui_picker_selected">已选择</string>
+	<string name="core_ui_picker_teachers">老师</string>
+	<string name="core_ui_profiles_show">显示用户列表</string>
+	<string name="core_ui_report_cancel">取消</string>
+	<string name="core_ui_report_crash_text">抱歉！应用上次崩溃了。要发送一份简短报告以便修复问题吗？</string>
+	<string name="core_ui_report_crash_title">MEGA Untis 崩溃了</string>
+	<string name="core_ui_report_description">发生了什么？</string>
+	<string name="core_ui_report_description_hint">例如\"我点了周一第 3 节课，应用就关闭了\"</string>
+	<string name="core_ui_report_include_technical">附上技术信息（设备、应用版本、错误日志）</string>
+	<string name="core_ui_report_not_now">以后再说</string>
+	<string name="core_ui_report_privacy">密码、令牌和其他登录数据会被自动移除。你的课程表不会被发送。</string>
+	<string name="core_ui_report_send">发送…</string>
+	<string name="core_ui_report_send_email">电子邮件</string>
+	<string name="core_ui_report_text">描述出了什么问题。报告会通过 WhatsApp、电子邮件或你选择的其他应用发送——发送前你可以看到完整内容。</string>
+	<string name="core_ui_report_title">报告问题</string>
+	<string name="core_ui_update_after_hint">更新后，应用会再次展示所有新功能。</string>
+	<string name="core_ui_update_available">版本 %1$s 可用</string>
+	<string name="core_ui_update_changes">新功能</string>
+	<string name="core_ui_update_check_failed">无法检查更新。请检查网络连接。</string>
+	<string name="core_ui_update_checking">正在检查更新…</string>
+	<string name="core_ui_update_download_failed">下载失败。你可以重试或打开下载页面。</string>
+	<string name="core_ui_update_downloading">正在下载更新…</string>
+	<string name="core_ui_update_failed_title">更新失败</string>
+	<string name="core_ui_update_install">安装</string>
+	<string name="core_ui_update_installed">已安装：%1$s</string>
+	<string name="core_ui_update_later">稍后</string>
+	<string name="core_ui_update_more_versions">自你的版本以来所有版本的变化：</string>
+	<string name="core_ui_update_now">立即更新</string>
+	<string name="core_ui_update_open_page">打开下载页面</string>
+	<string name="core_ui_update_permission">请在刚刚打开的设置中允许 MEGA Untis 安装应用，然后返回并点击“安装”。</string>
+	<string name="core_ui_update_ready">准备安装</string>
+	<string name="core_ui_update_ready_desc">将打开 Android 安装程序。你的数据会被保留。</string>
+	<string name="core_ui_update_retry">重试</string>
+	<string name="core_ui_update_skip">跳过此版本</string>
+	<string name="core_ui_update_test_hint">🧪 测试版——仍在测试中的新功能，可能包含错误。</string>
+	<string name="core_ui_update_up_to_date">没有可用更新</string>
+	<string name="core_ui_update_up_to_date_desc">你正在使用最新版本（%1$s）。</string>
+	<string name="core_ui_userlist">管理用户</string>
+	<string name="core_ui_whats_new_history">版本历史</string>
+	<string name="core_ui_whats_new_ok">知道了</string>
+	<string name="core_ui_whats_new_since">自上次更新以来 %1$d 个版本中的所有变化：</string>
+	<string name="core_ui_whats_new_title">有什么新功能？</string>
+	<string name="core_ui_whats_new_version">版本 %1$s</string>
+	<string name="errormessagedictionary_second_factor_requried">需要 2FA 令牌。</string>
+	<string name="login_demo">试用演示</string>
+	<string name="logindatainput_2fa">双重身份验证</string>
+	<string name="logindatainput_dialog_qrcodeinvalid_text">扫描的二维码格式无效，或 MEGA Untis 不支持。</string>
+	<string name="logindatainput_dialog_qrcodeinvalid_title">无效的二维码</string>
+	<string name="logindatainput_key_saved">密钥或密码（已保存）</string>
+	<string name="logindatainput_profilename">配置文件名称（可选）</string>
+	<string name="preference_dark_theme_auto">跟随系统</string>
+</resources>

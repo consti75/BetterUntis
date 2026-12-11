@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_roomfinder_current_hour">%1$s, %2$s. time</string>
+	<string name="feature_roomfinder_item_desc_free_day">Dette rommet er ledig resten av dagen.</string>
+	<string name="feature_roomfinder_item_desc_free_week">Dette rommet er ledig resten av uken.</string>
+	<string name="feature_roomfinder_title">Ledige rom</string>
+</resources>

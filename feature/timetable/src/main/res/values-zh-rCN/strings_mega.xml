@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_timetable_add_bookmark">添加课程表</string>
+	<string name="feature_timetable_delete_bookmark_dialog_message">要删除这个书签吗？</string>
+	<string name="feature_timetable_dialog_user_delete_message">确定要删除此配置文件吗？</string>
+	<string name="feature_timetable_dialog_user_delete_title">删除配置文件？</string>
+	<string name="feature_timetable_elementpicker_timetable_select">选择课程表</string>
+	<string name="feature_timetable_exam">考试</string>
+	<string name="feature_timetable_homework">作业</string>
+	<string name="feature_timetable_lesson_info">信息</string>
+	<string name="feature_timetable_lesson_online">线上进行</string>
+	<string name="feature_timetable_lesson_projected">%1$s（预览）</string>
+	<string name="feature_timetable_lesson_teacher_absent">%1$s（老师缺席）</string>
+	<string name="feature_timetable_mega_absence_absent">缺席</string>
+	<string name="feature_timetable_mega_absence_end">缺勤结束时间</string>
+	<string name="feature_timetable_mega_absence_present">出席</string>
+	<string name="feature_timetable_mega_absence_start">缺勤开始时间</string>
+	<string name="feature_timetable_mega_glance_break">课间</string>
+	<plurals name="feature_timetable_mega_glance_break_left">
+		<item quantity="other">下一节课还有 %1$d 分钟</item>
+	</plurals>
+	<string name="feature_timetable_mega_glance_free">空闲</string>
+	<string name="feature_timetable_mega_glance_free_desc">今天没有更多课了</string>
+	<string name="feature_timetable_mega_glance_in">%1$d 分钟后</string>
+	<string name="feature_timetable_mega_glance_left">还剩 %1$d 分钟</string>
+	<string name="feature_timetable_mega_glance_none">没有下一节课</string>
+	<string name="feature_timetable_mega_glance_tomorrow">明天 %1$s</string>
+	<string name="feature_timetable_mega_glance_until">直到 %1$s</string>
+	<plurals name="feature_timetable_mega_holiday_back">
+		<item quantity="other">%1$s – 还有 %2$d 天开学</item>
+	</plurals>
+	<string name="feature_timetable_mega_holiday_back_tomorrow">%1$s – 明天开学</string>
+	<string name="feature_timetable_mega_holiday_last_day">%1$s – 今天是最后一个上学日</string>
+	<plurals name="feature_timetable_mega_holiday_school_days">
+		<item quantity="other">还有 %2$d 个上学日到%1$s</item>
+	</plurals>
+	<string name="feature_timetable_mega_holiday_tomorrow">%1$s从明天开始</string>
+	<string name="feature_timetable_mega_homework">作业</string>
+	<string name="feature_timetable_mega_homework_done">已完成</string>
+	<string name="feature_timetable_mega_homework_due">截止 %1$s</string>
+	<string name="feature_timetable_mega_homework_due_here">本节课截止</string>
+	<string name="feature_timetable_mega_homework_given">布置于 %1$s</string>
+	<string name="feature_timetable_mega_homework_given_here">本节课布置</string>
+	<string name="feature_timetable_mega_homework_icon">待交作业</string>
+	<string name="feature_timetable_mega_homework_mark_done">标记为完成</string>
+	<string name="feature_timetable_mega_homework_mark_open">标记为未完成</string>
+	<string name="feature_timetable_mega_homework_other">作业</string>
+	<string name="feature_timetable_mega_info">笔记</string>
+	<string name="feature_timetable_mega_lateness_add_later">老师迟到了多久？</string>
+	<string name="feature_timetable_mega_lateness_arrived_now">老师已到</string>
+	<string name="feature_timetable_mega_lateness_ask">上课开始时询问</string>
+	<string name="feature_timetable_mega_lateness_ask_all_on">已为每节课开启（设置 → 通知）</string>
+	<string name="feature_timetable_mega_lateness_ask_desc">一条带“已到”按钮的静音通知——适用于这位老师的每节课</string>
+	<string name="feature_timetable_mega_lateness_average">平均迟到 %1$d 分钟</string>
+	<string name="feature_timetable_mega_lateness_average_on_time">平均准时</string>
+	<string name="feature_timetable_mega_lateness_close">关闭</string>
+	<plurals name="feature_timetable_mega_lateness_count">
+		<item quantity="other">已记录 %d 次</item>
+	</plurals>
+	<string name="feature_timetable_mega_lateness_delete">删除</string>
+	<string name="feature_timetable_mega_lateness_delete_desc">这位老师的平均值将从零重新开始。</string>
+	<string name="feature_timetable_mega_lateness_delete_title">删除 %1$s 的所有记录？</string>
+	<string name="feature_timetable_mega_lateness_later">上课开始时会出现按钮。</string>
+	<string name="feature_timetable_mega_lateness_minutes">%1$d 分钟</string>
+	<string name="feature_timetable_mega_lateness_none_yet">还没有记录</string>
+	<plurals name="feature_timetable_mega_lateness_now_minutes">
+		<item quantity="other">这节课已经开始 %d 分钟了</item>
+	</plurals>
+	<string name="feature_timetable_mega_lateness_now_on_time">这节课刚开始——老师进来时点一下。</string>
+	<string name="feature_timetable_mega_lateness_overview">老师迟到</string>
+	<string name="feature_timetable_mega_lateness_overview_empty">还没有记录。打开一节课，老师一进来就点“老师已到”。应用会计算上课开始以来的分钟数并算出平均值。</string>
+	<string name="feature_timetable_mega_lateness_overview_hint">只保存在这部手机上。记录的课越多，平均值越准确。</string>
+	<string name="feature_timetable_mega_lateness_range">%1$d–%2$d 分钟</string>
+	<string name="feature_timetable_mega_lateness_save">保存</string>
+	<string name="feature_timetable_mega_lateness_show_all">所有老师</string>
+	<string name="feature_timetable_mega_lateness_this_lesson">本节课：迟到 %1$d 分钟</string>
+	<string name="feature_timetable_mega_lateness_this_on_time">本节课：准时</string>
+	<string name="feature_timetable_mega_lateness_tile">老师迟到</string>
+	<string name="feature_timetable_mega_lateness_title">老师迟到</string>
+	<string name="feature_timetable_mega_lateness_usually">5 节课中有 4 节至少 %1$d 分钟</string>
+	<string name="feature_timetable_mega_lateness_was_on_time">准时到了</string>
+	<string name="feature_timetable_mega_more_other">更多功能</string>
+	<string name="feature_timetable_mega_more_profiles">配置文件</string>
+	<string name="feature_timetable_mega_more_remove_bookmark">取消收藏</string>
+	<string name="feature_timetable_mega_more_school">学校</string>
+	<string name="feature_timetable_mega_more_timetables">课程表</string>
+	<string name="feature_timetable_mega_more_title">更多</string>
+	<string name="feature_timetable_mega_nav_more">更多</string>
+	<string name="feature_timetable_mega_nav_timetable">课程表</string>
+	<string name="feature_timetable_mega_next">接下来</string>
+	<string name="feature_timetable_mega_note_add">添加笔记</string>
+	<string name="feature_timetable_mega_note_cancel">取消</string>
+	<string name="feature_timetable_mega_note_delete">删除</string>
+	<string name="feature_timetable_mega_note_edit">编辑笔记</string>
+	<string name="feature_timetable_mega_note_empty">给这节课写个笔记，例如“带计算器”。它只保存在你的手机上。</string>
+	<string name="feature_timetable_mega_note_hint">例如：带计算器</string>
+	<string name="feature_timetable_mega_note_icon">笔记</string>
+	<string name="feature_timetable_mega_note_reminder">提醒我</string>
+	<string name="feature_timetable_mega_note_reminder_before">上课前 10 分钟</string>
+	<string name="feature_timetable_mega_note_reminder_evening">前一天晚上（18:00）</string>
+	<string name="feature_timetable_mega_note_reminder_morning">早上（7:00）</string>
+	<string name="feature_timetable_mega_note_reminder_none">不提醒</string>
+	<string name="feature_timetable_mega_note_save">保存</string>
+	<string name="feature_timetable_mega_note_title">我的笔记</string>
+	<string name="feature_timetable_mega_notes">老师备注</string>
+	<string name="feature_timetable_mega_now">现在</string>
+	<string name="feature_timetable_mega_profile_active">使用中</string>
+	<string name="feature_timetable_mega_qr_cancel">取消</string>
+	<string name="feature_timetable_mega_qr_close">关闭</string>
+	<string name="feature_timetable_mega_qr_hint">在你另一台设备上的 MEGA Untis 或 Untis 应用中扫描（登录 › 扫描二维码）。</string>
+	<string name="feature_timetable_mega_qr_title">配置文件二维码</string>
+	<string name="feature_timetable_mega_qr_warning_confirm">显示二维码</string>
+	<string name="feature_timetable_mega_qr_warning_text">二维码包含你的个人访问密钥。任何扫描它的人都可以以你的身份登录，查看你的课程表、消息和缺勤记录。只用你自己的设备扫描，不要分享截图。</string>
+	<string name="feature_timetable_mega_qr_warning_title">请妥善保管此二维码</string>
+	<string name="feature_timetable_mega_refresh">刷新</string>
+	<string name="feature_timetable_mega_refreshed_short">更新于 %1$s</string>
+	<string name="feature_timetable_mega_stats_absent">老师不在</string>
+	<string name="feature_timetable_mega_stats_back">返回</string>
+	<string name="feature_timetable_mega_stats_cancelled">取消</string>
+	<plurals name="feature_timetable_mega_stats_covered">
+		<item quantity="other">%1$d×</item>
+	</plurals>
+	<string name="feature_timetable_mega_stats_covered_title">谁代课最多？</string>
+	<string name="feature_timetable_mega_stats_empty">这段时间还没有课。</string>
+	<string name="feature_timetable_mega_stats_hint">根据你自己的课程表统计，连堂课算两次。Untis 不会说明某节课为什么没上（生病、郊游、培训）——所以“不在”只表示这节课没有按计划进行。所有计算都在你的手机上完成。</string>
+	<string name="feature_timetable_mega_stats_lessons">课程</string>
+	<string name="feature_timetable_mega_stats_loading">正在加载第 %1$d 周（共 %2$d 周）…</string>
+	<string name="feature_timetable_mega_stats_loading_start">正在加载课程表…</string>
+	<plurals name="feature_timetable_mega_stats_missing">
+		<item quantity="other">有 %1$d 周无法加载（没有网络？），数据缺失。</item>
+	</plurals>
+	<string name="feature_timetable_mega_stats_no_timetable">统计需要你自己的课程表。请用个人账号登录。</string>
+	<string name="feature_timetable_mega_stats_part_absent">%1$d 节无人代课</string>
+	<string name="feature_timetable_mega_stats_part_cancelled">%1$d 节取消</string>
+	<string name="feature_timetable_mega_stats_part_substituted">%1$d 节代课</string>
+	<string name="feature_timetable_mega_stats_period">%1$s – %2$s</string>
+	<string name="feature_timetable_mega_stats_range_half">半学年</string>
+	<string name="feature_timetable_mega_stats_range_month">上个月</string>
+	<string name="feature_timetable_mega_stats_range_year">学年</string>
+	<string name="feature_timetable_mega_stats_regular">的课时按计划进行</string>
+	<plurals name="feature_timetable_mega_stats_room_changes">
+		<item quantity="other">%1$d 节课换了教室</item>
+	</plurals>
+	<string name="feature_timetable_mega_stats_subject_line">%1$d / %2$d</string>
+	<string name="feature_timetable_mega_stats_subjects">各科目缺失的课时</string>
+	<string name="feature_timetable_mega_stats_substituted">代课</string>
+	<plurals name="feature_timetable_mega_stats_teacher_always">
+		<item quantity="other">%1$d 节课全部上了</item>
+	</plurals>
+	<string name="feature_timetable_mega_stats_teacher_missed">%2$d 节课中有 %1$d 节不在</string>
+	<string name="feature_timetable_mega_stats_teachers">谁缺席最多？</string>
+	<string name="feature_timetable_mega_stats_tile">统计</string>
+	<string name="feature_timetable_mega_stats_title">统计</string>
+	<string name="feature_timetable_mega_stats_units">所有数字都是课时（45 分钟）——连堂课算 2 节。</string>
+	<string name="feature_timetable_mega_today">今天</string>
+	<string name="feature_timetable_mega_topic">教学内容</string>
+	<string name="feature_timetable_mega_topic_error">无法加载教学内容。</string>
+	<string name="feature_timetable_mega_topic_loading">正在加载教学内容…</string>
+	<string name="feature_timetable_mega_topic_none">尚未录入教学内容</string>
+	<string name="feature_timetable_mega_week_short">第 %1$d 周</string>
+	<string name="feature_timetable_open_link">打开链接</string>
+	<string name="feature_timetable_projected_hint">预览：Untis 还没有发布这一周。这是前几周的常规课程表——一旦该周发布，代课和取消就会显示出来。</string>
+	<plurals name="feature_timetable_time_diff_days">
+		<item quantity="other">%d 天前</item>
+	</plurals>
+	<plurals name="feature_timetable_time_diff_hours">
+		<item quantity="other">%d 小时前</item>
+	</plurals>
+	<plurals name="feature_timetable_time_diff_minutes">
+		<item quantity="other">%d 分钟前</item>
+	</plurals>
+	<string name="feature_timetable_user_edit_hint">点击用户进行编辑</string>
+	<string name="feature_timetable_user_list">编辑用户</string>
+	<string name="feature_timetable_weekview_open_datepicker">打开日期选择器</string>
+</resources>

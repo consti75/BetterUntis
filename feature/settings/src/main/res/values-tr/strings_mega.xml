@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_settings_mega_app_language_system">Otomatik (telefon dili)</string>
+	<string name="feature_settings_mega_attachments_autosave">Ekleri otomatik kaydet</string>
+	<string name="feature_settings_mega_attachments_autosave_desc">Açılan her mesaj ekini İndirilenler/MEGA Untis klasörüne kopyalar</string>
+	<string name="feature_settings_mega_background_absence">Devamsızlıklar</string>
+	<string name="feature_settings_mega_background_absence_desc">Ders programında olmadığın zamanları (örn. hasta) işaretler (saydam = kapalı)</string>
+	<string name="feature_settings_mega_background_cancelled">İptal</string>
+	<string name="feature_settings_mega_background_exam">Sınav / test</string>
+	<string name="feature_settings_mega_background_holiday">Tatiller ve izin günleri</string>
+	<string name="feature_settings_mega_background_holiday_desc">Ders programında tatillerin arka planı (saydam = eskisi gibi)</string>
+	<string name="feature_settings_mega_background_irregular">Yerine ders / derslik değişikliği</string>
+	<string name="feature_settings_mega_background_irregular_desc">Ek dersler ve diğer değişiklikler de</string>
+	<string name="feature_settings_mega_background_projected">Önizleme derslerinin rengi</string>
+	<string name="feature_settings_mega_background_projected_custom">Özel renk</string>
+	<string name="feature_settings_mega_background_projected_default">Açılmış ders rengi</string>
+	<string name="feature_settings_mega_background_projected_desc">Varsayılan: normal ders rengi, açılmış</string>
+	<string name="feature_settings_mega_background_teacher_absent">Öğretmen yok</string>
+	<string name="feature_settings_mega_background_teacher_absent_desc">Henüz yerine ders yok</string>
+	<string name="feature_settings_mega_backup">Yedekleme</string>
+	<string name="feature_settings_mega_backup_android_info">Google yedeğinde de</string>
+	<string name="feature_settings_mega_backup_android_info_desc">Android yedeklemesi açıksa notlar, kendi sınavların, işaretler ve ayarlar Google hesabına da kaydedilir. Ders resimleri yalnızca verileri doğrudan yeni bir telefona aktardığında kopyalanır.</string>
+	<string name="feature_settings_mega_backup_auto">Haftalık yedekle</string>
+	<string name="feature_settings_mega_backup_auto_desc">Haftada bir kez seçtiğin klasöre yedek oluşturur. Yalnızca son 5 otomatik yedek saklanır.</string>
+	<string name="feature_settings_mega_backup_category_android">Android yedeklemesi</string>
+	<string name="feature_settings_mega_backup_category_auto">Otomatik yedekleme</string>
+	<string name="feature_settings_mega_backup_category_manual">Yedek dosyası</string>
+	<string name="feature_settings_mega_backup_error_no_profiles">Bu yedekteki profillerin hiçbiri bu telefonda yok. Önce giriş yap, sonra tekrar içe aktar.</string>
+	<string name="feature_settings_mega_backup_error_not_backup">Bu dosya bir MEGA Untis yedeği değil.</string>
+	<string name="feature_settings_mega_backup_error_too_new">Bu yedek uygulamanın daha yeni bir sürümüyle oluşturuldu. Lütfen önce MEGA Untis\'i güncelle.</string>
+	<string name="feature_settings_mega_backup_error_unreadable">Dosya okunamadı.</string>
+	<string name="feature_settings_mega_backup_export">Yedeği dışa aktar</string>
+	<string name="feature_settings_mega_backup_export_desc">Notları, kendi sınavlarını, işaretlenmiş ödevleri, ders resimlerini ve ayarlarını bir dosyaya kaydeder. Şifreler ve erişim anahtarları dahil değildir.</string>
+	<string name="feature_settings_mega_backup_exported">Yedek kaydedildi (%1$d profil)</string>
+	<string name="feature_settings_mega_backup_failed">Yedekleme başarısız</string>
+	<string name="feature_settings_mega_backup_file_name">MEGA-Untis-Backup-%1$s.zip</string>
+	<string name="feature_settings_mega_backup_folder">Yedek klasörü</string>
+	<string name="feature_settings_mega_backup_folder_none">Klasör seçilmedi</string>
+	<string name="feature_settings_mega_backup_import">Yedeği içe aktar</string>
+	<string name="feature_settings_mega_backup_import_desc">Bir yedek dosyasını geri yükler, örn. yeni bir telefonda. Önce profillerine giriş yap.</string>
+	<string name="feature_settings_mega_backup_imported">Yedek geri yüklendi (%1$d profil)</string>
+	<string name="feature_settings_mega_backup_last">Son otomatik yedek: %1$s</string>
+	<string name="feature_settings_mega_backup_last_never">Henüz otomatik yedek yok</string>
+	<string name="feature_settings_mega_backup_merge">Birleştir</string>
+	<string name="feature_settings_mega_backup_now">Şimdi klasöre yedekle</string>
+	<string name="feature_settings_mega_backup_preview_contents">%1$d not · %2$d kendi sınavı · %3$d işaretli ödev · %4$d ders resmi · %5$d ders rengi</string>
+	<string name="feature_settings_mega_backup_preview_created">%1$s tarihinde %2$s sürümüyle oluşturuldu</string>
+	<string name="feature_settings_mega_backup_preview_hint">Birleştir: mevcut verilerin kalır, yedekteki yeni veriler eklenir.\nDeğiştir: bu profillerin verileri yedektekilerle değiştirilir.</string>
+	<string name="feature_settings_mega_backup_preview_no_target">Bu telefonda eşleşen profil yok – atlanacak. Önce bu okula giriş yap.</string>
+	<string name="feature_settings_mega_backup_preview_target">→ „%1$s“ profiline</string>
+	<string name="feature_settings_mega_backup_preview_title">Yedek geri yüklensin mi?</string>
+	<string name="feature_settings_mega_backup_replace">Değiştir</string>
+	<string name="feature_settings_mega_backup_summary">Notlarını, işaretlerini ve ayarlarını dışa ve içe aktar</string>
+	<string name="feature_settings_mega_backup_working">Lütfen bekle …</string>
+	<string name="feature_settings_mega_bar_labels">Çubukta etiketler</string>
+	<string name="feature_settings_mega_bar_labels_desc">Simgelerin altında adları göster. Kapalı: yalnızca daha büyük simgeler</string>
+	<string name="feature_settings_mega_cancel">İptal</string>
+	<string name="feature_settings_mega_category_background">Arka plan ve zaman çizgisi</string>
+	<string name="feature_settings_mega_category_display">Görünüm</string>
+	<string name="feature_settings_mega_category_glass">Cam görünümü</string>
+	<string name="feature_settings_mega_category_highlight">Şu anki ders</string>
+	<string name="feature_settings_mega_category_holidays">Tatiller ve bayramlar</string>
+	<string name="feature_settings_mega_category_messages">Mesajlar</string>
+	<string name="feature_settings_mega_category_more_design">Daha fazla tasarım</string>
+	<string name="feature_settings_mega_category_my_timetable">Ders programım</string>
+	<string name="feature_settings_mega_category_projected">Önizleme dersleri (hafta henüz yayınlanmadı)</string>
+	<string name="feature_settings_mega_category_regular">Normal dersler</string>
+	<string name="feature_settings_mega_category_size">Boyut</string>
+	<string name="feature_settings_mega_category_status">Değişiklik renkleri</string>
+	<string name="feature_settings_mega_changes_autostart">Otomatik başlatmaya izin ver (Xiaomi / HyperOS)</string>
+	<string name="feature_settings_mega_changes_autostart_desc">Xiaomi telefonlarda gerçek zamanlı modun yeniden başlatmadan sonra çalışmaya devam etmesi için gereklidir</string>
+	<string name="feature_settings_mega_changes_autostart_toast">Listede \"MEGA Untis\"i etkinleştir (liste açılmazsa: Uygulama bilgisi → Otomatik başlatma)</string>
+	<string name="feature_settings_mega_changes_battery">Pil optimizasyonunu kapat</string>
+	<string name="feature_settings_mega_changes_battery_desc">Önemli: aksi halde sistem gerçek zamanlı modu durdurabilir. Dokun ve \"İzin ver\" / \"Kısıtlama yok\" seçeneğini seç.</string>
+	<string name="feature_settings_mega_changes_battery_ok">Tamam – uygulama arka planda çalışabilir ✓</string>
+	<string name="feature_settings_mega_changes_category">Ders programı değişiklikleri</string>
+	<string name="feature_settings_mega_changes_check_now">Şimdi kontrol et</string>
+	<string name="feature_settings_mega_changes_check_now_desc">Programı hemen yükle ve karşılaştır</string>
+	<string name="feature_settings_mega_changes_checking">Kontrol ediliyor …</string>
+	<string name="feature_settings_mega_changes_enable">Gerçek zamanlı mod</string>
+	<string name="feature_settings_mega_changes_enable_desc">İptalleri, yerine dersleri, derslik değişikliklerini ve sınavları bildirir (bugün + 7 gün). 6–8 arası her dakika, 8–22 arası her 2 dakikada bir, gece her 15 dakikada bir kontrol eder.</string>
+	<string name="feature_settings_mega_changes_saver">Gerçek zamanlı mod pil tasarrufu</string>
+	<string name="feature_settings_mega_changes_saver_desc">Gerçek zamanlı mod gibi, ama daha seyrek: 6–8 arası her dakika, 8–22 arası her 15 dakikada bir, gece saatte bir. İki moddan yalnızca biri açık olabilir.</string>
+	<string name="feature_settings_mega_changes_status">Kalıcı bildirimi göster</string>
+	<string name="feature_settings_mega_changes_status_desc">Kapalı: gerçek zamanlı mod, \"gerçek zamanlı mod etkin\" bildirimi olmadan arka planda sessizce kontrol eder. Yalnızca telefonun uygulamayı kapatıyor ve değişiklikler gelmiyorsa aç.</string>
+	<string name="feature_settings_mega_changes_test">Test bildirimi gönder</string>
+	<string name="feature_settings_mega_changes_test_desc">Değişiklik bildiriminin nasıl göründüğünü gösterir</string>
+	<string name="feature_settings_mega_changes_wifi_only">Yalnızca Wi-Fi\'de</string>
+	<string name="feature_settings_mega_changes_wifi_only_desc">Mobil veride ve pil tasarrufunda birkaç dakikada bir yerine yalnızca 30 dakikada bir (gece saatte bir) kontrol eder</string>
+	<string name="feature_settings_mega_colors_reset_desc">Tüm ders ve ders rengi ayarlarını sıfırla</string>
+	<string name="feature_settings_mega_colors_reset_dialog">Tüm ders renkleri varsayılana sıfırlanacak.</string>
+	<string name="feature_settings_mega_dialog_cancel">İptal</string>
+	<string name="feature_settings_mega_exam_add">Sınav hatırlatıcısı ekle</string>
+	<string name="feature_settings_mega_exam_category">Sınav hatırlatıcıları</string>
+	<string name="feature_settings_mega_exam_enable">Sınavları hatırlat</string>
+	<string name="feature_settings_mega_exam_enable_desc">Yazılılardan önce bildirim – kendi eklediğin sınavlar için de. Ödev hatırlatıcılarından bağımsızdır.</string>
+	<string name="feature_settings_mega_exam_option_same_day">Sınav gününde</string>
+	<string name="feature_settings_mega_exam_same_day">Sınav gününde saat %1$s</string>
+	<string name="feature_settings_mega_exam_test">Sınav test bildirimi gönder</string>
+	<string name="feature_settings_mega_exam_test_desc">Sınav hatırlatıcısının nasıl göründüğünü gösterir</string>
+	<string name="feature_settings_mega_fit_screen">Ekrana sığdır</string>
+	<string name="feature_settings_mega_fit_screen_desc">Ders programı her telefonda tüm yüksekliği otomatik doldurur. Özel aralık yoksa baştaki ve sondaki boş saatler gizlenir.</string>
+	<string name="feature_settings_mega_glass_blur">Cam bulanıklığı</string>
+	<string name="feature_settings_mega_glass_blur_desc">Alttaki çubuk arkasındaki içeriği bulanıklaştırır. Uygulama yavaş geliyorsa kapat</string>
+	<string name="feature_settings_mega_glass_blur_radius">Bulanıklık gücü</string>
+	<string name="feature_settings_mega_glass_blur_radius_desc">Yüzen çubuğun arkasındaki içeriğin ne kadar bulanık görüneceği (dp cinsinden, 0 = net)</string>
+	<string name="feature_settings_mega_glass_color1">Kendi rengim 1</string>
+	<string name="feature_settings_mega_glass_color2">Kendi rengim 2</string>
+	<string name="feature_settings_mega_glass_color3">Kendi rengim 3</string>
+	<string name="feature_settings_mega_glass_color_strength">Renk yoğunluğu</string>
+	<string name="feature_settings_mega_glass_color_strength_desc">Camın arkasındaki renklerin ne kadar parlayacağı (% olarak)</string>
+	<string name="feature_settings_mega_glass_colors">Camın arkasındaki renkler</string>
+	<string-array name="feature_settings_mega_glass_colors_entries">
+		<item>Uygulama temasına göre</item>
+		<item>Ders programına göre</item>
+		<item>Renkli</item>
+		<item>Kendi renklerim</item>
+		<item>Sade (renksiz)</item>
+	</string-array>
+	<string name="feature_settings_mega_glass_everywhere">Her yerde cam görünümü (deneysel)</string>
+	<string name="feature_settings_mega_glass_everywhere_desc">Tüm uygulamada cam görünümü: temanın tonunda canlı renk parıltıları üzerinde ışıklı kenarlı buzlu cam kartlar</string>
+	<string name="feature_settings_mega_glass_group_colors">Camın arkasındaki renkler</string>
+	<string name="feature_settings_mega_glass_group_general">Genel</string>
+	<string name="feature_settings_mega_glass_group_glass">Cam ve ışık</string>
+	<string name="feature_settings_mega_glass_opacity">Opaklık</string>
+	<string name="feature_settings_mega_glass_opacity_desc">Camın arkasındakini ne kadar örttüğü (0 = şeffaf, 100 = opak)</string>
+	<string name="feature_settings_mega_glass_preview_text">Senin ayarlarınla – canlı</string>
+	<string name="feature_settings_mega_glass_preview_title">Cam önizlemesi</string>
+	<string name="feature_settings_mega_glass_reset">Cam ayarlarını sıfırla</string>
+	<string name="feature_settings_mega_glass_reset_desc">Cam görünümünün renklerini ve kaydırıcılarını varsayılana döndürür</string>
+	<string name="feature_settings_mega_glass_reset_done">Cam ayarları sıfırlandı</string>
+	<string name="feature_settings_mega_glass_rim">Işıklı kenar</string>
+	<string name="feature_settings_mega_glass_rim_desc">Camın parlayan kenarının parlaklığı (0 = kenar yok)</string>
+	<string name="feature_settings_mega_glass_tint">Camı renklendir</string>
+	<string name="feature_settings_mega_glass_tint_desc">Camı beyaz veya füme gri yerine tema rengine boyar</string>
+	<string name="feature_settings_mega_hidden_subjects">Dersleri gizle</string>
+	<plurals name="feature_settings_mega_hidden_subjects_count">
+		<item quantity="one">%1$d gizli: %2$s</item>
+		<item quantity="other">%1$d gizli: %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_hidden_subjects_desc">Seçilen dersler (örn. seçmediğin seçmeli dersler) ders programında, widget\'ta, Şimdi/Sonra\'da ve saatte görünmez; bunlar için bildirim veya otomatik sessiz olmaz.</string>
+	<string name="feature_settings_mega_hidden_subjects_empty">Ders programında ders bulunamadı.</string>
+	<string name="feature_settings_mega_hidden_subjects_none">Tüm dersler gösteriliyor</string>
+	<string name="feature_settings_mega_hide_cancelled_desc">İptal edilen dersleri hiç gösterme</string>
+	<string name="feature_settings_mega_highlight_current">Şimdi ve sonrakini işaretle</string>
+	<string name="feature_settings_mega_highlight_current_desc">Devam eden ve sonraki dersi vurgula</string>
+	<string name="feature_settings_mega_highlight_demo">İşaretlemeyi test et</string>
+	<string name="feature_settings_mega_highlight_demo_desc">İşaretlemeyi 2 dakika boyunca bugünün 2. dersi oluyormuş gibi gösterir (hafta sonu: sonraki okul gününün)</string>
+	<string name="feature_settings_mega_highlight_demo_started">Test modu 2 dakika sürer – şimdi ders programını aç</string>
+	<string name="feature_settings_mega_highlight_style">Nasıl gösterilsin</string>
+	<string-array name="feature_settings_mega_highlight_style_entries">
+		<item>Üstte kutular + programda çerçeve (yeni tasarım)</item>
+		<item>Yalnızca üstte kutular (yeni tasarım)</item>
+		<item>Programda “ŞİMDİ” etiketiyle</item>
+	</string-array>
+	<string name="feature_settings_mega_holiday_countdown">Tatil geri sayımı</string>
+	<string name="feature_settings_mega_holiday_countdown_desc">Takvim haftasının yanında bir sonraki tatile ne kadar kaldığını gösterir</string>
+	<string name="feature_settings_mega_holiday_illustrations">Resimli tatiller</string>
+	<string name="feature_settings_mega_holiday_illustrations_off">Yalnızca tatilin adı gösterilir</string>
+	<string name="feature_settings_mega_holiday_illustrations_on">Tatile uygun resimler: Noel\'de hediyeler ve şeker bastonları, yazın güneş ve dondurma, Paskalya\'da yumurtalar …</string>
+	<string name="feature_settings_mega_homework_add">Hatırlatıcı ekle</string>
+	<string name="feature_settings_mega_homework_add_confirm">Ekle</string>
+	<string name="feature_settings_mega_homework_cancel">İptal</string>
+	<string name="feature_settings_mega_homework_category">Ödev hatırlatıcıları</string>
+	<plurals name="feature_settings_mega_homework_days_before">
+		<item quantity="one">%1$d gün önce saat %2$s</item>
+		<item quantity="other">%1$d gün önce saat %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_enable">Ödevleri hatırlat</string>
+	<string name="feature_settings_mega_homework_enable_desc">Teslim tarihinden önce bildirim. Uygulama kapalıyken de çalışır.</string>
+	<string name="feature_settings_mega_homework_icon_color">Ödev evinin rengi</string>
+	<string name="feature_settings_mega_homework_icon_color_desc">Ödevi olan derslerde küçük ev</string>
+	<string name="feature_settings_mega_homework_none">Hatırlatma saati ayarlanmadı</string>
+	<plurals name="feature_settings_mega_homework_option_days">
+		<item quantity="one">%1$d gün önce</item>
+		<item quantity="other">%1$d gün önce</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_option_same_day">Teslim gününde</string>
+	<string name="feature_settings_mega_homework_remove">Hatırlatıcıyı kaldır</string>
+	<string name="feature_settings_mega_homework_same_day">Teslim gününde saat %1$s</string>
+	<string name="feature_settings_mega_homework_test">Test bildirimi gönder</string>
+	<string name="feature_settings_mega_homework_test_desc">Ödev hatırlatıcısının nasıl göründüğünü gösterir</string>
+	<string name="feature_settings_mega_homework_time">Saat</string>
+	<string name="feature_settings_mega_homework_when">Ne zaman?</string>
+	<string name="feature_settings_mega_lateness_ask_all">Her derste sor</string>
+	<string name="feature_settings_mega_lateness_ask_all_desc">Her dersin başında sessiz bir bildirim “Öğretmen geldi mi?” diye sorar. “Geldi”ye bir dokunuş dakikaları kaydeder.</string>
+	<string name="feature_settings_mega_lateness_category">Öğretmenin gecikmesi</string>
+	<string name="feature_settings_mega_lateness_how">Nasıl çalışır</string>
+	<string name="feature_settings_mega_lateness_how_desc">İptal edilen dersler, gizli dersler ve blok dersin ikinci yarısı atlanır. MEGA Untis saat uygulamasıyla soru saatinde de görünür (kısa titreşim) – orada “Geldi”ye dokunman yeterli. Öğretmen başına ortalamalar: Daha fazla → Öğretmenin gecikmesi. Her şey telefonunda kalır.</string>
+	<string name="feature_settings_mega_lateness_teacher_unknown">Mevcut programda olmayan öğretmen</string>
+	<string name="feature_settings_mega_lateness_teachers">Öğretmen seç</string>
+	<string name="feature_settings_mega_lateness_teachers_all">Her derste sorulur (yukarıya bak)</string>
+	<plurals name="feature_settings_mega_lateness_teachers_count">
+		<item quantity="one">%d öğretmen seçildi</item>
+		<item quantity="other">%d öğretmen seçildi</item>
+	</plurals>
+	<string name="feature_settings_mega_lateness_teachers_desc">Yalnızca bu öğretmenlerin derslerinin başında sorulur.</string>
+	<string name="feature_settings_mega_lateness_teachers_empty">Ders programında öğretmen bulunamadı. Programını bir kez çevrimiçiyken aç ve tekrar dene.</string>
+	<string name="feature_settings_mega_lateness_teachers_none">Öğretmen seçilmedi – bildirim yok</string>
+	<string name="feature_settings_mega_long_subject_names">Tam ders adları</string>
+	<string name="feature_settings_mega_long_subject_names_desc">Programda “M” yerine “Matematik” göster</string>
+	<string name="feature_settings_mega_marker">Şu anki saat çizgisi</string>
+	<string name="feature_settings_mega_new_category">Okuldan haberler</string>
+	<string name="feature_settings_mega_new_check">Şimdi kontrol et</string>
+	<string name="feature_settings_mega_new_check_desc">Yeni mesajları, ödevleri ve sınavları hemen ara</string>
+	<string name="feature_settings_mega_new_exams">Yeni sınavlar</string>
+	<string name="feature_settings_mega_new_exams_desc">Yeni bir sınav girilir girilmez uyar</string>
+	<string name="feature_settings_mega_new_homework">Yeni ödevler</string>
+	<string name="feature_settings_mega_new_homework_desc">Bir öğretmen yeni ödev girer girmez uyar</string>
+	<string name="feature_settings_mega_new_interval">Ne sıklıkla kontrol edilsin</string>
+	<string name="feature_settings_mega_new_interval_desc">yalnızca internetle, Android pil tasarrufu için biraz geciktirebilir</string>
+	<string-array name="feature_settings_mega_new_interval_labels">
+		<item>Her 30 dakikada</item>
+		<item>Her saat</item>
+		<item>Her 2 saatte</item>
+		<item>Her 4 saatte</item>
+	</string-array>
+	<string name="feature_settings_mega_new_messages">Yeni mesajlar</string>
+	<string name="feature_settings_mega_new_messages_desc">Yeni bir mesaj veya günün mesajı geldiğinde uyar</string>
+	<string name="feature_settings_mega_new_test">Test uyarısı gönder</string>
+	<string name="feature_settings_mega_new_test_desc">Bir uyarının nasıl göründüğünü gösterir</string>
+	<string name="feature_settings_mega_notif_notes_category">Ders notları</string>
+	<string name="feature_settings_mega_notif_notes_info">Notların için hatırlatıcılar</string>
+	<string name="feature_settings_mega_notif_notes_info_desc">Doğrudan notta ayarlanır: bir derse dokun → “Notum” → ne zaman hatırlatılmak istediğini seç</string>
+	<string name="feature_settings_mega_notif_other_category">Diğer</string>
+	<string name="feature_settings_mega_notif_overview_active_title">Açık</string>
+	<string name="feature_settings_mega_notif_overview_allowed">İzin verildi ✓ – burada tek tek türleri sessize alabilirsin (örn. yalnızca mesajlar)</string>
+	<string name="feature_settings_mega_notif_overview_category">Genel bakış</string>
+	<string name="feature_settings_mega_notif_overview_denied">İzin verilmedi – uygulama bildirimlerine izin vermek için dokun</string>
+	<string name="feature_settings_mega_notif_overview_none">Henüz bir şey yok – aşağıdan neyle ilgili bildirim almak istediğini seç</string>
+	<string name="feature_settings_mega_notif_overview_system">Android ayarlarında bildirimler</string>
+	<string name="feature_settings_mega_notif_short_breaks">Teneffüs bilgisi</string>
+	<string name="feature_settings_mega_notif_short_changes">Ders programı değişiklikleri</string>
+	<string name="feature_settings_mega_notif_short_exams">Sınav hatırlatıcıları</string>
+	<string name="feature_settings_mega_notif_short_homework">Ödev hatırlatıcıları</string>
+	<string name="feature_settings_mega_notif_short_messages">Yeni mesajlar</string>
+	<string name="feature_settings_mega_notif_short_new_exams">Yeni sınavlar</string>
+	<string name="feature_settings_mega_notif_short_new_homework">Yeni ödevler</string>
+	<string name="feature_settings_mega_notif_short_wake_up">Alarm</string>
+	<string name="feature_settings_mega_page_background">Arka plan ve tatiller</string>
+	<string name="feature_settings_mega_page_background_desc">Arka plan renkleri, zaman çizgisi ve tatil resimleri</string>
+	<string name="feature_settings_mega_page_colors">Ders renkleri</string>
+	<string name="feature_settings_mega_page_colors_desc">Normal dersler, önizleme dersleri, değişiklikler, sınavlar ve iptaller</string>
+	<string name="feature_settings_mega_page_glass_off">Her yerde cam görünümü, renkler, opaklık ve bulanıklık</string>
+	<string name="feature_settings_mega_page_glass_on">Açık – %1$s</string>
+	<string name="feature_settings_mega_page_layout">Boyut ve yazı tipi</string>
+	<string name="feature_settings_mega_page_layout_desc">Derslerin aralığı, köşeleri ve metni</string>
+	<string name="feature_settings_mega_preset_autumn">Sonbahar</string>
+	<string name="feature_settings_mega_preset_berry">Böğürtlen</string>
+	<string name="feature_settings_mega_preset_berry_subjects">Böğürtlen karışımı</string>
+	<string name="feature_settings_mega_preset_candy">Şeker</string>
+	<string name="feature_settings_mega_preset_cherry">Kiraz</string>
+	<string name="feature_settings_mega_preset_coffee">Kahve</string>
+	<string name="feature_settings_mega_preset_forest">Orman</string>
+	<string name="feature_settings_mega_preset_forest_subjects">Orman açıklığı</string>
+	<string name="feature_settings_mega_preset_glass_dark">Koyu cam</string>
+	<string name="feature_settings_mega_preset_glass_light">Açık cam</string>
+	<string name="feature_settings_mega_preset_ice">Buz</string>
+	<string name="feature_settings_mega_preset_lagoon">Lagün</string>
+	<string name="feature_settings_mega_preset_lavender">Lavanta</string>
+	<string name="feature_settings_mega_preset_mega">MEGA varsayılan</string>
+	<string name="feature_settings_mega_preset_midnight">Gece yarısı</string>
+	<string name="feature_settings_mega_preset_mint">Nane</string>
+	<string name="feature_settings_mega_preset_mono">Sade</string>
+	<string name="feature_settings_mega_preset_neon">Neon</string>
+	<string name="feature_settings_mega_preset_neon_glass">Saydam neon</string>
+	<string name="feature_settings_mega_preset_night">Gece</string>
+	<string name="feature_settings_mega_preset_night_subjects">Gece göğü</string>
+	<string name="feature_settings_mega_preset_ocean">Okyanus</string>
+	<string name="feature_settings_mega_preset_pastel">Pastel</string>
+	<string name="feature_settings_mega_preset_pastel_glass">Saydam pastel</string>
+	<string name="feature_settings_mega_preset_rainbow">Gökkuşağı</string>
+	<string name="feature_settings_mega_preset_retro">Retro</string>
+	<string name="feature_settings_mega_preset_rose">Gül</string>
+	<string name="feature_settings_mega_preset_sea">Deniz</string>
+	<string name="feature_settings_mega_preset_sky">Gökyüzü</string>
+	<string name="feature_settings_mega_preset_sunset">Gün batımı</string>
+	<string name="feature_settings_mega_preset_sunset_subjects">Gün batımı ışıltısı</string>
+	<string name="feature_settings_mega_preset_vibrant">Canlı</string>
+	<string name="feature_settings_mega_presets">Renk paketleri</string>
+	<string name="feature_settings_mega_presets_desc_subject">Her ders otomatik olarak kendi rengini alır (örn. matematik mavi, Almanca sarı). İptal gibi değişiklikler kendi renklerini korur. Ödev evi uyumlu bir renk alır.</string>
+	<string name="feature_settings_mega_presets_desc_transparent">Saydam renkler – arka plan, ders resimleri ve koyu/OLED mod içinden görünür</string>
+	<string name="feature_settings_mega_presets_desc_uniform">Tüm normal dersler aynı renktedir, böylece iptal, yerine ders veya sınav gibi değişiklikler öne çıkar. Ödev evi uyumlu bir renk alır.</string>
+	<string name="feature_settings_mega_presets_tab_subject">Derse göre</string>
+	<string name="feature_settings_mega_presets_tab_transparent">Saydam</string>
+	<string name="feature_settings_mega_presets_tab_uniform">Tek renk</string>
+	<string name="feature_settings_mega_preview">Önizleme</string>
+	<string name="feature_settings_mega_regular_custom">Özel renk</string>
+	<string name="feature_settings_mega_regular_mode">Normal derslerin rengi</string>
+	<string-array name="feature_settings_mega_regular_mode_entries">
+		<item>Derse göre otomatik</item>
+		<item>Uygulama tema rengi (Material You)</item>
+		<item>Tek bir özel renk</item>
+	</string-array>
+	<string name="feature_settings_mega_report_now">Sorun bildir</string>
+	<string name="feature_settings_mega_report_now_desc">Neyin çalışmadığını kısaca anlat ve geliştiriciye gönder</string>
+	<string name="feature_settings_mega_reports_enable_desc">Bir çökmeden sonra uygulama, sonraki açılışta rapor göndermek isteyip istemediğini sorar</string>
+	<string name="feature_settings_mega_search">Ayarlarda ara</string>
+	<string name="feature_settings_mega_search_clear">Aramayı temizle</string>
+	<string name="feature_settings_mega_search_empty">Ayar bulunamadı</string>
+	<string name="feature_settings_mega_select_all">Tümünü seç</string>
+	<string name="feature_settings_mega_select_none">Hiçbirini seçme</string>
+	<string name="feature_settings_mega_standard">Varsayılan</string>
+	<string name="feature_settings_mega_status_cancelled">İptal</string>
+	<string name="feature_settings_mega_status_exam">Sınav</string>
+	<string name="feature_settings_mega_status_irregular">Değişiklik</string>
+	<string name="feature_settings_mega_status_projected">Önizleme</string>
+	<string name="feature_settings_mega_status_regular">Normal</string>
+	<string name="feature_settings_mega_status_teacher_absent">Öğretmen yok</string>
+	<string name="feature_settings_mega_strike_cancelled">İptal edilen derslerin üstünü çiz</string>
+	<string name="feature_settings_mega_subject_apply">Uygula</string>
+	<string name="feature_settings_mega_subject_auto">Otomatik</string>
+	<string name="feature_settings_mega_subject_color">Renk</string>
+	<string name="feature_settings_mega_subject_colors">Ders renkleri ve resimleri</string>
+	<string name="feature_settings_mega_subject_colors_desc">Her derse kendi rengini veya resmini ver</string>
+	<string name="feature_settings_mega_subject_colors_empty">Henüz ders yüklenmedi. Önce ders programını bir kez aç.</string>
+	<string name="feature_settings_mega_subject_colors_hint">Renk seçmek için bir derse dokun. Ders renkleri, \"Normal derslerin rengi\" \"Derse göre otomatik\" olarak ayarlandığında kullanılır.</string>
+	<string name="feature_settings_mega_subject_colors_title">Ders renkleri ve resimleri</string>
+	<string name="feature_settings_mega_subject_custom">Özel renk</string>
+	<string name="feature_settings_mega_subject_custom_color">İstediğin rengi seç…</string>
+	<string name="feature_settings_mega_subject_custom_color_title">Bir renk seç</string>
+	<string name="feature_settings_mega_subject_image">Özel resim</string>
+	<string name="feature_settings_mega_subject_image_change">Başka resim</string>
+	<string name="feature_settings_mega_subject_image_desc">Resim, normal derslerin renginin yerini alır. İptal, yerine ders, sınav ve öğretmen yok dersleri durum renklerini korur.</string>
+	<string name="feature_settings_mega_subject_image_pick">Resim seç</string>
+	<string name="feature_settings_mega_subject_image_remove">Kaldır</string>
+	<string name="feature_settings_mega_subject_more_colors">Daha fazla renk</string>
+	<string name="feature_settings_mega_subject_opacity">Opaklık: %%%1$d</string>
+	<string name="feature_settings_mega_subject_palette">Derslerin renk paleti</string>
+	<string-array name="feature_settings_mega_subject_palette_entries">
+		<item>Sakin (standart)</item>
+		<item>Canlı</item>
+		<item>Pastel</item>
+		<item>Şeker</item>
+		<item>Sonbahar</item>
+		<item>Deniz</item>
+		<item>Saydam pastel</item>
+		<item>Saydam neon</item>
+		<item>Orman</item>
+		<item>Gün batımı</item>
+		<item>Böğürtlen</item>
+		<item>Buz</item>
+		<item>Gökkuşağı</item>
+		<item>Gece</item>
+		<item>Retro</item>
+	</string-array>
+	<string name="feature_settings_mega_subject_suggestions">Öneriler</string>
+	<string name="feature_settings_mega_subjects_all">Okulun tüm dersleri</string>
+	<string name="feature_settings_mega_subjects_mine">Derslerim</string>
+	<string name="feature_settings_mega_subjects_show_all">Okulun tüm derslerini göster (%d)</string>
+	<string name="feature_settings_mega_subjects_show_mine">Yalnızca derslerimi göster</string>
+	<string name="feature_settings_mega_theme_color_desc">Düğme ve menü rengi</string>
+	<string name="feature_settings_mega_wake_up_category">Çalar saat</string>
+	<string name="feature_settings_mega_wake_up_enable">İlk dersten önce çalar saat</string>
+	<string name="feature_settings_mega_wake_up_enable_desc">Gerçekten yapılan ilk dersten önce çalar. İptal edilen dersler, tatiller ve izin günleri dikkate alınır.</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms">Tam zamanlı alarmlara izin verilmiyor</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms_desc">Bu izin olmadan alarm birkaç dakika geç çalabilir. İzin vermek için dokun.</string>
+	<string name="feature_settings_mega_wake_up_fullscreen">Kilit ekranında göster</string>
+	<string name="feature_settings_mega_wake_up_fullscreen_desc">Alarmın kilit ekranının üzerinde görünmesi için tam ekran bildirimlere izin ver</string>
+	<string name="feature_settings_mega_wake_up_minutes">İlk dersten kaç dakika önce</string>
+	<string name="feature_settings_mega_wake_up_next">Sonraki alarm</string>
+	<string name="feature_settings_mega_wake_up_next_none">Önümüzdeki günlerde ders yok</string>
+	<string name="feature_settings_mega_wake_up_next_off">Kapalı</string>
+	<string name="feature_settings_mega_wake_up_next_snoozed">%1$s (ertelendi)</string>
+	<string name="feature_settings_mega_wake_up_next_value">%1$s (ilk ders %2$s: %3$s)</string>
+	<string name="feature_settings_mega_wake_up_snooze">Erteleme süresi</string>
+	<string name="feature_settings_mega_wake_up_sound">Ses</string>
+	<string name="feature_settings_mega_wake_up_sound_desc">Alarm sesini alarm ses seviyesinde çalar</string>
+	<string name="feature_settings_mega_wake_up_test">Alarmı test et</string>
+	<string name="feature_settings_mega_wake_up_test_desc">Hemen çalar</string>
+	<string name="feature_settings_mega_wake_up_vibrate">Titreşim</string>
+	<string name="feature_settings_mega_zoom_default">%100 (varsayılan)</string>
+	<string name="feature_settings_mega_zoom_gesture">Yakınlaştırmak için sıkıştır</string>
+	<string name="feature_settings_mega_zoom_gesture_desc">Ders programını büyütmek veya küçültmek için iki parmakla sıkıştır. Boyut hatırlanır.</string>
+	<string name="feature_settings_mega_zoom_level">Ders programı boyutu</string>
+	<string name="feature_settings_preference_app_language">Uygulama dili</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable">Tam zamanlı otomatik sessiz kullanılamıyor</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable_desc">Otomatik sessizin doğru zamanda açılıp kapanması için lütfen %1$s uygulamasına tam zamanlı alarm planlama izni ver.\nAyarlara gitmek için dokun.</string>
+	<string name="feature_settings_preference_automute_preferences">Otomatik sessiz tercihleri</string>
+	<string name="feature_settings_preference_category_notifications_break">Teneffüs bildirimleri</string>
+	<string name="feature_settings_preference_category_reports">Hata bildirimi</string>
+	<string name="feature_settings_preference_info_based_on">BetterUntis tabanlı</string>
+	<string name="feature_settings_preference_info_based_on_desc">Bu uygulama SapuSeven\'in BetterUntis uygulamasına dayanır (GPL-3.0)</string>
+	<string name="feature_settings_preference_info_changelog">Neler yeni? (sürüm geçmişi)</string>
+	<string name="feature_settings_preference_info_changelog_desc">Her MEGA Untis sürümünün tüm değişiklikleri</string>
+	<string name="feature_settings_preference_info_debug_taps">API tanılamasını açmak için %d dokunuş daha</string>
+	<string name="feature_settings_preference_info_export_logs">Günlükleri dışa aktar</string>
+	<string name="feature_settings_preference_info_export_logs_desc">Uygulama günlüğünü metin dosyası olarak kaydet ve paylaş (şifreler ve token\'lar kaldırılır)</string>
+	<string name="feature_settings_preference_info_export_logs_failed">Günlük dışa aktarılamadı</string>
+	<string name="feature_settings_preference_info_onboarding">Tanıtım</string>
+	<string name="feature_settings_preference_info_onboarding_desc">Uygulamanın kısa turunu tekrar göster</string>
+	<string name="feature_settings_preference_info_update_auto">Güncellemeleri otomatik kontrol et</string>
+	<string name="feature_settings_preference_info_update_auto_desc">Uygulama açılırken günde en fazla bir kez</string>
+	<string name="feature_settings_preference_info_update_check">Güncellemeleri kontrol et</string>
+	<string name="feature_settings_preference_info_update_check_desc">GitHub\'da yeni sürüm ara ve doğrudan yükle</string>
+	<string name="feature_settings_preference_info_update_test">Test sürümlerini sun</string>
+	<string name="feature_settings_preference_info_update_test_desc">Hâlâ test edilen yeni sürümleri de sun (hata içerebilir). Kapalı: yalnızca kararlı sürümler</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable">Tam zamanlı bildirimler kullanılamıyor</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable_desc">Tüm bildirimlerin doğru zamanda gelmesi için lütfen %1$s uygulamasına tam zamanlı alarm planlama izni ver.\nAyarlara gitmek için dokun.</string>
+	<string name="feature_settings_preference_reports_enable">Çökmeden sonra rapor öner</string>
+	<string name="feature_settings_preference_reports_info">Hata bildirimi hakkında</string>
+	<string name="feature_settings_preference_reports_info_desc">Bir şey çalışmazsa veya uygulama çökerse buradan rapor gönderebilirsin. WhatsApp, e-posta veya benzeri ile gönderilir – önceden içinde tam olarak ne olduğunu görürsün. Şifreler ve giriş bilgileri otomatik olarak kaldırılır.</string>
+	<string name="feature_settings_preference_timetable_range_index_reset_desc">Saat numaraları her zaman 1\'den başlar</string>
+	<string name="feature_settings_preferences_default_color">Varsayılan renk</string>
+</resources>

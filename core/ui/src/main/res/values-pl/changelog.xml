@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
+<resources>
+    <string-array name="core_ui_changelog_2_7_6">
+        <item>Naprawiono: aplikacja nie ulega już awarii na Androidzie 6</item>
+        <item>Powiadomienia (zmiany, przypomnienia, budzik) pojawiają się teraz w języku aplikacji zamiast zawsze po niemiecku</item>
+        <item>Aplikacja na zegarek: wszystkie teksty przetłumaczone, używa języka zegarka</item>
+        <item>Wszystkie 13 języków aplikacji kompletne: każdy tekst jest teraz przetłumaczony, także ta historia wersji</item>
+        <item>Daty są wyświetlane w formacie wybranego języka</item>
+        <item>Pola Teraz/Dalej: przejście przy zmianie lekcji pokazuje teraz naprawdę najpierw starą, a potem nową lekcję</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_5">
+        <item>Ponowne dotknięcie „Więcej” na pasku wraca do głównej strony „Więcej” (zamyka statystyki, wybór planu itp.)</item>
+        <item>Wiadomość do nauczyciela: nowy wygląd – zaokrąglone karty, okrągłe znaczniki, zaokrąglone pola; z efektem szkła na szklanym tle</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_4">
+        <item>Statystyki: „Rok szkolny” i „Półrocze” liczą teraz naprawdę wszystkie tygodnie – wcześniej przez pomyłkę liczono tylko ostatnie 5 tygodni</item>
+        <item>Statystyki: wszystkie liczby są podawane jako godziny lekcyjne (45 min, lekcja podwójna = 2)</item>
+        <item>Plan lekcji: skok do daty oddalonej o ponad miesiąc otwiera teraz właściwy tydzień</item>
+        <item>Wybór planu: płynne przejście przy przełączaniu między klasami, nauczycielami i salami</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_3">
+        <item>Oceny: rozwijanie i zwijanie przedmiotu nie powoduje już skakania listy ani przerw</item>
+        <item>Oceny: menu przedmiot główny/poboczny zaprojektowane na nowo – zaokrąglone, w stylu aplikacji (z efektem szkła jako szklany panel)</item>
+        <item>Nieobecności i sprawdziany: strona przy otwieraniu nie pokazuje już przez chwilę niepełnych liczb ani wpisów</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_2">
+        <item>Pole Teraz: godzina końca znowu widoczna w całości („do 11:40”), pozostały czas w prawym dolnym rogu</item>
+        <item>Odliczanie do ferii: dzisiejszy dzień przestaje się liczyć, gdy tylko skończy się ostatnia lekcja</item>
+        <item>Oceny: przedmiot główny/poboczny to teraz małe menu rozwijane bez znacznika; „Dodaj ocenę z przedmiotu …” otwiera krótki formularz bez listy przedmiotów; „+” proponuje tylko przedmioty bez ocen</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_1">
+        <item>Powiadomienia o nowych wiadomościach, zadaniach i sprawdzianach (Ustawienia → Powiadomienia → Wiadomości ze szkoły)</item>
+        <item>Uporządkowana strona powiadomień: przegląd u góry, czytelne sekcje</item>
+        <item>Własne notatki do lekcji z przypomnieniem (poprzedniego wieczoru, rano lub tuż przed)</item>
+        <item>Statystyki w „Więcej”: który nauczyciel ile razy był nieobecny (miesiąc, półrocze, rok szkolny)</item>
+        <item>Kalkulator ocen „Czego potrzebuję?” przy ocenach</item>
+        <item>„jeszcze 12 min” / „za 5 min” w polach Teraz i Dalej</item>
+        <item>Krótkie wprowadzenie przy pierwszym uruchomieniu, w każdej chwili ponownie w Ustawienia → Informacje</item>
+        <item>Naprawiono: przypomnienia o zadaniach i zegarek nie wczytywały już nowych zadań</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_0">
+        <item>Okno „Co nowego?”: po aktualizacji aplikacja raz pokazuje wszystkie zmiany od twojej ostatniej wersji</item>
+        <item>Okno aktualizacji pokazuje zmiany ze wszystkich pominiętych wersji, nie tylko najnowszej</item>
+        <item>Pełna historia wersji w każdej chwili w Ustawienia → Informacje</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_6_0">
+        <item>Wyskakujące okna w nowym efekcie szkła (z eksperymentalnym trybem szkła), przetłumaczone przyciski</item>
+        <item>Nowy wybór planu: wyszukiwanie, kafelki, wybór typu u góry i sekcja „Brak dostępu” z kłódką</item>
+        <item>Bardziej przejrzyste ustawienia: podstrony dla szkła, kolorów, tła i układu, pogrupowane w karty</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_5_0">
+        <item>Regulowany efekt szkła: kolory za szkłem, krycie, rozmycie, świetlista krawędź, zabarwienie i podgląd na żywo</item>
+        <item>20 nowych ikon aplikacji MEGA z nowym wyborem ikon</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_4_0">
+        <item>Spóźnienia nauczyciela na zegarku Wear OS: „Już jest” zapisuje spóźnienie</item>
+        <item>Odświeżony efekt szkła: żywe kolory, matowe szkło ze świetlistą krawędzią</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_3_0">
+        <item>Ustawienia spóźnień nauczyciela: pytaj na każdej lekcji lub tylko u wybranych nauczycieli</item>
+        <item>Eksperymentalny „Efekt szkła wszędzie”</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_2_0">
+        <item>Duży wybór kolorów i siedem nowych palet z pakietami kolorów</item>
+        <item>Zapisywanie spóźnienia nauczyciela jednym dotknięciem, ze średnią dla każdego nauczyciela</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_1">
+        <item>Nieobecności: sumy według powodu z pełną nazwą zamiast skrótu</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_0">
+        <item>Kopia zapasowa: eksport, import i automatyczne kopie</item>
+        <item>Widżety „Dzisiejszy plan” i „Wiadomości dnia”</item>
+        <item>Ukrywanie przedmiotów</item>
+        <item>Budzik przed pierwszą prawdziwą lekcją</item>
+        <item>Załączniki wiadomości: podgląd, pełny ekran i udostępnianie</item>
+        <item>Tryb czasu rzeczywistego „tylko przez Wi-Fi”</item>
+        <item>Przenoszenie profili kodem QR</item>
+        <item>Sumy nieobecności i kolory dla dni ferii i nieobecności</item>
+        <item>Eksport logów (dane logowania są usuwane)</item>
+        <item>Aktualizacje w aplikacji i obsługa Obtainium</item>
+        <item>Przezroczyste pakiety kolorów i suwak krycia</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_5">
+        <item>Tryb demo z wbudowanym serwerem do ćwiczeń</item>
+        <item>Zrzuty ekranu i link do darowizn (Ko-fi) w README, README po niemiecku i angielsku</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_4">
+        <item>Nowe logo aplikacji</item>
+        <item>Karta „Więcej” czytelna w trybie ciemnym</item>
+        <item>Porządne wydania na GitHubie</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_3">
+        <item>Nowy wygląd jest teraz standardem</item>
+        <item>Naprawiony dolny pasek bez etykiet</item>
+        <item>Ferie wyświetlane w dni szkolne</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_2">
+        <item>Sprawdziany i oceny, własne sprawdziany i przypomnienia o sprawdzianach</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_1">
+        <item>Wyszukiwanie w ustawieniach</item>
+        <item>Profile jako szklane karty</item>
+        <item>Logowanie na dwa sposoby</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_0">
+        <item>Nowy wygląd: kompaktowy nagłówek, nowa kolumna godzin, dolny pasek i strona „Więcej”</item>
+        <item>Pasek bez etykiet, płynna zmiana kart, menu profilu</item>
+        <item>Pola „Teraz/Dalej”, odliczanie do ferii i minuty spóźnienia</item>
+        <item>Zadania domowe: domek zostaje widoczny, własny kolor, odhaczanie</item>
+        <item>Płynniejsze przewijanie i tygodnie wczytywane z wyprzedzeniem</item>
+        <item>Język aplikacji: automatyczny lub stały</item>
+        <item>Plan lekcji dopasowuje się do każdego ekranu, rozmiar regulowany</item>
+        <item>Powiadomienie czasu rzeczywistego można wyłączyć</item>
+    </string-array>
+    <string-array name="core_ui_changelog_1_0_0">
+        <item>Pierwsza wersja MEGA Untis</item>
+    </string-array>
+</resources>

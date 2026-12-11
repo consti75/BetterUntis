@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
+<resources>
+    <string-array name="core_ui_changelog_2_7_6">
+        <item>Düzeltildi: uygulama artık Android 6\'da çökmüyor</item>
+        <item>Bildirimler (değişiklikler, hatırlatıcılar, çalar saat) artık her zaman Almanca yerine uygulama dilinde görünüyor</item>
+        <item>Saat uygulaması: tüm metinler çevrildi, saatin dilini kullanır</item>
+        <item>13 uygulama dilinin tamamı eksiksiz: bu sürüm geçmişi dahil artık her metin çevrildi</item>
+        <item>Tarihler seçilen dilin biçiminde gösterilir</item>
+        <item>Şimdi/Sonra kutuları: ders değişimindeki geçiş artık gerçekten önce eski, sonra yeni dersi gösteriyor</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_5">
+        <item>Çubuktaki “Daha fazla”ya tekrar dokunmak seni “Daha fazla” ana sayfasına geri götürür (istatistikleri, program seçimini vb. kapatır)</item>
+        <item>Öğretmene mesaj: yeni görünüm – yuvarlak köşeli kartlar, yuvarlak onay işaretleri, yuvarlak giriş alanları; cam arka planda cam görünümüyle</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_4">
+        <item>İstatistikler: “Öğretim yılı” ve “Dönem” artık gerçekten tüm haftaları sayıyor – önceden yanlışlıkla yalnızca son 5 hafta sayılıyordu</item>
+        <item>İstatistikler: tüm sayılar ders saati olarak gösterilir (45 dk, blok ders = 2)</item>
+        <item>Ders programı: bir aydan uzak bir tarihe atlamak artık doğru haftayı açıyor</item>
+        <item>Program seç: sınıflar, öğretmenler ve derslikler arasında geçişte yumuşak geçiş</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_3">
+        <item>Notlar: bir dersi açıp kapatmak artık listeyi zıplatmıyor ve boşluk bırakmıyor</item>
+        <item>Notlar: ana/yan ders menüsü yeniden tasarlandı – yuvarlak, uygulamanın tarzında (cam görünümüyle cam panel olarak)</item>
+        <item>Devamsızlıklar ve sınavlar: sayfa açılırken artık kısa süreliğine eksik sayılar veya kayıtlar göstermiyor</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_2">
+        <item>Şimdi kutusu: bitiş saati yeniden tam görünüyor (“11:40\'a kadar”), kalan süre sağ altta</item>
+        <item>Tatil geri sayımı: bugünün son dersi biter bitmez bugün artık sayılmıyor</item>
+        <item>Notlar: ana/yan ders artık onay işaretsiz küçük bir açılır menü; “… dersine not ekle” ders listesi olmadan kısa bir form açar; “+” yalnızca henüz notu olmayan dersleri sunar</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_1">
+        <item>Yeni mesajlar, ödevler ve sınavlar için uyarılar (Ayarlar → Bildirimler → Okuldan haberler)</item>
+        <item>Bildirim sayfası düzenlendi: üstte genel bakış, net bölümler</item>
+        <item>Dersler için hatırlatıcılı kendi notların (önceki akşam, sabah veya hemen önce)</item>
+        <item>“Daha fazla” altında istatistikler: hangi öğretmen ne sıklıkla yoktu (ay, dönem, öğretim yılı)</item>
+        <item>Notlarda “Neye ihtiyacım var?” not hesaplayıcı</item>
+        <item>Şimdi ve Sonra kutularında “12 dk kaldı” / “5 dk sonra”</item>
+        <item>İlk açılışta kısa tanıtım, istediğin zaman Ayarlar → Bilgi altında tekrar</item>
+        <item>Düzeltildi: ödev hatırlatıcıları ve saat yeni ödevleri yüklemiyordu</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_0">
+        <item>“Neler yeni?” penceresi: bir güncellemeden sonra uygulama son sürümünden bu yana tüm değişiklikleri bir kez gösterir</item>
+        <item>Güncelleme penceresi yalnızca en yenisini değil, atladığın tüm sürümlerin değişikliklerini listeler</item>
+        <item>Tam sürüm geçmişi her zaman Ayarlar → Bilgi altında</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_6_0">
+        <item>Yeni cam görünümünde açılır pencereler (deneysel cam moduyla), çevrilmiş düğmeler</item>
+        <item>Yeni program seçimi: arama, kutucuklar, üstte tür seçimi ve kilitli “Erişim yok” bölümü</item>
+        <item>Daha düzenli ayarlar: cam, renkler, arka plan ve düzen için kartlarda gruplanmış alt sayfalar</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_5_0">
+        <item>Ayarlanabilir cam görünümü: camın arkasındaki renkler, opaklık, bulanıklık, ışıklı kenar, renk tonu ve canlı önizleme</item>
+        <item>Yeni simge seçiciyle 20 yeni MEGA uygulama simgesi</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_4_0">
+        <item>Wear OS saatte öğretmenin gecikmesi: “Geldi” gecikmeyi kaydeder</item>
+        <item>Yenilenmiş cam görünümü: canlı renkler, ışıklı kenarlı buzlu cam</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_3_0">
+        <item>Öğretmen gecikmesi ayarları: her derste sor veya yalnızca seçilen öğretmenlerde</item>
+        <item>Deneysel “Her yerde cam görünümü”</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_2_0">
+        <item>Büyük renk seçici ve renk paketli yedi yeni palet</item>
+        <item>Öğretmenin gecikmesini tek dokunuşla kaydet, öğretmen başına ortalamayla</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_1">
+        <item>Devamsızlıklar: kısaltma yerine tam adla nedene göre toplamlar</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_0">
+        <item>Yedekleme: dışa aktarma, içe aktarma ve otomatik yedekler</item>
+        <item>“Bugünkü program” ve “Günün mesajları” widget\'ları</item>
+        <item>Dersleri gizle</item>
+        <item>Gerçek ilk dersten önce çalar saat</item>
+        <item>Mesaj ekleri: görüntüle, tam ekran ve paylaş</item>
+        <item>Gerçek zamanlı mod “yalnızca Wi-Fi\'de”</item>
+        <item>Profilleri QR koduyla aktar</item>
+        <item>Devamsızlık toplamları ve tatil ile devamsızlık günleri için renkler</item>
+        <item>Günlükleri dışa aktar (giriş bilgileri kaldırılır)</item>
+        <item>Uygulama içinde güncellemeler ve Obtainium desteği</item>
+        <item>Saydam renk paketleri ve opaklık kaydırıcısı</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_5">
+        <item>Yerleşik alıştırma sunuculu demo modu</item>
+        <item>README\'de ekran görüntüleri ve bağış bağlantısı (Ko-fi), Almanca ve İngilizce README</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_4">
+        <item>Yeni uygulama logosu</item>
+        <item>“Daha fazla” sekmesi koyu modda okunabilir</item>
+        <item>GitHub\'da düzgün sürümler</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_3">
+        <item>Yeni tasarım artık standart</item>
+        <item>Etiketsiz alt çubuk onarıldı</item>
+        <item>Tatiller okul günlerinde gösteriliyor</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_2">
+        <item>Sınavlar ve notlar, kendi sınavların ve sınav hatırlatıcıları</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_1">
+        <item>Ayarlarda arama</item>
+        <item>Cam kartlar olarak profiller</item>
+        <item>İki yöntemle giriş</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_0">
+        <item>Yeni tasarım: kompakt başlık, yeni saat sütunu, alt çubuk ve “Daha fazla” sayfası</item>
+        <item>Etiketsiz çubuk, yumuşak sekme geçişi, profil menüsü</item>
+        <item>“Şimdi/Sonra” kutuları, tatil geri sayımı ve gecikme dakikaları</item>
+        <item>Ödevler: ev görünür kalır, kendi rengi, yapıldı olarak işaretle</item>
+        <item>Daha akıcı kaydırma ve önceden yüklenen haftalar</item>
+        <item>Uygulama dili: otomatik veya sabit</item>
+        <item>Ders programı her ekrana uyar, boyutu ayarlanabilir</item>
+        <item>Gerçek zamanlı bildirim kapatılabilir</item>
+    </string-array>
+    <string-array name="core_ui_changelog_1_0_0">
+        <item>MEGA Untis\'in ilk sürümü</item>
+    </string-array>
+</resources>

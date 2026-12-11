@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_glance_config_active">Zawsze aktywny profil</string>
+	<string name="feature_glance_config_title">Który profil ma pokazywać widżet?</string>
+	<string name="feature_glance_free_day">Brak lekcji</string>
+	<string name="feature_glance_homework">Zadania do oddania</string>
+	<string name="feature_glance_messages_widget_description">Dzisiejsze wiadomości z twojej szkoły</string>
+	<string name="feature_glance_messages_widget_name">Wiadomości dnia</string>
+	<string name="feature_glance_no_lessons">Koniec lekcji</string>
+	<string name="feature_glance_no_messages">Brak wiadomości na dziś</string>
+	<string name="feature_glance_now">TERAZ</string>
+	<string name="feature_glance_offline">Offline · stan z %1$s</string>
+	<string name="feature_glance_refresh">Odśwież</string>
+	<string name="feature_glance_timetable_widget_description">Pozostałe dzisiejsze lekcje i następny dzień szkolny, w twoich kolorach</string>
+	<string name="feature_glance_timetable_widget_name">Dzisiejszy plan</string>
+	<string name="feature_glance_today">Dziś</string>
+	<string name="feature_glance_tomorrow">Jutro</string>
+	<string name="feature_glance_updated">Stan: %1$s</string>
+	<string name="feature_glance_widget_loading">Wczytywanie …</string>
+	<string name="feature_glance_widget_no_profile">Najpierw zaloguj się w MEGA Untis</string>
+</resources>

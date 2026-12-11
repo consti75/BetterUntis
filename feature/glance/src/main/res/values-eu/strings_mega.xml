@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_glance_config_active">Beti profil aktiboa</string>
+	<string name="feature_glance_config_title">Zein profil erakutsi behar du widgetak?</string>
+	<string name="feature_glance_free_day">Ez dago klaserik</string>
+	<string name="feature_glance_homework">Egiteko etxeko lanak</string>
+	<string name="feature_glance_messages_widget_description">Zure ikastetxearen gaurko mezuak</string>
+	<string name="feature_glance_messages_widget_name">Eguneko mezuak</string>
+	<string name="feature_glance_no_lessons">Ez dago klase gehiagorik</string>
+	<string name="feature_glance_no_messages">Gaur ez dago mezurik</string>
+	<string name="feature_glance_now">ORAIN</string>
+	<string name="feature_glance_offline">Lineaz kanpo · %1$s-ko datuak</string>
+	<string name="feature_glance_refresh">Eguneratu</string>
+	<string name="feature_glance_timetable_widget_description">Gaurko gainerako klaseak eta hurrengo eskola-eguna, zure koloreekin</string>
+	<string name="feature_glance_timetable_widget_name">Gaurko ordutegia</string>
+	<string name="feature_glance_today">Gaur</string>
+	<string name="feature_glance_tomorrow">Bihar</string>
+	<string name="feature_glance_updated">Eguneratuta: %1$s</string>
+	<string name="feature_glance_widget_loading">Kargatzen …</string>
+	<string name="feature_glance_widget_no_profile">Hasi saioa MEGA Untis-en lehenik</string>
+</resources>

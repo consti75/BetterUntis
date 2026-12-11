@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_6">
+        <item>Fixed: the app no longer crashes on Android 6</item>
+        <item>Notifications (changes, reminders, wake-up alarm) now appear in the app language instead of always in German</item>
+        <item>Watch app: all texts translated, it follows the language of the watch</item>
+        <item>All 13 app languages complete: every text is now translated, including this version history</item>
+        <item>Dates are shown in the format of the chosen language</item>
+        <item>Now/Next boxes: the crossfade at the change of lesson now really shows the old and then the new lesson</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_5">
         <item>Tapping “More” in the bar again brings you back to the main “More” page (closes statistics, timetable selection etc.)</item>
         <item>Message to teacher: new look – rounded cards, round check marks, rounded input fields; with glass look on a glass background</item>

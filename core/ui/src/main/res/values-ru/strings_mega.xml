@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="core_ui_action_close">Закрыть</string>
+	<string name="core_ui_app_icon_calendar">Календарь</string>
+	<string name="core_ui_app_icon_category_classic">Классические значки</string>
+	<string name="core_ui_app_icon_category_featured">Избранные</string>
+	<string name="core_ui_app_icon_category_gradient">Градиенты</string>
+	<string name="core_ui_app_icon_category_solid">Сплошной цвет</string>
+	<string name="core_ui_app_icon_changed">Значок приложения изменён. Главному экрану может понадобиться несколько секунд.</string>
+	<string name="core_ui_app_icon_classic">Классический</string>
+	<string name="core_ui_app_icon_classic_dark">Классический тёмный</string>
+	<string name="core_ui_app_icon_classic_red">Классический красный</string>
+	<string name="core_ui_app_icon_close">Закрыть</string>
+	<string name="core_ui_app_icon_custom">Своё изображение как ярлык…</string>
+	<string name="core_ui_app_icon_custom_desc">Фото из галереи помещается на главный экран как ярлык. (Android не позволяет использовать любое изображение как настоящий значок приложения.)</string>
+	<string name="core_ui_app_icon_custom_failed">Не удалось создать ярлык. На Xiaomi: О приложении → Другие разрешения → разрешите \"Ярлыки на рабочем столе\".</string>
+	<string name="core_ui_app_icon_custom_requested">Подтвердите ярлык на главном экране. Если ничего не появилось: О приложении → Другие разрешения → разрешите \"Ярлыки на рабочем столе\".</string>
+	<string name="core_ui_app_icon_desc">Выберите, как MEGA Untis выглядит на главном экране</string>
+	<string name="core_ui_app_icon_grid_dark">Расписание тёмное</string>
+	<string name="core_ui_app_icon_grid_light">Расписание светлое</string>
+	<string name="core_ui_app_icon_hint">Примечание: после смены значок может оказаться в другом месте главного экрана.</string>
+	<string name="core_ui_app_icon_mega">MEGA (по умолчанию)</string>
+	<string name="core_ui_app_icon_mega_aurora">Северное сияние</string>
+	<string name="core_ui_app_icon_mega_blue">Синий</string>
+	<string name="core_ui_app_icon_mega_bluehour">Синий час</string>
+	<string name="core_ui_app_icon_mega_dark">Тёмный</string>
+	<string name="core_ui_app_icon_mega_dusk">Сумерки</string>
+	<string name="core_ui_app_icon_mega_flame">Пламя</string>
+	<string name="core_ui_app_icon_mega_glass">Стекло</string>
+	<string name="core_ui_app_icon_mega_golden">Золотой час</string>
+	<string name="core_ui_app_icon_mega_green">Зелёный</string>
+	<string name="core_ui_app_icon_mega_light">Светлый</string>
+	<string name="core_ui_app_icon_mega_midnight">Полночь</string>
+	<string name="core_ui_app_icon_mega_minimal">Минимализм</string>
+	<string name="core_ui_app_icon_mega_neon">Неон</string>
+	<string name="core_ui_app_icon_mega_night">Звёздная ночь</string>
+	<string name="core_ui_app_icon_mega_ocean">Океан</string>
+	<string name="core_ui_app_icon_mega_pixel">Пиксельный</string>
+	<string name="core_ui_app_icon_mega_rainbow">Радуга</string>
+	<string name="core_ui_app_icon_mega_red">Красный</string>
+	<string name="core_ui_app_icon_mega_sunrise">Восход</string>
+	<string name="core_ui_app_icon_mega_sunset">Закат</string>
+	<string name="core_ui_app_icon_mega_violet">Фиолетовый</string>
+	<string name="core_ui_app_icon_open_app_info">Открыть сведения о приложении</string>
+	<string name="core_ui_app_icon_title">Значок приложения</string>
+	<string name="core_ui_app_icon_u_black">U чёрный</string>
+	<string name="core_ui_app_icon_u_blue">U синий</string>
+	<string name="core_ui_app_icon_u_green">U зелёный</string>
+	<string name="core_ui_app_icon_u_pink">U розовый</string>
+	<string name="core_ui_app_icon_u_purple">U фиолетовый</string>
+	<string name="core_ui_app_icon_u_red">U красный</string>
+	<string name="core_ui_app_icon_u_teal">U бирюзовый</string>
+	<string name="core_ui_button_cancel">Отмена</string>
+	<string name="core_ui_button_copy">Копировать</string>
+	<string name="core_ui_button_ok">ОК</string>
+	<string name="core_ui_link_open">Открыть ссылку</string>
+	<string name="core_ui_onboarding_back">Назад</string>
+	<string-array name="core_ui_onboarding_more_points">
+		<item>Статистика: какой учитель сколько раз отсутствовал (последний месяц, полугодие или учебный год)</item>
+		<item>Опоздания учителей: записывайте, насколько учитель опаздывает, и смотрите среднее</item>
+		<item>Расписания других классов, учителей и кабинетов, а также свободные кабинеты</item>
+		<item>Центр информации: сообщения, домашние задания (отмечайте!), контрольные и пропуски</item>
+		<item>Оценки с калькулятором «Что мне нужно?» – показывает, какая оценка нужна для вашей цели</item>
+	</string-array>
+	<string name="core_ui_onboarding_more_text">Ещё больше вы найдёте в разделе «Ещё» и в Центре информации.</string>
+	<string name="core_ui_onboarding_more_title">И многое другое</string>
+	<string name="core_ui_onboarding_news_enable">🔔 Сообщать о новых сообщениях, домашних заданиях и контрольных</string>
+	<string name="core_ui_onboarding_news_enabled">✓ Включено</string>
+	<string name="core_ui_onboarding_next">Далее</string>
+	<string name="core_ui_onboarding_notes_text">Нажмите на урок → «Моя заметка». Напишите, например, «Взять спортивную форму» и получите напоминание накануне вечером, утром или незадолго до урока. Маленькая жёлтая метка показывает уроки с заметкой.</string>
+	<string name="core_ui_onboarding_notes_title">Ваши заметки</string>
+	<string-array name="core_ui_onboarding_notify_points">
+		<item>Изменения в расписании в реальном времени (отмена, замена, смена кабинета)</item>
+		<item>Новые сообщения, домашние задания и контрольные</item>
+		<item>Напоминания о домашних заданиях, контрольных и ваших заметках</item>
+		<item>Будильник перед первым уроком – сам подстраивается, если первый урок отменён</item>
+	</string-array>
+	<string name="core_ui_onboarding_notify_text">Приложение может присылать уведомления – вы решаете, о чём. Всё можно изменить в Настройки → Уведомления.</string>
+	<string name="core_ui_onboarding_notify_title">Всегда в курсе</string>
+	<string name="core_ui_onboarding_now_text">Вверху видно, какой урок идёт сейчас и что будет дальше – с небольшой подписью «ещё 12 мин» или «через 5 мин», чтобы вы всегда знали, сколько осталось.</string>
+	<string name="core_ui_onboarding_now_title">Сейчас и далее</string>
+	<string-array name="core_ui_onboarding_settings_points">
+		<item>Цвета, цветовые пакеты и эффект стекла</item>
+		<item>Выберите свой значок приложения</item>
+		<item>Скройте предметы, которые вы не изучаете</item>
+		<item>Виджеты для главного экрана и часы Wear OS</item>
+		<item>Поиск вверху находит любую настройку</item>
+		<item>Этот обзор можно снова открыть в любое время: Настройки → О приложении</item>
+	</string-array>
+	<string name="core_ui_onboarding_settings_text">В настройках можно изменить почти всё.</string>
+	<string name="core_ui_onboarding_settings_title">Сделайте приложение своим</string>
+	<string name="core_ui_onboarding_skip">Пропустить</string>
+	<string name="core_ui_onboarding_start">Поехали!</string>
+	<string-array name="core_ui_onboarding_timetable_points">
+		<item>Проведите влево или вправо, чтобы увидеть другие недели</item>
+		<item>Нажмите на урок, чтобы увидеть всё: учитель, кабинет, домашнее задание, тема урока</item>
+		<item>Отменённые уроки, замены и смены кабинета отмечены цветом</item>
+		<item>Потяните вниз, чтобы обновить</item>
+		<item>Домик показывает уроки с домашним заданием</item>
+	</string-array>
+	<string name="core_ui_onboarding_timetable_text">Вся ваша неделя с первого взгляда.</string>
+	<string name="core_ui_onboarding_timetable_title">Ваше расписание</string>
+	<string name="core_ui_onboarding_welcome_text">Ваше расписание — красивее и умнее. Вот короткий обзор самого важного. Это займёт всего минуту.</string>
+	<string name="core_ui_onboarding_welcome_title">Добро пожаловать в MEGA Untis</string>
+	<string name="core_ui_picker_available">Доступно (%1$d)</string>
+	<string name="core_ui_picker_classes">Классы</string>
+	<string name="core_ui_picker_close">Закрыть</string>
+	<string name="core_ui_picker_done">Готово</string>
+	<string name="core_ui_picker_empty">Здесь пусто</string>
+	<string name="core_ui_picker_locked">Нет доступа (%1$d)</string>
+	<string name="core_ui_picker_locked_desc">Ваша школа не открыла эти расписания для вашей учётной записи.</string>
+	<string name="core_ui_picker_locked_item">Нет доступа</string>
+	<string name="core_ui_picker_no_results">Ничего не найдено</string>
+	<string name="core_ui_picker_personal">Моё расписание</string>
+	<string name="core_ui_picker_rooms">Кабинеты</string>
+	<string name="core_ui_picker_search">Поиск…</string>
+	<string name="core_ui_picker_search_classes">Поиск классов…</string>
+	<string name="core_ui_picker_search_clear">Очистить поиск</string>
+	<string name="core_ui_picker_search_rooms">Поиск кабинетов…</string>
+	<string name="core_ui_picker_search_teachers">Поиск учителей…</string>
+	<string name="core_ui_picker_select_type">Выберите вверху классы, учителей или кабинеты</string>
+	<string name="core_ui_picker_selected">Выбрано</string>
+	<string name="core_ui_picker_teachers">Учителя</string>
+	<string name="core_ui_profiles_show">Показать список пользователей</string>
+	<string name="core_ui_report_cancel">Отмена</string>
+	<string name="core_ui_report_crash_text">Извините! В прошлый раз приложение аварийно завершилось. Хотите отправить короткий отчёт, чтобы проблему можно было исправить?</string>
+	<string name="core_ui_report_crash_title">MEGA Untis аварийно завершилось</string>
+	<string name="core_ui_report_description">Что произошло?</string>
+	<string name="core_ui_report_description_hint">например, \"Я нажал на 3-й урок в понедельник, и приложение закрылось\"</string>
+	<string name="core_ui_report_include_technical">Приложить техническую информацию (устройство, версия приложения, журнал ошибок)</string>
+	<string name="core_ui_report_not_now">Не сейчас</string>
+	<string name="core_ui_report_privacy">Пароли, токены и другие данные для входа удаляются автоматически. Ваше расписание не отправляется.</string>
+	<string name="core_ui_report_send">Отправить…</string>
+	<string name="core_ui_report_send_email">Эл. почта</string>
+	<string name="core_ui_report_text">Опишите, что пошло не так. Отчёт отправляется через WhatsApp, эл. почту или другое приложение на ваш выбор — перед отправкой вы видите весь текст.</string>
+	<string name="core_ui_report_title">Сообщить о проблеме</string>
+	<string name="core_ui_update_after_hint">После обновления приложение ещё раз покажет все новые функции.</string>
+	<string name="core_ui_update_available">Доступна версия %1$s</string>
+	<string name="core_ui_update_changes">Что нового</string>
+	<string name="core_ui_update_check_failed">Не удалось проверить обновления. Проверьте подключение к интернету.</string>
+	<string name="core_ui_update_checking">Проверка обновлений…</string>
+	<string name="core_ui_update_download_failed">Загрузка не удалась. Можно попробовать снова или открыть страницу загрузки.</string>
+	<string name="core_ui_update_downloading">Загрузка обновления…</string>
+	<string name="core_ui_update_failed_title">Обновление не удалось</string>
+	<string name="core_ui_update_install">Установить</string>
+	<string name="core_ui_update_installed">Установлена: %1$s</string>
+	<string name="core_ui_update_later">Позже</string>
+	<string name="core_ui_update_more_versions">Изменения во всех версиях начиная с вашей:</string>
+	<string name="core_ui_update_now">Обновить сейчас</string>
+	<string name="core_ui_update_open_page">Открыть страницу загрузки</string>
+	<string name="core_ui_update_permission">Разрешите MEGA Untis устанавливать приложения в только что открывшихся настройках, затем вернитесь и нажмите «Установить».</string>
+	<string name="core_ui_update_ready">Готово к установке</string>
+	<string name="core_ui_update_ready_desc">Откроется установщик Android. Ваши данные сохранятся.</string>
+	<string name="core_ui_update_retry">Повторить</string>
+	<string name="core_ui_update_skip">Пропустить эту версию</string>
+	<string name="core_ui_update_test_hint">🧪 Тестовая версия — новые функции, которые ещё проверяются. Может содержать ошибки.</string>
+	<string name="core_ui_update_up_to_date">Обновлений нет</string>
+	<string name="core_ui_update_up_to_date_desc">У вас последняя версия (%1$s).</string>
+	<string name="core_ui_whats_new_history">История версий</string>
+	<string name="core_ui_whats_new_ok">Понятно</string>
+	<string name="core_ui_whats_new_since">Всё, что изменилось в %1$d версиях с вашего последнего обновления:</string>
+	<string name="core_ui_whats_new_title">Что нового?</string>
+	<string name="core_ui_whats_new_version">Версия %1$s</string>
+	<string name="errormessagedictionary_second_factor_requried">Требуется токен 2FA.</string>
+	<string name="logindatainput_2fa">Двухфакторная аутентификация</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="tile_label">Próxima clase</string>
+	<string name="complication_label">Próxima clase</string>
+	<string name="lateness_channel">Retraso del profesor</string>
+	<string name="lateness_channel_desc">Al empezar una clase pregunta si el profesor ya ha llegado (vibración corta)</string>
+	<string name="wear_today">Hoy</string>
+	<string name="wear_tomorrow">Mañana</string>
+	<string name="wear_yesterday">Ayer</string>
+	<string name="wear_state_cancelled">Cancelada</string>
+	<string name="wear_state_irregular">Sustitución</string>
+	<string name="wear_state_exam">Examen</string>
+	<string name="wear_state_teacher_absent">Profesor ausente</string>
+	<string name="wear_state_preview">Vista previa</string>
+	<string name="wear_syncing">Obteniendo el horario del móvil …</string>
+	<string name="wear_no_data">Aún no hay datos.\nAbre MEGA Untis en tu móvil.</string>
+	<string name="wear_no_lessons">Sin clases</string>
+	<string name="wear_homework_due_list">Deberes para entregar</string>
+	<string name="wear_homework_due">Deberes para entregar</string>
+	<string name="wear_updated">Estado: %1$s</string>
+	<string name="wear_now">AHORA</string>
+	<string name="wear_teacher">Profesor</string>
+	<string name="wear_room">Aula</string>
+	<string name="wear_info">Info</string>
+	<string name="wear_topic">Tema de la clase</string>
+	<string name="wear_loading_from_phone">Cargando desde el móvil …</string>
+	<string name="wear_phone_unreachable">Móvil no disponible o sin respuesta.</string>
+	<string name="wear_retry">Reintentar</string>
+	<string name="wear_no_topic">Aún no hay tema de la clase</string>
+	<string name="wear_teacher_note">Nota del profesor</string>
+	<string name="wear_homework">Deberes</string>
+	<string name="wear_free">libre</string>
+	<string name="wear_no_more_lessons">No hay más clases</string>
+	<string name="wear_until">hasta las %1$s</string>
+	<string name="wear_timetable">Horario</string>
+	<string name="wear_open_phone_app">Abre la app en tu móvil</string>
+	<string name="wear_tile_now_until">Ahora · hasta las %1$s</string>
+	<string name="wear_tile_soon">Pronto · %1$s</string>
+</resources>

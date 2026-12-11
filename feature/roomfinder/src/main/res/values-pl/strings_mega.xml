@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_roomfinder_current_hour">%1$s, lekcja %2$s</string>
+	<string name="feature_roomfinder_current_hour_time">%1$s - %2$s</string>
+	<string name="feature_roomfinder_delete_item">Usuń element</string>
+	<string name="feature_roomfinder_image_availability_indicator">Wskaźnik dostępności sali</string>
+	<string name="feature_roomfinder_image_next_hour">następna godzina</string>
+	<string name="feature_roomfinder_image_previous_hour">poprzednia godzina</string>
+	<string name="feature_roomfinder_item_desc_free_day">Ta sala jest wolna do końca dnia.</string>
+	<string name="feature_roomfinder_item_desc_free_week">Ta sala jest wolna do końca tygodnia.</string>
+	<string name="feature_roomfinder_item_desc_occupied">Ta sala jest zajęta.</string>
+	<string name="feature_roomfinder_loading_data">Wczytywanie danych…</string>
+	<string name="feature_roomfinder_no_rooms">Brak sal do wyświetlenia.\nDotknij +, aby dodać salę!</string>
+	<string name="feature_roomfinder_title">Wolne sale</string>
+</resources>

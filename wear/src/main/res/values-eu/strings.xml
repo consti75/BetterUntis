@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="tile_label">Hurrengo eskola</string>
+	<string name="complication_label">Hurrengo eskola</string>
+	<string name="lateness_channel">Irakaslearen berandutza</string>
+	<string name="lateness_channel_desc">Eskola hastean galdetzen du irakaslea iritsi den (bibrazio laburra)</string>
+	<string name="wear_today">Gaur</string>
+	<string name="wear_tomorrow">Bihar</string>
+	<string name="wear_yesterday">Atzo</string>
+	<string name="wear_state_cancelled">Bertan behera</string>
+	<string name="wear_state_irregular">Ordezkapena</string>
+	<string name="wear_state_exam">Azterketa</string>
+	<string name="wear_state_teacher_absent">Irakaslea ez dago</string>
+	<string name="wear_state_preview">Aurrebista</string>
+	<string name="wear_syncing">Ordutegia mugikorretik hartzen …</string>
+	<string name="wear_no_data">Oraindik ez dago daturik.\nIreki MEGA Untis mugikorrean.</string>
+	<string name="wear_no_lessons">Ez dago eskolarik</string>
+	<string name="wear_homework_due_list">Entregatzeko etxeko lanak</string>
+	<string name="wear_homework_due">Entregatzeko etxeko lanak</string>
+	<string name="wear_updated">Egoera: %1$s</string>
+	<string name="wear_now">ORAIN</string>
+	<string name="wear_teacher">Irakaslea</string>
+	<string name="wear_room">Gela</string>
+	<string name="wear_info">Info</string>
+	<string name="wear_topic">Eskolaren gaia</string>
+	<string name="wear_loading_from_phone">Mugikorretik kargatzen …</string>
+	<string name="wear_phone_unreachable">Mugikorra ez dago eskuragarri edo ez du erantzun.</string>
+	<string name="wear_retry">Saiatu berriro</string>
+	<string name="wear_no_topic">Oraindik ez dago eskolaren gairik</string>
+	<string name="wear_teacher_note">Irakaslearen oharra</string>
+	<string name="wear_homework">Etxeko lanak</string>
+	<string name="wear_free">libre</string>
+	<string name="wear_no_more_lessons">Ez dago eskola gehiagorik</string>
+	<string name="wear_until">%1$s arte</string>
+	<string name="wear_timetable">Ordutegia</string>
+	<string name="wear_open_phone_app">Ireki aplikazioa mugikorrean</string>
+	<string name="wear_tile_now_until">Orain · %1$s arte</string>
+	<string name="wear_tile_soon">Laster · %1$s</string>
+</resources>

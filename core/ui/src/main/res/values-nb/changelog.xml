@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
+<resources>
+    <string-array name="core_ui_changelog_2_7_6">
+        <item>Rettet: appen krasjer ikke lenger på Android 6</item>
+        <item>Varsler (endringer, påminnelser, vekkerklokke) vises nå på appens språk i stedet for alltid på tysk</item>
+        <item>Klokkeappen: alle tekster oversatt, den følger klokkens språk</item>
+        <item>Alle 13 appspråk er komplette: all tekst er nå oversatt, også denne versjonshistorikken</item>
+        <item>Datoer vises i formatet til det valgte språket</item>
+        <item>Nå/Neste-boksene: overgangen ved timebytte viser nå virkelig først den gamle og så den nye timen</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_5">
+        <item>Trykk på «Mer» i linjen igjen tar deg tilbake til hovedsiden for «Mer» (lukker statistikk, timeplanvalg osv.)</item>
+        <item>Melding til lærer: nytt utseende – avrundede kort, runde haker, avrundede felt; med glasseffekt på glassbakgrunn</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_4">
+        <item>Statistikk: «Skoleår» og «Halvår» teller nå virkelig alle uker – før ble bare de siste 5 ukene telt ved en feil</item>
+        <item>Statistikk: alle tall vises som skoletimer (45 min, dobbelttime = 2)</item>
+        <item>Timeplan: hopp til en dato mer enn en måned unna åpner nå riktig uke</item>
+        <item>Velg timeplan: myk overgang ved bytte mellom klasser, lærere og rom</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_3">
+        <item>Karakterer: å åpne og lukke et fag får ikke lenger listen til å hoppe eller vise hull</item>
+        <item>Karakterer: menyen hovedfag/bifag er redesignet – avrundet, i appens stil (med glasseffekt som glasspanel)</item>
+        <item>Fravær og prøver: siden viser ikke lenger kort uferdige tall eller oppføringer når den åpnes</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_2">
+        <item>Nå-boksen: sluttiden vises igjen i sin helhet («til 11:40»), gjenværende tid står nede til høyre</item>
+        <item>Nedtelling til ferien: i dag teller ikke lenger med så snart dagens siste time er over</item>
+        <item>Karakterer: hovedfag/bifag er nå en liten nedtrekksmeny uten hake; «Legg til karakter i …» åpner et kort skjema uten fagliste; «+» tilbyr bare fag som ikke har karakterer ennå</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_1">
+        <item>Varsler om nye meldinger, lekser og prøver (Innstillinger → Varsler → Nytt fra skolen)</item>
+        <item>Varselsiden ryddet opp: oversikt øverst, tydelige seksjoner</item>
+        <item>Egne notater til timer med påminnelse (kvelden før, om morgenen eller rett før)</item>
+        <item>Statistikk under «Mer»: hvilken lærer som var borte hvor ofte (måned, halvår, skoleår)</item>
+        <item>Karakterkalkulator «Hva trenger jeg?» ved karakterene</item>
+        <item>«12 min igjen» / «om 5 min» i Nå- og Neste-boksene</item>
+        <item>Kort introduksjon ved første oppstart, når som helst igjen under Innstillinger → Info</item>
+        <item>Rettet: leksepåminnelser og klokken lastet ikke lenger inn nye lekser</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_0">
+        <item>Vinduet «Hva er nytt?»: etter en oppdatering viser appen én gang alle endringer siden forrige versjon</item>
+        <item>Oppdateringsvinduet viser endringene i alle versjonene du hoppet over, ikke bare den nyeste</item>
+        <item>Fullstendig versjonshistorikk når som helst under Innstillinger → Info</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_6_0">
+        <item>Popup-vinduer med den nye glasseffekten (med den eksperimentelle glassmodusen), oversatte knapper</item>
+        <item>Nytt timeplanvalg: søk, fliser, typevalg øverst og en seksjon «Ingen tilgang» med hengelås</item>
+        <item>Mer oversiktlige innstillinger: undersider for glass, farger, bakgrunn og oppsett, gruppert i kort</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_5_0">
+        <item>Justerbar glasseffekt: farger bak glasset, dekkevne, uskarphet, lys kant, toning og live forhåndsvisning</item>
+        <item>20 nye MEGA-appikoner med ny ikonvelger</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_4_0">
+        <item>Lærerens forsinkelse på Wear OS-klokken: «Er her nå» lagrer forsinkelsen</item>
+        <item>Omarbeidet glasseffekt: sterke farger, matt glass med lys kant</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_3_0">
+        <item>Innstillinger for lærerens forsinkelse: spør i hver time eller bare for valgte lærere</item>
+        <item>Eksperimentell «Glasseffekt overalt»</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_2_0">
+        <item>Stor fargevelger og sju nye paletter med fargepakker</item>
+        <item>Registrer lærerens forsinkelse med ett trykk, med snitt per lærer</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_1">
+        <item>Fravær: summer etter årsak med fullt navn i stedet for forkortelse</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_0">
+        <item>Sikkerhetskopi: eksport, import og automatiske sikkerhetskopier</item>
+        <item>Widgetene «Timeplan i dag» og «Dagens meldinger»</item>
+        <item>Skjul fag</item>
+        <item>Vekkerklokke før den første ekte timen</item>
+        <item>Meldingsvedlegg: vis, fullskjerm og del</item>
+        <item>Sanntidsmodus «bare på Wi-Fi»</item>
+        <item>Overfør profiler med QR-kode</item>
+        <item>Fraværssummer og farger for ferie- og fraværsdager</item>
+        <item>Eksporter logger (innloggingsdata fjernes)</item>
+        <item>Oppdateringer i appen og støtte for Obtainium</item>
+        <item>Gjennomsiktige fargepakker og glidebryter for dekkevne</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_5">
+        <item>Demomodus med innebygd øvingsserver</item>
+        <item>Skjermbilder og donasjonslenke (Ko-fi) i README, README på tysk og engelsk</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_4">
+        <item>Ny applogo</item>
+        <item>«Mer»-fanen lesbar i mørk modus</item>
+        <item>Ordentlige utgivelser på GitHub</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_3">
+        <item>Det nye designet er nå standard</item>
+        <item>Bunnlinjen uten etiketter reparert</item>
+        <item>Ferier vises på skoledager</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_2">
+        <item>Prøver og karakterer, egne prøver og prøvepåminnelser</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_1">
+        <item>Søk i innstillingene</item>
+        <item>Profiler som glasskort</item>
+        <item>Innlogging på to måter</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_0">
+        <item>Nytt design: kompakt topplinje, ny timekolonne, bunnlinje og «Mer»-side</item>
+        <item>Linje uten etiketter, myk fanebytting, profilmeny</item>
+        <item>«Nå/Neste»-bokser, nedtelling til ferien og forsinkelsesminutter</item>
+        <item>Lekser: huset blir stående, egen farge, kryss av</item>
+        <item>Jevnere rulling og uker lastet på forhånd</item>
+        <item>Appspråk: automatisk eller fast</item>
+        <item>Timeplanen passer til alle skjermer, størrelsen kan justeres</item>
+        <item>Sanntidsvarselet kan slås av</item>
+    </string-array>
+    <string-array name="core_ui_changelog_1_0_0">
+        <item>Første versjon av MEGA Untis</item>
+    </string-array>
+</resources>

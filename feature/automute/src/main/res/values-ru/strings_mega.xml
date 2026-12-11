@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_automute_cancelled_lessons">Отключать звук и на отменённых уроках</string>
+	<string name="feature_automute_enable">Включить автоотключение звука</string>
+	<string name="feature_automute_mega_active">Активно</string>
+	<string name="feature_automute_mega_inactive">Неактивно</string>
+	<string name="feature_automute_minimum_break_length">Минимальная длина перемены</string>
+	<string name="feature_automute_minimum_break_length_summary">Не включать звук на переменах короче указанной длительности (в минутах)</string>
+	<string name="feature_automute_title">Автоотключение звука</string>
+	<string name="feature_automute_zen_rule_name">Школа - %1$s</string>
+</resources>

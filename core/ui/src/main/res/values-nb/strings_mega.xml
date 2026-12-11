@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="all_datepicker_month_next">Neste måned</string>
+	<string name="all_datepicker_month_previous">Forrige måned</string>
+	<string name="all_datepicker_select">Velg dato</string>
+	<string name="all_timepicker_select">Velg tid</string>
+	<string name="core_ui_action_close">Lukk</string>
+	<string name="core_ui_app_icon_calendar">Kalender</string>
+	<string name="core_ui_app_icon_category_classic">Klassiske ikoner</string>
+	<string name="core_ui_app_icon_category_featured">Utvalgte</string>
+	<string name="core_ui_app_icon_category_gradient">Fargeoverganger</string>
+	<string name="core_ui_app_icon_category_solid">Ensfarget</string>
+	<string name="core_ui_app_icon_changed">Appikonet er endret. Startskjermen kan trenge noen sekunder.</string>
+	<string name="core_ui_app_icon_classic">Klassisk</string>
+	<string name="core_ui_app_icon_classic_dark">Klassisk mørk</string>
+	<string name="core_ui_app_icon_classic_red">Klassisk rød</string>
+	<string name="core_ui_app_icon_close">Lukk</string>
+	<string name="core_ui_app_icon_custom">Eget bilde som snarvei…</string>
+	<string name="core_ui_app_icon_custom_desc">Et bilde fra galleriet ditt legges på startskjermen som snarvei. (Android tillater ikke vilkårlige bilder som ekte appikon.)</string>
+	<string name="core_ui_app_icon_custom_failed">Kunne ikke lage snarveien. På Xiaomi: Appinfo → Andre tillatelser → tillat \"Snarveier på startskjermen\".</string>
+	<string name="core_ui_app_icon_custom_requested">Bekreft snarveien på startskjermen. Hvis ingenting vises: Appinfo → Andre tillatelser → tillat \"Snarveier på startskjermen\".</string>
+	<string name="core_ui_app_icon_desc">Velg hvordan MEGA Untis ser ut på startskjermen</string>
+	<string name="core_ui_app_icon_grid_dark">Timeplan mørk</string>
+	<string name="core_ui_app_icon_grid_light">Timeplan lys</string>
+	<string name="core_ui_app_icon_hint">Merk: etter byttet kan ikonet havne et annet sted på startskjermen.</string>
+	<string name="core_ui_app_icon_mega">MEGA (standard)</string>
+	<string name="core_ui_app_icon_mega_aurora">Nordlys</string>
+	<string name="core_ui_app_icon_mega_blue">Blå</string>
+	<string name="core_ui_app_icon_mega_bluehour">Blåtime</string>
+	<string name="core_ui_app_icon_mega_dark">Mørk</string>
+	<string name="core_ui_app_icon_mega_dusk">Skumring</string>
+	<string name="core_ui_app_icon_mega_flame">Flamme</string>
+	<string name="core_ui_app_icon_mega_glass">Glass</string>
+	<string name="core_ui_app_icon_mega_golden">Gyllen time</string>
+	<string name="core_ui_app_icon_mega_green">Grønn</string>
+	<string name="core_ui_app_icon_mega_light">Lys</string>
+	<string name="core_ui_app_icon_mega_midnight">Midnatt</string>
+	<string name="core_ui_app_icon_mega_minimal">Minimalistisk</string>
+	<string name="core_ui_app_icon_mega_neon">Neon</string>
+	<string name="core_ui_app_icon_mega_night">Stjernenatt</string>
+	<string name="core_ui_app_icon_mega_ocean">Hav</string>
+	<string name="core_ui_app_icon_mega_pixel">Pikselert</string>
+	<string name="core_ui_app_icon_mega_rainbow">Regnbue</string>
+	<string name="core_ui_app_icon_mega_red">Rød</string>
+	<string name="core_ui_app_icon_mega_sunrise">Soloppgang</string>
+	<string name="core_ui_app_icon_mega_sunset">Solnedgang</string>
+	<string name="core_ui_app_icon_mega_violet">Fiolett</string>
+	<string name="core_ui_app_icon_open_app_info">Åpne appinfo</string>
+	<string name="core_ui_app_icon_title">Appikon</string>
+	<string name="core_ui_app_icon_u_black">U svart</string>
+	<string name="core_ui_app_icon_u_blue">U blå</string>
+	<string name="core_ui_app_icon_u_green">U grønn</string>
+	<string name="core_ui_app_icon_u_pink">U rosa</string>
+	<string name="core_ui_app_icon_u_purple">U lilla</string>
+	<string name="core_ui_app_icon_u_red">U rød</string>
+	<string name="core_ui_app_icon_u_teal">U turkis</string>
+	<string name="core_ui_button_cancel">Avbryt</string>
+	<string name="core_ui_button_copy">Kopier</string>
+	<string name="core_ui_button_ok">OK</string>
+	<string name="core_ui_link_open">Åpne lenke</string>
+	<string name="core_ui_onboarding_back">Tilbake</string>
+	<string-array name="core_ui_onboarding_more_points">
+		<item>Statistikk: hvilken lærer var borte hvor ofte (siste måned, halvår eller skoleår)</item>
+		<item>Lærerforsinkelse: noter hvor sent en lærer kommer og se gjennomsnittet</item>
+		<item>Timeplaner for andre klasser, lærere og rom, pluss ledige rom</item>
+		<item>Infosenter: meldinger, lekser (kryss av!), prøver og fravær</item>
+		<item>Karakterer med kalkulatoren «Hva trenger jeg?» – viser hvilken karakter du trenger for målet ditt</item>
+	</string-array>
+	<string name="core_ui_onboarding_more_text">Enda mer finner du under «Mer» og i Infosenteret.</string>
+	<string name="core_ui_onboarding_more_title">Mye mer</string>
+	<string name="core_ui_onboarding_news_enable">🔔 Varsle meg om nye meldinger, lekser og prøver</string>
+	<string name="core_ui_onboarding_news_enabled">✓ Slått på</string>
+	<string name="core_ui_onboarding_next">Neste</string>
+	<string name="core_ui_onboarding_notes_text">Trykk på en time → «Mitt notat». Skriv f.eks. «Ta med gymtøy» og få en påminnelse kvelden før, om morgenen eller rett før timen. Et lite gult merke viser timer med notat.</string>
+	<string name="core_ui_onboarding_notes_title">Dine egne notater</string>
+	<string-array name="core_ui_onboarding_notify_points">
+		<item>Timeplanendringer i sanntid (avlysning, vikar, romendring)</item>
+		<item>Nye meldinger, lekser og prøver</item>
+		<item>Påminnelser om lekser, prøver og notatene dine</item>
+		<item>Vekkerklokke før første time – tilpasser seg selv når første time avlyses</item>
+	</string-array>
+	<string name="core_ui_onboarding_notify_text">Appen kan varsle deg – du bestemmer om hva. Alt kan endres under Innstillinger → Varsler.</string>
+	<string name="core_ui_onboarding_notify_title">Alltid oppdatert</string>
+	<string name="core_ui_onboarding_now_text">Øverst ser du hvilken time som pågår nå og hva som kommer etterpå – med en liten «12 min igjen» eller «om 5 min», så du alltid vet hvor lenge det varer.</string>
+	<string name="core_ui_onboarding_now_title">Nå og neste</string>
+	<string-array name="core_ui_onboarding_settings_points">
+		<item>Farger, fargepakker og glasseffekt</item>
+		<item>Velg ditt eget appikon</item>
+		<item>Skjul fag du ikke har</item>
+		<item>Widgeter på startskjermen og Wear OS-klokken</item>
+		<item>Søket øverst finner alle innstillinger</item>
+		<item>Du kan åpne denne omvisningen igjen når som helst: Innstillinger → Om</item>
+	</string-array>
+	<string name="core_ui_onboarding_settings_text">I innstillingene kan du tilpasse nesten alt.</string>
+	<string name="core_ui_onboarding_settings_title">Gjør appen til din</string>
+	<string name="core_ui_onboarding_skip">Hopp over</string>
+	<string name="core_ui_onboarding_start">Sett i gang!</string>
+	<string-array name="core_ui_onboarding_timetable_points">
+		<item>Sveip til venstre eller høyre for andre uker</item>
+		<item>Trykk på en time for alle detaljer: lærer, rom, lekser, lærestoff</item>
+		<item>Avlyste timer, vikartimer og romendringer er markert med farge</item>
+		<item>Dra ned for å oppdatere</item>
+		<item>Det lille huset viser timer med lekser</item>
+	</string-array>
+	<string name="core_ui_onboarding_timetable_text">Alt for uken din på ett blikk.</string>
+	<string name="core_ui_onboarding_timetable_title">Timeplanen din</string>
+	<string name="core_ui_onboarding_welcome_text">Timeplanen din – penere og smartere. Her er en kort omvisning i det viktigste. Det tar bare et minutt.</string>
+	<string name="core_ui_onboarding_welcome_title">Velkommen til MEGA Untis</string>
+	<string name="core_ui_picker_available">Tilgjengelig (%1$d)</string>
+	<string name="core_ui_picker_classes">Klasser</string>
+	<string name="core_ui_picker_close">Lukk</string>
+	<string name="core_ui_picker_done">Ferdig</string>
+	<string name="core_ui_picker_empty">Ingenting her</string>
+	<string name="core_ui_picker_locked">Ingen tilgang (%1$d)</string>
+	<string name="core_ui_picker_locked_desc">Skolen din har ikke delt disse timeplanene med kontoen din.</string>
+	<string name="core_ui_picker_locked_item">Ingen tilgang</string>
+	<string name="core_ui_picker_no_results">Ingenting funnet</string>
+	<string name="core_ui_picker_personal">Min timeplan</string>
+	<string name="core_ui_picker_rooms">Rom</string>
+	<string name="core_ui_picker_search">Søk…</string>
+	<string name="core_ui_picker_search_classes">Søk etter klasser…</string>
+	<string name="core_ui_picker_search_clear">Tøm søket</string>
+	<string name="core_ui_picker_search_rooms">Søk etter rom…</string>
+	<string name="core_ui_picker_search_teachers">Søk etter lærere…</string>
+	<string name="core_ui_picker_select_type">Velg klasser, lærere eller rom ovenfor</string>
+	<string name="core_ui_picker_selected">Valgt</string>
+	<string name="core_ui_picker_teachers">Lærere</string>
+	<string name="core_ui_profiles_show">Vis brukerliste</string>
+	<string name="core_ui_report_cancel">Avbryt</string>
+	<string name="core_ui_report_crash_text">Beklager! Appen krasjet sist. Vil du sende en kort rapport slik at problemet kan rettes?</string>
+	<string name="core_ui_report_crash_title">MEGA Untis krasjet</string>
+	<string name="core_ui_report_description">Hva skjedde?</string>
+	<string name="core_ui_report_description_hint">f.eks. \"Jeg trykket på mandag 3. time og appen lukket seg\"</string>
+	<string name="core_ui_report_include_technical">Legg ved teknisk informasjon (enhet, appversjon, feillogg)</string>
+	<string name="core_ui_report_not_now">Ikke nå</string>
+	<string name="core_ui_report_privacy">Passord, tokener og andre innloggingsdata fjernes automatisk. Timeplanen din sendes ikke.</string>
+	<string name="core_ui_report_send">Send…</string>
+	<string name="core_ui_report_send_email">E-post</string>
+	<string name="core_ui_report_text">Beskriv hva som gikk galt. Rapporten sendes via WhatsApp, e-post eller en annen app du velger – du ser hele teksten før du sender.</string>
+	<string name="core_ui_report_title">Rapporter et problem</string>
+	<string name="core_ui_update_after_hint">Etter oppdateringen viser appen alle nyhetene én gang til.</string>
+	<string name="core_ui_update_available">Versjon %1$s er tilgjengelig</string>
+	<string name="core_ui_update_changes">Nyheter</string>
+	<string name="core_ui_update_check_failed">Kunne ikke se etter oppdateringer. Sjekk internettforbindelsen.</string>
+	<string name="core_ui_update_checking">Ser etter oppdateringer…</string>
+	<string name="core_ui_update_download_failed">Nedlastingen mislyktes. Du kan prøve igjen eller åpne nedlastingssiden.</string>
+	<string name="core_ui_update_downloading">Laster ned oppdatering…</string>
+	<string name="core_ui_update_failed_title">Oppdateringen mislyktes</string>
+	<string name="core_ui_update_install">Installer</string>
+	<string name="core_ui_update_installed">Installert: %1$s</string>
+	<string name="core_ui_update_later">Senere</string>
+	<string name="core_ui_update_more_versions">Endringer i alle versjoner siden din:</string>
+	<string name="core_ui_update_now">Oppdater nå</string>
+	<string name="core_ui_update_open_page">Åpne nedlastingssiden</string>
+	<string name="core_ui_update_permission">Tillat MEGA Untis å installere apper i innstillingene som nettopp ble åpnet, kom så tilbake og trykk «Installer».</string>
+	<string name="core_ui_update_ready">Klar til å installere</string>
+	<string name="core_ui_update_ready_desc">Android-installasjonsprogrammet åpnes. Dataene dine beholdes.</string>
+	<string name="core_ui_update_retry">Prøv igjen</string>
+	<string name="core_ui_update_skip">Hopp over denne versjonen</string>
+	<string name="core_ui_update_test_hint">🧪 Testversjon – nye funksjoner som fortsatt testes. Kan inneholde feil.</string>
+	<string name="core_ui_update_up_to_date">Ingen oppdatering tilgjengelig</string>
+	<string name="core_ui_update_up_to_date_desc">Du bruker den nyeste versjonen (%1$s).</string>
+	<string name="core_ui_userlist">Administrer brukere</string>
+	<string name="core_ui_whats_new_history">Versjonshistorikk</string>
+	<string name="core_ui_whats_new_ok">Skjønner</string>
+	<string name="core_ui_whats_new_since">Alt som er endret i de %1$d versjonene siden siste oppdatering:</string>
+	<string name="core_ui_whats_new_title">Hva er nytt?</string>
+	<string name="core_ui_whats_new_version">Versjon %1$s</string>
+	<string name="errormessagedictionary_second_factor_requried">2FA-token kreves.</string>
+	<string name="login_demo">Prøv demoen</string>
+	<string name="logindatainput_2fa">Tofaktorautentisering</string>
+	<string name="logindatainput_dialog_qrcodeinvalid_text">Den skannede QR-koden har et ugyldig format eller støttes ikke av MEGA Untis.</string>
+	<string name="logindatainput_dialog_qrcodeinvalid_title">Ugyldig QR-kode</string>
+	<string name="logindatainput_key_saved">Nøkkel eller passord (lagret)</string>
+	<string name="logindatainput_profilename">Profilnavn (valgfritt)</string>
+	<string name="preference_dark_theme_auto">Følg systemet</string>
+</resources>

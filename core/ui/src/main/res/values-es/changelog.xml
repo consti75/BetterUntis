@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
+<resources>
+    <string-array name="core_ui_changelog_2_7_6">
+        <item>Corregido: la app ya no se cierra inesperadamente en Android 6</item>
+        <item>Las notificaciones (cambios, recordatorios, despertador) aparecen ahora en el idioma de la app en lugar de siempre en alemán</item>
+        <item>App del reloj: todos los textos traducidos; usa el idioma del reloj</item>
+        <item>Los 13 idiomas de la app completos: ahora todo el texto está traducido, también este historial de versiones</item>
+        <item>Las fechas se muestran en el formato del idioma elegido</item>
+        <item>Recuadros Ahora/Después: el fundido al cambiar de clase muestra ahora de verdad primero la clase anterior y luego la nueva</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_5">
+        <item>Volver a tocar “Más” en la barra te lleva de nuevo a la página principal de “Más” (cierra estadísticas, selección de horario, etc.)</item>
+        <item>Mensaje al profesor: nuevo aspecto con tarjetas redondeadas, marcas redondas y campos redondeados; con efecto cristal sobre fondo de cristal</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_4">
+        <item>Estadísticas: “Curso escolar” y “Semestre” cuentan ahora de verdad todas las semanas; antes, por error, solo se contaban las últimas 5</item>
+        <item>Estadísticas: todas las cifras se muestran como clases lectivas (45 min, clase doble = 2)</item>
+        <item>Horario: saltar a una fecha a más de un mes de distancia abre ahora la semana correcta</item>
+        <item>Elegir horario: transición suave al cambiar entre clases, profesores y aulas</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_3">
+        <item>Notas: abrir y cerrar una asignatura ya no hace saltar la lista ni deja huecos</item>
+        <item>Notas: menú de asignatura principal/secundaria rediseñado, redondeado y con el estilo de la app (con efecto cristal como panel de cristal)</item>
+        <item>Ausencias y exámenes: la página ya no muestra brevemente cifras o entradas incompletas al abrirse</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_2">
+        <item>Recuadro Ahora: la hora de fin vuelve a verse completa (“hasta las 11:40”) y el tiempo restante está abajo a la derecha</item>
+        <item>Cuenta atrás de vacaciones: el día de hoy deja de contar en cuanto termina la última clase</item>
+        <item>Notas: asignatura principal/secundaria es ahora un pequeño menú desplegable sin marca; “Añadir nota en …” abre un formulario corto sin lista de asignaturas; “+” solo ofrece asignaturas que aún no tienen notas</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_1">
+        <item>Avisos de nuevos mensajes, deberes y exámenes (Ajustes → Notificaciones → Novedades del centro)</item>
+        <item>Página de notificaciones ordenada: resumen arriba y secciones claras</item>
+        <item>Notas propias para clases con recordatorio (la tarde anterior, por la mañana o poco antes)</item>
+        <item>Estadísticas en “Más”: qué profesor faltó y cuántas veces (mes, semestre, curso escolar)</item>
+        <item>Calculadora de notas “¿Qué necesito?” en las notas</item>
+        <item>“quedan 12 min” / “en 5 min” en los recuadros Ahora y Después</item>
+        <item>Breve introducción al primer inicio; se puede volver a ver en Ajustes → Información</item>
+        <item>Corregido: los recordatorios de deberes y el reloj ya no cargaban deberes nuevos</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_0">
+        <item>Ventana “¿Qué hay de nuevo?”: tras una actualización, la app muestra una vez todos los cambios desde tu última versión</item>
+        <item>La ventana de actualización muestra los cambios de todas las versiones que te saltaste, no solo de la más reciente</item>
+        <item>Historial completo de versiones en cualquier momento en Ajustes → Información</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_6_0">
+        <item>Ventanas emergentes con el nuevo efecto cristal (con el modo cristal experimental), botones traducidos</item>
+        <item>Nueva selección de horario: búsqueda, mosaicos, elección de tipo arriba y una sección “Sin acceso” con candado</item>
+        <item>Ajustes más claros: subpáginas para cristal, colores, fondo y diseño, agrupadas en tarjetas</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_5_0">
+        <item>Efecto cristal ajustable: colores detrás del cristal, opacidad, desenfoque, borde de luz, tinte y vista previa en vivo</item>
+        <item>20 nuevos iconos de la app MEGA con un nuevo selector de iconos</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_4_0">
+        <item>Retraso del profesor en el reloj Wear OS: “Ya está aquí” guarda el retraso</item>
+        <item>Efecto cristal renovado: colores vivos, cristal esmerilado con borde de luz</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_3_0">
+        <item>Ajustes para el retraso del profesor: preguntar en cada clase o solo con profesores elegidos</item>
+        <item>“Efecto cristal en todas partes” experimental</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_2_0">
+        <item>Gran selector de colores y siete paletas nuevas con paquetes de colores</item>
+        <item>Registrar el retraso del profesor con un toque, con media por profesor</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_1">
+        <item>Ausencias: totales por motivo con el nombre completo en lugar de la abreviatura</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_0">
+        <item>Copia de seguridad: exportar, importar y copias automáticas</item>
+        <item>Widgets “Horario de hoy” y “Mensajes del día”</item>
+        <item>Ocultar asignaturas</item>
+        <item>Despertador antes de la primera clase real</item>
+        <item>Adjuntos de mensajes: ver, pantalla completa y compartir</item>
+        <item>Modo en tiempo real “solo con Wi-Fi”</item>
+        <item>Transferir perfiles con código QR</item>
+        <item>Totales de ausencias y colores para días de vacaciones y de ausencia</item>
+        <item>Exportar registros (se eliminan los datos de acceso)</item>
+        <item>Actualizaciones dentro de la app y compatibilidad con Obtainium</item>
+        <item>Paquetes de colores transparentes y control de opacidad</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_5">
+        <item>Modo demo con un servidor de prueba integrado</item>
+        <item>Capturas de pantalla y enlace de donación (Ko-fi) en el README, README en alemán e inglés</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_4">
+        <item>Nuevo logotipo de la app</item>
+        <item>Pestaña “Más” legible en modo oscuro</item>
+        <item>Versiones publicadas como es debido en GitHub</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_3">
+        <item>El nuevo diseño es ahora el estándar</item>
+        <item>Barra inferior sin etiquetas reparada</item>
+        <item>Las vacaciones se muestran en días lectivos</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_2">
+        <item>Exámenes y notas, exámenes propios y recordatorios de exámenes</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_1">
+        <item>Búsqueda en los ajustes</item>
+        <item>Perfiles como tarjetas de cristal</item>
+        <item>Inicio de sesión de dos formas</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_0">
+        <item>Nuevo diseño: cabecera compacta, nueva columna de horas, barra inferior y página “Más”</item>
+        <item>Barra sin etiquetas, cambio suave de pestaña, menú de perfil</item>
+        <item>Recuadros “Ahora/Después”, cuenta atrás de vacaciones y minutos de retraso</item>
+        <item>Deberes: la casita sigue visible, color propio, marcar como hecho</item>
+        <item>Desplazamiento más fluido y semanas cargadas de antemano</item>
+        <item>Idioma de la app: automático o fijo</item>
+        <item>El horario se adapta a cualquier pantalla, tamaño ajustable</item>
+        <item>La notificación en tiempo real se puede desactivar</item>
+    </string-array>
+    <string-array name="core_ui_changelog_1_0_0">
+        <item>Primera versión de MEGA Untis</item>
+    </string-array>
+</resources>

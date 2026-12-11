@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_automute_cancelled_lessons">Demp også i avlyste timer</string>
+	<string name="feature_automute_enable">Slå på automatisk demping</string>
+	<string name="feature_automute_mega_active">Aktiv</string>
+	<string name="feature_automute_mega_inactive">Inaktiv</string>
+	<string name="feature_automute_minimum_break_length">Minste pauselengde</string>
+	<string name="feature_automute_minimum_break_length_summary">Ikke slå på lyden igjen i pauser som er kortere enn angitt lengde (i minutter)</string>
+	<string name="feature_automute_title">Automatisk demping</string>
+	<string name="feature_automute_zen_rule_name">Skole - %1$s</string>
+</resources>

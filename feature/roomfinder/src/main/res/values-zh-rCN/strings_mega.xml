@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_roomfinder_current_hour">%1$s，第 %2$s 节</string>
+	<plurals name="feature_roomfinder_item_desc">
+		<item quantity="other">这间教室还空闲 %d 小时。</item>
+	</plurals>
+	<string name="feature_roomfinder_item_desc_free_day">这间教室今天剩下的时间都空闲。</string>
+	<string name="feature_roomfinder_item_desc_free_week">这间教室本周剩下的时间都空闲。</string>
+	<string name="feature_roomfinder_title">空闲教室</string>
+</resources>

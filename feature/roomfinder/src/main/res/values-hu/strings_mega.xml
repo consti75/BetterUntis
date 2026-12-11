@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_roomfinder_current_hour">%1$s, %2$s. óra</string>
+	<string name="feature_roomfinder_current_hour_time">%1$s - %2$s</string>
+	<string name="feature_roomfinder_delete_item">Elem törlése</string>
+	<string name="feature_roomfinder_image_availability_indicator">Terem foglaltságjelzője</string>
+	<string name="feature_roomfinder_image_next_hour">következő óra</string>
+	<string name="feature_roomfinder_image_previous_hour">előző óra</string>
+	<plurals name="feature_roomfinder_item_desc">
+		<item quantity="one">Ez a terem most szabad.</item>
+		<item quantity="other">Ez a terem %d órán át szabad.</item>
+	</plurals>
+	<string name="feature_roomfinder_item_desc_free_day">Ez a terem a nap hátralévő részében szabad.</string>
+	<string name="feature_roomfinder_item_desc_free_week">Ez a terem a hét hátralévő részében szabad.</string>
+	<string name="feature_roomfinder_item_desc_occupied">Ez a terem foglalt.</string>
+	<string name="feature_roomfinder_loading_data">Adatok betöltése…</string>
+	<string name="feature_roomfinder_no_rooms">Nincs megjeleníthető terem.\nKoppints a + gombra a hozzáadáshoz!</string>
+	<string name="feature_roomfinder_title">Szabad termek</string>
+</resources>

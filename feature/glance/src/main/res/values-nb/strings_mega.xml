@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_glance_config_active">Alltid den aktive profilen</string>
+	<string name="feature_glance_config_title">Hvilken profil skal widgeten vise?</string>
+	<string name="feature_glance_free_day">Ingen timer</string>
+	<string name="feature_glance_homework">Lekser som skal leveres</string>
+	<string name="feature_glance_messages_widget_description">Dagens meldinger fra skolen din</string>
+	<string name="feature_glance_messages_widget_name">Dagens meldinger</string>
+	<string name="feature_glance_no_lessons">Ingen flere timer</string>
+	<string name="feature_glance_no_messages">Ingen meldinger i dag</string>
+	<string name="feature_glance_now">NÅ</string>
+	<string name="feature_glance_offline">Frakoblet · status fra %1$s</string>
+	<string name="feature_glance_refresh">Oppdater</string>
+	<string name="feature_glance_timetable_widget_description">Dagens gjenværende timer og neste skoledag, i dine farger</string>
+	<string name="feature_glance_timetable_widget_name">Timeplan i dag</string>
+	<string name="feature_glance_today">I dag</string>
+	<string name="feature_glance_tomorrow">I morgen</string>
+	<string name="feature_glance_updated">Status: %1$s</string>
+	<string name="feature_glance_widget_loading">Laster …</string>
+	<string name="feature_glance_widget_no_profile">Logg inn i MEGA Untis først</string>
+</resources>

@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_settings_mega_app_language_system">Automatski (jezik telefona)</string>
+	<string name="feature_settings_mega_attachments_autosave">Automatski spremaj privitke</string>
+	<string name="feature_settings_mega_attachments_autosave_desc">Kopira svaki otvoreni privitak poruke u Preuzimanja/MEGA Untis</string>
+	<string name="feature_settings_mega_background_absence">Izostanci</string>
+	<string name="feature_settings_mega_background_absence_desc">Označava u tvom rasporedu vrijeme kad si bio/la odsutan/na (npr. bolestan/na) (prozirno = isključeno)</string>
+	<string name="feature_settings_mega_background_cancelled">Otkazano</string>
+	<string name="feature_settings_mega_background_exam">Ispit / provjera</string>
+	<string name="feature_settings_mega_background_holiday">Praznici i neradni dani</string>
+	<string name="feature_settings_mega_background_holiday_desc">Pozadina praznika u rasporedu (prozirno = kao prije)</string>
+	<string name="feature_settings_mega_background_irregular">Zamjena / promjena prostorije</string>
+	<string name="feature_settings_mega_background_irregular_desc">Također dodatni satovi i druge promjene</string>
+	<string name="feature_settings_mega_background_projected">Boja satova u pregledu</string>
+	<string name="feature_settings_mega_background_projected_custom">Prilagođena boja</string>
+	<string name="feature_settings_mega_background_projected_default">Posvijetljena boja sata</string>
+	<string name="feature_settings_mega_background_projected_desc">Zadano: normalna boja sata, posvijetljena</string>
+	<string name="feature_settings_mega_background_teacher_absent">Nastavnik odsutan</string>
+	<string name="feature_settings_mega_background_teacher_absent_desc">Još nema zamjene</string>
+	<string name="feature_settings_mega_backup">Sigurnosna kopija</string>
+	<string name="feature_settings_mega_backup_android_info">Također u Google sigurnosnoj kopiji</string>
+	<string name="feature_settings_mega_backup_android_info_desc">Ako je Android sigurnosna kopija uključena, ocjene, tvoji ispiti, kvačice i postavke spremaju se i u tvoj Google račun. Slike predmeta kopiraju se samo kod izravnog prijenosa podataka na novi telefon.</string>
+	<string name="feature_settings_mega_backup_auto">Tjedna sigurnosna kopija</string>
+	<string name="feature_settings_mega_backup_auto_desc">Jednom tjedno stvara sigurnosnu kopiju u mapi po izboru. Čuva se samo zadnjih 5 automatskih kopija.</string>
+	<string name="feature_settings_mega_backup_category_android">Android sigurnosna kopija</string>
+	<string name="feature_settings_mega_backup_category_auto">Automatska sigurnosna kopija</string>
+	<string name="feature_settings_mega_backup_category_manual">Datoteka sigurnosne kopije</string>
+	<string name="feature_settings_mega_backup_error_no_profiles">Nijedan profil iz ove kopije ne postoji na ovom telefonu. Najprije se prijavi, zatim ponovno uvezi.</string>
+	<string name="feature_settings_mega_backup_error_not_backup">Ova datoteka nije MEGA Untis sigurnosna kopija.</string>
+	<string name="feature_settings_mega_backup_error_too_new">Ova je kopija izrađena novijom verzijom aplikacije. Najprije ažuriraj MEGA Untis.</string>
+	<string name="feature_settings_mega_backup_error_unreadable">Datoteka se nije mogla pročitati.</string>
+	<string name="feature_settings_mega_backup_export">Izvezi sigurnosnu kopiju</string>
+	<string name="feature_settings_mega_backup_export_desc">Sprema ocjene, tvoje ispite, označene zadaće, slike predmeta i tvoje postavke u datoteku. Lozinke i pristupni ključevi nisu uključeni.</string>
+	<string name="feature_settings_mega_backup_exported">Kopija spremljena (profila: %1$d)</string>
+	<string name="feature_settings_mega_backup_failed">Sigurnosna kopija nije uspjela</string>
+	<string name="feature_settings_mega_backup_file_name">MEGA-Untis-Backup-%1$s.zip</string>
+	<string name="feature_settings_mega_backup_folder">Mapa za kopije</string>
+	<string name="feature_settings_mega_backup_folder_none">Nije odabrana mapa</string>
+	<string name="feature_settings_mega_backup_import">Uvezi sigurnosnu kopiju</string>
+	<string name="feature_settings_mega_backup_import_desc">Vraća datoteku sigurnosne kopije, npr. na novom telefonu. Najprije se prijavi u svoje profile.</string>
+	<string name="feature_settings_mega_backup_imported">Kopija vraćena (profila: %1$d)</string>
+	<string name="feature_settings_mega_backup_last">Zadnja automatska kopija: %1$s</string>
+	<string name="feature_settings_mega_backup_last_never">Još nema automatske kopije</string>
+	<string name="feature_settings_mega_backup_merge">Spoji</string>
+	<string name="feature_settings_mega_backup_now">Kopiraj u mapu sada</string>
+	<string name="feature_settings_mega_backup_preview_contents">%1$d ocjena · %2$d vlastitih ispita · %3$d označenih zadaća · %4$d slika predmeta · %5$d boja predmeta</string>
+	<string name="feature_settings_mega_backup_preview_created">Izrađeno %1$s s verzijom %2$s</string>
+	<string name="feature_settings_mega_backup_preview_hint">Spoji: tvoji trenutačni podaci ostaju, dodaju se novi podaci iz kopije.\nZamijeni: podaci ovih profila zamjenjuju se kopijom.</string>
+	<string name="feature_settings_mega_backup_preview_no_target">Na ovom telefonu nema odgovarajućeg profila – bit će preskočeno. Najprije se prijavi u ovu školu.</string>
+	<string name="feature_settings_mega_backup_preview_target">→ u profil „%1$s”</string>
+	<string name="feature_settings_mega_backup_preview_title">Vratiti sigurnosnu kopiju?</string>
+	<string name="feature_settings_mega_backup_replace">Zamijeni</string>
+	<string name="feature_settings_mega_backup_summary">Izvezi i uvezi svoje ocjene, kvačice i postavke</string>
+	<string name="feature_settings_mega_backup_working">Pričekaj …</string>
+	<string name="feature_settings_mega_bar_labels">Oznake na traci</string>
+	<string name="feature_settings_mega_bar_labels_desc">Prikaži nazive ispod ikona. Isključeno: samo veće ikone</string>
+	<string name="feature_settings_mega_cancel">Odustani</string>
+	<string name="feature_settings_mega_category_background">Pozadina i vremenska linija</string>
+	<string name="feature_settings_mega_category_display">Prikaz</string>
+	<string name="feature_settings_mega_category_glass">Stakleni izgled</string>
+	<string name="feature_settings_mega_category_highlight">Trenutačni sat</string>
+	<string name="feature_settings_mega_category_holidays">Praznici i školski praznici</string>
+	<string name="feature_settings_mega_category_messages">Poruke</string>
+	<string name="feature_settings_mega_category_more_design">Više dizajna</string>
+	<string name="feature_settings_mega_category_my_timetable">Moj raspored</string>
+	<string name="feature_settings_mega_category_projected">Satovi u pregledu (tjedan još nije objavljen)</string>
+	<string name="feature_settings_mega_category_regular">Redovni satovi</string>
+	<string name="feature_settings_mega_category_size">Veličina</string>
+	<string name="feature_settings_mega_category_status">Boje za promjene</string>
+	<string name="feature_settings_mega_changes_autostart">Dopusti automatsko pokretanje (Xiaomi / HyperOS)</string>
+	<string name="feature_settings_mega_changes_autostart_desc">Potrebno na Xiaomi telefonima kako bi način rada u stvarnom vremenu radio i nakon ponovnog pokretanja</string>
+	<string name="feature_settings_mega_changes_autostart_toast">Uključi \"MEGA Untis\" na popisu (ako se popis ne otvori: Informacije o aplikaciji → Automatsko pokretanje)</string>
+	<string name="feature_settings_mega_changes_battery">Isključi optimizaciju baterije</string>
+	<string name="feature_settings_mega_changes_battery_desc">Važno: inače sustav može zaustaviti način rada u stvarnom vremenu. Dodirni i odaberi \"Dopusti\" / \"Bez ograničenja\".</string>
+	<string name="feature_settings_mega_changes_battery_ok">Gotovo – aplikacija smije raditi u pozadini ✓</string>
+	<string name="feature_settings_mega_changes_category">Promjene rasporeda</string>
+	<string name="feature_settings_mega_changes_check_now">Provjeri sada</string>
+	<string name="feature_settings_mega_changes_check_now_desc">Odmah učitaj raspored i usporedi</string>
+	<string name="feature_settings_mega_changes_checking">Provjera …</string>
+	<string name="feature_settings_mega_changes_enable">Način rada u stvarnom vremenu</string>
+	<string name="feature_settings_mega_changes_enable_desc">Obavještava te o otkazivanjima, zamjenama, promjenama prostorija i ispitima (danas + 7 dana). Provjerava svake minute od 6 do 8, svake 2 minute od 8 do 22 i svakih 15 minuta noću.</string>
+	<string name="feature_settings_mega_changes_saver">Način rada u stvarnom vremenu (štednja baterije)</string>
+	<string name="feature_settings_mega_changes_saver_desc">Kao način rada u stvarnom vremenu, ali rjeđe: svake minute od 6 do 8, svakih 15 minuta od 8 do 22 i svaki sat noću. Uključen može biti samo jedan od dva načina.</string>
+	<string name="feature_settings_mega_changes_status">Prikaži trajnu obavijest</string>
+	<string name="feature_settings_mega_changes_status_desc">Isključeno: način rada u stvarnom vremenu tiho provjerava u pozadini, bez obavijesti \"način rada u stvarnom vremenu aktivan\". Uključi samo ako tvoj telefon inače gasi aplikaciju i promjene prestanu stizati.</string>
+	<string name="feature_settings_mega_changes_test">Pošalji testnu obavijest</string>
+	<string name="feature_settings_mega_changes_test_desc">Prikazuje kako izgleda obavijest o promjeni</string>
+	<string name="feature_settings_mega_changes_wifi_only">Samo na Wi-Fi mreži</string>
+	<string name="feature_settings_mega_changes_wifi_only_desc">Na mobilnim podacima i u štednji baterije provjerava samo svakih 30 minuta (noću svaki sat) umjesto svakih nekoliko minuta</string>
+	<string name="feature_settings_mega_colors_reset_desc">Vrati sve boje satova i predmeta na zadano</string>
+	<string name="feature_settings_mega_colors_reset_dialog">Sve boje satova i predmeta bit će vraćene na zadane vrijednosti.</string>
+	<string name="feature_settings_mega_dialog_cancel">Odustani</string>
+	<string name="feature_settings_mega_exam_add">Dodaj podsjetnik za ispit</string>
+	<string name="feature_settings_mega_exam_category">Podsjetnici za ispite</string>
+	<string name="feature_settings_mega_exam_enable">Podsjeti me na ispite</string>
+	<string name="feature_settings_mega_exam_enable_desc">Obavijest prije pismenih provjera – i za ispite koje si sam/a dodao/la. Neovisno o podsjetnicima za zadaću.</string>
+	<string name="feature_settings_mega_exam_option_same_day">Na dan ispita</string>
+	<string name="feature_settings_mega_exam_same_day">Na dan ispita u %1$s</string>
+	<string name="feature_settings_mega_exam_test">Pošalji testnu obavijest za ispit</string>
+	<string name="feature_settings_mega_exam_test_desc">Prikazuje kako izgleda podsjetnik za ispit</string>
+	<string name="feature_settings_mega_fit_screen">Prilagodi zaslonu</string>
+	<string name="feature_settings_mega_fit_screen_desc">Raspored automatski ispunjava cijelu visinu na svakom telefonu. Bez prilagođenog raspona skrivaju se prazni sati na početku i kraju.</string>
+	<string name="feature_settings_mega_glass_blur">Staklena zamućenost</string>
+	<string name="feature_settings_mega_glass_blur_desc">Traka na dnu zamućuje sadržaj iza sebe. Isključi ako je aplikacija spora</string>
+	<string name="feature_settings_mega_glass_blur_radius">Jačina zamućenja</string>
+	<string name="feature_settings_mega_glass_blur_radius_desc">Koliko je zamućen sadržaj iza plutajuće trake (u dp, 0 = oštro)</string>
+	<string name="feature_settings_mega_glass_color1">Vlastita boja 1</string>
+	<string name="feature_settings_mega_glass_color2">Vlastita boja 2</string>
+	<string name="feature_settings_mega_glass_color3">Vlastita boja 3</string>
+	<string name="feature_settings_mega_glass_color_strength">Jačina boje</string>
+	<string name="feature_settings_mega_glass_color_strength_desc">Koliko jako sjaje boje iza stakla (u %)</string>
+	<string name="feature_settings_mega_glass_colors">Boje iza stakla</string>
+	<string-array name="feature_settings_mega_glass_colors_entries">
+		<item>Prema temi aplikacije</item>
+		<item>Prema rasporedu</item>
+		<item>Šareno</item>
+		<item>Vlastite boje</item>
+		<item>Neutralno (bez boja)</item>
+	</string-array>
+	<string name="feature_settings_mega_glass_everywhere">Stakleni izgled posvuda (eksperimentalno)</string>
+	<string name="feature_settings_mega_glass_everywhere_desc">Stakleni izgled u cijeloj aplikaciji: kartice od matiranog stakla sa svijetlim rubom na živim sjajevima boja u tonu tvoje teme</string>
+	<string name="feature_settings_mega_glass_group_colors">Boje iza stakla</string>
+	<string name="feature_settings_mega_glass_group_general">Općenito</string>
+	<string name="feature_settings_mega_glass_group_glass">Staklo i svjetlo</string>
+	<string name="feature_settings_mega_glass_opacity">Neprozirnost</string>
+	<string name="feature_settings_mega_glass_opacity_desc">Koliko staklo prekriva ono iza njega (0 = prozirno, 100 = neprozirno)</string>
+	<string name="feature_settings_mega_glass_preview_text">S tvojim postavkama – uživo</string>
+	<string name="feature_settings_mega_glass_preview_title">Pregled stakla</string>
+	<string name="feature_settings_mega_glass_reset">Vrati postavke stakla</string>
+	<string name="feature_settings_mega_glass_reset_desc">Vraća boje i klizače staklenog izgleda na zadano</string>
+	<string name="feature_settings_mega_glass_reset_done">Postavke stakla vraćene</string>
+	<string name="feature_settings_mega_glass_rim">Svijetli rub</string>
+	<string name="feature_settings_mega_glass_rim_desc">Svjetlina sjajnog ruba stakla (0 = bez ruba)</string>
+	<string name="feature_settings_mega_glass_tint">Oboji staklo</string>
+	<string name="feature_settings_mega_glass_tint_desc">Boji staklo bojom tvoje teme umjesto bijelom ili dimno sivom</string>
+	<string name="feature_settings_mega_hidden_subjects">Sakrij predmete</string>
+	<plurals name="feature_settings_mega_hidden_subjects_count">
+		<item quantity="one">%1$d skriven: %2$s</item>
+		<item quantity="few">%1$d skrivena: %2$s</item>
+		<item quantity="other">%1$d skrivenih: %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_hidden_subjects_desc">Odabrani predmeti (npr. izborni predmeti koje nisi odabrao/la) neće se prikazivati u rasporedu, widgetu, Sada/Sljedeće ni na satu, i za njih nema obavijesti ni automatskog utišavanja.</string>
+	<string name="feature_settings_mega_hidden_subjects_empty">U tvom rasporedu nisu pronađeni predmeti.</string>
+	<string name="feature_settings_mega_hidden_subjects_none">Prikazuju se svi predmeti</string>
+	<string name="feature_settings_mega_hide_cancelled_desc">Uopće ne prikazuj otkazane satove</string>
+	<string name="feature_settings_mega_highlight_current">Označi sada i sljedeće</string>
+	<string name="feature_settings_mega_highlight_current_desc">Istakni trenutačni i sljedeći sat</string>
+	<string name="feature_settings_mega_highlight_demo">Testiraj označavanje</string>
+	<string name="feature_settings_mega_highlight_demo_desc">Prikazuje označavanje 2 minute kao da traje današnji 2. sat (vikendom: sljedećeg školskog dana)</string>
+	<string name="feature_settings_mega_highlight_demo_started">Testni način traje 2 minute – sada otvori raspored</string>
+	<string name="feature_settings_mega_highlight_style">Kako prikazati</string>
+	<string-array name="feature_settings_mega_highlight_style_entries">
+		<item>Okviri na vrhu + okvir u rasporedu (novi dizajn)</item>
+		<item>Samo okviri na vrhu (novi dizajn)</item>
+		<item>U rasporedu s oznakom „SADA”</item>
+	</string-array>
+	<string name="feature_settings_mega_holiday_countdown">Odbrojavanje do praznika</string>
+	<string name="feature_settings_mega_holiday_countdown_desc">Pokraj kalendarskog tjedna prikazuje koliko je još do sljedećih praznika</string>
+	<string name="feature_settings_mega_holiday_illustrations">Praznici sa slikama</string>
+	<string name="feature_settings_mega_holiday_illustrations_off">Prikazuje se samo naziv praznika</string>
+	<string name="feature_settings_mega_holiday_illustrations_on">Slike koje odgovaraju prazniku: pokloni i bombonski štapići za Božić, sunce i sladoled ljeti, jaja za Uskrs …</string>
+	<string name="feature_settings_mega_homework_add">Dodaj podsjetnik</string>
+	<string name="feature_settings_mega_homework_add_confirm">Dodaj</string>
+	<string name="feature_settings_mega_homework_cancel">Odustani</string>
+	<string name="feature_settings_mega_homework_category">Podsjetnici za zadaću</string>
+	<plurals name="feature_settings_mega_homework_days_before">
+		<item quantity="one">%1$d dan prije u %2$s</item>
+		<item quantity="few">%1$d dana prije u %2$s</item>
+		<item quantity="other">%1$d dana prije u %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_enable">Podsjeti me na zadaću</string>
+	<string name="feature_settings_mega_homework_enable_desc">Obavijest prije roka. Radi i kad je aplikacija zatvorena.</string>
+	<string name="feature_settings_mega_homework_icon_color">Boja kućice za zadaću</string>
+	<string name="feature_settings_mega_homework_icon_color_desc">Kućica na satovima s domaćom zadaćom</string>
+	<string name="feature_settings_mega_homework_none">Nije postavljeno vrijeme podsjetnika</string>
+	<plurals name="feature_settings_mega_homework_option_days">
+		<item quantity="one">%1$d dan prije</item>
+		<item quantity="few">%1$d dana prije</item>
+		<item quantity="other">%1$d dana prije</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_option_same_day">Na dan roka</string>
+	<string name="feature_settings_mega_homework_remove">Ukloni podsjetnik</string>
+	<string name="feature_settings_mega_homework_same_day">Na dan roka u %1$s</string>
+	<string name="feature_settings_mega_homework_test">Pošalji testnu obavijest</string>
+	<string name="feature_settings_mega_homework_test_desc">Prikazuje kako izgleda podsjetnik za zadaću</string>
+	<string name="feature_settings_mega_homework_time">Vrijeme</string>
+	<string name="feature_settings_mega_homework_when">Kada?</string>
+	<string name="feature_settings_mega_lateness_ask_all">Pitaj na svakom satu</string>
+	<string name="feature_settings_mega_lateness_ask_all_desc">Na početku svakog sata tiha obavijest pita „Je li nastavnik već stigao?”. Jedan dodir na „Stigao/la je” sprema minute.</string>
+	<string name="feature_settings_mega_lateness_category">Kašnjenje nastavnika</string>
+	<string name="feature_settings_mega_lateness_how">Kako radi</string>
+	<string name="feature_settings_mega_lateness_how_desc">Otkazani satovi, skriveni predmeti i druga polovica dvosata preskaču se. S MEGA Untis aplikacijom za sat pitanje se pojavljuje i na satu (kratka vibracija) – samo dodirni „Stigao/la je”. Prosjeci po nastavniku: Više → Kašnjenje nastavnika. Sve ostaje na tvom telefonu.</string>
+	<string name="feature_settings_mega_lateness_teacher_unknown">Nastavnik nije u trenutačnom rasporedu</string>
+	<string name="feature_settings_mega_lateness_teachers">Odaberi nastavnike</string>
+	<string name="feature_settings_mega_lateness_teachers_all">Pita se na svakom satu (vidi gore)</string>
+	<plurals name="feature_settings_mega_lateness_teachers_count">
+		<item quantity="one">Odabran %d nastavnik</item>
+		<item quantity="few">Odabrana %d nastavnika</item>
+		<item quantity="other">Odabrano %d nastavnika</item>
+	</plurals>
+	<string name="feature_settings_mega_lateness_teachers_desc">Pitat će te se samo na početku satova s ovim nastavnicima.</string>
+	<string name="feature_settings_mega_lateness_teachers_empty">U tvom rasporedu nisu pronađeni nastavnici. Otvori raspored jednom dok si na mreži i pokušaj ponovno.</string>
+	<string name="feature_settings_mega_lateness_teachers_none">Nijedan nastavnik nije odabran – nema obavijesti</string>
+	<string name="feature_settings_mega_long_subject_names">Puni nazivi predmeta</string>
+	<string name="feature_settings_mega_long_subject_names_desc">Prikaži „Matematika” umjesto „M” u rasporedu</string>
+	<string name="feature_settings_mega_marker">Linija trenutačnog vremena</string>
+	<string name="feature_settings_mega_new_category">Novosti iz škole</string>
+	<string name="feature_settings_mega_new_check">Provjeri sada</string>
+	<string name="feature_settings_mega_new_check_desc">Odmah potraži nove poruke, zadaće i ispite</string>
+	<string name="feature_settings_mega_new_exams">Novi ispiti</string>
+	<string name="feature_settings_mega_new_exams_desc">Obavijest čim se unese novi ispit</string>
+	<string name="feature_settings_mega_new_homework">Nova zadaća</string>
+	<string name="feature_settings_mega_new_homework_desc">Obavijest čim nastavnik unese novu zadaću</string>
+	<string name="feature_settings_mega_new_interval">Koliko često provjeravati</string>
+	<string name="feature_settings_mega_new_interval_desc">samo s internetom, Android to može malo odgoditi radi štednje baterije</string>
+	<string-array name="feature_settings_mega_new_interval_labels">
+		<item>Svakih 30 minuta</item>
+		<item>Svaki sat</item>
+		<item>Svaka 2 sata</item>
+		<item>Svaka 4 sata</item>
+	</string-array>
+	<string name="feature_settings_mega_new_messages">Nove poruke</string>
+	<string name="feature_settings_mega_new_messages_desc">Obavijest kad stigne nova poruka ili poruka dana</string>
+	<string name="feature_settings_mega_new_test">Pošalji testnu obavijest</string>
+	<string name="feature_settings_mega_new_test_desc">Prikazuje kako izgleda obavijest</string>
+	<string name="feature_settings_mega_notif_notes_category">Bilješke uz sat</string>
+	<string name="feature_settings_mega_notif_notes_info">Podsjetnici za tvoje bilješke</string>
+	<string name="feature_settings_mega_notif_notes_info_desc">Postavlja se izravno na bilješci: dodirni sat → „Moja bilješka” → odaberi kad želiš podsjetnik</string>
+	<string name="feature_settings_mega_notif_other_category">Ostalo</string>
+	<string name="feature_settings_mega_notif_overview_active_title">Uključeno</string>
+	<string name="feature_settings_mega_notif_overview_allowed">Dopušteno ✓ – ovdje možeš utišati pojedine vrste (npr. samo poruke)</string>
+	<string name="feature_settings_mega_notif_overview_category">Pregled</string>
+	<string name="feature_settings_mega_notif_overview_denied">Nije dopušteno – dodirni za dopuštanje obavijesti aplikacije</string>
+	<string name="feature_settings_mega_notif_overview_none">Još ništa – ispod odaberi o čemu želiš primati obavijesti</string>
+	<string name="feature_settings_mega_notif_overview_system">Obavijesti u postavkama Androida</string>
+	<string name="feature_settings_mega_notif_short_breaks">Informacije o odmoru</string>
+	<string name="feature_settings_mega_notif_short_changes">Promjene rasporeda</string>
+	<string name="feature_settings_mega_notif_short_exams">Podsjetnici za ispite</string>
+	<string name="feature_settings_mega_notif_short_homework">Podsjetnici za zadaću</string>
+	<string name="feature_settings_mega_notif_short_messages">Nove poruke</string>
+	<string name="feature_settings_mega_notif_short_new_exams">Novi ispiti</string>
+	<string name="feature_settings_mega_notif_short_new_homework">Nova zadaća</string>
+	<string name="feature_settings_mega_notif_short_wake_up">Alarm</string>
+	<string name="feature_settings_mega_page_background">Pozadina i praznici</string>
+	<string name="feature_settings_mega_page_background_desc">Boje pozadine, vremenska linija i slike praznika</string>
+	<string name="feature_settings_mega_page_colors">Boje satova</string>
+	<string name="feature_settings_mega_page_colors_desc">Normalni satovi, satovi u pregledu, promjene, ispiti i otkazivanja</string>
+	<string name="feature_settings_mega_page_glass_off">Stakleni izgled posvuda, boje, neprozirnost i zamućenje</string>
+	<string name="feature_settings_mega_page_glass_on">Uključeno – %1$s</string>
+	<string name="feature_settings_mega_page_layout">Veličina i font</string>
+	<string name="feature_settings_mega_page_layout_desc">Razmak, kutovi i tekst satova</string>
+	<string name="feature_settings_mega_preset_autumn">Jesen</string>
+	<string name="feature_settings_mega_preset_berry">Bobice</string>
+	<string name="feature_settings_mega_preset_berry_subjects">Mješavina bobica</string>
+	<string name="feature_settings_mega_preset_candy">Bombon</string>
+	<string name="feature_settings_mega_preset_cherry">Trešnja</string>
+	<string name="feature_settings_mega_preset_coffee">Kava</string>
+	<string name="feature_settings_mega_preset_forest">Šuma</string>
+	<string name="feature_settings_mega_preset_forest_subjects">Šumska čistina</string>
+	<string name="feature_settings_mega_preset_glass_dark">Tamno staklo</string>
+	<string name="feature_settings_mega_preset_glass_light">Svijetlo staklo</string>
+	<string name="feature_settings_mega_preset_ice">Led</string>
+	<string name="feature_settings_mega_preset_lagoon">Laguna</string>
+	<string name="feature_settings_mega_preset_lavender">Lavanda</string>
+	<string name="feature_settings_mega_preset_mega">MEGA zadano</string>
+	<string name="feature_settings_mega_preset_midnight">Ponoć</string>
+	<string name="feature_settings_mega_preset_mint">Menta</string>
+	<string name="feature_settings_mega_preset_mono">Jednostavno</string>
+	<string name="feature_settings_mega_preset_neon">Neon</string>
+	<string name="feature_settings_mega_preset_neon_glass">Prozirni neon</string>
+	<string name="feature_settings_mega_preset_night">Noć</string>
+	<string name="feature_settings_mega_preset_night_subjects">Noćno nebo</string>
+	<string name="feature_settings_mega_preset_ocean">Ocean</string>
+	<string name="feature_settings_mega_preset_pastel">Pastel</string>
+	<string name="feature_settings_mega_preset_pastel_glass">Prozirni pastel</string>
+	<string name="feature_settings_mega_preset_rainbow">Duga</string>
+	<string name="feature_settings_mega_preset_retro">Retro</string>
+	<string name="feature_settings_mega_preset_rose">Ruža</string>
+	<string name="feature_settings_mega_preset_sea">More</string>
+	<string name="feature_settings_mega_preset_sky">Nebo</string>
+	<string name="feature_settings_mega_preset_sunset">Zalazak sunca</string>
+	<string name="feature_settings_mega_preset_sunset_subjects">Sjaj zalaska</string>
+	<string name="feature_settings_mega_preset_vibrant">Živo</string>
+	<string name="feature_settings_mega_presets">Paketi boja</string>
+	<string name="feature_settings_mega_presets_desc_subject">Svaki predmet automatski dobiva vlastitu boju (npr. matematika plava, njemački žuti). Promjene poput otkazivanja zadržavaju svoje boje. Kućica za zadaću dobiva odgovarajuću boju.</string>
+	<string name="feature_settings_mega_presets_desc_transparent">Prozirne boje – pozadina, slike predmeta i tamni/OLED način prosijavaju</string>
+	<string name="feature_settings_mega_presets_desc_uniform">Svi normalni satovi imaju istu boju, pa se promjene poput otkazivanja, zamjena ili ispita ističu. Kućica za zadaću dobiva odgovarajuću boju.</string>
+	<string name="feature_settings_mega_presets_tab_subject">Po predmetu</string>
+	<string name="feature_settings_mega_presets_tab_transparent">Prozirno</string>
+	<string name="feature_settings_mega_presets_tab_uniform">Jedna boja</string>
+	<string name="feature_settings_mega_preview">Pregled</string>
+	<string name="feature_settings_mega_regular_custom">Prilagođena boja</string>
+	<string name="feature_settings_mega_regular_mode">Boja redovnih satova</string>
+	<string-array name="feature_settings_mega_regular_mode_entries">
+		<item>Automatski po predmetu</item>
+		<item>Boja teme aplikacije (Material You)</item>
+		<item>Jedna prilagođena boja</item>
+	</string-array>
+	<string name="feature_settings_mega_report_now">Prijavi problem</string>
+	<string name="feature_settings_mega_report_now_desc">Ukratko opiši što ne radi i pošalji razvojnom programeru</string>
+	<string name="feature_settings_mega_reports_enable_desc">Nakon rušenja aplikacija pri sljedećem pokretanju pita želiš li poslati izvješće</string>
+	<string name="feature_settings_mega_search">Pretraži postavke</string>
+	<string name="feature_settings_mega_search_clear">Očisti pretragu</string>
+	<string name="feature_settings_mega_search_empty">Nije pronađena nijedna postavka</string>
+	<string name="feature_settings_mega_select_all">Odaberi sve</string>
+	<string name="feature_settings_mega_select_none">Ne odaberi ništa</string>
+	<string name="feature_settings_mega_standard">Zadano</string>
+	<string name="feature_settings_mega_status_cancelled">Otkazano</string>
+	<string name="feature_settings_mega_status_exam">Ispit</string>
+	<string name="feature_settings_mega_status_irregular">Promjena</string>
+	<string name="feature_settings_mega_status_projected">Pregled</string>
+	<string name="feature_settings_mega_status_regular">Normalno</string>
+	<string name="feature_settings_mega_status_teacher_absent">Nastavnik odsutan</string>
+	<string name="feature_settings_mega_strike_cancelled">Precrtaj otkazane satove</string>
+	<string name="feature_settings_mega_subject_apply">Primijeni</string>
+	<string name="feature_settings_mega_subject_auto">Automatski</string>
+	<string name="feature_settings_mega_subject_color">Boja</string>
+	<string name="feature_settings_mega_subject_colors">Boje i slike predmeta</string>
+	<string name="feature_settings_mega_subject_colors_desc">Daj svakom predmetu vlastitu boju ili sliku</string>
+	<string name="feature_settings_mega_subject_colors_empty">Još nisu učitani predmeti. Najprije jednom otvori raspored.</string>
+	<string name="feature_settings_mega_subject_colors_hint">Dodirni predmet za odabir boje. Boje predmeta koriste se kad je \"Boja redovnih satova\" postavljena na \"Automatski po predmetu\".</string>
+	<string name="feature_settings_mega_subject_colors_title">Boje i slike predmeta</string>
+	<string name="feature_settings_mega_subject_custom">Prilagođena boja</string>
+	<string name="feature_settings_mega_subject_custom_color">Odaberi bilo koju boju…</string>
+	<string name="feature_settings_mega_subject_custom_color_title">Odaberi boju</string>
+	<string name="feature_settings_mega_subject_image">Prilagođena slika</string>
+	<string name="feature_settings_mega_subject_image_change">Druga slika</string>
+	<string name="feature_settings_mega_subject_image_desc">Slika zamjenjuje boju redovnih satova. Otkazani satovi, zamjene, ispiti i odsutnost nastavnika zadržavaju svoju boju statusa.</string>
+	<string name="feature_settings_mega_subject_image_pick">Odaberi sliku</string>
+	<string name="feature_settings_mega_subject_image_remove">Ukloni</string>
+	<string name="feature_settings_mega_subject_more_colors">Više boja</string>
+	<string name="feature_settings_mega_subject_opacity">Neprozirnost: %1$d %%</string>
+	<string name="feature_settings_mega_subject_palette">Paleta boja predmeta</string>
+	<string-array name="feature_settings_mega_subject_palette_entries">
+		<item>Smireno (standardno)</item>
+		<item>Živo</item>
+		<item>Pastel</item>
+		<item>Bombon</item>
+		<item>Jesen</item>
+		<item>More</item>
+		<item>Prozirni pastel</item>
+		<item>Prozirni neon</item>
+		<item>Šuma</item>
+		<item>Zalazak sunca</item>
+		<item>Bobice</item>
+		<item>Led</item>
+		<item>Duga</item>
+		<item>Noć</item>
+		<item>Retro</item>
+	</string-array>
+	<string name="feature_settings_mega_subject_suggestions">Prijedlozi</string>
+	<string name="feature_settings_mega_subjects_all">Svi predmeti škole</string>
+	<string name="feature_settings_mega_subjects_mine">Moji predmeti</string>
+	<string name="feature_settings_mega_subjects_show_all">Prikaži sve predmete škole (%d)</string>
+	<string name="feature_settings_mega_subjects_show_mine">Prikaži samo moje predmete</string>
+	<string name="feature_settings_mega_theme_color_desc">Boja gumba i izbornika</string>
+	<string name="feature_settings_mega_wake_up_category">Budilica</string>
+	<string name="feature_settings_mega_wake_up_enable">Budilica prije prvog sata</string>
+	<string name="feature_settings_mega_wake_up_enable_desc">Zvoni prije prvog sata koji se stvarno održava. Uzimaju se u obzir otkazani satovi, praznici i slobodni dani.</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms">Točni alarmi nisu dopušteni</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms_desc">Bez ovog dopuštenja alarm može zazvoniti nekoliko minuta kasnije. Dodirni za dopuštanje.</string>
+	<string name="feature_settings_mega_wake_up_fullscreen">Prikaži na zaključanom zaslonu</string>
+	<string name="feature_settings_mega_wake_up_fullscreen_desc">Dopusti obavijesti preko cijelog zaslona kako bi se alarm pojavio preko zaključanog zaslona</string>
+	<string name="feature_settings_mega_wake_up_minutes">Minuta prije prvog sata</string>
+	<string name="feature_settings_mega_wake_up_next">Sljedeći alarm</string>
+	<string name="feature_settings_mega_wake_up_next_none">Nema nastave sljedećih dana</string>
+	<string name="feature_settings_mega_wake_up_next_off">Isključeno</string>
+	<string name="feature_settings_mega_wake_up_next_snoozed">%1$s (odgođeno)</string>
+	<string name="feature_settings_mega_wake_up_next_value">%1$s (prvi sat %2$s: %3$s)</string>
+	<string name="feature_settings_mega_wake_up_snooze">Trajanje odgode</string>
+	<string name="feature_settings_mega_wake_up_sound">Zvuk</string>
+	<string name="feature_settings_mega_wake_up_sound_desc">Reproducira zvuk alarma glasnoćom alarma</string>
+	<string name="feature_settings_mega_wake_up_test">Testiraj alarm</string>
+	<string name="feature_settings_mega_wake_up_test_desc">Zvoni odmah</string>
+	<string name="feature_settings_mega_wake_up_vibrate">Vibracija</string>
+	<string name="feature_settings_mega_zoom_default">100 % (zadano)</string>
+	<string name="feature_settings_mega_zoom_gesture">Zumiranje prstima</string>
+	<string name="feature_settings_mega_zoom_gesture_desc">Raširi ili stisni s dva prsta u rasporedu za povećanje ili smanjenje. Veličina se pamti.</string>
+	<string name="feature_settings_mega_zoom_level">Veličina rasporeda</string>
+	<string name="feature_settings_preference_info_based_on">Temeljeno na BetterUntisu</string>
+	<string name="feature_settings_preference_info_based_on_desc">Ova se aplikacija temelji na BetterUntisu autora SapuSeven (GPL-3.0)</string>
+	<string name="feature_settings_preference_info_changelog">Što je novo? (povijest verzija)</string>
+	<string name="feature_settings_preference_info_changelog_desc">Sve promjene svake verzije MEGA Untisa</string>
+	<string name="feature_settings_preference_info_debug_taps">Još %d dodira za otvaranje API dijagnostike</string>
+	<string name="feature_settings_preference_info_export_logs">Izvezi zapisnike</string>
+	<string name="feature_settings_preference_info_export_logs_desc">Spremi zapisnik aplikacije kao tekstnu datoteku i podijeli ga (lozinke i tokeni se uklanjaju)</string>
+	<string name="feature_settings_preference_info_export_logs_failed">Zapisnik se nije mogao izvesti</string>
+	<string name="feature_settings_preference_info_onboarding">Uvod</string>
+	<string name="feature_settings_preference_info_onboarding_desc">Ponovno prikaži kratki obilazak aplikacije</string>
+	<string name="feature_settings_preference_info_update_auto">Automatski provjeravaj ažuriranja</string>
+	<string name="feature_settings_preference_info_update_auto_desc">Najviše jednom dnevno pri pokretanju aplikacije</string>
+	<string name="feature_settings_preference_info_update_check">Provjeri ažuriranja</string>
+	<string name="feature_settings_preference_info_update_check_desc">Potraži novu verziju na GitHubu i izravno je instaliraj</string>
+	<string name="feature_settings_preference_info_update_test">Nudi testne verzije</string>
+	<string name="feature_settings_preference_info_update_test_desc">Nudi i nove verzije koje se još testiraju (mogu sadržavati greške). Isključeno: samo stabilne verzije</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="tile_label">Következő óra</string>
+	<string name="complication_label">Következő óra</string>
+	<string name="lateness_channel">Tanár késése</string>
+	<string name="lateness_channel_desc">Az óra elején megkérdezi, megérkezett-e már a tanár (rövid rezgés)</string>
+	<string name="wear_today">Ma</string>
+	<string name="wear_tomorrow">Holnap</string>
+	<string name="wear_yesterday">Tegnap</string>
+	<string name="wear_state_cancelled">Elmarad</string>
+	<string name="wear_state_irregular">Helyettesítés</string>
+	<string name="wear_state_exam">Dolgozat</string>
+	<string name="wear_state_teacher_absent">Tanár hiányzik</string>
+	<string name="wear_state_preview">Előnézet</string>
+	<string name="wear_syncing">Órarend lekérése a telefonról …</string>
+	<string name="wear_no_data">Még nincsenek adatok.\nNyisd meg a MEGA Untist a telefonodon.</string>
+	<string name="wear_no_lessons">Nincs óra</string>
+	<string name="wear_homework_due_list">Esedékes házi feladat</string>
+	<string name="wear_homework_due">Esedékes házi feladat</string>
+	<string name="wear_updated">Állapot: %1$s</string>
+	<string name="wear_now">MOST</string>
+	<string name="wear_teacher">Tanár</string>
+	<string name="wear_room">Terem</string>
+	<string name="wear_info">Infó</string>
+	<string name="wear_topic">Óra témája</string>
+	<string name="wear_loading_from_phone">Betöltés a telefonról …</string>
+	<string name="wear_phone_unreachable">A telefon nem érhető el, vagy nem válaszol.</string>
+	<string name="wear_retry">Újra</string>
+	<string name="wear_no_topic">Még nincs megadva az óra témája</string>
+	<string name="wear_teacher_note">Tanár megjegyzése</string>
+	<string name="wear_homework">Házi feladat</string>
+	<string name="wear_free">szabad</string>
+	<string name="wear_no_more_lessons">Nincs több óra</string>
+	<string name="wear_until">%1$s-ig</string>
+	<string name="wear_timetable">Órarend</string>
+	<string name="wear_open_phone_app">Nyisd meg az appot a telefonodon</string>
+	<string name="wear_tile_now_until">Most · %1$s-ig</string>
+	<string name="wear_tile_soon">Hamarosan · %1$s</string>
+</resources>

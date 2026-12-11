@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="core_ui_action_close">Zatvori</string>
+	<string name="core_ui_app_icon_calendar">Kalendar</string>
+	<string name="core_ui_app_icon_category_classic">Klasične ikone</string>
+	<string name="core_ui_app_icon_category_featured">Istaknuto</string>
+	<string name="core_ui_app_icon_category_gradient">Prijelazi boja</string>
+	<string name="core_ui_app_icon_category_solid">Jednobojno</string>
+	<string name="core_ui_app_icon_changed">Ikona aplikacije je promijenjena. Početnom zaslonu može trebati nekoliko sekundi.</string>
+	<string name="core_ui_app_icon_classic">Klasična</string>
+	<string name="core_ui_app_icon_classic_dark">Klasična tamna</string>
+	<string name="core_ui_app_icon_classic_red">Klasična crvena</string>
+	<string name="core_ui_app_icon_close">Zatvori</string>
+	<string name="core_ui_app_icon_custom">Vlastita slika kao prečac…</string>
+	<string name="core_ui_app_icon_custom_desc">Fotografija iz tvoje galerije postavlja se na početni zaslon kao prečac. (Android ne dopušta proizvoljne slike kao pravu ikonu aplikacije.)</string>
+	<string name="core_ui_app_icon_custom_failed">Prečac nije moguće stvoriti. Na Xiaomiju: Informacije o aplikaciji → Ostala dopuštenja → dopusti \"Prečaci na početnom zaslonu\".</string>
+	<string name="core_ui_app_icon_custom_requested">Potvrdi prečac na početnom zaslonu. Ako se ništa ne pojavi: Informacije o aplikaciji → Ostala dopuštenja → dopusti \"Prečaci na početnom zaslonu\".</string>
+	<string name="core_ui_app_icon_desc">Odaberi kako MEGA Untis izgleda na tvom početnom zaslonu</string>
+	<string name="core_ui_app_icon_grid_dark">Raspored tamni</string>
+	<string name="core_ui_app_icon_grid_light">Raspored svijetli</string>
+	<string name="core_ui_app_icon_hint">Napomena: nakon promjene ikona se može premjestiti na drugo mjesto na početnom zaslonu.</string>
+	<string name="core_ui_app_icon_mega">MEGA (zadano)</string>
+	<string name="core_ui_app_icon_mega_aurora">Polarna svjetlost</string>
+	<string name="core_ui_app_icon_mega_blue">Plava</string>
+	<string name="core_ui_app_icon_mega_bluehour">Plavi sat</string>
+	<string name="core_ui_app_icon_mega_dark">Tamna</string>
+	<string name="core_ui_app_icon_mega_dusk">Sumrak</string>
+	<string name="core_ui_app_icon_mega_flame">Plamen</string>
+	<string name="core_ui_app_icon_mega_glass">Staklo</string>
+	<string name="core_ui_app_icon_mega_golden">Zlatni sat</string>
+	<string name="core_ui_app_icon_mega_green">Zelena</string>
+	<string name="core_ui_app_icon_mega_light">Svijetla</string>
+	<string name="core_ui_app_icon_mega_midnight">Ponoć</string>
+	<string name="core_ui_app_icon_mega_minimal">Minimalistička</string>
+	<string name="core_ui_app_icon_mega_neon">Neon</string>
+	<string name="core_ui_app_icon_mega_night">Zvjezdana noć</string>
+	<string name="core_ui_app_icon_mega_ocean">Ocean</string>
+	<string name="core_ui_app_icon_mega_pixel">Pikselizirana</string>
+	<string name="core_ui_app_icon_mega_rainbow">Duga</string>
+	<string name="core_ui_app_icon_mega_red">Crvena</string>
+	<string name="core_ui_app_icon_mega_sunrise">Izlazak sunca</string>
+	<string name="core_ui_app_icon_mega_sunset">Zalazak sunca</string>
+	<string name="core_ui_app_icon_mega_violet">Ljubičasta</string>
+	<string name="core_ui_app_icon_open_app_info">Otvori informacije o aplikaciji</string>
+	<string name="core_ui_app_icon_title">Ikona aplikacije</string>
+	<string name="core_ui_app_icon_u_black">U crni</string>
+	<string name="core_ui_app_icon_u_blue">U plavi</string>
+	<string name="core_ui_app_icon_u_green">U zeleni</string>
+	<string name="core_ui_app_icon_u_pink">U ružičasti</string>
+	<string name="core_ui_app_icon_u_purple">U ljubičasti</string>
+	<string name="core_ui_app_icon_u_red">U crveni</string>
+	<string name="core_ui_app_icon_u_teal">U tirkizni</string>
+	<string name="core_ui_button_cancel">Odustani</string>
+	<string name="core_ui_button_copy">Kopiraj</string>
+	<string name="core_ui_button_ok">U redu</string>
+	<string name="core_ui_link_open">Otvori poveznicu</string>
+	<string name="core_ui_onboarding_back">Natrag</string>
+	<string-array name="core_ui_onboarding_more_points">
+		<item>Statistika: koji je nastavnik koliko puta izostao (zadnji mjesec, polugodište ili školska godina)</item>
+		<item>Kašnjenje nastavnika: zabilježi koliko nastavnik kasni i pogledaj prosjek</item>
+		<item>Rasporedi drugih razreda, nastavnika i prostorija te slobodne prostorije</item>
+		<item>Centar informacija: poruke, domaće zadaće (označi ih!), ispiti i izostanci</item>
+		<item>Ocjene s kalkulatorom „Što mi treba?” – pokazuje koju ocjenu trebaš za svoj cilj</item>
+	</string-array>
+	<string name="core_ui_onboarding_more_text">Još više naći ćeš pod „Više” i u Centru informacija.</string>
+	<string name="core_ui_onboarding_more_title">Još puno toga</string>
+	<string name="core_ui_onboarding_news_enable">🔔 Obavijesti me o novim porukama, zadaćama i ispitima</string>
+	<string name="core_ui_onboarding_news_enabled">✓ Uključeno</string>
+	<string name="core_ui_onboarding_next">Dalje</string>
+	<string name="core_ui_onboarding_notes_text">Dodirni sat → „Moja bilješka”. Napiši npr. „Ponijeti opremu za tjelesni” i primi podsjetnik večer prije, ujutro ili malo prije sata. Mala žuta oznaka pokazuje satove s bilješkom.</string>
+	<string name="core_ui_onboarding_notes_title">Tvoje bilješke</string>
+	<string-array name="core_ui_onboarding_notify_points">
+		<item>Promjene rasporeda u stvarnom vremenu (otkazivanje, zamjena, promjena prostorije)</item>
+		<item>Nove poruke, zadaće i ispiti</item>
+		<item>Podsjetnici za zadaće, ispite i tvoje bilješke</item>
+		<item>Alarm prije prvog sata – sam se prilagodi ako je prvi sat otkazan</item>
+	</string-array>
+	<string name="core_ui_onboarding_notify_text">Aplikacija te može obavještavati – ti odlučuješ o čemu. Sve se može promijeniti u Postavke → Obavijesti.</string>
+	<string name="core_ui_onboarding_notify_title">Uvijek u tijeku</string>
+	<string name="core_ui_onboarding_now_text">Gore vidiš koji sat je upravo u tijeku i što slijedi – s malim „još 12 min” ili „za 5 min”, tako da uvijek znaš koliko još traje.</string>
+	<string name="core_ui_onboarding_now_title">Sada i sljedeće</string>
+	<string-array name="core_ui_onboarding_settings_points">
+		<item>Boje, paketi boja i stakleni izgled</item>
+		<item>Odaberi vlastitu ikonu aplikacije</item>
+		<item>Sakrij predmete koje ne pohađaš</item>
+		<item>Widgeti za početni zaslon i Wear OS sat</item>
+		<item>Pretraga na vrhu pronalazi svaku postavku</item>
+		<item>Ovaj obilazak možeš ponovno otvoriti bilo kada: Postavke → O aplikaciji</item>
+	</string-array>
+	<string name="core_ui_onboarding_settings_text">U postavkama možeš prilagoditi gotovo sve.</string>
+	<string name="core_ui_onboarding_settings_title">Prilagodi aplikaciju sebi</string>
+	<string name="core_ui_onboarding_skip">Preskoči</string>
+	<string name="core_ui_onboarding_start">Idemo!</string>
+	<string-array name="core_ui_onboarding_timetable_points">
+		<item>Prijeđi prstom lijevo ili desno za druge tjedne</item>
+		<item>Dodirni sat za sve pojedinosti: nastavnik, prostorija, zadaća, gradivo</item>
+		<item>Otkazani satovi, zamjene i promjene prostorija označeni su bojom</item>
+		<item>Povuci prema dolje za osvježavanje</item>
+		<item>Kućica označava satove s domaćom zadaćom</item>
+	</string-array>
+	<string name="core_ui_onboarding_timetable_text">Sve za tvoj tjedan na jedan pogled.</string>
+	<string name="core_ui_onboarding_timetable_title">Tvoj raspored</string>
+	<string name="core_ui_onboarding_welcome_text">Tvoj raspored – ljepši i pametniji. Evo kratkog obilaska najvažnijeg. Traje samo minutu.</string>
+	<string name="core_ui_onboarding_welcome_title">Dobro došao u MEGA Untis</string>
+	<string name="core_ui_picker_available">Dostupno (%1$d)</string>
+	<string name="core_ui_picker_classes">Razredi</string>
+	<string name="core_ui_picker_close">Zatvori</string>
+	<string name="core_ui_picker_done">Gotovo</string>
+	<string name="core_ui_picker_empty">Ovdje nema ničega</string>
+	<string name="core_ui_picker_locked">Bez pristupa (%1$d)</string>
+	<string name="core_ui_picker_locked_desc">Tvoja škola nije podijelila ove rasporede s tvojim računom.</string>
+	<string name="core_ui_picker_locked_item">Bez pristupa</string>
+	<string name="core_ui_picker_no_results">Ništa nije pronađeno</string>
+	<string name="core_ui_picker_personal">Moj raspored</string>
+	<string name="core_ui_picker_rooms">Prostorije</string>
+	<string name="core_ui_picker_search">Traži…</string>
+	<string name="core_ui_picker_search_classes">Traži razrede…</string>
+	<string name="core_ui_picker_search_clear">Očisti pretragu</string>
+	<string name="core_ui_picker_search_rooms">Traži prostorije…</string>
+	<string name="core_ui_picker_search_teachers">Traži nastavnike…</string>
+	<string name="core_ui_picker_select_type">Gore odaberi razrede, nastavnike ili prostorije</string>
+	<string name="core_ui_picker_selected">Odabrano</string>
+	<string name="core_ui_picker_teachers">Nastavnici</string>
+	<string name="core_ui_profiles_show">Prikaži popis korisnika</string>
+	<string name="core_ui_report_cancel">Odustani</string>
+	<string name="core_ui_report_crash_text">Žao nam je! Aplikacija se prošli put srušila. Želiš li poslati kratko izvješće kako bi se problem mogao riješiti?</string>
+	<string name="core_ui_report_crash_title">MEGA Untis se srušio</string>
+	<string name="core_ui_report_description">Što se dogodilo?</string>
+	<string name="core_ui_report_description_hint">npr. \"Dodirnuo sam 3. sat u ponedjeljak i aplikacija se zatvorila\"</string>
+	<string name="core_ui_report_include_technical">Priloži tehničke podatke (uređaj, verzija aplikacije, zapisnik grešaka)</string>
+	<string name="core_ui_report_not_now">Ne sada</string>
+	<string name="core_ui_report_privacy">Lozinke, tokeni i ostali podaci za prijavu automatski se uklanjaju. Tvoj raspored se ne šalje.</string>
+	<string name="core_ui_report_send">Pošalji…</string>
+	<string name="core_ui_report_send_email">E-pošta</string>
+	<string name="core_ui_report_text">Opiši što je pošlo po zlu. Izvješće se šalje putem WhatsAppa, e-pošte ili druge aplikacije po izboru – cijeli tekst vidiš prije slanja.</string>
+	<string name="core_ui_report_title">Prijavi problem</string>
+	<string name="core_ui_update_after_hint">Nakon ažuriranja aplikacija još jednom prikazuje sve novosti.</string>
+	<string name="core_ui_update_available">Dostupna je verzija %1$s</string>
+	<string name="core_ui_update_changes">Novosti</string>
+	<string name="core_ui_update_check_failed">Provjera ažuriranja nije uspjela. Provjeri internetsku vezu.</string>
+	<string name="core_ui_update_checking">Provjera ažuriranja…</string>
+	<string name="core_ui_update_download_failed">Preuzimanje nije uspjelo. Možeš pokušati ponovno ili otvoriti stranicu za preuzimanje.</string>
+	<string name="core_ui_update_downloading">Preuzimanje ažuriranja…</string>
+	<string name="core_ui_update_failed_title">Ažuriranje nije uspjelo</string>
+	<string name="core_ui_update_install">Instaliraj</string>
+	<string name="core_ui_update_installed">Instalirano: %1$s</string>
+	<string name="core_ui_update_later">Kasnije</string>
+	<string name="core_ui_update_more_versions">Promjene u svim verzijama od tvoje:</string>
+	<string name="core_ui_update_now">Ažuriraj sada</string>
+	<string name="core_ui_update_open_page">Otvori stranicu za preuzimanje</string>
+	<string name="core_ui_update_permission">Dopusti MEGA Untisu instaliranje aplikacija u postavkama koje su se upravo otvorile, zatim se vrati i dodirni „Instaliraj”.</string>
+	<string name="core_ui_update_ready">Spremno za instalaciju</string>
+	<string name="core_ui_update_ready_desc">Otvara se Android instalacijski program. Tvoji podaci ostaju sačuvani.</string>
+	<string name="core_ui_update_retry">Pokušaj ponovno</string>
+	<string name="core_ui_update_skip">Preskoči ovu verziju</string>
+	<string name="core_ui_update_test_hint">🧪 Testna verzija – nove značajke koje se još testiraju. Može sadržavati greške.</string>
+	<string name="core_ui_update_up_to_date">Nema dostupnog ažuriranja</string>
+	<string name="core_ui_update_up_to_date_desc">Koristiš najnoviju verziju (%1$s).</string>
+	<string name="core_ui_whats_new_history">Povijest verzija</string>
+	<string name="core_ui_whats_new_ok">Razumijem</string>
+	<string name="core_ui_whats_new_since">Sve što se promijenilo u %1$d verzija od tvog zadnjeg ažuriranja:</string>
+	<string name="core_ui_whats_new_title">Što je novo?</string>
+	<string name="core_ui_whats_new_version">Verzija %1$s</string>
+</resources>

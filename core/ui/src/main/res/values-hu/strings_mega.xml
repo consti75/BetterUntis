@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="all_datepicker_month_next">Következő hónap</string>
+	<string name="all_datepicker_month_previous">Előző hónap</string>
+	<string name="all_datepicker_select">Dátum kiválasztása</string>
+	<string name="all_timepicker_select">Idő kiválasztása</string>
+	<string name="core_ui_action_close">Bezárás</string>
+	<string name="core_ui_app_icon_calendar">Naptár</string>
+	<string name="core_ui_app_icon_category_classic">Klasszikus ikonok</string>
+	<string name="core_ui_app_icon_category_featured">Kiemelt</string>
+	<string name="core_ui_app_icon_category_gradient">Színátmenetek</string>
+	<string name="core_ui_app_icon_category_solid">Egyszínű</string>
+	<string name="core_ui_app_icon_changed">Az alkalmazásikon megváltozott. A kezdőképernyőnek néhány másodperc kellhet.</string>
+	<string name="core_ui_app_icon_classic">Klasszikus</string>
+	<string name="core_ui_app_icon_classic_dark">Klasszikus sötét</string>
+	<string name="core_ui_app_icon_classic_red">Klasszikus piros</string>
+	<string name="core_ui_app_icon_close">Bezárás</string>
+	<string name="core_ui_app_icon_custom">Saját kép parancsikonként…</string>
+	<string name="core_ui_app_icon_custom_desc">A galériádból egy fotó kerül parancsikonként a kezdőképernyőre. (Az Android nem engedi, hogy tetszőleges kép legyen valódi alkalmazásikon.)</string>
+	<string name="core_ui_app_icon_custom_failed">Nem sikerült létrehozni a parancsikont. Xiaomin: Alkalmazás infó → Egyéb engedélyek → engedélyezd a \"Kezdőképernyő-parancsikonok\" opciót.</string>
+	<string name="core_ui_app_icon_custom_requested">Erősítsd meg a parancsikont a kezdőképernyőn. Ha semmi sem jelenik meg: Alkalmazás infó → Egyéb engedélyek → engedélyezd a \"Kezdőképernyő-parancsikonok\" opciót.</string>
+	<string name="core_ui_app_icon_desc">Válaszd ki, hogyan nézzen ki a MEGA Untis a kezdőképernyőn</string>
+	<string name="core_ui_app_icon_grid_dark">Órarend sötét</string>
+	<string name="core_ui_app_icon_grid_light">Órarend világos</string>
+	<string name="core_ui_app_icon_hint">Megjegyzés: váltás után az ikon máshová kerülhet a kezdőképernyőn.</string>
+	<string name="core_ui_app_icon_mega">MEGA (alapértelmezett)</string>
+	<string name="core_ui_app_icon_mega_aurora">Sarki fény</string>
+	<string name="core_ui_app_icon_mega_blue">Kék</string>
+	<string name="core_ui_app_icon_mega_bluehour">Kék óra</string>
+	<string name="core_ui_app_icon_mega_dark">Sötét</string>
+	<string name="core_ui_app_icon_mega_dusk">Alkonyat</string>
+	<string name="core_ui_app_icon_mega_flame">Láng</string>
+	<string name="core_ui_app_icon_mega_glass">Üveg</string>
+	<string name="core_ui_app_icon_mega_golden">Arany óra</string>
+	<string name="core_ui_app_icon_mega_green">Zöld</string>
+	<string name="core_ui_app_icon_mega_light">Világos</string>
+	<string name="core_ui_app_icon_mega_midnight">Éjfél</string>
+	<string name="core_ui_app_icon_mega_minimal">Minimalista</string>
+	<string name="core_ui_app_icon_mega_neon">Neon</string>
+	<string name="core_ui_app_icon_mega_night">Csillagos éj</string>
+	<string name="core_ui_app_icon_mega_ocean">Óceán</string>
+	<string name="core_ui_app_icon_mega_pixel">Pixeles</string>
+	<string name="core_ui_app_icon_mega_rainbow">Szivárvány</string>
+	<string name="core_ui_app_icon_mega_red">Piros</string>
+	<string name="core_ui_app_icon_mega_sunrise">Napkelte</string>
+	<string name="core_ui_app_icon_mega_sunset">Naplemente</string>
+	<string name="core_ui_app_icon_mega_violet">Lila</string>
+	<string name="core_ui_app_icon_open_app_info">Alkalmazás infó megnyitása</string>
+	<string name="core_ui_app_icon_title">Alkalmazásikon</string>
+	<string name="core_ui_app_icon_u_black">U fekete</string>
+	<string name="core_ui_app_icon_u_blue">U kék</string>
+	<string name="core_ui_app_icon_u_green">U zöld</string>
+	<string name="core_ui_app_icon_u_pink">U rózsaszín</string>
+	<string name="core_ui_app_icon_u_purple">U lila</string>
+	<string name="core_ui_app_icon_u_red">U piros</string>
+	<string name="core_ui_app_icon_u_teal">U türkiz</string>
+	<string name="core_ui_button_cancel">Mégse</string>
+	<string name="core_ui_button_copy">Másolás</string>
+	<string name="core_ui_button_ok">OK</string>
+	<string name="core_ui_link_open">Link megnyitása</string>
+	<string name="core_ui_onboarding_back">Vissza</string>
+	<string-array name="core_ui_onboarding_more_points">
+		<item>Statisztika: melyik tanár hányszor hiányzott (elmúlt hónap, félév vagy tanév)</item>
+		<item>Tanári késés: jegyezd fel, mennyit késik egy tanár, és nézd meg az átlagot</item>
+		<item>Más osztályok, tanárok és termek órarendje, valamint szabad termek</item>
+		<item>Információ központ: üzenetek, házi feladatok (pipáld ki!), dolgozatok és hiányzások</item>
+		<item>Jegyek a „Mi kell nekem?” kalkulátorral – megmutatja, milyen jegy kell a célodhoz</item>
+	</string-array>
+	<string name="core_ui_onboarding_more_text">Még többet találsz a „Továbbiak” menüben és az Információ központban.</string>
+	<string name="core_ui_onboarding_more_title">És még sok más</string>
+	<string name="core_ui_onboarding_news_enable">🔔 Értesíts az új üzenetekről, házi feladatokról és dolgozatokról</string>
+	<string name="core_ui_onboarding_news_enabled">✓ Bekapcsolva</string>
+	<string name="core_ui_onboarding_next">Tovább</string>
+	<string name="core_ui_onboarding_notes_text">Koppints egy órára → „Saját jegyzet”. Írd be pl. „Tornacucc hozása”, és kérj emlékeztetőt előző este, reggel vagy röviddel az óra előtt. Egy kis sárga jel mutatja a jegyzettel ellátott órákat.</string>
+	<string name="core_ui_onboarding_notes_title">Saját jegyzetek</string>
+	<string-array name="core_ui_onboarding_notify_points">
+		<item>Órarend-változások valós időben (elmaradás, helyettesítés, teremcsere)</item>
+		<item>Új üzenetek, házi feladatok és dolgozatok</item>
+		<item>Emlékeztetők házi feladatokra, dolgozatokra és jegyzeteidre</item>
+		<item>Ébresztő az első óra előtt – magától igazodik, ha az első óra elmarad</item>
+	</string-array>
+	<string name="core_ui_onboarding_notify_text">Az alkalmazás értesíthet – te döntöd el, miről. Minden módosítható a Beállítások → Értesítések menüben.</string>
+	<string name="core_ui_onboarding_notify_title">Mindig naprakészen</string>
+	<string name="core_ui_onboarding_now_text">Fent látod, melyik óra van épp most és mi jön utána – egy kis „még 12 perc” vagy „5 perc múlva” felirattal, így mindig tudod, mennyi van még hátra.</string>
+	<string name="core_ui_onboarding_now_title">Most és következő</string>
+	<string-array name="core_ui_onboarding_settings_points">
+		<item>Színek, színcsomagok és üveghatás</item>
+		<item>Válaszd ki a saját alkalmazásikonodat</item>
+		<item>Rejtsd el azokat a tantárgyakat, amelyeket nem tanulsz</item>
+		<item>Kezdőképernyő-widgetek és Wear OS óra</item>
+		<item>A fenti keresés minden beállítást megtalál</item>
+		<item>Ezt a bemutatót bármikor újra megnyithatod: Beállítások → Névjegy</item>
+	</string-array>
+	<string name="core_ui_onboarding_settings_text">A beállításokban szinte mindent testre szabhatsz.</string>
+	<string name="core_ui_onboarding_settings_title">Tedd a sajátoddá</string>
+	<string name="core_ui_onboarding_skip">Kihagyás</string>
+	<string name="core_ui_onboarding_start">Kezdjük!</string>
+	<string-array name="core_ui_onboarding_timetable_points">
+		<item>Húzd balra vagy jobbra a többi hét megtekintéséhez</item>
+		<item>Koppints egy órára a részletekért: tanár, terem, házi feladat, tananyag</item>
+		<item>Az elmaradó órák, helyettesítések és teremcserék színesen jelölve</item>
+		<item>Húzd le a frissítéshez</item>
+		<item>A kis ház a házi feladatos órákat jelöli</item>
+	</string-array>
+	<string name="core_ui_onboarding_timetable_text">A heted minden fontos dolga egy pillantással.</string>
+	<string name="core_ui_onboarding_timetable_title">Az órarended</string>
+	<string name="core_ui_onboarding_welcome_text">Az órarended – szebben és okosabban. Íme egy rövid bemutató a legfontosabbakról. Csak egy perc.</string>
+	<string name="core_ui_onboarding_welcome_title">Üdv a MEGA Untisban</string>
+	<string name="core_ui_picker_available">Elérhető (%1$d)</string>
+	<string name="core_ui_picker_classes">Osztályok</string>
+	<string name="core_ui_picker_close">Bezárás</string>
+	<string name="core_ui_picker_done">Kész</string>
+	<string name="core_ui_picker_empty">Itt nincs semmi</string>
+	<string name="core_ui_picker_locked">Nincs hozzáférés (%1$d)</string>
+	<string name="core_ui_picker_locked_desc">Az iskolád nem osztotta meg ezeket az órarendeket a fiókoddal.</string>
+	<string name="core_ui_picker_locked_item">Nincs hozzáférés</string>
+	<string name="core_ui_picker_no_results">Nincs találat</string>
+	<string name="core_ui_picker_personal">Saját órarend</string>
+	<string name="core_ui_picker_rooms">Termek</string>
+	<string name="core_ui_picker_search">Keresés…</string>
+	<string name="core_ui_picker_search_classes">Osztályok keresése…</string>
+	<string name="core_ui_picker_search_clear">Keresés törlése</string>
+	<string name="core_ui_picker_search_rooms">Termek keresése…</string>
+	<string name="core_ui_picker_search_teachers">Tanárok keresése…</string>
+	<string name="core_ui_picker_select_type">Válassz fent osztályokat, tanárokat vagy termeket</string>
+	<string name="core_ui_picker_selected">Kiválasztva</string>
+	<string name="core_ui_picker_teachers">Tanárok</string>
+	<string name="core_ui_profiles_show">Felhasználólista megjelenítése</string>
+	<string name="core_ui_report_cancel">Mégse</string>
+	<string name="core_ui_report_crash_text">Sajnáljuk! Az alkalmazás legutóbb összeomlott. Szeretnél küldeni egy rövid jelentést, hogy a hibát ki lehessen javítani?</string>
+	<string name="core_ui_report_crash_title">A MEGA Untis összeomlott</string>
+	<string name="core_ui_report_description">Mi történt?</string>
+	<string name="core_ui_report_description_hint">pl. \"Rákoppintottam hétfő 3. órájára, és bezárult az alkalmazás\"</string>
+	<string name="core_ui_report_include_technical">Műszaki adatok csatolása (eszköz, alkalmazásverzió, hibanapló)</string>
+	<string name="core_ui_report_not_now">Most nem</string>
+	<string name="core_ui_report_privacy">A jelszavakat, tokeneket és egyéb bejelentkezési adatokat automatikusan eltávolítjuk. Az órarendedet nem küldjük el.</string>
+	<string name="core_ui_report_send">Küldés…</string>
+	<string name="core_ui_report_send_email">E-mail</string>
+	<string name="core_ui_report_text">Írd le, mi romlott el. A jelentést WhatsAppon, e-mailben vagy egy általad választott alkalmazással küldjük – küldés előtt látod a teljes szöveget.</string>
+	<string name="core_ui_report_title">Probléma jelentése</string>
+	<string name="core_ui_update_after_hint">A frissítés után az alkalmazás újra megmutatja az összes újdonságot.</string>
+	<string name="core_ui_update_available">Elérhető a(z) %1$s verzió</string>
+	<string name="core_ui_update_changes">Újdonságok</string>
+	<string name="core_ui_update_check_failed">Nem sikerült frissítést keresni. Ellenőrizd az internetkapcsolatot.</string>
+	<string name="core_ui_update_checking">Frissítések keresése…</string>
+	<string name="core_ui_update_download_failed">A letöltés sikertelen. Próbáld újra, vagy nyisd meg a letöltési oldalt.</string>
+	<string name="core_ui_update_downloading">Frissítés letöltése…</string>
+	<string name="core_ui_update_failed_title">A frissítés sikertelen</string>
+	<string name="core_ui_update_install">Telepítés</string>
+	<string name="core_ui_update_installed">Telepítve: %1$s</string>
+	<string name="core_ui_update_later">Később</string>
+	<string name="core_ui_update_more_versions">Változások minden verzióban a tiédtől kezdve:</string>
+	<string name="core_ui_update_now">Frissítés most</string>
+	<string name="core_ui_update_open_page">Letöltési oldal megnyitása</string>
+	<string name="core_ui_update_permission">Engedélyezd a MEGA Untisnak az alkalmazások telepítését az épp megnyílt beállításokban, majd gyere vissza, és koppints a „Telepítés” gombra.</string>
+	<string name="core_ui_update_ready">Telepítésre kész</string>
+	<string name="core_ui_update_ready_desc">Megnyílik az Android telepítője. Az adataid megmaradnak.</string>
+	<string name="core_ui_update_retry">Újra</string>
+	<string name="core_ui_update_skip">Verzió kihagyása</string>
+	<string name="core_ui_update_test_hint">🧪 Tesztverzió – új funkciók, amelyeket még tesztelünk. Hibákat tartalmazhat.</string>
+	<string name="core_ui_update_up_to_date">Nincs elérhető frissítés</string>
+	<string name="core_ui_update_up_to_date_desc">A legújabb verziót használod (%1$s).</string>
+	<string name="core_ui_whats_new_history">Verziótörténet</string>
+	<string name="core_ui_whats_new_ok">Értem</string>
+	<string name="core_ui_whats_new_since">Minden, ami a legutóbbi frissítésed óta eltelt %1$d verzióban változott:</string>
+	<string name="core_ui_whats_new_title">Mi az újdonság?</string>
+	<string name="core_ui_whats_new_version">%1$s verzió</string>
+	<string name="errormessagedictionary_second_factor_requried">2FA-token szükséges.</string>
+	<string name="login_demo">Demó kipróbálása</string>
+	<string name="logindatainput_2fa">Kétlépcsős azonosítás</string>
+	<string name="preference_dark_theme_auto">Rendszer szerint</string>
+	<string name="preference_dark_theme_off">Mindig ki</string>
+	<string name="preference_dark_theme_on">Mindig be</string>
+	<string name="preference_info_app_version_desc">Verzió: %1$s (%2$d)</string>
+	<string name="preference_notifications_visibility_hidden">Rejtett</string>
+	<string name="preference_notifications_visibility_long">Hosszú név</string>
+	<string name="preference_notifications_visibility_short">Rövid név</string>
+</resources>

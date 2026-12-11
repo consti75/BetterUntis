@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_login_mega_new_school_year">Yeni bir öğretim yılı başladı.</string>
+	<string name="feature_login_mega_new_school_year_loading">Lütfen bekle, MEGA Untis yeni ders programı verilerini yüklüyor.\nBu biraz sürebilir.</string>
+	<string name="feature_login_method_password">Kullanıcı adı ve şifre</string>
+	<string name="feature_login_method_password_desc">WebUntis giriş bilgilerini aşağıya gir</string>
+	<string name="feature_login_method_qr_desc">En hızlı yol – yazmaya gerek yok</string>
+	<string name="feature_login_method_qr_hint">QR kodunu tarayıcıda WebUntis\'te bulabilirsin: Profil → Paylaşımlar (Freigaben) → Untis Mobile ile erişim → Göster.</string>
+	<string name="feature_login_method_title">Nasıl giriş yapmak istersin?</string>
+	<string name="feature_login_scan_code">QR kodu tara</string>
+</resources>

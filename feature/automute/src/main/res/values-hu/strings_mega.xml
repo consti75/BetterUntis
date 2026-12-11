@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_automute_cancelled_lessons">Elmaradó órákon is némítás</string>
+	<string name="feature_automute_enable">Automatikus némítás bekapcsolása</string>
+	<string name="feature_automute_mega_active">Aktív</string>
+	<string name="feature_automute_mega_inactive">Inaktív</string>
+	<string name="feature_automute_minimum_break_length">Legrövidebb szünet</string>
+	<string name="feature_automute_minimum_break_length_summary">Ne kapcsolja vissza a hangot a megadott hossznál (percben) rövidebb szünetekben</string>
+	<string name="feature_automute_title">Automatikus némítás</string>
+	<string name="feature_automute_zen_rule_name">Iskola - %1$s</string>
+</resources>

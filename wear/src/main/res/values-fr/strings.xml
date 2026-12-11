@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="tile_label">Prochain cours</string>
+	<string name="complication_label">Prochain cours</string>
+	<string name="lateness_channel">Retard de l\'enseignant</string>
+	<string name="lateness_channel_desc">Demande au début d\'un cours si l\'enseignant est déjà arrivé (courte vibration)</string>
+	<string name="wear_today">Aujourd\'hui</string>
+	<string name="wear_tomorrow">Demain</string>
+	<string name="wear_yesterday">Hier</string>
+	<string name="wear_state_cancelled">Annulé</string>
+	<string name="wear_state_irregular">Remplacement</string>
+	<string name="wear_state_exam">Examen</string>
+	<string name="wear_state_teacher_absent">Enseignant absent</string>
+	<string name="wear_state_preview">Aperçu</string>
+	<string name="wear_syncing">Récupération de l\'emploi du temps depuis le téléphone …</string>
+	<string name="wear_no_data">Pas encore de données.\nOuvre MEGA Untis sur ton téléphone.</string>
+	<string name="wear_no_lessons">Pas de cours</string>
+	<string name="wear_homework_due_list">Devoirs à rendre</string>
+	<string name="wear_homework_due">Devoirs à rendre</string>
+	<string name="wear_updated">État : %1$s</string>
+	<string name="wear_now">MAINTENANT</string>
+	<string name="wear_teacher">Enseignant</string>
+	<string name="wear_room">Salle</string>
+	<string name="wear_info">Info</string>
+	<string name="wear_topic">Sujet du cours</string>
+	<string name="wear_loading_from_phone">Chargement depuis le téléphone …</string>
+	<string name="wear_phone_unreachable">Téléphone injoignable ou pas de réponse.</string>
+	<string name="wear_retry">Réessayer</string>
+	<string name="wear_no_topic">Aucun sujet de cours saisi pour l\'instant</string>
+	<string name="wear_teacher_note">Note de l\'enseignant</string>
+	<string name="wear_homework">Devoirs</string>
+	<string name="wear_free">libre</string>
+	<string name="wear_no_more_lessons">Plus de cours</string>
+	<string name="wear_until">jusqu\'à %1$s</string>
+	<string name="wear_timetable">Emploi du temps</string>
+	<string name="wear_open_phone_app">Ouvre l\'app sur ton téléphone</string>
+	<string name="wear_tile_now_until">Maintenant · jusqu\'à %1$s</string>
+	<string name="wear_tile_soon">Bientôt · %1$s</string>
+</resources>

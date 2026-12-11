@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="mega_wear_homework">Etxeko lanak</string>
+	<string name="mega_wear_homework_assigned_here">Klase honetan jarritakoak</string>
+	<string name="mega_wear_homework_due_here">Klase honetarako entregatzekoak</string>
+</resources>

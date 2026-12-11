@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_automute_cancelled_lessons">Utišaj i tijekom otkazanih satova</string>
+	<string name="feature_automute_enable">Uključi automatsko utišavanje</string>
+	<string name="feature_automute_mega_active">Aktivno</string>
+	<string name="feature_automute_mega_inactive">Neaktivno</string>
+	<string name="feature_automute_minimum_break_length">Najkraći odmor</string>
+	<string name="feature_automute_minimum_break_length_summary">Ne uključuj zvuk tijekom odmora kraćih od zadanog trajanja (u minutama)</string>
+	<string name="feature_automute_title">Automatsko utišavanje</string>
+	<string name="feature_automute_zen_rule_name">Škola - %1$s</string>
+</resources>

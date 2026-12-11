@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_automute_cancelled_lessons">Couper le son aussi pendant les cours annulés</string>
+	<string name="feature_automute_enable">Activer le mode silencieux auto</string>
+	<string name="feature_automute_mega_active">Actif</string>
+	<string name="feature_automute_mega_inactive">Inactif</string>
+	<string name="feature_automute_minimum_break_length">Durée minimale de pause</string>
+	<string name="feature_automute_minimum_break_length_summary">Ne pas réactiver le son pendant les pauses plus courtes que la durée indiquée (en minutes)</string>
+	<string name="feature_automute_title">Silencieux auto</string>
+	<string name="feature_automute_zen_rule_name">École - %1$s</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_login_mega_new_school_year">新学年开始了。</string>
+	<string name="feature_login_mega_new_school_year_loading">请稍候，MEGA Untis 正在加载新的课程表数据。\n这可能需要一点时间。</string>
+	<string name="feature_login_method_password">用户名和密码</string>
+	<string name="feature_login_method_password_desc">在下方输入你的 WebUntis 登录信息</string>
+	<string name="feature_login_method_qr_desc">最快的方式——无需输入</string>
+	<string name="feature_login_method_qr_hint">你可以在浏览器中的 WebUntis 找到二维码：个人资料 → 共享（Freigaben）→ 通过 Untis Mobile 访问 → 显示。</string>
+	<string name="feature_login_method_title">你想如何登录？</string>
+	<string name="feature_login_scan_code">扫描二维码</string>
+</resources>

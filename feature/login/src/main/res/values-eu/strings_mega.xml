@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_login_mega_new_school_year">Ikasturte berria hasi da.</string>
+	<string name="feature_login_mega_new_school_year_loading">Itxaron, MEGA Untis ordutegi berriaren datuak kargatzen ari da.\nBaliteke une bat behar izatea.</string>
+	<string name="feature_login_method_password">Erabiltzailea eta pasahitza</string>
+	<string name="feature_login_method_password_desc">Idatzi behean zure WebUntis saio-hasierako datuak</string>
+	<string name="feature_login_method_qr_desc">Modurik azkarrena, ezer idatzi gabe</string>
+	<string name="feature_login_method_qr_hint">QR kodea WebUntis-en aurkituko duzu nabigatzailean: Profila → Partekatzeak (Freigaben) → Untis Mobile bidezko sarbidea → Erakutsi.</string>
+	<string name="feature_login_method_title">Nola hasi nahi duzu saioa?</string>
+	<string name="feature_login_scan_code">Eskaneatu QR kodea</string>
+</resources>

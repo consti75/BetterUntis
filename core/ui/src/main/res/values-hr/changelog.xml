@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
+<resources>
+    <string-array name="core_ui_changelog_2_7_6">
+        <item>Ispravljeno: aplikacija se više ne ruši na Androidu 6</item>
+        <item>Obavijesti (promjene, podsjetnici, budilica) sada se prikazuju na jeziku aplikacije umjesto uvijek na njemačkom</item>
+        <item>Aplikacija za sat: svi tekstovi prevedeni, prati jezik sata</item>
+        <item>Svih 13 jezika aplikacije je potpuno: svaki je tekst sada preveden, uključujući ovu povijest verzija</item>
+        <item>Datumi se prikazuju u formatu odabranog jezika</item>
+        <item>Okviri Sada/Sljedeće: prijelaz pri promjeni sata sada stvarno prikazuje najprije stari, a zatim novi sat</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_5">
+        <item>Ponovni dodir na „Više” u traci vraća te na glavnu stranicu „Više” (zatvara statistiku, odabir rasporeda itd.)</item>
+        <item>Poruka nastavniku: novi izgled – zaobljene kartice, okrugle kvačice, zaobljena polja; sa staklenim izgledom na staklenoj pozadini</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_4">
+        <item>Statistika: „Školska godina” i „Polugodište” sada stvarno broje sve tjedne – prije su se greškom brojali samo zadnjih 5 tjedana</item>
+        <item>Statistika: svi se brojevi prikazuju kao školski sati (45 min, dvosat = 2)</item>
+        <item>Raspored: skok na datum udaljen više od mjesec dana sada otvara pravi tjedan</item>
+        <item>Odabir rasporeda: glatki prijelaz pri promjeni između razreda, nastavnika i prostorija</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_3">
+        <item>Ocjene: otvaranje i zatvaranje predmeta više ne pomiče popis niti ostavlja praznine</item>
+        <item>Ocjene: izbornik glavni/sporedni predmet redizajniran – zaobljen, u stilu aplikacije (sa staklenim izgledom kao staklena ploha)</item>
+        <item>Izostanci i ispiti: stranica pri otvaranju više ne prikazuje nakratko nedovršene brojeve ili unose</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_2">
+        <item>Okvir Sada: vrijeme završetka opet se vidi u cijelosti („do 11:40”), preostalo vrijeme je dolje desno</item>
+        <item>Odbrojavanje do praznika: današnji dan više se ne broji čim završi zadnji sat</item>
+        <item>Ocjene: glavni/sporedni predmet sada je mali padajući izbornik bez kvačice; „Dodaj ocjenu iz predmeta …” otvara kratki obrazac bez popisa predmeta; „+” nudi samo predmete koji još nemaju ocjena</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_1">
+        <item>Obavijesti o novim porukama, zadaćama i ispitima (Postavke → Obavijesti → Novosti iz škole)</item>
+        <item>Stranica obavijesti pospremljena: pregled na vrhu, jasni odjeljci</item>
+        <item>Vlastite bilješke uz satove s podsjetnikom (večer prije, ujutro ili malo prije)</item>
+        <item>Statistika pod „Više”: koji je nastavnik koliko puta izostao (mjesec, polugodište, školska godina)</item>
+        <item>Kalkulator ocjena „Što mi treba?” kod ocjena</item>
+        <item>„još 12 min” / „za 5 min” u okvirima Sada i Sljedeće</item>
+        <item>Kratki uvod pri prvom pokretanju, bilo kada ponovno pod Postavke → Informacije</item>
+        <item>Ispravljeno: podsjetnici za zadaću i sat više nisu učitavali nove zadaće</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_0">
+        <item>Prozor „Što je novo?”: nakon ažuriranja aplikacija jednom prikazuje sve promjene od tvoje zadnje verzije</item>
+        <item>Prozor za ažuriranje prikazuje promjene svih preskočenih verzija, ne samo najnovije</item>
+        <item>Potpuna povijest verzija bilo kada pod Postavke → Informacije</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_6_0">
+        <item>Skočni prozori u novom staklenom izgledu (s eksperimentalnim staklenim načinom), prevedeni gumbi</item>
+        <item>Novi odabir rasporeda: pretraga, pločice, odabir vrste na vrhu i odjeljak „Bez pristupa” s lokotom</item>
+        <item>Preglednije postavke: podstranice za staklo, boje, pozadinu i raspored elemenata, grupirane u kartice</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_5_0">
+        <item>Podesivi stakleni izgled: boje iza stakla, neprozirnost, zamućenje, svijetli rub, nijansa i pregled uživo</item>
+        <item>20 novih ikona aplikacije MEGA s novim odabirom ikona</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_4_0">
+        <item>Kašnjenje nastavnika na Wear OS satu: „Stigao/la je” sprema kašnjenje</item>
+        <item>Prerađeni stakleni izgled: žive boje, matirano staklo sa svijetlim rubom</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_3_0">
+        <item>Postavke za kašnjenje nastavnika: pitaj na svakom satu ili samo kod odabranih nastavnika</item>
+        <item>Eksperimentalni „Stakleni izgled posvuda”</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_2_0">
+        <item>Veliki birač boja i sedam novih paleta s paketima boja</item>
+        <item>Bilježenje kašnjenja nastavnika jednim dodirom, s prosjekom po nastavniku</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_1">
+        <item>Izostanci: zbroj po razlogu s punim nazivom umjesto kratice</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_0">
+        <item>Sigurnosna kopija: izvoz, uvoz i automatske kopije</item>
+        <item>Widgeti „Današnji raspored” i „Poruke dana”</item>
+        <item>Skrivanje predmeta</item>
+        <item>Budilica prije prvog stvarnog sata</item>
+        <item>Privici poruka: pregled, cijeli zaslon i dijeljenje</item>
+        <item>Način rada u stvarnom vremenu „samo na Wi-Fi mreži”</item>
+        <item>Prijenos profila QR kodom</item>
+        <item>Zbrojevi izostanaka i boje za dane praznika i izostanaka</item>
+        <item>Izvoz zapisnika (podaci za prijavu se uklanjaju)</item>
+        <item>Ažuriranja unutar aplikacije i podrška za Obtainium</item>
+        <item>Prozirni paketi boja i klizač neprozirnosti</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_5">
+        <item>Demo način s ugrađenim poslužiteljem za vježbu</item>
+        <item>Snimke zaslona i poveznica za donacije (Ko-fi) u README-u, README na njemačkom i engleskom</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_4">
+        <item>Novi logotip aplikacije</item>
+        <item>Kartica „Više” čitljiva u tamnom načinu</item>
+        <item>Prava izdanja na GitHubu</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_3">
+        <item>Novi dizajn sada je standard</item>
+        <item>Popravljena donja traka bez oznaka</item>
+        <item>Praznici se prikazuju na školske dane</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_2">
+        <item>Ispiti i ocjene, vlastiti ispiti i podsjetnici za ispite</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_1">
+        <item>Pretraga u postavkama</item>
+        <item>Profili kao staklene kartice</item>
+        <item>Prijava na dva načina</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_0">
+        <item>Novi dizajn: kompaktno zaglavlje, novi stupac sati, donja traka i stranica „Više”</item>
+        <item>Traka bez oznaka, glatka promjena kartica, izbornik profila</item>
+        <item>Okviri „Sada/Sljedeće”, odbrojavanje do praznika i minute kašnjenja</item>
+        <item>Zadaća: kućica ostaje vidljiva, vlastita boja, označavanje kao gotovo</item>
+        <item>Glađe pomicanje i tjedni učitani unaprijed</item>
+        <item>Jezik aplikacije: automatski ili fiksni</item>
+        <item>Raspored se prilagođava svakom zaslonu, veličina podesiva</item>
+        <item>Obavijest u stvarnom vremenu može se isključiti</item>
+    </string-array>
+    <string-array name="core_ui_changelog_1_0_0">
+        <item>Prva verzija MEGA Untisa</item>
+    </string-array>
+</resources>

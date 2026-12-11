@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_glance_config_active">Uvijek aktivni profil</string>
+	<string name="feature_glance_config_title">Koji profil treba prikazivati widget?</string>
+	<string name="feature_glance_free_day">Nema nastave</string>
+	<string name="feature_glance_homework">Zadaća za predaju</string>
+	<string name="feature_glance_messages_widget_description">Današnje poruke tvoje škole</string>
+	<string name="feature_glance_messages_widget_name">Poruke dana</string>
+	<string name="feature_glance_no_lessons">Nema više nastave</string>
+	<string name="feature_glance_no_messages">Danas nema poruka</string>
+	<string name="feature_glance_now">SADA</string>
+	<string name="feature_glance_offline">Izvan mreže · stanje od %1$s</string>
+	<string name="feature_glance_refresh">Osvježi</string>
+	<string name="feature_glance_timetable_widget_description">Preostali današnji satovi i sljedeći školski dan, u tvojim bojama</string>
+	<string name="feature_glance_timetable_widget_name">Današnji raspored</string>
+	<string name="feature_glance_today">Danas</string>
+	<string name="feature_glance_tomorrow">Sutra</string>
+	<string name="feature_glance_updated">Stanje: %1$s</string>
+	<string name="feature_glance_widget_loading">Učitavanje …</string>
+	<string name="feature_glance_widget_no_profile">Najprije se prijavi u MEGA Untis</string>
+</resources>

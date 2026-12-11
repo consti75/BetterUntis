@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<string name="tile_label">Neste time</string>
+	<string name="complication_label">Neste time</string>
+	<string name="lateness_channel">Lærer for sent</string>
+	<string name="lateness_channel_desc">Spør ved starten av en time om læreren har kommet (kort vibrasjon)</string>
+	<string name="wear_today">I dag</string>
+	<string name="wear_tomorrow">I morgen</string>
+	<string name="wear_yesterday">I går</string>
+	<string name="wear_state_cancelled">Avlyst</string>
+	<string name="wear_state_irregular">Vikar</string>
+	<string name="wear_state_exam">Prøve</string>
+	<string name="wear_state_teacher_absent">Lærer fraværende</string>
+	<string name="wear_state_preview">Forhåndsvisning</string>
+	<string name="wear_syncing">Henter timeplanen fra telefonen …</string>
+	<string name="wear_no_data">Ingen data ennå.\nÅpne MEGA Untis på telefonen.</string>
+	<string name="wear_no_lessons">Ingen timer</string>
+	<string name="wear_homework_due_list">Lekser som skal leveres</string>
+	<string name="wear_homework_due">Lekser som skal leveres</string>
+	<string name="wear_updated">Per %1$s</string>
+	<string name="wear_now">NÅ</string>
+	<string name="wear_teacher">Lærer</string>
+	<string name="wear_room">Rom</string>
+	<string name="wear_info">Info</string>
+	<string name="wear_topic">Tema for timen</string>
+	<string name="wear_loading_from_phone">Laster fra telefonen …</string>
+	<string name="wear_phone_unreachable">Telefonen kan ikke nås eller svarer ikke.</string>
+	<string name="wear_retry">Prøv igjen</string>
+	<string name="wear_no_topic">Ingen tema for timen ennå</string>
+	<string name="wear_teacher_note">Lærerens notat</string>
+	<string name="wear_homework">Lekser</string>
+	<string name="wear_free">fri</string>
+	<string name="wear_no_more_lessons">Ingen flere timer</string>
+	<string name="wear_until">til %1$s</string>
+	<string name="wear_timetable">Timeplan</string>
+	<string name="wear_open_phone_app">Åpne appen på telefonen</string>
+	<string name="wear_tile_now_until">Nå · til %1$s</string>
+	<string name="wear_tile_soon">Snart · %1$s</string>
+</resources>

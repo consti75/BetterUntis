@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_infocenter_mega_absence">Пропуск</string>
+	<string name="feature_infocenter_mega_absence_entered">внесено: %1$s</string>
+	<string name="feature_infocenter_mega_absence_excused">Уважительный</string>
+	<plurals name="feature_infocenter_mega_absence_minutes">
+		<item quantity="one">опоздание на %1$d минуту</item>
+		<item quantity="few">опоздание на %1$d минуты</item>
+		<item quantity="many">опоздание на %1$d минут</item>
+		<item quantity="other">опоздание на %1$d минуты</item>
+	</plurals>
+	<string name="feature_infocenter_mega_absence_no_lessons">нет уроков</string>
+	<string name="feature_infocenter_mega_absence_open">Открыт</string>
+	<string name="feature_infocenter_mega_absence_unexcused">Неуважительный</string>
+	<plurals name="feature_infocenter_mega_absences_count">
+		<item quantity="one">%1$d пропуск</item>
+		<item quantity="few">%1$d пропуска</item>
+		<item quantity="many">%1$d пропусков</item>
+		<item quantity="other">%1$d пропуска</item>
+	</plurals>
+	<string name="feature_infocenter_mega_absences_empty">В этом учебном году пропусков нет 🎉</string>
+	<string name="feature_infocenter_mega_absences_hours">Всего %1$s ч</string>
+	<plurals name="feature_infocenter_mega_absences_late">
+		<item quantity="one">%1$d опоздание</item>
+		<item quantity="few">%1$d опоздания</item>
+		<item quantity="many">%1$d опозданий</item>
+		<item quantity="other">%1$d опоздания</item>
+	</plurals>
+	<plurals name="feature_infocenter_mega_absences_lessons">
+		<item quantity="one">%1$d урок</item>
+		<item quantity="few">%1$d урока</item>
+		<item quantity="many">%1$d уроков</item>
+		<item quantity="other">%1$d урока</item>
+	</plurals>
+	<string name="feature_infocenter_mega_absences_title">Пропуски</string>
+	<string name="feature_infocenter_mega_absences_totals_title">Итоги по причинам</string>
+	<string name="feature_infocenter_mega_attachment_failed">Не удалось загрузить вложение. Нажмите, чтобы повторить.</string>
+	<string name="feature_infocenter_mega_attachment_no_app">Не найдено приложение для открытия этого файла</string>
+	<string name="feature_infocenter_mega_attachment_open">Открыть в другом приложении</string>
+	<string name="feature_infocenter_mega_attachment_save">Сохранить в Загрузки</string>
+	<string name="feature_infocenter_mega_attachment_save_failed">Не удалось сохранить файл</string>
+	<string name="feature_infocenter_mega_attachment_saved">Сохранено в Загрузки/MEGA Untis</string>
+	<string name="feature_infocenter_mega_attachment_share">Поделиться</string>
+	<plurals name="feature_infocenter_mega_attachments">
+		<item quantity="one">%d вложение</item>
+		<item quantity="few">%d вложения</item>
+		<item quantity="many">%d вложений</item>
+		<item quantity="other">%d вложения</item>
+	</plurals>
+	<string name="feature_infocenter_mega_cancel">Отмена</string>
+	<string name="feature_infocenter_mega_compose_cancel">Отмена</string>
+	<string name="feature_infocenter_mega_compose_change">Изменить</string>
+	<string name="feature_infocenter_mega_compose_content">Сообщение</string>
+	<string name="feature_infocenter_mega_compose_error_code">ошибка %1$d</string>
+	<string name="feature_infocenter_mega_compose_error_not_allowed">Ваша школа не разрешает вам писать сообщения.</string>
+	<string name="feature_infocenter_mega_compose_error_not_supported">Ваш сервер WebUntis не поддерживает отправку сообщений.</string>
+	<string name="feature_infocenter_mega_compose_error_recipients">Не удалось загрузить получателей. Проверьте подключение к интернету.</string>
+	<string name="feature_infocenter_mega_compose_error_send">Не удалось отправить сообщение</string>
+	<string name="feature_infocenter_mega_compose_new">Новое сообщение</string>
+	<string name="feature_infocenter_mega_compose_next">Далее (выбрано: %1$d)</string>
+	<string name="feature_infocenter_mega_compose_no_recipients">Сейчас вы никому не можете написать.</string>
+	<string name="feature_infocenter_mega_compose_pick_hint">Выбрать получателей</string>
+	<string name="feature_infocenter_mega_compose_pick_title">Сообщение учителю</string>
+	<string name="feature_infocenter_mega_compose_retry">Повторить</string>
+	<string name="feature_infocenter_mega_compose_send">Отправить</string>
+	<string name="feature_infocenter_mega_compose_sent">Сообщение отправлено ✓</string>
+	<string name="feature_infocenter_mega_compose_subject">Тема</string>
+	<string name="feature_infocenter_mega_compose_title">Новое сообщение</string>
+	<string name="feature_infocenter_mega_compose_to">Кому</string>
+	<string name="feature_infocenter_mega_confirm">Подтвердить</string>
+	<string name="feature_infocenter_mega_date">Дата</string>
+	<string name="feature_infocenter_mega_delete">Удалить</string>
+	<string name="feature_infocenter_mega_done">Готово</string>
+	<string name="feature_infocenter_mega_due_on">Сдать %1$s</string>
+	<string name="feature_infocenter_mega_due_today">Сдать сегодня</string>
+	<string name="feature_infocenter_mega_due_tomorrow">Сдать завтра</string>
+	<string name="feature_infocenter_mega_duration_hours">%1$d ч</string>
+	<string name="feature_infocenter_mega_duration_hours_minutes">%1$d ч %2$d мин</string>
+	<string name="feature_infocenter_mega_duration_minutes">%1$d мин</string>
+	<string name="feature_infocenter_mega_exam_add_hint">Для контрольных, которых нет в WebUntis. Они хранятся только на этом телефоне.</string>
+	<string name="feature_infocenter_mega_exam_add_title">Добавить контрольную</string>
+	<string name="feature_infocenter_mega_exam_by_me">добавлено вами</string>
+	<string name="feature_infocenter_mega_exam_by_teacher">добавлено учителем</string>
+	<string name="feature_infocenter_mega_exam_delete">Удалить контрольную</string>
+	<string name="feature_infocenter_mega_exam_delete_text">Удалить эту добавленную вами контрольную?</string>
+	<string name="feature_infocenter_mega_exam_note">Тема / заметка (необязательно)</string>
+	<string name="feature_infocenter_mega_exam_type_oral">Устный экзамен</string>
+	<string name="feature_infocenter_mega_exam_type_written">Контрольная работа</string>
+	<string name="feature_infocenter_mega_exams_empty_own">Контрольных нет.\nНажмите +, чтобы добавить контрольные самостоятельно, если учитель их не внёс.</string>
+	<string name="feature_infocenter_mega_exams_title">Контрольные и оценки</string>
+	<string name="feature_infocenter_mega_grade_add_title">Добавить оценку</string>
+	<string name="feature_infocenter_mega_grade_add_title_for">Новая оценка: %1$s</string>
+	<string name="feature_infocenter_mega_grade_counts_oral">считается устной</string>
+	<string name="feature_infocenter_mega_grade_counts_written">считается письменной</string>
+	<string name="feature_infocenter_mega_grade_kind">Основной или второстепенный предмет?</string>
+	<string name="feature_infocenter_mega_grade_kind_hint">Определено автоматически — измените, если в вашей школе иначе.</string>
+	<string name="feature_infocenter_mega_grade_plain">без +/−</string>
+	<string name="feature_infocenter_mega_grade_save">Сохранить оценку %s</string>
+	<string name="feature_infocenter_mega_grade_subject">Предмет</string>
+	<string name="feature_infocenter_mega_grade_subject_graded_hint">Предметы, по которым уже есть оценки, здесь не показаны — добавляйте новые оценки прямо в предмете.</string>
+	<string name="feature_infocenter_mega_grade_subject_name">Название предмета</string>
+	<string name="feature_infocenter_mega_grade_subject_other">Другой предмет …</string>
+	<string name="feature_infocenter_mega_grade_subjects_loading">Загрузка ваших предметов …</string>
+	<string name="feature_infocenter_mega_grade_type">Тип</string>
+	<string name="feature_infocenter_mega_grade_type_oral">Устно</string>
+	<string name="feature_infocenter_mega_grade_type_other">Другое</string>
+	<string name="feature_infocenter_mega_grade_type_presentation">Презентация</string>
+	<string name="feature_infocenter_mega_grade_type_short">Самостоятельная работа</string>
+	<string name="feature_infocenter_mega_grade_type_vocab">Словарный диктант</string>
+	<string name="feature_infocenter_mega_grade_type_written">Письменно</string>
+	<string name="feature_infocenter_mega_grade_value">Оценка</string>
+	<string name="feature_infocenter_mega_grades_add_for">Добавить оценку: %s</string>
+	<string name="feature_infocenter_mega_grades_all">Все оценки</string>
+	<string name="feature_infocenter_mega_grades_avg_oral">Устные</string>
+	<string name="feature_infocenter_mega_grades_avg_total">Итого</string>
+	<string name="feature_infocenter_mega_grades_avg_written">Письменные</string>
+	<plurals name="feature_infocenter_mega_grades_count">
+		<item quantity="one">%d оценка</item>
+		<item quantity="few">%d оценки</item>
+		<item quantity="many">%d оценок</item>
+		<item quantity="other">%d оценки</item>
+	</plurals>
+	<string name="feature_infocenter_mega_grades_delete_text">Оценка %1$s (%2$s) будет удалена.</string>
+	<string name="feature_infocenter_mega_grades_delete_title">Удалить оценку?</string>
+	<string name="feature_infocenter_mega_grades_distribution">Распределение</string>
+	<string name="feature_infocenter_mega_grades_empty">Оценок пока нет.\nНажмите +, выберите предмет и введите оценку.</string>
+	<string name="feature_infocenter_mega_grades_last_oral">Устные: %s</string>
+	<string name="feature_infocenter_mega_grades_last_written">Письменные: %s</string>
+	<string name="feature_infocenter_mega_grades_local_hint">Ваши оценки хранятся только на этом телефоне.</string>
+	<string name="feature_infocenter_mega_grades_overall">Общий средний балл</string>
+	<string name="feature_infocenter_mega_grades_report_short">В табеле ≈ %s</string>
+	<plurals name="feature_infocenter_mega_grades_subjects">
+		<item quantity="one">%d предмет</item>
+		<item quantity="few">%d предмета</item>
+		<item quantity="many">%d предметов</item>
+		<item quantity="other">%d предмета</item>
+	</plurals>
+	<string name="feature_infocenter_mega_group_class_teachers">Классный руководитель</string>
+	<string name="feature_infocenter_mega_group_classes">Классы</string>
+	<string name="feature_infocenter_mega_group_others">Другие</string>
+	<string name="feature_infocenter_mega_group_staff">Сотрудники школы</string>
+	<string name="feature_infocenter_mega_group_students">Ученики</string>
+	<string name="feature_infocenter_mega_group_teachers">Мои учителя</string>
+	<string name="feature_infocenter_mega_in_days">через %1$d дн.</string>
+	<string name="feature_infocenter_mega_inbox">Входящие</string>
+	<plurals name="feature_infocenter_mega_late_lessons">
+		<item quantity="one">= %1$d академический час (45 мин)</item>
+		<item quantity="few">= %1$d академических часа (45 мин)</item>
+		<item quantity="many">= %1$d академических часов (45 мин)</item>
+		<item quantity="other">= %1$d академического часа (45 мин)</item>
+	</plurals>
+	<plurals name="feature_infocenter_mega_late_minutes">
+		<item quantity="one">Всего опозданий на %1$d минуту</item>
+		<item quantity="few">Всего опозданий на %1$d минуты</item>
+		<item quantity="many">Всего опозданий на %1$d минут</item>
+		<item quantity="other">Всего опозданий на %1$d минуты</item>
+	</plurals>
+	<plurals name="feature_infocenter_mega_late_rest">
+		<item quantity="one">Ещё %1$d минута до следующего</item>
+		<item quantity="few">Ещё %1$d минуты до следующего</item>
+		<item quantity="many">Ещё %1$d минут до следующего</item>
+		<item quantity="other">Ещё %1$d минуты до следующего</item>
+	</plurals>
+	<string name="feature_infocenter_mega_main_subject">Основной предмет</string>
+	<string name="feature_infocenter_mega_main_subject_desc">50 % устно · 50 % письменно</string>
+	<string name="feature_infocenter_mega_mark_done">Отметить как выполненное</string>
+	<string name="feature_infocenter_mega_need_always">Надёжно! С любой оценкой получится %1$d.</string>
+	<string name="feature_infocenter_mega_need_at_least">Нужно как минимум %1$s, чтобы получить %2$d.</string>
+	<string name="feature_infocenter_mega_need_button">Что мне нужно? (калькулятор оценок)</string>
+	<string name="feature_infocenter_mega_need_close">Закрыть</string>
+	<string name="feature_infocenter_mega_need_current">%1$s: текущий средний балл %2$s</string>
+	<string name="feature_infocenter_mega_need_hint">Рассчитано по вашим оценкам, письменные составляют %1$d %%. Ровно x,5 решает учитель, поэтому калькулятор остаётся ниже.</string>
+	<string name="feature_infocenter_mega_need_impossible">Невозможно одной оценкой: даже с 1 ваш средний балл был бы %2$s (для %1$d: ниже x,5).</string>
+	<string name="feature_infocenter_mega_need_next">Следующая оценка</string>
+	<string name="feature_infocenter_mega_need_oral">Устно</string>
+	<string name="feature_infocenter_mega_need_target">Желаемая оценка в табеле</string>
+	<string name="feature_infocenter_mega_need_title">Что мне нужно?</string>
+	<string name="feature_infocenter_mega_need_what_if">А что если … (новый средний балл)</string>
+	<string name="feature_infocenter_mega_need_written">Письменные</string>
+	<string name="feature_infocenter_mega_no_subject">(без темы)</string>
+	<string name="feature_infocenter_mega_note">Заметка (необязательно)</string>
+	<string name="feature_infocenter_mega_reply">Ответить</string>
+	<string name="feature_infocenter_mega_save">Сохранить</string>
+	<string name="feature_infocenter_mega_sent">Отправленные</string>
+	<string name="feature_infocenter_mega_sent_empty">Отправленных сообщений пока нет</string>
+	<string name="feature_infocenter_mega_sent_to">Кому: %1$s</string>
+	<string name="feature_infocenter_mega_side_subject">Второстепенный предмет</string>
+	<string name="feature_infocenter_mega_side_subject_desc">70 % устно · 30 % письменно</string>
+	<string name="feature_infocenter_mega_tab_exams">Контрольные</string>
+	<string name="feature_infocenter_mega_tab_grades">Оценки</string>
+	<string name="feature_infocenter_mega_today">Сегодня</string>
+	<string name="feature_infocenter_mega_tomorrow">Завтра</string>
+	<string name="feature_infocenter_mega_unknown_subject">Неизвестный предмет</string>
+	<string name="feature_infocenter_messages_details_error">Ошибка загрузки сведений о сообщении</string>
+</resources>

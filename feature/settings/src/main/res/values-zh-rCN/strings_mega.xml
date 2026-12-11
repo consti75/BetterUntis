@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_settings_mega_app_language_system">自动（手机语言）</string>
+	<string name="feature_settings_mega_attachments_autosave">自动保存附件</string>
+	<string name="feature_settings_mega_attachments_autosave_desc">将每个打开的消息附件复制到 下载/MEGA Untis</string>
+	<string name="feature_settings_mega_background_absence">缺勤</string>
+	<string name="feature_settings_mega_background_absence_desc">在你的课程表中标出你缺勤的时间（例如生病）（透明 = 关闭）</string>
+	<string name="feature_settings_mega_background_cancelled">取消</string>
+	<string name="feature_settings_mega_background_exam">考试 / 测验</string>
+	<string name="feature_settings_mega_background_holiday">假期和休息日</string>
+	<string name="feature_settings_mega_background_holiday_desc">课程表中假期的背景（透明 = 与以前相同）</string>
+	<string name="feature_settings_mega_background_irregular">代课 / 换教室</string>
+	<string name="feature_settings_mega_background_irregular_desc">也包括加课和其他变更</string>
+	<string name="feature_settings_mega_background_projected">预览课程的颜色</string>
+	<string name="feature_settings_mega_background_projected_custom">自定义颜色</string>
+	<string name="feature_settings_mega_background_projected_default">课程颜色变浅</string>
+	<string name="feature_settings_mega_background_projected_desc">默认：普通课程颜色，变浅</string>
+	<string name="feature_settings_mega_background_teacher_absent">老师缺席</string>
+	<string name="feature_settings_mega_background_teacher_absent_desc">暂无代课</string>
+	<string name="feature_settings_mega_backup">备份</string>
+	<string name="feature_settings_mega_backup_android_info">也包含在 Google 备份中</string>
+	<string name="feature_settings_mega_backup_android_info_desc">如果开启了 Android 备份，成绩、你自己的考试、勾选标记和设置也会保存在你的 Google 账号中。科目图片只有在直接把数据转移到新手机时才会复制。</string>
+	<string name="feature_settings_mega_backup_auto">每周备份</string>
+	<string name="feature_settings_mega_backup_auto_desc">每周在你选择的文件夹中创建一次备份。只保留最近 5 个自动备份。</string>
+	<string name="feature_settings_mega_backup_category_android">Android 备份</string>
+	<string name="feature_settings_mega_backup_category_auto">自动备份</string>
+	<string name="feature_settings_mega_backup_category_manual">备份文件</string>
+	<string name="feature_settings_mega_backup_error_no_profiles">此备份中的配置文件在这部手机上都不存在。请先登录，然后再次导入。</string>
+	<string name="feature_settings_mega_backup_error_not_backup">此文件不是 MEGA Untis 备份。</string>
+	<string name="feature_settings_mega_backup_error_too_new">此备份由更新版本的应用创建。请先更新 MEGA Untis。</string>
+	<string name="feature_settings_mega_backup_error_unreadable">无法读取文件。</string>
+	<string name="feature_settings_mega_backup_export">导出备份</string>
+	<string name="feature_settings_mega_backup_export_desc">将成绩、你自己的考试、已勾选的作业、科目图片和你的设置保存到一个文件中。不包含密码和访问密钥。</string>
+	<string name="feature_settings_mega_backup_exported">备份已保存（%1$d 个配置文件）</string>
+	<string name="feature_settings_mega_backup_failed">备份失败</string>
+	<string name="feature_settings_mega_backup_file_name">MEGA-Untis-Backup-%1$s.zip</string>
+	<string name="feature_settings_mega_backup_folder">备份文件夹</string>
+	<string name="feature_settings_mega_backup_folder_none">未选择文件夹</string>
+	<string name="feature_settings_mega_backup_import">导入备份</string>
+	<string name="feature_settings_mega_backup_import_desc">恢复备份文件，例如在新手机上。请先登录你的配置文件。</string>
+	<string name="feature_settings_mega_backup_imported">备份已恢复（%1$d 个配置文件）</string>
+	<string name="feature_settings_mega_backup_last">上次自动备份：%1$s</string>
+	<string name="feature_settings_mega_backup_last_never">还没有自动备份</string>
+	<string name="feature_settings_mega_backup_merge">合并</string>
+	<string name="feature_settings_mega_backup_now">立即备份到文件夹</string>
+	<string name="feature_settings_mega_backup_preview_contents">%1$d 个成绩 · %2$d 个自己的考试 · %3$d 项已勾选作业 · %4$d 张科目图片 · %5$d 种科目颜色</string>
+	<string name="feature_settings_mega_backup_preview_created">创建于 %1$s，版本 %2$s</string>
+	<string name="feature_settings_mega_backup_preview_hint">合并：保留你当前的数据，并添加备份中的新数据。\n替换：这些配置文件的数据将被备份替换。</string>
+	<string name="feature_settings_mega_backup_preview_no_target">这部手机上没有匹配的配置文件——将跳过。请先登录这所学校。</string>
+	<string name="feature_settings_mega_backup_preview_target">→ 导入到配置文件“%1$s”</string>
+	<string name="feature_settings_mega_backup_preview_title">恢复备份？</string>
+	<string name="feature_settings_mega_backup_replace">替换</string>
+	<string name="feature_settings_mega_backup_summary">导出和导入你的成绩、勾选标记和设置</string>
+	<string name="feature_settings_mega_backup_working">请稍候…</string>
+	<string name="feature_settings_mega_bar_labels">导航栏标签</string>
+	<string name="feature_settings_mega_bar_labels_desc">在图标下显示名称。关闭：仅显示更大的图标</string>
+	<string name="feature_settings_mega_cancel">取消</string>
+	<string name="feature_settings_mega_category_background">背景和时间线</string>
+	<string name="feature_settings_mega_category_display">显示</string>
+	<string name="feature_settings_mega_category_glass">玻璃效果</string>
+	<string name="feature_settings_mega_category_highlight">当前课程</string>
+	<string name="feature_settings_mega_category_holidays">节假日和假期</string>
+	<string name="feature_settings_mega_category_messages">消息</string>
+	<string name="feature_settings_mega_category_more_design">更多设计</string>
+	<string name="feature_settings_mega_category_my_timetable">我的课程表</string>
+	<string name="feature_settings_mega_category_projected">预览课程（该周尚未发布）</string>
+	<string name="feature_settings_mega_category_regular">普通课程</string>
+	<string name="feature_settings_mega_category_size">大小</string>
+	<string name="feature_settings_mega_category_status">变更颜色</string>
+	<string name="feature_settings_mega_changes_autostart">允许自启动（小米 / HyperOS）</string>
+	<string name="feature_settings_mega_changes_autostart_desc">小米手机需要此项，才能在重启后继续运行实时模式</string>
+	<string name="feature_settings_mega_changes_autostart_toast">在列表中启用“MEGA Untis”（如果列表打不开：应用信息 → 自启动）</string>
+	<string name="feature_settings_mega_changes_battery">关闭电池优化</string>
+	<string name="feature_settings_mega_changes_battery_desc">重要：否则系统可能会停止实时模式。点击并选择“允许”/“无限制”。</string>
+	<string name="feature_settings_mega_changes_battery_ok">完成——应用可以在后台运行 ✓</string>
+	<string name="feature_settings_mega_changes_category">课程表变更</string>
+	<string name="feature_settings_mega_changes_check_now">立即检查</string>
+	<string name="feature_settings_mega_changes_check_now_desc">立即加载课程表并比较</string>
+	<string name="feature_settings_mega_changes_checking">正在检查…</string>
+	<string name="feature_settings_mega_changes_enable">实时模式</string>
+	<string name="feature_settings_mega_changes_enable_desc">通知你取消、代课、换教室和考试（今天 + 7 天）。6–8 点每分钟检查一次，8–22 点每 2 分钟一次，夜间每 15 分钟一次。</string>
+	<string name="feature_settings_mega_changes_saver">实时模式（省电）</string>
+	<string name="feature_settings_mega_changes_saver_desc">与实时模式相同，但频率更低：6–8 点每分钟一次，8–22 点每 15 分钟一次，夜间每小时一次。两种模式同时只能开启一种。</string>
+	<string name="feature_settings_mega_changes_status">显示常驻通知</string>
+	<string name="feature_settings_mega_changes_status_desc">关闭：实时模式在后台静默检查，不显示“实时模式运行中”通知。只有当你的手机会关闭应用、导致收不到变更时才开启。</string>
+	<string name="feature_settings_mega_changes_test">发送测试通知</string>
+	<string name="feature_settings_mega_changes_test_desc">显示变更通知的样子</string>
+	<string name="feature_settings_mega_changes_wifi_only">仅限 Wi-Fi</string>
+	<string name="feature_settings_mega_changes_wifi_only_desc">使用移动数据和省电模式时，只每 30 分钟检查一次（夜间每小时一次），而不是每隔几分钟</string>
+	<string name="feature_settings_mega_colors_reset_desc">将所有课程和科目颜色恢复默认</string>
+	<string name="feature_settings_mega_colors_reset_dialog">所有课程颜色和科目颜色都将恢复为默认值。</string>
+	<string name="feature_settings_mega_dialog_cancel">取消</string>
+	<string name="feature_settings_mega_exam_add">添加考试提醒</string>
+	<string name="feature_settings_mega_exam_category">考试提醒</string>
+	<string name="feature_settings_mega_exam_enable">提醒我考试</string>
+	<string name="feature_settings_mega_exam_enable_desc">在笔试前通知——也包括你自己添加的考试。与作业提醒相互独立。</string>
+	<string name="feature_settings_mega_exam_option_same_day">考试当天</string>
+	<string name="feature_settings_mega_exam_same_day">考试当天 %1$s</string>
+	<string name="feature_settings_mega_exam_test">发送考试测试通知</string>
+	<string name="feature_settings_mega_exam_test_desc">显示考试提醒的样子</string>
+	<string name="feature_settings_mega_fit_screen">适应屏幕</string>
+	<string name="feature_settings_mega_fit_screen_desc">课程表在任何手机上都会自动填满整个高度。没有自定义范围时，开头和结尾的空课时会被隐藏。</string>
+	<string name="feature_settings_mega_glass_blur">玻璃模糊</string>
+	<string name="feature_settings_mega_glass_blur_desc">底部栏会模糊其后方的内容。如果应用感觉卡顿，请关闭</string>
+	<string name="feature_settings_mega_glass_blur_radius">模糊强度</string>
+	<string name="feature_settings_mega_glass_blur_radius_desc">悬浮栏后方内容的模糊程度（单位 dp，0 = 清晰）</string>
+	<string name="feature_settings_mega_glass_color1">自定义颜色 1</string>
+	<string name="feature_settings_mega_glass_color2">自定义颜色 2</string>
+	<string name="feature_settings_mega_glass_color3">自定义颜色 3</string>
+	<string name="feature_settings_mega_glass_color_strength">颜色强度</string>
+	<string name="feature_settings_mega_glass_color_strength_desc">玻璃后方颜色的发光强度（%）</string>
+	<string name="feature_settings_mega_glass_colors">玻璃后方的颜色</string>
+	<string-array name="feature_settings_mega_glass_colors_entries">
+		<item>跟随应用主题</item>
+		<item>跟随课程表</item>
+		<item>多彩</item>
+		<item>自定义颜色</item>
+		<item>素色（无颜色）</item>
+	</string-array>
+	<string name="feature_settings_mega_glass_everywhere">全局玻璃效果（实验性）</string>
+	<string name="feature_settings_mega_glass_everywhere_desc">整个应用使用玻璃效果：磨砂玻璃卡片带有亮边，衬在与你的主题色调一致的鲜艳光晕上</string>
+	<string name="feature_settings_mega_glass_group_colors">玻璃后方的颜色</string>
+	<string name="feature_settings_mega_glass_group_general">常规</string>
+	<string name="feature_settings_mega_glass_group_glass">玻璃和光</string>
+	<string name="feature_settings_mega_glass_opacity">不透明度</string>
+	<string name="feature_settings_mega_glass_opacity_desc">玻璃遮挡后方内容的程度（0 = 透明，100 = 不透明）</string>
+	<string name="feature_settings_mega_glass_preview_text">使用你的设置——实时</string>
+	<string name="feature_settings_mega_glass_preview_title">玻璃预览</string>
+	<string name="feature_settings_mega_glass_reset">重置玻璃设置</string>
+	<string name="feature_settings_mega_glass_reset_desc">将玻璃效果的颜色和滑块恢复为标准值</string>
+	<string name="feature_settings_mega_glass_reset_done">玻璃设置已重置</string>
+	<string name="feature_settings_mega_glass_rim">亮边</string>
+	<string name="feature_settings_mega_glass_rim_desc">玻璃发光边缘的亮度（0 = 无边缘）</string>
+	<string name="feature_settings_mega_glass_tint">玻璃着色</string>
+	<string name="feature_settings_mega_glass_tint_desc">用你的主题色给玻璃着色，而不是白色或烟灰色</string>
+	<string name="feature_settings_mega_hidden_subjects">隐藏科目</string>
+	<plurals name="feature_settings_mega_hidden_subjects_count">
+		<item quantity="other">已隐藏 %1$d 个：%2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_hidden_subjects_desc">选中的科目（例如你没有选修的课程）不会出现在课程表、小组件、现在/接下来或手表上，也不会有相关通知或自动静音。</string>
+	<string name="feature_settings_mega_hidden_subjects_empty">在你的课程表中没有找到科目。</string>
+	<string name="feature_settings_mega_hidden_subjects_none">显示所有科目</string>
+	<string name="feature_settings_mega_hide_cancelled_desc">完全不显示取消的课</string>
+	<string name="feature_settings_mega_highlight_current">标记现在和接下来</string>
+	<string name="feature_settings_mega_highlight_current_desc">突出显示正在进行和下一节课</string>
+	<string name="feature_settings_mega_highlight_demo">测试标记</string>
+	<string name="feature_settings_mega_highlight_demo_desc">显示标记 2 分钟，就像今天第 2 节课正在进行一样（周末：下一个上学日）</string>
+	<string name="feature_settings_mega_highlight_demo_started">测试模式持续 2 分钟——现在打开课程表</string>
+	<string name="feature_settings_mega_highlight_style">显示方式</string>
+	<string-array name="feature_settings_mega_highlight_style_entries">
+		<item>顶部卡片 + 课程表中的边框（新设计）</item>
+		<item>仅顶部卡片（新设计）</item>
+		<item>在课程表中显示“现在”标签</item>
+	</string-array>
+	<string name="feature_settings_mega_holiday_countdown">假期倒计时</string>
+	<string name="feature_settings_mega_holiday_countdown_desc">在日历周旁边显示距离下一个假期还有多久</string>
+	<string name="feature_settings_mega_holiday_illustrations">带图片的假期</string>
+	<string name="feature_settings_mega_holiday_illustrations_off">只显示假期名称</string>
+	<string name="feature_settings_mega_holiday_illustrations_on">与假期相配的图片：圣诞节的礼物和拐杖糖、夏天的太阳和冰淇淋、复活节的彩蛋…</string>
+	<string name="feature_settings_mega_homework_add">添加提醒</string>
+	<string name="feature_settings_mega_homework_add_confirm">添加</string>
+	<string name="feature_settings_mega_homework_cancel">取消</string>
+	<string name="feature_settings_mega_homework_category">作业提醒</string>
+	<plurals name="feature_settings_mega_homework_days_before">
+		<item quantity="other">提前 %1$d 天的 %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_enable">提醒我作业</string>
+	<string name="feature_settings_mega_homework_enable_desc">在截止日期前通知。即使应用已关闭也能工作。</string>
+	<string name="feature_settings_mega_homework_icon_color">作业小房子的颜色</string>
+	<string name="feature_settings_mega_homework_icon_color_desc">有作业的课上的小房子</string>
+	<string name="feature_settings_mega_homework_none">未设置提醒时间</string>
+	<plurals name="feature_settings_mega_homework_option_days">
+		<item quantity="other">提前 %1$d 天</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_option_same_day">截止当天</string>
+	<string name="feature_settings_mega_homework_remove">删除提醒</string>
+	<string name="feature_settings_mega_homework_same_day">截止当天 %1$s</string>
+	<string name="feature_settings_mega_homework_test">发送测试通知</string>
+	<string name="feature_settings_mega_homework_test_desc">显示作业提醒的样子</string>
+	<string name="feature_settings_mega_homework_time">时间</string>
+	<string name="feature_settings_mega_homework_when">什么时候？</string>
+	<string name="feature_settings_mega_lateness_ask_all">每节课都询问</string>
+	<string name="feature_settings_mega_lateness_ask_all_desc">每节课开始时，一条静音通知会问“老师到了吗？”。点一下“已到”即可保存分钟数。</string>
+	<string name="feature_settings_mega_lateness_category">老师迟到</string>
+	<string name="feature_settings_mega_lateness_how">工作原理</string>
+	<string name="feature_settings_mega_lateness_how_desc">取消的课、隐藏的科目以及连堂课的后半节会被跳过。使用 MEGA Untis 手表应用时，问题也会出现在手表上（短振动）——在那里点“已到”即可。每位老师的平均值：更多 → 老师迟到。所有数据都保留在你的手机上。</string>
+	<string name="feature_settings_mega_lateness_teacher_unknown">不在当前课程表中的老师</string>
+	<string name="feature_settings_mega_lateness_teachers">选择老师</string>
+	<string name="feature_settings_mega_lateness_teachers_all">每节课都会询问（见上文）</string>
+	<plurals name="feature_settings_mega_lateness_teachers_count">
+		<item quantity="other">已选择 %d 位老师</item>
+	</plurals>
+	<string name="feature_settings_mega_lateness_teachers_desc">只会在这些老师的课开始时询问你。</string>
+	<string name="feature_settings_mega_lateness_teachers_empty">在你的课程表中没有找到老师。请在联网时打开一次课程表，然后重试。</string>
+	<string name="feature_settings_mega_lateness_teachers_none">未选择老师——没有通知</string>
+	<string name="feature_settings_mega_long_subject_names">完整科目名称</string>
+	<string name="feature_settings_mega_long_subject_names_desc">在课程表中显示“数学”而不是“M”</string>
+	<string name="feature_settings_mega_marker">当前时间线</string>
+	<string name="feature_settings_mega_new_category">学校新闻</string>
+	<string name="feature_settings_mega_new_check">立即检查</string>
+	<string name="feature_settings_mega_new_check_desc">立即查找新消息、作业和考试</string>
+	<string name="feature_settings_mega_new_exams">新考试</string>
+	<string name="feature_settings_mega_new_exams_desc">一有新考试录入就提醒</string>
+	<string name="feature_settings_mega_new_homework">新作业</string>
+	<string name="feature_settings_mega_new_homework_desc">老师一布置新作业就提醒</string>
+	<string name="feature_settings_mega_new_interval">检查频率</string>
+	<string name="feature_settings_mega_new_interval_desc">仅在联网时；Android 可能会为了省电稍作延迟</string>
+	<string-array name="feature_settings_mega_new_interval_labels">
+		<item>每 30 分钟</item>
+		<item>每小时</item>
+		<item>每 2 小时</item>
+		<item>每 4 小时</item>
+	</string-array>
+	<string name="feature_settings_mega_new_messages">新消息</string>
+	<string name="feature_settings_mega_new_messages_desc">收到新消息或今日消息时提醒</string>
+	<string name="feature_settings_mega_new_test">发送测试提醒</string>
+	<string name="feature_settings_mega_new_test_desc">显示提醒的样子</string>
+	<string name="feature_settings_mega_notif_notes_category">课堂笔记</string>
+	<string name="feature_settings_mega_notif_notes_info">笔记提醒</string>
+	<string name="feature_settings_mega_notif_notes_info_desc">直接在笔记中设置：点击一节课 → “我的笔记” → 选择何时提醒你</string>
+	<string name="feature_settings_mega_notif_other_category">其他</string>
+	<string name="feature_settings_mega_notif_overview_active_title">已开启</string>
+	<string name="feature_settings_mega_notif_overview_allowed">已允许 ✓——你可以在这里单独静音某些类型（例如只静音消息）</string>
+	<string name="feature_settings_mega_notif_overview_category">概览</string>
+	<string name="feature_settings_mega_notif_overview_denied">未允许——点击以允许应用发送通知</string>
+	<string name="feature_settings_mega_notif_overview_none">暂无——请在下方选择你想接收哪些提醒</string>
+	<string name="feature_settings_mega_notif_overview_system">Android 设置中的通知</string>
+	<string name="feature_settings_mega_notif_short_breaks">课间信息</string>
+	<string name="feature_settings_mega_notif_short_changes">课程表变更</string>
+	<string name="feature_settings_mega_notif_short_exams">考试提醒</string>
+	<string name="feature_settings_mega_notif_short_homework">作业提醒</string>
+	<string name="feature_settings_mega_notif_short_messages">新消息</string>
+	<string name="feature_settings_mega_notif_short_new_exams">新考试</string>
+	<string name="feature_settings_mega_notif_short_new_homework">新作业</string>
+	<string name="feature_settings_mega_notif_short_wake_up">闹钟</string>
+	<string name="feature_settings_mega_page_background">背景和假期</string>
+	<string name="feature_settings_mega_page_background_desc">背景颜色、时间线和假期图片</string>
+	<string name="feature_settings_mega_page_colors">课程颜色</string>
+	<string name="feature_settings_mega_page_colors_desc">普通课程、预览课程、变更、考试和取消</string>
+	<string name="feature_settings_mega_page_glass_off">全局玻璃效果、颜色、不透明度和模糊</string>
+	<string name="feature_settings_mega_page_glass_on">已开启 – %1$s</string>
+	<string name="feature_settings_mega_page_layout">大小和字体</string>
+	<string name="feature_settings_mega_page_layout_desc">课程的间距、圆角和文字</string>
+	<string name="feature_settings_mega_preset_autumn">秋天</string>
+	<string name="feature_settings_mega_preset_berry">浆果</string>
+	<string name="feature_settings_mega_preset_berry_subjects">浆果混合</string>
+	<string name="feature_settings_mega_preset_candy">糖果</string>
+	<string name="feature_settings_mega_preset_cherry">樱桃</string>
+	<string name="feature_settings_mega_preset_coffee">咖啡</string>
+	<string name="feature_settings_mega_preset_forest">森林</string>
+	<string name="feature_settings_mega_preset_forest_subjects">林中空地</string>
+	<string name="feature_settings_mega_preset_glass_dark">深色玻璃</string>
+	<string name="feature_settings_mega_preset_glass_light">浅色玻璃</string>
+	<string name="feature_settings_mega_preset_ice">冰</string>
+	<string name="feature_settings_mega_preset_lagoon">泻湖</string>
+	<string name="feature_settings_mega_preset_lavender">薰衣草</string>
+	<string name="feature_settings_mega_preset_mega">MEGA 默认</string>
+	<string name="feature_settings_mega_preset_midnight">午夜</string>
+	<string name="feature_settings_mega_preset_mint">薄荷</string>
+	<string name="feature_settings_mega_preset_mono">素雅</string>
+	<string name="feature_settings_mega_preset_neon">霓虹</string>
+	<string name="feature_settings_mega_preset_neon_glass">透明霓虹</string>
+	<string name="feature_settings_mega_preset_night">夜晚</string>
+	<string name="feature_settings_mega_preset_night_subjects">夜空</string>
+	<string name="feature_settings_mega_preset_ocean">海洋</string>
+	<string name="feature_settings_mega_preset_pastel">粉彩</string>
+	<string name="feature_settings_mega_preset_pastel_glass">透明粉彩</string>
+	<string name="feature_settings_mega_preset_rainbow">彩虹</string>
+	<string name="feature_settings_mega_preset_retro">复古</string>
+	<string name="feature_settings_mega_preset_rose">玫瑰</string>
+	<string name="feature_settings_mega_preset_sea">大海</string>
+	<string name="feature_settings_mega_preset_sky">天空</string>
+	<string name="feature_settings_mega_preset_sunset">日落</string>
+	<string name="feature_settings_mega_preset_sunset_subjects">晚霞</string>
+	<string name="feature_settings_mega_preset_vibrant">鲜艳</string>
+	<string name="feature_settings_mega_presets">配色包</string>
+	<string name="feature_settings_mega_presets_desc_subject">每个科目自动获得自己的颜色（例如数学蓝色、德语黄色）。取消等变更保留各自的颜色。作业小房子会使用相配的颜色。</string>
+	<string name="feature_settings_mega_presets_desc_transparent">半透明颜色——背景、科目图片和深色/OLED 模式会透出来</string>
+	<string name="feature_settings_mega_presets_desc_uniform">所有普通课程颜色相同，这样取消、代课或考试等变更就会更醒目。作业小房子会使用相配的颜色。</string>
+	<string name="feature_settings_mega_presets_tab_subject">按科目</string>
+	<string name="feature_settings_mega_presets_tab_transparent">透明</string>
+	<string name="feature_settings_mega_presets_tab_uniform">单一颜色</string>
+	<string name="feature_settings_mega_preview">预览</string>
+	<string name="feature_settings_mega_regular_custom">自定义颜色</string>
+	<string name="feature_settings_mega_regular_mode">普通课程的颜色</string>
+	<string-array name="feature_settings_mega_regular_mode_entries">
+		<item>按科目自动</item>
+		<item>应用主题色（Material You）</item>
+		<item>一种自定义颜色</item>
+	</string-array>
+	<string name="feature_settings_mega_report_now">报告问题</string>
+	<string name="feature_settings_mega_report_now_desc">简要描述哪里不正常，并发送给开发者</string>
+	<string name="feature_settings_mega_reports_enable_desc">应用崩溃后，下次启动时会询问你是否要发送报告</string>
+	<string name="feature_settings_mega_search">搜索设置</string>
+	<string name="feature_settings_mega_search_clear">清除搜索</string>
+	<string name="feature_settings_mega_search_empty">未找到设置</string>
+	<string name="feature_settings_mega_select_all">全选</string>
+	<string name="feature_settings_mega_select_none">全不选</string>
+	<string name="feature_settings_mega_standard">默认</string>
+	<string name="feature_settings_mega_status_cancelled">取消</string>
+	<string name="feature_settings_mega_status_exam">考试</string>
+	<string name="feature_settings_mega_status_irregular">变更</string>
+	<string name="feature_settings_mega_status_projected">预览</string>
+	<string name="feature_settings_mega_status_regular">普通</string>
+	<string name="feature_settings_mega_status_teacher_absent">老师缺席</string>
+	<string name="feature_settings_mega_strike_cancelled">给取消的课加删除线</string>
+	<string name="feature_settings_mega_subject_apply">应用</string>
+	<string name="feature_settings_mega_subject_auto">自动</string>
+	<string name="feature_settings_mega_subject_color">颜色</string>
+	<string name="feature_settings_mega_subject_colors">科目颜色和图片</string>
+	<string name="feature_settings_mega_subject_colors_desc">为每个科目设置专属颜色或图片</string>
+	<string name="feature_settings_mega_subject_colors_empty">尚未加载科目。请先打开一次课程表。</string>
+	<string name="feature_settings_mega_subject_colors_hint">点击一个科目来选择颜色。当“普通课程的颜色”设为“按科目自动”时会使用科目颜色。</string>
+	<string name="feature_settings_mega_subject_colors_title">科目颜色和图片</string>
+	<string name="feature_settings_mega_subject_custom">自定义颜色</string>
+	<string name="feature_settings_mega_subject_custom_color">选择任意颜色…</string>
+	<string name="feature_settings_mega_subject_custom_color_title">选择颜色</string>
+	<string name="feature_settings_mega_subject_image">自定义图片</string>
+	<string name="feature_settings_mega_subject_image_change">其他图片</string>
+	<string name="feature_settings_mega_subject_image_desc">图片会替代普通课程的颜色。取消、代课、考试和老师缺席的课保留其状态颜色。</string>
+	<string name="feature_settings_mega_subject_image_pick">选择图片</string>
+	<string name="feature_settings_mega_subject_image_remove">移除</string>
+	<string name="feature_settings_mega_subject_more_colors">更多颜色</string>
+	<string name="feature_settings_mega_subject_opacity">不透明度：%1$d%%</string>
+	<string name="feature_settings_mega_subject_palette">科目配色</string>
+	<string-array name="feature_settings_mega_subject_palette_entries">
+		<item>平静（标准）</item>
+		<item>鲜艳</item>
+		<item>粉彩</item>
+		<item>糖果</item>
+		<item>秋天</item>
+		<item>大海</item>
+		<item>透明粉彩</item>
+		<item>透明霓虹</item>
+		<item>森林</item>
+		<item>日落</item>
+		<item>浆果</item>
+		<item>冰</item>
+		<item>彩虹</item>
+		<item>夜晚</item>
+		<item>复古</item>
+	</string-array>
+	<string name="feature_settings_mega_subject_suggestions">建议</string>
+	<string name="feature_settings_mega_subjects_all">学校的所有科目</string>
+	<string name="feature_settings_mega_subjects_mine">我的科目</string>
+	<string name="feature_settings_mega_subjects_show_all">显示学校的所有科目（%d）</string>
+	<string name="feature_settings_mega_subjects_show_mine">只显示我的科目</string>
+	<string name="feature_settings_mega_theme_color_desc">按钮和菜单的颜色</string>
+	<string name="feature_settings_mega_wake_up_category">起床闹钟</string>
+	<string name="feature_settings_mega_wake_up_enable">第一节课前的起床闹钟</string>
+	<string name="feature_settings_mega_wake_up_enable_desc">在实际上课的第一节课前响铃。会考虑取消的课、假期和休息日。</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms">不允许精确闹钟</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms_desc">没有此权限，闹钟可能会晚几分钟响。点击以允许。</string>
+	<string name="feature_settings_mega_wake_up_fullscreen">在锁屏上显示</string>
+	<string name="feature_settings_mega_wake_up_fullscreen_desc">允许全屏通知，让闹钟显示在锁屏上方</string>
+	<string name="feature_settings_mega_wake_up_minutes">第一节课前几分钟</string>
+	<string name="feature_settings_mega_wake_up_next">下一个闹钟</string>
+	<string name="feature_settings_mega_wake_up_next_none">接下来几天没有课</string>
+	<string name="feature_settings_mega_wake_up_next_off">已关闭</string>
+	<string name="feature_settings_mega_wake_up_next_snoozed">%1$s（已推迟）</string>
+	<string name="feature_settings_mega_wake_up_next_value">%1$s（第一节课 %2$s：%3$s）</string>
+	<string name="feature_settings_mega_wake_up_snooze">稍后提醒时长</string>
+	<string name="feature_settings_mega_wake_up_sound">铃声</string>
+	<string name="feature_settings_mega_wake_up_sound_desc">以闹钟音量播放你的闹钟铃声</string>
+	<string name="feature_settings_mega_wake_up_test">测试闹钟</string>
+	<string name="feature_settings_mega_wake_up_test_desc">立即响铃</string>
+	<string name="feature_settings_mega_wake_up_vibrate">振动</string>
+	<string name="feature_settings_mega_zoom_default">100%（默认）</string>
+	<string name="feature_settings_mega_zoom_gesture">双指缩放</string>
+	<string name="feature_settings_mega_zoom_gesture_desc">在课程表中用两根手指捏合来放大或缩小。会记住大小。</string>
+	<string name="feature_settings_mega_zoom_level">课程表大小</string>
+	<string name="feature_settings_preference_app_language">应用语言</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable">无法使用精确自动静音</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable_desc">为确保自动静音在正确的时间切换，请允许 %1$s 设置精确闹钟。\n点击前往设置。</string>
+	<string name="feature_settings_preference_automute_preferences">自动静音偏好设置</string>
+	<string name="feature_settings_preference_category_display_options">显示选项</string>
+	<string name="feature_settings_preference_category_notifications_break">课间通知</string>
+	<string name="feature_settings_preference_category_reports">错误报告</string>
+	<string name="feature_settings_preference_info_based_on">基于 BetterUntis</string>
+	<string name="feature_settings_preference_info_based_on_desc">本应用基于 SapuSeven 的 BetterUntis（GPL-3.0）</string>
+	<string name="feature_settings_preference_info_changelog">有什么新功能？（版本历史）</string>
+	<string name="feature_settings_preference_info_changelog_desc">MEGA Untis 每个版本的所有变化</string>
+	<string name="feature_settings_preference_info_debug_taps">再点 %d 次即可打开 API 诊断</string>
+	<string name="feature_settings_preference_info_export_logs">导出日志</string>
+	<string name="feature_settings_preference_info_export_logs_desc">将应用日志保存为文本文件并分享（会移除密码和令牌）</string>
+	<string name="feature_settings_preference_info_export_logs_failed">无法导出日志</string>
+	<string name="feature_settings_preference_info_license">许可证</string>
+	<string name="feature_settings_preference_info_onboarding">介绍</string>
+	<string name="feature_settings_preference_info_onboarding_desc">再次显示应用的简短导览</string>
+	<string name="feature_settings_preference_info_privacy">外部内容</string>
+	<string name="feature_settings_preference_info_privacy_desc">贡献者列表从 GitHub 加载。更多信息请阅读其隐私政策。</string>
+	<string name="feature_settings_preference_info_privacy_policy">隐私政策</string>
+	<string name="feature_settings_preference_info_update_auto">自动检查更新</string>
+	<string name="feature_settings_preference_info_update_auto_desc">应用启动时最多每天一次</string>
+	<string name="feature_settings_preference_info_update_check">检查更新</string>
+	<string name="feature_settings_preference_info_update_check_desc">在 GitHub 上查找新版本并直接安装</string>
+	<string name="feature_settings_preference_info_update_test">提供测试版</string>
+	<string name="feature_settings_preference_info_update_test_desc">也提供仍在测试中的新版本（可能包含错误）。关闭：只提供稳定版</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable">无法使用精确通知</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable_desc">为确保所有通知准时送达，请允许 %1$s 设置精确闹钟。\n点击前往设置。</string>
+	<string name="feature_settings_preference_reports_enable">崩溃后提供报告</string>
+	<string name="feature_settings_preference_reports_info">关于错误报告</string>
+	<string name="feature_settings_preference_reports_info_desc">如果某些功能不正常或应用崩溃，你可以在这里发送报告。报告通过 WhatsApp、电子邮件等方式发送——发送前你可以准确看到其中包含的内容。密码和登录数据会被自动移除。</string>
+	<string name="feature_settings_preference_timetable_range_index_reset_desc">课时编号始终从 1 开始</string>
+	<string name="feature_settings_preferences_default_color">默认颜色</string>
+	<string name="feature_settings_preferences_general_summary">语言、上课静音、错误报告</string>
+	<string name="feature_settings_preferences_info_summary">版本、许可证、贡献者</string>
+	<string name="feature_settings_preferences_notifications_summary">实时模式、作业提醒、课间信息</string>
+	<string name="feature_settings_preferences_styling_summary">配色包、颜色、科目图片、文字和大小、深色模式、应用图标</string>
+	<string name="feature_settings_preferences_theme_color">主题色</string>
+	<string name="feature_settings_preferences_theme_color_system">系统主题色</string>
+	<string name="feature_settings_preferences_timetable_summary">个人课程表、取消的课、显示的课时、现在和接下来</string>
+</resources>

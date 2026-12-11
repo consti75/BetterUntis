@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_settings_mega_app_language_system">Automatisch (taal van de telefoon)</string>
+	<string name="feature_settings_mega_attachments_autosave">Bijlagen automatisch opslaan</string>
+	<string name="feature_settings_mega_attachments_autosave_desc">Kopieert elke geopende berichtbijlage naar Downloads/MEGA Untis</string>
+	<string name="feature_settings_mega_background_absence">Afwezigheden</string>
+	<string name="feature_settings_mega_background_absence_desc">Markeert de tijden waarop je afwezig was (bijv. ziek) in je eigen rooster (transparant = uit)</string>
+	<string name="feature_settings_mega_background_cancelled">Vervalt</string>
+	<string name="feature_settings_mega_background_exam">Toets / proefwerk</string>
+	<string name="feature_settings_mega_background_holiday">Vakanties en vrije dagen</string>
+	<string name="feature_settings_mega_background_holiday_desc">Achtergrond van vakanties in het rooster (transparant = zoals voorheen)</string>
+	<string name="feature_settings_mega_background_irregular">Vervanging / lokaalwijziging</string>
+	<string name="feature_settings_mega_background_irregular_desc">Ook extra lessen en andere wijzigingen</string>
+	<string name="feature_settings_mega_background_projected">Kleur van voorbeeldlessen</string>
+	<string name="feature_settings_mega_background_projected_custom">Aangepaste kleur</string>
+	<string name="feature_settings_mega_background_projected_default">Lichtere leskleur</string>
+	<string name="feature_settings_mega_background_projected_desc">Standaard: de normale leskleur, lichter gemaakt</string>
+	<string name="feature_settings_mega_background_teacher_absent">Docent afwezig</string>
+	<string name="feature_settings_mega_background_teacher_absent_desc">Nog geen vervanging</string>
+	<string name="feature_settings_mega_backup">Back-up</string>
+	<string name="feature_settings_mega_backup_android_info">Ook in de Google-back-up</string>
+	<string name="feature_settings_mega_backup_android_info_desc">Als de Android-back-up aan staat, worden cijfers, je eigen toetsen, vinkjes en instellingen ook in je Google-account opgeslagen. Vakafbeeldingen worden alleen gekopieerd als je gegevens direct naar een nieuwe telefoon overzet.</string>
+	<string name="feature_settings_mega_backup_auto">Wekelijks back-up maken</string>
+	<string name="feature_settings_mega_backup_auto_desc">Maakt eens per week een back-up in een map naar keuze. Alleen de laatste 5 automatische back-ups worden bewaard.</string>
+	<string name="feature_settings_mega_backup_category_android">Android-back-up</string>
+	<string name="feature_settings_mega_backup_category_auto">Automatische back-up</string>
+	<string name="feature_settings_mega_backup_category_manual">Back-upbestand</string>
+	<string name="feature_settings_mega_backup_error_no_profiles">Geen van de profielen in deze back-up bestaat op deze telefoon. Log eerst in en importeer daarna opnieuw.</string>
+	<string name="feature_settings_mega_backup_error_not_backup">Dit bestand is geen MEGA Untis-back-up.</string>
+	<string name="feature_settings_mega_backup_error_too_new">Deze back-up is gemaakt met een nieuwere app-versie. Werk MEGA Untis eerst bij.</string>
+	<string name="feature_settings_mega_backup_error_unreadable">Het bestand kon niet worden gelezen.</string>
+	<string name="feature_settings_mega_backup_export">Back-up exporteren</string>
+	<string name="feature_settings_mega_backup_export_desc">Slaat cijfers, je eigen toetsen, afgevinkt huiswerk, vakafbeeldingen en je instellingen op in een bestand. Wachtwoorden en toegangssleutels worden niet meegenomen.</string>
+	<string name="feature_settings_mega_backup_exported">Back-up opgeslagen (%1$d profielen)</string>
+	<string name="feature_settings_mega_backup_failed">Back-up mislukt</string>
+	<string name="feature_settings_mega_backup_file_name">MEGA-Untis-Backup-%1$s.zip</string>
+	<string name="feature_settings_mega_backup_folder">Back-upmap</string>
+	<string name="feature_settings_mega_backup_folder_none">Geen map gekozen</string>
+	<string name="feature_settings_mega_backup_import">Back-up importeren</string>
+	<string name="feature_settings_mega_backup_import_desc">Herstelt een back-upbestand, bijv. op een nieuwe telefoon. Log eerst in bij je profielen.</string>
+	<string name="feature_settings_mega_backup_imported">Back-up hersteld (%1$d profielen)</string>
+	<string name="feature_settings_mega_backup_last">Laatste automatische back-up: %1$s</string>
+	<string name="feature_settings_mega_backup_last_never">Nog geen automatische back-up</string>
+	<string name="feature_settings_mega_backup_merge">Samenvoegen</string>
+	<string name="feature_settings_mega_backup_now">Nu back-up naar map maken</string>
+	<string name="feature_settings_mega_backup_preview_contents">%1$d cijfers · %2$d eigen toetsen · %3$d afgevinkt huiswerk · %4$d vakafbeeldingen · %5$d vakkleuren</string>
+	<string name="feature_settings_mega_backup_preview_created">Gemaakt op %1$s met versie %2$s</string>
+	<string name="feature_settings_mega_backup_preview_hint">Samenvoegen: je huidige gegevens blijven, nieuwe gegevens uit de back-up worden toegevoegd.\nVervangen: de gegevens van deze profielen worden vervangen door de back-up.</string>
+	<string name="feature_settings_mega_backup_preview_no_target">Geen overeenkomend profiel op deze telefoon – wordt overgeslagen. Log eerst in bij deze school.</string>
+	<string name="feature_settings_mega_backup_preview_target">→ naar profiel „%1$s”</string>
+	<string name="feature_settings_mega_backup_preview_title">Back-up herstellen?</string>
+	<string name="feature_settings_mega_backup_replace">Vervangen</string>
+	<string name="feature_settings_mega_backup_summary">Exporteer en importeer je cijfers, vinkjes en instellingen</string>
+	<string name="feature_settings_mega_backup_working">Even geduld …</string>
+	<string name="feature_settings_mega_bar_labels">Labels in de balk</string>
+	<string name="feature_settings_mega_bar_labels_desc">Namen onder de pictogrammen tonen. Uit: alleen grotere pictogrammen</string>
+	<string name="feature_settings_mega_cancel">Annuleren</string>
+	<string name="feature_settings_mega_category_background">Achtergrond en tijdlijn</string>
+	<string name="feature_settings_mega_category_display">Weergave</string>
+	<string name="feature_settings_mega_category_glass">Glaseffect</string>
+	<string name="feature_settings_mega_category_highlight">Huidige les</string>
+	<string name="feature_settings_mega_category_holidays">Feestdagen en vakanties</string>
+	<string name="feature_settings_mega_category_messages">Berichten</string>
+	<string name="feature_settings_mega_category_more_design">Meer design</string>
+	<string name="feature_settings_mega_category_my_timetable">Mijn rooster</string>
+	<string name="feature_settings_mega_category_projected">Voorbeeldlessen (week nog niet gepubliceerd)</string>
+	<string name="feature_settings_mega_category_regular">Gewone lessen</string>
+	<string name="feature_settings_mega_category_size">Grootte</string>
+	<string name="feature_settings_mega_category_status">Kleuren voor wijzigingen</string>
+	<string name="feature_settings_mega_changes_autostart">Autostart toestaan (Xiaomi / HyperOS)</string>
+	<string name="feature_settings_mega_changes_autostart_desc">Nodig op Xiaomi-telefoons zodat de realtimemodus na een herstart blijft werken</string>
+	<string name="feature_settings_mega_changes_autostart_toast">Schakel \"MEGA Untis\" in de lijst in (als de lijst niet opent: App-info → Autostart)</string>
+	<string name="feature_settings_mega_changes_battery">Batterijoptimalisatie uitschakelen</string>
+	<string name="feature_settings_mega_changes_battery_desc">Belangrijk: anders kan het systeem de realtimemodus stoppen. Tik en kies \"Toestaan\" / \"Geen beperkingen\".</string>
+	<string name="feature_settings_mega_changes_battery_ok">Klaar – de app mag op de achtergrond draaien ✓</string>
+	<string name="feature_settings_mega_changes_category">Roosterwijzigingen</string>
+	<string name="feature_settings_mega_changes_check_now">Nu controleren</string>
+	<string name="feature_settings_mega_changes_check_now_desc">Rooster meteen laden en vergelijken</string>
+	<string name="feature_settings_mega_changes_checking">Controleren …</string>
+	<string name="feature_settings_mega_changes_enable">Realtimemodus</string>
+	<string name="feature_settings_mega_changes_enable_desc">Meldt uitval, vervanging, lokaalwijzigingen en toetsen (vandaag + 7 dagen). Controleert elke minuut van 6 tot 8 uur, elke 2 minuten van 8 tot 22 uur en elke 15 minuten \'s nachts.</string>
+	<string name="feature_settings_mega_changes_saver">Realtimemodus batterijbesparing</string>
+	<string name="feature_settings_mega_changes_saver_desc">Zoals de realtimemodus, maar minder vaak: elke minuut van 6 tot 8 uur, elke 15 minuten van 8 tot 22 uur en elk uur \'s nachts. Er kan maar één van de twee modi aan staan.</string>
+	<string name="feature_settings_mega_changes_status">Permanente melding tonen</string>
+	<string name="feature_settings_mega_changes_status_desc">Uit: de realtimemodus controleert stil op de achtergrond, zonder de melding \"realtimemodus actief\". Zet dit alleen aan als je telefoon de app anders afsluit en er geen wijzigingen meer binnenkomen.</string>
+	<string name="feature_settings_mega_changes_test">Testmelding sturen</string>
+	<string name="feature_settings_mega_changes_test_desc">Laat zien hoe een wijzigingsmelding eruitziet</string>
+	<string name="feature_settings_mega_changes_wifi_only">Alleen via wifi</string>
+	<string name="feature_settings_mega_changes_wifi_only_desc">Op mobiele data en in batterijbesparing wordt maar elke 30 minuten (\'s nachts elk uur) gecontroleerd in plaats van om de paar minuten</string>
+	<string name="feature_settings_mega_colors_reset_desc">Alle les- en vakkleuren terugzetten</string>
+	<string name="feature_settings_mega_colors_reset_dialog">Alle les- en vakkleuren worden teruggezet naar de standaard.</string>
+	<string name="feature_settings_mega_dialog_cancel">Annuleren</string>
+	<string name="feature_settings_mega_exam_add">Toetsherinnering toevoegen</string>
+	<string name="feature_settings_mega_exam_category">Toetsherinneringen</string>
+	<string name="feature_settings_mega_exam_enable">Herinner me aan toetsen</string>
+	<string name="feature_settings_mega_exam_enable_desc">Melding vóór proefwerken – ook voor toetsen die je zelf hebt toegevoegd. Los van huiswerkherinneringen.</string>
+	<string name="feature_settings_mega_exam_option_same_day">Op de toetsdag</string>
+	<string name="feature_settings_mega_exam_same_day">Op de toetsdag om %1$s</string>
+	<string name="feature_settings_mega_exam_test">Toets-testmelding sturen</string>
+	<string name="feature_settings_mega_exam_test_desc">Laat zien hoe een toetsherinnering eruitziet</string>
+	<string name="feature_settings_mega_fit_screen">Aanpassen aan scherm</string>
+	<string name="feature_settings_mega_fit_screen_desc">Het rooster vult op elke telefoon automatisch de hele hoogte. Zonder eigen bereik worden lege uren aan het begin en eind verborgen.</string>
+	<string name="feature_settings_mega_glass_blur">Glasvervaging</string>
+	<string name="feature_settings_mega_glass_blur_desc">De balk onderaan vervaagt de inhoud erachter. Zet uit als de app traag aanvoelt</string>
+	<string name="feature_settings_mega_glass_blur_radius">Vervagingssterkte</string>
+	<string name="feature_settings_mega_glass_blur_radius_desc">Hoe wazig de inhoud achter de zwevende balk is (in dp, 0 = scherp)</string>
+	<string name="feature_settings_mega_glass_color1">Eigen kleur 1</string>
+	<string name="feature_settings_mega_glass_color2">Eigen kleur 2</string>
+	<string name="feature_settings_mega_glass_color3">Eigen kleur 3</string>
+	<string name="feature_settings_mega_glass_color_strength">Kleursterkte</string>
+	<string name="feature_settings_mega_glass_color_strength_desc">Hoe sterk de kleuren achter het glas gloeien (in %)</string>
+	<string name="feature_settings_mega_glass_colors">Kleuren achter het glas</string>
+	<string-array name="feature_settings_mega_glass_colors_entries">
+		<item>Volgens app-thema</item>
+		<item>Volgens rooster</item>
+		<item>Kleurrijk</item>
+		<item>Eigen kleuren</item>
+		<item>Neutraal (geen kleuren)</item>
+	</string-array>
+	<string name="feature_settings_mega_glass_everywhere">Glaseffect overal (experimenteel)</string>
+	<string name="feature_settings_mega_glass_everywhere_desc">Glaseffect in de hele app: matglazen kaarten met een lichtrand op levendige kleurgloed in de tint van je thema</string>
+	<string name="feature_settings_mega_glass_group_colors">Kleuren achter het glas</string>
+	<string name="feature_settings_mega_glass_group_general">Algemeen</string>
+	<string name="feature_settings_mega_glass_group_glass">Glas &amp; licht</string>
+	<string name="feature_settings_mega_glass_opacity">Dekking</string>
+	<string name="feature_settings_mega_glass_opacity_desc">Hoeveel het glas bedekt wat erachter zit (0 = helder, 100 = ondoorzichtig)</string>
+	<string name="feature_settings_mega_glass_preview_text">Met jouw instellingen – live</string>
+	<string name="feature_settings_mega_glass_preview_title">Glasvoorbeeld</string>
+	<string name="feature_settings_mega_glass_reset">Glasinstellingen terugzetten</string>
+	<string name="feature_settings_mega_glass_reset_desc">Zet kleuren en schuifregelaars van het glaseffect terug naar standaard</string>
+	<string name="feature_settings_mega_glass_reset_done">Glasinstellingen teruggezet</string>
+	<string name="feature_settings_mega_glass_rim">Lichtrand</string>
+	<string name="feature_settings_mega_glass_rim_desc">Helderheid van de gloeiende rand van het glas (0 = geen rand)</string>
+	<string name="feature_settings_mega_glass_tint">Glas kleuren</string>
+	<string name="feature_settings_mega_glass_tint_desc">Kleurt het glas in je themakleur in plaats van wit of rookgrijs</string>
+	<string name="feature_settings_mega_hidden_subjects">Vakken verbergen</string>
+	<plurals name="feature_settings_mega_hidden_subjects_count">
+		<item quantity="one">%1$d verborgen: %2$s</item>
+		<item quantity="other">%1$d verborgen: %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_hidden_subjects_desc">Gekozen vakken (bijv. keuzevakken die je niet volgt) verschijnen niet in het rooster, de widget, Nu/Straks of op het horloge, en er zijn geen meldingen of automatisch dempen voor.</string>
+	<string name="feature_settings_mega_hidden_subjects_empty">Geen vakken gevonden in je rooster.</string>
+	<string name="feature_settings_mega_hidden_subjects_none">Alle vakken worden getoond</string>
+	<string name="feature_settings_mega_hide_cancelled_desc">Uitgevallen lessen helemaal niet tonen</string>
+	<string name="feature_settings_mega_highlight_current">Nu &amp; straks markeren</string>
+	<string name="feature_settings_mega_highlight_current_desc">Markeer de lopende en de volgende les</string>
+	<string name="feature_settings_mega_highlight_demo">Markering testen</string>
+	<string name="feature_settings_mega_highlight_demo_desc">Toont de markering 2 minuten alsof het 2e uur van vandaag bezig is (in het weekend: van de volgende schooldag)</string>
+	<string name="feature_settings_mega_highlight_demo_started">Testmodus loopt 2 minuten – open nu het rooster</string>
+	<string name="feature_settings_mega_highlight_style">Hoe tonen</string>
+	<string-array name="feature_settings_mega_highlight_style_entries">
+		<item>Vakjes bovenaan + kader in het rooster (nieuw ontwerp)</item>
+		<item>Alleen vakjes bovenaan (nieuw ontwerp)</item>
+		<item>In het rooster met een label „NU”</item>
+	</string-array>
+	<string name="feature_settings_mega_holiday_countdown">Aftellen tot de vakantie</string>
+	<string name="feature_settings_mega_holiday_countdown_desc">Toont naast de kalenderweek hoe lang het nog duurt tot de volgende vakantie</string>
+	<string name="feature_settings_mega_holiday_illustrations">Vakanties met afbeeldingen</string>
+	<string name="feature_settings_mega_holiday_illustrations_off">Alleen de naam van de vakantie wordt getoond</string>
+	<string name="feature_settings_mega_holiday_illustrations_on">Afbeeldingen die bij de vakantie passen: cadeaus en zuurstokken met Kerst, zon en ijs in de zomer, eieren met Pasen …</string>
+	<string name="feature_settings_mega_homework_add">Herinnering toevoegen</string>
+	<string name="feature_settings_mega_homework_add_confirm">Toevoegen</string>
+	<string name="feature_settings_mega_homework_cancel">Annuleren</string>
+	<string name="feature_settings_mega_homework_category">Huiswerkherinneringen</string>
+	<plurals name="feature_settings_mega_homework_days_before">
+		<item quantity="one">%1$d dag van tevoren om %2$s</item>
+		<item quantity="other">%1$d dagen van tevoren om %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_enable">Herinner me aan huiswerk</string>
+	<string name="feature_settings_mega_homework_enable_desc">Melding vóór de inleverdatum. Werkt ook als de app gesloten is.</string>
+	<string name="feature_settings_mega_homework_icon_color">Kleur van het huiswerkhuisje</string>
+	<string name="feature_settings_mega_homework_icon_color_desc">Huisje op lessen met huiswerk</string>
+	<string name="feature_settings_mega_homework_none">Geen herinneringstijd ingesteld</string>
+	<plurals name="feature_settings_mega_homework_option_days">
+		<item quantity="one">%1$d dag van tevoren</item>
+		<item quantity="other">%1$d dagen van tevoren</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_option_same_day">Op de inleverdag</string>
+	<string name="feature_settings_mega_homework_remove">Herinnering verwijderen</string>
+	<string name="feature_settings_mega_homework_same_day">Op de inleverdag om %1$s</string>
+	<string name="feature_settings_mega_homework_test">Testmelding sturen</string>
+	<string name="feature_settings_mega_homework_test_desc">Laat zien hoe een huiswerkherinnering eruitziet</string>
+	<string name="feature_settings_mega_homework_time">Tijd</string>
+	<string name="feature_settings_mega_homework_when">Wanneer?</string>
+	<string name="feature_settings_mega_lateness_ask_all">Bij elke les vragen</string>
+	<string name="feature_settings_mega_lateness_ask_all_desc">Aan het begin van elke les vraagt een stille melding „Is de docent er al?”. Eén tik op „Nu hier” slaat de minuten op.</string>
+	<string name="feature_settings_mega_lateness_category">Te laat komen van docent</string>
+	<string name="feature_settings_mega_lateness_how">Zo werkt het</string>
+	<string name="feature_settings_mega_lateness_how_desc">Uitgevallen lessen, verborgen vakken en de tweede helft van een blokuur worden overgeslagen. Met de MEGA Untis-horloge-app verschijnt de vraag ook op je horloge (korte trilling) – tik daar gewoon op „Nu hier”. Gemiddelden per docent: Meer → Te laat komen van docent. Alles blijft op je telefoon.</string>
+	<string name="feature_settings_mega_lateness_teacher_unknown">Docent staat niet in het huidige rooster</string>
+	<string name="feature_settings_mega_lateness_teachers">Docenten kiezen</string>
+	<string name="feature_settings_mega_lateness_teachers_all">Bij elke les wordt gevraagd (zie boven)</string>
+	<plurals name="feature_settings_mega_lateness_teachers_count">
+		<item quantity="one">%d docent gekozen</item>
+		<item quantity="other">%d docenten gekozen</item>
+	</plurals>
+	<string name="feature_settings_mega_lateness_teachers_desc">Er wordt alleen gevraagd aan het begin van lessen met deze docenten.</string>
+	<string name="feature_settings_mega_lateness_teachers_empty">Geen docenten gevonden in je rooster. Open je rooster één keer terwijl je online bent en probeer het opnieuw.</string>
+	<string name="feature_settings_mega_lateness_teachers_none">Geen docent gekozen – geen meldingen</string>
+	<string name="feature_settings_mega_long_subject_names">Volledige vaknamen</string>
+	<string name="feature_settings_mega_long_subject_names_desc">Toon „Wiskunde” in plaats van „W” in het rooster</string>
+	<string name="feature_settings_mega_marker">Lijn voor de huidige tijd</string>
+	<string name="feature_settings_mega_new_category">Nieuws van school</string>
+	<string name="feature_settings_mega_new_check">Nu controleren</string>
+	<string name="feature_settings_mega_new_check_desc">Meteen zoeken naar nieuwe berichten, huiswerk en toetsen</string>
+	<string name="feature_settings_mega_new_exams">Nieuwe toetsen</string>
+	<string name="feature_settings_mega_new_exams_desc">Melding zodra er een nieuwe toets wordt ingevoerd</string>
+	<string name="feature_settings_mega_new_homework">Nieuw huiswerk</string>
+	<string name="feature_settings_mega_new_homework_desc">Melding zodra een docent nieuw huiswerk invoert</string>
+	<string name="feature_settings_mega_new_interval">Hoe vaak controleren</string>
+	<string name="feature_settings_mega_new_interval_desc">alleen met internet, Android kan het iets uitstellen om batterij te sparen</string>
+	<string-array name="feature_settings_mega_new_interval_labels">
+		<item>Elke 30 minuten</item>
+		<item>Elk uur</item>
+		<item>Elke 2 uur</item>
+		<item>Elke 4 uur</item>
+	</string-array>
+	<string name="feature_settings_mega_new_messages">Nieuwe berichten</string>
+	<string name="feature_settings_mega_new_messages_desc">Melding als er een nieuw bericht of bericht van de dag binnenkomt</string>
+	<string name="feature_settings_mega_new_test">Testmelding sturen</string>
+	<string name="feature_settings_mega_new_test_desc">Laat zien hoe een melding eruitziet</string>
+	<string name="feature_settings_mega_notif_notes_category">Lesnotities</string>
+	<string name="feature_settings_mega_notif_notes_info">Herinneringen voor je notities</string>
+	<string name="feature_settings_mega_notif_notes_info_desc">Direct bij de notitie in te stellen: tik op een les → „Mijn notitie” → kies wanneer je herinnerd wilt worden</string>
+	<string name="feature_settings_mega_notif_other_category">Overig</string>
+	<string name="feature_settings_mega_notif_overview_active_title">Ingeschakeld</string>
+	<string name="feature_settings_mega_notif_overview_allowed">Toegestaan ✓ – hier kun je losse soorten dempen (bijv. alleen berichten)</string>
+	<string name="feature_settings_mega_notif_overview_category">Overzicht</string>
+	<string name="feature_settings_mega_notif_overview_denied">Niet toegestaan – tik om meldingen voor de app toe te staan</string>
+	<string name="feature_settings_mega_notif_overview_none">Nog niets – kies hieronder waarover je meldingen wilt krijgen</string>
+	<string name="feature_settings_mega_notif_overview_system">Meldingen in Android-instellingen</string>
+	<string name="feature_settings_mega_notif_short_breaks">Pauze-info</string>
+	<string name="feature_settings_mega_notif_short_changes">Roosterwijzigingen</string>
+	<string name="feature_settings_mega_notif_short_exams">Toetsherinneringen</string>
+	<string name="feature_settings_mega_notif_short_homework">Huiswerkherinneringen</string>
+	<string name="feature_settings_mega_notif_short_messages">Nieuwe berichten</string>
+	<string name="feature_settings_mega_notif_short_new_exams">Nieuwe toetsen</string>
+	<string name="feature_settings_mega_notif_short_new_homework">Nieuw huiswerk</string>
+	<string name="feature_settings_mega_notif_short_wake_up">Wekker</string>
+	<string name="feature_settings_mega_page_background">Achtergrond &amp; vakanties</string>
+	<string name="feature_settings_mega_page_background_desc">Achtergrondkleuren, tijdlijn en vakantieafbeeldingen</string>
+	<string name="feature_settings_mega_page_colors">Leskleuren</string>
+	<string name="feature_settings_mega_page_colors_desc">Normale lessen, voorbeeldlessen, wijzigingen, toetsen en uitval</string>
+	<string name="feature_settings_mega_page_glass_off">Glaseffect overal, kleuren, dekking en vervaging</string>
+	<string name="feature_settings_mega_page_glass_on">Aan – %1$s</string>
+	<string name="feature_settings_mega_page_layout">Grootte &amp; lettertype</string>
+	<string name="feature_settings_mega_page_layout_desc">Afstand, hoeken en tekst van de lessen</string>
+	<string name="feature_settings_mega_preset_autumn">Herfst</string>
+	<string name="feature_settings_mega_preset_berry">Bes</string>
+	<string name="feature_settings_mega_preset_berry_subjects">Bessenmix</string>
+	<string name="feature_settings_mega_preset_candy">Snoep</string>
+	<string name="feature_settings_mega_preset_cherry">Kers</string>
+	<string name="feature_settings_mega_preset_coffee">Koffie</string>
+	<string name="feature_settings_mega_preset_forest">Bos</string>
+	<string name="feature_settings_mega_preset_forest_subjects">Open plek</string>
+	<string name="feature_settings_mega_preset_glass_dark">Glas donker</string>
+	<string name="feature_settings_mega_preset_glass_light">Glas licht</string>
+	<string name="feature_settings_mega_preset_ice">IJs</string>
+	<string name="feature_settings_mega_preset_lagoon">Lagune</string>
+	<string name="feature_settings_mega_preset_lavender">Lavendel</string>
+	<string name="feature_settings_mega_preset_mega">MEGA standaard</string>
+	<string name="feature_settings_mega_preset_midnight">Middernacht</string>
+	<string name="feature_settings_mega_preset_mint">Mint</string>
+	<string name="feature_settings_mega_preset_mono">Eenvoudig</string>
+	<string name="feature_settings_mega_preset_neon">Neon</string>
+	<string name="feature_settings_mega_preset_neon_glass">Neon transparant</string>
+	<string name="feature_settings_mega_preset_night">Nacht</string>
+	<string name="feature_settings_mega_preset_night_subjects">Nachthemel</string>
+	<string name="feature_settings_mega_preset_ocean">Oceaan</string>
+	<string name="feature_settings_mega_preset_pastel">Pastel</string>
+	<string name="feature_settings_mega_preset_pastel_glass">Pastel transparant</string>
+	<string name="feature_settings_mega_preset_rainbow">Regenboog</string>
+	<string name="feature_settings_mega_preset_retro">Retro</string>
+	<string name="feature_settings_mega_preset_rose">Roos</string>
+	<string name="feature_settings_mega_preset_sea">Zee</string>
+	<string name="feature_settings_mega_preset_sky">Lucht</string>
+	<string name="feature_settings_mega_preset_sunset">Zonsondergang</string>
+	<string name="feature_settings_mega_preset_sunset_subjects">Avondgloed</string>
+	<string name="feature_settings_mega_preset_vibrant">Levendig</string>
+	<string name="feature_settings_mega_presets">Kleurpakketten</string>
+	<string name="feature_settings_mega_presets_desc_subject">Elk vak krijgt automatisch een eigen kleur (bijv. wiskunde blauw, Duits geel). Wijzigingen zoals uitval houden hun eigen kleuren. Het huiswerkhuisje krijgt een passende kleur.</string>
+	<string name="feature_settings_mega_presets_desc_transparent">Doorschijnende kleuren – de achtergrond, vakafbeeldingen en donkere/OLED-modus schijnen erdoorheen</string>
+	<string name="feature_settings_mega_presets_desc_uniform">Alle normale lessen hebben dezelfde kleur, zodat wijzigingen zoals uitval, vervanging of toetsen opvallen. Het huiswerkhuisje krijgt een passende kleur.</string>
+	<string name="feature_settings_mega_presets_tab_subject">Per vak</string>
+	<string name="feature_settings_mega_presets_tab_transparent">Transparant</string>
+	<string name="feature_settings_mega_presets_tab_uniform">Eén kleur</string>
+	<string name="feature_settings_mega_preview">Voorbeeld</string>
+	<string name="feature_settings_mega_regular_custom">Aangepaste kleur</string>
+	<string name="feature_settings_mega_regular_mode">Kleur van gewone lessen</string>
+	<string-array name="feature_settings_mega_regular_mode_entries">
+		<item>Automatisch per vak</item>
+		<item>Themakleur van de app (Material You)</item>
+		<item>Eén aangepaste kleur</item>
+	</string-array>
+	<string name="feature_settings_mega_report_now">Probleem melden</string>
+	<string name="feature_settings_mega_report_now_desc">Beschrijf kort wat er niet werkt en stuur het naar de ontwikkelaar</string>
+	<string name="feature_settings_mega_reports_enable_desc">Na een crash vraagt de app bij de volgende start of je een rapport wilt sturen</string>
+	<string name="feature_settings_mega_search">Instellingen zoeken</string>
+	<string name="feature_settings_mega_search_clear">Zoekopdracht wissen</string>
+	<string name="feature_settings_mega_search_empty">Geen instelling gevonden</string>
+	<string name="feature_settings_mega_select_all">Alles selecteren</string>
+	<string name="feature_settings_mega_select_none">Niets selecteren</string>
+	<string name="feature_settings_mega_standard">Standaard</string>
+	<string name="feature_settings_mega_status_cancelled">Vervalt</string>
+	<string name="feature_settings_mega_status_exam">Toets</string>
+	<string name="feature_settings_mega_status_irregular">Wijziging</string>
+	<string name="feature_settings_mega_status_projected">Voorbeeld</string>
+	<string name="feature_settings_mega_status_regular">Normaal</string>
+	<string name="feature_settings_mega_status_teacher_absent">Docent afwezig</string>
+	<string name="feature_settings_mega_strike_cancelled">Uitgevallen lessen doorstrepen</string>
+	<string name="feature_settings_mega_subject_apply">Toepassen</string>
+	<string name="feature_settings_mega_subject_auto">Automatisch</string>
+	<string name="feature_settings_mega_subject_color">Kleur</string>
+	<string name="feature_settings_mega_subject_colors">Vakkleuren &amp; -afbeeldingen</string>
+	<string name="feature_settings_mega_subject_colors_desc">Geef elk vak een eigen kleur of afbeelding</string>
+	<string name="feature_settings_mega_subject_colors_empty">Nog geen vakken geladen. Open eerst één keer het rooster.</string>
+	<string name="feature_settings_mega_subject_colors_hint">Tik op een vak om een kleur te kiezen. Vakkleuren worden gebruikt als \"Kleur van gewone lessen\" op \"Automatisch per vak\" staat.</string>
+	<string name="feature_settings_mega_subject_colors_title">Vakkleuren &amp; -afbeeldingen</string>
+	<string name="feature_settings_mega_subject_custom">Aangepaste kleur</string>
+	<string name="feature_settings_mega_subject_custom_color">Kies een willekeurige kleur…</string>
+	<string name="feature_settings_mega_subject_custom_color_title">Kies een kleur</string>
+	<string name="feature_settings_mega_subject_image">Eigen afbeelding</string>
+	<string name="feature_settings_mega_subject_image_change">Andere afbeelding</string>
+	<string name="feature_settings_mega_subject_image_desc">De afbeelding vervangt de kleur van gewone lessen. Uitval, vervanging, toetsen en afwezige docenten houden hun statuskleur.</string>
+	<string name="feature_settings_mega_subject_image_pick">Afbeelding kiezen</string>
+	<string name="feature_settings_mega_subject_image_remove">Verwijderen</string>
+	<string name="feature_settings_mega_subject_more_colors">Meer kleuren</string>
+	<string name="feature_settings_mega_subject_opacity">Dekking: %1$d %%</string>
+	<string name="feature_settings_mega_subject_palette">Kleurenpalet van de vakken</string>
+	<string-array name="feature_settings_mega_subject_palette_entries">
+		<item>Rustig (standaard)</item>
+		<item>Levendig</item>
+		<item>Pastel</item>
+		<item>Snoep</item>
+		<item>Herfst</item>
+		<item>Zee</item>
+		<item>Pastel transparant</item>
+		<item>Neon transparant</item>
+		<item>Bos</item>
+		<item>Zonsondergang</item>
+		<item>Bes</item>
+		<item>IJs</item>
+		<item>Regenboog</item>
+		<item>Nacht</item>
+		<item>Retro</item>
+	</string-array>
+	<string name="feature_settings_mega_subject_suggestions">Suggesties</string>
+	<string name="feature_settings_mega_subjects_all">Alle vakken van de school</string>
+	<string name="feature_settings_mega_subjects_mine">Mijn vakken</string>
+	<string name="feature_settings_mega_subjects_show_all">Alle vakken van de school tonen (%d)</string>
+	<string name="feature_settings_mega_subjects_show_mine">Alleen mijn vakken tonen</string>
+	<string name="feature_settings_mega_theme_color_desc">Kleur van knoppen en menu\'s</string>
+	<string name="feature_settings_mega_wake_up_category">Wekker</string>
+	<string name="feature_settings_mega_wake_up_enable">Wekker vóór de eerste les</string>
+	<string name="feature_settings_mega_wake_up_enable_desc">Gaat af vóór de eerste les die echt doorgaat. Uitval, vakanties en vrije dagen worden meegenomen.</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms">Exacte alarmen zijn niet toegestaan</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms_desc">Zonder deze toestemming kan de wekker een paar minuten te laat gaan. Tik om toe te staan.</string>
+	<string name="feature_settings_mega_wake_up_fullscreen">Tonen op het vergrendelscherm</string>
+	<string name="feature_settings_mega_wake_up_fullscreen_desc">Sta meldingen op volledig scherm toe zodat de wekker over het vergrendelscherm verschijnt</string>
+	<string name="feature_settings_mega_wake_up_minutes">Minuten vóór de eerste les</string>
+	<string name="feature_settings_mega_wake_up_next">Volgende wekker</string>
+	<string name="feature_settings_mega_wake_up_next_none">Geen lessen in de komende dagen</string>
+	<string name="feature_settings_mega_wake_up_next_off">Uitgeschakeld</string>
+	<string name="feature_settings_mega_wake_up_next_snoozed">%1$s (gesluimerd)</string>
+	<string name="feature_settings_mega_wake_up_next_value">%1$s (eerste les %2$s: %3$s)</string>
+	<string name="feature_settings_mega_wake_up_snooze">Sluimerduur</string>
+	<string name="feature_settings_mega_wake_up_sound">Geluid</string>
+	<string name="feature_settings_mega_wake_up_sound_desc">Speelt je wekkergeluid af op wekkervolume</string>
+	<string name="feature_settings_mega_wake_up_test">Wekker testen</string>
+	<string name="feature_settings_mega_wake_up_test_desc">Gaat nu meteen af</string>
+	<string name="feature_settings_mega_wake_up_vibrate">Trillen</string>
+	<string name="feature_settings_mega_zoom_default">100 % (standaard)</string>
+	<string name="feature_settings_mega_zoom_gesture">Knijpen om te zoomen</string>
+	<string name="feature_settings_mega_zoom_gesture_desc">Knijp met twee vingers in het rooster om het groter of kleiner te maken. De grootte wordt onthouden.</string>
+	<string name="feature_settings_mega_zoom_level">Roostergrootte</string>
+	<string name="feature_settings_preference_app_language">App-taal</string>
+	<string name="feature_settings_preference_automute_enable">Automatisch dempen inschakelen</string>
+	<string name="feature_settings_preference_automute_enable_summary">Zet tijdens lessen automatisch Niet storen aan</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable">Exact automatisch dempen is niet beschikbaar</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable_desc">Geef %1$s toestemming om exacte alarmen in te plannen, zodat automatisch dempen op het juiste moment schakelt.\nTik om naar de instellingen te gaan.</string>
+	<string name="feature_settings_preference_automute_preferences">Voorkeuren automatisch dempen</string>
+	<string name="feature_settings_preference_background_future">Achtergrond van toekomstige dagen</string>
+	<string name="feature_settings_preference_background_past">Achtergrond van afgelopen dagen</string>
+	<string name="feature_settings_preference_category_display_options">Weergaveopties</string>
+	<string name="feature_settings_preference_category_general_automute">Automatisch dempen</string>
+	<string name="feature_settings_preference_category_notifications_break">Pauzemeldingen</string>
+	<string name="feature_settings_preference_category_notifications_visible_fields">Zichtbare velden</string>
+	<string name="feature_settings_preference_category_reports">Foutrapportage</string>
+	<string name="feature_settings_preference_category_styling_themes">Thema</string>
+	<string name="feature_settings_preference_category_timetable_item_appearance">Uiterlijk van lessen</string>
+	<string name="feature_settings_preference_category_timetable_lesson_text">Lestekst</string>
+	<string name="feature_settings_preference_dark_theme">Donkere modus</string>
+	<string name="feature_settings_preference_dark_theme_oled">Volledig zwarte achtergrond gebruiken</string>
+	<string name="feature_settings_preference_dark_theme_oled_desc">Handig voor OLED-schermen</string>
+	<string name="feature_settings_preference_dialog_colors_reset_title">Kleuren terugzetten?</string>
+	<string name="feature_settings_preference_info_app_version">App-versie</string>
+	<string name="feature_settings_preference_info_based_on">Gebaseerd op BetterUntis</string>
+	<string name="feature_settings_preference_info_based_on_desc">Deze app is gebaseerd op BetterUntis van SapuSeven (GPL-3.0)</string>
+	<string name="feature_settings_preference_info_changelog">Wat is er nieuw? (versiegeschiedenis)</string>
+	<string name="feature_settings_preference_info_changelog_desc">Alle wijzigingen van elke MEGA Untis-versie</string>
+	<string name="feature_settings_preference_info_contributors">Bijdragers</string>
+	<string name="feature_settings_preference_info_contributors_desc">Een lijst van de bijdragers</string>
+	<string name="feature_settings_preference_info_debug_taps">Nog %d keer tikken om de API-diagnose te openen</string>
+	<string name="feature_settings_preference_info_export_logs">Logboeken exporteren</string>
+	<string name="feature_settings_preference_info_export_logs_desc">Sla het logboek van de app op als tekstbestand en deel het (wachtwoorden en tokens worden verwijderd)</string>
+	<string name="feature_settings_preference_info_export_logs_failed">Het logboek kon niet worden geëxporteerd</string>
+	<string name="feature_settings_preference_info_general">Algemeen</string>
+	<string name="feature_settings_preference_info_github">GitHub-repository</string>
+	<string name="feature_settings_preference_info_libraries">Bibliotheken</string>
+	<string name="feature_settings_preference_info_libraries_desc">Een lijst van alle gebruikte bibliotheken</string>
+	<string name="feature_settings_preference_info_license">Licentie</string>
+	<string name="feature_settings_preference_info_onboarding">Introductie</string>
+	<string name="feature_settings_preference_info_onboarding_desc">De korte rondleiding door de app opnieuw tonen</string>
+	<string name="feature_settings_preference_info_privacy">Externe inhoud</string>
+	<string name="feature_settings_preference_info_privacy_desc">Bijdragers worden geladen van GitHub. Lees hun privacybeleid voor meer informatie.</string>
+	<string name="feature_settings_preference_info_privacy_policy">Privacybeleid</string>
+	<string name="feature_settings_preference_info_update_auto">Automatisch op updates controleren</string>
+	<string name="feature_settings_preference_info_update_auto_desc">Hooguit één keer per dag bij het starten van de app</string>
+	<string name="feature_settings_preference_info_update_check">Op updates controleren</string>
+	<string name="feature_settings_preference_info_update_check_desc">Zoek een nieuwe versie op GitHub en installeer die direct</string>
+	<string name="feature_settings_preference_info_update_test">Testversies aanbieden</string>
+	<string name="feature_settings_preference_info_update_test_desc">Ook nieuwe versies aanbieden die nog getest worden (kunnen fouten bevatten). Uit: alleen stabiele versies</string>
+	<string name="feature_settings_preference_notifications_clear">Alle meldingen wissen</string>
+	<string name="feature_settings_preference_notifications_enable">Pauzemeldingen inschakelen</string>
+	<string name="feature_settings_preference_notifications_enable_desc">Toont tijdens pauzes een melding met informatie over de volgende les</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable">Exacte meldingen zijn niet beschikbaar</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable_desc">Geef %1$s toestemming om exacte alarmen in te plannen, zodat alle meldingen op het juiste moment aankomen.\nTik om naar de instellingen te gaan.</string>
+	<string name="feature_settings_preference_notifications_first_lesson">Melding vóór de eerste les</string>
+	<string name="feature_settings_preference_notifications_first_lesson_desc">Toon een melding vlak voordat school begint</string>
+	<string name="feature_settings_preference_notifications_first_lesson_time">Meldingstijd</string>
+	<string name="feature_settings_preference_notifications_first_lesson_time_unit">min vóór de eerste les</string>
+	<string name="feature_settings_preference_notifications_multiple">Inschakelen bij blokuren</string>
+	<string name="feature_settings_preference_notifications_multiple_desc">Meldingen worden getoond in pauzes binnen blokuren</string>
+	<string name="feature_settings_preference_reports_enable">Na een crash een rapport aanbieden</string>
+	<string name="feature_settings_preference_reports_info">Over foutrapportage</string>
+	<string name="feature_settings_preference_reports_info_desc">Als iets niet werkt of de app crasht, kun je hier een rapport sturen. Het wordt verstuurd via WhatsApp, e-mail of iets vergelijkbaars – je ziet vooraf precies wat erin staat. Wachtwoorden en inloggegevens worden automatisch verwijderd.</string>
+	<string name="feature_settings_preference_timetable_bold_lesson_name">Lesnaam vetgedrukt</string>
+	<string name="feature_settings_preference_timetable_centered_lesson_info">Lesinfo centreren</string>
+	<string name="feature_settings_preference_timetable_colors_reset">Leskleuren terugzetten</string>
+	<string name="feature_settings_preference_timetable_hide_cancelled">Uitgevallen lessen verbergen</string>
+	<string name="feature_settings_preference_timetable_item_corner_radius">Hoekradius van lessen</string>
+	<string name="feature_settings_preference_timetable_item_padding">Binnenmarge van lessen</string>
+	<string name="feature_settings_preference_timetable_lesson_info_font_size">Lettergrootte voor lesinfo</string>
+	<string name="feature_settings_preference_timetable_lesson_name_font_size">Lettergrootte voor lesnaam</string>
+	<string name="feature_settings_preference_timetable_personal_timetable">Eigen persoonlijk rooster</string>
+	<string name="feature_settings_preference_timetable_range">Weer te geven uren</string>
+	<string name="feature_settings_preference_timetable_range_index_reset">Lesnummering opnieuw beginnen</string>
+	<string name="feature_settings_preference_timetable_range_index_reset_desc">Uurnummers beginnen altijd bij 1</string>
+	<string name="feature_settings_preferences_default_color">Standaardkleur</string>
+	<string name="feature_settings_preferences_general">Algemeen</string>
+	<string name="feature_settings_preferences_general_summary">Taal, stil tijdens lessen, foutrapporten</string>
+	<string name="feature_settings_preferences_info">Over</string>
+	<string name="feature_settings_preferences_info_summary">Versie, licentie, bijdragers</string>
+	<string name="feature_settings_preferences_notifications">Meldingen</string>
+	<string name="feature_settings_preferences_notifications_summary">Realtimemodus, huiswerkherinneringen, pauze-info</string>
+	<string name="feature_settings_preferences_styling">Thema</string>
+	<string name="feature_settings_preferences_styling_summary">Kleurpakketten, kleuren, vakafbeeldingen, tekst &amp; grootte, donkere modus, app-pictogram</string>
+	<string name="feature_settings_preferences_theme_color">Themakleur</string>
+	<string name="feature_settings_preferences_theme_color_system">Themakleur van het systeem</string>
+	<string name="feature_settings_preferences_timetable">Rooster</string>
+	<string name="feature_settings_preferences_timetable_summary">Persoonlijk rooster, uitgevallen lessen, getoonde uren, nu &amp; straks</string>
+</resources>

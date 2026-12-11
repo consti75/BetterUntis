@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_automute_cancelled_lessons">Silenciar también en clases canceladas</string>
+	<string name="feature_automute_enable">Activar silencio automático</string>
+	<string name="feature_automute_mega_active">Activo</string>
+	<string name="feature_automute_mega_inactive">Inactivo</string>
+	<string name="feature_automute_minimum_break_length">Duración mínima del recreo</string>
+	<string name="feature_automute_minimum_break_length_summary">No reactivar el sonido en recreos más cortos que la duración indicada (en minutos)</string>
+	<string name="feature_automute_title">Silencio automático</string>
+	<string name="feature_automute_zen_rule_name">Clase - %1$s</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_login_mega_new_school_year">Une nouvelle année scolaire a commencé.</string>
+	<string name="feature_login_mega_new_school_year_loading">Patiente, MEGA Untis charge les données du nouvel emploi du temps.\nCela peut prendre un moment.</string>
+	<string name="feature_login_method_password">Identifiant et mot de passe</string>
+	<string name="feature_login_method_password_desc">Saisis tes identifiants WebUntis ci-dessous</string>
+	<string name="feature_login_method_qr_desc">Le plus rapide – rien à taper</string>
+	<string name="feature_login_method_qr_hint">Tu trouves le code QR dans WebUntis via ton navigateur : Profil → Partages (Freigaben) → Accès via Untis Mobile → Afficher.</string>
+	<string name="feature_login_method_title">Comment veux-tu te connecter ?</string>
+	<string name="feature_login_scan_code">Scanner le code QR</string>
+</resources>

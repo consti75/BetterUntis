@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_automute_cancelled_lessons">İptal edilen derslerde de sessize al</string>
+	<string name="feature_automute_enable">Otomatik sessizi etkinleştir</string>
+	<string name="feature_automute_mega_active">Etkin</string>
+	<string name="feature_automute_mega_inactive">Devre dışı</string>
+	<string name="feature_automute_minimum_break_length">En kısa teneffüs süresi</string>
+	<string name="feature_automute_minimum_break_length_summary">Belirtilen süreden (dakika) kısa teneffüslerde sesi tekrar açma</string>
+	<string name="feature_automute_title">Otomatik sessiz</string>
+	<string name="feature_automute_zen_rule_name">Okul - %1$s</string>
+</resources>

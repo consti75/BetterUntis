@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_glance_config_active">Mindig az aktív profil</string>
+	<string name="feature_glance_config_title">Melyik profilt mutassa a widget?</string>
+	<string name="feature_glance_free_day">Nincs óra</string>
+	<string name="feature_glance_homework">Esedékes házi feladat</string>
+	<string name="feature_glance_messages_widget_description">Az iskolád mai üzenetei</string>
+	<string name="feature_glance_messages_widget_name">A nap üzenetei</string>
+	<string name="feature_glance_no_lessons">Nincs több óra</string>
+	<string name="feature_glance_no_messages">Ma nincs üzenet</string>
+	<string name="feature_glance_now">MOST</string>
+	<string name="feature_glance_offline">Offline · állapot: %1$s</string>
+	<string name="feature_glance_refresh">Frissítés</string>
+	<string name="feature_glance_timetable_widget_description">A mai hátralévő órák és a következő tanítási nap, a saját színeiddel</string>
+	<string name="feature_glance_timetable_widget_name">Mai órarend</string>
+	<string name="feature_glance_today">Ma</string>
+	<string name="feature_glance_tomorrow">Holnap</string>
+	<string name="feature_glance_updated">Állapot: %1$s</string>
+	<string name="feature_glance_widget_loading">Betöltés …</string>
+	<string name="feature_glance_widget_no_profile">Előbb jelentkezz be a MEGA Untisba</string>
+</resources>

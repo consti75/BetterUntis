@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_automute_cancelled_lessons">Isilarazi baita bertan behera geratutako klaseetan</string>
+	<string name="feature_automute_enable">Gaitu isilarazte automatikoa</string>
+	<string name="feature_automute_mega_active">Aktibo</string>
+	<string name="feature_automute_mega_inactive">Inaktibo</string>
+	<string name="feature_automute_minimum_break_length">Atsedenaldiaren gutxieneko iraupena</string>
+	<string name="feature_automute_minimum_break_length_summary">Ez aktibatu soinua berriro adierazitako iraupena (minututan) baino laburragoak diren atsedenaldietan</string>
+	<string name="feature_automute_title">Isilarazte automatikoa</string>
+	<string name="feature_automute_zen_rule_name">Ikastetxea - %1$s</string>
+</resources>

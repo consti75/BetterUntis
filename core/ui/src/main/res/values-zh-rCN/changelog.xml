@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
+<resources>
+    <string-array name="core_ui_changelog_2_7_6">
+        <item>已修复：应用在 Android 6 上不再崩溃</item>
+        <item>通知（变更、提醒、起床闹钟）现在使用应用语言显示，而不再总是德语</item>
+        <item>手表应用：所有文字都已翻译，跟随手表的语言</item>
+        <item>应用的全部 13 种语言均已完整：现在每段文字都已翻译，包括这份版本历史</item>
+        <item>日期按所选语言的格式显示</item>
+        <item>现在/接下来卡片：换课时的过渡动画现在真正先显示旧课、再显示新课</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_5">
+        <item>再次点击底栏中的“更多”会回到“更多”主页（关闭统计、课程表选择等）</item>
+        <item>给老师发消息：新外观——圆角卡片、圆形勾选、圆角输入框；开启玻璃效果时显示在玻璃背景上</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_4">
+        <item>统计：“学年”和“半学年”现在真正统计所有周——之前误只统计了最近 5 周</item>
+        <item>统计：所有数字都以课时显示（45 分钟，连堂课 = 2）</item>
+        <item>课程表：跳转到一个月以后的日期时，现在会打开正确的那一周</item>
+        <item>选择课程表：在班级、老师和教室之间切换时过渡更顺滑</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_3">
+        <item>成绩：展开和收起科目时，列表不再跳动或出现空隙</item>
+        <item>成绩：主科/副科菜单重新设计——圆角，符合应用风格（开启玻璃效果时为玻璃面板）</item>
+        <item>缺勤和考试：页面打开时不再短暂显示未加载完的数字或条目</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_2">
+        <item>现在卡片：结束时间重新完整显示（“到 11:40”），剩余时间在右下角</item>
+        <item>假期倒计时：今天最后一节课结束后，今天就不再计入</item>
+        <item>成绩：主科/副科现在是一个不带勾选的小下拉菜单；“为……添加成绩”会打开一个没有科目列表的简短表单；“+”只提供还没有成绩的科目</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_1">
+        <item>新消息、作业和考试提醒（设置 → 通知 → 学校新闻）</item>
+        <item>通知页面更整洁：顶部是概览，分区清晰</item>
+        <item>为课程添加自己的笔记并设置提醒（前一天晚上、早上或课前不久）</item>
+        <item>“更多”中的统计：哪位老师缺席了多少次（月、半学年、学年）</item>
+        <item>成绩中的“我需要考多少？”成绩计算器</item>
+        <item>现在和接下来卡片中显示“还剩 12 分钟”/“5 分钟后”</item>
+        <item>首次启动时的简短介绍，随时可在 设置 → 信息 中再次查看</item>
+        <item>已修复：作业提醒和手表不再加载新作业的问题</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_0">
+        <item>“有什么新功能？”窗口：更新后，应用会一次性显示自你上个版本以来的所有变化</item>
+        <item>更新窗口会列出你跳过的所有版本的变化，而不只是最新版本</item>
+        <item>随时可在 设置 → 信息 中查看完整的版本历史</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_6_0">
+        <item>弹出窗口采用新的玻璃效果（配合实验性玻璃模式），按钮已翻译</item>
+        <item>新的课程表选择：搜索、磁贴、顶部类型选择，以及带锁图标的“无权访问”区域</item>
+        <item>设置更清晰：玻璃、颜色、背景和布局各有子页面，并分组为卡片</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_5_0">
+        <item>可调节的玻璃效果：玻璃后方的颜色、不透明度、模糊、亮边、着色和实时预览</item>
+        <item>20 个新的 MEGA 应用图标和新的图标选择器</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_4_0">
+        <item>在 Wear OS 手表上记录老师迟到：点“已到”即可保存迟到时间</item>
+        <item>重新设计的玻璃效果：鲜艳的颜色，带亮边的磨砂玻璃</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_3_0">
+        <item>老师迟到设置：每节课都询问，或只对选定的老师询问</item>
+        <item>实验性的“全局玻璃效果”</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_2_0">
+        <item>大号取色器和七个带配色包的新调色板</item>
+        <item>一键记录老师迟到，并显示每位老师的平均值</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_1">
+        <item>缺勤：按原因统计，显示完整名称而不是缩写</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_0">
+        <item>备份：导出、导入和自动备份</item>
+        <item>“今日课程表”和“今日消息”小组件</item>
+        <item>隐藏科目</item>
+        <item>在第一节真正上的课前响铃的起床闹钟</item>
+        <item>消息附件：查看、全屏和分享</item>
+        <item>实时模式“仅限 Wi-Fi”</item>
+        <item>通过二维码转移配置文件</item>
+        <item>缺勤统计以及假期和缺勤日的颜色</item>
+        <item>导出日志（会移除登录数据）</item>
+        <item>应用内更新以及对 Obtainium 的支持</item>
+        <item>透明配色包和不透明度滑块</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_5">
+        <item>带有内置练习服务器的演示模式</item>
+        <item>README 中加入截图和捐赠链接（Ko-fi），README 提供德语和英语版本</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_4">
+        <item>新的应用图标</item>
+        <item>“更多”标签页在深色模式下清晰可读</item>
+        <item>在 GitHub 上正式发布版本</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_3">
+        <item>新设计现已成为标准</item>
+        <item>修复了无标签的底栏</item>
+        <item>假期会显示在上学日上</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_2">
+        <item>考试和成绩、自己的考试以及考试提醒</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_1">
+        <item>设置中的搜索</item>
+        <item>配置文件显示为玻璃卡片</item>
+        <item>两种登录方式</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_0">
+        <item>新设计：紧凑的顶栏、新的课时列、底栏和“更多”页面</item>
+        <item>无标签底栏、顺滑的标签切换、配置文件菜单</item>
+        <item>“现在/接下来”卡片、假期倒计时和迟到分钟数</item>
+        <item>作业：小房子保持显示、自定义颜色、可勾选完成</item>
+        <item>更流畅的滑动，并提前加载各周</item>
+        <item>应用语言：自动或固定</item>
+        <item>课程表适配任何屏幕，大小可调</item>
+        <item>实时通知可以关闭</item>
+    </string-array>
+    <string-array name="core_ui_changelog_1_0_0">
+        <item>MEGA Untis 的第一个版本</item>
+    </string-array>
+</resources>

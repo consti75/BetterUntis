@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_glance_config_active">Her zaman etkin profil</string>
+	<string name="feature_glance_config_title">Widget hangi profili göstersin?</string>
+	<string name="feature_glance_free_day">Ders yok</string>
+	<string name="feature_glance_homework">Teslim edilecek ödevler</string>
+	<string name="feature_glance_messages_widget_description">Okulundan bugünkü mesajlar</string>
+	<string name="feature_glance_messages_widget_name">Günün mesajları</string>
+	<string name="feature_glance_no_lessons">Başka ders yok</string>
+	<string name="feature_glance_no_messages">Bugün mesaj yok</string>
+	<string name="feature_glance_now">ŞİMDİ</string>
+	<string name="feature_glance_offline">Çevrimdışı · %1$s itibarıyla</string>
+	<string name="feature_glance_refresh">Yenile</string>
+	<string name="feature_glance_timetable_widget_description">Bugünün kalan dersleri ve sonraki okul günü, kendi renklerinle</string>
+	<string name="feature_glance_timetable_widget_name">Bugünkü program</string>
+	<string name="feature_glance_today">Bugün</string>
+	<string name="feature_glance_tomorrow">Yarın</string>
+	<string name="feature_glance_updated">%1$s itibarıyla</string>
+	<string name="feature_glance_widget_loading">Yükleniyor …</string>
+	<string name="feature_glance_widget_no_profile">Lütfen önce MEGA Untis\'e giriş yap</string>
+</resources>

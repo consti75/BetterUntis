@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: Übersetzungen der neuen Texte -->
+<resources>
+	<string name="feature_settings_mega_app_language_system">Automatique (langue du téléphone)</string>
+	<string name="feature_settings_mega_attachments_autosave">Enregistrer les pièces jointes automatiquement</string>
+	<string name="feature_settings_mega_attachments_autosave_desc">Copie chaque pièce jointe ouverte dans Téléchargements/MEGA Untis</string>
+	<string name="feature_settings_mega_background_absence">Absences</string>
+	<string name="feature_settings_mega_background_absence_desc">Marque dans ton emploi du temps les moments où tu étais absent·e (p. ex. malade) (transparent = désactivé)</string>
+	<string name="feature_settings_mega_background_cancelled">Annulé</string>
+	<string name="feature_settings_mega_background_exam">Examen / contrôle</string>
+	<string name="feature_settings_mega_background_holiday">Vacances et jours fériés</string>
+	<string name="feature_settings_mega_background_holiday_desc">Fond des vacances dans l’emploi du temps (transparent = comme avant)</string>
+	<string name="feature_settings_mega_background_irregular">Remplacement / changement de salle</string>
+	<string name="feature_settings_mega_background_irregular_desc">Aussi les cours supplémentaires et autres changements</string>
+	<string name="feature_settings_mega_background_projected">Couleur des cours en aperçu</string>
+	<string name="feature_settings_mega_background_projected_custom">Couleur personnalisée</string>
+	<string name="feature_settings_mega_background_projected_default">Couleur du cours éclaircie</string>
+	<string name="feature_settings_mega_background_projected_desc">Par défaut : la couleur normale du cours, éclaircie</string>
+	<string name="feature_settings_mega_background_teacher_absent">Enseignant absent</string>
+	<string name="feature_settings_mega_background_teacher_absent_desc">Pas encore de remplaçant</string>
+	<string name="feature_settings_mega_backup">Sauvegarde</string>
+	<string name="feature_settings_mega_backup_android_info">Aussi dans la sauvegarde Google</string>
+	<string name="feature_settings_mega_backup_android_info_desc">Si la sauvegarde Android est activée, les notes, tes propres examens, les coches et les réglages sont aussi enregistrés dans ton compte Google. Les images de matières ne sont copiées que lors d’un transfert direct vers un nouveau téléphone.</string>
+	<string name="feature_settings_mega_backup_auto">Sauvegarder chaque semaine</string>
+	<string name="feature_settings_mega_backup_auto_desc">Crée une sauvegarde dans le dossier de ton choix une fois par semaine. Seules les 5 dernières sauvegardes automatiques sont conservées.</string>
+	<string name="feature_settings_mega_backup_category_android">Sauvegarde Android</string>
+	<string name="feature_settings_mega_backup_category_auto">Sauvegarde automatique</string>
+	<string name="feature_settings_mega_backup_category_manual">Fichier de sauvegarde</string>
+	<string name="feature_settings_mega_backup_error_no_profiles">Aucun des profils de cette sauvegarde n’existe sur ce téléphone. Connecte-toi d’abord, puis importe à nouveau.</string>
+	<string name="feature_settings_mega_backup_error_not_backup">Ce fichier n’est pas une sauvegarde MEGA Untis.</string>
+	<string name="feature_settings_mega_backup_error_too_new">Cette sauvegarde a été créée avec une version plus récente de l’app. Mets d’abord MEGA Untis à jour.</string>
+	<string name="feature_settings_mega_backup_error_unreadable">Le fichier n’a pas pu être lu.</string>
+	<string name="feature_settings_mega_backup_export">Exporter une sauvegarde</string>
+	<string name="feature_settings_mega_backup_export_desc">Enregistre les notes, tes propres examens, les devoirs cochés, les images de matières et tes réglages dans un fichier. Les mots de passe et clés d’accès ne sont pas inclus.</string>
+	<string name="feature_settings_mega_backup_exported">Sauvegarde enregistrée (%1$d profils)</string>
+	<string name="feature_settings_mega_backup_failed">Échec de la sauvegarde</string>
+	<string name="feature_settings_mega_backup_file_name">MEGA-Untis-Backup-%1$s.zip</string>
+	<string name="feature_settings_mega_backup_folder">Dossier de sauvegarde</string>
+	<string name="feature_settings_mega_backup_folder_none">Aucun dossier choisi</string>
+	<string name="feature_settings_mega_backup_import">Importer une sauvegarde</string>
+	<string name="feature_settings_mega_backup_import_desc">Restaure un fichier de sauvegarde, p. ex. sur un nouveau téléphone. Connecte-toi d’abord à tes profils.</string>
+	<string name="feature_settings_mega_backup_imported">Sauvegarde restaurée (%1$d profils)</string>
+	<string name="feature_settings_mega_backup_last">Dernière sauvegarde automatique : %1$s</string>
+	<string name="feature_settings_mega_backup_last_never">Pas encore de sauvegarde automatique</string>
+	<string name="feature_settings_mega_backup_merge">Fusionner</string>
+	<string name="feature_settings_mega_backup_now">Sauvegarder dans le dossier maintenant</string>
+	<string name="feature_settings_mega_backup_preview_contents">%1$d notes · %2$d examens perso · %3$d devoirs cochés · %4$d images de matières · %5$d couleurs de matières</string>
+	<string name="feature_settings_mega_backup_preview_created">Créée le %1$s avec la version %2$s</string>
+	<string name="feature_settings_mega_backup_preview_hint">Fusionner : tes données actuelles restent, les nouvelles données de la sauvegarde sont ajoutées.\nRemplacer : les données de ces profils sont remplacées par la sauvegarde.</string>
+	<string name="feature_settings_mega_backup_preview_no_target">Aucun profil correspondant sur ce téléphone – il sera ignoré. Connecte-toi d’abord à cet établissement.</string>
+	<string name="feature_settings_mega_backup_preview_target">→ dans le profil « %1$s »</string>
+	<string name="feature_settings_mega_backup_preview_title">Restaurer la sauvegarde ?</string>
+	<string name="feature_settings_mega_backup_replace">Remplacer</string>
+	<string name="feature_settings_mega_backup_summary">Exporte et importe tes notes, coches et réglages</string>
+	<string name="feature_settings_mega_backup_working">Patiente …</string>
+	<string name="feature_settings_mega_bar_labels">Libellés dans la barre</string>
+	<string name="feature_settings_mega_bar_labels_desc">Affiche les noms sous les icônes. Désactivé : seulement des icônes plus grandes</string>
+	<string name="feature_settings_mega_cancel">Annuler</string>
+	<string name="feature_settings_mega_category_background">Arrière-plan et ligne de l’heure</string>
+	<string name="feature_settings_mega_category_display">Affichage</string>
+	<string name="feature_settings_mega_category_glass">Effet verre</string>
+	<string name="feature_settings_mega_category_highlight">Cours actuel</string>
+	<string name="feature_settings_mega_category_holidays">Jours fériés et vacances</string>
+	<string name="feature_settings_mega_category_messages">Messages</string>
+	<string name="feature_settings_mega_category_more_design">Plus de design</string>
+	<string name="feature_settings_mega_category_my_timetable">Mon emploi du temps</string>
+	<string name="feature_settings_mega_category_projected">Cours en aperçu (semaine pas encore publiée)</string>
+	<string name="feature_settings_mega_category_regular">Cours normaux</string>
+	<string name="feature_settings_mega_category_size">Taille</string>
+	<string name="feature_settings_mega_category_status">Couleurs des changements</string>
+	<string name="feature_settings_mega_changes_autostart">Autoriser le démarrage auto (Xiaomi / HyperOS)</string>
+	<string name="feature_settings_mega_changes_autostart_desc">Nécessaire sur les téléphones Xiaomi pour que le mode temps réel continue après un redémarrage</string>
+	<string name="feature_settings_mega_changes_autostart_toast">Active « MEGA Untis » dans la liste (si la liste ne s’ouvre pas : Infos sur l’app → Démarrage auto)</string>
+	<string name="feature_settings_mega_changes_battery">Désactiver l’optimisation de batterie</string>
+	<string name="feature_settings_mega_changes_battery_desc">Important : sinon le système peut arrêter le mode temps réel. Touche et choisis « Autoriser » / « Aucune restriction ».</string>
+	<string name="feature_settings_mega_changes_battery_ok">C’est bon – l’app peut fonctionner en arrière-plan ✓</string>
+	<string name="feature_settings_mega_changes_category">Changements d’emploi du temps</string>
+	<string name="feature_settings_mega_changes_check_now">Vérifier maintenant</string>
+	<string name="feature_settings_mega_changes_check_now_desc">Charger l’emploi du temps tout de suite et comparer</string>
+	<string name="feature_settings_mega_changes_checking">Vérification …</string>
+	<string name="feature_settings_mega_changes_enable">Mode temps réel</string>
+	<string name="feature_settings_mega_changes_enable_desc">Te prévient des annulations, remplacements, changements de salle et examens (aujourd’hui + 7 jours). Vérifie chaque minute de 6 h à 8 h, toutes les 2 minutes de 8 h à 22 h et toutes les 15 minutes la nuit.</string>
+	<string name="feature_settings_mega_changes_saver">Mode temps réel économie de batterie</string>
+	<string name="feature_settings_mega_changes_saver_desc">Comme le mode temps réel, mais moins souvent : chaque minute de 6 h à 8 h, toutes les 15 minutes de 8 h à 22 h, toutes les heures la nuit. Un seul des deux modes peut être actif.</string>
+	<string name="feature_settings_mega_changes_status">Afficher la notification permanente</string>
+	<string name="feature_settings_mega_changes_status_desc">Désactivé : le mode temps réel vérifie en silence en arrière-plan, sans la notification « mode temps réel actif ». Active-la seulement si ton téléphone ferme l’app et que les changements n’arrivent plus.</string>
+	<string name="feature_settings_mega_changes_test">Envoyer une notification de test</string>
+	<string name="feature_settings_mega_changes_test_desc">Montre à quoi ressemble une notification de changement</string>
+	<string name="feature_settings_mega_changes_wifi_only">Wi-Fi uniquement</string>
+	<string name="feature_settings_mega_changes_wifi_only_desc">Avec les données mobiles et en économie de batterie, vérifie seulement toutes les 30 minutes (la nuit toutes les heures) au lieu de toutes les quelques minutes</string>
+	<string name="feature_settings_mega_colors_reset_desc">Réinitialiser toutes les couleurs de cours et de matières</string>
+	<string name="feature_settings_mega_colors_reset_dialog">Toutes les couleurs de cours et de matières seront réinitialisées par défaut.</string>
+	<string name="feature_settings_mega_dialog_cancel">Annuler</string>
+	<string name="feature_settings_mega_exam_add">Ajouter un rappel d’examen</string>
+	<string name="feature_settings_mega_exam_category">Rappels d’examens</string>
+	<string name="feature_settings_mega_exam_enable">Me rappeler les examens</string>
+	<string name="feature_settings_mega_exam_enable_desc">Notification avant les contrôles – aussi pour les examens que tu as ajoutés. Indépendant des rappels de devoirs.</string>
+	<string name="feature_settings_mega_exam_option_same_day">Le jour de l’examen</string>
+	<string name="feature_settings_mega_exam_same_day">Le jour de l’examen à %1$s</string>
+	<string name="feature_settings_mega_exam_test">Envoyer une notification de test d’examen</string>
+	<string name="feature_settings_mega_exam_test_desc">Montre à quoi ressemble un rappel d’examen</string>
+	<string name="feature_settings_mega_fit_screen">Adapter à l’écran</string>
+	<string name="feature_settings_mega_fit_screen_desc">L’emploi du temps remplit automatiquement toute la hauteur sur chaque téléphone. Sans plage personnalisée, les heures vides au début et à la fin sont masquées.</string>
+	<string name="feature_settings_mega_glass_blur">Flou de verre</string>
+	<string name="feature_settings_mega_glass_blur_desc">La barre du bas floute le contenu derrière elle. Désactive-le si l’app semble lente</string>
+	<string name="feature_settings_mega_glass_blur_radius">Intensité du flou</string>
+	<string name="feature_settings_mega_glass_blur_radius_desc">À quel point le contenu derrière la barre flottante est flou (en dp, 0 = net)</string>
+	<string name="feature_settings_mega_glass_color1">Couleur perso 1</string>
+	<string name="feature_settings_mega_glass_color2">Couleur perso 2</string>
+	<string name="feature_settings_mega_glass_color3">Couleur perso 3</string>
+	<string name="feature_settings_mega_glass_color_strength">Intensité des couleurs</string>
+	<string name="feature_settings_mega_glass_color_strength_desc">À quel point les couleurs derrière le verre brillent (en %)</string>
+	<string name="feature_settings_mega_glass_colors">Couleurs derrière le verre</string>
+	<string-array name="feature_settings_mega_glass_colors_entries">
+		<item>Selon le thème de l’app</item>
+		<item>Selon l’emploi du temps</item>
+		<item>Multicolore</item>
+		<item>Couleurs perso</item>
+		<item>Neutre (sans couleurs)</item>
+	</string-array>
+	<string name="feature_settings_mega_glass_everywhere">Effet verre partout (expérimental)</string>
+	<string name="feature_settings_mega_glass_everywhere_desc">Effet verre dans toute l’app : cartes en verre dépoli avec un bord lumineux sur des halos de couleurs vives dans le ton de ton thème</string>
+	<string name="feature_settings_mega_glass_group_colors">Couleurs derrière le verre</string>
+	<string name="feature_settings_mega_glass_group_general">Général</string>
+	<string name="feature_settings_mega_glass_group_glass">Verre et lumière</string>
+	<string name="feature_settings_mega_glass_opacity">Opacité</string>
+	<string name="feature_settings_mega_glass_opacity_desc">À quel point le verre couvre ce qui est derrière (0 = transparent, 100 = opaque)</string>
+	<string name="feature_settings_mega_glass_preview_text">Avec tes réglages – en direct</string>
+	<string name="feature_settings_mega_glass_preview_title">Aperçu du verre</string>
+	<string name="feature_settings_mega_glass_reset">Réinitialiser les réglages du verre</string>
+	<string name="feature_settings_mega_glass_reset_desc">Remet les couleurs et curseurs de l’effet verre par défaut</string>
+	<string name="feature_settings_mega_glass_reset_done">Réglages du verre réinitialisés</string>
+	<string name="feature_settings_mega_glass_rim">Bord lumineux</string>
+	<string name="feature_settings_mega_glass_rim_desc">Luminosité du bord brillant du verre (0 = pas de bord)</string>
+	<string name="feature_settings_mega_glass_tint">Teinter le verre</string>
+	<string name="feature_settings_mega_glass_tint_desc">Teinte le verre avec la couleur de ton thème au lieu de blanc ou gris fumé</string>
+	<string name="feature_settings_mega_hidden_subjects">Masquer des matières</string>
+	<plurals name="feature_settings_mega_hidden_subjects_count">
+		<item quantity="one">%1$d masquée : %2$s</item>
+		<item quantity="other">%1$d masquées : %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_hidden_subjects_desc">Les matières choisies (p. ex. des options que tu n’as pas prises) n’apparaissent ni dans l’emploi du temps, ni dans le widget, ni dans Maintenant/Ensuite, ni sur la montre, et elles n’ont ni notifications ni silencieux auto.</string>
+	<string name="feature_settings_mega_hidden_subjects_empty">Aucune matière trouvée dans ton emploi du temps.</string>
+	<string name="feature_settings_mega_hidden_subjects_none">Toutes les matières sont affichées</string>
+	<string name="feature_settings_mega_hide_cancelled_desc">Ne pas afficher du tout les cours annulés</string>
+	<string name="feature_settings_mega_highlight_current">Marquer maintenant et ensuite</string>
+	<string name="feature_settings_mega_highlight_current_desc">Met en évidence le cours en cours et le suivant</string>
+	<string name="feature_settings_mega_highlight_demo">Tester le marquage</string>
+	<string name="feature_settings_mega_highlight_demo_desc">Affiche le marquage pendant 2 minutes comme si la 2e heure d’aujourd’hui avait lieu (le week-end : du prochain jour d’école)</string>
+	<string name="feature_settings_mega_highlight_demo_started">Le mode test dure 2 minutes – ouvre l’emploi du temps maintenant</string>
+	<string name="feature_settings_mega_highlight_style">Comment l’afficher</string>
+	<string-array name="feature_settings_mega_highlight_style_entries">
+		<item>Cases en haut + cadre dans l’emploi du temps (nouveau design)</item>
+		<item>Seulement les cases en haut (nouveau design)</item>
+		<item>Dans l’emploi du temps avec l’étiquette « MAINTENANT »</item>
+	</string-array>
+	<string name="feature_settings_mega_holiday_countdown">Compte à rebours des vacances</string>
+	<string name="feature_settings_mega_holiday_countdown_desc">Affiche à côté de la semaine combien de temps il reste avant les prochaines vacances</string>
+	<string name="feature_settings_mega_holiday_illustrations">Vacances illustrées</string>
+	<string name="feature_settings_mega_holiday_illustrations_off">Seul le nom des vacances est affiché</string>
+	<string name="feature_settings_mega_holiday_illustrations_on">Images adaptées aux vacances : cadeaux et sucres d’orge à Noël, soleil et glace en été, œufs à Pâques …</string>
+	<string name="feature_settings_mega_homework_add">Ajouter un rappel</string>
+	<string name="feature_settings_mega_homework_add_confirm">Ajouter</string>
+	<string name="feature_settings_mega_homework_cancel">Annuler</string>
+	<string name="feature_settings_mega_homework_category">Rappels de devoirs</string>
+	<plurals name="feature_settings_mega_homework_days_before">
+		<item quantity="one">%1$d jour avant à %2$s</item>
+		<item quantity="other">%1$d jours avant à %2$s</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_enable">Me rappeler les devoirs</string>
+	<string name="feature_settings_mega_homework_enable_desc">Notification avant la date de rendu. Fonctionne même quand l’app est fermée.</string>
+	<string name="feature_settings_mega_homework_icon_color">Couleur de la maison des devoirs</string>
+	<string name="feature_settings_mega_homework_icon_color_desc">Petite maison sur les cours avec des devoirs à rendre</string>
+	<string name="feature_settings_mega_homework_none">Aucune heure de rappel définie</string>
+	<plurals name="feature_settings_mega_homework_option_days">
+		<item quantity="one">%1$d jour avant</item>
+		<item quantity="other">%1$d jours avant</item>
+	</plurals>
+	<string name="feature_settings_mega_homework_option_same_day">Le jour du rendu</string>
+	<string name="feature_settings_mega_homework_remove">Supprimer le rappel</string>
+	<string name="feature_settings_mega_homework_same_day">Le jour du rendu à %1$s</string>
+	<string name="feature_settings_mega_homework_test">Envoyer une notification de test</string>
+	<string name="feature_settings_mega_homework_test_desc">Montre à quoi ressemble un rappel de devoirs</string>
+	<string name="feature_settings_mega_homework_time">Heure</string>
+	<string name="feature_settings_mega_homework_when">Quand ?</string>
+	<string name="feature_settings_mega_lateness_ask_all">Demander à chaque cours</string>
+	<string name="feature_settings_mega_lateness_ask_all_desc">Au début de chaque cours, une notification silencieuse demande « L’enseignant est-il arrivé ? ». Un appui sur « Arrivé·e » enregistre les minutes.</string>
+	<string name="feature_settings_mega_lateness_category">Retard de l’enseignant</string>
+	<string name="feature_settings_mega_lateness_how">Comment ça marche</string>
+	<string name="feature_settings_mega_lateness_how_desc">Les cours annulés, les matières masquées et la deuxième moitié d’un cours double sont ignorés. Avec l’app montre MEGA Untis, la question apparaît aussi sur ta montre (courte vibration) – touche simplement « Arrivé·e ». Moyennes par enseignant : Plus → Retard de l’enseignant. Tout reste sur ton téléphone.</string>
+	<string name="feature_settings_mega_lateness_teacher_unknown">Enseignant absent de l’emploi du temps actuel</string>
+	<string name="feature_settings_mega_lateness_teachers">Choisir des enseignants</string>
+	<string name="feature_settings_mega_lateness_teachers_all">La question est posée à chaque cours (voir ci-dessus)</string>
+	<plurals name="feature_settings_mega_lateness_teachers_count">
+		<item quantity="one">%d enseignant choisi</item>
+		<item quantity="other">%d enseignants choisis</item>
+	</plurals>
+	<string name="feature_settings_mega_lateness_teachers_desc">La question ne sera posée qu’au début des cours avec ces enseignants.</string>
+	<string name="feature_settings_mega_lateness_teachers_empty">Aucun enseignant trouvé dans ton emploi du temps. Ouvre ton emploi du temps une fois en ligne et réessaie.</string>
+	<string name="feature_settings_mega_lateness_teachers_none">Aucun enseignant choisi – pas de notifications</string>
+	<string name="feature_settings_mega_long_subject_names">Noms complets des matières</string>
+	<string name="feature_settings_mega_long_subject_names_desc">Afficher « Mathématiques » au lieu de « M » dans l’emploi du temps</string>
+	<string name="feature_settings_mega_marker">Ligne de l’heure actuelle</string>
+	<string name="feature_settings_mega_new_category">Nouvelles de l’école</string>
+	<string name="feature_settings_mega_new_check">Vérifier maintenant</string>
+	<string name="feature_settings_mega_new_check_desc">Chercher tout de suite de nouveaux messages, devoirs et examens</string>
+	<string name="feature_settings_mega_new_exams">Nouveaux examens</string>
+	<string name="feature_settings_mega_new_exams_desc">Alerte dès qu’un nouvel examen est saisi</string>
+	<string name="feature_settings_mega_new_homework">Nouveaux devoirs</string>
+	<string name="feature_settings_mega_new_homework_desc">Alerte dès qu’un enseignant saisit de nouveaux devoirs</string>
+	<string name="feature_settings_mega_new_interval">Fréquence de vérification</string>
+	<string name="feature_settings_mega_new_interval_desc">seulement avec internet, Android peut un peu retarder pour économiser la batterie</string>
+	<string-array name="feature_settings_mega_new_interval_labels">
+		<item>Toutes les 30 minutes</item>
+		<item>Toutes les heures</item>
+		<item>Toutes les 2 heures</item>
+		<item>Toutes les 4 heures</item>
+	</string-array>
+	<string name="feature_settings_mega_new_messages">Nouveaux messages</string>
+	<string name="feature_settings_mega_new_messages_desc">Alerte à l’arrivée d’un nouveau message ou d’un message du jour</string>
+	<string name="feature_settings_mega_new_test">Envoyer une alerte de test</string>
+	<string name="feature_settings_mega_new_test_desc">Montre à quoi ressemble une alerte</string>
+	<string name="feature_settings_mega_notif_notes_category">Mémos de cours</string>
+	<string name="feature_settings_mega_notif_notes_info">Rappels pour tes mémos</string>
+	<string name="feature_settings_mega_notif_notes_info_desc">Se règle directement sur le mémo : touche un cours → « Mon mémo » → choisis quand tu veux un rappel</string>
+	<string name="feature_settings_mega_notif_other_category">Autres</string>
+	<string name="feature_settings_mega_notif_overview_active_title">Activé</string>
+	<string name="feature_settings_mega_notif_overview_allowed">Autorisé ✓ – ici tu peux couper certains types (p. ex. seulement les messages)</string>
+	<string name="feature_settings_mega_notif_overview_category">Vue d’ensemble</string>
+	<string name="feature_settings_mega_notif_overview_denied">Non autorisé – touche pour autoriser les notifications de l’app</string>
+	<string name="feature_settings_mega_notif_overview_none">Rien pour l’instant – choisis ci-dessous ce pour quoi tu veux être averti</string>
+	<string name="feature_settings_mega_notif_overview_system">Notifications dans les réglages Android</string>
+	<string name="feature_settings_mega_notif_short_breaks">Infos de pause</string>
+	<string name="feature_settings_mega_notif_short_changes">Changements d’emploi du temps</string>
+	<string name="feature_settings_mega_notif_short_exams">Rappels d’examens</string>
+	<string name="feature_settings_mega_notif_short_homework">Rappels de devoirs</string>
+	<string name="feature_settings_mega_notif_short_messages">Nouveaux messages</string>
+	<string name="feature_settings_mega_notif_short_new_exams">Nouveaux examens</string>
+	<string name="feature_settings_mega_notif_short_new_homework">Nouveaux devoirs</string>
+	<string name="feature_settings_mega_notif_short_wake_up">Réveil</string>
+	<string name="feature_settings_mega_page_background">Arrière-plan et vacances</string>
+	<string name="feature_settings_mega_page_background_desc">Couleurs d’arrière-plan, ligne de l’heure et images de vacances</string>
+	<string name="feature_settings_mega_page_colors">Couleurs des cours</string>
+	<string name="feature_settings_mega_page_colors_desc">Cours normaux, cours en aperçu, changements, examens et annulations</string>
+	<string name="feature_settings_mega_page_glass_off">Effet verre partout, couleurs, opacité et flou</string>
+	<string name="feature_settings_mega_page_glass_on">Activé – %1$s</string>
+	<string name="feature_settings_mega_page_layout">Taille et police</string>
+	<string name="feature_settings_mega_page_layout_desc">Espacement, coins et texte des cours</string>
+	<string name="feature_settings_mega_preset_autumn">Automne</string>
+	<string name="feature_settings_mega_preset_berry">Baies</string>
+	<string name="feature_settings_mega_preset_berry_subjects">Mélange de baies</string>
+	<string name="feature_settings_mega_preset_candy">Bonbon</string>
+	<string name="feature_settings_mega_preset_cherry">Cerise</string>
+	<string name="feature_settings_mega_preset_coffee">Café</string>
+	<string name="feature_settings_mega_preset_forest">Forêt</string>
+	<string name="feature_settings_mega_preset_forest_subjects">Clairière</string>
+	<string name="feature_settings_mega_preset_glass_dark">Verre sombre</string>
+	<string name="feature_settings_mega_preset_glass_light">Verre clair</string>
+	<string name="feature_settings_mega_preset_ice">Glace</string>
+	<string name="feature_settings_mega_preset_lagoon">Lagon</string>
+	<string name="feature_settings_mega_preset_lavender">Lavande</string>
+	<string name="feature_settings_mega_preset_mega">MEGA par défaut</string>
+	<string name="feature_settings_mega_preset_midnight">Minuit</string>
+	<string name="feature_settings_mega_preset_mint">Menthe</string>
+	<string name="feature_settings_mega_preset_mono">Sobre</string>
+	<string name="feature_settings_mega_preset_neon">Néon</string>
+	<string name="feature_settings_mega_preset_neon_glass">Néon transparent</string>
+	<string name="feature_settings_mega_preset_night">Nuit</string>
+	<string name="feature_settings_mega_preset_night_subjects">Ciel nocturne</string>
+	<string name="feature_settings_mega_preset_ocean">Océan</string>
+	<string name="feature_settings_mega_preset_pastel">Pastel</string>
+	<string name="feature_settings_mega_preset_pastel_glass">Pastel transparent</string>
+	<string name="feature_settings_mega_preset_rainbow">Arc-en-ciel</string>
+	<string name="feature_settings_mega_preset_retro">Rétro</string>
+	<string name="feature_settings_mega_preset_rose">Rose</string>
+	<string name="feature_settings_mega_preset_sea">Mer</string>
+	<string name="feature_settings_mega_preset_sky">Ciel</string>
+	<string name="feature_settings_mega_preset_sunset">Coucher de soleil</string>
+	<string name="feature_settings_mega_preset_sunset_subjects">Lueur du couchant</string>
+	<string name="feature_settings_mega_preset_vibrant">Éclatant</string>
+	<string name="feature_settings_mega_presets">Packs de couleurs</string>
+	<string name="feature_settings_mega_presets_desc_subject">Chaque matière reçoit automatiquement sa propre couleur (p. ex. maths en bleu, allemand en jaune). Les changements comme les annulations gardent leurs propres couleurs. La maison des devoirs reçoit une couleur assortie.</string>
+	<string name="feature_settings_mega_presets_desc_transparent">Couleurs transparentes – l’arrière-plan, les images de matières et le mode sombre/OLED transparaissent</string>
+	<string name="feature_settings_mega_presets_desc_uniform">Tous les cours normaux ont la même couleur, ainsi les changements comme les annulations, remplacements ou examens ressortent. La maison des devoirs reçoit une couleur assortie.</string>
+	<string name="feature_settings_mega_presets_tab_subject">Par matière</string>
+	<string name="feature_settings_mega_presets_tab_transparent">Transparent</string>
+	<string name="feature_settings_mega_presets_tab_uniform">Une couleur</string>
+	<string name="feature_settings_mega_preview">Aperçu</string>
+	<string name="feature_settings_mega_regular_custom">Couleur personnalisée</string>
+	<string name="feature_settings_mega_regular_mode">Couleur des cours normaux</string>
+	<string-array name="feature_settings_mega_regular_mode_entries">
+		<item>Automatique par matière</item>
+		<item>Couleur du thème de l’app (Material You)</item>
+		<item>Une couleur personnalisée</item>
+	</string-array>
+	<string name="feature_settings_mega_report_now">Signaler un problème</string>
+	<string name="feature_settings_mega_report_now_desc">Décris brièvement ce qui ne marche pas et envoie-le au développeur</string>
+	<string name="feature_settings_mega_reports_enable_desc">Après un plantage, l’app demande au prochain démarrage si tu veux envoyer un rapport</string>
+	<string name="feature_settings_mega_search">Rechercher dans les réglages</string>
+	<string name="feature_settings_mega_search_clear">Effacer la recherche</string>
+	<string name="feature_settings_mega_search_empty">Aucun réglage trouvé</string>
+	<string name="feature_settings_mega_select_all">Tout sélectionner</string>
+	<string name="feature_settings_mega_select_none">Ne rien sélectionner</string>
+	<string name="feature_settings_mega_standard">Par défaut</string>
+	<string name="feature_settings_mega_status_cancelled">Annulé</string>
+	<string name="feature_settings_mega_status_exam">Examen</string>
+	<string name="feature_settings_mega_status_irregular">Changement</string>
+	<string name="feature_settings_mega_status_projected">Aperçu</string>
+	<string name="feature_settings_mega_status_regular">Normal</string>
+	<string name="feature_settings_mega_status_teacher_absent">Enseignant absent</string>
+	<string name="feature_settings_mega_strike_cancelled">Barrer les cours annulés</string>
+	<string name="feature_settings_mega_subject_apply">Appliquer</string>
+	<string name="feature_settings_mega_subject_auto">Automatique</string>
+	<string name="feature_settings_mega_subject_color">Couleur</string>
+	<string name="feature_settings_mega_subject_colors">Couleurs et images des matières</string>
+	<string name="feature_settings_mega_subject_colors_desc">Donne à chaque matière sa propre couleur ou image</string>
+	<string name="feature_settings_mega_subject_colors_empty">Aucune matière chargée pour l’instant. Ouvre d’abord l’emploi du temps une fois.</string>
+	<string name="feature_settings_mega_subject_colors_hint">Touche une matière pour choisir une couleur. Les couleurs de matière sont utilisées quand « Couleur des cours normaux » est sur « Automatique par matière ».</string>
+	<string name="feature_settings_mega_subject_colors_title">Couleurs et images des matières</string>
+	<string name="feature_settings_mega_subject_custom">Couleur personnalisée</string>
+	<string name="feature_settings_mega_subject_custom_color">Choisir n’importe quelle couleur…</string>
+	<string name="feature_settings_mega_subject_custom_color_title">Choisir une couleur</string>
+	<string name="feature_settings_mega_subject_image">Image personnalisée</string>
+	<string name="feature_settings_mega_subject_image_change">Autre image</string>
+	<string name="feature_settings_mega_subject_image_desc">L’image remplace la couleur des cours normaux. Les cours annulés, remplacements, examens et absences d’enseignant gardent leur couleur d’état.</string>
+	<string name="feature_settings_mega_subject_image_pick">Choisir une image</string>
+	<string name="feature_settings_mega_subject_image_remove">Retirer</string>
+	<string name="feature_settings_mega_subject_more_colors">Plus de couleurs</string>
+	<string name="feature_settings_mega_subject_opacity">Opacité : %1$d %%</string>
+	<string name="feature_settings_mega_subject_palette">Palette de couleurs des matières</string>
+	<string-array name="feature_settings_mega_subject_palette_entries">
+		<item>Calme (standard)</item>
+		<item>Éclatant</item>
+		<item>Pastel</item>
+		<item>Bonbon</item>
+		<item>Automne</item>
+		<item>Mer</item>
+		<item>Pastel transparent</item>
+		<item>Néon transparent</item>
+		<item>Forêt</item>
+		<item>Coucher de soleil</item>
+		<item>Baies</item>
+		<item>Glace</item>
+		<item>Arc-en-ciel</item>
+		<item>Nuit</item>
+		<item>Rétro</item>
+	</string-array>
+	<string name="feature_settings_mega_subject_suggestions">Suggestions</string>
+	<string name="feature_settings_mega_subjects_all">Toutes les matières de l’école</string>
+	<string name="feature_settings_mega_subjects_mine">Mes matières</string>
+	<string name="feature_settings_mega_subjects_show_all">Afficher toutes les matières de l’école (%d)</string>
+	<string name="feature_settings_mega_subjects_show_mine">Afficher seulement mes matières</string>
+	<string name="feature_settings_mega_theme_color_desc">Couleur des boutons et menus</string>
+	<string name="feature_settings_mega_wake_up_category">Réveil</string>
+	<string name="feature_settings_mega_wake_up_enable">Réveil avant le premier cours</string>
+	<string name="feature_settings_mega_wake_up_enable_desc">Sonne avant le premier cours qui a vraiment lieu. Les cours annulés, les vacances et les jours libres sont pris en compte.</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms">Alarmes exactes non autorisées</string>
+	<string name="feature_settings_mega_wake_up_exact_alarms_desc">Sans cette autorisation, l’alarme peut sonner avec quelques minutes de retard. Touche pour l’autoriser.</string>
+	<string name="feature_settings_mega_wake_up_fullscreen">Afficher sur l’écran de verrouillage</string>
+	<string name="feature_settings_mega_wake_up_fullscreen_desc">Autoriser les notifications plein écran pour que l’alarme apparaisse sur l’écran de verrouillage</string>
+	<string name="feature_settings_mega_wake_up_minutes">Minutes avant le premier cours</string>
+	<string name="feature_settings_mega_wake_up_next">Prochaine alarme</string>
+	<string name="feature_settings_mega_wake_up_next_none">Aucun cours les prochains jours</string>
+	<string name="feature_settings_mega_wake_up_next_off">Désactivé</string>
+	<string name="feature_settings_mega_wake_up_next_snoozed">%1$s (répétée)</string>
+	<string name="feature_settings_mega_wake_up_next_value">%1$s (premier cours %2$s : %3$s)</string>
+	<string name="feature_settings_mega_wake_up_snooze">Durée de répétition</string>
+	<string name="feature_settings_mega_wake_up_sound">Son</string>
+	<string name="feature_settings_mega_wake_up_sound_desc">Joue ton son d’alarme au volume de l’alarme</string>
+	<string name="feature_settings_mega_wake_up_test">Tester l’alarme</string>
+	<string name="feature_settings_mega_wake_up_test_desc">Sonne tout de suite</string>
+	<string name="feature_settings_mega_wake_up_vibrate">Vibration</string>
+	<string name="feature_settings_mega_zoom_default">100 % (par défaut)</string>
+	<string name="feature_settings_mega_zoom_gesture">Pincer pour zoomer</string>
+	<string name="feature_settings_mega_zoom_gesture_desc">Pince avec deux doigts dans l’emploi du temps pour l’agrandir ou le réduire. La taille est mémorisée.</string>
+	<string name="feature_settings_mega_zoom_level">Taille de l’emploi du temps</string>
+	<string name="feature_settings_preference_app_language">Langue de l’app</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable">Silencieux auto précis indisponible</string>
+	<string name="feature_settings_preference_automute_exact_alarms_unavailable_desc">Pour que le silencieux auto s’active à la bonne heure, autorise %1$s à programmer des alarmes exactes.\nTouche pour ouvrir les réglages.</string>
+	<string name="feature_settings_preference_automute_preferences">Préférences du silencieux auto</string>
+	<string name="feature_settings_preference_category_notifications_break">Notifications de pause</string>
+	<string name="feature_settings_preference_category_reports">Signalement d’erreurs</string>
+	<string name="feature_settings_preference_info_based_on">Basé sur BetterUntis</string>
+	<string name="feature_settings_preference_info_based_on_desc">Cette app est basée sur BetterUntis de SapuSeven (GPL-3.0)</string>
+	<string name="feature_settings_preference_info_changelog">Quoi de neuf ? (historique des versions)</string>
+	<string name="feature_settings_preference_info_changelog_desc">Tous les changements de chaque version de MEGA Untis</string>
+	<string name="feature_settings_preference_info_debug_taps">Encore %d appuis pour ouvrir le diagnostic API</string>
+	<string name="feature_settings_preference_info_export_logs">Exporter les journaux</string>
+	<string name="feature_settings_preference_info_export_logs_desc">Enregistre le journal de l’app dans un fichier texte et partage-le (mots de passe et jetons retirés)</string>
+	<string name="feature_settings_preference_info_export_logs_failed">Le journal n’a pas pu être exporté</string>
+	<string name="feature_settings_preference_info_onboarding">Introduction</string>
+	<string name="feature_settings_preference_info_onboarding_desc">Revoir la courte visite de l’app</string>
+	<string name="feature_settings_preference_info_update_auto">Rechercher les mises à jour automatiquement</string>
+	<string name="feature_settings_preference_info_update_auto_desc">Au plus une fois par jour au démarrage de l’app</string>
+	<string name="feature_settings_preference_info_update_check">Rechercher des mises à jour</string>
+	<string name="feature_settings_preference_info_update_check_desc">Cherche une nouvelle version sur GitHub et l’installe directement</string>
+	<string name="feature_settings_preference_info_update_test">Proposer les versions de test</string>
+	<string name="feature_settings_preference_info_update_test_desc">Propose aussi les nouvelles versions encore en test (peuvent contenir des bugs). Désactivé : seulement les versions stables</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable">Notifications précises indisponibles</string>
+	<string name="feature_settings_preference_notifications_exact_alarms_unavailable_desc">Pour que toutes les notifications arrivent à la bonne heure, autorise %1$s à programmer des alarmes exactes.\nTouche pour ouvrir les réglages.</string>
+	<string name="feature_settings_preference_reports_enable">Proposer un rapport après un plantage</string>
+	<string name="feature_settings_preference_reports_info">À propos du signalement d’erreurs</string>
+	<string name="feature_settings_preference_timetable_range_index_reset_desc">Les numéros d’heure commencent toujours à 1</string>
+	<string name="feature_settings_preferences_general_summary">Langue, silencieux en cours, rapports d’erreur</string>
+	<string name="feature_settings_preferences_info_summary">Version, licence, contributeurs</string>
+	<string name="feature_settings_preferences_notifications_summary">Mode temps réel, rappels de devoirs, infos de pause</string>
+</resources>

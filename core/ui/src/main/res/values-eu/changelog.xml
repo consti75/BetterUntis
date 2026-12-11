@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
+<resources>
+    <string-array name="core_ui_changelog_2_7_6">
+        <item>Konponduta: aplikazioa ez da gehiago ixten Android 6-n</item>
+        <item>Jakinarazpenak (aldaketak, gogorarazleak, iratzargailua) aplikazioaren hizkuntzan agertzen dira orain, beti alemanez agertu beharrean</item>
+        <item>Erloju-aplikazioa: testu guztiak itzulita; erlojuaren hizkuntza erabiltzen du</item>
+        <item>Aplikazioaren 13 hizkuntzak osorik: testu guztiak itzulita daude orain, bertsioen historia hau barne</item>
+        <item>Datak aukeratutako hizkuntzaren formatuan erakusten dira</item>
+        <item>Orain/Hurrengoa laukiak: klase aldaketako trantsizioak benetan erakusten du lehenik klase zaharra eta gero berria</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_5">
+        <item>Barrako “Gehiago” berriro sakatuta “Gehiago” orri nagusira itzultzen zara (estatistikak, ordutegi-hautaketa eta abar ixten ditu)</item>
+        <item>Mezua irakasleari: itxura berria, txartel biribilduak, marka biribilak eta eremu biribilduak; beira itxurarekin beirazko atzeko planoan</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_4">
+        <item>Estatistikak: “Ikasturtea” eta “Seihilekoa” aukerek aste guztiak zenbatzen dituzte benetan orain; lehen, akatsez, azken 5 asteak bakarrik zenbatzen ziren</item>
+        <item>Estatistikak: zenbaki guztiak eskola-ordutan erakusten dira (45 min, klase bikoitza = 2)</item>
+        <item>Ordutegia: hilabete baino urrunago dagoen data batera jauzi egitean aste zuzena irekitzen da orain</item>
+        <item>Aukeratu ordutegia: trantsizio leuna klaseen, irakasleen eta gelen artean aldatzean</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_3">
+        <item>Notak: irakasgai bat ireki eta ixteak ez du gehiago zerrenda jauzarazten edo hutsunerik uzten</item>
+        <item>Notak: irakasgai nagusi/bigarren mailakoaren menua berriz diseinatua, biribildua eta aplikazioaren estiloan (beira itxurarekin beirazko panel gisa)</item>
+        <item>Hutsegiteak eta azterketak: orriak ez ditu gehiago une batez zenbaki edo sarrera osatugabeak erakusten irekitzean</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_2">
+        <item>Orain laukia: amaiera-ordua osorik ikusten da berriro (“11:40 arte”), eta gelditzen den denbora behean eskuinean dago</item>
+        <item>Oporretarako atzerako kontaketa: gaurko eguna ez da zenbatzen gaurko azken klasea amaitu bezain laster</item>
+        <item>Notak: irakasgai nagusia/bigarren mailakoa marka gabeko goitibeherako menu txiki bat da orain; “Gehitu nota: …” aukerak irakasgai-zerrendarik gabeko formulario labur bat irekitzen du; “+” aukerak oraindik notarik ez duten irakasgaiak bakarrik eskaintzen ditu</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_1">
+        <item>Mezu, etxeko lan eta azterketa berrien jakinarazpenak (Ezarpenak → Jakinarazpenak → Ikastetxeko berriak)</item>
+        <item>Jakinarazpenen orria txukundua: ikuspegi orokorra goian eta atal argiak</item>
+        <item>Klaseetarako ohar propioak gogorarazlearekin (aurreko arratsaldean, goizean edo apur bat lehenago)</item>
+        <item>Estatistikak “Gehiago” atalean: zein irakasle egon den kanpoan eta zenbatetan (hilabetea, seihilekoa, ikasturtea)</item>
+        <item>“Zer behar dut?” nota-kalkulagailua notetan</item>
+        <item>“12 min falta” / “5 min barru” Orain eta Hurrengoa laukietan</item>
+        <item>Sarrera laburra lehen abiaraztean; edonoiz berriro Ezarpenak → Informazioa atalean</item>
+        <item>Konponduta: etxeko lanen gogorarazleek eta erlojuak ez zituzten etxeko lan berriak kargatzen</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_7_0">
+        <item>“Zer dago berri?” leihoa: eguneratu ondoren, aplikazioak behin erakusten ditu zure azken bertsiotik hona izandako aldaketa guztiak</item>
+        <item>Eguneratze-leihoak saltatu dituzun bertsio guztien aldaketak erakusten ditu, ez berriena bakarrik</item>
+        <item>Bertsioen historia osoa edonoiz Ezarpenak → Informazioa atalean</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_6_0">
+        <item>Leiho gainerakorrak beira itxura berriarekin (beira modu esperimentalarekin), botoiak itzulita</item>
+        <item>Ordutegi-hautaketa berria: bilaketa, lauzak, mota-hautaketa goian eta “Sarbiderik gabe” atala giltzarrapoarekin</item>
+        <item>Ezarpen argiagoak: azpiorriak beira, kolore, atzeko plano eta diseinurako, txarteletan taldekatuta</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_5_0">
+        <item>Beira itxura doigarria: beiraren atzeko koloreak, opakutasuna, lausotzea, argi-ertza, tindua eta zuzeneko aurrebista</item>
+        <item>MEGA aplikazioaren 20 ikono berri ikono-hautatzaile berriarekin</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_4_0">
+        <item>Irakaslearen berandutzea Wear OS erlojuan: “Iritsi da” sakatuta berandutzea gordetzen da</item>
+        <item>Beira itxura berritua: kolore biziak, beira lausoa argi-ertzarekin</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_3_0">
+        <item>Irakaslearen berandutzearen ezarpenak: klase bakoitzean galdetu edo aukeratutako irakasleekin bakarrik</item>
+        <item>“Beira itxura nonahi” esperimentala</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_2_0">
+        <item>Kolore-hautatzaile handia eta zazpi paleta berri kolore-paketeekin</item>
+        <item>Erregistratu irakaslearen berandutzea sakatze batekin, irakasle bakoitzeko batez bestekoarekin</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_1">
+        <item>Hutsegiteak: guztirakoak arrazoiaren arabera, izen osoarekin laburduraren ordez</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_0">
+        <item>Babeskopia: esportatu, inportatu eta babeskopia automatikoak</item>
+        <item>“Gaurko ordutegia” eta “Eguneko mezuak” widgetak</item>
+        <item>Ezkutatu irakasgaiak</item>
+        <item>Iratzargailua benetako lehen klasearen aurretik</item>
+        <item>Mezuen eranskinak: ikusi, pantaila osoa eta partekatu</item>
+        <item>Denbora errealeko modua “Wi-Fi-arekin bakarrik”</item>
+        <item>Transferitu profilak QR kode bidez</item>
+        <item>Hutsegiteen guztirakoak eta koloreak opor- eta hutsegite-egunetarako</item>
+        <item>Esportatu erregistroak (saio-datuak kentzen dira)</item>
+        <item>Eguneraketak aplikazioaren barruan eta Obtainium-erako euskarria</item>
+        <item>Kolore-pakete gardenak eta opakutasun-graduatzailea</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_5">
+        <item>Demo modua proba-zerbitzari integratu batekin</item>
+        <item>Pantaila-argazkiak eta dohaintza-esteka (Ko-fi) README-n, README alemanez eta ingelesez</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_4">
+        <item>Aplikazioaren logotipo berria</item>
+        <item>“Gehiago” fitxa irakurgarria modu ilunean</item>
+        <item>Argitalpen egokiak GitHub-en</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_3">
+        <item>Diseinu berria da orain estandarra</item>
+        <item>Etiketarik gabeko beheko barra konponduta</item>
+        <item>Oporrak eskola-egunetan erakusten dira</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_2">
+        <item>Azterketak eta notak, azterketa propioak eta azterketen gogorarazleak</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_1">
+        <item>Bilaketa ezarpenetan</item>
+        <item>Profilak beirazko txartel gisa</item>
+        <item>Saioa hasteko bi modu</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_0">
+        <item>Diseinu berria: goiburu trinkoa, ordu-zutabe berria, beheko barra eta “Gehiago” orria</item>
+        <item>Etiketarik gabeko barra, fitxa-aldaketa leuna, profil-menua</item>
+        <item>“Orain/Hurrengoa” laukiak, oporretarako atzerako kontaketa eta berandutze-minutuak</item>
+        <item>Etxeko lanak: etxetxoa ikusgai geratzen da, kolore propioa, markatu eginda gisa</item>
+        <item>Korritze leunagoa eta asteak aldez aurretik kargatuta</item>
+        <item>Aplikazioaren hizkuntza: automatikoa edo finkoa</item>
+        <item>Ordutegia edozein pantailara egokitzen da, tamaina doigarria</item>
+        <item>Denbora errealeko jakinarazpena desaktiba daiteke</item>
+    </string-array>
+    <string-array name="core_ui_changelog_1_0_0">
+        <item>MEGA Untis-en lehen bertsioa</item>
+    </string-array>
+</resources>

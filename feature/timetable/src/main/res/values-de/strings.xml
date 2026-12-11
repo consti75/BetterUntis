@@ -524,4 +524,45 @@
     <string name="feature_timetable_mega_lateness_ask_all_on">Für jede Stunde eingeschaltet (Einstellungen → Benachrichtigungen)</string>
     <string name="feature_timetable_mega_glance_left">noch %1$d Min</string>
     <string name="feature_timetable_mega_glance_in">in %1$d Min</string>
+    <string name="feature_timetable_mega_stats_title">Statistik</string>
+    <string name="feature_timetable_mega_stats_tile">Statistik</string>
+    <string name="feature_timetable_mega_stats_back">Zurück</string>
+    <string name="feature_timetable_mega_stats_range_month">Letzter Monat</string>
+    <string name="feature_timetable_mega_stats_range_half">Halbjahr</string>
+    <string name="feature_timetable_mega_stats_range_year">Schuljahr</string>
+    <string name="feature_timetable_mega_stats_loading">Lade Woche %1$d von %2$d …</string>
+    <string name="feature_timetable_mega_stats_loading_start">Lade Stundenplan …</string>
+    <string name="feature_timetable_mega_stats_no_timetable">Für die Statistik brauchst du deinen eigenen Stundenplan. Melde dich mit einem persönlichen Konto an.</string>
+    <string name="feature_timetable_mega_stats_empty">In diesem Zeitraum gab es noch keine Stunden.</string>
+    <string name="feature_timetable_mega_stats_period">%1$s – %2$s</string>
+    <string name="feature_timetable_mega_stats_regular">der Stunden wie geplant</string>
+    <string name="feature_timetable_mega_stats_lessons">Stunden</string>
+    <string name="feature_timetable_mega_stats_cancelled">Ausfall</string>
+    <string name="feature_timetable_mega_stats_substituted">Vertreten</string>
+    <string name="feature_timetable_mega_stats_absent">Lk. fehlt</string>
+    <string name="feature_timetable_mega_stats_teachers">Wer war am meisten nicht da?</string>
+    <string name="feature_timetable_mega_stats_teacher_missed">%1$d von %2$d Stunden nicht da</string>
+    <string name="feature_timetable_mega_stats_part_cancelled">%1$d ausgefallen</string>
+    <string name="feature_timetable_mega_stats_part_substituted">%1$d vertreten</string>
+    <string name="feature_timetable_mega_stats_part_absent">%1$d ohne Vertretung</string>
+    <string name="feature_timetable_mega_stats_covered_title">Wer hat am meisten vertreten?</string>
+    <string name="feature_timetable_mega_stats_subjects">Ausfälle pro Fach</string>
+    <string name="feature_timetable_mega_stats_subject_line">%1$d von %2$d</string>
+    <string name="feature_timetable_mega_stats_hint">Gezählt wird dein eigener Stundenplan, Doppelstunden zählen doppelt. Warum eine Stunde nicht stattfand (Krankheit, Ausflug, Fortbildung), verrät Untis nicht – „nicht da“ heißt also nur: Die Stunde wurde nicht wie geplant gehalten. Alles wird auf dem Handy berechnet.</string>
+    <plurals name="feature_timetable_mega_stats_room_changes">
+        <item quantity="one">%1$d Stunde in einem anderen Raum</item>
+        <item quantity="other">%1$d Stunden in einem anderen Raum</item>
+    </plurals>
+    <plurals name="feature_timetable_mega_stats_missing">
+        <item quantity="one">%1$d Woche konnte nicht geladen werden (kein Internet?) und fehlt.</item>
+        <item quantity="other">%1$d Wochen konnten nicht geladen werden (kein Internet?) und fehlen.</item>
+    </plurals>
+    <plurals name="feature_timetable_mega_stats_teacher_always">
+        <item quantity="one">Alle %1$d Stunde gehalten</item>
+        <item quantity="other">Alle %1$d Stunden gehalten</item>
+    </plurals>
+    <plurals name="feature_timetable_mega_stats_covered">
+        <item quantity="one">%1$d×</item>
+        <item quantity="other">%1$d×</item>
+    </plurals>
 </resources>

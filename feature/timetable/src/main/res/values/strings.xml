@@ -545,4 +545,45 @@
     <string name="feature_timetable_mega_lateness_ask_all_on">On for every lesson (Settings → Notifications)</string>
     <string name="feature_timetable_mega_glance_left">%1$d min left</string>
     <string name="feature_timetable_mega_glance_in">in %1$d min</string>
+    <string name="feature_timetable_mega_stats_title">Statistics</string>
+    <string name="feature_timetable_mega_stats_tile">Statistics</string>
+    <string name="feature_timetable_mega_stats_back">Back</string>
+    <string name="feature_timetable_mega_stats_range_month">Last month</string>
+    <string name="feature_timetable_mega_stats_range_half">Half-year</string>
+    <string name="feature_timetable_mega_stats_range_year">School year</string>
+    <string name="feature_timetable_mega_stats_loading">Loading week %1$d of %2$d …</string>
+    <string name="feature_timetable_mega_stats_loading_start">Loading timetable …</string>
+    <string name="feature_timetable_mega_stats_no_timetable">Statistics need your own timetable. Log in with a personal account.</string>
+    <string name="feature_timetable_mega_stats_empty">No lessons in this period yet.</string>
+    <string name="feature_timetable_mega_stats_period">%1$s – %2$s</string>
+    <string name="feature_timetable_mega_stats_regular">of lessons as planned</string>
+    <string name="feature_timetable_mega_stats_lessons">Lessons</string>
+    <string name="feature_timetable_mega_stats_cancelled">Cancelled</string>
+    <string name="feature_timetable_mega_stats_substituted">Substituted</string>
+    <string name="feature_timetable_mega_stats_absent">Teacher away</string>
+    <string name="feature_timetable_mega_stats_teachers">Who was away the most?</string>
+    <string name="feature_timetable_mega_stats_teacher_missed">Away for %1$d of %2$d lessons</string>
+    <string name="feature_timetable_mega_stats_part_cancelled">%1$d cancelled</string>
+    <string name="feature_timetable_mega_stats_part_substituted">%1$d substituted</string>
+    <string name="feature_timetable_mega_stats_part_absent">%1$d without substitute</string>
+    <string name="feature_timetable_mega_stats_covered_title">Who covered the most?</string>
+    <string name="feature_timetable_mega_stats_subjects">Cancellations per subject</string>
+    <string name="feature_timetable_mega_stats_subject_line">%1$d of %2$d</string>
+    <string name="feature_timetable_mega_stats_hint">Counted from your own timetable, double lessons count twice. Untis does not say why a lesson didn\'t happen (illness, school trip, training) – so “away” only means the lesson wasn\'t held as planned. Everything is calculated on your phone.</string>
+    <plurals name="feature_timetable_mega_stats_room_changes">
+        <item quantity="one">%1$d lesson in a different room</item>
+        <item quantity="other">%1$d lessons in a different room</item>
+    </plurals>
+    <plurals name="feature_timetable_mega_stats_missing">
+        <item quantity="one">%1$d week could not be loaded (no internet?) and is missing.</item>
+        <item quantity="other">%1$d weeks could not be loaded (no internet?) and are missing.</item>
+    </plurals>
+    <plurals name="feature_timetable_mega_stats_teacher_always">
+        <item quantity="one">Held all %1$d lesson</item>
+        <item quantity="other">Held all %1$d lessons</item>
+    </plurals>
+    <plurals name="feature_timetable_mega_stats_covered">
+        <item quantity="one">%1$d×</item>
+        <item quantity="other">%1$d×</item>
+    </plurals>
 </resources>

@@ -86,6 +86,7 @@ internal fun MoreScreen(
 	var elementPicker by remember { mutableStateOf<ElementType?>(null) }
 	var bookmarkPicker by remember { mutableStateOf(false) }
 	var latenessOverview by remember { mutableStateOf(false) }
+	var statistics by remember { mutableStateOf(false) }
 
 	val schoolRoutes = routes.filter { it.group == FeatureRouteGroup.SCHOOL }
 	val otherRoutes = routes.filter { it.group != FeatureRouteGroup.SCHOOL }
@@ -168,6 +169,8 @@ internal fun MoreScreen(
 				}
 				// MEGA Untis: Wie spät kommen die Lehrkräfte im Schnitt?
 				add(Tile(painterResource(R.drawable.feature_timetable_mega_lateness), stringResource(R.string.feature_timetable_mega_lateness_tile)) { latenessOverview = true })
+				// MEGA Untis: Statistik – wer war wie oft nicht da?
+				add(Tile(painterResource(R.drawable.feature_timetable_mega_statistics), stringResource(R.string.feature_timetable_mega_stats_tile)) { statistics = true })
 			}
 			tiles.chunked(2).forEach { row ->
 				Row(
@@ -204,6 +207,14 @@ internal fun MoreScreen(
 
 	if (latenessOverview) {
 		com.sapuseven.untis.feature.timetable.lateness.TeacherLatenessOverviewDialog(onDismiss = { latenessOverview = false })
+	}
+
+	AnimatedVisibility(
+		visible = statistics,
+		enter = fullscreenDialogAnimationEnter(),
+		exit = fullscreenDialogAnimationExit()
+	) {
+		com.sapuseven.untis.feature.timetable.statistics.StatisticsScreen(onDismiss = { statistics = false })
 	}
 
 	AnimatedVisibility(

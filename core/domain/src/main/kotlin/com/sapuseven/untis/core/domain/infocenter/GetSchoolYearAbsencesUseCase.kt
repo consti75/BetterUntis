@@ -67,9 +67,14 @@ class GetSchoolYearAbsencesUseCase @Inject constructor(
 			.getAbsences(user, InfoCenterRepository.AbsencesParams(start, end, includeExcused = true, includeUnExcused = true))
 			.collect { list ->
 				val sorted = list.sortedByDescending { it.startDateTime }
-				// Erst sofort anzeigen, dann mit Stundenplan genauer machen
-				emit(Result.success(sorted.map { AbsenceEntry(it) }))
-				emit(Result.success(withLessons(user, sorted)))
+				// Abgleich mit dem Stundenplan (meist aus dem Speicher, also schnell). Nur wenn das länger
+				// dauert, vorher die Rohdaten zeigen – sonst springt die Seite kurz von „roh“ auf „genau“.
+				coroutineScope {
+					val precise = async { withLessons(user, sorted) }
+					val quick = withTimeoutOrNull(QUICK_MS) { precise.await() }
+					if (quick == null) emit(Result.success(sorted.map { AbsenceEntry(it) }))
+					emit(Result.success(quick ?: precise.await()))
+				}
 			}
 	}.catch { emit(Result.failure(it)) }
 
@@ -107,6 +112,9 @@ class GetSchoolYearAbsencesUseCase @Inject constructor(
 	}
 
 	companion object {
+		/** So lange darf der Abgleich dauern, bevor erst die Rohdaten gezeigt werden */
+		const val QUICK_MS = 1_500L
+
 		/** Gleicht eine Fehlzeit mit den Stunden ab (nur Unterricht, der stattgefunden hat) */
 		fun lessonsFor(absence: Absence, periods: List<Period>, user: User? = null): AbsenceEntry {
 			val from = absence.startDateTime

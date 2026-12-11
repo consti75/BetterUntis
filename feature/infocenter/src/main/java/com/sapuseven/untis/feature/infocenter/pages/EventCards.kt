@@ -99,7 +99,14 @@ fun ExamList(
 	ownExams: List<OwnExam> = emptyList(),
 	onDeleteOwn: ((OwnExam) -> Unit)? = null,
 ) {
-	if (state is EventsUiState.Loading && ownExams.isEmpty()) {
+	// MEGA Untis: eigene Prüfungen nicht schon vor denen der Schule zeigen (sonst „springt“ die Liste);
+	// nur wenn das Laden länger dauert (z. B. ohne Internet), erscheinen die eigenen vorab
+	var waitedLong by remember { mutableStateOf(false) }
+	androidx.compose.runtime.LaunchedEffect(Unit) {
+		kotlinx.coroutines.delay(1_500)
+		waitedLong = true
+	}
+	if (state is EventsUiState.Loading && (ownExams.isEmpty() || !waitedLong)) {
 		Box(Modifier.fillMaxSize()) { InfoCenterLoading() }
 		return
 	}

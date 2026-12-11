@@ -47,8 +47,10 @@ import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
@@ -122,10 +124,11 @@ object MegaGlassDefaults {
 	@Composable
 	fun isDark(): Boolean = MaterialTheme.colorScheme.background.luminance() < 0.5f
 
-	/** Getönte Glasfläche (durchscheinend). */
+	/** Getönte Glasfläche (durchscheinend). Mit „Glas-Optik überall“ helles Milchglas statt Grau. */
 	@Composable
 	fun containerColor(selected: Boolean = false): Color {
 		val dark = isDark()
+		if (LocalMegaDesign.current.glassEverywhere) return MegaFrost.fill(selected, dark)
 		return if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = if (dark) 0.55f else 0.72f)
 		else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (dark) 0.35f else 0.6f)
 	}
@@ -139,9 +142,16 @@ object MegaGlassDefaults {
 	@Composable
 	fun borderColor(selected: Boolean = false): Color {
 		val dark = isDark()
+		if (LocalMegaDesign.current.glassEverywhere) return MegaFrost.edge(selected, dark)
 		return if (selected) MaterialTheme.colorScheme.primary.copy(alpha = if (dark) 0.55f else 0.45f)
 		else MaterialTheme.colorScheme.outline.copy(alpha = if (dark) 0.4f else 0.6f)
 	}
+
+	/** Rand als Verlauf: oben links hell wie eine Lichtkante, unten rechts schwach (nur „Glas-Optik überall“) */
+	@Composable
+	fun borderBrush(selected: Boolean = false): Brush =
+		if (LocalMegaDesign.current.glassEverywhere) MegaFrost.edgeBrush(selected, isDark())
+		else SolidColor(borderColor(selected))
 }
 
 /**
@@ -177,9 +187,17 @@ fun Modifier.glassFill(
  */
 @Composable
 fun Modifier.glassCard(shape: Shape, selected: Boolean = false, panel: Boolean = false): Modifier {
-	val fill = MegaGlassDefaults.containerColor(selected)
-	val color = if (panel && LocalMegaDesign.current.glassEverywhere) fill
-	else fill.compositeOver(MaterialTheme.colorScheme.background)
+	if (LocalMegaDesign.current.glassEverywhere) {
+		val dark = MegaGlassDefaults.isDark()
+		// Milchglas: oben etwas heller als unten, dazu eine leuchtende Kante
+		val fill = if (panel) MegaFrost.fillBrush(selected, dark)
+		else SolidColor(MegaFrost.fill(selected, dark).compositeOver(MaterialTheme.colorScheme.background))
+		return this
+			.background(fill, shape)
+			.border(MegaGlassDefaults.EdgeWidth, MegaFrost.edgeBrush(selected, dark), shape)
+			.clip(shape)
+	}
+	val color = MegaGlassDefaults.containerColor(selected).compositeOver(MaterialTheme.colorScheme.background)
 	return this
 		.background(color, shape)
 		.border(MegaGlassDefaults.EdgeWidth, MegaGlassDefaults.borderColor(selected), shape)
@@ -232,7 +250,7 @@ fun MegaPillBar(
 				.fillMaxWidth()
 				.height(MegaGlassDefaults.BarHeight)
 				.glassFill(MegaGlassDefaults.containerColor(), shape)
-				.border(MegaGlassDefaults.EdgeWidth, MegaGlassDefaults.borderColor(), shape)
+				.border(MegaGlassDefaults.EdgeWidth, MegaGlassDefaults.borderBrush(), shape)
 		) {
 			BoxWithConstraints(
 				modifier = Modifier
@@ -283,7 +301,7 @@ private fun SelectionIndicator(span: IntRange?, modifier: Modifier = Modifier) {
 			.width(with(density) { width.toDp() })
 			.height(MegaGlassDefaults.ActionHeight)
 			.background(MegaGlassDefaults.containerColor(selected = true), CircleShape)
-			.border(MegaGlassDefaults.EdgeWidth, MegaGlassDefaults.borderColor(selected = true), CircleShape)
+			.border(MegaGlassDefaults.EdgeWidth, MegaGlassDefaults.borderBrush(selected = true), CircleShape)
 	)
 }
 

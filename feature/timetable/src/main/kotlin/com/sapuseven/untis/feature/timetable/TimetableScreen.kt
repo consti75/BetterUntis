@@ -4,6 +4,7 @@ import com.sapuseven.untis.core.ui.mega.MegaGlassDefaults
 import com.sapuseven.untis.core.ui.mega.megaGlassEverywhere
 import com.sapuseven.untis.core.ui.mega.megaScreenColor
 import com.sapuseven.untis.core.ui.mega.megaBackdrop
+import com.sapuseven.untis.core.ui.mega.megaGlassBar
 import com.sapuseven.untis.feature.timetable.weekview.demoHighlightTime
 import com.sapuseven.untis.feature.timetable.weekview.LocalHighlightBadges
 import com.sapuseven.untis.feature.timetable.mega.nextHolidays
@@ -406,8 +407,8 @@ private fun MegaTimetableTopBar(
 	Column(
 		modifier = Modifier
 			.fillMaxWidth()
-			// mit „Glas-Optik überall“ getönte Glasfläche über dem Farbverlauf
-			.background(if (megaGlassEverywhere()) MegaGlassDefaults.containerColor() else MaterialTheme.colorScheme.surfaceContainer)
+			// mit „Glas-Optik überall“ Milchglas mit heller Unterkante über dem Farbverlauf
+			.megaGlassBar(MaterialTheme.colorScheme.surfaceContainer)
 			.statusBarsPadding()
 			.animateContentSize()
 	) {

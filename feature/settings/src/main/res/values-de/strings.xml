@@ -731,5 +731,5 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
         <item quantity="other">%d Lehrkräfte ausgewählt</item>
     </plurals>
     <string name="feature_settings_mega_glass_everywhere">Glas-Optik überall (experimentell)</string>
-    <string name="feature_settings_mega_glass_everywhere_desc">Übernimmt die Optik der schwebenden Leiste in der ganzen App: durchscheinende Glas-Karten mit feinem Rand auf einem sanften Farbverlauf</string>
+    <string name="feature_settings_mega_glass_everywhere_desc">Glas-Optik in der ganzen App: Milchglas-Karten mit Lichtkante auf kräftigen Farbflecken im Farbton deines Designs</string>
 </resources>

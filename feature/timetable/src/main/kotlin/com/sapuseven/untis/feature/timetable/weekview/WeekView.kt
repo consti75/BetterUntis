@@ -3,6 +3,7 @@
 package com.sapuseven.untis.feature.timetable.weekview
 
 import com.sapuseven.untis.core.ui.mega.megaScreenColor
+import com.sapuseven.untis.core.ui.mega.glassCard
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -264,6 +265,7 @@ fun WeekViewSidebarLabelModern(
 	val timeFormat = if (DateFormat.is24HourFormat(LocalContext.current)) timeFormat24h else timeFormat12h
 	val shape = RoundedCornerShape(12.dp)
 	val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+	val glass = com.sapuseven.untis.core.ui.mega.megaGlassEverywhere()
 	val showTimes = height >= MODERN_LABEL_TIMES_MIN_HEIGHT
 	val timeStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp)
 
@@ -273,16 +275,21 @@ fun WeekViewSidebarLabelModern(
 		modifier = modifier
 			.fillMaxSize()
 			.padding(start = 4.dp, end = 2.dp, top = 2.dp, bottom = 2.dp)
-			.background(
-				if (isNow) MaterialTheme.colorScheme.primaryContainer
-				else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (dark) 0.35f else 0.6f),
-				shape
-			)
-			.border(
-				1.dp,
-				if (isNow) MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
-				else MaterialTheme.colorScheme.outline.copy(alpha = if (dark) 0.3f else 0.35f),
-				shape
+			.then(
+				// MEGA Untis: mit „Glas-Optik überall“ kleine Milchglas-Kästchen mit Lichtkante
+				if (glass) Modifier.glassCard(shape, selected = isNow, panel = true)
+				else Modifier
+					.background(
+						if (isNow) MaterialTheme.colorScheme.primaryContainer
+						else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = if (dark) 0.35f else 0.6f),
+						shape
+					)
+					.border(
+						1.dp,
+						if (isNow) MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)
+						else MaterialTheme.colorScheme.outline.copy(alpha = if (dark) 0.3f else 0.35f),
+						shape
+					)
 			)
 			.padding(horizontal = 6.dp, vertical = 2.dp)
 	) {

@@ -1,6 +1,7 @@
 package com.sapuseven.untis.feature.timetable.details
 
 import com.sapuseven.untis.core.ui.mega.megaTopBarColors
+import com.sapuseven.untis.core.ui.mega.glassCard
 import com.sapuseven.untis.core.ui.mega.megaScreenColor
 import com.sapuseven.untis.core.ui.mega.megaBackdrop
 import androidx.compose.material3.TopAppBarDefaults
@@ -28,6 +29,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -96,6 +99,9 @@ internal fun PeriodDetailsScreen(
 	val latenessAskAll by viewModel.latenessAskAll.collectAsStateWithLifecycle()
 	val pagerState = rememberPagerState(uiState.initialPeriod) { uiState.periods.size }
 
+	// MEGA Untis: mit „Glas-Optik überall“ liegen die Listeneinträge durchsichtig auf dem Farbverlauf
+	// (vorher deckende helle Streifen bei Lehrkraft/Klasse/Raum)
+	com.sapuseven.untis.core.ui.mega.MegaGlassSurfaces {
 	Scaffold(
 		// MEGA Untis: „Glas-Optik überall“ – deckender Farbverlauf (die Details liegen über dem Stundenplan)
 		containerColor = megaScreenColor(),
@@ -185,6 +191,7 @@ internal fun PeriodDetailsScreen(
 					)
 			}
 		}
+	}
 	}
 }
 
@@ -284,13 +291,25 @@ private fun TimetableItemDetailsDialogPage(
 			)
 		}
 
-		HorizontalDivider(
+		val glass = com.sapuseven.untis.core.ui.mega.megaGlassEverywhere()
+		// mit „Glas-Optik überall“ trennt die Glaskarte darunter – keine Linie nötig
+		if (glass) Spacer(Modifier.height(20.dp))
+		else HorizontalDivider(
 			color = MaterialTheme.colorScheme.outline,
 			modifier = Modifier
 				.padding(top = 24.dp, bottom = 12.dp)
 				.padding(horizontal = 16.dp)
 		)
 
+		// MEGA Untis: Lehrkräfte, Klassen und Räume mit „Glas-Optik überall“ gemeinsam auf einer Glaskarte
+		Column(
+			modifier = if (glass && (period.teachers.isNotEmpty() || period.classes.isNotEmpty() || period.rooms.isNotEmpty()))
+				Modifier
+					.padding(horizontal = 16.dp, vertical = 4.dp)
+					.glassCard(RoundedCornerShape(20.dp), panel = true)
+					.padding(vertical = 4.dp)
+			else Modifier
+		) {
 		// Lesson teachers
 		TimetableItemDetailsDialogElement(
 			elements = period.teachers,
@@ -333,6 +352,8 @@ private fun TimetableItemDetailsDialogPage(
 				)
 			}
 		)
+
+		}
 
 		// MEGA Untis: Lehrstoff, Notiz und Hausaufgaben
 		LessonExtras(details, period, Modifier.padding(top = 4.dp), onToggleHomework)

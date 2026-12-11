@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_5">
+        <item>„Mehr“ unten erneut antippen führt zurück zur Hauptseite von „Mehr“ (schließt Statistik, Stundenplan-Auswahl usw.)</item>
+        <item>Mitteilung an Lehrkraft: neue Optik – abgerundete Karten, runde Haken, runde Eingabefelder; mit Glas-Optik auf Glas</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_4">
         <item>Statistik: „Schuljahr“ und „Halbjahr“ zählen jetzt wirklich alle Wochen – vorher wurden aus Versehen nur die letzten 5 Wochen gezählt</item>
         <item>Statistik: alle Zahlen werden als Schulstunden angegeben (45 Min., Doppelstunde = 2)</item>

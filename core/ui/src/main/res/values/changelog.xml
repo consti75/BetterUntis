@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_5">
+        <item>Tapping “More” in the bar again brings you back to the main “More” page (closes statistics, timetable selection etc.)</item>
+        <item>Message to teacher: new look – rounded cards, round check marks, rounded input fields; with glass look on a glass background</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_4">
         <item>Statistics: “School year” and “Half-year” now really count all weeks – before, only the last 5 weeks were included by mistake</item>
         <item>Statistics: all numbers are shown as school lessons (45 min., double lesson = 2)</item>

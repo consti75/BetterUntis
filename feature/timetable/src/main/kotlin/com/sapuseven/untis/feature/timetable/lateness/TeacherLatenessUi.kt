@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.timetable.lateness
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
@@ -19,7 +21,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
@@ -271,7 +272,7 @@ internal fun TeacherLatenessOverviewDialog(
 	val stats = remember(data) { data?.let { TeacherLatenessCalculator.stats(it.entries) }.orEmpty() }
 	var deleting by remember { mutableStateOf<TeacherLatenessStats?>(null) }
 
-	AlertDialog(
+	MegaAlertDialog(
 		onDismissRequest = onDismiss,
 		icon = { Icon(painterResource(R.drawable.feature_timetable_mega_lateness), null) },
 		title = { Text(stringResource(R.string.feature_timetable_mega_lateness_overview)) },
@@ -313,7 +314,7 @@ internal fun TeacherLatenessOverviewDialog(
 	)
 
 	deleting?.let { s ->
-		AlertDialog(
+		MegaAlertDialog(
 			onDismissRequest = { deleting = null },
 			title = { Text(stringResource(R.string.feature_timetable_mega_lateness_delete_title, s.teacherName)) },
 			text = { Text(stringResource(R.string.feature_timetable_mega_lateness_delete_desc)) },

@@ -20,7 +20,7 @@ import androidx.compose.ui.res.stringResource
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
-import com.sapuseven.compose.protostore.ui.preferences.ListPreference
+import com.sapuseven.untis.feature.settings.preference.ListPreference
 import com.sapuseven.compose.protostore.ui.preferences.NumericInputPreference
 import com.sapuseven.compose.protostore.ui.preferences.Preference
 import com.sapuseven.compose.protostore.ui.preferences.PreferenceGroup

@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -27,7 +29,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -164,7 +165,7 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 		var opacity by remember(shortName) {
 			mutableFloatStateOf((((current ?: colors.subjectColorFor(shortName)) ushr 24) and 0xFF) / 255f)
 		}
-		AlertDialog(
+		MegaAlertDialog(
 			onDismissRequest = { editing = null },
 			title = { Text(longName) },
 			text = {
@@ -321,7 +322,7 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 		var picked by remember(shortName) {
 			mutableStateOf(Color(colors.subjectColors[shortName] ?: colors.subjectColorFor(shortName)))
 		}
-		AlertDialog(
+		MegaAlertDialog(
 			onDismissRequest = { customColorFor = null },
 			title = { Text(stringResource(R.string.feature_settings_mega_subject_custom_color_title)) },
 			text = {

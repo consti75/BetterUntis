@@ -759,4 +759,19 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
         <item>Eigene Farben</item>
         <item>Schlicht (ohne Farben)</item>
     </string-array>
+	<!-- Deutsche Texte für die Einstellungs-Bibliothek (protostore) – dort gibt es nur Englisch -->
+	<string name="dialog_cancel">Abbrechen</string>
+	<string name="dialog_ok">OK</string>
+	<string name="dialog_reset">Zurücksetzen</string>
+	<string name="all_selected">ausgewählt</string>
+	<string name="colorpicker_code_argb">ARGB-Hex</string>
+	<string name="colorpicker_code_rgb">RGB-Hex</string>
+	<string name="colorpicker_custom">Eigene</string>
+	<string name="colorpicker_presets">Vorlagen</string>
+	<string name="colorpicker_preview">Vorschau</string>
+	<string name="preference_range_from">von</string>
+	<string name="preference_range_to">bis</string>
+	<string name="preference_week_custom_range_summary">%1$s bis %2$s</string>
+	<string name="preference_week_custom_range_summary_short">%1$s</string>
+    <string name="feature_settings_mega_dialog_cancel">Abbrechen</string>
 </resources>

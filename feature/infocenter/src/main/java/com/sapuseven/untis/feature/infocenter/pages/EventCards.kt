@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import com.sapuseven.untis.core.ui.mega.megaCardBorder
 import com.sapuseven.untis.core.ui.mega.megaCardColors
 import androidx.compose.animation.animateColorAsState
@@ -142,7 +144,7 @@ fun ExamList(
 	}
 
 	deleting?.let { exam ->
-		androidx.compose.material3.AlertDialog(
+		MegaAlertDialog(
 			onDismissRequest = { deleting = null },
 			title = { Text(stringResource(R.string.feature_infocenter_mega_exam_delete)) },
 			text = { Text(stringResource(R.string.feature_infocenter_mega_exam_delete_text)) },

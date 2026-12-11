@@ -39,7 +39,7 @@ fun AttachmentsDialog(
 	val uriHandler = LocalUriHandler.current
 
 	BasicAlertDialog(onDismissRequest = onDismiss) {
-		Surface(
+		com.sapuseven.untis.core.ui.mega.MegaDialogSurface(
 			modifier = Modifier.padding(vertical = 24.dp),
 			shape = AlertDialogDefaults.shape,
 			color = AlertDialogDefaults.containerColor,

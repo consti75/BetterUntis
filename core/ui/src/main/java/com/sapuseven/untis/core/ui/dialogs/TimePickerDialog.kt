@@ -53,7 +53,7 @@ fun TimePickerDialog(
 			initialMinute = initialSelection.minute
 		)
 
-		Surface(
+		com.sapuseven.untis.core.ui.mega.MegaDialogSurface(
 			shape = AlertDialogDefaults.shape,
 			color = AlertDialogDefaults.containerColor
 		) {

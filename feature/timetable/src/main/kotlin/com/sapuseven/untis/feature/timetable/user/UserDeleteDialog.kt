@@ -1,6 +1,7 @@
 package com.sapuseven.untis.feature.timetable.user
 
-import androidx.compose.material3.AlertDialog
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -12,7 +13,7 @@ fun UserDeleteDialog(
 	onConfirm: () -> Unit,
 	onDismiss: () -> Unit
 ) {
-	AlertDialog(
+	MegaAlertDialog(
 		onDismissRequest = onDismiss,
 		confirmButton = {
 			TextButton(onClick = onConfirm) {

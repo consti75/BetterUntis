@@ -35,7 +35,7 @@ fun DatePickerDialog(
 	Dialog(onDismissRequest = onDismiss) {
 		val selectedDay = remember { mutableStateOf(initialSelection) }
 
-		Surface(
+		com.sapuseven.untis.core.ui.mega.MegaDialogSurface(
 			shape = AlertDialogDefaults.shape,
 			color = AlertDialogDefaults.containerColor
 		) {
@@ -44,7 +44,8 @@ fun DatePickerDialog(
 					modifier = Modifier
 						.fillMaxWidth()
 						.background(
-							MaterialTheme.colorScheme.surfaceColorAtElevation(
+							if (com.sapuseven.untis.core.ui.mega.megaGlassEverywhere()) androidx.compose.ui.graphics.Color.Transparent
+							else MaterialTheme.colorScheme.surfaceColorAtElevation(
 								AlertDialogDefaults.TonalElevation
 							)
 						)

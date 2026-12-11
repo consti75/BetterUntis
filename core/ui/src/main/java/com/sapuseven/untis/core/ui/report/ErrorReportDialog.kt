@@ -1,5 +1,7 @@
 package com.sapuseven.untis.core.ui.report
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -8,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -55,7 +56,7 @@ fun ErrorReportDialog(
 		}
 	}
 
-	AlertDialog(
+	MegaAlertDialog(
 		onDismissRequest = {
 			if (afterCrash) ErrorReport.markCrashSeen(context)
 			onDismiss()

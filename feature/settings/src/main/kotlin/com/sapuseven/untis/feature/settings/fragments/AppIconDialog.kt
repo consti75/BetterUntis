@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -25,7 +27,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -92,7 +93,7 @@ internal fun AppIconDialog(onDismiss: () -> Unit) {
 		}
 	}
 
-	AlertDialog(
+	MegaAlertDialog(
 		onDismissRequest = onDismiss,
 		title = { Text(stringResource(R.string.core_ui_app_icon_title)) },
 		text = {

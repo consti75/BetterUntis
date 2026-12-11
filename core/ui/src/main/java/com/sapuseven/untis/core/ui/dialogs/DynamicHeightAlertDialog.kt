@@ -1,9 +1,10 @@
 package com.sapuseven.untis.core.ui.dialogs
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -31,7 +32,7 @@ fun DynamicHeightAlertDialog(
 	titleContentColor: Color = AlertDialogDefaults.titleContentColor,
 	textContentColor: Color = AlertDialogDefaults.textContentColor
 ) {
-	AlertDialog(
+	MegaAlertDialog(
 		onDismissRequest = onDismissRequest,
 		confirmButton = confirmButton,
 		dismissButton = dismissButton,

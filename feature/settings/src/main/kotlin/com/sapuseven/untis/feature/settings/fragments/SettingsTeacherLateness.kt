@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import android.Manifest
 import android.os.Build
 import androidx.compose.foundation.layout.Arrangement
@@ -12,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -151,7 +152,7 @@ private fun TeacherSelectionDialog(
 			.sortedBy { it.second.lowercase() }
 	}
 
-	AlertDialog(
+	MegaAlertDialog(
 		onDismissRequest = onDismiss,
 		title = { Text(stringResource(R.string.feature_settings_mega_lateness_teachers)) },
 		text = {

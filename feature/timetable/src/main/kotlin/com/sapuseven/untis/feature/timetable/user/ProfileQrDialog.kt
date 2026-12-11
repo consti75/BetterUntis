@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.timetable.user
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -10,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Warning
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -47,7 +48,7 @@ internal fun ProfileQrDialog(user: User, onDismiss: () -> Unit) {
 	var confirmed by remember { mutableStateOf(false) }
 
 	if (!confirmed) {
-		AlertDialog(
+		MegaAlertDialog(
 			onDismissRequest = onDismiss,
 			icon = { Icon(Icons.Outlined.Warning, contentDescription = null) },
 			title = { Text(stringResource(R.string.feature_timetable_mega_qr_warning_title)) },
@@ -75,7 +76,7 @@ internal fun ProfileQrDialog(user: User, onDismiss: () -> Unit) {
 		}.getOrNull()
 	}
 
-	AlertDialog(
+	MegaAlertDialog(
 		onDismissRequest = onDismiss,
 		title = { Text(stringResource(R.string.feature_timetable_mega_qr_title)) },
 		text = {

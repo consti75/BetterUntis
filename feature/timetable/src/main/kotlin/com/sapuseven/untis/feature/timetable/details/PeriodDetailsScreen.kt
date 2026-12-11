@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.timetable.details
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import com.sapuseven.untis.core.ui.mega.megaTopBarColors
 import com.sapuseven.untis.core.ui.mega.glassCard
 import com.sapuseven.untis.core.ui.mega.megaScreenColor
@@ -540,7 +542,7 @@ private fun TimetableItemDetailsDialogPage(
 			)
 
 		errorDialog?.let { error ->
-			AlertDialog(
+			MegaAlertDialog(
 				onDismissRequest = { errorDialog = null },
 				title = { Text(stringResource(id = R.string.feature_timetable_error)) },
 				text = { Text(error) },

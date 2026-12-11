@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import com.sapuseven.untis.feature.settings.search.searchTarget
 import android.app.Activity
 import android.content.Context
@@ -11,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.TextButton
 import androidx.compose.ui.Alignment
@@ -261,7 +262,7 @@ private fun AppLanguagePreference() {
 	)
 
 	if (showDialog) {
-		AlertDialog(
+		MegaAlertDialog(
 			onDismissRequest = { showDialog = false },
 			title = { Text(stringResource(R.string.feature_settings_preference_app_language)) },
 			text = {

@@ -784,4 +784,5 @@ Replace: the data of these profiles is replaced by the backup.</string>
         <item>Own colours</item>
         <item>Plain (no colours)</item>
     </string-array>
+    <string name="feature_settings_mega_dialog_cancel">Cancel</string>
 </resources>

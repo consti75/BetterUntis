@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import android.content.Intent
 import android.net.Uri
 import android.provider.DocumentsContract
@@ -12,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -197,7 +198,7 @@ fun SettingsCategoryBackup(viewModel: SettingsViewModel) {
 	}
 
 	if (working) {
-		AlertDialog(
+		MegaAlertDialog(
 			onDismissRequest = {},
 			text = { Text(stringResource(R.string.feature_settings_mega_backup_working)) },
 			confirmButton = {}
@@ -227,7 +228,7 @@ private fun BackupPreviewDialog(preview: BackupPreview, onDismiss: () -> Unit, o
 	val created = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(preview.manifest.created))
 	val canImport = preview.matchedCount > 0
 
-	AlertDialog(
+	MegaAlertDialog(
 		onDismissRequest = onDismiss,
 		title = { Text(stringResource(R.string.feature_settings_mega_backup_preview_title)) },
 		text = {

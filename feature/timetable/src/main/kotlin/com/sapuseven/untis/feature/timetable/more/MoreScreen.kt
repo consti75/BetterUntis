@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.timetable.more
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import com.sapuseven.untis.core.ui.mega.megaBackdrop
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -27,7 +29,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -235,7 +236,7 @@ internal fun MoreScreen(
 	}
 
 	viewModel.bookmarkDeleteDialog?.let { bookmark ->
-		AlertDialog(
+		MegaAlertDialog(
 			text = { Text(stringResource(R.string.feature_timetable_delete_bookmark_dialog_message)) },
 			onDismissRequest = { viewModel.dismissBookmarkDeleteDialog() },
 			confirmButton = {

@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.login.datainput
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.CardDefaults
@@ -39,7 +41,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -399,7 +400,7 @@ fun LoginDataInputScreen(
 					Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.systemBars))
 
 					if (uiState.showQrError) {
-						AlertDialog(
+						MegaAlertDialog(
 							onDismissRequest = {
 								viewModel.dismissQrCodeError()
 							},

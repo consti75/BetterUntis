@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import com.sapuseven.untis.core.ui.mega.megaCardBorder
 import com.sapuseven.untis.core.ui.mega.megaCardColors
 import androidx.annotation.StringRes
@@ -32,7 +34,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -358,7 +359,7 @@ private fun SubjectGradeCard(
 	}
 
 	deleting?.let { grade ->
-		AlertDialog(
+		MegaAlertDialog(
 			onDismissRequest = { deleting = null },
 			title = { Text(stringResource(R.string.feature_infocenter_mega_grades_delete_title)) },
 			text = {

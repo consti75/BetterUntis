@@ -1,5 +1,7 @@
 package com.sapuseven.untis.core.ui.dialogs
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 /*TODO @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileManagementDialog(
@@ -105,7 +107,7 @@ fun ProfileManagementDialog(
 		}
 
 		deleteDialog?.let { user ->
-			AlertDialog(
+			MegaAlertDialog(
 				onDismissRequest = {
 					deleteDialog = null
 				},

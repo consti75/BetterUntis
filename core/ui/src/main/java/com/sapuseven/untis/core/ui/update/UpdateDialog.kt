@@ -1,5 +1,7 @@
 package com.sapuseven.untis.core.ui.update
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -7,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -115,7 +116,7 @@ private fun UpdateDialogContent(
 	}
 
 	val current = state
-	AlertDialog(
+	MegaAlertDialog(
 		onDismissRequest = { if (current !is UpdateState.Downloading) close() },
 		title = {
 			Text(

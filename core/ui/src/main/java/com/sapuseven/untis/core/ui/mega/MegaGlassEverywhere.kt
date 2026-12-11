@@ -274,7 +274,11 @@ fun MegaGlassSurfaces(content: @Composable () -> Unit) {
 	if (!megaGlassEverywhere()) return content()
 	val scheme = MaterialTheme.colorScheme
 	// Farbe bleibt erhalten (nur durchsichtig), damit Hell/Dunkel-Erkennung weiter stimmt
-	val glassScheme = remember(scheme) { scheme.copy(surface = scheme.surface.copy(alpha = 0f)) }
+	// Dialoge der Einstellungs-Bibliothek: leicht in der Designfarbe getönt statt grau
+	val dialogColor = megaDialogContainerColor()
+	val glassScheme = remember(scheme, dialogColor) {
+		scheme.copy(surface = scheme.surface.copy(alpha = 0f), surfaceContainerHigh = dialogColor)
+	}
 	MaterialTheme(colorScheme = glassScheme, typography = MaterialTheme.typography, shapes = MaterialTheme.shapes, content = content)
 }
 

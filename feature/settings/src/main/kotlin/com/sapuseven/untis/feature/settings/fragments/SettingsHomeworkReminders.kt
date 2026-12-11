@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
+
 import com.sapuseven.untis.feature.settings.search.searchTarget
 import android.Manifest
 import android.os.Build
@@ -13,7 +15,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -191,7 +192,7 @@ private fun AddReminderDialog(title: Int, sameDayOption: Int, onDismiss: () -> U
 	var minute by remember { mutableIntStateOf(18 * 60) }
 	var timePicker by remember { mutableStateOf(false) }
 
-	AlertDialog(
+	MegaAlertDialog(
 		onDismissRequest = onDismiss,
 		title = { Text(stringResource(title)) },
 		text = {

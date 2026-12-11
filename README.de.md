@@ -98,6 +98,7 @@
 - **Sicherung:** Einstellungen, Farben, Fach-Bilder, Noten, eigene Prüfungen und abgehakte Hausaufgaben exportieren/importieren (ohne Passwörter), auf Wunsch automatisch jede Woche
 - **Profil per QR-Code** auf ein anderes Gerät übertragen
 - **Updates direkt in der App** (einmal am Tag, abschaltbar) – oder über Obtainium
+- **Was ist neu?** Nach einem Update zeigt die App einmal alle Änderungen seit deiner letzten Version – auch aus allen übersprungenen Versionen. Den kompletten Versionsverlauf gibt es unter Einstellungen → Info
 - **Protokolle exportieren** zur Fehlersuche (Passwörter und Tokens werden entfernt)
 - **App-Symbol wählbar** (wie bei Firefox): MEGA-Logo in 21 Varianten – Vorgestellt (Glas, Neon, Verpixelt, Minimalistisch, Sternennacht, Regenbogen, Flamme), Einfarbig und Verläufe – plus die klassischen Symbole
 - Deutsch und Englisch, Hell, Dunkel und OLED-Schwarz

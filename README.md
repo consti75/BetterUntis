@@ -97,6 +97,7 @@
 - **Backup:** export/import settings, colours, subject images, grades, own exams and checked-off homework (no passwords), optionally automatically every week
 - **Transfer a profile via QR code** to another device
 - **Updates inside the app** (once a day, can be switched off) – or via Obtainium
+- **What's new?** After an update the app shows all changes since your last version once – including every version you skipped. The full version history is in Settings → Info
 - **Export logs** for troubleshooting (passwords and tokens are removed)
 - **Choose your app icon** (like Firefox): the MEGA logo in 21 variants – Featured (Glass, Neon, Pixelated, Minimalist, Starry night, Rainbow, Flame), Solid colour and Gradients – plus the classic icons
 - German and English, light, dark and OLED black themes

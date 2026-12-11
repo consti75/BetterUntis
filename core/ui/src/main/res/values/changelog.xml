@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_4">
+        <item>Statistics: “School year” and “Half-year” now really count all weeks – before, only the last 5 weeks were included by mistake</item>
+        <item>Statistics: all numbers are shown as school lessons (45 min., double lesson = 2)</item>
+        <item>Timetable: jumping to a date more than a month away now opens the right week</item>
+        <item>Choose a timetable: smooth transition when switching between classes, teachers and rooms</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_3">
         <item>Grades: opening and closing a subject no longer makes the list jump or leave gaps</item>
         <item>Grades: main/minor subject menu redesigned – rounded, in the app\'s look (with glass look as a glass panel)</item>

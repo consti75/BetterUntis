@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA: U in Indigo für helle Hintergründe -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="1.5" android:translateY="2.5">
+        <path android:strokeColor="#4F46E5" android:strokeAlpha="0.18" android:strokeWidth="13"
+            android:strokeLineCap="round" android:fillColor="#00000000"
+            android:pathData="M40,34 L40,55 A14,14 0 0 0 68,55 L68,34"/>
+    </group>
+    <path android:strokeWidth="13" android:strokeLineCap="round"
+        android:fillColor="#00000000" android:pathData="M40,34 L40,55 A14,14 0 0 0 68,55 L68,34">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear"
+                android:startX="34" android:startY="30" android:endX="74" android:endY="76">
+                <item android:offset="0" android:color="#FF4F46E5"/>
+                <item android:offset="1" android:color="#FF7C3AED"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M77,27 Q78.2,34.8 86,36 Q78.2,37.2 77,45 Q75.8,37.2 68,36 Q75.8,34.8 77,27 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="68" android:startY="27" android:endX="86" android:endY="45">
+                <item android:offset="0" android:color="#FFFFE27A"/>
+                <item android:offset="1" android:color="#FFFFB020"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FFFFE27A" android:pathData="M82.5,47 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0"/>
+</vector>

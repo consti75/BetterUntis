@@ -247,6 +247,280 @@
 			</intent-filter>
 		</activity-alias>
 
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaGlass"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_glass"
+			android:roundIcon="@mipmap/app_icon_mega_glass"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaNeon"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_neon"
+			android:roundIcon="@mipmap/app_icon_mega_neon"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaPixel"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_pixel"
+			android:roundIcon="@mipmap/app_icon_mega_pixel"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaMinimal"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_minimal"
+			android:roundIcon="@mipmap/app_icon_mega_minimal"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaNight"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_night"
+			android:roundIcon="@mipmap/app_icon_mega_night"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaRainbow"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_rainbow"
+			android:roundIcon="@mipmap/app_icon_mega_rainbow"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaFlame"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_flame"
+			android:roundIcon="@mipmap/app_icon_mega_flame"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaLight"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_light"
+			android:roundIcon="@mipmap/app_icon_mega_light"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaDark"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_dark"
+			android:roundIcon="@mipmap/app_icon_mega_dark"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaRed"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_red"
+			android:roundIcon="@mipmap/app_icon_mega_red"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaGreen"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_green"
+			android:roundIcon="@mipmap/app_icon_mega_green"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaBlue"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_blue"
+			android:roundIcon="@mipmap/app_icon_mega_blue"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaViolet"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_violet"
+			android:roundIcon="@mipmap/app_icon_mega_violet"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaSunrise"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_sunrise"
+			android:roundIcon="@mipmap/app_icon_mega_sunrise"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaGolden"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_golden"
+			android:roundIcon="@mipmap/app_icon_mega_golden"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaSunset"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_sunset"
+			android:roundIcon="@mipmap/app_icon_mega_sunset"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaOcean"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_ocean"
+			android:roundIcon="@mipmap/app_icon_mega_ocean"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaBluehour"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_bluehour"
+			android:roundIcon="@mipmap/app_icon_mega_bluehour"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaDusk"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_dusk"
+			android:roundIcon="@mipmap/app_icon_mega_dusk"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaAurora"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_aurora"
+			android:roundIcon="@mipmap/app_icon_mega_aurora"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+		<activity-alias
+			android:name="com.sapuseven.untis.icon.MegaMidnight"
+			android:enabled="false"
+			android:exported="true"
+			android:icon="@mipmap/app_icon_mega_midnight"
+			android:roundIcon="@mipmap/app_icon_mega_midnight"
+			android:label="@string/app_name"
+			android:targetActivity=".activity.MainActivity">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity-alias>
+
 		<activity
 			android:name="com.journeyapps.barcodescanner.CaptureActivity"
 			android:screenOrientation="fullSensor"

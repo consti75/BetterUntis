@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA minimalistisch: schlankes U, kleiner Stern -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FF1F2937" android:strokeWidth="9" android:strokeLineCap="round"
+        android:fillColor="#00000000" android:pathData="M40,34 L40,55 A14,14 0 0 0 68,55 L68,34"/>
+    <path android:fillColor="#FF4F46E5" android:pathData="M77,29 Q78,35 84,36 Q78,37 77,43 Q76,37 70,36 Q76,35 77,29 Z"/>
+</vector>

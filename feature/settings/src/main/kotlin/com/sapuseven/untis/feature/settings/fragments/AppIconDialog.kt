@@ -7,11 +7,8 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,9 +16,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.RadioButton
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
@@ -42,7 +44,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.sapuseven.untis.core.ui.R
 import com.sapuseven.untis.core.ui.appicon.AppIcon
@@ -50,11 +51,11 @@ import kotlinx.coroutines.launch
 
 /** Vorschau eines App-Symbols (rund, wie auf den meisten Startbildschirmen) */
 @Composable
-internal fun AppIconPreview(icon: AppIcon, size: Int = 56) {
+internal fun AppIconPreview(icon: AppIcon, size: Int = 56, shape: Shape = CircleShape) {
 	Box(
 		modifier = Modifier
 			.size(size.dp)
-			.clip(CircleShape)
+			.clip(shape)
 			.background(colorResource(icon.background))
 	) {
 		icon.backgroundDrawable?.let {
@@ -96,46 +97,49 @@ internal fun AppIconDialog(onDismiss: () -> Unit) {
 		title = { Text(stringResource(R.string.core_ui_app_icon_title)) },
 		text = {
 			Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-				LazyVerticalGrid(
-					columns = GridCells.Adaptive(76.dp),
-					verticalArrangement = Arrangement.spacedBy(8.dp),
-					horizontalArrangement = Arrangement.spacedBy(4.dp),
+				// Liste wie bei Firefox: Gruppen mit Überschrift, je Zeile Vorschau + Name + Auswahlpunkt
+				LazyColumn(
 					modifier = Modifier
 						.fillMaxWidth()
-						.heightIn(max = 320.dp)
+						.heightIn(max = 380.dp)
 				) {
-					items(AppIcon.entries) { icon ->
-						val selected = icon == current
-						Column(
-							horizontalAlignment = Alignment.CenterHorizontally,
-							modifier = Modifier
-								.clip(MaterialTheme.shapes.medium)
-								.clickable {
-									if (!selected) {
-										AppIcon.apply(context, icon)
-										current = icon
-										Toast.makeText(context, R.string.core_ui_app_icon_changed, Toast.LENGTH_SHORT).show()
-									}
-								}
-								.padding(4.dp)
-						) {
-							Box(
-								modifier = Modifier
-									.border(
-										BorderStroke(3.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface),
-										CircleShape
-									)
-									.padding(4.dp)
-							) {
-								AppIconPreview(icon)
-							}
+					AppIcon.Category.entries.forEach { category ->
+						val icons = AppIcon.entries.filter { it.category == category }
+						if (icons.isEmpty()) return@forEach
+						item(key = "header_${category.name}") {
 							Text(
-								stringResource(icon.label),
-								style = MaterialTheme.typography.labelSmall,
-								textAlign = TextAlign.Center,
-								maxLines = 2,
-								modifier = Modifier.padding(top = 4.dp)
+								stringResource(category.label),
+								style = MaterialTheme.typography.titleSmall,
+								color = MaterialTheme.colorScheme.primary,
+								modifier = Modifier.padding(start = 4.dp, top = 12.dp, bottom = 4.dp)
 							)
+						}
+						items(icons, key = { it.name }) { icon ->
+							val selected = icon == current
+							Row(
+								verticalAlignment = Alignment.CenterVertically,
+								modifier = Modifier
+									.fillMaxWidth()
+									.clip(MaterialTheme.shapes.medium)
+									.selectable(selected = selected, role = Role.RadioButton) {
+										if (!selected) {
+											AppIcon.apply(context, icon)
+											current = icon
+											Toast.makeText(context, R.string.core_ui_app_icon_changed, Toast.LENGTH_SHORT).show()
+										}
+									}
+									.padding(horizontal = 4.dp, vertical = 6.dp)
+							) {
+								AppIconPreview(icon, size = 40, shape = RoundedCornerShape(12.dp))
+								Text(
+									stringResource(icon.label),
+									style = MaterialTheme.typography.bodyLarge,
+									modifier = Modifier
+										.weight(1f)
+										.padding(horizontal = 16.dp)
+								)
+								RadioButton(selected = selected, onClick = null)
+							}
 						}
 					}
 				}

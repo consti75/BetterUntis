@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA verpixelt: U aus Pixeln wie früher -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="2" android:translateY="2">
+        <path android:fillColor="#59000000" android:pathData="M33,28 h6 v6 h-6 Z M39,28 h6 v6 h-6 Z M63,28 h6 v6 h-6 Z M69,28 h6 v6 h-6 Z M33,34 h6 v6 h-6 Z M39,34 h6 v6 h-6 Z M63,34 h6 v6 h-6 Z M69,34 h6 v6 h-6 Z M33,40 h6 v6 h-6 Z M39,40 h6 v6 h-6 Z M63,40 h6 v6 h-6 Z M69,40 h6 v6 h-6 Z M33,46 h6 v6 h-6 Z M39,46 h6 v6 h-6 Z M63,46 h6 v6 h-6 Z M69,46 h6 v6 h-6 Z M33,52 h6 v6 h-6 Z M39,52 h6 v6 h-6 Z M63,52 h6 v6 h-6 Z M69,52 h6 v6 h-6 Z M33,58 h6 v6 h-6 Z M39,58 h6 v6 h-6 Z M63,58 h6 v6 h-6 Z M69,58 h6 v6 h-6 Z M39,64 h6 v6 h-6 Z M45,64 h6 v6 h-6 Z M51,64 h6 v6 h-6 Z M57,64 h6 v6 h-6 Z M63,64 h6 v6 h-6 Z M45,70 h6 v6 h-6 Z M51,70 h6 v6 h-6 Z M57,70 h6 v6 h-6 Z"/>
+    </group>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M33,28 h6 v6 h-6 Z M39,28 h6 v6 h-6 Z M63,28 h6 v6 h-6 Z M69,28 h6 v6 h-6 Z M33,34 h6 v6 h-6 Z M39,34 h6 v6 h-6 Z M63,34 h6 v6 h-6 Z M69,34 h6 v6 h-6 Z M33,40 h6 v6 h-6 Z M39,40 h6 v6 h-6 Z M63,40 h6 v6 h-6 Z M69,40 h6 v6 h-6 Z M33,46 h6 v6 h-6 Z M39,46 h6 v6 h-6 Z M63,46 h6 v6 h-6 Z M69,46 h6 v6 h-6 Z M33,52 h6 v6 h-6 Z M39,52 h6 v6 h-6 Z M63,52 h6 v6 h-6 Z M69,52 h6 v6 h-6 Z M33,58 h6 v6 h-6 Z M39,58 h6 v6 h-6 Z M63,58 h6 v6 h-6 Z M69,58 h6 v6 h-6 Z M39,64 h6 v6 h-6 Z M45,64 h6 v6 h-6 Z M51,64 h6 v6 h-6 Z M57,64 h6 v6 h-6 Z M63,64 h6 v6 h-6 Z M45,70 h6 v6 h-6 Z M51,70 h6 v6 h-6 Z M57,70 h6 v6 h-6 Z"/>
+    <path android:fillColor="#FFFFD740" android:pathData="M77,31 h4 v4 h-4 Z M73,35 h4 v4 h-4 Z M77,35 h4 v4 h-4 Z M81,35 h4 v4 h-4 Z M77,39 h4 v4 h-4 Z"/>
+    <path android:fillColor="#FFFFD740" android:pathData="M83,45 h4 v4 h-4 Z"/>
+</vector>

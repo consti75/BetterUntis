@@ -757,4 +757,31 @@ Replace: the data of these profiles is replaced by the backup.</string>
     </plurals>
     <string name="feature_settings_mega_glass_everywhere">Glass look everywhere (experimental)</string>
     <string name="feature_settings_mega_glass_everywhere_desc">Glass look in the whole app: frosted glass cards with a light edge on vivid colour glows in the tone of your theme</string>
+    <string name="feature_settings_mega_category_glass">Glass look</string>
+    <string name="feature_settings_mega_glass_preview_title">Glass preview</string>
+    <string name="feature_settings_mega_glass_preview_text">With your settings – live</string>
+    <string name="feature_settings_mega_glass_colors">Colours behind the glass</string>
+    <string name="feature_settings_mega_glass_color1">Own colour 1</string>
+    <string name="feature_settings_mega_glass_color2">Own colour 2</string>
+    <string name="feature_settings_mega_glass_color3">Own colour 3</string>
+    <string name="feature_settings_mega_glass_color_strength">Colour strength</string>
+    <string name="feature_settings_mega_glass_color_strength_desc">How strongly the colours behind the glass glow (in %)</string>
+    <string name="feature_settings_mega_glass_opacity">Opacity</string>
+    <string name="feature_settings_mega_glass_opacity_desc">How much the glass covers what is behind it (0 = clear, 100 = opaque)</string>
+    <string name="feature_settings_mega_glass_blur_radius">Blur strength</string>
+    <string name="feature_settings_mega_glass_blur_radius_desc">How blurry the content behind the floating bar looks (in dp, 0 = sharp)</string>
+    <string name="feature_settings_mega_glass_rim">Light edge</string>
+    <string name="feature_settings_mega_glass_rim_desc">Brightness of the glowing edge of the glass (0 = no edge)</string>
+    <string name="feature_settings_mega_glass_tint">Tint glass</string>
+    <string name="feature_settings_mega_glass_tint_desc">Tints the glass in your theme colour instead of white or smoky grey</string>
+    <string name="feature_settings_mega_glass_reset">Reset glass settings</string>
+    <string name="feature_settings_mega_glass_reset_desc">Sets colours and sliders of the glass look back to standard</string>
+    <string name="feature_settings_mega_glass_reset_done">Glass settings reset</string>
+    <string-array name="feature_settings_mega_glass_colors_entries">
+        <item>Match the app theme</item>
+        <item>Match the timetable</item>
+        <item>Colourful</item>
+        <item>Own colours</item>
+        <item>Plain (no colours)</item>
+    </string-array>
 </resources>

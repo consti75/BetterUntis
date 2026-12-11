@@ -91,12 +91,35 @@ data class MegaDesign(
 	val barLabels: Boolean = true,
 	/** Experimentell: Glas-Optik der Leiste in der ganzen App (siehe MegaGlassEverywhere.kt) */
 	val glassEverywhere: Boolean = false,
+	/** Woher die Farbflecken kommen (siehe [MegaGlassColors]) */
+	val glassColorMode: Int = MegaGlassColors.THEME,
+	/** Farben für „wie der Stundenplan“ und „eigene Farben“ */
+	val glassColors: List<Color> = emptyList(),
+	/** Deckkraft der Glasflächen (0 = klar, 1 = deckend) */
+	val glassOpacity: Float = 0.55f,
+	/** Unschärfe hinter der schwebenden Leiste */
+	val glassBlurRadius: Dp = 24.dp,
+	/** Helligkeit der Lichtkante (0 = keine Kante) */
+	val glassRim: Float = 0.6f,
+	/** Stärke der Farbflecken im Hintergrund (1 = normal) */
+	val glassColorStrength: Float = 1f,
+	/** Glas in der Designfarbe tönen statt weiß/rauchgrau */
+	val glassTint: Boolean = false,
 ) {
 	/** Platz über der Navigationsleiste des Systems, den die schwebende Leiste belegt. */
 	val bottomBarSpace get() = MegaGlassDefaults.BarHeight + MegaGlassDefaults.BarBottomMargin + 8.dp
 }
 
 val LocalMegaDesign = staticCompositionLocalOf { MegaDesign() }
+
+/** Woher die Farben hinter der Glas-Optik kommen (gleiche Nummern wie GlassColorMode in settings.proto) */
+object MegaGlassColors {
+	const val THEME = 0
+	const val TIMETABLE = 1
+	const val COLORFUL = 2
+	const val CUSTOM = 3
+	const val PLAIN = 4
+}
 
 /** Ebenen über dem Inhalt (z. B. die Stunden-Details) blenden die schwebende Leiste aus. */
 @Stable
@@ -166,14 +189,18 @@ fun Modifier.glassFill(
 ): Modifier {
 	val screen = MaterialTheme.colorScheme.background
 	val solid = glass.compositeOver(screen)
-	if (haze == null) return this.background(solid, shape)
+	val design = LocalMegaDesign.current
+	if (haze == null || design.glassBlurRadius <= 0.dp) return this.background(solid, shape)
+	// Deckkraft und Unschärfe sind einstellbar (wie bei den Glas-Leisten von Morphe)
+	val tintAlpha = design.glassOpacity.coerceIn(0f, 1f)
+	val radius = design.glassBlurRadius
 	return this
 		.clip(shape)
 		.hazeEffect(haze) {
 			backgroundColor = screen
-			tints = listOf(HazeTint(solid.copy(alpha = 0.55f)))
+			tints = listOf(HazeTint(solid.copy(alpha = tintAlpha)))
 			fallbackTint = HazeTint(solid)
-			blurRadius = 24.dp
+			blurRadius = radius
 			noiseFactor = 0f
 			inputScale = HazeInputScale.Auto
 		}

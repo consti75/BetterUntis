@@ -22,6 +22,15 @@ enum RegularColorMode {
   COLOR_MODE_CUSTOM = 2;  // eine einzige eigene Farbe (backgroundRegular)
 }
 
+// MEGA Untis: Woher die Farben hinter der „Glas-Optik überall“ kommen
+enum GlassColorMode {
+  GLASS_COLOR_THEME = 0;     // passend zum App-Design (Farbton der Designfarbe)
+  GLASS_COLOR_TIMETABLE = 1; // passend zum Stundenplan (Farben der Stunden/Fächer)
+  GLASS_COLOR_COLORFUL = 2;  // bunt (Haupt-, Dritt- und Nachbarfarbe)
+  GLASS_COLOR_CUSTOM = 3;    // eigene Farben (megaGlassColor1..3)
+  GLASS_COLOR_PLAIN = 4;     // schlicht, ohne Farbflecken
+}
+
 // MEGA Untis: Übergang beim Öffnen der Stundendetails
 enum PeriodTransition {
   TRANSITION_SHEET = 0; // von unten hochschieben
@@ -163,6 +172,21 @@ message UserSettings {
   bool teacherLatenessAskAll = 97;
   // MEGA Untis (experimentell): Glas-Optik der schwebenden Leiste für Karten und Seiten in der ganzen App
   bool megaGlassEverywhere = 98;
+  // MEGA Untis: Einstellungen der Glas-Optik (Ideen aus den Glas-Menüs von Morphe, GPLv3)
+  GlassColorMode megaGlassColorMode = 99;
+  uint32 megaGlassColor1 = 100;
+  uint32 megaGlassColor2 = 101;
+  uint32 megaGlassColor3 = 102;
+  // Deckkraft der Glasflächen in Prozent (0 = klar, 100 = deckend)
+  int32 megaGlassOpacity = 103 [default = 55];
+  // Unschärfe hinter der schwebenden Leiste in dp (0 = keine)
+  int32 megaGlassBlurRadius = 104 [default = 24];
+  // Helligkeit der Lichtkante in Prozent (0 = keine Kante)
+  int32 megaGlassRim = 105 [default = 60];
+  // Stärke der Farbflecken im Hintergrund in Prozent
+  int32 megaGlassColorStrength = 106 [default = 100];
+  // Glas in der Designfarbe tönen statt weiß/rauchgrau
+  bool megaGlassTint = 107;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

@@ -88,6 +88,7 @@ import com.sapuseven.untis.feature.timetable.navigation.periodDetailsScreen
 import com.sapuseven.untis.feature.timetable.navigation.timetableScreen
 import com.sapuseven.untis.feature.timetable.navigation.userListScreen
 import dev.chrisbanes.haze.hazeSource
+import androidx.compose.ui.unit.dp
 import dev.chrisbanes.haze.rememberHazeState
 import com.sapuseven.untis.feature.timetable.R as TimetableR
 
@@ -124,7 +125,8 @@ fun AppNavHost(
 
 	val megaBarState = remember { MegaBarState() }
 	val hazeState = rememberHazeState()
-	val blur = megaDesign.glassBlur
+	// Unschärfe 0 = aus (wie der Schalter „Glas-Unschärfe“)
+	val blur = megaDesign.glassBlur && megaDesign.glassBlurRadius > 0.dp
 
 	// Neues Design: Seite der Leiste, die gerade über dem Stundenplan liegt (null = Stundenplan selbst)
 	val overlayTabState = rememberSaveable { mutableStateOf<MegaTab?>(null) }

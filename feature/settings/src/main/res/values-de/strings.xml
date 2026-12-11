@@ -732,4 +732,31 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     </plurals>
     <string name="feature_settings_mega_glass_everywhere">Glas-Optik überall (experimentell)</string>
     <string name="feature_settings_mega_glass_everywhere_desc">Glas-Optik in der ganzen App: Milchglas-Karten mit Lichtkante auf kräftigen Farbflecken im Farbton deines Designs</string>
+    <string name="feature_settings_mega_category_glass">Glas-Optik</string>
+    <string name="feature_settings_mega_glass_preview_title">Glas-Vorschau</string>
+    <string name="feature_settings_mega_glass_preview_text">Mit deinen Einstellungen – live</string>
+    <string name="feature_settings_mega_glass_colors">Farben hinter dem Glas</string>
+    <string name="feature_settings_mega_glass_color1">Eigene Farbe 1</string>
+    <string name="feature_settings_mega_glass_color2">Eigene Farbe 2</string>
+    <string name="feature_settings_mega_glass_color3">Eigene Farbe 3</string>
+    <string name="feature_settings_mega_glass_color_strength">Farbstärke</string>
+    <string name="feature_settings_mega_glass_color_strength_desc">Wie kräftig die Farben hinter dem Glas leuchten (in %)</string>
+    <string name="feature_settings_mega_glass_opacity">Deckkraft</string>
+    <string name="feature_settings_mega_glass_opacity_desc">Wie stark das Glas abdeckt, was dahinter liegt (0 = klar, 100 = deckend)</string>
+    <string name="feature_settings_mega_glass_blur_radius">Stärke der Unschärfe</string>
+    <string name="feature_settings_mega_glass_blur_radius_desc">Wie verschwommen der Inhalt hinter der schwebenden Leiste aussieht (in dp, 0 = scharf)</string>
+    <string name="feature_settings_mega_glass_rim">Lichtkante</string>
+    <string name="feature_settings_mega_glass_rim_desc">Helligkeit des leuchtenden Glasrands (0 = kein Rand)</string>
+    <string name="feature_settings_mega_glass_tint">Glas einfärben</string>
+    <string name="feature_settings_mega_glass_tint_desc">Tönt das Glas in deiner Designfarbe statt weiß bzw. rauchgrau</string>
+    <string name="feature_settings_mega_glass_reset">Glas-Einstellungen zurücksetzen</string>
+    <string name="feature_settings_mega_glass_reset_desc">Setzt Farben und Regler der Glas-Optik auf Standard zurück</string>
+    <string name="feature_settings_mega_glass_reset_done">Glas-Einstellungen zurückgesetzt</string>
+    <string-array name="feature_settings_mega_glass_colors_entries">
+        <item>Passend zum App-Design</item>
+        <item>Passend zum Stundenplan</item>
+        <item>Bunt</item>
+        <item>Eigene Farben</item>
+        <item>Schlicht (ohne Farben)</item>
+    </string-array>
 </resources>

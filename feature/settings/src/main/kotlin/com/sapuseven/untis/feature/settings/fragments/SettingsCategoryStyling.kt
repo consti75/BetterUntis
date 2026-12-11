@@ -78,26 +78,10 @@ fun SettingsCategoryStyling(
 
 	ColorPresetRow(settings, Modifier.searchTarget(R.string.feature_settings_mega_presets)) { viewModel.applyColorPreset(it) }
 
+	// Glas-Optik: Farben, Deckkraft, Unschärfe, Lichtkante (mit Vorschau)
+	SettingsGlassGroup(viewModel, settings)
+
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_new_design)) {
-		SwitchPreference(
-			title = { Text(stringResource(R.string.feature_settings_mega_glass_blur)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_blur),
-			summary = { Text(stringResource(R.string.feature_settings_mega_glass_blur_desc)) },
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.megaGlassBlur },
-			onValueChange = { megaGlassBlur = it }
-		)
-
-		// Experimentell: Glas-Optik der Leiste in der ganzen App
-		SwitchPreference(
-			title = { Text(stringResource(R.string.feature_settings_mega_glass_everywhere)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_everywhere),
-			summary = { Text(stringResource(R.string.feature_settings_mega_glass_everywhere_desc)) },
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.megaGlassEverywhere },
-			onValueChange = { megaGlassEverywhere = it }
-		)
-
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_bar_labels)) },
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_bar_labels),

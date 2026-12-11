@@ -143,13 +143,7 @@ class MainActivity : ComponentActivity() {
 						periodTransition = (uiState as? MainActivityUiState.Success)?.userSettings?.periodDetailsTransition
 							?.takeIf { it != com.sapuseven.untis.core.datastore.model.PeriodTransition.UNRECOGNIZED }
 							?: com.sapuseven.untis.core.datastore.model.PeriodTransition.TRANSITION_SHEET,
-						megaDesign = (uiState as? MainActivityUiState.Success)?.userSettings.let { settings ->
-							com.sapuseven.untis.core.ui.mega.MegaDesign(
-								glassBlur = settings?.megaGlassBlur != false,
-								barLabels = settings?.megaBarLabels != false,
-								glassEverywhere = settings?.megaGlassEverywhere == true,
-							)
-						},
+						megaDesign = com.sapuseven.untis.core.ui.mega.megaDesignOf((uiState as? MainActivityUiState.Success)?.userSettings),
 					)
 
 					// Nach einem Absturz: Fehlerbericht anbieten (abschaltbar in den Einstellungen)

@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 
@@ -26,6 +27,9 @@ import androidx.compose.ui.unit.dp
  * MEGA Untis (experimentell): „Glas-Optik überall“.
  *
  * Die Optik der schwebenden Leiste gilt dann für Karten, Kopfzeilen und Seiten in der ganzen App.
+ *
+ * Farben, Deckkraft, Unschärfe und Lichtkante sind einstellbar (Ideen aus den Glas-Leisten und
+ * Glas-Menüs von Morphe, https://github.com/MorpheApp/morphe-patches, GPLv3).
  *
  * Version 2: Hinter den Seiten liegen kräftige, weiche Farbflecken im Farbton des Designs
  * (gesättigt statt grau – vorher wirkte alles ausgewaschen). Karten sind helles Milchglas
@@ -51,7 +55,10 @@ fun Modifier.megaBackdrop(): Modifier {
 	val scheme = MaterialTheme.colorScheme
 	val dark = scheme.background.luminance() < 0.5f
 	val base = scheme.background.copy(alpha = 1f)
-	val blobs = remember(scheme.primary, scheme.tertiary, dark) { MegaFrost.blobs(scheme.primary, scheme.tertiary, dark) }
+	val design = LocalMegaDesign.current
+	val blobs = remember(scheme.primary, scheme.tertiary, dark, design.glassColorMode, design.glassColors, design.glassColorStrength) {
+		MegaFrost.blobs(scheme.primary, scheme.tertiary, dark, design.glassColorMode, design.glassColors, design.glassColorStrength)
+	}
 	return this.drawWithCache {
 		val radius = size.maxDimension
 		fun blob(color: Color, x: Float, y: Float, r: Float) = Brush.radialGradient(
@@ -62,6 +69,7 @@ fun Modifier.megaBackdrop(): Modifier {
 			radius = radius * r
 		)
 		// Im Dunkeln kleinere, leuchtende Flecken mit viel Schwarz dazwischen (sonst wird es matschig)
+		if (blobs.isEmpty()) return@drawWithCache onDrawBehind { drawRect(base) }
 		val glows = if (dark) listOf(
 			blob(blobs[0], 0.0f, 0.0f, 0.62f),
 			blob(blobs[1], 1.06f, 0.5f, 0.5f),
@@ -80,60 +88,113 @@ fun Modifier.megaBackdrop(): Modifier {
 
 /** Farben von Milchglas und Hintergrund („Glas-Optik überall“) */
 internal object MegaFrost {
+	/** Grundfarbe des Glases: weiß (im Dunkeln nur ganz schwach) oder in der Designfarbe getönt */
+	@Composable
+	@ReadOnlyComposable
+	private fun glassBase(dark: Boolean): Color {
+		if (!LocalMegaDesign.current.glassTint) return Color.White
+		// hell: helle Akzentfarbe (die Hauptfarbe ist bei manchen Designs dunkel/oliv und wirkte grau)
+		return if (dark) lerp(Color.White, MaterialTheme.colorScheme.primary, 0.55f)
+		else lerp(Color.White, MaterialTheme.colorScheme.primaryContainer, 0.75f)
+	}
+
+	/** Deckkraft (Einstellung 0..1, Standard 0,55) → Alpha der Fläche; im Dunkeln deutlich schwächer */
+	@Composable
+	@ReadOnlyComposable
+	private fun alpha(dark: Boolean, factor: Float = 1f): Float {
+		val opacity = LocalMegaDesign.current.glassOpacity.coerceIn(0f, 1f)
+		// hell: 55 % → 0,56 wie bisher; dunkel: 55 % → 0,09, ab 90 % schnell bis deckend
+		val a = if (dark) opacity * opacity * 0.3f + ((opacity - 0.9f).coerceAtLeast(0f) * 6.7f)
+		else opacity * 1.02f
+		return (a * factor).coerceIn(0f, 1f)
+	}
+
 	/** Fläche: hell und milchig (hell) bzw. leicht aufgehellt (dunkel); ausgewählt in der Akzentfarbe */
 	@Composable
 	@ReadOnlyComposable
 	fun fill(selected: Boolean, dark: Boolean): Color =
 		if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = if (dark) 0.58f else 0.82f)
-		else Color.White.copy(alpha = if (dark) 0.09f else 0.56f)
+		else glassBase(dark).copy(alpha = alpha(dark))
 
 	/** Fläche als Verlauf: oben etwas heller – wirkt wie Licht, das von oben kommt */
 	@Composable
 	@ReadOnlyComposable
 	fun fillBrush(selected: Boolean, dark: Boolean): Brush {
-		val base = if (selected) MaterialTheme.colorScheme.primaryContainer else Color.White
-		val (top, bottom) = when {
-			selected && dark -> 0.66f to 0.48f
-			selected -> 0.9f to 0.74f
-			dark -> 0.13f to 0.05f
-			else -> 0.68f to 0.42f
+		if (selected) {
+			val base = MaterialTheme.colorScheme.primaryContainer
+			val (top, bottom) = if (dark) 0.66f to 0.48f else 0.9f to 0.74f
+			return Brush.verticalGradient(listOf(base.copy(alpha = top), base.copy(alpha = bottom)))
 		}
-		return Brush.verticalGradient(listOf(base.copy(alpha = top), base.copy(alpha = bottom)))
+		val base = glassBase(dark)
+		return Brush.verticalGradient(listOf(base.copy(alpha = alpha(dark, 1.3f)), base.copy(alpha = alpha(dark, 0.68f))))
 	}
+
+	/** Helligkeit der Lichtkante (Einstellung, Standard 0,6 → Faktor 1) */
+	@Composable
+	@ReadOnlyComposable
+	private fun rim(): Float = (LocalMegaDesign.current.glassRim / 0.6f).coerceIn(0f, 1.7f)
+
+	private fun Color.times(factor: Float) = copy(alpha = (alpha * factor).coerceIn(0f, 1f))
 
 	/** Einfarbiger Rand (z. B. Unterkante von Leisten) */
 	@Composable
 	@ReadOnlyComposable
 	fun edge(selected: Boolean, dark: Boolean): Color =
-		if (selected) MaterialTheme.colorScheme.primary.copy(alpha = if (dark) 0.5f else 0.4f)
-		else Color.White.copy(alpha = if (dark) 0.2f else 0.85f)
+		(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = if (dark) 0.5f else 0.4f)
+		else Color.White.copy(alpha = if (dark) 0.2f else 0.85f)).times(rim())
 
 	/** Lichtkante: oben links hell, unten rechts fast unsichtbar */
 	@Composable
 	@ReadOnlyComposable
 	fun edgeBrush(selected: Boolean, dark: Boolean): Brush {
+		val r = rim()
 		val end = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = if (dark) 0.3f else 0.35f)
 		else Color.White.copy(alpha = if (dark) 0.05f else 0.4f)
-		return Brush.linearGradient(listOf(Color.White.copy(alpha = if (dark) 0.32f else 0.95f), end))
+		return Brush.linearGradient(listOf(Color.White.copy(alpha = if (dark) 0.32f else 0.95f).times(r), end.times(r)))
 	}
 
 	/**
 	 * Drei kräftige Farben für den Hintergrund: Farbton des Designs (Hauptfarbe, Drittfarbe und ein
 	 * Nachbarton), aber satt und hell genug – nicht grau. Graue Designs bleiben grau.
 	 */
-	fun blobs(primary: Color, tertiary: Color, dark: Boolean): List<Color> {
+	fun blobs(
+		primary: Color,
+		tertiary: Color,
+		dark: Boolean,
+		mode: Int = MegaGlassColors.THEME,
+		custom: List<Color> = emptyList(),
+		strength: Float = 1f,
+	): List<Color> {
+		if (mode == MegaGlassColors.PLAIN || strength <= 0f) return emptyList()
 		val (h1, s1) = hueSat(primary)
 		val (h2, s2) = hueSat(tertiary)
 		val lightness = if (dark) 0.52f else 0.7f
+		val alphas = if (dark) listOf(0.42f, 0.34f, 0.3f) else listOf(0.6f, 0.5f, 0.46f)
+		fun a(i: Int) = (alphas[i] * strength).coerceIn(0f, 1f)
 		fun vivid(hue: Float, sat: Float, alpha: Float) = Color.hsl(
 			(hue % 360f + 360f) % 360f,
 			if (sat < 0.12f) sat else if (dark) 0.85f else 0.8f,
 			lightness,
 			alpha
 		)
-		// Dunkel: dritter Fleck neben der Drittfarbe (Haupt- und Gegenfarbe gemischt ergäben Braun)
-		return if (dark) listOf(vivid(h1, s1, 0.42f), vivid(h2, s2, 0.34f), vivid(h2 + 35f, s2, 0.3f))
-		else listOf(vivid(h1, s1, 0.6f), vivid(h2, s2, 0.5f), vivid(h1 - 38f, s1, 0.46f))
+		// Eigene/Stundenplan-Farben: Farbton und Sättigung bleiben, nur die Helligkeit wird angepasst,
+		// damit Text darauf lesbar bleibt
+		fun own(color: Color, alpha: Float): Color {
+			val (h, s) = hueSat(color)
+			return Color.hsl(h, s.coerceAtMost(0.9f), lightness, alpha)
+		}
+		return when {
+			(mode == MegaGlassColors.CUSTOM || mode == MegaGlassColors.TIMETABLE) && custom.isNotEmpty() ->
+				List(3) { i -> own(custom[i % custom.size], a(i)) }
+			// Bunt: Haupt-, Dritt- und Nachbarfarbe; im Dunkeln neben der Drittfarbe (sonst Braun)
+			mode == MegaGlassColors.COLORFUL ->
+				if (dark) listOf(vivid(h1, s1, a(0)), vivid(h2, s2, a(1)), vivid(h2 + 35f, s2, a(2)))
+				else listOf(vivid(h1, s1, a(0)), vivid(h2, s2, a(1)), vivid(h1 - 38f, s1, a(2)))
+			// Passend zum Design: nur der Farbton der Designfarbe mit kleinen Nachbartönen
+			// (im Dunkeln engere Nachbartöne – sonst wird z. B. aus Gelb-Orange ein Braun)
+			dark -> listOf(vivid(h1, s1, a(0)), vivid(h1 + 12f, s1, a(1)), vivid(h1 - 6f, s1, a(2)))
+			else -> listOf(vivid(h1, s1, a(0)), vivid(h1 + 20f, s1, a(1)), vivid(h1 - 20f, s1, a(2)))
+		}
 	}
 
 	/** Farbton (0–360) und Sättigung (0–1) einer Farbe */

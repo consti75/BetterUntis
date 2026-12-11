@@ -22,6 +22,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.DateRange
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -82,6 +83,8 @@ fun AddGradeSheet(
 	onDismiss: () -> Unit,
 	onSave: (subject: SubjectChoice, main: Boolean, type: GradeType, value: Double, date: LocalDate, note: String) -> Unit,
 ) {
+	// MEGA Untis: aus einer Fach-Karte geöffnet → Fach steht fest, keine Fächerliste und kein Haupt/Neben-Umschalter
+	val fixedSubject = preselected != null
 	var subject by remember { mutableStateOf(preselected) }
 	var main by remember(subject) {
 		mutableStateOf(subject?.let { GradeCalculator.isMainSubject(book, it.short, it.long) } ?: false)
@@ -92,10 +95,23 @@ fun AddGradeSheet(
 	var date by remember { mutableStateOf(today()) }
 	var note by rememberSaveable { mutableStateOf("") }
 
-	SheetFrame(stringResource(R.string.feature_infocenter_mega_grade_add_title), onDismiss) { close ->
-		SubjectPicker(subjects, book.grades.map { SubjectChoice(it.subject, it.subjectLong) }, subject) { subject = it }
+	val title = preselected?.let { stringResource(R.string.feature_infocenter_mega_grade_add_title_for, it.displayName) }
+		?: stringResource(R.string.feature_infocenter_mega_grade_add_title)
+	SheetFrame(title, onDismiss) { close ->
+		if (!fixedSubject) {
+			// Über „+“: nur Fächer ohne Noten – damit ein Fach nicht aus Versehen doppelt angelegt wird
+			val graded = remember(book) { book.grades.map { it.subject.lowercase() }.toSet() }
+			val withoutGrades = subjects?.filter { it.short.lowercase() !in graded }
+			SubjectPicker(withoutGrades, emptyList(), subject) { subject = it }
+			if (graded.isNotEmpty()) Text(
+				stringResource(R.string.feature_infocenter_mega_grade_subject_graded_hint),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				modifier = Modifier.padding(top = 6.dp)
+			)
+		}
 
-		if (subject != null) {
+		if (subject != null && !fixedSubject) {
 			SectionTitle(stringResource(R.string.feature_infocenter_mega_grade_kind))
 			MainSubjectToggle(main) { main = it }
 			Text(
@@ -150,6 +166,7 @@ fun AddGradeSheet(
 					selected = tendency == value,
 					onClick = { tendency = value },
 					shape = SegmentedButtonDefaults.itemShape(index, 3),
+					icon = {},
 					label = { Text(text) }
 				)
 			}
@@ -354,22 +371,66 @@ private fun TypePicker(types: List<GradeType>, selected: GradeType, label: (Grad
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun MainSubjectToggle(main: Boolean, onChange: (Boolean) -> Unit) {
-	SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+	// MEGA Untis: schmal und ohne Haken – die Markierung reicht; die Gewichtung steht klein darunter
+	SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().height(40.dp)) {
 		listOf(true, false).forEachIndexed { index, value ->
 			SegmentedButton(
 				selected = main == value,
 				onClick = { onChange(value) },
 				shape = SegmentedButtonDefaults.itemShape(index, 2),
-				label = {
-					Column(horizontalAlignment = Alignment.CenterHorizontally) {
-						Text(stringResource(if (value) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject))
-						Text(
-							stringResource(if (value) R.string.feature_infocenter_mega_main_subject_desc else R.string.feature_infocenter_mega_side_subject_desc),
-							style = MaterialTheme.typography.labelSmall
-						)
-					}
-				}
+				icon = {},
+				label = { Text(stringResource(if (value) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject)) }
 			)
+		}
+	}
+	Text(
+		stringResource(if (main) R.string.feature_infocenter_mega_main_subject_desc else R.string.feature_infocenter_mega_side_subject_desc),
+		style = MaterialTheme.typography.bodySmall,
+		color = MaterialTheme.colorScheme.onSurfaceVariant,
+		modifier = Modifier.padding(top = 4.dp)
+	)
+}
+
+/** Kleines Auswahlmenü „Hauptfach / Nebenfach“ für die Fach-Karte (statt der großen Umschaltfläche) */
+@Composable
+internal fun MainSubjectDropdown(main: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+	var open by remember { mutableStateOf(false) }
+	Box(modifier) {
+		OutlinedButton(
+			onClick = { open = true },
+			contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+			modifier = Modifier.height(34.dp)
+		) {
+			Text(
+				stringResource(if (main) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject) +
+					" · " + stringResource(if (main) R.string.feature_infocenter_mega_main_subject_desc else R.string.feature_infocenter_mega_side_subject_desc),
+				style = MaterialTheme.typography.labelMedium
+			)
+			androidx.compose.material3.Icon(
+				Icons.Outlined.KeyboardArrowDown,
+				contentDescription = null,
+				modifier = Modifier.padding(start = 2.dp)
+			)
+		}
+		androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+			listOf(true, false).forEach { value ->
+				androidx.compose.material3.DropdownMenuItem(
+					text = {
+						Column {
+							Text(stringResource(if (value) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject))
+							Text(
+								stringResource(if (value) R.string.feature_infocenter_mega_main_subject_desc else R.string.feature_infocenter_mega_side_subject_desc),
+								style = MaterialTheme.typography.bodySmall,
+								color = MaterialTheme.colorScheme.onSurfaceVariant
+							)
+						}
+					},
+					onClick = {
+						open = false
+						if (value != main) onChange(value)
+					}
+				)
+			}
 		}
 	}
 }

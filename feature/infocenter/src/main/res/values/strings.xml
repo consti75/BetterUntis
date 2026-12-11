@@ -592,4 +592,6 @@
     <string name="feature_infocenter_mega_need_what_if">What if … (new average)</string>
     <string name="feature_infocenter_mega_need_hint">Calculated with your own grades, written counts %1$d %%. Exactly x.5 is decided by the teacher, so the calculator stays below.</string>
     <string name="feature_infocenter_mega_need_close">Close</string>
+    <string name="feature_infocenter_mega_grade_add_title_for">New grade in %1$s</string>
+    <string name="feature_infocenter_mega_grade_subject_graded_hint">Subjects that already have grades are not listed here – add new grades for them directly in the subject.</string>
 </resources>

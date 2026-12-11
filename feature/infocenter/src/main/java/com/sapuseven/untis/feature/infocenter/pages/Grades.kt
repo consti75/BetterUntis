@@ -308,7 +308,7 @@ private fun SubjectGradeCard(
 			exit = shrinkVertically() + fadeOut()
 		) {
 			Column(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 14.dp)) {
-				MainSubjectToggle(item.main, onSetMainSubject)
+				MainSubjectDropdown(item.main, onSetMainSubject)
 
 				Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 					AverageTile(

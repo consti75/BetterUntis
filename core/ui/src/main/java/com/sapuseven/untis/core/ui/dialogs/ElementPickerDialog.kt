@@ -1,6 +1,7 @@
 package com.sapuseven.untis.core.ui.dialogs
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -313,6 +314,52 @@ fun ElementPickerElements(
 	filter: String = "",
 	contentPadding: PaddingValues = PaddingValues(0.dp)
 ) {
+	// MEGA Untis: beim Wechsel Klassen/Lehrkräfte/Räume seitlich hinein- bzw. herausgleiten –
+	// wie zwischen „Prüfungen“ und „Noten“ (Richtung je nach Reihenfolge in der Leiste)
+	androidx.compose.animation.AnimatedContent(
+		targetState = selectedType,
+		transitionSpec = {
+			val direction = if (typeOrder(targetState) >= typeOrder(initialState)) 1 else -1
+			(androidx.compose.animation.slideInHorizontally { it / 4 * direction } + androidx.compose.animation.fadeIn()) togetherWith
+				(androidx.compose.animation.slideOutHorizontally { -it / 4 * direction } + androidx.compose.animation.fadeOut())
+		},
+		label = "pickerType",
+		modifier = modifier
+	) { type ->
+		ElementPickerElementsContent(
+			selectedType = type,
+			multiSelect = multiSelect,
+			modifier = Modifier.fillMaxSize(),
+			onDismiss = onDismiss,
+			onSelect = onSelect,
+			elements = elements,
+			selection = selection,
+			filter = filter,
+			contentPadding = contentPadding
+		)
+	}
+}
+
+private fun typeOrder(type: ElementType?): Int = when (type) {
+	ElementType.CLASS -> 1
+	ElementType.TEACHER -> 2
+	ElementType.SUBJECT -> 3
+	ElementType.ROOM -> 4
+	else -> 0
+}
+
+@Composable
+private fun ElementPickerElementsContent(
+	selectedType: ElementType?,
+	multiSelect: Boolean,
+	modifier: Modifier,
+	onDismiss: (success: Boolean) -> Unit,
+	onSelect: (selectedItem: Element?) -> Unit,
+	elements: Map<ElementType, List<Element>>,
+	selection: MutableSet<Element>,
+	filter: String,
+	contentPadding: PaddingValues,
+) {
 	val (allowed, locked) = remember(selectedType, filter, elements) {
 		elements[selectedType]
 			?.filter { it.shortName.contains(filter.trim(), true) || it.longName.contains(filter.trim(), true) }
@@ -538,13 +585,15 @@ fun ElementPickerTypeSelection(
 private fun RowScope.TypeSegment(icon: Painter, label: String, selected: Boolean, onClick: () -> Unit) {
 	val scheme = MaterialTheme.colorScheme
 	val shape = RoundedCornerShape(20.dp)
-	val content = if (selected) scheme.onPrimaryContainer else scheme.onSurfaceVariant
+	// MEGA Untis: Markierung und Schrift blenden weich um
+	val content by androidx.compose.animation.animateColorAsState(if (selected) scheme.onPrimaryContainer else scheme.onSurfaceVariant, label = "segmentContent")
+	val fill by androidx.compose.animation.animateColorAsState(if (selected) scheme.primaryContainer else scheme.primaryContainer.copy(alpha = 0f), label = "segmentFill")
 	Column(
 		horizontalAlignment = Alignment.CenterHorizontally,
 		modifier = Modifier
 			.weight(1f)
 			.clip(shape)
-			.then(if (selected) Modifier.background(scheme.primaryContainer) else Modifier)
+			.background(fill)
 			.clickable(role = Role.Tab, onClick = onClick)
 			.padding(vertical = 8.dp, horizontal = 2.dp)
 	) {

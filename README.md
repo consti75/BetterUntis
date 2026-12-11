@@ -48,7 +48,7 @@
 
 ### 📅 Timetable
 - Modern design with a floating glass bar, week view and zoom
-- **Glass look everywhere** (experimental): see-through glass cards with a fine edge on a soft colour gradient across the whole app
+- **Glass look everywhere** (experimental): frosted glass cards with a light edge on vivid colour glows in the tone of your theme – across the whole app, light and dark
 - **Now / Next lesson** as boxes at the top (or highlighted in the timetable – switchable)
 - **Holiday countdown:** "Christmas holidays in 9 school days", during holidays "school starts again in 5 days"
 - Substitutions, room changes, cancellations, missing teachers and exams highlighted in colour
@@ -78,12 +78,13 @@
 ### 🛏️ Absences
 - All absences of the school year: excused, unexcused, pending
 - Late arrivals in **minutes** and converted into lessons (45 minutes)
-- **Teacher lateness:** tap "Teacher is here now" during the lesson – the app counts the minutes and shows the average per teacher. Notification at the start of **every lesson** or only for **chosen teachers** (Settings → Notifications)
+- **Teacher lateness:** tap "Teacher is here now" during the lesson – the app counts the minutes and shows the average per teacher. Notification at the start of **every lesson** or only for **chosen teachers** (Settings → Notifications) – with the watch app also **on your watch**: short vibration, tap "Here now", done
 - **Totals by reason** (e.g. illness, doctor's appointment)
 
 ### ⌚ Watch app (Wear OS)
 - Today's timetable, next lesson as a tile and complication
 - Homework synced from your phone
+- **Teacher lateness:** the question "Is the teacher here yet?" arrives on the watch with a short vibration – tapping "Here now" saves the minutes on your phone
 
 ### ⚙️ More
 - Search in settings

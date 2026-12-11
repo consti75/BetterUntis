@@ -49,7 +49,7 @@
 
 ### 📅 Stundenplan
 - Modernes Design mit schwebender Glas-Leiste, Wochenansicht und Zoom
-- **Glas-Optik überall** (experimentell): durchscheinende Glas-Karten mit feinem Rand auf einem sanften Farbverlauf in der ganzen App
+- **Glas-Optik überall** (experimentell): Milchglas-Karten mit Lichtkante auf kräftigen Farbflecken im Farbton deines Designs – in der ganzen App, hell und dunkel
 - **Jetzt / Nächste Stunde** als Kästchen oben (oder als Markierung im Plan – umschaltbar)
 - **Ferien-Countdown:** „Weihnachtsferien in 9 Schultagen“, in den Ferien „in 5 Tagen ist wieder Schule“
 - Vertretung, Raumänderung, Ausfall, fehlende Lehrkraft und Prüfungen farbig markiert
@@ -79,12 +79,13 @@
 ### 🛏️ Fehlzeiten
 - Alle Abwesenheiten des Schuljahres: entschuldigt, nicht entschuldigt, offen
 - Verspätungen in **Minuten** und umgerechnet in Schulstunden (45 Minuten)
-- **Verspätung der Lehrkraft:** in der Stunde auf „Lehrkraft ist jetzt da“ tippen – die App zählt die Minuten und zeigt den Durchschnitt pro Lehrkraft. Benachrichtigung zu Stundenbeginn **bei jeder Stunde** oder nur bei **ausgewählten Lehrkräften** (Einstellungen → Benachrichtigungen)
+- **Verspätung der Lehrkraft:** in der Stunde auf „Lehrkraft ist jetzt da“ tippen – die App zählt die Minuten und zeigt den Durchschnitt pro Lehrkraft. Benachrichtigung zu Stundenbeginn **bei jeder Stunde** oder nur bei **ausgewählten Lehrkräften** (Einstellungen → Benachrichtigungen) – mit Uhr-App auch **auf der Uhr**: kurz vibrieren, „Jetzt da“ tippen, fertig
 - **Summen nach Grund** (z. B. Krankheit, Arzttermin)
 
 ### ⌚ Uhr-App (Wear OS)
 - Stundenplan des Tages, nächste Stunde als Kachel und Komplikation
 - Hausaufgaben vom Handy
+- **Verspätung der Lehrkraft:** die Frage „Ist die Lehrkraft schon da?“ kommt mit kurzem Vibrieren auf die Uhr – „Jetzt da“ tippen speichert die Minuten auf dem Handy
 
 ### ⚙️ Außerdem
 - Suche in den Einstellungen

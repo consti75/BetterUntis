@@ -565,4 +565,18 @@
         <item quantity="one">%1$d×</item>
         <item quantity="other">%1$d×</item>
     </plurals>
+    <string name="feature_timetable_mega_note_title">Meine Notiz</string>
+    <string name="feature_timetable_mega_note_empty">Schreib dir eine Notiz zu dieser Stunde, z. B. „Taschenrechner mitbringen“. Sie bleibt auf deinem Handy.</string>
+    <string name="feature_timetable_mega_note_add">Notiz hinzufügen</string>
+    <string name="feature_timetable_mega_note_edit">Notiz bearbeiten</string>
+    <string name="feature_timetable_mega_note_delete">Löschen</string>
+    <string name="feature_timetable_mega_note_save">Speichern</string>
+    <string name="feature_timetable_mega_note_cancel">Abbrechen</string>
+    <string name="feature_timetable_mega_note_hint">z. B. Taschenrechner mitbringen</string>
+    <string name="feature_timetable_mega_note_reminder">Erinnern</string>
+    <string name="feature_timetable_mega_note_reminder_none">Keine Erinnerung</string>
+    <string name="feature_timetable_mega_note_reminder_evening">Am Abend vorher (18:00)</string>
+    <string name="feature_timetable_mega_note_reminder_morning">Am Morgen (7:00)</string>
+    <string name="feature_timetable_mega_note_reminder_before">10 Minuten vor der Stunde</string>
+    <string name="feature_timetable_mega_note_icon">Notiz</string>
 </resources>

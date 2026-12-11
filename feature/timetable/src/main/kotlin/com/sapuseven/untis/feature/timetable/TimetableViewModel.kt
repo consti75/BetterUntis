@@ -74,6 +74,7 @@ class TimetableViewModel @AssistedInject constructor(
 	internal val weekLogicService: WeekLogicService,
 	private val infoCenterRepository: InfoCenterRepository,
 	private val getCurrentSchoolYear: GetCurrentSchoolYearUseCase,
+	private val noteRepository: com.sapuseven.untis.core.domain.notes.LessonNoteRepository,
 	clock: Clock,
 	elementRepository: ElementRepository,
 	getHourList: GetTimeGridUnitListUseCase,
@@ -162,8 +163,16 @@ class TimetableViewModel @AssistedInject constructor(
 		.map { it?.hiddenSubjectsList?.toSet().orEmpty() }
 		.distinctUntilChanged()
 
-	private val eventDecoration = combine(timetableColors, homeworkDue, isPersonal, hiddenSubjects) { look, due, personal, hidden ->
-		EventDecoration(look, due, personal, hidden)
+	// MEGA Untis: Schlüssel der Stunden mit eigener Notiz (kleines Notiz-Symbol)
+	private val noteKeys: Flow<Set<String>> = activeUser
+		.filterNotNull()
+		.flatMapLatest { user -> noteRepository.observe(user.id) }
+		.map { notes -> notes.map { it.key }.toSet() }
+		.onStart { emit(emptySet()) }
+		.distinctUntilChanged()
+
+	private val eventDecoration = combine(timetableColors, homeworkDue, isPersonal, hiddenSubjects, noteKeys) { look, due, personal, hidden, notes ->
+		EventDecoration(look, due, personal, hidden, notes)
 	}
 
 	private data class EventDecoration(
@@ -171,6 +180,7 @@ class TimetableViewModel @AssistedInject constructor(
 		val due: Map<LocalDate, List<Element>>,
 		val personal: Boolean,
 		val hidden: Set<String>,
+		val notes: Set<String>,
 	)
 
 	private val decoratedPages = java.util.concurrent.ConcurrentHashMap<Int, Pair<List<PageEvent>, List<PageEvent>>>()
@@ -181,7 +191,7 @@ class TimetableViewModel @AssistedInject constructor(
 		.flatMapLatest { it.pagerState }
 		.onStart { emit(TimetablePageManager.PagerState()) }
 		.combine(eventDecoration) { state, decoration ->
-			val (look, due, personal, hidden) = decoration
+			val (look, due, personal, hidden, notes) = decoration
 			val (colors, hideCancelled, longNames) = look
 			// MEGA Untis: unveränderte Wochen nicht neu aufbereiten – sonst muss jede sichtbare Woche
 			// komplett neu gezeichnet werden, sobald irgendeine andere Woche nachgeladen wurde (Ruckeln)
@@ -204,6 +214,7 @@ class TimetableViewModel @AssistedInject constructor(
 								// MEGA Untis: Fächer ausgeschrieben ("Mathematik" statt "M")
 								title = if (longNames) timetableMapper.longSubjectTitle(period) else event.title,
 								hasHomework = personal && !period.isCancelled() && hasHomeworkDue(period, due),
+								hasNote = notes.isNotEmpty() && com.sapuseven.untis.core.domain.notes.LessonNotes.keyFor(period) in notes,
 								cancelled = period.isCancelled(),
 							)
 						} ?: event

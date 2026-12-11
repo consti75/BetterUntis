@@ -48,6 +48,7 @@ import javax.inject.Singleton
  * profiles/<id>/grades.json     Noten und eigene Prüfungen
  * profiles/<id>/homework_done.json  selbst abgehakte Hausaufgaben
  * profiles/<id>/teacher_lateness.json  erfasste Verspätungen der Lehrkräfte (falls vorhanden)
+ * profiles/<id>/lesson_notes.json  eigene Notizen zu Stunden (falls vorhanden)
  * images/<name>                 Fach-Bilder
  * ```
  * Spätere App-Versionen lesen ältere Formate weiter; unbekannte Dateien werden übersprungen.
@@ -61,6 +62,8 @@ class BackupManager @Inject constructor(
 	private val homeworkCompletion: HomeworkCompletionRepository,
 	private val teacherLateness: com.sapuseven.untis.core.domain.lateness.TeacherLatenessRepository,
 	private val teacherLatenessPrompts: com.sapuseven.untis.core.domain.lateness.TeacherLatenessPromptController,
+	private val lessonNotes: com.sapuseven.untis.core.domain.notes.LessonNoteRepository,
+	private val lessonNoteReminders: com.sapuseven.untis.core.domain.notes.LessonNoteReminderController,
 	private val changeWatchController: ChangeWatchController,
 	private val homeworkReminderController: HomeworkReminderController,
 ) {
@@ -111,6 +114,9 @@ class BackupManager @Inject constructor(
 
 				teacherLateness.exportJson(user.id)?.let {
 					zip.putFile("profiles/${user.id}/teacher_lateness.json", it.toByteArray())
+				}
+				lessonNotes.exportJson(user.id)?.let {
+					zip.putFile("profiles/${user.id}/lesson_notes.json", it.toByteArray())
 				}
 
 				BackupProfile(
@@ -192,12 +198,16 @@ class BackupManager @Inject constructor(
 			content.files[prefix + "teacher_lateness.json"]?.let { bytes ->
 				runCatching { teacherLateness.importJson(target.id, bytes.decodeToString(), replace) }
 			}
+			content.files[prefix + "lesson_notes.json"]?.let { bytes ->
+				runCatching { lessonNotes.importJson(target.id, bytes.decodeToString(), replace) }
+			}
 			count++
 		}
 
 		runCatching { changeWatchController.refresh() }
 		runCatching { homeworkReminderController.refresh() }
 		runCatching { teacherLatenessPrompts.refresh() }
+		runCatching { lessonNoteReminders.refresh() }
 		count
 	}
 

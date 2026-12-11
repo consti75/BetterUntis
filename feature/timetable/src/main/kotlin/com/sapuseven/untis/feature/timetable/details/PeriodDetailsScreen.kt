@@ -99,6 +99,7 @@ internal fun PeriodDetailsScreen(
 	val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 	val lateness by viewModel.lateness.collectAsStateWithLifecycle()
 	val latenessAskAll by viewModel.latenessAskAll.collectAsStateWithLifecycle()
+	val notes by viewModel.notes.collectAsStateWithLifecycle()
 	val pagerState = rememberPagerState(uiState.initialPeriod) { uiState.periods.size }
 
 	// MEGA Untis: mit „Glas-Optik überall“ liegen die Listeneinträge durchsichtig auf dem Farbverlauf
@@ -171,6 +172,9 @@ internal fun PeriodDetailsScreen(
 							onSaveLateness = { viewModel.saveLateness(period, it) },
 							onRemoveLateness = { viewModel.removeLateness(period) },
 							onLatenessAsk = { viewModel.setLatenessAsk(period, it) },
+							note = notes[com.sapuseven.untis.core.domain.notes.LessonNotes.keyFor(period)],
+							onSaveNote = { text, reminder -> viewModel.saveNote(period, text, reminder) },
+							onDeleteNote = { viewModel.deleteNote(period) },
 							//error = error,
 							//viewModel = viewModel,
 							onElementClick = { onElementClick(it.id, it.type) },
@@ -209,6 +213,9 @@ private fun TimetableItemDetailsDialogPage(
 	onSaveLateness: (Int) -> Unit = {},
 	onRemoveLateness: () -> Unit = {},
 	onLatenessAsk: (Boolean) -> Unit = {},
+	note: com.sapuseven.untis.core.model.notes.LessonNote? = null,
+	onSaveNote: (String, com.sapuseven.untis.core.model.notes.NoteReminder) -> Unit = { _, _ -> },
+	onDeleteNote: () -> Unit = {},
 	error: Throwable? = null,
 	onElementClick: (element: Element) -> Unit,
 	//onAbsenceCheck: (periodData: PeriodData) -> Unit,
@@ -359,6 +366,14 @@ private fun TimetableItemDetailsDialogPage(
 
 		// MEGA Untis: Lehrstoff, Notiz und Hausaufgaben
 		LessonExtras(details, period, Modifier.padding(top = 4.dp), onToggleHomework)
+
+		// MEGA Untis: eigene Notiz zu dieser Stunde (mit Erinnerung)
+		com.sapuseven.untis.feature.timetable.notes.LessonNoteCard(
+			period = period,
+			note = note,
+			onSave = onSaveNote,
+			onDelete = onDeleteNote,
+		)
 
 		// MEGA Untis: Wie spät kommt die Lehrkraft?
 		com.sapuseven.untis.feature.timetable.lateness.TeacherLatenessCard(

@@ -36,4 +36,7 @@
         <item quantity="other">Gespeichert: %d Minuten zu spät</item>
     </plurals>
     <string name="feature_notifications_mega_lateness_saving">Wird gespeichert …</string>
+    <string name="feature_notifications_mega_channel_notes">Notizen zu Stunden</string>
+    <string name="feature_notifications_mega_channel_notes_desc">Erinnert an deine eigenen Notizen zu einer Stunde</string>
+    <string name="feature_notifications_mega_note_title">%1$s um %2$s</string>
 </resources>

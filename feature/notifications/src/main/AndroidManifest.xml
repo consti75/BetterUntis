@@ -55,6 +55,17 @@
 			</intent-filter>
 		</receiver>
 
+		<!-- MEGA Untis: Erinnerungen an eigene Notizen zu Stunden -->
+		<receiver
+			android:name=".notes.LessonNoteReminderReceiver"
+			android:exported="true">
+			<intent-filter>
+				<action android:name="android.intent.action.BOOT_COMPLETED" />
+				<action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+				<action android:name="android.intent.action.QUICKBOOT_POWERON" />
+			</intent-filter>
+		</receiver>
+
 		<!-- MEGA Untis: Wecker vor der ersten Stunde -->
 		<receiver
 			android:name=".wakeup.WakeUpAlarmReceiver"

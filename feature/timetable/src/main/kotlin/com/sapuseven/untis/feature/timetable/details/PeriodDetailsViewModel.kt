@@ -55,6 +55,8 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 	private val latenessRepository: com.sapuseven.untis.core.domain.lateness.TeacherLatenessRepository,
 	private val latenessPrompts: com.sapuseven.untis.core.domain.lateness.TeacherLatenessPromptController,
 	private val userSettingsDataSource: com.sapuseven.untis.core.datastore.UserSettingsDataSource,
+	private val noteRepository: com.sapuseven.untis.core.domain.notes.LessonNoteRepository,
+	private val noteReminders: com.sapuseven.untis.core.domain.notes.LessonNoteReminderController,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -152,6 +154,39 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 	val latenessAskAll: StateFlow<Boolean> = userSettingsDataSource.getSettings()
 		.map { it.teacherLatenessAskAll }
 		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+	/** MEGA Untis: eigene Notizen zu Stunden (Schlüssel → Notiz), nur auf dem Handy */
+	val notes: StateFlow<Map<String, com.sapuseven.untis.core.model.notes.LessonNote>> = kotlinx.coroutines.flow.flow {
+		emitAll(noteRepository.observe(userRepository.getActiveUser().id))
+	}.map { list -> list.associateBy { it.key } }
+		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+
+	fun saveNote(period: Period, text: String, reminder: com.sapuseven.untis.core.model.notes.NoteReminder) {
+		if (text.isBlank()) return
+		viewModelScope.launch {
+			val notes = com.sapuseven.untis.core.domain.notes.LessonNotes
+			noteRepository.save(
+				userRepository.getActiveUser().id,
+				com.sapuseven.untis.core.model.notes.LessonNote(
+					key = notes.keyFor(period),
+					start = period.startDateTime,
+					end = period.endDateTime,
+					subject = notes.subjectOf(period),
+					subjectLong = notes.subjectLongOf(period),
+					text = text,
+					reminder = reminder,
+				)
+			)
+			noteReminders.refresh()
+		}
+	}
+
+	fun deleteNote(period: Period) {
+		viewModelScope.launch {
+			noteRepository.delete(userRepository.getActiveUser().id, com.sapuseven.untis.core.domain.notes.LessonNotes.keyFor(period))
+			noteReminders.refresh()
+		}
+	}
 
 	/** Lehrkraft kam [minutes] Minuten nach Stundenbeginn */
 	fun saveLateness(period: Period, minutes: Int) {

@@ -59,4 +59,9 @@ interface NotificationModule {
 	fun bindHomeworkReminderController(
 		impl: com.sapuseven.untis.feature.notifications.homework.HomeworkReminderControllerImpl
 	): com.sapuseven.untis.core.domain.homework.HomeworkReminderController
+
+	@Binds
+	fun bindLessonNoteReminderController(
+		impl: com.sapuseven.untis.feature.notifications.notes.LessonNoteReminderControllerImpl
+	): com.sapuseven.untis.core.domain.notes.LessonNoteReminderController
 }

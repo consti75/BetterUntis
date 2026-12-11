@@ -586,4 +586,18 @@
         <item quantity="one">%1$d×</item>
         <item quantity="other">%1$d×</item>
     </plurals>
+    <string name="feature_timetable_mega_note_title">My note</string>
+    <string name="feature_timetable_mega_note_empty">Write yourself a note for this lesson, e.g. “Bring calculator”. It stays on your phone.</string>
+    <string name="feature_timetable_mega_note_add">Add note</string>
+    <string name="feature_timetable_mega_note_edit">Edit note</string>
+    <string name="feature_timetable_mega_note_delete">Delete</string>
+    <string name="feature_timetable_mega_note_save">Save</string>
+    <string name="feature_timetable_mega_note_cancel">Cancel</string>
+    <string name="feature_timetable_mega_note_hint">e.g. Bring calculator</string>
+    <string name="feature_timetable_mega_note_reminder">Remind me</string>
+    <string name="feature_timetable_mega_note_reminder_none">No reminder</string>
+    <string name="feature_timetable_mega_note_reminder_evening">The evening before (6 pm)</string>
+    <string name="feature_timetable_mega_note_reminder_morning">In the morning (7 am)</string>
+    <string name="feature_timetable_mega_note_reminder_before">10 minutes before the lesson</string>
+    <string name="feature_timetable_mega_note_icon">Note</string>
 </resources>

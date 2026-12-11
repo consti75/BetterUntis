@@ -162,6 +162,8 @@ data class WeekViewEvent<T>(
 	val holidayTheme: HolidayTheme? = null,
 	/** MEGA Untis: in dieser Stunde ist eine Hausaufgabe fällig (kleines Haus) */
 	val hasHomework: Boolean = false,
+	/** MEGA Untis: eigene Notiz zu dieser Stunde (kleines Notiz-Symbol) */
+	val hasNote: Boolean = false,
 	/** MEGA Untis: entfällt – wird nicht als „jetzt“/„nächste“ markiert */
 	val cancelled: Boolean = false,
 	/** MEGA Untis: eigenes Fach-Bild als Hintergrund (Dateipfad) statt der Farbe */
@@ -300,7 +302,7 @@ fun <T> WeekViewEvent(
 					overflow = TextOverflow.Ellipsis,
 					modifier = Modifier
 						.fillMaxWidth()
-						.padding(end = if (event.hasHomework) 18.dp else 0.dp)
+						.padding(end = (if (event.hasHomework) 18.dp else 0.dp) + (if (event.hasNote) 18.dp else 0.dp))
 				)
 
 				Box(
@@ -350,6 +352,7 @@ fun <T> WeekViewEvent(
 				}
 			}
 			if (event.hasHomework) HomeworkBadge(Modifier.align(Alignment.TopEnd))
+			if (event.hasNote) NoteBadge(Modifier.align(Alignment.TopEnd).padding(end = if (event.hasHomework) 20.dp else 0.dp))
 		}
 	}
 
@@ -503,6 +506,27 @@ private fun HomeworkBadge(modifier: Modifier = Modifier) {
 			contentDescription = stringResource(R.string.feature_timetable_mega_homework_icon),
 			tint = iconColor,
 			modifier = Modifier.size(12.dp)
+		)
+	}
+}
+
+/** MEGA Untis: kleines Notiz-Symbol an Stunden mit eigener Notiz */
+@Composable
+private fun NoteBadge(modifier: Modifier = Modifier) {
+	Box(
+		contentAlignment = Alignment.Center,
+		modifier = modifier
+			.padding(top = 2.dp)
+			.size(18.dp)
+			.shadow(3.dp, CircleShape)
+			.background(Color(0xFFFFD54F), CircleShape)
+			.border(1.5.dp, Color.White, CircleShape)
+	) {
+		Icon(
+			painter = painterResource(R.drawable.feature_timetable_mega_note),
+			contentDescription = stringResource(R.string.feature_timetable_mega_note_icon),
+			tint = Color(0xFF3E2A00),
+			modifier = Modifier.size(11.dp)
 		)
 	}
 }

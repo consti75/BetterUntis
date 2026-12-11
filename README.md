@@ -50,6 +50,8 @@
 - Modern design with a floating glass bar, week view and zoom
 - **Glass look everywhere** (experimental): frosted glass cards with a light edge on vivid colour glows in the tone of your theme – across the whole app, light and dark
 - **Adjustable glass look:** match the app theme, match the timetable, colourful, own colours or plain – plus colour strength, opacity, blur, light edge and tinted glass, with live preview (ideas from the glass menus in Morphe for YouTube/YouTube Music)
+- **Pop-ups and pickers in the new design:** with the glass look every pop-up becomes a glass pane with a blurred background (Android 12+); the class/teacher/room picker has a search field, tiles and lists timetables you can't open separately with a lock
+- **Clearer settings:** design settings split into sub-pages (Glass look, Lesson colours, Background & holidays, Size & font), all groups shown as cards
 - **Now / Next lesson** as boxes at the top (or highlighted in the timetable – switchable)
 - **Holiday countdown:** "Christmas holidays in 9 school days", during holidays "school starts again in 5 days"
 - Substitutions, room changes, cancellations, missing teachers and exams highlighted in colour

@@ -51,6 +51,8 @@
 - Modernes Design mit schwebender Glas-Leiste, Wochenansicht und Zoom
 - **Glas-Optik überall** (experimentell): Milchglas-Karten mit Lichtkante auf kräftigen Farbflecken im Farbton deines Designs – in der ganzen App, hell und dunkel
 - **Glas-Optik einstellbar:** passend zum App-Design, passend zum Stundenplan, bunt, eigene Farben oder schlicht – dazu Farbstärke, Deckkraft, Unschärfe, Lichtkante und getöntes Glas, mit Live-Vorschau (Ideen von den Glas-Menüs in Morphe für YouTube/YouTube Music)
+- **Pop-up-Fenster und Auswahl im neuen Design:** mit Glas-Optik werden alle Pop-ups zu Glasscheiben mit unscharfem Hintergrund (ab Android 12); die Auswahl von Klassen, Lehrkräften und Räumen hat Suchfeld, Kacheln und zeigt nicht freigegebene Stundenpläne getrennt mit Schloss
+- **Übersichtliche Einstellungen:** Design-Einstellungen auf Unterseiten aufgeteilt (Glas-Optik, Stundenfarben, Hintergrund & Ferien, Größe & Schrift), alle Gruppen als Karten
 - **Jetzt / Nächste Stunde** als Kästchen oben (oder als Markierung im Plan – umschaltbar)
 - **Ferien-Countdown:** „Weihnachtsferien in 9 Schultagen“, in den Ferien „in 5 Tagen ist wieder Schule“
 - Vertretung, Raumänderung, Ausfall, fehlende Lehrkraft und Prüfungen farbig markiert

@@ -50,6 +50,7 @@
 ### 📅 Stundenplan
 - Modernes Design mit schwebender Glas-Leiste, Wochenansicht und Zoom
 - **Glas-Optik überall** (experimentell): Milchglas-Karten mit Lichtkante auf kräftigen Farbflecken im Farbton deines Designs – in der ganzen App, hell und dunkel
+- **Glas-Optik einstellbar:** passend zum App-Design, passend zum Stundenplan, bunt, eigene Farben oder schlicht – dazu Farbstärke, Deckkraft, Unschärfe, Lichtkante und getöntes Glas, mit Live-Vorschau (Ideen von den Glas-Menüs in Morphe für YouTube/YouTube Music)
 - **Jetzt / Nächste Stunde** als Kästchen oben (oder als Markierung im Plan – umschaltbar)
 - **Ferien-Countdown:** „Weihnachtsferien in 9 Schultagen“, in den Ferien „in 5 Tagen ist wieder Schule“
 - Vertretung, Raumänderung, Ausfall, fehlende Lehrkraft und Prüfungen farbig markiert
@@ -96,7 +97,7 @@
 - **Profil per QR-Code** auf ein anderes Gerät übertragen
 - **Updates direkt in der App** (einmal am Tag, abschaltbar) – oder über Obtainium
 - **Protokolle exportieren** zur Fehlersuche (Passwörter und Tokens werden entfernt)
-- Neues App-Symbol – das klassische BetterUntis-Symbol und weitere sind in den Einstellungen wählbar
+- **App-Symbol wählbar** (wie bei Firefox): MEGA-Logo in 21 Varianten – Vorgestellt (Glas, Neon, Verpixelt, Minimalistisch, Sternennacht, Regenbogen, Flamme), Einfarbig und Verläufe – plus die klassischen Symbole
 - Deutsch und Englisch, Hell, Dunkel und OLED-Schwarz
 
 ## Installation

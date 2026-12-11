@@ -49,6 +49,7 @@
 ### 📅 Timetable
 - Modern design with a floating glass bar, week view and zoom
 - **Glass look everywhere** (experimental): frosted glass cards with a light edge on vivid colour glows in the tone of your theme – across the whole app, light and dark
+- **Adjustable glass look:** match the app theme, match the timetable, colourful, own colours or plain – plus colour strength, opacity, blur, light edge and tinted glass, with live preview (ideas from the glass menus in Morphe for YouTube/YouTube Music)
 - **Now / Next lesson** as boxes at the top (or highlighted in the timetable – switchable)
 - **Holiday countdown:** "Christmas holidays in 9 school days", during holidays "school starts again in 5 days"
 - Substitutions, room changes, cancellations, missing teachers and exams highlighted in colour
@@ -95,7 +96,7 @@
 - **Transfer a profile via QR code** to another device
 - **Updates inside the app** (once a day, can be switched off) – or via Obtainium
 - **Export logs** for troubleshooting (passwords and tokens are removed)
-- New app icon – the classic BetterUntis icon and others can be chosen in settings
+- **Choose your app icon** (like Firefox): the MEGA logo in 21 variants – Featured (Glass, Neon, Pixelated, Minimalist, Starry night, Rainbow, Flame), Solid colour and Gradients – plus the classic icons
 - German and English, light, dark and OLED black themes
 
 ## Installation

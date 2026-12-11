@@ -87,6 +87,21 @@ internal fun MoreScreen(
 	var bookmarkPicker by remember { mutableStateOf(false) }
 	var latenessOverview by remember { mutableStateOf(false) }
 	var statistics by remember { mutableStateOf(false) }
+	val scroll = rememberScrollState()
+
+	// MEGA Untis: „Mehr“ unten erneut angetippt → alle Untermenüs schließen und nach oben springen
+	val reselected = com.sapuseven.untis.core.ui.mega.LocalMegaBarState.current.moreReselected
+	val handledReselect = remember { androidx.compose.runtime.mutableIntStateOf(reselected) }
+	androidx.compose.runtime.LaunchedEffect(reselected) {
+		if (reselected == handledReselect.intValue) return@LaunchedEffect
+		handledReselect.intValue = reselected
+		val anyOpen = elementPicker != null || bookmarkPicker || latenessOverview || statistics
+		elementPicker = null
+		bookmarkPicker = false
+		latenessOverview = false
+		statistics = false
+		if (!anyOpen) scroll.animateScrollTo(0)
+	}
 
 	val schoolRoutes = routes.filter { it.group == FeatureRouteGroup.SCHOOL }
 	val otherRoutes = routes.filter { it.group != FeatureRouteGroup.SCHOOL }
@@ -104,7 +119,7 @@ internal fun MoreScreen(
 		Column(
 			modifier = Modifier
 				.fillMaxSize()
-				.verticalScroll(rememberScrollState())
+				.verticalScroll(scroll)
 				.padding(horizontal = 16.dp)
 		) {
 			Spacer(Modifier.windowInsetsTopHeight(WindowInsets.statusBars))

@@ -128,6 +128,12 @@ class MegaBarState {
 
 	/** Eine Seite der Leiste (Hausaufgaben, Prüfungen, …) liegt über dem Stundenplan. */
 	var pageOverlay by mutableStateOf(false)
+
+	/**
+	 * Zählt hoch, wenn „Mehr“ unten erneut angetippt wird, während „Mehr“ schon offen ist:
+	 * Die Mehr-Seite schließt dann alle Untermenüs und springt nach oben (MEGA Untis).
+	 */
+	var moreReselected by mutableStateOf(0)
 }
 
 val LocalMegaBarState = staticCompositionLocalOf { MegaBarState() }

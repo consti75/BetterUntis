@@ -266,6 +266,8 @@ fun AppNavHost(
 						showLabels = megaDesign.barLabels,
 						currentTab = currentTab,
 						onTabClick = { tab ->
+							// „Mehr“ erneut angetippt, während „Mehr“ offen ist → zurück zur Hauptseite von „Mehr“
+							if (tab == MegaTab.MORE && currentTab == MegaTab.MORE) megaBarState.moreReselected++
 							navController.selectMegaTab(tab, backStackEntry, overlayTabState)
 						}
 					)

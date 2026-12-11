@@ -443,7 +443,7 @@
 	<string name="feature_timetable_mega_today">Heute</string>
 	<string name="feature_timetable_mega_week_short">KW %1$d</string>
 	<string name="feature_timetable_mega_refreshed_short">aktualisiert %1$s</string>
-    <string name="feature_timetable_mega_glance_until">bis %1$s</string>
+    <string name="feature_timetable_mega_glance_until">bis %1$s Uhr</string>
     <string name="feature_timetable_mega_glance_tomorrow">morgen %1$s</string>
     <string name="feature_timetable_mega_glance_break">Pause</string>
     <string name="feature_timetable_mega_glance_free">Frei</string>

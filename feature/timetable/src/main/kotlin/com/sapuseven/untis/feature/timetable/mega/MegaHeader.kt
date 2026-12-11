@@ -259,15 +259,31 @@ private fun GlanceCard(
 			)
 			Spacer(Modifier.width(8.dp))
 			Column(Modifier.weight(1f)) {
-				Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+				// Oben die Uhrzeit („Jetzt · bis 11:40“) – bekommt die ganze Breite, damit sie nie abgeschnitten wird
+				Text(
+					text = label,
+					style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, letterSpacing = 0.3.sp),
+					fontWeight = FontWeight.Black,
+					color = if (highlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+					maxLines = 1,
+					overflow = TextOverflow.Ellipsis
+				)
+				Text(
+					text = title,
+					style = MaterialTheme.typography.titleSmall,
+					fontWeight = FontWeight.Bold,
+					maxLines = 1,
+					overflow = TextOverflow.Ellipsis
+				)
+				// Unten Raum · Lehrkraft und rechts daneben die Restzeit („noch 40 Min“)
+				if (details.isNotBlank() || badge != null) Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
 					Text(
-						text = label,
-						style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, letterSpacing = 0.3.sp),
-						fontWeight = FontWeight.Black,
-						color = if (highlighted) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+						text = details,
+						style = MaterialTheme.typography.labelSmall,
+						color = MaterialTheme.colorScheme.onSurfaceVariant,
 						maxLines = 1,
 						overflow = TextOverflow.Ellipsis,
-						modifier = Modifier.weight(1f, fill = false)
+						modifier = Modifier.weight(1f)
 					)
 					if (badge != null) {
 						Spacer(Modifier.width(4.dp))
@@ -284,20 +300,6 @@ private fun GlanceCard(
 						)
 					}
 				}
-				Text(
-					text = title,
-					style = MaterialTheme.typography.titleSmall,
-					fontWeight = FontWeight.Bold,
-					maxLines = 1,
-					overflow = TextOverflow.Ellipsis
-				)
-				if (details.isNotBlank()) Text(
-					text = details,
-					style = MaterialTheme.typography.labelSmall,
-					color = MaterialTheme.colorScheme.onSurfaceVariant,
-					maxLines = 1,
-					overflow = TextOverflow.Ellipsis
-				)
 			}
 		}
 		// Wie weit die Stunde schon ist
@@ -333,10 +335,22 @@ fun nextHolidays(holidays: List<WeekViewHoliday>, today: LocalDate): WeekViewHol
 private fun isSchoolDay(day: LocalDate, freeDays: List<ClosedRange<LocalDate>>) =
 	day.dayOfWeek != DayOfWeek.SATURDAY && day.dayOfWeek != DayOfWeek.SUNDAY && freeDays.none { day in it }
 
-/** Schultage ab heute (heute mitgezählt) bis vor [start] */
-fun schoolDaysUntil(today: LocalDate, start: LocalDate, freeDays: List<ClosedRange<LocalDate>>): Int {
+/**
+ * Ist der Unterricht heute schon vorbei? Ja, wenn es heute Stunden gab (ohne Ausfälle) und alle zu Ende sind.
+ * Gibt es heute keine geladenen Stunden, bleibt es beim Tageswechsel um Mitternacht.
+ */
+fun schoolOverToday(pages: Map<Int, List<WeekViewEvent<Period>>>, now: LocalDateTime): Boolean {
+	val today = pages.values.flatten().filter { it.data != null && !it.cancelled && it.start.date == now.date }
+	return today.isNotEmpty() && today.all { it.end <= now }
+}
+
+/**
+ * Schultage ab heute bis vor [start]. Heute zählt mit – außer [todayOver]: dann ist der Unterricht
+ * für heute schon vorbei und es wird erst ab morgen gezählt.
+ */
+fun schoolDaysUntil(today: LocalDate, start: LocalDate, freeDays: List<ClosedRange<LocalDate>>, todayOver: Boolean = false): Int {
 	var count = 0
-	var day = today
+	var day = if (todayOver) today.plus(1, DateTimeUnit.DAY) else today
 	while (day < start) {
 		if (isSchoolDay(day, freeDays)) count++
 		day = day.plus(1, DateTimeUnit.DAY)
@@ -359,7 +373,12 @@ fun nextSchoolDay(end: LocalDate, freeDays: List<ClosedRange<LocalDate>>): Local
  * In den Ferien: „Weihnachtsferien – in 5 Tagen ist wieder Schule“.
  */
 @Composable
-fun holidayCountdownText(holiday: WeekViewHoliday, today: LocalDate, allHolidays: List<WeekViewHoliday> = listOf(holiday)): String {
+fun holidayCountdownText(
+	holiday: WeekViewHoliday,
+	today: LocalDate,
+	allHolidays: List<WeekViewHoliday> = listOf(holiday),
+	todayOver: Boolean = false,
+): String {
 	val name = holiday.title.toString().trim()
 	val freeDays = allHolidays.map { it.start..it.end }
 	if (holiday.start <= today) {
@@ -367,10 +386,10 @@ fun holidayCountdownText(holiday: WeekViewHoliday, today: LocalDate, allHolidays
 		return if (back <= 1) stringResource(R.string.feature_timetable_mega_holiday_back_tomorrow, name)
 		else pluralStringResource(R.plurals.feature_timetable_mega_holiday_back, back, name, back)
 	}
-	val schoolDays = schoolDaysUntil(today, holiday.start, freeDays)
+	val schoolDays = schoolDaysUntil(today, holiday.start, freeDays, todayOver)
 	return when {
 		schoolDays == 0 -> stringResource(R.string.feature_timetable_mega_holiday_tomorrow, name)
-		schoolDays == 1 && isSchoolDay(today, freeDays) -> stringResource(R.string.feature_timetable_mega_holiday_last_day, name)
+		schoolDays == 1 && !todayOver && isSchoolDay(today, freeDays) -> stringResource(R.string.feature_timetable_mega_holiday_last_day, name)
 		else -> pluralStringResource(R.plurals.feature_timetable_mega_holiday_school_days, schoolDays, name, schoolDays)
 	}
 }

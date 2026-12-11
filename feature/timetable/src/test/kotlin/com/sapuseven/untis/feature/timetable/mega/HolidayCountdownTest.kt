@@ -33,4 +33,14 @@ class HolidayCountdownTest {
 		// Ferien enden Fr → Montag
 		assertEquals(LocalDate(2026, 11, 9), nextSchoolDay(LocalDate(2026, 11, 6), emptyList()))
 	}
+
+	@Test
+	fun todayNoLongerCountsAfterLastLesson() {
+		// Fr 11.12.: Fr, Mo–Fr, Mo, Di = 8 Schultage – nach der letzten Stunde nur noch 7
+		val friday = LocalDate(2026, 12, 11)
+		assertEquals(8, schoolDaysUntil(friday, christmas.start, listOf(christmas)))
+		assertEquals(7, schoolDaysUntil(friday, christmas.start, listOf(christmas), todayOver = true))
+		// Letzter Schultag Di 22.12. nach Schulschluss: 0 → „ab morgen“
+		assertEquals(0, schoolDaysUntil(LocalDate(2026, 12, 22), christmas.start, listOf(christmas), todayOver = true))
+	}
 }

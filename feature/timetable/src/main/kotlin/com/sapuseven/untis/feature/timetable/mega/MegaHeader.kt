@@ -103,44 +103,55 @@ fun MegaLessonGlance(
 			.height(IntrinsicSize.Min)
 	) {
 		GlanceSlot(
-			key = glance.now?.event?.id ?: -1L,
+			item = glance.now,
+			emptyKey = -1L,
 			modifier = Modifier
 				.weight(1f)
 				.fillMaxHeight()
-		) {
-			val item = glance.now
+		) { item ->
 			if (item != null) LessonCard(item, isNow = true, now = now, onClick = { onClick(item) })
 			else FreeCard(glance, now)
 		}
 		GlanceSlot(
-			key = glance.next?.event?.id ?: -2L,
+			item = glance.next,
+			emptyKey = -2L,
 			modifier = Modifier
 				.weight(1f)
 				.fillMaxHeight()
-		) {
-			val item = glance.next
+		) { item ->
 			if (item != null) LessonCard(item, isNow = false, now = now, onClick = { onClick(item) })
 			else EmptyNextCard()
 		}
 	}
 }
 
-/** Weicher Wechsel, wenn eine Stunde vorbei ist */
+/**
+ * Weicher Wechsel, wenn eine Stunde vorbei ist.
+ * Die ausblendende Seite zeigt dabei noch die alte Stunde, die einblendende schon die neue
+ * (vorher zeigten beide die neue, sodass man den Wechsel nicht sah).
+ */
 @Composable
-private fun GlanceSlot(key: Long, modifier: Modifier, content: @Composable () -> Unit) {
+private fun GlanceSlot(
+	item: LessonGlanceItem?,
+	emptyKey: Long,
+	modifier: Modifier,
+	content: @Composable (LessonGlanceItem?) -> Unit,
+) {
 	AnimatedContent(
-		targetState = key,
+		targetState = item,
+		// Nur beim Wechsel der Stunde überblenden, nicht bei jeder Minute
+		contentKey = { it?.event?.id ?: emptyKey },
 		transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(200)) },
 		modifier = modifier,
 		label = "glance"
-	) { content() }
+	) { shown -> content(shown) }
 }
 
 @Composable
 private fun LessonCard(item: LessonGlanceItem, isNow: Boolean, now: LocalDateTime, onClick: () -> Unit) {
 	val event = item.event
 	val period = event.data
-	val locale = LocalConfiguration.current.locales[0]
+	val locale = (androidx.core.os.ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: java.util.Locale.getDefault())
 	val time = remember(locale) { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale) }
 	val label = if (isNow) {
 		stringResource(R.string.feature_timetable_mega_now) + " · " +
@@ -195,7 +206,7 @@ internal fun minutesBetween(from: LocalDateTime, to: LocalDateTime): Int {
 /** Gerade keine Stunde: Pause oder Schluss für heute */
 @Composable
 private fun FreeCard(glance: LessonGlance, now: LocalDateTime) {
-	val locale = LocalConfiguration.current.locales[0]
+	val locale = (androidx.core.os.ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: java.util.Locale.getDefault())
 	val time = remember(locale) { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale) }
 	val next = glance.next?.event
 	GlanceCard(

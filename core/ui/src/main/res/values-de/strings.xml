@@ -88,4 +88,23 @@
     <string name="core_ui_app_icon_category_solid">Einfarbig</string>
     <string name="core_ui_app_icon_category_gradient">Verläufe</string>
     <string name="core_ui_app_icon_category_classic">Klassische Symbole</string>
+    <string name="core_ui_picker_close">Schließen</string>
+    <string name="core_ui_picker_done">Fertig</string>
+    <string name="core_ui_picker_search">Suchen…</string>
+    <string name="core_ui_picker_search_classes">Klassen suchen…</string>
+    <string name="core_ui_picker_search_teachers">Lehrkräfte suchen…</string>
+    <string name="core_ui_picker_search_rooms">Räume suchen…</string>
+    <string name="core_ui_picker_search_clear">Suche löschen</string>
+    <string name="core_ui_picker_select_type">Wähle oben Klassen, Lehrkräfte oder Räume</string>
+    <string name="core_ui_picker_empty">Hier gibt es nichts</string>
+    <string name="core_ui_picker_no_results">Nichts gefunden</string>
+    <string name="core_ui_picker_available">Verfügbar (%1$d)</string>
+    <string name="core_ui_picker_locked">Kein Zugriff (%1$d)</string>
+    <string name="core_ui_picker_locked_desc">Deine Schule hat diese Stundenpläne für dein Konto nicht freigegeben.</string>
+    <string name="core_ui_picker_locked_item">Kein Zugriff</string>
+    <string name="core_ui_picker_selected">Ausgewählt</string>
+    <string name="core_ui_picker_personal">Mein Plan</string>
+    <string name="core_ui_picker_classes">Klassen</string>
+    <string name="core_ui_picker_teachers">Lehrkräfte</string>
+    <string name="core_ui_picker_rooms">Räume</string>
 </resources>

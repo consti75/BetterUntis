@@ -518,4 +518,23 @@
     <string name="core_ui_app_icon_category_solid">Solid colour</string>
     <string name="core_ui_app_icon_category_gradient">Gradients</string>
     <string name="core_ui_app_icon_category_classic">Classic icons</string>
+    <string name="core_ui_picker_close">Close</string>
+    <string name="core_ui_picker_done">Done</string>
+    <string name="core_ui_picker_search">Search…</string>
+    <string name="core_ui_picker_search_classes">Search classes…</string>
+    <string name="core_ui_picker_search_teachers">Search teachers…</string>
+    <string name="core_ui_picker_search_rooms">Search rooms…</string>
+    <string name="core_ui_picker_search_clear">Clear search</string>
+    <string name="core_ui_picker_select_type">Choose classes, teachers or rooms above</string>
+    <string name="core_ui_picker_empty">Nothing here</string>
+    <string name="core_ui_picker_no_results">Nothing found</string>
+    <string name="core_ui_picker_available">Available (%1$d)</string>
+    <string name="core_ui_picker_locked">No access (%1$d)</string>
+    <string name="core_ui_picker_locked_desc">Your school has not shared these timetables with your account.</string>
+    <string name="core_ui_picker_locked_item">No access</string>
+    <string name="core_ui_picker_selected">Selected</string>
+    <string name="core_ui_picker_personal">My timetable</string>
+    <string name="core_ui_picker_classes">Classes</string>
+    <string name="core_ui_picker_teachers">Teachers</string>
+    <string name="core_ui_picker_rooms">Rooms</string>
 </resources>

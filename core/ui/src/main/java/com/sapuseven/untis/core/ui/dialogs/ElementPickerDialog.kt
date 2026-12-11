@@ -1,44 +1,49 @@
 package com.sapuseven.untis.core.ui.dialogs
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.AlertDialogDefaults
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateSetOf
@@ -46,24 +51,36 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.sapuseven.untis.core.model.timetable.Element
 import com.sapuseven.untis.core.model.timetable.ElementType
 import com.sapuseven.untis.core.ui.R
-import com.sapuseven.untis.core.ui.common.AbbreviatedText
-import com.sapuseven.untis.core.ui.common.NavigationBarInset
-import com.sapuseven.untis.core.ui.common.disabled
 import com.sapuseven.untis.core.ui.functional.None
-import com.sapuseven.untis.core.ui.functional.insetsPaddingValues
+import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
+import com.sapuseven.untis.core.ui.mega.MegaGlassPage
+import com.sapuseven.untis.core.ui.mega.glassCard
+import com.sapuseven.untis.core.ui.mega.megaGlassEverywhere
+import com.sapuseven.untis.core.ui.mega.megaScreenColor
+import com.sapuseven.untis.core.ui.mega.megaTopBarColors
+
+/*
+ * MEGA Untis: Auswahl von Klassen, Lehrkräften und Räumen im neuen Design.
+ *
+ * - Suchfeld immer sichtbar (sucht auch im langen Namen)
+ * - Art (Klassen/Lehrkräfte/Räume) als Knöpfe oben – unten liegt die schwebende Leiste der App
+ * - Einträge als Kacheln (mit „Glas-Optik überall“ als Glas), langer Name darunter
+ * - Stundenpläne, die die Schule nicht freigibt, stehen getrennt mit Schloss am Ende
+ */
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,130 +98,88 @@ fun ElementPickerDialogFullscreen(
 ) {
 	val selection = remember { mutableStateSetOf<Element>() }
 	var selectedType by remember { mutableStateOf(initialType) }
-	var showSearch by remember { mutableStateOf(false) }
 	var search by remember { mutableStateOf("") }
 
 	BackHandler {
 		onDismiss(false)
 	}
 
-	Scaffold(
-		topBar = {
-			TopAppBar(
-				title = {
-					if (!showSearch)
-						title()
-					else {
-						val focusRequester = remember { FocusRequester() }
+	// Deckender Grund, damit die Seite darunter nicht durchscheint
+	Box(
+		Modifier
+			.fillMaxSize()
+			.background(MaterialTheme.colorScheme.background)
+	) {
+		MegaGlassPage {
+			Scaffold(
+				containerColor = megaScreenColor(),
+				contentColor = MaterialTheme.colorScheme.onBackground,
+				topBar = {
+					TopAppBar(
+						colors = megaTopBarColors(TopAppBarDefaults.topAppBarColors()),
+						title = title,
+						navigationIcon = {
+							IconButton(onClick = { onDismiss(false) }) {
+								Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.core_ui_picker_close))
+							}
+						},
+						actions = {
+							additionalActions()
+							if (multiSelect) {
+								IconButton(
+									onClick = {
+										onMultiSelect(selection.toList())
+										onDismiss(true)
+									},
+									enabled = selection.isNotEmpty()
+								) {
+									Icon(Icons.Outlined.Check, stringResource(R.string.core_ui_picker_done))
+								}
+							}
+						}
+					)
+				},
+				contentWindowInsets = WindowInsets.None
+			) { innerPadding ->
+				Column(
+					modifier = Modifier
+						.padding(innerPadding)
+						.fillMaxSize()
+				) {
+					PickerSearchField(
+						value = search,
+						onValueChange = { search = it },
+						type = selectedType,
+						modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+					)
 
-						BasicTextField(
-							value = search,
-							onValueChange = { search = it },
-							singleLine = true,
-							decorationBox = { innerTextField ->
-								TextFieldDefaults.DecorationBox(
-									value = search,
-									innerTextField = innerTextField,
-									enabled = true,
-									singleLine = true,
-									visualTransformation = VisualTransformation.None,
-									interactionSource = remember { MutableInteractionSource() },
-									placeholder = { Text("Search") },
-									contentPadding = PaddingValues(horizontal = 0.dp),
-									colors = TextFieldDefaults.colors(
-										focusedContainerColor = Color.Transparent,
-										unfocusedContainerColor = Color.Transparent,
-										errorContainerColor = Color.Transparent,
-										disabledContainerColor = Color.Transparent,
-										unfocusedIndicatorColor = Color.Transparent,
-										disabledIndicatorColor = Color.Transparent
-									)
-								)
-							},
-							textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
-							cursorBrush = SolidColor(MaterialTheme.colorScheme.onSurface),
-							modifier = Modifier
-								.fillMaxWidth()
-								.padding(20.dp)
-								.focusRequester(focusRequester)
+					if (!hideTypeSelection)
+						ElementPickerTypeSelection(
+							selectedType = selectedType,
+							hideTypeSelectionPersonal = hideTypeSelectionPersonal,
+							onTypeChange = { selectedType = it },
+							onDismiss = onDismiss,
+							onSelect = onSelect,
+							modifier = Modifier.padding(vertical = 8.dp)
 						)
 
-						LaunchedEffect(Unit) {
-							focusRequester.requestFocus()
-						}
-					}
-				},
-				navigationIcon = {
-					if (showSearch)
-						IconButton(onClick = {
-							showSearch = false
-							search = ""
-						}) {
-							Icon(
-								imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-								contentDescription = stringResource(id = R.string.all_back)
-							)
-						}
-					else
-						IconButton(onClick = { onDismiss(false) }) {
-							Icon(
-								imageVector = Icons.Outlined.Close,
-								contentDescription = "TODO"
-							)
-						}
-				},
-				actions = {
-					if (!showSearch) {
-						IconButton(onClick = { showSearch = true }) {
-							Icon(
-								imageVector = Icons.Outlined.Search,
-								contentDescription = "TODO"
-							)
-						}
-					}
-
-					additionalActions()
-
-					if (multiSelect) {
-						IconButton(onClick = {
-							onMultiSelect(selection.toList())
-							onDismiss(true)
-						}) {
-							Icon(Icons.Outlined.Check, "TODO")
-						}
-					}
+					val bottom = LocalMegaDesign.current.bottomBarSpace +
+						WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+					ElementPickerElements(
+						selectedType = selectedType,
+						multiSelect = multiSelect,
+						onDismiss = onDismiss,
+						onSelect = onSelect,
+						elements = elements,
+						selection = selection,
+						filter = search,
+						modifier = Modifier
+							.fillMaxWidth()
+							.weight(1f),
+						contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = bottom + 16.dp)
+					)
 				}
-			)
-		},
-		contentWindowInsets = WindowInsets.None
-	) { innerPadding ->
-		Column(
-			modifier = Modifier
-				.padding(innerPadding)
-				.fillMaxSize()
-		) {
-			ElementPickerElements(
-				selectedType = selectedType,
-				multiSelect = multiSelect,
-				onDismiss = onDismiss,
-				onSelect = onSelect,
-				elements = elements,
-				selection = selection,
-				filter = search,
-				modifier = Modifier
-					.fillMaxWidth()
-					.weight(1f),
-				contentPadding = if (hideTypeSelection) insetsPaddingValues() else PaddingValues(0.dp)
-			)
-
-			if (!hideTypeSelection)
-				ElementPickerTypeSelection(
-					selectedType = selectedType,
-					hideTypeSelectionPersonal = hideTypeSelectionPersonal,
-					onTypeChange = { selectedType = it },
-					onDismiss = onDismiss,
-					onSelect = onSelect
-				)
+			}
 		}
 	}
 }
@@ -221,9 +196,10 @@ fun ElementPickerDialog(
 ) {
 	val selection = remember { mutableStateSetOf<Element>() }
 	var selectedType by remember { mutableStateOf(initialType) }
+	var search by remember { mutableStateOf("") }
 
 	Dialog(onDismissRequest = { onDismiss(false) }) {
-		Surface(
+		com.sapuseven.untis.core.ui.mega.MegaDialogSurface(
 			modifier = Modifier.padding(vertical = 24.dp),
 			shape = AlertDialogDefaults.shape,
 			color = AlertDialogDefaults.containerColor,
@@ -234,7 +210,7 @@ fun ElementPickerDialog(
 					ProvideTextStyle(value = MaterialTheme.typography.headlineSmall) {
 						Box(
 							Modifier
-								.padding(top = 24.dp, bottom = 16.dp)
+								.padding(top = 24.dp, bottom = 12.dp)
 								.padding(horizontal = 24.dp)
 						) {
 							title()
@@ -242,16 +218,11 @@ fun ElementPickerDialog(
 					}
 				}
 
-				ElementPickerElements(
-					selectedType = selectedType,
-					onDismiss = onDismiss,
-					onSelect = onSelect,
-					elements = elements,
-					selection = selection,
-					modifier = Modifier
-						.fillMaxWidth()
-						.weight(1f)
-						.padding(horizontal = 24.dp)
+				PickerSearchField(
+					value = search,
+					onValueChange = { search = it },
+					type = selectedType,
+					modifier = Modifier.padding(horizontal = 16.dp)
 				)
 
 				if (!hideTypeSelection)
@@ -260,11 +231,74 @@ fun ElementPickerDialog(
 						hideTypeSelectionPersonal = hideTypeSelectionPersonal,
 						onTypeChange = { selectedType = it },
 						onDismiss = onDismiss,
-						onSelect = onSelect
+						onSelect = onSelect,
+						modifier = Modifier.padding(vertical = 8.dp)
 					)
+
+				ElementPickerElements(
+					selectedType = selectedType,
+					onDismiss = onDismiss,
+					onSelect = onSelect,
+					elements = elements,
+					selection = selection,
+					filter = search,
+					modifier = Modifier
+						.fillMaxWidth()
+						.weight(1f, fill = false)
+						.heightIn(min = 160.dp),
+					contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp)
+				)
 			}
 		}
 	}
+}
+
+/** Suchfeld als runde Pille (bei Glas-Optik auf Glas) */
+@Composable
+private fun PickerSearchField(
+	value: String,
+	onValueChange: (String) -> Unit,
+	type: ElementType?,
+	modifier: Modifier = Modifier,
+) {
+	val glass = megaGlassEverywhere()
+	val shape = RoundedCornerShape(28.dp)
+	OutlinedTextField(
+		value = value,
+		onValueChange = onValueChange,
+		singleLine = true,
+		placeholder = {
+			Text(
+				stringResource(
+					when (type) {
+						ElementType.CLASS -> R.string.core_ui_picker_search_classes
+						ElementType.TEACHER -> R.string.core_ui_picker_search_teachers
+						ElementType.ROOM -> R.string.core_ui_picker_search_rooms
+						else -> R.string.core_ui_picker_search
+					}
+				)
+			)
+		},
+		leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+		trailingIcon = {
+			if (value.isNotEmpty()) IconButton(onClick = { onValueChange("") }) {
+				Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.core_ui_picker_search_clear))
+			}
+		},
+		shape = shape,
+		colors = if (glass) OutlinedTextFieldDefaults.colors(
+			focusedContainerColor = Color.Transparent,
+			unfocusedContainerColor = Color.Transparent,
+			unfocusedBorderColor = Color.Transparent,
+		) else OutlinedTextFieldDefaults.colors(
+			focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+			unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+			unfocusedBorderColor = Color.Transparent,
+		),
+		modifier = modifier
+			.fillMaxWidth()
+			.then(if (glass) Modifier.glassCard(shape, panel = true) else Modifier)
+	)
 }
 
 @Composable
@@ -279,152 +313,250 @@ fun ElementPickerElements(
 	filter: String = "",
 	contentPadding: PaddingValues = PaddingValues(0.dp)
 ) {
-	val visibleItems = remember(selectedType, filter, elements) {
+	val (allowed, locked) = remember(selectedType, filter, elements) {
 		elements[selectedType]
-			?.filter { it.shortName.contains(filter, true) }
-			?.sortedWith(compareBy({ !it.timetableAllowed }, { it.shortName }))
+			?.filter { it.shortName.contains(filter.trim(), true) || it.longName.contains(filter.trim(), true) }
+			?.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.shortName })
 			.orEmpty()
+			.partition { it.timetableAllowed }
 	}
 
 	Box(
 		contentAlignment = Alignment.Center,
 		modifier = modifier
 	) {
-		selectedType?.let {
-			LazyVerticalGrid(
-				columns = GridCells.Adaptive(if (multiSelect) 128.dp else 96.dp),
-				modifier = Modifier.fillMaxHeight(),
-				contentPadding = contentPadding
-			) {
-				items(
-					items = visibleItems,
-					key = { it.id }          // ← your Element must have a stable id
-				) { item ->
-					val interactionSource = remember { MutableInteractionSource() }
+		if (selectedType == null) {
+			PickerHint(Icons.Outlined.Info, stringResource(R.string.core_ui_picker_select_type))
+			return@Box
+		}
+		if (allowed.isEmpty() && locked.isEmpty()) {
+			PickerHint(
+				Icons.Outlined.Search,
+				stringResource(if (filter.isBlank()) R.string.core_ui_picker_empty else R.string.core_ui_picker_no_results)
+			)
+			return@Box
+		}
 
-					Row(
-						verticalAlignment = Alignment.CenterVertically
-					) {
-						if (multiSelect)
-							Checkbox(
-								checked = selection.contains(item),
-								onCheckedChange = { checked ->
-									if (checked) selection += item
-									else selection -= item
-								},
-								interactionSource = interactionSource,
-								enabled = item.timetableAllowed
-							)
-
+		LazyVerticalGrid(
+			columns = GridCells.Adaptive(104.dp),
+			horizontalArrangement = Arrangement.spacedBy(8.dp),
+			verticalArrangement = Arrangement.spacedBy(8.dp),
+			contentPadding = contentPadding,
+			modifier = Modifier.fillMaxSize()
+		) {
+			// Überschriften nur, wenn es beide Gruppen gibt
+			val showHeaders = allowed.isNotEmpty() && locked.isNotEmpty()
+			if (showHeaders) item(key = "header_allowed", span = { GridItemSpan(maxLineSpan) }) {
+				PickerHeader(stringResource(R.string.core_ui_picker_available, allowed.size))
+			}
+			items(items = allowed, key = { "${it.type}_${it.id}" }) { item ->
+				ElementTile(
+					element = item,
+					selected = multiSelect && selection.contains(item),
+					multiSelect = multiSelect,
+					onClick = {
+						if (multiSelect) {
+							if (selection.contains(item)) selection -= item else selection += item
+						} else {
+							onSelect(item)
+							onDismiss(true)
+						}
+					}
+				)
+			}
+			if (locked.isNotEmpty()) {
+				item(key = "header_locked", span = { GridItemSpan(maxLineSpan) }) {
+					Column(Modifier.padding(top = if (allowed.isEmpty()) 0.dp else 12.dp)) {
+						PickerHeader(stringResource(R.string.core_ui_picker_locked, locked.size))
 						Text(
-							text = item.shortName,
-							style = MaterialTheme.typography.bodyLarge,
-							modifier = Modifier
-								.clickable(
-									interactionSource = interactionSource,
-									indication = if (!multiSelect) LocalIndication.current else null,
-									role = Role.Checkbox,
-									enabled = item.timetableAllowed
-								) {
-									if (multiSelect) {
-										if (selection.contains(item)) selection -= item
-										else selection += item
-									} else {
-										onSelect(item)
-										onDismiss(true)
-									}
-								}
-								.weight(1f)
-								.padding(
-									vertical = 16.dp,
-									horizontal = if (!multiSelect) 16.dp else 0.dp
-								)
-								.disabled(!item.timetableAllowed)
+							stringResource(R.string.core_ui_picker_locked_desc),
+							style = MaterialTheme.typography.bodySmall,
+							color = MaterialTheme.colorScheme.onSurfaceVariant,
+							modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
 						)
 					}
 				}
-			}
-		}
-
-		if (selectedType == null) {
-			Column(
-				horizontalAlignment = Alignment.CenterHorizontally
-			) {
-				Icon(
-					imageVector = Icons.Outlined.Info,
-					contentDescription = null,
-					modifier = Modifier
-						.size(96.dp)
-						.padding(bottom = 24.dp)
-				)
-				Text(stringResource(R.string.elementpicker_timetable_select))
+				items(items = locked, key = { "${it.type}_${it.id}" }) { item ->
+					ElementTile(element = item, selected = false, multiSelect = multiSelect, onClick = null)
+				}
 			}
 		}
 	}
 }
 
 @Composable
+private fun PickerHeader(text: String) {
+	Text(
+		text,
+		style = MaterialTheme.typography.titleSmall,
+		color = MaterialTheme.colorScheme.primary,
+		modifier = Modifier.padding(start = 4.dp, top = 4.dp, bottom = 2.dp)
+	)
+}
+
+@Composable
+private fun PickerHint(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String) {
+	Column(
+		horizontalAlignment = Alignment.CenterHorizontally,
+		modifier = Modifier.padding(32.dp)
+	) {
+		Icon(
+			imageVector = icon,
+			contentDescription = null,
+			tint = MaterialTheme.colorScheme.primary,
+			modifier = Modifier
+				.size(72.dp)
+				.padding(bottom = 16.dp)
+		)
+		Text(
+			text,
+			style = MaterialTheme.typography.bodyLarge,
+			color = MaterialTheme.colorScheme.onSurfaceVariant
+		)
+	}
+}
+
+/** Eine Kachel: Kürzel groß, langer Name klein darunter; gesperrte blass mit Schloss */
+@Composable
+private fun ElementTile(
+	element: Element,
+	selected: Boolean,
+	multiSelect: Boolean,
+	onClick: (() -> Unit)?,
+) {
+	val shape = RoundedCornerShape(18.dp)
+	val glass = megaGlassEverywhere()
+	val locked = onClick == null
+	val scheme = MaterialTheme.colorScheme
+	val background = when {
+		glass -> Modifier.glassCard(shape, selected = selected, panel = true)
+		selected -> Modifier
+			.clip(shape)
+			.background(scheme.primaryContainer)
+		else -> Modifier
+			.clip(shape)
+			.background(scheme.surfaceContainerHigh)
+	}
+	val longName = element.longName.takeIf { it.isNotBlank() && !it.equals(element.shortName, ignoreCase = true) }
+
+	Box(
+		modifier = Modifier
+			.fillMaxWidth()
+			.heightIn(min = 64.dp)
+			.then(background)
+			.then(if (selected && !glass) Modifier.border(2.dp, scheme.primary, shape) else Modifier)
+			.clip(shape)
+			.then(
+				if (onClick != null) Modifier.clickable(
+					role = if (multiSelect) Role.Checkbox else Role.Button,
+					onClick = onClick
+				) else Modifier
+			)
+			.alpha(if (locked) 0.6f else 1f)
+			.padding(horizontal = 12.dp, vertical = 10.dp)
+	) {
+		Column(Modifier.align(Alignment.CenterStart)) {
+			Text(
+				element.shortName,
+				style = MaterialTheme.typography.titleMedium,
+				fontWeight = FontWeight.SemiBold,
+				color = if (selected) scheme.onPrimaryContainer else scheme.onSurface,
+				maxLines = 2,
+				overflow = TextOverflow.Ellipsis
+			)
+			if (longName != null || locked || selected) Row(
+				verticalAlignment = Alignment.CenterVertically,
+				modifier = Modifier.padding(top = 2.dp)
+			) {
+				if (locked || selected) {
+					Icon(
+						imageVector = if (locked) Icons.Outlined.Lock else Icons.Outlined.CheckCircle,
+						contentDescription = stringResource(if (locked) R.string.core_ui_picker_locked_item else R.string.core_ui_picker_selected),
+						tint = if (selected) scheme.primary else scheme.onSurfaceVariant,
+						modifier = Modifier
+							.padding(end = 4.dp)
+							.size(12.dp)
+					)
+				}
+				longName?.let {
+					Text(
+						it,
+						style = MaterialTheme.typography.bodySmall,
+						color = if (selected) scheme.onPrimaryContainer else scheme.onSurfaceVariant,
+						maxLines = 1,
+						overflow = TextOverflow.Ellipsis
+					)
+				}
+			}
+		}
+	}
+}
+
+/** Art wählen: eigener Plan, Klassen, Lehrkräfte, Räume – als Knöpfe in einer Reihe */
+@Composable
 fun ElementPickerTypeSelection(
 	selectedType: ElementType?,
 	hideTypeSelectionPersonal: Boolean = false,
 	onTypeChange: (ElementType?) -> Unit,
 	onDismiss: (success: Boolean) -> Unit = {},
-	onSelect: (selectedItem: Element?) -> Unit = {}
+	onSelect: (selectedItem: Element?) -> Unit = {},
+	modifier: Modifier = Modifier,
 ) {
-	NavigationBarInset {
-		if (!hideTypeSelectionPersonal)
-			NavigationBarItem(
-				icon = {
-					Icon(
-						painterResource(id = R.drawable.core_ui_personal),
-						contentDescription = null
-					)
-				},
-				label = {
-					AbbreviatedText(
-						text = stringResource(id = R.string.all_personal),
-						abbreviatedText = stringResource(id = R.string.all_personal_abbr)
-					)
-				},
-				selected = false,
-				onClick = {
-					onSelect(null)
-					onDismiss(true)
-				}
+	val glass = megaGlassEverywhere()
+	val shape = RoundedCornerShape(24.dp)
+	Row(
+		horizontalArrangement = Arrangement.spacedBy(4.dp),
+		modifier = modifier
+			.padding(horizontal = 16.dp)
+			.fillMaxWidth()
+			.then(
+				if (glass) Modifier.glassCard(shape, panel = true)
+				else Modifier
+					.clip(shape)
+					.background(MaterialTheme.colorScheme.surfaceContainerHigh)
 			)
+			.padding(4.dp)
+	) {
+		if (!hideTypeSelectionPersonal)
+			TypeSegment(painterResource(R.drawable.core_ui_personal), stringResource(R.string.core_ui_picker_personal), selected = false) {
+				onSelect(null)
+				onDismiss(true)
+			}
+		TypeSegment(painterResource(R.drawable.core_ui_classes), stringResource(R.string.core_ui_picker_classes), selectedType == ElementType.CLASS) {
+			onTypeChange(ElementType.CLASS)
+		}
+		TypeSegment(painterResource(R.drawable.core_ui_teachers), stringResource(R.string.core_ui_picker_teachers), selectedType == ElementType.TEACHER) {
+			onTypeChange(ElementType.TEACHER)
+		}
+		TypeSegment(painterResource(R.drawable.core_ui_rooms), stringResource(R.string.core_ui_picker_rooms), selectedType == ElementType.ROOM) {
+			onTypeChange(ElementType.ROOM)
+		}
+	}
+}
 
-		NavigationBarItem(
-			icon = {
-				Icon(
-					painterResource(id = R.drawable.core_ui_classes),
-					contentDescription = null
-				)
-			},
-			label = { Text(stringResource(id = R.string.all_classes)) },
-			selected = selectedType == ElementType.CLASS,
-			onClick = { onTypeChange(ElementType.CLASS) }
-		)
-		NavigationBarItem(
-			icon = {
-				Icon(
-					painterResource(id = R.drawable.core_ui_teachers),
-					contentDescription = null
-				)
-			},
-			label = { Text(stringResource(id = R.string.all_teachers)) },
-			selected = selectedType == ElementType.TEACHER,
-			onClick = { onTypeChange(ElementType.TEACHER) }
-		)
-		NavigationBarItem(
-			icon = {
-				Icon(
-					painterResource(id = R.drawable.core_ui_rooms),
-					contentDescription = null
-				)
-			},
-			label = { Text(stringResource(id = R.string.all_rooms)) },
-			selected = selectedType == ElementType.ROOM,
-			onClick = { onTypeChange(ElementType.ROOM) }
+@Composable
+private fun RowScope.TypeSegment(icon: Painter, label: String, selected: Boolean, onClick: () -> Unit) {
+	val scheme = MaterialTheme.colorScheme
+	val shape = RoundedCornerShape(20.dp)
+	val content = if (selected) scheme.onPrimaryContainer else scheme.onSurfaceVariant
+	Column(
+		horizontalAlignment = Alignment.CenterHorizontally,
+		modifier = Modifier
+			.weight(1f)
+			.clip(shape)
+			.then(if (selected) Modifier.background(scheme.primaryContainer) else Modifier)
+			.clickable(role = Role.Tab, onClick = onClick)
+			.padding(vertical = 8.dp, horizontal = 2.dp)
+	) {
+		Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(20.dp))
+		Text(
+			label,
+			style = MaterialTheme.typography.labelMedium,
+			fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+			color = content,
+			maxLines = 1,
+			overflow = TextOverflow.Ellipsis,
+			modifier = Modifier.padding(top = 2.dp)
 		)
 	}
 }

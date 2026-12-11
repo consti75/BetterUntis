@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
+<resources>
+    <string-array name="core_ui_changelog_2_7_0">
+        <item>“What\'s new?” window: after an update, the app shows all changes since your last version once</item>
+        <item>The update window lists the changes of all versions you skipped, not only the newest</item>
+        <item>Complete version history any time under Settings → Info</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_6_0">
+        <item>Pop-up windows in the new glass look (with the experimental glass mode), buttons in German</item>
+        <item>New timetable picker: search, tiles, type selection at the top and a section “No access” with lock</item>
+        <item>Settings are clearer: sub-pages for glass, colors, background and layout, grouped in cards</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_5_0">
+        <item>Adjustable glass look: colors behind the glass, opacity, blur, light edge, tint and live preview</item>
+        <item>20 new MEGA app icons with a new icon picker</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_4_0">
+        <item>Teacher lateness on the Wear OS watch: “Here now” saves the lateness</item>
+        <item>Reworked glass look: vivid colors, frosted glass with a light edge</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_3_0">
+        <item>Settings for teacher lateness: ask in every lesson or only for chosen teachers</item>
+        <item>Experimental “Glass look everywhere”</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_2_0">
+        <item>Big color picker and seven new palettes with color packs</item>
+        <item>Record teacher lateness with one tap, with an average per teacher</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_1">
+        <item>Absences: sums by reason with the full name instead of the abbreviation</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_0">
+        <item>Backup: export, import and automatic backups</item>
+        <item>Widgets “Timetable today” and “Messages of the day”</item>
+        <item>Hide subjects</item>
+        <item>Alarm clock before the first real lesson</item>
+        <item>Message attachments: view, fullscreen and share</item>
+        <item>Real-time mode “only on Wi-Fi”</item>
+        <item>Transfer profiles via QR code</item>
+        <item>Absence sums and colors for holiday and absence days</item>
+        <item>Export logs (login data is removed)</item>
+        <item>Updates inside the app and support for Obtainium</item>
+        <item>Transparent color packs and an opacity slider</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_5">
+        <item>Demo mode with a built-in practice server</item>
+        <item>Screenshots and donation link (Ko-fi) in the README, README in German and English</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_4">
+        <item>New app logo</item>
+        <item>“More” tab readable in dark mode</item>
+        <item>Proper releases on GitHub</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_3">
+        <item>New design is now standard</item>
+        <item>Bottom bar without labels repaired</item>
+        <item>Holidays shown on school days</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_2">
+        <item>Exams &amp; grades, own exams and exam reminders</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_1">
+        <item>Search in the settings</item>
+        <item>Profiles as glass cards</item>
+        <item>Login with two methods</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_0">
+        <item>New design: compact header, new time column, bottom bar and “More” page</item>
+        <item>Bar without labels, smooth tab switch, profile menu</item>
+        <item>“Now/Next” boxes, holiday countdown and lateness minutes</item>
+        <item>Homework: house stays visible, own color, check off</item>
+        <item>Smoother scrolling and weeks loaded in advance</item>
+        <item>App language: automatic or fixed</item>
+        <item>Timetable fits every screen, size adjustable</item>
+        <item>Real-time notification can be turned off</item>
+    </string-array>
+    <string-array name="core_ui_changelog_1_0_0">
+        <item>First version of MEGA Untis</item>
+    </string-array>
+</resources>

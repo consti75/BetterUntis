@@ -43,4 +43,28 @@ class UpdateVersionTest {
 		val body = "## Neue Funktionen\n\n- **Wecker**\n\n### Installieren\n- Handy\n\n<sub>Build 46</sub>"
 		assertEquals("Neue Funktionen\n\n- Wecker", UpdateVersion.cleanNotes(body))
 	}
+
+	@Test
+	fun historyPerVersionNewestFirst() {
+		val releases = listOf(
+			Triple(47, "2.5.0", "Version 2.5.0"),
+			Triple(49, "2.6.0", "Version 2.6.0 (master)"),
+			Triple(48, "2.6.0", "Version 2.6.0 (Zweig)"),
+			Triple(45, "2.4.0", ""),
+		)
+		assertEquals(
+			listOf("2.6.0" to "Version 2.6.0 (master)", "2.5.0" to "Version 2.5.0"),
+			UpdateVersion.historyOf(releases)
+		)
+	}
+
+	@Test
+	fun changelogBetweenVersions() {
+		val versions = com.sapuseven.untis.core.ui.changelog.Changelog.between("2.4.0", "2.6.0").map { it.version }
+		assertEquals(listOf("2.6.0", "2.5.0"), versions)
+		val all = com.sapuseven.untis.core.ui.changelog.Changelog.between(null, "2.6.0-DEBUG")
+		assertEquals("2.6.0", all.first().version)
+		assertEquals("1.0.0", all.last().version)
+		assertEquals(emptyList<Any>(), com.sapuseven.untis.core.ui.changelog.Changelog.between("2.6.0", "2.6.0"))
+	}
 }

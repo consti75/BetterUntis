@@ -798,4 +798,6 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_glass_group_general">General</string>
     <string name="feature_settings_mega_glass_group_colors">Colours behind the glass</string>
     <string name="feature_settings_mega_glass_group_glass">Glass &amp; light</string>
+    <string name="feature_settings_preference_info_changelog">What\'s new? (version history)</string>
+    <string name="feature_settings_preference_info_changelog_desc">All changes of every MEGA Untis version</string>
 </resources>

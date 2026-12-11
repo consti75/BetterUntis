@@ -787,4 +787,6 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_glass_group_general">Allgemein</string>
     <string name="feature_settings_mega_glass_group_colors">Farben hinter dem Glas</string>
     <string name="feature_settings_mega_glass_group_glass">Glas &amp; Licht</string>
+    <string name="feature_settings_preference_info_changelog">Was ist neu? (Versionsverlauf)</string>
+    <string name="feature_settings_preference_info_changelog_desc">Alle Änderungen jeder MEGA-Untis-Version</string>
 </resources>

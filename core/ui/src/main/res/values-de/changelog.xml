@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
+<resources>
+    <string-array name="core_ui_changelog_2_7_0">
+        <item>„Was ist neu?“-Fenster: Nach einem Update zeigt die App einmal alle Neuerungen seit deiner letzten Version</item>
+        <item>Das Update-Fenster zeigt die Änderungen aller verpassten Versionen, nicht nur der neuesten</item>
+        <item>Kompletter Versionsverlauf jederzeit unter Einstellungen → Info</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_6_0">
+        <item>Pop-up-Fenster in neuer Glas-Optik (mit experimentellem Glas-Modus), Knöpfe auf Deutsch</item>
+        <item>Neue Stundenplan-Auswahl: Suche, Kacheln, Typ-Auswahl oben und Bereich „Kein Zugriff“ mit Schloss</item>
+        <item>Übersichtlichere Einstellungen: Unterseiten für Glas, Farben, Hintergrund und Layout, in Karten gruppiert</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_5_0">
+        <item>Einstellbare Glas-Optik: Farben hinter dem Glas, Deckkraft, Unschärfe, Lichtkante, Tönung und Vorschau</item>
+        <item>20 neue MEGA-App-Symbole mit neuer Symbol-Auswahl</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_4_0">
+        <item>Verspätung der Lehrkraft auf der Wear-OS-Uhr: „Jetzt da“ speichert die Verspätung</item>
+        <item>Überarbeitete Glas-Optik: kräftige Farben, Milchglas mit Lichtkante</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_3_0">
+        <item>Einstellungen für die Verspätung der Lehrkraft: in jeder Stunde fragen oder nur bei ausgewählten Lehrkräften</item>
+        <item>Experimentelle „Glas-Optik überall“</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_2_0">
+        <item>Großer Farbwähler und sieben neue Paletten mit Farb-Paketen</item>
+        <item>Verspätung der Lehrkraft mit einem Tipp erfassen, mit Durchschnitt pro Lehrkraft</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_1">
+        <item>Fehlzeiten: Summen nach Grund mit ausgeschriebenem Namen statt Kürzel</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_1_0">
+        <item>Sicherung: exportieren, importieren und automatisch sichern</item>
+        <item>Widgets „Stundenplan heute“ und „Mitteilungen des Tages“</item>
+        <item>Fächer ausblenden</item>
+        <item>Wecker vor der ersten echten Stunde</item>
+        <item>Anhänge von Mitteilungen: ansehen, Vollbild und teilen</item>
+        <item>Echtzeit-Modus „nur im WLAN“</item>
+        <item>Profile per QR-Code übertragen</item>
+        <item>Fehlzeiten-Summen und Farben für Ferien- und Fehltage</item>
+        <item>Protokolle exportieren (Anmeldedaten werden entfernt)</item>
+        <item>Updates direkt in der App und Unterstützung für Obtainium</item>
+        <item>Transparente Farb-Pakete und Regler für die Deckkraft</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_5">
+        <item>Demo-Modus mit eingebautem Übungs-Server</item>
+        <item>Screenshots und Spenden-Link (Ko-fi) im README, README auf Deutsch und Englisch</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_4">
+        <item>Neues App-Logo</item>
+        <item>„Mehr“-Tab im Dunkelmodus lesbar</item>
+        <item>Richtige Releases auf GitHub</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_3">
+        <item>Neues Design ist jetzt fest eingebaut</item>
+        <item>Leiste ohne Beschriftung repariert</item>
+        <item>Ferien werden an Schultagen angezeigt</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_2">
+        <item>Prüfungen &amp; Noten, eigene Prüfungen und Prüfungs-Erinnerungen</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_1">
+        <item>Suche in den Einstellungen</item>
+        <item>Profile als Glas-Karten</item>
+        <item>Anmeldung mit zwei Anmeldewegen</item>
+    </string-array>
+    <string-array name="core_ui_changelog_2_0_0">
+        <item>Neues Design: kompakte Kopfzeile, neue Stunden-Spalte, Leiste unten und „Mehr“-Seite</item>
+        <item>Leiste ohne Beschriftung, weicher Tab-Wechsel, Profilmenü</item>
+        <item>„Jetzt/Nächste“-Kästchen, Ferien-Countdown und Verspätungsminuten</item>
+        <item>Hausaufgaben: Haus bleibt stehen, eigene Farbe, abhaken</item>
+        <item>Flüssigeres Wischen und Wochen im Voraus laden</item>
+        <item>App-Sprache: automatisch oder fest</item>
+        <item>Stundenplan passt sich jedem Bildschirm an, Größe einstellbar</item>
+        <item>Dauerhafte Echtzeit-Benachrichtigung abschaltbar</item>
+    </string-array>
+    <string-array name="core_ui_changelog_1_0_0">
+        <item>Erste Version von MEGA Untis</item>
+    </string-array>
+</resources>

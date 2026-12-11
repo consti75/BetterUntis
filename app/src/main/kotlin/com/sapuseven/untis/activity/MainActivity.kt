@@ -154,13 +154,28 @@ class MainActivity : ComponentActivity() {
 						ErrorReportDialog(afterCrash = true, onDismiss = { pendingCrash = false })
 					}
 
+					// MEGA Untis: nach einem Update einmal „Was ist neu?“ mit allen Versionen seit der zuletzt gesehenen
+					var whatsNew by remember {
+						mutableStateOf(com.sapuseven.untis.core.ui.changelog.Changelog.pendingAfterUpdate(this@MainActivity))
+					}
+					if (whatsNew.isNotEmpty() && (!pendingCrash || !reportingEnabled)) {
+						com.sapuseven.untis.core.ui.changelog.WhatsNewDialog(
+							entries = whatsNew,
+							afterUpdate = true,
+							onDismiss = {
+								com.sapuseven.untis.core.ui.changelog.Changelog.markSeen(this@MainActivity)
+								whatsNew = emptyList()
+							}
+						)
+					}
+
 					// MEGA Untis: beim Start höchstens einmal am Tag nach Updates suchen (abschaltbar)
 					var update by remember { mutableStateOf<com.sapuseven.untis.core.ui.update.UpdateInfo?>(null) }
 					androidx.compose.runtime.LaunchedEffect(Unit) {
 						update = checkForUpdateOnStart()
 					}
 					update?.let { info ->
-						if (!pendingCrash || !reportingEnabled) {
+						if ((!pendingCrash || !reportingEnabled) && whatsNew.isEmpty()) {
 							com.sapuseven.untis.core.ui.update.AppUpdateDialog(
 								info = info,
 								onDismiss = { update = null },

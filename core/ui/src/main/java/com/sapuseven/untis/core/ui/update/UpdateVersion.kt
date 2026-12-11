@@ -52,4 +52,16 @@ object UpdateVersion {
 				.replace("`", "")
 		}
 		.trim()
+
+	/**
+	 * Fasst Releases (Build, Version, Text) zu einer Liste je Version zusammen:
+	 * neueste Version zuerst, je Version der Text des neuesten Builds, leere Texte fallen weg.
+	 */
+	fun historyOf(releases: List<Triple<Int, String, String>>): List<Pair<String, String>> =
+		releases
+			.filter { it.third.isNotBlank() }
+			.sortedByDescending { it.first }
+			.distinctBy { it.second }
+			.sortedWith { a, b -> compare(versionOf(b.second) ?: emptyList(), versionOf(a.second) ?: emptyList()) }
+			.map { it.second to it.third }
 }

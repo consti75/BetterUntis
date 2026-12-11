@@ -26,6 +26,8 @@ data class UpdateInfo(
 	val apkUrl: String,
 	val apkSize: Long,
 	val pageUrl: String,
+	/** Änderungen aller neueren Versionen (Version → Text), neueste zuerst; leer = nur [notes] */
+	val history: List<Pair<String, String>> = emptyList(),
 )
 
 /**
@@ -34,6 +36,7 @@ data class UpdateInfo(
  */
 object AppUpdater {
 	const val LATEST_URL = "https://api.github.com/repos/consti75/BetterUntis/releases/latest"
+	const val LIST_URL = "https://api.github.com/repos/consti75/BetterUntis/releases?per_page=30"
 	const val RELEASES_PAGE = "https://github.com/consti75/BetterUntis/releases/latest"
 	private const val DIR = "updates"
 	private const val MAX_SIZE = 200L * 1024 * 1024
@@ -83,7 +86,36 @@ object AppUpdater {
 	/** Neues Release, falls neuer als die installierte App; sonst null */
 	suspend fun check(context: Context): UpdateInfo? {
 		val info = fetchLatest() ?: return null
-		return info.takeIf { UpdateVersion.isNewer(it.tag, it.version, currentVersion(context), currentBuild) }
+		val installed = currentVersion(context)
+		if (!UpdateVersion.isNewer(info.tag, info.version, installed, currentBuild)) return null
+		// Änderungen aller verpassten Versionen dazuholen; klappt das nicht, bleibt es bei den neuesten
+		val history = runCatching { fetchHistory(installed) }.getOrNull().orEmpty()
+		return if (history.size > 1) info.copy(history = history) else info
+	}
+
+	/** Release-Texte aller Versionen, die neuer als die installierte sind (je Version das neueste Release) */
+	private suspend fun fetchHistory(installed: String): List<Pair<String, String>> = withContext(Dispatchers.IO) {
+		val connection = (URL(LIST_URL).openConnection() as HttpURLConnection).apply {
+			connectTimeout = 15_000
+			readTimeout = 15_000
+			setRequestProperty("Accept", "application/vnd.github+json")
+			setRequestProperty("User-Agent", "MEGA-Untis-App")
+		}
+		try {
+			if (connection.responseCode != HttpURLConnection.HTTP_OK) throw IOException("HTTP ${connection.responseCode}")
+			val array = org.json.JSONArray(connection.inputStream.bufferedReader().use { it.readText() })
+			val releases = (0 until array.length()).map { array.getJSONObject(it) }
+				.filter { !it.optBoolean("draft") && !it.optBoolean("prerelease") }
+				.mapNotNull { json ->
+					val tag = json.optString("tag_name")
+					val version = UpdateVersion.versionOf(json.optString("name"))?.joinToString(".") ?: return@mapNotNull null
+					if (!UpdateVersion.isNewer(tag, version, installed, currentBuild)) return@mapNotNull null
+					Triple(UpdateVersion.buildOf(tag) ?: 0, version, UpdateVersion.cleanNotes(json.optString("body")))
+				}
+			UpdateVersion.historyOf(releases)
+		} finally {
+			connection.disconnect()
+		}
 	}
 
 	/** Lädt die APK in den Cache; [onProgress] bekommt 0..1 (oder -1, wenn die Größe unbekannt ist) */

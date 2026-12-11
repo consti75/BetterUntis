@@ -107,4 +107,11 @@
     <string name="core_ui_picker_classes">Klassen</string>
     <string name="core_ui_picker_teachers">Lehrkräfte</string>
     <string name="core_ui_picker_rooms">Räume</string>
+    <string name="core_ui_whats_new_title">Was ist neu?</string>
+    <string name="core_ui_whats_new_history">Versionsverlauf</string>
+    <string name="core_ui_whats_new_since">Alles, was sich in den %1$d Versionen seit deinem letzten Update geändert hat:</string>
+    <string name="core_ui_whats_new_ok">Alles klar</string>
+    <string name="core_ui_whats_new_version">Version %1$s</string>
+    <string name="core_ui_update_more_versions">Änderungen aller Versionen seit deiner:</string>
+    <string name="core_ui_update_after_hint">Nach dem Update zeigt die App alle Neuerungen noch einmal im Überblick.</string>
 </resources>

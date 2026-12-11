@@ -145,7 +145,21 @@ private fun UpdateDialogContent(
 							stringResource(R.string.core_ui_update_installed, AppUpdater.currentVersion(context)),
 							style = MaterialTheme.typography.bodySmall
 						)
-						if (current.info.notes.isNotBlank()) {
+						val history = current.info.history
+						if (history.size > 1) {
+							// MEGA Untis: Änderungen aller verpassten Versionen, neueste oben
+							Text(stringResource(R.string.core_ui_update_more_versions), style = MaterialTheme.typography.titleSmall)
+							Column(
+								verticalArrangement = Arrangement.spacedBy(12.dp),
+								modifier = Modifier
+									.heightIn(max = 320.dp)
+									.verticalScroll(rememberScrollState())
+							) {
+								history.forEach { (_, notes) ->
+									Text(notes, style = MaterialTheme.typography.bodyMedium)
+								}
+							}
+						} else if (current.info.notes.isNotBlank()) {
 							Text(stringResource(R.string.core_ui_update_changes), style = MaterialTheme.typography.titleSmall)
 							Text(
 								current.info.notes,
@@ -155,6 +169,7 @@ private fun UpdateDialogContent(
 									.verticalScroll(rememberScrollState())
 							)
 						}
+						Text(stringResource(R.string.core_ui_update_after_hint), style = MaterialTheme.typography.bodySmall)
 					}
 
 					is UpdateState.Downloading -> {

@@ -104,6 +104,28 @@ fun SettingsCategoryAbout(navController: NavController, viewModel: com.sapuseven
 			}
 		)
 
+		// MEGA Untis: kompletter Versionsverlauf („Was ist neu?“), in der App eingebaut
+		var showChangelog by remember { mutableStateOf(false) }
+		Preference(
+			title = { Text(stringResource(R.string.feature_settings_preference_info_changelog)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_info_changelog),
+			summary = { Text(stringResource(R.string.feature_settings_preference_info_changelog_desc)) },
+			onClick = { showChangelog = true },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_info_changelog),
+					contentDescription = null
+				)
+			}
+		)
+		if (showChangelog) {
+			com.sapuseven.untis.core.ui.changelog.WhatsNewDialog(
+				entries = remember { com.sapuseven.untis.core.ui.changelog.Changelog.between(null, versionName) },
+				afterUpdate = false,
+				onDismiss = { showChangelog = false }
+			)
+		}
+
 		// MEGA Untis: Updates aus den GitHub-Releases (nur in der selbst verteilten Version)
 		if (AppUpdater.enabled) {
 			var showUpdateCheck by remember { mutableStateOf(false) }

@@ -151,7 +151,7 @@ object AppUpdater {
 		}
 		try {
 			if (connection.responseCode != HttpURLConnection.HTTP_OK) throw IOException("HTTP ${connection.responseCode}")
-			val total = connection.contentLengthLong.takeIf { it > 0 } ?: info.apkSize.takeIf { it > 0 } ?: -1L
+			val total = connection.contentLength.toLong().takeIf { it > 0 } ?: info.apkSize.takeIf { it > 0 } ?: -1L
 			if (total > MAX_SIZE) throw IOException("Datei zu groß")
 			var done = 0L
 			var lastReported = -1

@@ -212,7 +212,7 @@ private fun LoadingCard(state: StatisticsState.Loading) {
 
 @Composable
 private fun SummaryCard(result: TimetableStatisticsResult, missingWeeks: Int) {
-	val locale = LocalConfiguration.current.locales[0]
+	val locale = (androidx.core.os.ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: java.util.Locale.getDefault())
 	val format = remember(locale) { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale) }
 	StatCard(highlighted = true) {
 		Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {

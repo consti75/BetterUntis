@@ -61,7 +61,8 @@ object LogExport {
 			.redirectErrorStream(true)
 			.start()
 		val text = process.inputStream.bufferedReader().use { it.readText() }
-		process.waitFor(5, TimeUnit.SECONDS)
+		// waitFor mit Zeitlimit gibt es erst ab Android 8; readText() wartet ohnehin aufs Ende
+		if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) process.waitFor(5, TimeUnit.SECONDS)
 		process.destroy()
 		ErrorReport.redact(text)
 	}.getOrElse { "Protokoll konnte nicht gelesen werden: ${it.javaClass.simpleName}" }

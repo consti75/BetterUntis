@@ -1,8 +1,8 @@
 package com.sapuseven.untis.core.ui.common
 
-import android.text.Html
 import android.util.LruCache
 import androidx.compose.foundation.background
+import androidx.core.text.HtmlCompat
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -238,9 +238,8 @@ object LinkPreviewLoader {
 			it.groupValues[1].lowercase() to (it.groupValues[3].ifEmpty { it.groupValues[4] })
 		}
 
-	@Suppress("DEPRECATION")
 	private fun decode(s: String): String =
-		Html.fromHtml(s, Html.FROM_HTML_MODE_LEGACY).toString().replace(Regex("\\s+"), " ").trim()
+		HtmlCompat.fromHtml(s, HtmlCompat.FROM_HTML_MODE_LEGACY).toString().replace(Regex("\\s+"), " ").trim()
 
 	/** GET mit bis zu 5 Weiterleitungen (auch http→https). Gibt Text und End-URL zurück. */
 	private fun get(start: String, htmlOnly: Boolean = false): Pair<String, String>? {

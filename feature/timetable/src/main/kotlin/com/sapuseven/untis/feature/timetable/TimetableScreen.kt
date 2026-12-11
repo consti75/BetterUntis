@@ -401,7 +401,7 @@ private fun MegaTimetableTopBar(
 	glance: (@Composable () -> Unit)? = null,
 	userAction: @Composable () -> Unit,
 ) {
-	val locale = LocalConfiguration.current.locales[0]
+	val locale = (androidx.core.os.ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: java.util.Locale.getDefault())
 	val dateFormat = remember(locale) {
 		DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "dMMM"), locale)
 	}

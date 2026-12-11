@@ -33,7 +33,7 @@ private class EventComparator : Comparator<TimelineEvent> {
 // Based on https://stackoverflow.com/questions/53215825/return-optimized-x-coordinates-to-normalize-maximize-area-for-an-array-of-rectan#answer-53222638
 // (Archive: https://web.archive.org/web/20230222010425/https://stackoverflow.com/questions/53215825/return-optimized-x-coordinates-to-normalize-maximize-area-for-an-array-of-rectan)
 internal fun <T> arrangeEvents(events: List<WeekViewEvent<T>>, maxSimultaneous: Int) {
-	val eventQueue: PriorityQueue<TimelineEvent> = PriorityQueue(EventComparator())
+	val eventQueue: PriorityQueue<TimelineEvent> = PriorityQueue(11, EventComparator()) // MEGA Untis: PriorityQueue(Comparator) gibt es erst ab Android 7
 	val regionQueue: Queue<TimelineEvent> = LinkedList()
 	val startedEventIds: MutableList<Int> = mutableListOf()
 

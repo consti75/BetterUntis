@@ -1,5 +1,23 @@
 package com.sapuseven.untis.feature.infocenter.pages.messages
 
+import androidx.compose.runtime.getValue
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.height
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
+import com.sapuseven.untis.core.ui.mega.MegaGlassDefaults
+import com.sapuseven.untis.core.ui.mega.MegaGlassPage
+import com.sapuseven.untis.core.ui.mega.glassCard
+import com.sapuseven.untis.core.ui.mega.megaScreenColor
+import com.sapuseven.untis.core.ui.mega.megaTopBarColors
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
@@ -41,12 +59,10 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.InputChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -90,10 +106,19 @@ fun ComposeMessageScreen(
 		if (viewModel.writing && reply == null) viewModel.writing = false else onClose()
 	}
 
-	Surface(modifier = Modifier.fillMaxSize()) {
+	// MEGA Untis: wie die übrigen Seiten – deckender Grund, mit „Glas-Optik überall“ der Farbverlauf
+	Box(
+		Modifier
+			.fillMaxSize()
+			.background(MaterialTheme.colorScheme.background)
+	) {
+	MegaGlassPage {
 		Scaffold(
+			containerColor = megaScreenColor(),
+			contentColor = MaterialTheme.colorScheme.onBackground,
 			topBar = {
 				TopAppBar(
+					colors = megaTopBarColors(TopAppBarDefaults.topAppBarColors()),
 					title = {
 						androidx.compose.animation.Crossfade(viewModel.writing, label = "ComposeTitle") { writing ->
 							Text(
@@ -141,7 +166,12 @@ fun ComposeMessageScreen(
 						Button(
 							onClick = { viewModel.writing = true },
 							enabled = viewModel.selected.isNotEmpty(),
-							modifier = Modifier.fillMaxWidth()
+							shape = RoundedCornerShape(50),
+							colors = ButtonDefaults.buttonColors(
+								disabledContainerColor = MegaGlassDefaults.containerColor().compositeOver(MaterialTheme.colorScheme.background),
+								disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+							),
+							modifier = Modifier.fillMaxWidth().height(54.dp)
 						) {
 							Text(
 								if (viewModel.selected.isEmpty()) stringResource(R.string.feature_infocenter_mega_compose_pick_hint)
@@ -167,6 +197,7 @@ fun ComposeMessageScreen(
 				else PickPage(viewModel)
 			}
 		}
+	}
 	}
 }
 
@@ -214,36 +245,44 @@ private fun PickPage(viewModel: ComposeMessageViewModel) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RecipientRow(person: MessageRecipient, selected: Boolean, onClick: () -> Unit) {
+	// MEGA Untis: Karte wie die Kacheln der Stundenplan-Auswahl; Auswahl = hervorgehobene Karte + runder Haken
+	val shape = RoundedCornerShape(20.dp)
+	val scheme = MaterialTheme.colorScheme
+	val badge by animateColorAsState(if (selected) scheme.primary else scheme.primary.copy(alpha = 0.18f), label = "recipientBadge")
 	Row(
 		verticalAlignment = Alignment.CenterVertically,
 		modifier = Modifier
 			.fillMaxWidth()
+			.padding(horizontal = 16.dp, vertical = 4.dp)
+			.glassCard(shape, selected = selected, panel = true)
+			.clip(shape)
 			.clickable(onClick = onClick)
-			.padding(horizontal = 16.dp, vertical = 8.dp)
+			.padding(horizontal = 12.dp, vertical = 10.dp)
 	) {
 		Box(
 			contentAlignment = Alignment.Center,
 			modifier = Modifier
-				.size(44.dp)
-				.background(
-					if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondaryContainer,
-					CircleShape
-				)
+				.size(42.dp)
+				.background(badge, CircleShape)
 		) {
 			Text(
 				person.name.firstOrNull()?.uppercase() ?: "?",
 				style = MaterialTheme.typography.titleMedium,
 				fontWeight = FontWeight.Bold,
-				color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSecondaryContainer
+				color = if (selected) scheme.onPrimary else scheme.primary
 			)
 		}
-		Spacer(Modifier.width(14.dp))
+		Spacer(Modifier.width(12.dp))
 		Column(Modifier.weight(1f)) {
-			Text(person.name, style = MaterialTheme.typography.bodyLarge)
+			Text(
+				person.name,
+				style = MaterialTheme.typography.bodyLarge,
+				fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal
+			)
 			if (person.tags.isNotEmpty()) {
-				FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 2.dp)) {
+				FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 4.dp)) {
 					person.tags.forEach { tag ->
-						Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.surfaceContainerHighest) {
+						Surface(shape = RoundedCornerShape(50), color = scheme.primary.copy(alpha = 0.14f), contentColor = scheme.onSurface) {
 							Text(
 								tag,
 								style = MaterialTheme.typography.labelMedium,
@@ -254,7 +293,19 @@ private fun RecipientRow(person: MessageRecipient, selected: Boolean, onClick: (
 				}
 			}
 		}
-		Checkbox(checked = selected, onCheckedChange = { onClick() })
+		// runder Haken statt eckigem Kästchen
+		Box(
+			contentAlignment = Alignment.Center,
+			modifier = Modifier
+				.padding(start = 8.dp)
+				.size(26.dp)
+				.background(if (selected) scheme.primary else Color.Transparent, CircleShape)
+				.border(2.dp, if (selected) scheme.primary else scheme.outline, CircleShape)
+		) {
+			androidx.compose.animation.AnimatedVisibility(visible = selected, enter = scaleIn() + fadeIn(), exit = scaleOut() + fadeOut()) {
+				Icon(Icons.Outlined.Check, contentDescription = null, tint = scheme.onPrimary, modifier = Modifier.size(18.dp))
+			}
+		}
 	}
 }
 
@@ -272,10 +323,16 @@ private fun WritePage(viewModel: ComposeMessageViewModel, canChangeRecipients: B
 		Text(stringResource(R.string.feature_infocenter_mega_compose_to), style = MaterialTheme.typography.labelLarge)
 		FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
 			viewModel.selected.forEach { person ->
-				InputChip(
-					selected = true,
-					onClick = { if (canChangeRecipients) viewModel.writing = false },
-					label = { Text(person.name) },
+				val pill = RoundedCornerShape(50)
+				Text(
+					person.name,
+					style = MaterialTheme.typography.labelLarge,
+					modifier = Modifier
+						.padding(vertical = 4.dp)
+						.glassCard(pill, selected = true, panel = true)
+						.clip(pill)
+						.clickable(enabled = canChangeRecipients) { viewModel.writing = false }
+						.padding(horizontal = 14.dp, vertical = 8.dp)
 				)
 			}
 			if (canChangeRecipients) {
@@ -290,6 +347,8 @@ private fun WritePage(viewModel: ComposeMessageViewModel, canChangeRecipients: B
 			onValueChange = { viewModel.subject = it; viewModel.clearError() },
 			label = { Text(stringResource(R.string.feature_infocenter_mega_compose_subject)) },
 			singleLine = true,
+			shape = RoundedCornerShape(18.dp),
+			colors = fieldColors(),
 			keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
 			modifier = Modifier.fillMaxWidth()
 		)
@@ -298,12 +357,14 @@ private fun WritePage(viewModel: ComposeMessageViewModel, canChangeRecipients: B
 			onValueChange = { viewModel.content = it; viewModel.clearError() },
 			label = { Text(stringResource(R.string.feature_infocenter_mega_compose_content)) },
 			minLines = 8,
+			shape = RoundedCornerShape(18.dp),
+			colors = fieldColors(),
 			keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
 			modifier = Modifier.fillMaxWidth()
 		)
 
 		(viewModel.sendState as? ComposeMessageViewModel.SendState.Error)?.let { error ->
-			Surface(color = MaterialTheme.colorScheme.errorContainer, shape = MaterialTheme.shapes.medium) {
+			Surface(color = MaterialTheme.colorScheme.errorContainer, shape = RoundedCornerShape(18.dp)) {
 				Text(
 					error.message,
 					color = MaterialTheme.colorScheme.onErrorContainer,
@@ -315,7 +376,12 @@ private fun WritePage(viewModel: ComposeMessageViewModel, canChangeRecipients: B
 		Button(
 			onClick = viewModel::send,
 			enabled = viewModel.canSend,
-			modifier = Modifier.fillMaxWidth()
+			shape = RoundedCornerShape(50),
+			colors = ButtonDefaults.buttonColors(
+				disabledContainerColor = MegaGlassDefaults.containerColor().compositeOver(MaterialTheme.colorScheme.background),
+				disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+			),
+			modifier = Modifier.fillMaxWidth().height(54.dp)
 		) {
 			if (viewModel.sendState == ComposeMessageViewModel.SendState.Sending) {
 				CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
@@ -338,4 +404,12 @@ private fun groupLabel(type: String): String = stringResource(
 		"STUDENT", "STUDENTS" -> R.string.feature_infocenter_mega_group_students
 		else -> R.string.feature_infocenter_mega_group_others
 	}
+)
+
+/** Eingabefelder: getönte (Glas-)Fläche mit feinem Rand, passend zu den Karten */
+@Composable
+private fun fieldColors() = OutlinedTextFieldDefaults.colors(
+	focusedContainerColor = MegaGlassDefaults.containerColor(),
+	unfocusedContainerColor = MegaGlassDefaults.containerColor(),
+	unfocusedBorderColor = MegaGlassDefaults.borderColor(),
 )

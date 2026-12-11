@@ -49,6 +49,7 @@
 
 ### 📅 Stundenplan
 - Modernes Design mit schwebender Glas-Leiste, Wochenansicht und Zoom
+- **Glas-Optik überall** (experimentell): durchscheinende Glas-Karten mit feinem Rand auf einem sanften Farbverlauf in der ganzen App
 - **Jetzt / Nächste Stunde** als Kästchen oben (oder als Markierung im Plan – umschaltbar)
 - **Ferien-Countdown:** „Weihnachtsferien in 9 Schultagen“, in den Ferien „in 5 Tagen ist wieder Schule“
 - Vertretung, Raumänderung, Ausfall, fehlende Lehrkraft und Prüfungen farbig markiert
@@ -78,7 +79,7 @@
 ### 🛏️ Fehlzeiten
 - Alle Abwesenheiten des Schuljahres: entschuldigt, nicht entschuldigt, offen
 - Verspätungen in **Minuten** und umgerechnet in Schulstunden (45 Minuten)
-- **Verspätung der Lehrkraft:** in der Stunde auf „Lehrkraft ist jetzt da“ tippen – die App zählt die Minuten und zeigt den Durchschnitt pro Lehrkraft (auf Wunsch mit Benachrichtigung zu Stundenbeginn)
+- **Verspätung der Lehrkraft:** in der Stunde auf „Lehrkraft ist jetzt da“ tippen – die App zählt die Minuten und zeigt den Durchschnitt pro Lehrkraft. Benachrichtigung zu Stundenbeginn **bei jeder Stunde** oder nur bei **ausgewählten Lehrkräften** (Einstellungen → Benachrichtigungen)
 - **Summen nach Grund** (z. B. Krankheit, Arzttermin)
 
 ### ⌚ Uhr-App (Wear OS)

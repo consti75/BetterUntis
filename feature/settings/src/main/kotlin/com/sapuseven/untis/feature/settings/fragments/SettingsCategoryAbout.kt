@@ -30,7 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.sapuseven.compose.protostore.ui.preferences.Preference
-import com.sapuseven.compose.protostore.ui.preferences.PreferenceGroup
+import com.sapuseven.untis.feature.settings.preference.PreferenceGroup
 import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
 import com.sapuseven.untis.core.ui.update.AppUpdateCheckDialog
 import com.sapuseven.untis.core.ui.update.AppUpdater

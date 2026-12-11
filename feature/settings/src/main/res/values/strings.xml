@@ -785,4 +785,17 @@ Replace: the data of these profiles is replaced by the backup.</string>
         <item>Plain (no colours)</item>
     </string-array>
     <string name="feature_settings_mega_dialog_cancel">Cancel</string>
+    <string name="feature_settings_mega_category_more_design">More design</string>
+    <string name="feature_settings_mega_category_display">Display</string>
+    <string name="feature_settings_mega_page_colors">Lesson colours</string>
+    <string name="feature_settings_mega_page_colors_desc">Normal lessons, preview lessons, changes, exams and cancellations</string>
+    <string name="feature_settings_mega_page_background">Background &amp; holidays</string>
+    <string name="feature_settings_mega_page_background_desc">Background colours, time line and holiday pictures</string>
+    <string name="feature_settings_mega_page_layout">Size &amp; font</string>
+    <string name="feature_settings_mega_page_layout_desc">Spacing, corners and text of the lessons</string>
+    <string name="feature_settings_mega_page_glass_on">On – %1$s</string>
+    <string name="feature_settings_mega_page_glass_off">Glass look everywhere, colours, opacity and blur</string>
+    <string name="feature_settings_mega_glass_group_general">General</string>
+    <string name="feature_settings_mega_glass_group_colors">Colours behind the glass</string>
+    <string name="feature_settings_mega_glass_group_glass">Glass &amp; light</string>
 </resources>

@@ -23,7 +23,7 @@ import com.google.accompanist.permissions.rememberPermissionState
 import com.sapuseven.untis.feature.settings.preference.ListPreference
 import com.sapuseven.compose.protostore.ui.preferences.NumericInputPreference
 import com.sapuseven.compose.protostore.ui.preferences.Preference
-import com.sapuseven.compose.protostore.ui.preferences.PreferenceGroup
+import com.sapuseven.untis.feature.settings.preference.PreferenceGroup
 import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
 import com.sapuseven.untis.core.datastore.model.NotificationVisibility
 import com.sapuseven.untis.core.ui.common.disabled

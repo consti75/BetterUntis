@@ -20,6 +20,11 @@ import com.sapuseven.untis.feature.settings.fragments.SettingsCategoryAboutLibra
 import com.sapuseven.untis.feature.settings.fragments.SettingsCategoryGeneral
 import com.sapuseven.untis.feature.settings.fragments.SettingsCategoryNotifications
 import com.sapuseven.untis.feature.settings.fragments.SettingsCategoryStyling
+import com.sapuseven.untis.feature.settings.fragments.SettingsGlass
+import com.sapuseven.untis.feature.settings.fragments.SettingsStylingBackground
+import com.sapuseven.untis.feature.settings.fragments.SettingsStylingColors
+import com.sapuseven.untis.feature.settings.fragments.SettingsStylingLayout
+import com.sapuseven.untis.feature.settings.fragments.StylingPage
 import com.sapuseven.untis.feature.settings.fragments.SettingsSubjectColors
 import com.sapuseven.untis.feature.settings.fragments.SettingsCategoryTimetable
 import kotlinx.serialization.Serializable
@@ -38,6 +43,19 @@ data object SettingsRoute {
 	/** Eigene Farben pro Fach */
 	@Serializable
 	data object SubjectColors
+
+	/** Unterseiten von „Design“ (MEGA Untis) */
+	@Serializable
+	data object Glass
+
+	@Serializable
+	data object StylingColors
+
+	@Serializable
+	data object StylingBackground
+
+	@Serializable
+	data object StylingLayout
 
 	@Serializable
 	data class Timetable(@StringRes val highlightTitle: Int = -1)
@@ -95,8 +113,57 @@ fun NavGraphBuilder.settingsScreen(
 			) { viewModel ->
 				SettingsCategoryStyling(
 					viewModel,
+					onOpenSubjectColors = { navController.navigate(SettingsRoute.SubjectColors) },
+					onOpenPage = { page ->
+						navController.navigate(
+							when (page) {
+								StylingPage.GLASS -> SettingsRoute.Glass
+								StylingPage.COLORS -> SettingsRoute.StylingColors
+								StylingPage.BACKGROUND -> SettingsRoute.StylingBackground
+								StylingPage.LAYOUT -> SettingsRoute.StylingLayout
+							}
+						)
+					}
+				)
+			}
+		}
+
+		composable<SettingsRoute.Glass> {
+			SettingsCategoryScreen(
+				navController = navController,
+				title = stringResource(id = R.string.feature_settings_mega_category_glass)
+			) { viewModel ->
+				SettingsGlass(viewModel)
+			}
+		}
+
+		composable<SettingsRoute.StylingColors> {
+			SettingsCategoryScreen(
+				navController = navController,
+				title = stringResource(id = R.string.feature_settings_mega_page_colors)
+			) { viewModel ->
+				SettingsStylingColors(
+					viewModel,
 					onOpenSubjectColors = { navController.navigate(SettingsRoute.SubjectColors) }
 				)
+			}
+		}
+
+		composable<SettingsRoute.StylingBackground> {
+			SettingsCategoryScreen(
+				navController = navController,
+				title = stringResource(id = R.string.feature_settings_mega_page_background)
+			) { viewModel ->
+				SettingsStylingBackground(viewModel)
+			}
+		}
+
+		composable<SettingsRoute.StylingLayout> {
+			SettingsCategoryScreen(
+				navController = navController,
+				title = stringResource(id = R.string.feature_settings_mega_page_layout)
+			) { viewModel ->
+				SettingsStylingLayout(viewModel)
 			}
 		}
 

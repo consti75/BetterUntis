@@ -20,6 +20,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -45,7 +49,7 @@ import com.sapuseven.compose.protostore.ui.preferences.ConfirmDialogPreference
 import com.sapuseven.untis.feature.settings.preference.ListPreference
 import com.sapuseven.compose.protostore.ui.preferences.NumericInputPreference
 import com.sapuseven.compose.protostore.ui.preferences.Preference
-import com.sapuseven.compose.protostore.ui.preferences.PreferenceGroup
+import com.sapuseven.untis.feature.settings.preference.PreferenceGroup
 import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
 import com.sapuseven.untis.core.datastore.model.DarkTheme
 import com.sapuseven.untis.core.datastore.model.PeriodTransition
@@ -59,18 +63,19 @@ import com.sapuseven.untis.feature.settings.SettingsViewModel
 import com.sapuseven.untis.feature.settings.util.withDefault
 
 /**
- * Design-Einstellungen (MEGA Untis).
+ * Design-Einstellungen (MEGA Untis) – Übersicht.
  *
- * Oben eine Live-Vorschau, darunter: Farben normaler Stunden, Farben für Änderungen,
- * Größe & Schrift der Stunden, Hintergrund und App-Design.
+ * Oben Live-Vorschau und Farbpakete, darunter Links zu den Unterseiten (Glas-Optik, Stundenfarben,
+ * Hintergrund & Ferien, Größe & Schrift) und direkt die App-Einstellungen (Designfarbe, dunkles
+ * Design, App-Symbol, Anzeige). Früher stand alles auf einer sehr langen Seite.
  */
 @Composable
 fun SettingsCategoryStyling(
 	viewModel: SettingsViewModel,
 	onOpenSubjectColors: () -> Unit = {},
+	onOpenPage: (StylingPage) -> Unit = {},
 ) {
 	val defaultThemeColor = MaterialTheme.colorScheme.primary
-	val standardLabel = stringResource(R.string.feature_settings_mega_standard)
 
 	val settings by viewModel.userSettingsDataSource.getSettings().collectAsState(initial = null)
 
@@ -78,10 +83,86 @@ fun SettingsCategoryStyling(
 
 	ColorPresetRow(settings, Modifier.searchTarget(R.string.feature_settings_mega_presets)) { viewModel.applyColorPreset(it) }
 
-	// Glas-Optik: Farben, Deckkraft, Unschärfe, Lichtkante (mit Vorschau)
-	SettingsGlassGroup(viewModel, settings)
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_more_design)) {
+		StylingPage.entries.forEach { page ->
+			Preference(
+				title = { Text(stringResource(page.title)) },
+				summary = { Text(page.summary(settings)) },
+				leadingContent = { Icon(painterResource(page.icon), contentDescription = null) },
+				trailingContent = { _ -> Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null) },
+				onClick = { onOpenPage(page) }
+			)
+		}
+	}
 
-	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_new_design)) {
+	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_category_styling_themes)) {
+		ColorPreference(
+			title = { Text(stringResource(R.string.feature_settings_preferences_theme_color)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preferences_theme_color),
+			summary = { Text(stringResource(R.string.feature_settings_mega_theme_color_desc)) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_timetable_format_paint),
+					contentDescription = null
+				)
+			},
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.themeColor.withDefault(it.hasThemeColor(), defaultThemeColor.toArgb()) },
+			onValueChange = {
+				themeColor = it ?: run { clearThemeColor(); return@ColorPreference }
+			},
+			defaultColor = defaultThemeColor,
+			defaultColorLabel = stringResource(id = R.string.feature_settings_preferences_theme_color_system)
+		)
+
+		ListPreference(
+			title = { Text(stringResource(R.string.feature_settings_preference_dark_theme)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_dark_theme),
+			supportingContent = { value, _ -> Text(value.second) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_timetable_brightness_medium),
+					contentDescription = null
+				)
+			},
+			entries = stringArrayResource(id = R.array.feature_settings_preference_dark_theme_values),
+			entryLabels = stringArrayResource(id = R.array.feature_settings_preference_dark_theme),
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.darkTheme.number.toString() },
+			onValueChange = { darkTheme = DarkTheme.forNumber(it.toInt()) }
+		)
+
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_preference_dark_theme_oled)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_dark_theme_oled),
+			summary = { Text(stringResource(R.string.feature_settings_preference_dark_theme_oled_desc)) },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_timetable_format_oled),
+					contentDescription = null
+				)
+			},
+			enabledCondition = { it.darkTheme != DarkTheme.LIGHT },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.darkThemeOled },
+			onValueChange = { darkThemeOled = it }
+		)
+	}
+
+	PreferenceGroup(stringResource(com.sapuseven.untis.core.ui.R.string.core_ui_app_icon_title)) {
+		val context = androidx.compose.ui.platform.LocalContext.current
+		var showAppIconDialog by remember { mutableStateOf(false) }
+		val currentIcon = remember(showAppIconDialog) { com.sapuseven.untis.core.ui.appicon.AppIcon.current(context) }
+		Preference(
+			title = { Text(stringResource(com.sapuseven.untis.core.ui.R.string.core_ui_app_icon_title)) },
+			summary = { Text(stringResource(com.sapuseven.untis.core.ui.R.string.core_ui_app_icon_desc)) },
+			leadingContent = { AppIconPreview(currentIcon, size = 36) },
+			onClick = { showAppIconDialog = true }
+		)
+		if (showAppIconDialog) AppIconDialog(onDismiss = { showAppIconDialog = false })
+	}
+
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_display)) {
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_bar_labels)) },
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_bar_labels),
@@ -100,6 +181,38 @@ fun SettingsCategoryStyling(
 			onValueChange = { megaHolidayCountdown = it }
 		)
 	}
+}
+
+/** Unterseiten der Design-Einstellungen */
+enum class StylingPage(@StringRes val title: Int, @DrawableRes val icon: Int) {
+	GLASS(R.string.feature_settings_mega_category_glass, R.drawable.settings_glass),
+	COLORS(R.string.feature_settings_mega_page_colors, R.drawable.settings_palette),
+	BACKGROUND(R.string.feature_settings_mega_page_background, R.drawable.settings_image),
+	LAYOUT(R.string.feature_settings_mega_page_layout, R.drawable.settings_timetable_font_size);
+
+	@Composable
+	fun summary(settings: UserSettings?): String = when (this) {
+		GLASS -> if (settings?.megaGlassEverywhere == true) stringResource(
+			R.string.feature_settings_mega_page_glass_on,
+			stringArrayResource(R.array.feature_settings_mega_glass_colors_entries)
+				.getOrElse(settings.megaGlassColorModeValue.coerceIn(0, 4)) { "" }
+		) else stringResource(R.string.feature_settings_mega_page_glass_off)
+		COLORS -> stringResource(R.string.feature_settings_mega_page_colors_desc)
+		BACKGROUND -> stringResource(R.string.feature_settings_mega_page_background_desc)
+		LAYOUT -> stringResource(R.string.feature_settings_mega_page_layout_desc)
+	}
+}
+
+/** Unterseite „Stundenfarben“: normale Stunden, Vorschau-Stunden, Farben für Änderungen */
+@Composable
+fun SettingsStylingColors(
+	viewModel: SettingsViewModel,
+	onOpenSubjectColors: () -> Unit = {},
+) {
+	val standardLabel = stringResource(R.string.feature_settings_mega_standard)
+	val settings by viewModel.userSettingsDataSource.getSettings().collectAsState(initial = null)
+
+	TimetablePreview(settings)
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_regular)) {
 		ListPreference(
@@ -259,8 +372,12 @@ fun SettingsCategoryStyling(
 			}
 		)
 	}
+}
 
-	LayoutPreferences(viewModel)
+/** Unterseite „Hintergrund & Ferien“ */
+@Composable
+fun SettingsStylingBackground(viewModel: SettingsViewModel) {
+	val settings by viewModel.userSettingsDataSource.getSettings().collectAsState(initial = null)
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_holidays)) {
 		SwitchPreference(
@@ -333,74 +450,18 @@ fun SettingsCategoryStyling(
 			defaultColorLabel = stringResource(R.string.feature_settings_preferences_default_color)
 		)
 	}
-
-	PreferenceGroup(stringResource(com.sapuseven.untis.core.ui.R.string.core_ui_app_icon_title)) {
-		val context = androidx.compose.ui.platform.LocalContext.current
-		var showAppIconDialog by remember { mutableStateOf(false) }
-		val currentIcon = remember(showAppIconDialog) { com.sapuseven.untis.core.ui.appicon.AppIcon.current(context) }
-		Preference(
-			title = { Text(stringResource(com.sapuseven.untis.core.ui.R.string.core_ui_app_icon_title)) },
-			summary = { Text(stringResource(com.sapuseven.untis.core.ui.R.string.core_ui_app_icon_desc)) },
-			leadingContent = { AppIconPreview(currentIcon, size = 36) },
-			onClick = { showAppIconDialog = true }
-		)
-		if (showAppIconDialog) AppIconDialog(onDismiss = { showAppIconDialog = false })
-	}
-
-	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_category_styling_themes)) {
-		ColorPreference(
-			title = { Text(stringResource(R.string.feature_settings_preferences_theme_color)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_preferences_theme_color),
-			summary = { Text(stringResource(R.string.feature_settings_mega_theme_color_desc)) },
-			leadingContent = {
-				Icon(
-					painter = painterResource(R.drawable.settings_timetable_format_paint),
-					contentDescription = null
-				)
-			},
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.themeColor.withDefault(it.hasThemeColor(), defaultThemeColor.toArgb()) },
-			onValueChange = {
-				themeColor = it ?: run { clearThemeColor(); return@ColorPreference }
-			},
-			defaultColor = defaultThemeColor,
-			defaultColorLabel = stringResource(id = R.string.feature_settings_preferences_theme_color_system)
-		)
-
-		ListPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_dark_theme)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_preference_dark_theme),
-			supportingContent = { value, _ -> Text(value.second) },
-			leadingContent = {
-				Icon(
-					painter = painterResource(R.drawable.settings_timetable_brightness_medium),
-					contentDescription = null
-				)
-			},
-			entries = stringArrayResource(id = R.array.feature_settings_preference_dark_theme_values),
-			entryLabels = stringArrayResource(id = R.array.feature_settings_preference_dark_theme),
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.darkTheme.number.toString() },
-			onValueChange = { darkTheme = DarkTheme.forNumber(it.toInt()) }
-		)
-
-		SwitchPreference(
-			title = { Text(stringResource(R.string.feature_settings_preference_dark_theme_oled)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_preference_dark_theme_oled),
-			summary = { Text(stringResource(R.string.feature_settings_preference_dark_theme_oled_desc)) },
-			leadingContent = {
-				Icon(
-					painter = painterResource(R.drawable.settings_timetable_format_oled),
-					contentDescription = null
-				)
-			},
-			enabledCondition = { it.darkTheme != DarkTheme.LIGHT },
-			settingsDataSource = viewModel.userSettingsDataSource,
-			value = { it.darkThemeOled },
-			onValueChange = { darkThemeOled = it }
-		)
-	}
 }
+
+/** Unterseite „Größe & Schrift“ der Stunden */
+@Composable
+fun SettingsStylingLayout(viewModel: SettingsViewModel) {
+	val settings by viewModel.userSettingsDataSource.getSettings().collectAsState(initial = null)
+
+	TimetablePreview(settings)
+
+	LayoutPreferences(viewModel)
+}
+
 
 /** Live-Vorschau: fünf Beispielstunden, die sofort die aktuellen Einstellungen zeigen. */
 @Composable

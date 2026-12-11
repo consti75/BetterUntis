@@ -39,7 +39,7 @@ import com.google.accompanist.permissions.ExperimentalPermissionsApi
 import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import com.sapuseven.compose.protostore.ui.preferences.Preference
-import com.sapuseven.compose.protostore.ui.preferences.PreferenceGroup
+import com.sapuseven.untis.feature.settings.preference.PreferenceGroup
 import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
 import com.sapuseven.untis.core.domain.homework.ReminderTime
 import com.sapuseven.untis.core.ui.dialogs.TimePickerDialog

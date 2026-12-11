@@ -17,6 +17,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -34,7 +36,7 @@ import androidx.compose.ui.unit.dp
 import com.sapuseven.compose.protostore.ui.preferences.ColorPreference
 import com.sapuseven.untis.feature.settings.preference.ListPreference
 import com.sapuseven.compose.protostore.ui.preferences.Preference
-import com.sapuseven.compose.protostore.ui.preferences.PreferenceGroup
+import com.sapuseven.untis.feature.settings.preference.PreferenceGroup
 import com.sapuseven.compose.protostore.ui.preferences.SliderPreference
 import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
 import com.sapuseven.untis.core.datastore.model.GlassColorMode
@@ -56,21 +58,23 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 /**
- * Einstellungen der Glas-Optik (MEGA Untis): Farben hinter dem Glas (passend zum Design, zum
+ * Unterseite „Glas-Optik“ (MEGA Untis): Farben hinter dem Glas (passend zum Design, zum
  * Stundenplan, bunt, eigene oder keine), Farbstärke, Deckkraft, Unschärfe, Lichtkante und Tönung –
  * mit Live-Vorschau. Die Regler sind den Glas-Leisten und Glas-Menüs von Morphe nachempfunden
  * (https://github.com/MorpheApp/morphe-patches, GPLv3).
  */
 @Composable
-internal fun SettingsGlassGroup(viewModel: SettingsViewModel, settings: UserSettings?) {
+fun SettingsGlass(viewModel: SettingsViewModel) {
 	val data = viewModel.userSettingsDataSource
+	val settings by data.getSettings().collectAsState(initial = null)
 	val standardLabel = stringResource(R.string.feature_settings_mega_standard)
 	val context = LocalContext.current
 	val scope = rememberCoroutineScope()
+	val colorMode = settings?.megaGlassColorMode ?: GlassColorMode.GLASS_COLOR_THEME
 
-	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_glass)) {
-		GlassPreview(settings)
+	GlassPreview(settings)
 
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_glass_group_general)) {
 		// Experimentell: Glas-Optik der Leiste in der ganzen App
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_glass_everywhere)) },
@@ -81,6 +85,18 @@ internal fun SettingsGlassGroup(viewModel: SettingsViewModel, settings: UserSett
 			onValueChange = { megaGlassEverywhere = it }
 		)
 
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_glass_blur)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_blur),
+			summary = { Text(stringResource(R.string.feature_settings_mega_glass_blur_desc)) },
+			settingsDataSource = data,
+			value = { it.megaGlassBlur },
+			onValueChange = { megaGlassBlur = it }
+		)
+
+	}
+
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_glass_group_colors)) {
 		ListPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_glass_colors)) },
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_colors),
@@ -92,48 +108,65 @@ internal fun SettingsGlassGroup(viewModel: SettingsViewModel, settings: UserSett
 			onValueChange = { megaGlassColorMode = GlassColorMode.forNumber(it.toInt()) ?: GlassColorMode.GLASS_COLOR_THEME }
 		)
 
-		listOf(
-			Triple(R.string.feature_settings_mega_glass_color1, MegaGlassColorDefaults.COLOR1, 1),
-			Triple(R.string.feature_settings_mega_glass_color2, MegaGlassColorDefaults.COLOR2, 2),
-			Triple(R.string.feature_settings_mega_glass_color3, MegaGlassColorDefaults.COLOR3, 3),
-		).forEach { (title, default, index) ->
-			ColorPreference(
-				title = { Text(stringResource(title)) },
-				modifier = Modifier.searchTarget(title),
-				enabledCondition = { it.megaGlassColorMode == GlassColorMode.GLASS_COLOR_CUSTOM },
-				settingsDataSource = data,
-				value = {
-					when (index) {
-						1 -> it.megaGlassColor1.withDefault(it.hasMegaGlassColor1(), default)
-						2 -> it.megaGlassColor2.withDefault(it.hasMegaGlassColor2(), default)
-						else -> it.megaGlassColor3.withDefault(it.hasMegaGlassColor3(), default)
-					}
-				},
-				onValueChange = { color ->
-					when (index) {
-						1 -> if (color == null) clearMegaGlassColor1() else megaGlassColor1 = color
-						2 -> if (color == null) clearMegaGlassColor2() else megaGlassColor2 = color
-						else -> if (color == null) clearMegaGlassColor3() else megaGlassColor3 = color
-					}
-				},
-				defaultColor = Color(default),
-				defaultColorLabel = standardLabel
-			)
+		// Eigene Farben nur, wenn „Eigene Farben“ gewählt ist
+		if (colorMode == GlassColorMode.GLASS_COLOR_CUSTOM) {
+			listOf(
+				Triple(R.string.feature_settings_mega_glass_color1, MegaGlassColorDefaults.COLOR1, 1),
+				Triple(R.string.feature_settings_mega_glass_color2, MegaGlassColorDefaults.COLOR2, 2),
+				Triple(R.string.feature_settings_mega_glass_color3, MegaGlassColorDefaults.COLOR3, 3),
+			).forEach { (title, default, index) ->
+				ColorPreference(
+					title = { Text(stringResource(title)) },
+					modifier = Modifier.searchTarget(title),
+					settingsDataSource = data,
+					value = {
+						when (index) {
+							1 -> it.megaGlassColor1.withDefault(it.hasMegaGlassColor1(), default)
+							2 -> it.megaGlassColor2.withDefault(it.hasMegaGlassColor2(), default)
+							else -> it.megaGlassColor3.withDefault(it.hasMegaGlassColor3(), default)
+						}
+					},
+					onValueChange = { color ->
+						when (index) {
+							1 -> if (color == null) clearMegaGlassColor1() else megaGlassColor1 = color
+							2 -> if (color == null) clearMegaGlassColor2() else megaGlassColor2 = color
+							else -> if (color == null) clearMegaGlassColor3() else megaGlassColor3 = color
+						}
+					},
+					defaultColor = Color(default),
+					defaultColorLabel = standardLabel
+				)
+			}
+
 		}
 
-		SliderPreference(
-			title = { Text(stringResource(R.string.feature_settings_mega_glass_color_strength)) },
-			summary = { Text(stringResource(R.string.feature_settings_mega_glass_color_strength_desc)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_color_strength),
-			valueRange = 0f..200f,
-			steps = 19,
-			showSeekBarValue = true,
-			enabledCondition = { it.megaGlassColorMode != GlassColorMode.GLASS_COLOR_PLAIN },
+		if (colorMode != GlassColorMode.GLASS_COLOR_PLAIN) {
+			SliderPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_glass_color_strength)) },
+				summary = { Text(stringResource(R.string.feature_settings_mega_glass_color_strength_desc)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_color_strength),
+				valueRange = 0f..200f,
+				steps = 19,
+				showSeekBarValue = true,
+				settingsDataSource = data,
+				value = { it.megaGlassColorStrength.toFloat() },
+				onValueChange = { megaGlassColorStrength = it.roundToInt() }
+			)
+
+		}
+
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_glass_tint)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_tint),
+			summary = { Text(stringResource(R.string.feature_settings_mega_glass_tint_desc)) },
 			settingsDataSource = data,
-			value = { it.megaGlassColorStrength.toFloat() },
-			onValueChange = { megaGlassColorStrength = it.roundToInt() }
+			value = { it.megaGlassTint },
+			onValueChange = { megaGlassTint = it }
 		)
 
+	}
+
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_glass_group_glass)) {
 		SliderPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_glass_opacity)) },
 			summary = { Text(stringResource(R.string.feature_settings_mega_glass_opacity_desc)) },
@@ -146,27 +179,21 @@ internal fun SettingsGlassGroup(viewModel: SettingsViewModel, settings: UserSett
 			onValueChange = { megaGlassOpacity = it.roundToInt() }
 		)
 
-		SwitchPreference(
-			title = { Text(stringResource(R.string.feature_settings_mega_glass_blur)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_blur),
-			summary = { Text(stringResource(R.string.feature_settings_mega_glass_blur_desc)) },
-			settingsDataSource = data,
-			value = { it.megaGlassBlur },
-			onValueChange = { megaGlassBlur = it }
-		)
+		// Stärke der Unschärfe nur, wenn die Unschärfe an ist
+		if (settings?.megaGlassBlur != false) {
+			SliderPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_glass_blur_radius)) },
+				summary = { Text(stringResource(R.string.feature_settings_mega_glass_blur_radius_desc)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_blur_radius),
+				valueRange = 0f..40f,
+				steps = 19,
+				showSeekBarValue = true,
+				settingsDataSource = data,
+				value = { it.megaGlassBlurRadius.toFloat() },
+				onValueChange = { megaGlassBlurRadius = it.roundToInt() }
+			)
 
-		SliderPreference(
-			title = { Text(stringResource(R.string.feature_settings_mega_glass_blur_radius)) },
-			summary = { Text(stringResource(R.string.feature_settings_mega_glass_blur_radius_desc)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_blur_radius),
-			valueRange = 0f..40f,
-			steps = 19,
-			showSeekBarValue = true,
-			enabledCondition = { it.megaGlassBlur },
-			settingsDataSource = data,
-			value = { it.megaGlassBlurRadius.toFloat() },
-			onValueChange = { megaGlassBlurRadius = it.roundToInt() }
-		)
+		}
 
 		SliderPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_glass_rim)) },
@@ -178,15 +205,6 @@ internal fun SettingsGlassGroup(viewModel: SettingsViewModel, settings: UserSett
 			settingsDataSource = data,
 			value = { it.megaGlassRim.toFloat() },
 			onValueChange = { megaGlassRim = it.roundToInt() }
-		)
-
-		SwitchPreference(
-			title = { Text(stringResource(R.string.feature_settings_mega_glass_tint)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_tint),
-			summary = { Text(stringResource(R.string.feature_settings_mega_glass_tint_desc)) },
-			settingsDataSource = data,
-			value = { it.megaGlassTint },
-			onValueChange = { megaGlassTint = it }
 		)
 
 		Preference(

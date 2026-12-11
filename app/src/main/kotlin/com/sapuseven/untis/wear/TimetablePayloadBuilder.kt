@@ -11,6 +11,7 @@ import com.sapuseven.untis.core.datastore.model.UserSettings
 import com.sapuseven.untis.core.domain.cache.FromCache
 import com.sapuseven.untis.core.domain.holiday.HolidayRepository
 import com.sapuseven.untis.core.domain.homework.HomeworkCompletionRepository
+import com.sapuseven.untis.core.domain.homework.isCompleted
 import com.sapuseven.untis.core.domain.infocenter.GetHomeworkUseCase
 import com.sapuseven.untis.core.domain.repository.UserRepository
 import com.sapuseven.untis.core.domain.timetable.GetTimetableUseCase
@@ -83,6 +84,7 @@ class TimetablePayloadBuilder @Inject constructor(
 	private val holidayRepository: HolidayRepository,
 	private val getHomework: GetHomeworkUseCase,
 	private val timetableMapper: TimetableMapper,
+	private val completion: HomeworkCompletionRepository,
 ) {
 	/** Stundenplan der Wochen [pages] (relativ zur aktuellen Woche) mit Farben, Status und Hausaufgaben */
 	suspend fun build(user: User, settings: UserSettings, pages: IntRange): WearPayload = coroutineScope {
@@ -152,9 +154,14 @@ class TimetablePayloadBuilder @Inject constructor(
 		return timetable?.periods.orEmpty()
 	}
 
-	private suspend fun loadHomework(user: User): List<Homework> = withTimeoutOrNull(25_000) {
-		runCatching { getHomework(user).lastOrNull()?.getOrNull() }.getOrNull()
-	}.orEmpty()
+	private suspend fun loadHomework(user: User): List<Homework> {
+		// Ohne eigene Haken laden (dieser Ablauf endet), Haken danach einmischen
+		val list = withTimeoutOrNull(25_000) {
+			runCatching { getHomework(user, includeOwnCompletion = false).lastOrNull()?.getOrNull() }.getOrNull()
+		}.orEmpty()
+		val own = runCatching { completion.observe(user.id).first() }.getOrDefault(emptyMap())
+		return list.map { it.copy(completed = own.isCompleted(it.id, it.completed)) }
+	}
 
 	private fun Period.toWear(settings: UserSettings, colors: TimetableColors, dueSubjects: List<Element>): WearLesson {
 		val state = when {

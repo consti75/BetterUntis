@@ -220,10 +220,10 @@ private fun openAutostartSettings(context: Context) {
 	Toast.makeText(context, R.string.feature_settings_mega_changes_autostart_toast, Toast.LENGTH_LONG).show()
 }
 
-private fun appDetailsIntent(context: Context) =
+internal fun appDetailsIntent(context: Context) =
 	Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
 
-private fun startFirst(context: Context, intents: List<Intent>) {
+internal fun startFirst(context: Context, intents: List<Intent>) {
 	for (intent in intents) {
 		try {
 			context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

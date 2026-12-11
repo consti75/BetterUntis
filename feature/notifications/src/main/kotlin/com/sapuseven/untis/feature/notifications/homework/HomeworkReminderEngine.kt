@@ -167,7 +167,7 @@ class HomeworkReminderEngine @Inject constructor(
 			fun keep(kind: String) = old.filter { it.userId == user.id && it.kind == kind }
 
 			if (times.homework.isNotEmpty()) {
-				val homework = runCatching { getHomework(user).toList().lastOrNull { it.isSuccess }?.getOrNull() }
+				val homework = runCatching { getHomework(user, includeOwnCompletion = false).toList().lastOrNull { it.isSuccess }?.getOrNull() }
 					.onFailure { Log.w(TAG, "Hausaufgaben konnten nicht geladen werden (Nutzer ${user.id})", it) }
 					.getOrNull()
 				result += homework?.map { hw ->

@@ -39,4 +39,31 @@
     <string name="feature_notifications_mega_channel_notes">Notizen zu Stunden</string>
     <string name="feature_notifications_mega_channel_notes_desc">Erinnert an deine eigenen Notizen zu einer Stunde</string>
     <string name="feature_notifications_mega_note_title">%1$s um %2$s</string>
+    <string name="feature_notifications_mega_channel_new_messages">Neue Nachrichten</string>
+    <string name="feature_notifications_mega_channel_new_messages_desc">Neue Nachrichten und Mitteilungen des Tages von der Schule</string>
+    <string name="feature_notifications_mega_channel_new_homework">Neue Hausaufgaben</string>
+    <string name="feature_notifications_mega_channel_new_homework_desc">Wenn eine Lehrkraft eine neue Hausaufgabe einträgt</string>
+    <string name="feature_notifications_mega_channel_new_exams">Neue Prüfungen</string>
+    <string name="feature_notifications_mega_channel_new_exams_desc">Wenn eine neue Prüfung eingetragen wird</string>
+    <string name="feature_notifications_mega_new_message_from">✉️ Neue Nachricht von %1$s</string>
+    <string name="feature_notifications_mega_new_message">✉️ Neue Nachricht</string>
+    <string name="feature_notifications_mega_new_message_of_day">📢 Mitteilung des Tages</string>
+    <string name="feature_notifications_mega_new_homework">📚 Neue Hausaufgabe in %1$s</string>
+    <string name="feature_notifications_mega_new_homework_text">Bis %1$s: %2$s</string>
+    <string name="feature_notifications_mega_new_exam">📝 Neue Prüfung in %1$s</string>
+    <string name="feature_notifications_mega_new_exam_text">%1$s am %2$s</string>
+    <string name="feature_notifications_mega_new_exam_default">Prüfung</string>
+    <string name="feature_notifications_mega_new_messages_summary">✉️ %1$d neue Nachrichten</string>
+    <string name="feature_notifications_mega_new_homework_summary">📚 %1$d neue Hausaufgaben</string>
+    <string name="feature_notifications_mega_new_exams_summary">📝 %1$d neue Prüfungen</string>
+    <string name="feature_notifications_mega_new_test_title">🔔 Test: So sehen Meldungen aus</string>
+    <string name="feature_notifications_mega_new_test_text">Neue Nachrichten, Hausaufgaben und Prüfungen erscheinen so.</string>
+    <string name="feature_notifications_mega_new_check_off">Keine Meldungen eingeschaltet</string>
+    <string name="feature_notifications_mega_new_check_none">Nichts Neues</string>
+    <string name="feature_notifications_mega_new_check_failed">Konnte nicht laden – bitte Internet prüfen</string>
+    <string name="feature_notifications_mega_new_check_first">Bisherige Einträge gemerkt – ab jetzt wird Neues gemeldet</string>
+    <plurals name="feature_notifications_mega_new_check_found">
+        <item quantity="one">%d Neuigkeit gemeldet</item>
+        <item quantity="other">%d Neuigkeiten gemeldet</item>
+    </plurals>
 </resources>

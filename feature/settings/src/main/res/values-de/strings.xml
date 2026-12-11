@@ -789,4 +789,41 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_glass_group_glass">Glas &amp; Licht</string>
     <string name="feature_settings_preference_info_changelog">Was ist neu? (Versionsverlauf)</string>
     <string name="feature_settings_preference_info_changelog_desc">Alle Änderungen jeder MEGA-Untis-Version</string>
+    <string name="feature_settings_mega_notif_overview_category">Überblick</string>
+    <string name="feature_settings_mega_notif_overview_system">Benachrichtigungen im System</string>
+    <string name="feature_settings_mega_notif_overview_allowed">Erlaubt ✓ – hier kannst du einzelne Arten stumm schalten (z. B. nur Nachrichten)</string>
+    <string name="feature_settings_mega_notif_overview_denied">Nicht erlaubt – tippen, um Benachrichtigungen für die App zu erlauben</string>
+    <string name="feature_settings_mega_notif_overview_active_title">Eingeschaltet</string>
+    <string name="feature_settings_mega_notif_overview_none">Noch nichts – unten auswählen, worüber du informiert werden willst</string>
+    <string name="feature_settings_mega_notif_short_messages">Neue Nachrichten</string>
+    <string name="feature_settings_mega_notif_short_new_homework">Neue Hausaufgaben</string>
+    <string name="feature_settings_mega_notif_short_new_exams">Neue Prüfungen</string>
+    <string name="feature_settings_mega_notif_short_changes">Stundenplan-Änderungen</string>
+    <string name="feature_settings_mega_notif_short_homework">Hausaufgaben-Erinnerung</string>
+    <string name="feature_settings_mega_notif_short_exams">Prüfungs-Erinnerung</string>
+    <string name="feature_settings_mega_notif_short_wake_up">Wecker</string>
+    <string name="feature_settings_mega_notif_short_breaks">Pausen-Infos</string>
+    <string name="feature_settings_mega_notif_notes_category">Notizen zu Stunden</string>
+    <string name="feature_settings_mega_notif_notes_info">Erinnerungen an deine Notizen</string>
+    <string name="feature_settings_mega_notif_notes_info_desc">Stellst du direkt bei der Notiz ein: Stunde antippen → „Meine Notiz“ → auswählen, wann du erinnert werden willst</string>
+    <string name="feature_settings_mega_notif_other_category">Sonstiges</string>
+    <string name="feature_settings_mega_new_category">Neuigkeiten von der Schule</string>
+    <string name="feature_settings_mega_new_messages">Neue Nachrichten</string>
+    <string name="feature_settings_mega_new_messages_desc">Meldung, wenn eine neue Nachricht oder Mitteilung des Tages da ist</string>
+    <string name="feature_settings_mega_new_homework">Neue Hausaufgaben</string>
+    <string name="feature_settings_mega_new_homework_desc">Meldung, sobald eine Lehrkraft eine neue Hausaufgabe einträgt</string>
+    <string name="feature_settings_mega_new_exams">Neue Prüfungen</string>
+    <string name="feature_settings_mega_new_exams_desc">Meldung, sobald eine neue Prüfung eingetragen wird</string>
+    <string name="feature_settings_mega_new_interval">Wie oft nachsehen?</string>
+    <string name="feature_settings_mega_new_interval_desc">nur mit Internet, Android verschiebt es zum Akkusparen evtl. etwas</string>
+    <string name="feature_settings_mega_new_check">Jetzt nachsehen</string>
+    <string name="feature_settings_mega_new_check_desc">Sofort nach neuen Nachrichten, Hausaufgaben und Prüfungen schauen</string>
+    <string name="feature_settings_mega_new_test">Test-Meldung senden</string>
+    <string name="feature_settings_mega_new_test_desc">Zeigt, wie eine Meldung aussieht</string>
+    <string-array name="feature_settings_mega_new_interval_labels">
+        <item>Alle 30 Minuten</item>
+        <item>Jede Stunde</item>
+        <item>Alle 2 Stunden</item>
+        <item>Alle 4 Stunden</item>
+    </string-array>
 </resources>

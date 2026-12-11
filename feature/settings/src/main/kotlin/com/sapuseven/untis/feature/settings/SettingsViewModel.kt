@@ -49,6 +49,7 @@ class SettingsViewModel @AssistedInject constructor(
 	private val wakeUpAlarmController: com.sapuseven.untis.core.domain.wakeup.WakeUpAlarmController,
 	private val latenessRepository: com.sapuseven.untis.core.domain.lateness.TeacherLatenessRepository,
 	private val latenessPrompts: com.sapuseven.untis.core.domain.lateness.TeacherLatenessPromptController,
+	private val newContentController: com.sapuseven.untis.core.domain.newcontent.NewContentController,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -113,6 +114,17 @@ class SettingsViewModel @AssistedInject constructor(
 	fun changeWatchLastStatus(): String? = changeWatchController.lastStatus()
 
 	fun sendTestChangeNotification() = changeWatchController.sendTestNotification()
+
+	// --- Meldungen bei neuen Nachrichten, Hausaufgaben und Prüfungen ---
+
+	suspend fun updateNewContent(block: com.sapuseven.untis.core.datastore.model.UserSettings.Builder.() -> Unit) {
+		userSettingsDataSource.updateSettings(block)
+		newContentController.refresh()
+	}
+
+	suspend fun checkNewContentNow(): String = newContentController.checkNow()
+
+	fun sendTestNewContent() = newContentController.sendTestNotification()
 
 	// --- Hausaufgaben-Erinnerungen ---
 

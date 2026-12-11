@@ -64,4 +64,9 @@ interface NotificationModule {
 	fun bindLessonNoteReminderController(
 		impl: com.sapuseven.untis.feature.notifications.notes.LessonNoteReminderControllerImpl
 	): com.sapuseven.untis.core.domain.notes.LessonNoteReminderController
+
+	@Binds
+	fun bindNewContentController(
+		impl: com.sapuseven.untis.feature.notifications.newcontent.NewContentControllerImpl
+	): com.sapuseven.untis.core.domain.newcontent.NewContentController
 }

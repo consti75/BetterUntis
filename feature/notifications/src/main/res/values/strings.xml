@@ -39,4 +39,31 @@
     <string name="feature_notifications_mega_channel_notes">Lesson notes</string>
     <string name="feature_notifications_mega_channel_notes_desc">Reminds you of your own notes for a lesson</string>
     <string name="feature_notifications_mega_note_title">%1$s at %2$s</string>
+    <string name="feature_notifications_mega_channel_new_messages">New messages</string>
+    <string name="feature_notifications_mega_channel_new_messages_desc">New messages and messages of the day from your school</string>
+    <string name="feature_notifications_mega_channel_new_homework">New homework</string>
+    <string name="feature_notifications_mega_channel_new_homework_desc">When a teacher enters new homework</string>
+    <string name="feature_notifications_mega_channel_new_exams">New exams</string>
+    <string name="feature_notifications_mega_channel_new_exams_desc">When a new exam is entered</string>
+    <string name="feature_notifications_mega_new_message_from">✉️ New message from %1$s</string>
+    <string name="feature_notifications_mega_new_message">✉️ New message</string>
+    <string name="feature_notifications_mega_new_message_of_day">📢 Message of the day</string>
+    <string name="feature_notifications_mega_new_homework">📚 New homework in %1$s</string>
+    <string name="feature_notifications_mega_new_homework_text">Due %1$s: %2$s</string>
+    <string name="feature_notifications_mega_new_exam">📝 New exam in %1$s</string>
+    <string name="feature_notifications_mega_new_exam_text">%1$s on %2$s</string>
+    <string name="feature_notifications_mega_new_exam_default">Exam</string>
+    <string name="feature_notifications_mega_new_messages_summary">✉️ %1$d new messages</string>
+    <string name="feature_notifications_mega_new_homework_summary">📚 %1$d new homework assignments</string>
+    <string name="feature_notifications_mega_new_exams_summary">📝 %1$d new exams</string>
+    <string name="feature_notifications_mega_new_test_title">🔔 Test: this is how alerts look</string>
+    <string name="feature_notifications_mega_new_test_text">New messages, homework and exams will show up like this.</string>
+    <string name="feature_notifications_mega_new_check_off">No alerts are switched on</string>
+    <string name="feature_notifications_mega_new_check_none">Nothing new</string>
+    <string name="feature_notifications_mega_new_check_failed">Could not load – please check your internet connection</string>
+    <string name="feature_notifications_mega_new_check_first">Existing entries remembered – new ones will be reported from now on</string>
+    <plurals name="feature_notifications_mega_new_check_found">
+        <item quantity="one">%d new item reported</item>
+        <item quantity="other">%d new items reported</item>
+    </plurals>
 </resources>

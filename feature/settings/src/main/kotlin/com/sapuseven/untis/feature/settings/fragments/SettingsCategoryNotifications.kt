@@ -4,6 +4,9 @@ import com.sapuseven.untis.feature.settings.search.searchTarget
 import android.Manifest
 import android.os.Build
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -65,9 +68,16 @@ fun SettingsCategoryNotifications(viewModel: SettingsViewModel) {
 		NotificationsInfoMessage(visible = !notificationsEnabled && notificationsMessageVisible)
 	}
 
+	// MEGA Untis: aufgeräumte Reihenfolge – Überblick, Neuigkeiten, Änderungen, Erinnerungen, Wecker, Lehrkraft, Pausen
+	SettingsNotificationsOverview(viewModel)
+
+	SettingsNewContent(viewModel)
+
 	SettingsChangeWatch(viewModel)
 
 	SettingsHomeworkReminders(viewModel)
+
+	SettingsNoteRemindersInfo()
 
 	SettingsWakeUpAlarm(viewModel)
 
@@ -144,9 +154,15 @@ fun SettingsCategoryNotifications(viewModel: SettingsViewModel) {
 				}
 			}
 		)
-	}
 
-	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_category_notifications_visible_fields)) {
+		// Angezeigte Infos gehören zu den Pausen-Benachrichtigungen – darum in derselben Karte
+		Text(
+			stringResource(id = R.string.feature_settings_preference_category_notifications_visible_fields),
+			style = MaterialTheme.typography.labelMedium,
+			color = MaterialTheme.colorScheme.onSurfaceVariant,
+			modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 4.dp)
+		)
+
 		ListPreference(
 			title = { Text(stringResource(com.sapuseven.untis.core.ui.R.string.all_subjects)) },
 			supportingContent = { value, enabled ->
@@ -235,17 +251,20 @@ fun SettingsCategoryNotifications(viewModel: SettingsViewModel) {
 			onValueChange = { notificationsVisibilityClasses = NotificationVisibility.forNumber(it.toInt()) }
 		)
 	}
-	Preference(
-		title = { Text(stringResource(R.string.feature_settings_preference_notifications_clear)) },
-		modifier = Modifier.searchTarget(R.string.feature_settings_preference_notifications_clear),
-		onClick = {
-			viewModel.clearNotifications()
-		},
-		leadingContent = {
-			Icon(
-				painter = painterResource(R.drawable.settings_notifications_clear_all),
-				contentDescription = null
-			)
-		}
-	)
+
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_notif_other_category)) {
+		Preference(
+			title = { Text(stringResource(R.string.feature_settings_preference_notifications_clear)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_preference_notifications_clear),
+			onClick = {
+				viewModel.clearNotifications()
+			},
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.settings_notifications_clear_all),
+					contentDescription = null
+				)
+			}
+		)
+	}
 }

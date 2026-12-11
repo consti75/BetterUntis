@@ -800,4 +800,47 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_glass_group_glass">Glass &amp; light</string>
     <string name="feature_settings_preference_info_changelog">What\'s new? (version history)</string>
     <string name="feature_settings_preference_info_changelog_desc">All changes of every MEGA Untis version</string>
+    <string name="feature_settings_mega_notif_overview_category">Overview</string>
+    <string name="feature_settings_mega_notif_overview_system">Notifications in Android settings</string>
+    <string name="feature_settings_mega_notif_overview_allowed">Allowed ✓ – here you can mute single kinds (e.g. only messages)</string>
+    <string name="feature_settings_mega_notif_overview_denied">Not allowed – tap to allow notifications for the app</string>
+    <string name="feature_settings_mega_notif_overview_active_title">Switched on</string>
+    <string name="feature_settings_mega_notif_overview_none">Nothing yet – choose below what you want to be notified about</string>
+    <string name="feature_settings_mega_notif_short_messages">New messages</string>
+    <string name="feature_settings_mega_notif_short_new_homework">New homework</string>
+    <string name="feature_settings_mega_notif_short_new_exams">New exams</string>
+    <string name="feature_settings_mega_notif_short_changes">Timetable changes</string>
+    <string name="feature_settings_mega_notif_short_homework">Homework reminders</string>
+    <string name="feature_settings_mega_notif_short_exams">Exam reminders</string>
+    <string name="feature_settings_mega_notif_short_wake_up">Alarm</string>
+    <string name="feature_settings_mega_notif_short_breaks">Break info</string>
+    <string name="feature_settings_mega_notif_notes_category">Lesson notes</string>
+    <string name="feature_settings_mega_notif_notes_info">Reminders for your notes</string>
+    <string name="feature_settings_mega_notif_notes_info_desc">Set directly on the note: tap a lesson → “My note” → choose when you want to be reminded</string>
+    <string name="feature_settings_mega_notif_other_category">Other</string>
+    <string name="feature_settings_mega_new_category">News from school</string>
+    <string name="feature_settings_mega_new_messages">New messages</string>
+    <string name="feature_settings_mega_new_messages_desc">Alert when a new message or message of the day arrives</string>
+    <string name="feature_settings_mega_new_homework">New homework</string>
+    <string name="feature_settings_mega_new_homework_desc">Alert as soon as a teacher enters new homework</string>
+    <string name="feature_settings_mega_new_exams">New exams</string>
+    <string name="feature_settings_mega_new_exams_desc">Alert as soon as a new exam is entered</string>
+    <string name="feature_settings_mega_new_interval">How often to check</string>
+    <string name="feature_settings_mega_new_interval_desc">only with internet, Android may delay it a little to save battery</string>
+    <string name="feature_settings_mega_new_check">Check now</string>
+    <string name="feature_settings_mega_new_check_desc">Look for new messages, homework and exams right away</string>
+    <string name="feature_settings_mega_new_test">Send test alert</string>
+    <string name="feature_settings_mega_new_test_desc">Shows what an alert looks like</string>
+    <string-array name="feature_settings_mega_new_interval_values" translatable="false">
+        <item>30</item>
+        <item>60</item>
+        <item>120</item>
+        <item>240</item>
+    </string-array>
+    <string-array name="feature_settings_mega_new_interval_labels">
+        <item>Every 30 minutes</item>
+        <item>Every hour</item>
+        <item>Every 2 hours</item>
+        <item>Every 4 hours</item>
+    </string-array>
 </resources>

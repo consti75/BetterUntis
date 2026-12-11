@@ -187,6 +187,15 @@ message UserSettings {
   int32 megaGlassColorStrength = 106 [default = 100];
   // Glas in der Designfarbe tönen statt weiß/rauchgrau
   bool megaGlassTint = 107;
+
+  // MEGA Untis: Meldung bei neuen Nachrichten (inkl. Mitteilungen des Tages)
+  bool newContentMessages = 108;
+  // MEGA Untis: Meldung bei neuen Hausaufgaben
+  bool newContentHomework = 109;
+  // MEGA Untis: Meldung bei neuen Prüfungen
+  bool newContentExams = 110;
+  // MEGA Untis: wie oft nach Neuem gesucht wird, in Minuten
+  int32 newContentInterval = 111 [default = 60];
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

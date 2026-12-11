@@ -44,6 +44,9 @@ class MainActivity : ComponentActivity() {
 	lateinit var teacherLatenessPrompts: com.sapuseven.untis.core.domain.lateness.TeacherLatenessPromptController
 
 	@javax.inject.Inject
+	lateinit var newContentController: com.sapuseven.untis.core.domain.newcontent.NewContentController
+
+	@javax.inject.Inject
 	lateinit var globalSettings: com.sapuseven.untis.core.datastore.GlobalSettingsDataSource
 
 	private val viewModel: MainActivityViewModel by viewModels()
@@ -69,6 +72,8 @@ class MainActivity : ComponentActivity() {
 		homeworkReminderController.refresh()
 		// Nachfragen „Ist die Lehrkraft schon da?“ neu planen
 		teacherLatenessPrompts.refresh()
+		// Meldungen bei neuen Nachrichten/Hausaufgaben/Prüfungen planen
+		newContentController.refresh()
 
 		// We keep this as a mutable state, so that we can track changes inside the composition.
 		// This allows us to react to dark/light mode changes.

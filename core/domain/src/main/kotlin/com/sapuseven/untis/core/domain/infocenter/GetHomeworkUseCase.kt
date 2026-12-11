@@ -25,7 +25,11 @@ class GetHomeworkUseCase @Inject constructor(
 	private val clock: Clock = Clock.System,
 	private val zone: TimeZone = TimeZone.currentSystemDefault(),
 ) {
-	suspend operator fun invoke(user: User): Flow<Result<List<Homework>>> = getCurrentSchoolYear(user).let { currentSchoolYear ->
+	/**
+	 * @param includeOwnCompletion eigene Haken einmischen. Dann endet der Ablauf nie (er folgt den Haken) –
+	 * für einmaliges Laden im Hintergrund daher `false` übergeben.
+	 */
+	suspend operator fun invoke(user: User, includeOwnCompletion: Boolean = true): Flow<Result<List<Homework>>> = getCurrentSchoolYear(user).let { currentSchoolYear ->
 		val today = clock.todayIn(zone)
 
 		infoCenterRepository.getHomework(
@@ -36,11 +40,13 @@ class GetHomeworkUseCase @Inject constructor(
 				today,
 				currentSchoolYear?.endDate ?: today,
 			)
-		)
+		).let { server ->
 			// MEGA Untis: selbst abgehakte Hausaufgaben übernehmen (ändert sich sofort beim Abhaken)
-			.combine(completion.observe(user.id)) { list, own ->
+			if (!includeOwnCompletion) server
+			else server.combine(completion.observe(user.id)) { list, own ->
 				list.map { it.copy(completed = own.isCompleted(it.id, it.completed)) }
 			}
+		}
 			.map(Result.Companion::success)
 			.catch { emit(Result.failure(it)) }
 	}

@@ -27,7 +27,7 @@ android {
 		// ACHTUNG: Nicht mehr ändern, sonst lassen sich Updates nicht mehr über die alte Version installieren.
 		applicationId = "de.consti75.stundenplan"
 		versionCode = generateVersionCode()
-		versionName = "2.7.1"
+		versionName = "2.7.2"
 		// MEGA Untis: Build-Nummer aus GitHub Actions (für den Update-Vergleich, 0 = selbst gebaut)
 		buildConfigField("int", "CI_BUILD", (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0).toString())
 

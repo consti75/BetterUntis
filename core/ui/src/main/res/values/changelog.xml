@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_2">
+        <item>Now box: the end time is shown in full again (“until 11:40”), the remaining time sits at the bottom right</item>
+        <item>Holiday countdown: today no longer counts as soon as today\'s last lesson is over</item>
+        <item>Grades: main/minor subject is now a small drop-down without a check mark; “Add grade in …” opens a short form without the subject list; “+” only offers subjects that have no grades yet</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_1">
         <item>Alerts for new messages, homework and exams (Settings → Notifications → News from school)</item>
         <item>Notifications page tidied up: overview at the top, clear sections</item>

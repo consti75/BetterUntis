@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_2">
+        <item>Jetzt-Kästchen: die Uhrzeit steht wieder vollständig da („bis 11:40 Uhr“), die Restzeit unten rechts</item>
+        <item>Ferien-Countdown: der heutige Tag zählt nicht mehr mit, sobald die letzte Stunde vorbei ist</item>
+        <item>Noten: Haupt-/Nebenfach ist jetzt ein kleines Auswahlmenü ohne Haken; „Note in … eintragen“ öffnet ein kurzes Fenster ohne Fächerliste; „+“ zeigt nur Fächer, die noch keine Noten haben</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_1">
         <item>Meldungen bei neuen Nachrichten, Hausaufgaben und Prüfungen (Einstellungen → Benachrichtigungen → Neuigkeiten von der Schule)</item>
         <item>Benachrichtigungs-Seite aufgeräumt: Überblick oben, klare Bereiche</item>

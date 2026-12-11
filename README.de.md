@@ -54,6 +54,7 @@
 - Vertretung, Raumänderung, Ausfall, fehlende Lehrkraft und Prüfungen farbig markiert
 - Stunden-Details mit Lehrstoff, Hausaufgaben und anklickbaren Links
 - Eigene Farben und Bilder pro Fach, Farbvorlagen („Pro Fach“ / „Eine Farbe“ / **„Transparent“**)
+- **Großer Farbwähler:** 20 Farbtöne mit je 9 Abstufungen oder jede beliebige Farbe aus dem ganzen Spektrum; 15 Fächer-Paletten (z. B. Wald, Regenbogen, Nacht, Retro)
 - **Durchsichtige Farben:** Pakete „Glas hell“, „Glas dunkel“, „Pastell transparent“, „Neon transparent“ und Deckkraft-Regler für Fach- und Statusfarben
 - **Fächer ausblenden**, die man nicht hat (z. B. andere Religion oder Sprache)
 - Ferien- und Fehltage im Plan farbig hinterlegt
@@ -77,6 +78,7 @@
 ### 🛏️ Fehlzeiten
 - Alle Abwesenheiten des Schuljahres: entschuldigt, nicht entschuldigt, offen
 - Verspätungen in **Minuten** und umgerechnet in Schulstunden (45 Minuten)
+- **Verspätung der Lehrkraft:** in der Stunde auf „Lehrkraft ist jetzt da“ tippen – die App zählt die Minuten und zeigt den Durchschnitt pro Lehrkraft (auf Wunsch mit Benachrichtigung zu Stundenbeginn)
 - **Summen nach Grund** (z. B. Krankheit, Arzttermin)
 
 ### ⌚ Uhr-App (Wear OS)

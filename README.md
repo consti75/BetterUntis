@@ -53,6 +53,7 @@
 - Substitutions, room changes, cancellations, missing teachers and exams highlighted in colour
 - Lesson details with lesson topic, homework and clickable links
 - Custom colours and images per subject, colour presets ("per subject" / "single colour" / **"transparent"**)
+- **Big colour picker:** 20 hues with 9 shades each or any colour from the full spectrum; 15 subject palettes (e.g. Forest, Rainbow, Night, Retro)
 - **See-through colours:** presets "Glass light", "Glass dark", "Pastel transparent", "Neon transparent" and an opacity slider for subject and status colours
 - **Hide subjects** you don't take (e.g. another religion or language)
 - Holidays and days of absence highlighted in the timetable
@@ -76,6 +77,7 @@
 ### 🛏️ Absences
 - All absences of the school year: excused, unexcused, pending
 - Late arrivals in **minutes** and converted into lessons (45 minutes)
+- **Teacher lateness:** tap "Teacher is here now" during the lesson – the app counts the minutes and shows the average per teacher (optionally with a notification at the start of the lesson)
 - **Totals by reason** (e.g. illness, doctor's appointment)
 
 ### ⌚ Watch app (Wear OS)

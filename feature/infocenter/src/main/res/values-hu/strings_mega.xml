@@ -115,7 +115,6 @@
 	<string name="feature_infocenter_mega_grades_empty">Még nincs jegy.\nKoppints a + gombra, válaszd ki a tantárgyat, és add meg a jegyet.</string>
 	<string name="feature_infocenter_mega_grades_last_oral">Szóbeli: %s</string>
 	<string name="feature_infocenter_mega_grades_last_written">Írásbeli: %s</string>
-	<string name="feature_infocenter_mega_grades_local_hint">A jegyeid csak ezen a telefonon maradnak.</string>
 	<string name="feature_infocenter_mega_grades_overall">Összesített átlag</string>
 	<string name="feature_infocenter_mega_grades_report_short">Bizonyítvány ≈ %s</string>
 	<plurals name="feature_infocenter_mega_grades_subjects">

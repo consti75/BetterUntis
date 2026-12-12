@@ -120,7 +120,6 @@
 	<string name="feature_infocenter_mega_grades_empty">还没有成绩。\n点击 +，选择科目并输入成绩。</string>
 	<string name="feature_infocenter_mega_grades_last_oral">口头：%s</string>
 	<string name="feature_infocenter_mega_grades_last_written">笔试：%s</string>
-	<string name="feature_infocenter_mega_grades_local_hint">你的成绩只保存在这部手机上。</string>
 	<string name="feature_infocenter_mega_grades_overall">总平均分</string>
 	<string name="feature_infocenter_mega_grades_report_short">成绩单 ≈ %s</string>
 	<plurals name="feature_infocenter_mega_grades_subjects">

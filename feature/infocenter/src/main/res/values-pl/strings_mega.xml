@@ -138,7 +138,6 @@
 	<string name="feature_infocenter_mega_grades_empty">Brak ocen.\nDotknij +, wybierz przedmiot i wpisz ocenę.</string>
 	<string name="feature_infocenter_mega_grades_last_oral">Ustne: %s</string>
 	<string name="feature_infocenter_mega_grades_last_written">Pisemne: %s</string>
-	<string name="feature_infocenter_mega_grades_local_hint">Twoje oceny zostają tylko na tym telefonie.</string>
 	<string name="feature_infocenter_mega_grades_overall">Średnia ogólna</string>
 	<string name="feature_infocenter_mega_grades_report_short">Świadectwo ≈ %s</string>
 	<plurals name="feature_infocenter_mega_grades_subjects">

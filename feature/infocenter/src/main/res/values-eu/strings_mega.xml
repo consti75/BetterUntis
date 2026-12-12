@@ -126,7 +126,6 @@
 	<string name="feature_infocenter_mega_grades_empty">Oraindik ez dago notarik.\nSakatu +, aukeratu zure irakasgaia eta idatzi zure nota.</string>
 	<string name="feature_infocenter_mega_grades_last_oral">Ahozkoa: %s</string>
 	<string name="feature_infocenter_mega_grades_last_written">Idatzizkoa: %s</string>
-	<string name="feature_infocenter_mega_grades_local_hint">Zure notak telefono honetan bakarrik geratzen dira.</string>
 	<string name="feature_infocenter_mega_grades_overall">Batez besteko orokorra</string>
 	<string name="feature_infocenter_mega_grades_report_short">Txostena ≈ %s</string>
 	<plurals name="feature_infocenter_mega_grades_subjects">

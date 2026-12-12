@@ -120,7 +120,6 @@
 	<string name="feature_infocenter_mega_grades_empty">Pas encore de notes.\nTouche +, choisis ta matière et saisis ta note.</string>
 	<string name="feature_infocenter_mega_grades_last_oral">Oral : %s</string>
 	<string name="feature_infocenter_mega_grades_last_written">Écrit : %s</string>
-	<string name="feature_infocenter_mega_grades_local_hint">Tes notes restent uniquement sur ce téléphone.</string>
 	<string name="feature_infocenter_mega_grades_overall">Moyenne générale</string>
 	<string name="feature_infocenter_mega_grades_report_short">Bulletin ≈ %s</string>
 	<plurals name="feature_infocenter_mega_grades_subjects">

@@ -123,7 +123,6 @@
 	<string name="feature_infocenter_mega_grades_empty">Nog geen cijfers.\nTik op +, kies je vak en voer je cijfer in.</string>
 	<string name="feature_infocenter_mega_grades_last_oral">Mondeling: %s</string>
 	<string name="feature_infocenter_mega_grades_last_written">Schriftelijk: %s</string>
-	<string name="feature_infocenter_mega_grades_local_hint">Je cijfers blijven alleen op deze telefoon.</string>
 	<string name="feature_infocenter_mega_grades_overall">Totaalgemiddelde</string>
 	<string name="feature_infocenter_mega_grades_report_short">Rapport ≈ %s</string>
 	<plurals name="feature_infocenter_mega_grades_subjects">

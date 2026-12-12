@@ -127,7 +127,6 @@
 	<string name="feature_infocenter_mega_grades_empty">Оценок пока нет.\nНажмите +, выберите предмет и введите оценку.</string>
 	<string name="feature_infocenter_mega_grades_last_oral">Устные: %s</string>
 	<string name="feature_infocenter_mega_grades_last_written">Письменные: %s</string>
-	<string name="feature_infocenter_mega_grades_local_hint">Ваши оценки хранятся только на этом телефоне.</string>
 	<string name="feature_infocenter_mega_grades_overall">Общий средний балл</string>
 	<string name="feature_infocenter_mega_grades_report_short">В табеле ≈ %s</string>
 	<plurals name="feature_infocenter_mega_grades_subjects">

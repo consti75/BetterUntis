@@ -131,13 +131,6 @@ fun GradesPage(
 				style = MaterialTheme.typography.bodyLarge,
 				modifier = Modifier.padding(top = 12.dp)
 			)
-			Text(
-				stringResource(R.string.feature_infocenter_mega_grades_local_hint),
-				textAlign = TextAlign.Center,
-				style = MaterialTheme.typography.bodySmall,
-				color = MaterialTheme.colorScheme.onSurfaceVariant,
-				modifier = Modifier.padding(top = 8.dp)
-			)
 		}
 		return
 	}
@@ -167,17 +160,6 @@ fun GradesPage(
 				onDeleteGrade = onDeleteGrade,
 				onSetMainSubject = { onSetMainSubject(item.subject.short, it) },
 				modifier = Modifier.animateItem(placementSpec = null)
-			)
-		}
-		item(key = "hint") {
-			Text(
-				stringResource(R.string.feature_infocenter_mega_grades_local_hint),
-				style = MaterialTheme.typography.bodySmall,
-				color = MaterialTheme.colorScheme.onSurfaceVariant,
-				textAlign = TextAlign.Center,
-				modifier = Modifier
-					.fillMaxWidth()
-					.padding(top = 4.dp)
 			)
 		}
 	}

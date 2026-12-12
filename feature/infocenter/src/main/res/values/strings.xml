@@ -547,7 +547,6 @@
     <string name="feature_infocenter_mega_exam_type_written">Class test</string>
     <string name="feature_infocenter_mega_exam_type_oral">Oral exam</string>
     <string name="feature_infocenter_mega_grades_empty">No grades yet.\nTap +, pick your subject and enter your grade.</string>
-    <string name="feature_infocenter_mega_grades_local_hint">Your grades stay on this phone only.</string>
     <string name="feature_infocenter_mega_grades_overall">Overall average</string>
     <string name="feature_infocenter_mega_grades_last_oral">Oral: %s</string>
     <string name="feature_infocenter_mega_grades_last_written">Written: %s</string>

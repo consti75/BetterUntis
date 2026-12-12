@@ -121,7 +121,6 @@
 	<string name="feature_infocenter_mega_grades_empty">Još nema ocjena.\nDodirni +, odaberi predmet i unesi ocjenu.</string>
 	<string name="feature_infocenter_mega_grades_last_oral">Usmeno: %s</string>
 	<string name="feature_infocenter_mega_grades_last_written">Pismeno: %s</string>
-	<string name="feature_infocenter_mega_grades_local_hint">Tvoje ocjene ostaju samo na ovom telefonu.</string>
 	<string name="feature_infocenter_mega_grades_overall">Ukupni prosjek</string>
 	<string name="feature_infocenter_mega_grades_report_short">Svjedodžba ≈ %s</string>
 	<plurals name="feature_infocenter_mega_grades_subjects">

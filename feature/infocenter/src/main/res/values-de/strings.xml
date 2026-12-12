@@ -526,7 +526,6 @@
     <string name="feature_infocenter_mega_exam_type_written">Klassenarbeit / Test</string>
     <string name="feature_infocenter_mega_exam_type_oral">Mündliche Abfrage</string>
     <string name="feature_infocenter_mega_grades_empty">Noch keine Noten.\nTippe auf +, wähle dein Fach und trag deine Note ein.</string>
-    <string name="feature_infocenter_mega_grades_local_hint">Deine Noten bleiben nur auf diesem Handy.</string>
     <string name="feature_infocenter_mega_grades_overall">Gesamtschnitt</string>
     <string name="feature_infocenter_mega_grades_last_oral">Mündl.: %s</string>
     <string name="feature_infocenter_mega_grades_last_written">Schriftl.: %s</string>

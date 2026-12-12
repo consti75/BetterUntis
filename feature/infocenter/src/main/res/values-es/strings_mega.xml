@@ -121,7 +121,6 @@
 	<string name="feature_infocenter_mega_grades_empty">Aún no hay notas.\nToca +, elige tu asignatura e introduce tu nota.</string>
 	<string name="feature_infocenter_mega_grades_last_oral">Oral: %s</string>
 	<string name="feature_infocenter_mega_grades_last_written">Escrito: %s</string>
-	<string name="feature_infocenter_mega_grades_local_hint">Tus notas solo se guardan en este móvil.</string>
 	<string name="feature_infocenter_mega_grades_overall">Media general</string>
 	<string name="feature_infocenter_mega_grades_report_short">Boletín ≈ %s</string>
 	<plurals name="feature_infocenter_mega_grades_subjects">

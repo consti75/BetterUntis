@@ -124,7 +124,6 @@
 	<string name="feature_infocenter_mega_grades_empty">Ingen karakterer ennå.\nTrykk +, velg faget ditt og skriv inn karakteren.</string>
 	<string name="feature_infocenter_mega_grades_last_oral">Muntlig: %s</string>
 	<string name="feature_infocenter_mega_grades_last_written">Skriftlig: %s</string>
-	<string name="feature_infocenter_mega_grades_local_hint">Karakterene dine blir bare på denne telefonen.</string>
 	<string name="feature_infocenter_mega_grades_overall">Totalt snitt</string>
 	<string name="feature_infocenter_mega_grades_report_short">Vitnemål ≈ %s</string>
 	<plurals name="feature_infocenter_mega_grades_subjects">

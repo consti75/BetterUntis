@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_0">
+        <item>Стабильная версия: все улучшения тестовых версий с 2.7.1 по 2.7.8 теперь доступны всем (см. записи ниже)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_8">
         <item>Сообщить о проблеме или отправить идею: одна кнопка отправляет письмо прямо разработчику, с предпросмотром и по желанию со скриншотом</item>
         <item>Пункт теперь есть и в разделе «Ещё», и в Настройки → Информация</item>

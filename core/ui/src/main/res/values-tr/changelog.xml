@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_0">
+        <item>Kararlı sürüm: 2.7.1\'den 2.7.8\'e kadar test sürümlerinin tüm iyileştirmeleri artık herkes için dahil (aşağıdaki girişlere bak)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_8">
         <item>Sorun bildir veya fikir gönder: tek bir düğme, önizleme ve isteğe bağlı ekran görüntüsüyle doğrudan geliştiriciye e-posta gönderir</item>
         <item>Giriş artık “Daha fazla” altında ve Ayarlar → Bilgi altında da var</item>

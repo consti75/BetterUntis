@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_0">
+        <item>Wersja stabilna: wszystkie ulepszenia z wersji testowych 2.7.1–2.7.8 są teraz dostępne dla wszystkich (zobacz wpisy poniżej)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_8">
         <item>Zgłaszanie problemu lub wysyłanie pomysłu: jeden przycisk wysyła je prosto do twórcy e-mailem, z podglądem i opcjonalnym zrzutem ekranu</item>
         <item>Pozycja jest teraz także w „Więcej” oraz w Ustawienia → Informacje</item>

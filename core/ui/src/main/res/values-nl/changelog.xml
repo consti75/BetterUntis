@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_0">
+        <item>Stabiele versie: alle verbeteringen van de testversies 2.7.1 t/m 2.7.8 zijn nu voor iedereen inbegrepen (zie de items hieronder)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_8">
         <item>Een probleem melden of een idee sturen: één knop stuurt het rechtstreeks per e-mail naar de ontwikkelaar, met voorbeeld en eventueel een schermafbeelding</item>
         <item>De optie staat nu ook onder „Meer” en Instellingen → Info</item>

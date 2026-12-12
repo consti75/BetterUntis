@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_0">
+        <item>Version stable : toutes les améliorations des versions de test 2.7.1 à 2.7.8 sont désormais incluses pour tout le monde (voir les entrées ci-dessous)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_8">
         <item>Signaler un problème ou envoyer une idée : un bouton l’envoie directement au développeur par e-mail, avec aperçu et capture d’écran facultative</item>
         <item>L’entrée se trouve aussi sous « Plus » et dans Réglages → Infos</item>

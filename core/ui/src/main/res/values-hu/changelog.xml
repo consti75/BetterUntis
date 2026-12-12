@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_0">
+        <item>Stabil verzió: a 2.7.1–2.7.8 tesztverziók minden újítása mostantól mindenkinek elérhető (lásd az alábbi bejegyzéseket)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_8">
         <item>Hiba jelentése vagy ötlet küldése: egy gombbal közvetlenül a fejlesztőnek megy e-mailben, előnézettel és kívánság szerint képernyőképpel</item>
         <item>A menüpont mostantól a „Továbbiak” alatt és a Beállítások → Információ alatt is megtalálható</item>

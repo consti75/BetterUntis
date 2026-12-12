@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_0">
+        <item>Stabil versjon: alle forbedringene fra testversjonene 2.7.1 til 2.7.8 er nå med for alle (se oppføringene under)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_8">
         <item>Meld en feil eller send en idé: én knapp sender det rett til utvikleren på e-post, med forhåndsvisning og eventuelt et skjermbilde</item>
         <item>Valget finnes nå også under «Mer» og Innstillinger → Om</item>

@@ -172,4 +172,7 @@
 	<string name="feature_infocenter_mega_tomorrow">Holnap</string>
 	<string name="feature_infocenter_mega_unknown_subject">Ismeretlen tantárgy</string>
 	<string name="feature_infocenter_messages_details_error">Hiba az üzenet részleteinek betöltésekor</string>
+	<string name="feature_infocenter_mega_grade_group_oral">Szóbeli</string>
+	<string name="feature_infocenter_mega_grade_group_written">Írásbeli</string>
+	<string name="feature_infocenter_mega_grade_type_written_exam">Dolgozat / témazáró</string>
 </resources>

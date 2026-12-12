@@ -181,4 +181,7 @@
 	<string name="feature_infocenter_mega_tomorrow">I morgen</string>
 	<string name="feature_infocenter_mega_unknown_subject">Ukjent fag</string>
 	<string name="feature_infocenter_messages_details_error">Feil ved lasting av meldingsdetaljer</string>
+	<string name="feature_infocenter_mega_grade_group_oral">Muntlig</string>
+	<string name="feature_infocenter_mega_grade_group_written">Skriftlig</string>
+	<string name="feature_infocenter_mega_grade_type_written_exam">Prøve / heldagsprøve</string>
 </resources>

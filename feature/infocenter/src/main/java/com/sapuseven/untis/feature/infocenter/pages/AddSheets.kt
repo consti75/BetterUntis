@@ -71,7 +71,9 @@ import kotlinx.datetime.toKotlinLocalDate
 import kotlinx.datetime.todayIn
 import java.time.format.DateTimeFormatter
 
-private val GRADE_TYPES = listOf(GradeType.ORAL, GradeType.VOCAB, GradeType.SHORT_TEST, GradeType.PRESENTATION, GradeType.WRITTEN, GradeType.OTHER)
+// MEGA Untis: nach Zählweise getrennt – oben alles Mündliche, darunter die schriftliche Arbeit
+private val ORAL_GRADE_TYPES = listOf(GradeType.ORAL, GradeType.PRESENTATION, GradeType.VOCAB, GradeType.SHORT_TEST, GradeType.OTHER)
+private val WRITTEN_GRADE_TYPES = listOf(GradeType.WRITTEN)
 private val EXAM_TYPES = listOf(GradeType.WRITTEN, GradeType.SHORT_TEST, GradeType.VOCAB, GradeType.PRESENTATION, GradeType.ORAL, GradeType.OTHER)
 
 /** Eingabe einer neuen Note (MEGA Untis) */
@@ -124,13 +126,10 @@ fun AddGradeSheet(
 		}
 
 		SectionTitle(stringResource(R.string.feature_infocenter_mega_grade_type))
-		TypePicker(GRADE_TYPES, type, label = { it.gradeLabel() }) { type = it }
-		Text(
-			stringResource(if (type.written) R.string.feature_infocenter_mega_grade_counts_written else R.string.feature_infocenter_mega_grade_counts_oral),
-			style = MaterialTheme.typography.bodySmall,
-			color = MaterialTheme.colorScheme.onSurfaceVariant,
-			modifier = Modifier.padding(top = 4.dp)
-		)
+		TypeGroupLabel(stringResource(R.string.feature_infocenter_mega_grade_group_oral))
+		TypePicker(ORAL_GRADE_TYPES, type, label = { it.gradeLabel() }) { type = it }
+		TypeGroupLabel(stringResource(R.string.feature_infocenter_mega_grade_group_written))
+		TypePicker(WRITTEN_GRADE_TYPES, type, label = { R.string.feature_infocenter_mega_grade_type_written_exam }) { type = it }
 
 		SectionTitle(stringResource(R.string.feature_infocenter_mega_grade_value))
 		Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
@@ -284,6 +283,17 @@ private fun SheetFrame(title: String, onDismiss: () -> Unit, content: @Composabl
 			content(close)
 		}
 	}
+}
+
+/** Kleine Überschrift einer Gruppe von Notenarten („Mündlich“, „Schriftlich“) */
+@Composable
+private fun TypeGroupLabel(text: String) {
+	Text(
+		text,
+		style = MaterialTheme.typography.labelLarge,
+		color = MaterialTheme.colorScheme.onSurfaceVariant,
+		modifier = Modifier.padding(top = 4.dp, bottom = 2.dp)
+	)
 }
 
 @Composable

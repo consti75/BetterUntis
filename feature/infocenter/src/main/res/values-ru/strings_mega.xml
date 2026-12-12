@@ -192,4 +192,7 @@
 	<string name="feature_infocenter_mega_tomorrow">Завтра</string>
 	<string name="feature_infocenter_mega_unknown_subject">Неизвестный предмет</string>
 	<string name="feature_infocenter_messages_details_error">Ошибка загрузки сведений о сообщении</string>
+	<string name="feature_infocenter_mega_grade_group_oral">Устные</string>
+	<string name="feature_infocenter_mega_grade_group_written">Письменные</string>
+	<string name="feature_infocenter_mega_grade_type_written_exam">Контрольная работа</string>
 </resources>

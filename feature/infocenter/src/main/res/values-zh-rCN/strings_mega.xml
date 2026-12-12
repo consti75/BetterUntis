@@ -173,4 +173,7 @@
 	<string name="feature_infocenter_mega_tomorrow">明天</string>
 	<string name="feature_infocenter_mega_unknown_subject">未知科目</string>
 	<string name="feature_infocenter_messages_details_error">加载消息详情时出错</string>
+	<string name="feature_infocenter_mega_grade_group_oral">口头</string>
+	<string name="feature_infocenter_mega_grade_group_written">书面</string>
+	<string name="feature_infocenter_mega_grade_type_written_exam">考试 / 测验</string>
 </resources>

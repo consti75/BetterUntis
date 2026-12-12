@@ -177,4 +177,7 @@
 	<string name="feature_infocenter_mega_tomorrow">Demain</string>
 	<string name="feature_infocenter_mega_unknown_subject">Matière inconnue</string>
 	<string name="feature_infocenter_messages_details_error">Erreur lors du chargement du message</string>
+	<string name="feature_infocenter_mega_grade_group_oral">Oral</string>
+	<string name="feature_infocenter_mega_grade_group_written">Écrit</string>
+	<string name="feature_infocenter_mega_grade_type_written_exam">Contrôle / devoir surveillé</string>
 </resources>

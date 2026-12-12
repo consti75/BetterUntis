@@ -183,4 +183,7 @@
 	<string name="feature_infocenter_page_absences">Afwezigheden</string>
 	<string name="feature_infocenter_page_messagesofday">Berichten</string>
 	<string name="feature_infocenter_page_officehours">Spreekuren</string>
+	<string name="feature_infocenter_mega_grade_group_oral">Mondeling</string>
+	<string name="feature_infocenter_mega_grade_group_written">Schriftelijk</string>
+	<string name="feature_infocenter_mega_grade_type_written_exam">Proefwerk / toets</string>
 </resources>

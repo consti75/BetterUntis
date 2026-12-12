@@ -210,4 +210,7 @@
 	<string name="feature_infocenter_page_officehours">Godziny konsultacji</string>
 	<string name="feature_infocenter_timeformat">%2$s, %1$s - %4$s, %3$s</string>
 	<string name="feature_infocenter_timeformat_sameday">%2$s - %4$s, %1$s</string>
+	<string name="feature_infocenter_mega_grade_group_oral">Ustne</string>
+	<string name="feature_infocenter_mega_grade_group_written">Pisemne</string>
+	<string name="feature_infocenter_mega_grade_type_written_exam">Sprawdzian / klasówka</string>
 </resources>

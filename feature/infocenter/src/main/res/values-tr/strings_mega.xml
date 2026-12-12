@@ -172,4 +172,7 @@
 	<string name="feature_infocenter_mega_tomorrow">Yarın</string>
 	<string name="feature_infocenter_mega_unknown_subject">Bilinmeyen ders</string>
 	<string name="feature_infocenter_messages_details_error">Mesaj ayrıntıları yüklenirken hata oluştu</string>
+	<string name="feature_infocenter_mega_grade_group_oral">Sözlü</string>
+	<string name="feature_infocenter_mega_grade_group_written">Yazılı</string>
+	<string name="feature_infocenter_mega_grade_type_written_exam">Yazılı sınav</string>
 </resources>

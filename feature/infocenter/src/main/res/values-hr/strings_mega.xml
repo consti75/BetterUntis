@@ -181,4 +181,7 @@
 	<string name="feature_infocenter_mega_today">Danas</string>
 	<string name="feature_infocenter_mega_tomorrow">Sutra</string>
 	<string name="feature_infocenter_mega_unknown_subject">Nepoznat predmet</string>
+	<string name="feature_infocenter_mega_grade_group_oral">Usmeno</string>
+	<string name="feature_infocenter_mega_grade_group_written">Pismeno</string>
+	<string name="feature_infocenter_mega_grade_type_written_exam">Pismeni ispit</string>
 </resources>

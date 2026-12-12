@@ -600,4 +600,7 @@
     <string name="feature_infocenter_mega_compose_error_recipients">Recipients could not be loaded. Please check your internet connection.</string>
     <string name="feature_infocenter_mega_compose_error_send">Message could not be sent</string>
     <string name="feature_infocenter_mega_compose_error_code">error %1$d</string>
+    <string name="feature_infocenter_mega_grade_group_oral">Oral</string>
+    <string name="feature_infocenter_mega_grade_group_written">Written</string>
+    <string name="feature_infocenter_mega_grade_type_written_exam">Class test / exam</string>
 </resources>

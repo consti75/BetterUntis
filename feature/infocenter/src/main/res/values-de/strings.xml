@@ -579,4 +579,7 @@
     <string name="feature_infocenter_mega_compose_error_recipients">Empfänger konnten nicht geladen werden. Bitte Internetverbindung prüfen.</string>
     <string name="feature_infocenter_mega_compose_error_send">Nachricht konnte nicht gesendet werden</string>
     <string name="feature_infocenter_mega_compose_error_code">Fehler %1$d</string>
+    <string name="feature_infocenter_mega_grade_group_oral">Mündlich</string>
+    <string name="feature_infocenter_mega_grade_group_written">Schriftlich</string>
+    <string name="feature_infocenter_mega_grade_type_written_exam">Arbeit / Klausur</string>
 </resources>

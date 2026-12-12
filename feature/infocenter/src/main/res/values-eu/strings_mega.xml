@@ -183,4 +183,7 @@
 	<string name="feature_infocenter_mega_tomorrow">Bihar</string>
 	<string name="feature_infocenter_mega_unknown_subject">Irakasgai ezezaguna</string>
 	<string name="feature_infocenter_messages_details_error">Errorea mezuaren xehetasunak kargatzean</string>
+	<string name="feature_infocenter_mega_grade_group_oral">Ahozkoa</string>
+	<string name="feature_infocenter_mega_grade_group_written">Idatzizkoa</string>
+	<string name="feature_infocenter_mega_grade_type_written_exam">Azterketa idatzia</string>
 </resources>

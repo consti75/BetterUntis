@@ -180,4 +180,7 @@
 	<string name="feature_infocenter_messages_details_error">Error al cargar los detalles del mensaje</string>
 	<string name="feature_infocenter_page_absences">Ausencias</string>
 	<string name="feature_infocenter_page_officehours">Horas de atención</string>
+	<string name="feature_infocenter_mega_grade_group_oral">Oral</string>
+	<string name="feature_infocenter_mega_grade_group_written">Escrito</string>
+	<string name="feature_infocenter_mega_grade_type_written_exam">Examen / prueba escrita</string>
 </resources>

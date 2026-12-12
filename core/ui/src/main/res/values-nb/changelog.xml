@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_8">
+        <item>Meld en feil eller send en idé: én knapp sender det rett til utvikleren på e-post, med forhåndsvisning og eventuelt et skjermbilde</item>
+        <item>Valget finnes nå også under «Mer» og Innstillinger → Om</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_7">
         <item>Linjen øverst skifter ikke lenger farge når du blar</item>
         <item>Legg inn karakter: typene er nå delt i muntlig og skriftlig</item>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_8">
+        <item>Report a problem or send an idea: one button sends it straight to the developer by e-mail, with a preview and an optional screenshot</item>
+        <item>The entry is now also under “More” and Settings → About</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_7">
         <item>Top bar no longer changes colour when you scroll</item>
         <item>Enter grade: types are now split into oral and written</item>

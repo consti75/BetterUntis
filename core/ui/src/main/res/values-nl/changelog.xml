@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_8">
+        <item>Een probleem melden of een idee sturen: één knop stuurt het rechtstreeks per e-mail naar de ontwikkelaar, met voorbeeld en eventueel een schermafbeelding</item>
+        <item>De optie staat nu ook onder „Meer” en Instellingen → Info</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_7">
         <item>De balk bovenaan verandert niet meer van kleur tijdens het scrollen</item>
         <item>Cijfer invoeren: de soorten zijn nu verdeeld in mondeling en schriftelijk</item>

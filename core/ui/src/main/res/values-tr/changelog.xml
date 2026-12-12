@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_8">
+        <item>Sorun bildir veya fikir gönder: tek bir düğme, önizleme ve isteğe bağlı ekran görüntüsüyle doğrudan geliştiriciye e-posta gönderir</item>
+        <item>Giriş artık “Daha fazla” altında ve Ayarlar → Bilgi altında da var</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_7">
         <item>Üst çubuk kaydırırken artık renk değiştirmiyor</item>
         <item>Not ekle: türler artık sözlü ve yazılı olarak ayrıldı</item>

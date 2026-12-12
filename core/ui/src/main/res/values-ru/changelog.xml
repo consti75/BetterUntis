@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_8">
+        <item>Сообщить о проблеме или отправить идею: одна кнопка отправляет письмо прямо разработчику, с предпросмотром и по желанию со скриншотом</item>
+        <item>Пункт теперь есть и в разделе «Ещё», и в Настройки → Информация</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_7">
         <item>Верхняя панель больше не меняет цвет при прокрутке</item>
         <item>Добавление оценки: типы теперь разделены на устные и письменные</item>

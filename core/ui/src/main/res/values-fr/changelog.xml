@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_8">
+        <item>Signaler un problème ou envoyer une idée : un bouton l’envoie directement au développeur par e-mail, avec aperçu et capture d’écran facultative</item>
+        <item>L’entrée se trouve aussi sous « Plus » et dans Réglages → Infos</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_7">
         <item>La barre du haut ne change plus de couleur quand tu fais défiler</item>
         <item>Saisir une note : les types sont maintenant séparés en oral et écrit</item>

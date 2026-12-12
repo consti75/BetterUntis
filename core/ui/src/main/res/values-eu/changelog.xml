@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_8">
+        <item>Arazoa jakinarazi edo ideia bidali: botoi batek zuzenean garatzaileari bidaltzen dio posta elektronikoz, aurrebistarekin eta nahi izanez gero pantaila-argazkiarekin</item>
+        <item>Sarrera «Gehiago» atalean eta Ezarpenak → Informazioa atalean ere badago orain</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_7">
         <item>Goiko barrak ez du kolorez aldatzen korritzean</item>
         <item>Nota sartu: motak ahozko eta idatzizkoetan bereizita daude orain</item>

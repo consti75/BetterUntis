@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_8">
+        <item>Fehler melden oder Idee senden: Ein Knopf schickt es direkt per E-Mail an den Entwickler, mit Vorschau und auf Wunsch einem Bildschirmfoto</item>
+        <item>Der Eintrag steht jetzt auch unter „Mehr“ und Einstellungen → Informationen</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_7">
         <item>Die Leiste oben färbt sich beim Scrollen nicht mehr um</item>
         <item>Note eintragen: Die Arten sind jetzt nach mündlich und schriftlich getrennt</item>

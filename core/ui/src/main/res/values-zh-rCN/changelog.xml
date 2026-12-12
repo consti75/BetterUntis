@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_8">
+        <item>报告问题或发送想法：一个按钮即可通过电子邮件直接发给开发者，可预览，也可附上截图</item>
+        <item>该入口现在也出现在“更多”和 设置 → 信息 中</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_7">
         <item>顶部栏在滚动时不再变色</item>
         <item>添加成绩：类型现在分为口头和书面</item>

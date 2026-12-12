@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_8">
+        <item>Zgłaszanie problemu lub wysyłanie pomysłu: jeden przycisk wysyła je prosto do twórcy e-mailem, z podglądem i opcjonalnym zrzutem ekranu</item>
+        <item>Pozycja jest teraz także w „Więcej” oraz w Ustawienia → Informacje</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_7">
         <item>Górny pasek nie zmienia już koloru podczas przewijania</item>
         <item>Dodawanie oceny: rodzaje są teraz podzielone na ustne i pisemne</item>

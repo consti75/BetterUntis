@@ -1,170 +1,145 @@
 <p align="center">
-  <img src="docs/logo.png" alt="MEGA Untis" width="140"/>
+  <img src="docs/logo.png" alt="MEGA Untis" width="120"/>
 </p>
 
 <h1 align="center">MEGA Untis</h1>
 
 <p align="center">
-  <a href="README.md">🇬🇧 English</a> · <b>🇩🇪 Deutsch</b>
+  <a href="README.md">English</a> · Deutsch
 </p>
 
 <p align="center">
-  <b>Dein Stundenplan, Hausaufgaben, Prüfungen und Noten – schön, schnell und übersichtlich.</b><br/>
-  Eine Android-App (mit Uhr-App für Wear OS) für WebUntis.
+  Eine Android-App für WebUntis: Stundenplan, Hausaufgaben, Prüfungen und Noten an einem Ort.<br/>
+  Mit Uhr-App für Wear OS.
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/consti75/BetterUntis?label=Neueste%20Version&style=for-the-badge&color=7C3AED" alt="Neueste Version"/></a>
-  <img src="https://img.shields.io/badge/Android-6%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Android 6+"/>
-  <img src="https://img.shields.io/badge/Wear%20OS-Uhr--App-4285F4?style=for-the-badge&logo=wearos&logoColor=white" alt="Wear OS"/>
-  <img src="https://img.shields.io/badge/Lizenz-GPLv3-blue?style=for-the-badge" alt="GPLv3"/>
-  <a href="https://ko-fi.com/consti75"><img src="https://img.shields.io/badge/Unterst%C3%BCtzen-Ko--fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Auf Ko-fi unterstützen"/></a>
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/consti75/BetterUntis?label=Neueste%20Version&color=7C3AED" alt="Neueste Version"/></a>
+  <img src="https://img.shields.io/badge/Android-6%2B-3DDC84" alt="Android 6+"/>
+  <img src="https://img.shields.io/badge/Lizenz-GPLv3-blue" alt="GPLv3"/>
 </p>
 
-> **Basiert auf [BetterUntis](https://github.com/SapuSeven/BetterUntis) von [SapuSeven](https://github.com/SapuSeven).**
-> MEGA Untis ist ein Fork von BetterUntis und steht – wie das Original – unter der
-> [GNU General Public License v3.0](LICENSE). Vielen Dank an SapuSeven und alle
-> Mitwirkenden von BetterUntis!
->
-> Dies ist ein privates Projekt und steht in keiner Verbindung zu Untis GmbH oder zum
-> Original-Projekt BetterUntis. Bitte melde Probleme mit dieser App **nicht** beim
-> Original-Projekt.
+MEGA Untis basiert auf [BetterUntis](https://github.com/SapuSeven/BetterUntis) von
+[SapuSeven](https://github.com/SapuSeven) und steht wie das Original unter der
+[GPLv3](LICENSE). Danke an SapuSeven und alle, die an BetterUntis mitgearbeitet haben.
+Das Projekt hat nichts mit der Untis GmbH oder dem Original-Projekt zu tun – Probleme mit
+dieser App bitte nicht dort melden.
+
+## Warum es diese App gibt
+
+Mir hat das Konzept von BetterUntis immer gefallen. Leider kam dort lange kein Update
+mehr, und irgendwann habe ich mich selbst drangesetzt, um die App wieder zum Laufen zu
+bekommen. Dabei habe ich gleich ergänzt, was mir in der normalen Untis-App gefehlt hat –
+vor allem Benachrichtigungen. Früher musste ich immer selbst nachschauen, ob sich etwas
+geändert hat. Jetzt meldet sich die App von allein, wenn eine Stunde ausfällt, ein Raum
+wechselt oder neue Hausaufgaben da sind.
+
+Ich habe MEGA Untis nicht gebaut, um damit Geld zu verdienen, sondern vor allem für
+mich selbst. Die App ist kostenlos und ohne Werbung. Wer trotzdem etwas spenden möchte,
+darf das gern tun – ein Muss ist es nicht.
+
+Der Code ist mit Hilfe von KI entstanden. Die Ideen, die Entscheidungen und das Testen
+im Schulalltag kommen von mir.
 
 ## Bilder
 
 <p align="center">
-  <img src="docs/screenshots/de-1-stundenplan.png" width="200" alt=""/>
-  <img src="docs/screenshots/de-2-hausaufgaben.png" width="200" alt=""/>
-  <img src="docs/screenshots/de-3-pruefungen.png" width="200" alt=""/>
-  <img src="docs/screenshots/de-4-noten.png" width="200" alt=""/>
+  <img src="docs/screenshots/de-1-stundenplan.png" width="180" alt=""/>
+  <img src="docs/screenshots/de-2-hausaufgaben.png" width="180" alt=""/>
+  <img src="docs/screenshots/de-3-pruefungen.png" width="180" alt=""/>
+  <img src="docs/screenshots/de-4-noten.png" width="180" alt=""/>
 </p>
 <p align="center">
-  <img src="docs/screenshots/de-5-fehlzeiten.png" width="200" alt=""/>
-  <img src="docs/screenshots/de-6-mehr.png" width="200" alt=""/>
-  <img src="docs/screenshots/de-7-dunkel.png" width="200" alt=""/>
+  <img src="docs/screenshots/de-5-fehlzeiten.png" width="180" alt=""/>
+  <img src="docs/screenshots/de-6-mehr.png" width="180" alt=""/>
+  <img src="docs/screenshots/de-7-dunkel.png" width="180" alt=""/>
 </p>
-<p align="center"><sub>Alle Bilder stammen aus dem eingebauten Demo-Modus – erfundene Schule, erfundener Schüler, keine echten Daten.</sub></p>
+<p align="center"><sub>Alle Bilder stammen aus dem eingebauten Demo-Modus – erfundene Schule, keine echten Daten.</sub></p>
 
-## Funktionen
+## Was die App kann
 
-### 📅 Stundenplan
-- Modernes Design mit schwebender Glas-Leiste, Wochenansicht und Zoom
-- **Glas-Optik überall** (experimentell): Milchglas-Karten mit Lichtkante auf kräftigen Farbflecken im Farbton deines Designs – in der ganzen App, hell und dunkel
-- **Glas-Optik einstellbar:** passend zum App-Design, passend zum Stundenplan, bunt, eigene Farben oder schlicht – dazu Farbstärke, Deckkraft, Unschärfe, Lichtkante und getöntes Glas, mit Live-Vorschau (Ideen von den Glas-Menüs in Morphe für YouTube/YouTube Music)
-- **Pop-up-Fenster und Auswahl im neuen Design:** mit Glas-Optik werden alle Pop-ups zu Glasscheiben mit unscharfem Hintergrund (ab Android 12); die Auswahl von Klassen, Lehrkräften und Räumen hat Suchfeld, Kacheln und zeigt nicht freigegebene Stundenpläne getrennt mit Schloss
-- **Übersichtliche Einstellungen:** Design-Einstellungen auf Unterseiten aufgeteilt (Glas-Optik, Stundenfarben, Hintergrund & Ferien, Größe & Schrift), alle Gruppen als Karten
-- **Jetzt / Nächste Stunde** als Kästchen oben (oder als Markierung im Plan – umschaltbar), mit kleinem **„noch 12 Min“ / „in 5 Min“**
-- **Eigene Notizen zu Stunden:** Stunde antippen → „Meine Notiz“, auf Wunsch mit Erinnerung am Vorabend, morgens oder kurz vor der Stunde; Stunden mit Notiz bekommen ein kleines gelbes Zeichen
-- **Ferien-Countdown:** „Weihnachtsferien in 9 Schultagen“, in den Ferien „in 5 Tagen ist wieder Schule“
-- Vertretung, Raumänderung, Ausfall, fehlende Lehrkraft und Prüfungen farbig markiert
-- Stunden-Details mit Lehrstoff, Hausaufgaben und anklickbaren Links
-- Eigene Farben und Bilder pro Fach, Farbvorlagen („Pro Fach“ / „Eine Farbe“ / **„Transparent“**)
-- **Großer Farbwähler:** 20 Farbtöne mit je 9 Abstufungen oder jede beliebige Farbe aus dem ganzen Spektrum; 15 Fächer-Paletten (z. B. Wald, Regenbogen, Nacht, Retro)
-- **Durchsichtige Farben:** Pakete „Glas hell“, „Glas dunkel“, „Pastell transparent“, „Neon transparent“ und Deckkraft-Regler für Fach- und Statusfarben
-- **Fächer ausblenden**, die man nicht hat (z. B. andere Religion oder Sprache)
-- Ferien- und Fehltage im Plan farbig hinterlegt
-- Echtzeit-Modus: Benachrichtigung, sobald sich der Stundenplan ändert – auf Wunsch **nur im WLAN**
-- **Meldungen bei neuen Nachrichten, Hausaufgaben und Prüfungen:** die App schaut im Hintergrund nach (alle 30 Minuten bis 4 Stunden, nur mit Internet) und meldet nur, was neu ist
-- **Wecker** vor der ersten Stunde, die wirklich stattfindet (fällt die 1. Stunde aus, klingelt er später)
-- **Widgets** für den Startbildschirm
+**Stundenplan**
+- Wochenansicht; Vertretungen, Raumänderungen, Ausfälle und Prüfungen sind farbig markiert
+- Oben die aktuelle und die nächste Stunde mit Restzeit, dazu ein Ferien-Countdown
+- Stunden-Details mit Lehrstoff, Hausaufgaben und Links; eigene Notizen zu einer Stunde, auf Wunsch mit Erinnerung
+- Eigene Farben und Bilder pro Fach, viele Farbpaletten, Fächer ausblenden
+- Widgets für den Startbildschirm
 
-### 🏠 Hausaufgaben
-- Nach Fälligkeit sortiert, mit Fach und Lehrkraft
-- Selbst **abhaken** (wird nur auf dem Handy gespeichert)
-- Kleines Haus im Stundenplan an Stunden mit Hausaufgaben (Farbe einstellbar)
-- Erinnerungen, z. B. 1 Tag vorher um 18:00
+**Benachrichtigungen**
+- Meldung, sobald sich der Stundenplan ändert (auf Wunsch nur im WLAN)
+- Meldung bei neuen Nachrichten, Hausaufgaben und Prüfungen
+- Erinnerungen an Hausaufgaben und Prüfungen
+- Wecker vor der ersten Stunde, die wirklich stattfindet
 
-### 📝 Prüfungen & Noten
-- Alle Prüfungen mit Countdown – **vom Lehrer eingetragen** oder **selbst eingetragen**
-- **Noten** pro Fach eintragen: mündlich, Vokabeltest, Kurztest, Referat, schriftlich
-- Haupt- und Nebenfach werden erkannt (Hauptfach 50/50, Nebenfach 70 % mündlich / 30 % schriftlich)
-- Schnitt pro Fach, Verteilung, voraussichtliche Zeugnisnote und Gesamtschnitt
-- **Notenrechner „Was brauche ich?“:** Wunschnote wählen und sehen, welche Note du in der nächsten Prüfung brauchst – dazu „Was wäre, wenn“ für jede Note
-- Eigene **Prüfungs-Erinnerungen**, getrennt von den Hausaufgaben schaltbar
+**Schule**
+- Hausaufgaben nach Fälligkeit, zum Abhaken
+- Prüfungen mit Countdown, auch selbst eingetragene
+- Noten pro Fach mit Schnitt, voraussichtlicher Zeugnisnote und Notenrechner („Was brauche ich?“)
+- Fehlzeiten mit Summen nach Grund
+- Verspätungen von Lehrkräften erfassen und Statistik zu Ausfällen
+- Nachrichten lesen und schreiben (mit Anhängen), freie Räume finden
 
-### 🛏️ Fehlzeiten
-- Alle Abwesenheiten des Schuljahres: entschuldigt, nicht entschuldigt, offen
-- Verspätungen in **Minuten** und umgerechnet in Schulstunden (45 Minuten)
-- **Verspätung der Lehrkraft:** in der Stunde auf „Lehrkraft ist jetzt da“ tippen – die App zählt die Minuten und zeigt den Durchschnitt pro Lehrkraft. Benachrichtigung zu Stundenbeginn **bei jeder Stunde** oder nur bei **ausgewählten Lehrkräften** (Einstellungen → Benachrichtigungen) – mit Uhr-App auch **auf der Uhr**: kurz vibrieren, „Jetzt da“ tippen, fertig
-- **Summen nach Grund** (z. B. Krankheit, Arzttermin)
-- **Statistik** (unter „Mehr“): für den letzten Monat, seit Halbjahresbeginn oder das ganze Schuljahr – z. B. „Deutschlehrerin war 10 von 40 Stunden nicht da“, wer am meisten vertreten hat, Ausfälle pro Fach
+Noten, abgehakte Hausaufgaben, eigene Prüfungen, Notizen und Lehrkraft-Verspätungen
+werden nur auf deinem Handy gespeichert und nicht an die Schule geschickt.
 
-### ⌚ Uhr-App (Wear OS)
-- Stundenplan des Tages, nächste Stunde als Kachel und Komplikation
-- Hausaufgaben vom Handy
-- **Verspätung der Lehrkraft:** die Frage „Ist die Lehrkraft schon da?“ kommt mit kurzem Vibrieren auf die Uhr – „Jetzt da“ tippen speichert die Minuten auf dem Handy
+**Uhr-App (Wear OS)**
+- Tagesplan, nächste Stunde als Kachel und Komplikation, Hausaufgaben vom Handy
+- Frage nach der Lehrkraft-Verspätung direkt auf der Uhr
 
-### ⚙️ Außerdem
-- Suche in den Einstellungen
-- **Kurze Einführung** beim ersten Start (jederzeit wieder unter Einstellungen → Informationen)
-- **Aufgeräumte Benachrichtigungs-Seite:** Überblick oben (erlaubt? was ist an?), dann klare Bereiche für Neuigkeiten, Änderungen, Erinnerungen, Wecker, Lehrkraft und Pausen
-- Mehrere Profile, Anmeldung per Benutzername/Passwort oder **QR-Code**
-- **Demo-Modus:** Auf dem Anmeldebildschirm „Demo ausprobieren“ antippen und die App mit einer erfundenen Schule testen – ganz ohne WebUntis-Zugang und ohne Internet
-- Freie Räume finden, Nachrichten lesen und schreiben – **Anhänge** öffnen, Bilder direkt ansehen, speichern und teilen
-- **Sicherung:** Einstellungen, Farben, Fach-Bilder, Noten, eigene Prüfungen und abgehakte Hausaufgaben exportieren/importieren (ohne Passwörter), auf Wunsch automatisch jede Woche
-- **Profil per QR-Code** auf ein anderes Gerät übertragen
-- **Updates direkt in der App** (einmal am Tag, abschaltbar) – oder über Obtainium
-- **Was ist neu?** Nach einem Update zeigt die App einmal alle Änderungen seit deiner letzten Version – auch aus allen übersprungenen Versionen. Den kompletten Versionsverlauf gibt es unter Einstellungen → Informationen
-- **Protokolle exportieren** zur Fehlersuche (Passwörter und Tokens werden entfernt)
-- **App-Symbol wählbar** (wie bei Firefox): MEGA-Logo in 21 Varianten – Vorgestellt (Glas, Neon, Verpixelt, Minimalistisch, Sternennacht, Regenbogen, Flamme), Einfarbig und Verläufe – plus die klassischen Symbole
-- Deutsch und Englisch, Hell, Dunkel und OLED-Schwarz
+**Außerdem**
+- Mehrere Profile, Anmeldung per Passwort oder QR-Code, Demo-Modus ohne WebUntis-Zugang
+- Sicherung zum Exportieren und Importieren, auf Wunsch automatisch
+- Updates direkt in der App oder über Obtainium; nach jedem Update eine Liste „Was ist neu?“
+- Optionale Glas-Optik, wählbares App-Symbol, hell, dunkel und OLED-Schwarz
+- 13 Sprachen
 
 ## Installation
 
-1. Rechts auf **[Releases](../../releases/latest)** tippen.
-2. Beim neuesten Release die Datei `MEGA-Untis-….apk` herunterladen
+1. Auf der Seite [Releases](../../releases/latest) die Datei `MEGA-Untis-….apk` herunterladen
    (für die Uhr: `MEGA-Untis-Uhr-….apk`).
-3. Die APK auf dem Handy öffnen und installieren (ggf. „Installation aus unbekannten
-   Quellen“ für den Browser bzw. Dateimanager erlauben).
+2. Die Datei auf dem Handy öffnen und installieren. Eventuell musst du dafür
+   „Installation aus unbekannten Quellen“ erlauben.
 
-**Automatische Updates:** Die App sucht einmal am Tag auf GitHub nach neuen Versionen (abschaltbar
-unter Einstellungen → Informationen → „Automatisch nach Updates suchen“) und installiert sie auf Wunsch.
-Alternativ kann [Obtainium](https://github.com/ImranR98/Obtainium) MEGA Untis aktuell halten:
+Die App sucht einmal am Tag nach Updates (abschaltbar unter Einstellungen → Informationen).
+Alternativ hält [Obtainium](https://github.com/ImranR98/Obtainium) die App aktuell:
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22de.consti75.stundenplan%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fconsti75%2FBetterUntis%22%2C%22author%22%3A%22consti75%22%2C%22name%22%3A%22MEGA%20Untis%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5EMEGA-Untis-%5B0-9%5D%5C%22%7D%22%7D"><img src="docs/badge_obtainium.png" alt="Get it on Obtainium" height="56"/></a>
 
-Neue Versionen lassen sich direkt über die alte Version installieren. Die App hat die
-Paket-ID `de.consti75.stundenplan` und kann daher **neben** dem originalen BetterUntis
-installiert werden.
+Die Paket-ID ist `de.consti75.stundenplan`, deshalb kann MEGA Untis neben dem originalen
+BetterUntis installiert sein.
 
-### Versionen
+### Stabile und Test-Versionen
 
-Es gibt zwei Arten von Versionen:
+- Stabile Versionen sind getestet und als „Latest“ markiert. Nur diese bieten die
+  Update-Suche in der App und Obtainium an.
+- Test-Versionen sind als „Vorabversion“ markiert und enthalten neue Funktionen, die noch
+  ausprobiert werden. Wer mittesten möchte, schaltet unter Einstellungen → Informationen
+  „Test-Versionen anbieten“ ein.
 
-- **Stabile Versionen** (z. B. 2.8.0) – getestet und als neuestes Release markiert. Nur diese bietet
-  die Update-Suche in der App und Obtainium an.
-- **Test-Versionen** (z. B. 2.7.1, als „Vorabversion“ und „(Test)“ markiert) – neue Funktionen, die
-  noch getestet werden. Sie werden **nicht** automatisch angeboten. Wer testen möchte, schaltet sie unter
-  Einstellungen → Informationen → „Test-Versionen anbieten“ ein oder lädt sie selbst bei den Releases herunter.
+## Unterstützen
 
-## ☕ Unterstützen
-
-MEGA Untis ist kostenlos und ohne Werbung. Wenn dir die App gefällt, kannst du die
-Entwicklung mit einer kleinen Spende unterstützen:
+Wenn dir die App gefällt und du etwas geben möchtest:
 
 <a href="https://ko-fi.com/consti75"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Auf Ko-fi unterstützen"/></a>
 
 ## Build
 
-Jeder Push auf GitHub startet automatisch den Workflow **„APK bauen“**
-(`.github/workflows/build.yml`). Er erzeugt eine signierte Release-APK und
-veröffentlicht sie als GitHub-Release (die 10 neuesten Builds bleiben erhalten).
+Jeder Push startet den Workflow „APK bauen“ (`.github/workflows/build.yml`). Er baut eine
+signierte APK und veröffentlicht sie als GitHub-Release.
 
-### Benötigte Repository-Secrets
+Benötigte Repository-Secrets (*Settings → Secrets and variables → Actions*):
 
-Unter *Settings → Secrets and variables → Actions → New repository secret*:
+| Name                | Inhalt                                                 |
+|---------------------|--------------------------------------------------------|
+| `KEYSTORE_BASE64`   | Signier-Keystore (PKCS12), Base64-kodiert              |
+| `KEYSTORE_PASSWORD` | Passwort des Keystores (gilt auch für den Schlüssel)   |
+| `KEY_ALIAS`         | optional, Standard: `megauntis`                        |
+| `KEY_PASSWORD`      | optional, Standard: gleich `KEYSTORE_PASSWORD`         |
+| `SENTRY_DSN`        | optional, eigener Sentry-Server für Absturzberichte    |
 
-| Name                | Inhalt                                                      |
-|---------------------|-------------------------------------------------------------|
-| `KEYSTORE_BASE64`   | Der Signier-Keystore (PKCS12), Base64-kodiert               |
-| `KEYSTORE_PASSWORD` | Passwort des Keystores (gilt auch für den Schlüssel)        |
-| `KEY_ALIAS`         | *optional*, Standard: `megauntis`                           |
-| `KEY_PASSWORD`      | *optional*, Standard: gleich `KEYSTORE_PASSWORD`            |
-| `SENTRY_DSN`        | *optional*, eigener Sentry-Server für Absturzberichte       |
+Ohne diese Secrets wird die APK nur mit einem Test-Schlüssel signiert.
 
-Fehlen die Secrets, wird die APK nur mit einem Test-Schlüssel signiert.
-
-Lokal (mit Android SDK, JDK 17+):
+Lokal (Android SDK, JDK 17+):
 
 ```bash
 ./gradlew assembleFossRelease
@@ -172,10 +147,10 @@ Lokal (mit Android SDK, JDK 17+):
 
 ## Lizenz
 
-Copyright © SapuSeven und Mitwirkende von BetterUntis (Original-Code),
-sowie Mitwirkende von MEGA Untis (Änderungen in diesem Fork).
+Copyright © SapuSeven und Mitwirkende von BetterUntis (Original-Code) sowie
+Mitwirkende von MEGA Untis (Änderungen in diesem Fork).
 
-Dieses Programm ist freie Software: Sie können es unter den Bedingungen der
+Dieses Programm ist freie Software: Du kannst es unter den Bedingungen der
 GNU General Public License, Version 3, wie von der Free Software Foundation
-veröffentlicht, weitergeben und/oder modifizieren. Den vollständigen Lizenztext
-finden Sie in der Datei [LICENSE](LICENSE).
+veröffentlicht, weitergeben und/oder verändern. Den vollständigen Text findest du
+in der Datei [LICENSE](LICENSE).

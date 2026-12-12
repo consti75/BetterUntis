@@ -15,7 +15,11 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -24,6 +28,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.DateRange
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -51,6 +56,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -58,6 +68,10 @@ import com.sapuseven.untis.core.domain.grades.GradeCalculator
 import com.sapuseven.untis.core.model.grades.GradeBook
 import com.sapuseven.untis.core.model.grades.GradeType
 import com.sapuseven.untis.core.ui.dialogs.DatePickerDialog
+import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
+import com.sapuseven.untis.core.ui.mega.megaDialogGlass
+import com.sapuseven.untis.core.ui.mega.megaGlassEverywhere
+import com.sapuseven.untis.core.ui.mega.rememberDialogBlurBehind
 import com.sapuseven.untis.feature.infocenter.R
 import com.sapuseven.untis.feature.infocenter.SubjectChoice
 import kotlinx.coroutines.launch
@@ -258,6 +272,16 @@ fun AddExamSheet(
 	}
 }
 
+/**
+ * Inhalt des Fensters behält seine Wischbewegungen für sich: Am oberen oder unteren Ende wird das
+ * Fenster nicht mehr mitgezogen (kein Springen, kein versehentliches Schließen). Schließen geht
+ * weiter über den Griff oben, Tippen daneben oder „Zurück“.
+ */
+private val KeepScrollInSheet = object : NestedScrollConnection {
+	override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset = available
+	override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity = available
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun SheetFrame(title: String, onDismiss: () -> Unit, content: @Composable ColumnScope.(close: () -> Unit) -> Unit) {
@@ -266,21 +290,43 @@ private fun SheetFrame(title: String, onDismiss: () -> Unit, content: @Composabl
 	val close: () -> Unit = {
 		scope.launch { state.hide() }.invokeOnCompletion { if (!state.isVisible) onDismiss() }
 	}
-	ModalBottomSheet(onDismissRequest = onDismiss, sheetState = state) {
+	// MEGA Untis: mit Glas-Optik eine Glasscheibe wie die Pop-up-Fenster (Bildschirm dahinter unscharf ab Android 12)
+	val glass = megaGlassEverywhere()
+	ModalBottomSheet(
+		onDismissRequest = onDismiss,
+		sheetState = state,
+		containerColor = if (glass) Color.Transparent else BottomSheetDefaults.ContainerColor,
+		tonalElevation = if (glass) 0.dp else BottomSheetDefaults.Elevation,
+		dragHandle = null,
+		contentWindowInsets = { WindowInsets(0) },
+	) {
+		val glassModifier = if (glass) {
+			val design = LocalMegaDesign.current
+			val blur = rememberDialogBlurBehind(radius = if (design.glassBlur) design.glassBlurRadius else 0.dp, dim = 0f)
+			Modifier.megaDialogGlass(BottomSheetDefaults.ExpandedShape, blur)
+		} else Modifier
 		Column(
-			Modifier
-				.verticalScroll(rememberScrollState())
-				.imePadding()
-				.navigationBarsPadding()
-				.padding(start = 20.dp, end = 20.dp, bottom = 16.dp)
+			glassModifier
+				.fillMaxWidth()
+				.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Bottom))
 		) {
-			Text(
-				title,
-				style = MaterialTheme.typography.headlineSmall,
-				fontWeight = FontWeight.Bold,
-				modifier = Modifier.padding(bottom = 8.dp)
-			)
-			content(close)
+			// Griff außerhalb des scrollbaren Bereichs: daran lässt sich das Fenster nach unten wegziehen
+			BottomSheetDefaults.DragHandle(Modifier.align(Alignment.CenterHorizontally))
+			Column(
+				Modifier
+					.nestedScroll(KeepScrollInSheet)
+					.verticalScroll(rememberScrollState())
+					.imePadding()
+					.padding(start = 20.dp, end = 20.dp, bottom = 16.dp)
+			) {
+				Text(
+					title,
+					style = MaterialTheme.typography.headlineSmall,
+					fontWeight = FontWeight.Bold,
+					modifier = Modifier.padding(bottom = 8.dp)
+				)
+				content(close)
+			}
 		}
 	}
 }

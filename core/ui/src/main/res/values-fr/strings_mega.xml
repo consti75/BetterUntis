@@ -164,4 +164,16 @@
 	<string name="core_ui_whats_new_title">Quoi de neuf ?</string>
 	<string name="core_ui_whats_new_version">Version %1$s</string>
 	<string name="logindatainput_2fa">Authentification à deux facteurs</string>
+	<string name="core_ui_report_kind_bug">Problème</string>
+	<string name="core_ui_report_kind_idea">Idée ou souhait</string>
+	<string name="core_ui_report_text_dev">Décris le problème ou ton idée. « Envoyer au développeur » ouvre ton application e-mail avec le message tout prêt ; tu peux d’abord voir le texte complet.</string>
+	<string name="core_ui_report_description_idea">Que souhaiterais-tu voir ?</string>
+	<string name="core_ui_report_send_developer">Envoyer au développeur</string>
+	<string name="core_ui_report_share_other">Partager autrement (p. ex. WhatsApp) …</string>
+	<string name="core_ui_report_show">Voir le rapport</string>
+	<string name="core_ui_report_hide">Masquer le rapport</string>
+	<string name="core_ui_report_attach">Joindre une capture d’écran</string>
+	<string name="core_ui_report_attached">Capture d’écran jointe</string>
+	<string name="core_ui_report_attach_remove">Retirer</string>
+	<string name="core_ui_report_entry">Signaler un problème ou une idée</string>
 </resources>

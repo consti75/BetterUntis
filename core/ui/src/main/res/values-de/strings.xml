@@ -163,4 +163,16 @@
         <item>Diese Tour findest du jederzeit wieder: Einstellungen → Informationen</item>
     </string-array>
     <string name="core_ui_update_test_hint">🧪 Test-Version – neue Funktionen, die noch getestet werden. Kann noch Fehler haben.</string>
+    <string name="core_ui_report_kind_bug">Fehler</string>
+    <string name="core_ui_report_kind_idea">Idee oder Wunsch</string>
+    <string name="core_ui_report_text_dev">Beschreibe den Fehler oder deine Idee. „An den Entwickler senden“ öffnet deine E-Mail-App mit der fertigen Nachricht – den ganzen Text kannst du vorher ansehen.</string>
+    <string name="core_ui_report_description_idea">Was wünschst du dir?</string>
+    <string name="core_ui_report_send_developer">An den Entwickler senden</string>
+    <string name="core_ui_report_share_other">Anders teilen (z. B. WhatsApp) …</string>
+    <string name="core_ui_report_show">Bericht ansehen</string>
+    <string name="core_ui_report_hide">Bericht ausblenden</string>
+    <string name="core_ui_report_attach">Bildschirmfoto anhängen</string>
+    <string name="core_ui_report_attached">Bildschirmfoto angehängt</string>
+    <string name="core_ui_report_attach_remove">Entfernen</string>
+    <string name="core_ui_report_entry">Fehler melden oder Idee senden</string>
 </resources>

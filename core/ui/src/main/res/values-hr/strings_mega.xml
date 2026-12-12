@@ -162,4 +162,16 @@
 	<string name="core_ui_whats_new_since">Sve što se promijenilo u %1$d verzija od tvog zadnjeg ažuriranja:</string>
 	<string name="core_ui_whats_new_title">Što je novo?</string>
 	<string name="core_ui_whats_new_version">Verzija %1$s</string>
+	<string name="core_ui_report_kind_bug">Problem</string>
+	<string name="core_ui_report_kind_idea">Ideja ili želja</string>
+	<string name="core_ui_report_text_dev">Opiši problem ili svoju ideju. „Pošalji razvojnom programeru” otvara tvoju aplikaciju za e-poštu s gotovom porukom; cijeli tekst možeš prije pogledati.</string>
+	<string name="core_ui_report_description_idea">Što bi želio/željela vidjeti?</string>
+	<string name="core_ui_report_send_developer">Pošalji razvojnom programeru</string>
+	<string name="core_ui_report_share_other">Podijeli na drugi način (npr. WhatsApp) …</string>
+	<string name="core_ui_report_show">Prikaži izvješće</string>
+	<string name="core_ui_report_hide">Sakrij izvješće</string>
+	<string name="core_ui_report_attach">Priloži snimku zaslona</string>
+	<string name="core_ui_report_attached">Snimka zaslona priložena</string>
+	<string name="core_ui_report_attach_remove">Ukloni</string>
+	<string name="core_ui_report_entry">Prijavi problem ili ideju</string>
 </resources>

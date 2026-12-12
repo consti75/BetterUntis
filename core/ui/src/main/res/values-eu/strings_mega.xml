@@ -176,4 +176,16 @@
 	<string name="logindatainput_key_saved">Gakoa edo pasahitza (gordeta)</string>
 	<string name="logindatainput_profilename">Profilaren izena (aukerakoa)</string>
 	<string name="preference_dark_theme_auto">Jarraitu sistemari</string>
+	<string name="core_ui_report_kind_bug">Arazoa</string>
+	<string name="core_ui_report_kind_idea">Ideia edo nahia</string>
+	<string name="core_ui_report_text_dev">Azaldu arazoa edo zure ideia. «Bidali garatzaileari» aukerak posta-aplikazioa irekitzen du mezua prest dagoela; aurretik testu osoa ikus dezakezu.</string>
+	<string name="core_ui_report_description_idea">Zer ikusi nahiko zenuke?</string>
+	<string name="core_ui_report_send_developer">Bidali garatzaileari</string>
+	<string name="core_ui_report_share_other">Beste modu batean partekatu (adib. WhatsApp) …</string>
+	<string name="core_ui_report_show">Txostena ikusi</string>
+	<string name="core_ui_report_hide">Txostena ezkutatu</string>
+	<string name="core_ui_report_attach">Pantaila-argazkia erantsi</string>
+	<string name="core_ui_report_attached">Pantaila-argazkia erantsita</string>
+	<string name="core_ui_report_attach_remove">Kendu</string>
+	<string name="core_ui_report_entry">Arazo bat edo ideia bat jakinarazi</string>
 </resources>

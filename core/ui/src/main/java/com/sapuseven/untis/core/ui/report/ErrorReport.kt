@@ -31,8 +31,11 @@ object ErrorReport {
 	private const val MAX_LOG_LINES = 200
 	private const val MAX_LENGTH = 40_000
 
-	/** E-Mail-Adresse des Entwicklers (optional, aus dem Build); leer = nur Teilen-Menü */
-	var developerEmail: String = ""
+	/** E-Mail-Adresse nur für Rückmeldungen zur App (eigenes Postfach, nicht privat) */
+	const val DEFAULT_EMAIL = "megauntis.feedback@proton.me"
+
+	/** E-Mail-Adresse des Entwicklers; kann beim Bauen überschrieben werden, leer = nur Teilen-Menü */
+	var developerEmail: String = DEFAULT_EMAIL
 
 	@Volatile
 	private var installed = false
@@ -78,11 +81,11 @@ object ErrorReport {
 		?: runCatching { File(dir(context), CRASH_SEEN).takeIf { it.exists() }?.readText() }.getOrNull()
 
 	/** Baut den Text des Berichts */
-	suspend fun build(context: Context, description: String, includeTechnical: Boolean): String = withContext(Dispatchers.IO) {
+	suspend fun build(context: Context, description: String, includeTechnical: Boolean, idea: Boolean = false): String = withContext(Dispatchers.IO) {
 		buildString {
-			appendLine("=== MEGA Untis – Fehlerbericht ===")
+			appendLine(if (idea) "=== MEGA Untis – Idee / Wunsch ===" else "=== MEGA Untis – Fehlerbericht ===")
 			appendLine()
-			appendLine("Was ist passiert?")
+			appendLine(if (idea) "Was wünscht du dir?" else "Was ist passiert?")
 			appendLine(description.trim().ifBlank { "(keine Beschreibung)" })
 			appendLine()
 			appendLine("--- Gerät ---")
@@ -109,13 +112,23 @@ object ErrorReport {
 	}
 
 	/**
-	 * Öffnet das Teilen-Menü (bzw. direkt die E-Mail-App, wenn eine Entwickler-Adresse
-	 * hinterlegt ist und [viaEmail] gewählt wurde).
+	 * Schickt den Bericht: mit [viaEmail] direkt in die E-Mail-App (Empfänger, Betreff und Text
+	 * sind schon ausgefüllt, [attachment] = optionales Bildschirmfoto), sonst über das Teilen-Menü.
 	 */
-	fun send(context: Context, report: String, viaEmail: Boolean = false) {
-		val subject = "MEGA Untis Fehlerbericht (${appVersion(context)})"
+	fun send(context: Context, report: String, viaEmail: Boolean = false, attachment: Uri? = null, idea: Boolean = false) {
+		val subject = (if (idea) "MEGA Untis Idee" else "MEGA Untis Fehlerbericht") + " (${appVersion(context)})"
 		if (viaEmail && developerEmail.isNotBlank()) {
-			val mail = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).apply {
+			val mail = if (attachment == null) {
+				Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+			} else {
+				Intent(Intent.ACTION_SEND).apply {
+					type = "message/rfc822"
+					putExtra(Intent.EXTRA_STREAM, attachment)
+					clipData = android.content.ClipData.newRawUri("", attachment)
+					addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+				}
+			}
+			mail.apply {
 				putExtra(Intent.EXTRA_EMAIL, arrayOf(developerEmail))
 				putExtra(Intent.EXTRA_SUBJECT, subject)
 				putExtra(Intent.EXTRA_TEXT, report)
@@ -129,10 +142,15 @@ object ErrorReport {
 			}
 		}
 		val share = Intent(Intent.ACTION_SEND).apply {
-			type = "text/plain"
+			type = if (attachment != null) "*/*" else "text/plain"
 			putExtra(Intent.EXTRA_SUBJECT, subject)
 			putExtra(Intent.EXTRA_TEXT, report)
 			if (developerEmail.isNotBlank()) putExtra(Intent.EXTRA_EMAIL, arrayOf(developerEmail))
+			if (attachment != null) {
+				putExtra(Intent.EXTRA_STREAM, attachment)
+				clipData = android.content.ClipData.newRawUri("", attachment)
+				addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+			}
 		}
 		context.startActivity(Intent.createChooser(share, subject).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
 	}

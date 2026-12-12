@@ -164,4 +164,16 @@
 	<string name="core_ui_whats_new_version">Версия %1$s</string>
 	<string name="errormessagedictionary_second_factor_requried">Требуется токен 2FA.</string>
 	<string name="logindatainput_2fa">Двухфакторная аутентификация</string>
+	<string name="core_ui_report_kind_bug">Проблема</string>
+	<string name="core_ui_report_kind_idea">Идея или пожелание</string>
+	<string name="core_ui_report_text_dev">Опишите проблему или идею. «Отправить разработчику» откроет почтовое приложение с готовым письмом; весь текст можно посмотреть заранее.</string>
+	<string name="core_ui_report_description_idea">Что бы вы хотели увидеть?</string>
+	<string name="core_ui_report_send_developer">Отправить разработчику</string>
+	<string name="core_ui_report_share_other">Поделиться иначе (например, через WhatsApp) …</string>
+	<string name="core_ui_report_show">Показать отчёт</string>
+	<string name="core_ui_report_hide">Скрыть отчёт</string>
+	<string name="core_ui_report_attach">Прикрепить скриншот</string>
+	<string name="core_ui_report_attached">Скриншот прикреплён</string>
+	<string name="core_ui_report_attach_remove">Убрать</string>
+	<string name="core_ui_report_entry">Сообщить о проблеме или идее</string>
 </resources>

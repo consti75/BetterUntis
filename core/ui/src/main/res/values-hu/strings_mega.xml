@@ -176,4 +176,16 @@
 	<string name="preference_notifications_visibility_hidden">Rejtett</string>
 	<string name="preference_notifications_visibility_long">Hosszú név</string>
 	<string name="preference_notifications_visibility_short">Rövid név</string>
+	<string name="core_ui_report_kind_bug">Hiba</string>
+	<string name="core_ui_report_kind_idea">Ötlet vagy kívánság</string>
+	<string name="core_ui_report_text_dev">Írd le a hibát vagy az ötletedet. A „Küldés a fejlesztőnek” megnyitja az e-mail alkalmazást a kész üzenettel; előtte megnézheted a teljes szöveget.</string>
+	<string name="core_ui_report_description_idea">Mit szeretnél látni?</string>
+	<string name="core_ui_report_send_developer">Küldés a fejlesztőnek</string>
+	<string name="core_ui_report_share_other">Megosztás másképp (pl. WhatsApp) …</string>
+	<string name="core_ui_report_show">Jelentés megtekintése</string>
+	<string name="core_ui_report_hide">Jelentés elrejtése</string>
+	<string name="core_ui_report_attach">Képernyőkép csatolása</string>
+	<string name="core_ui_report_attached">Képernyőkép csatolva</string>
+	<string name="core_ui_report_attach_remove">Eltávolítás</string>
+	<string name="core_ui_report_entry">Hiba vagy ötlet jelentése</string>
 </resources>

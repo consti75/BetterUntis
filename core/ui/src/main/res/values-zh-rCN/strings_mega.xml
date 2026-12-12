@@ -176,4 +176,16 @@
 	<string name="logindatainput_key_saved">密钥或密码（已保存）</string>
 	<string name="logindatainput_profilename">配置文件名称（可选）</string>
 	<string name="preference_dark_theme_auto">跟随系统</string>
+	<string name="core_ui_report_kind_bug">问题</string>
+	<string name="core_ui_report_kind_idea">想法或愿望</string>
+	<string name="core_ui_report_text_dev">请描述问题或你的想法。点击“发送给开发者”会打开你的邮件应用，并带上写好的内容；发送前你可以查看完整文本。</string>
+	<string name="core_ui_report_description_idea">你希望看到什么？</string>
+	<string name="core_ui_report_send_developer">发送给开发者</string>
+	<string name="core_ui_report_share_other">用其他方式分享（如 WhatsApp）…</string>
+	<string name="core_ui_report_show">查看报告</string>
+	<string name="core_ui_report_hide">隐藏报告</string>
+	<string name="core_ui_report_attach">附加截图</string>
+	<string name="core_ui_report_attached">已附加截图</string>
+	<string name="core_ui_report_attach_remove">移除</string>
+	<string name="core_ui_report_entry">报告问题或想法</string>
 </resources>

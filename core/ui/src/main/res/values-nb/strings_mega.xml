@@ -175,4 +175,16 @@
 	<string name="logindatainput_key_saved">Nøkkel eller passord (lagret)</string>
 	<string name="logindatainput_profilename">Profilnavn (valgfritt)</string>
 	<string name="preference_dark_theme_auto">Følg systemet</string>
+	<string name="core_ui_report_kind_bug">Feil</string>
+	<string name="core_ui_report_kind_idea">Idé eller ønske</string>
+	<string name="core_ui_report_text_dev">Beskriv feilen eller ideen din. «Send til utvikleren» åpner e-postappen med ferdig melding; du kan se hele teksten først.</string>
+	<string name="core_ui_report_description_idea">Hva ønsker du deg?</string>
+	<string name="core_ui_report_send_developer">Send til utvikleren</string>
+	<string name="core_ui_report_share_other">Del på en annen måte (f.eks. WhatsApp) …</string>
+	<string name="core_ui_report_show">Vis rapport</string>
+	<string name="core_ui_report_hide">Skjul rapport</string>
+	<string name="core_ui_report_attach">Legg ved skjermbilde</string>
+	<string name="core_ui_report_attached">Skjermbilde lagt ved</string>
+	<string name="core_ui_report_attach_remove">Fjern</string>
+	<string name="core_ui_report_entry">Meld en feil eller idé</string>
 </resources>

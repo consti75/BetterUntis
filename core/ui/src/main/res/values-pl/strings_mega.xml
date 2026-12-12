@@ -192,4 +192,16 @@
 	<string name="preference_notifications_visibility_hidden">Ukryte</string>
 	<string name="preference_notifications_visibility_long">Pełna nazwa</string>
 	<string name="preference_notifications_visibility_short">Krótka nazwa</string>
+	<string name="core_ui_report_kind_bug">Problem</string>
+	<string name="core_ui_report_kind_idea">Pomysł lub życzenie</string>
+	<string name="core_ui_report_text_dev">Opisz problem lub swój pomysł. „Wyślij do twórcy” otwiera aplikację pocztową z gotową wiadomością; wcześniej możesz zobaczyć cały tekst.</string>
+	<string name="core_ui_report_description_idea">Czego byś chciał(a)?</string>
+	<string name="core_ui_report_send_developer">Wyślij do twórcy</string>
+	<string name="core_ui_report_share_other">Udostępnij inaczej (np. WhatsApp) …</string>
+	<string name="core_ui_report_show">Pokaż zgłoszenie</string>
+	<string name="core_ui_report_hide">Ukryj zgłoszenie</string>
+	<string name="core_ui_report_attach">Dołącz zrzut ekranu</string>
+	<string name="core_ui_report_attached">Zrzut ekranu dołączony</string>
+	<string name="core_ui_report_attach_remove">Usuń</string>
+	<string name="core_ui_report_entry">Zgłoś problem lub pomysł</string>
 </resources>

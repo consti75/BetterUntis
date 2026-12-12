@@ -167,4 +167,16 @@
 	<string name="core_ui_whats_new_title">Neler yeni?</string>
 	<string name="core_ui_whats_new_version">Sürüm %1$s</string>
 	<string name="login_demo">Demoyu dene</string>
+	<string name="core_ui_report_kind_bug">Sorun</string>
+	<string name="core_ui_report_kind_idea">Fikir veya istek</string>
+	<string name="core_ui_report_text_dev">Sorunu veya fikrini anlat. “Geliştiriciye gönder” e-posta uygulamanı hazır mesajla açar; göndermeden önce metnin tamamını görebilirsin.</string>
+	<string name="core_ui_report_description_idea">Ne görmek istersin?</string>
+	<string name="core_ui_report_send_developer">Geliştiriciye gönder</string>
+	<string name="core_ui_report_share_other">Başka bir yolla paylaş (ör. WhatsApp) …</string>
+	<string name="core_ui_report_show">Raporu göster</string>
+	<string name="core_ui_report_hide">Raporu gizle</string>
+	<string name="core_ui_report_attach">Ekran görüntüsü ekle</string>
+	<string name="core_ui_report_attached">Ekran görüntüsü eklendi</string>
+	<string name="core_ui_report_attach_remove">Kaldır</string>
+	<string name="core_ui_report_entry">Sorun veya fikir bildir</string>
 </resources>

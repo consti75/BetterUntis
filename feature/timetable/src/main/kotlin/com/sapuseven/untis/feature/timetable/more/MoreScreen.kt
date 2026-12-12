@@ -86,6 +86,7 @@ internal fun MoreScreen(
 	var elementPicker by remember { mutableStateOf<ElementType?>(null) }
 	var bookmarkPicker by remember { mutableStateOf(false) }
 	var latenessOverview by remember { mutableStateOf(false) }
+	var showReport by remember { mutableStateOf(false) }
 	var statistics by remember { mutableStateOf(false) }
 	val scroll = rememberScrollState()
 
@@ -199,19 +200,22 @@ internal fun MoreScreen(
 				}
 			}
 
-			// Weitere: Nachrichten, Einstellungen, …
-			if (otherRoutes.isNotEmpty()) {
-				SectionLabel(stringResource(R.string.feature_timetable_mega_more_other))
-				GlassGroup {
-					otherRoutes.forEachIndexed { index, route ->
-						if (index > 0) GroupDivider()
-						MoreRow(
-							icon = painterResource(route.icon),
-							label = stringResource(route.label),
-							onClick = { onNavigate(route.route) }
-						)
-					}
+			// Weitere: Nachrichten, Einstellungen, … und „Fehler melden / Idee senden“
+			SectionLabel(stringResource(R.string.feature_timetable_mega_more_other))
+			GlassGroup {
+				otherRoutes.forEach { route ->
+					MoreRow(
+						icon = painterResource(route.icon),
+						label = stringResource(route.label),
+						onClick = { onNavigate(route.route) }
+					)
+					GroupDivider()
 				}
+				MoreRow(
+					icon = painterResource(R.drawable.feature_timetable_mega_feedback),
+					label = stringResource(CoreUiR.string.core_ui_report_entry),
+					onClick = { showReport = true }
+				)
 			}
 
 			Spacer(Modifier.height(LocalMegaDesign.current.bottomBarSpace + 8.dp))
@@ -219,6 +223,8 @@ internal fun MoreScreen(
 		}
 	}
 	}
+
+	if (showReport) com.sapuseven.untis.core.ui.report.ErrorReportDialog(afterCrash = false, onDismiss = { showReport = false })
 
 	if (latenessOverview) {
 		com.sapuseven.untis.feature.timetable.lateness.TeacherLatenessOverviewDialog(onDismiss = { latenessOverview = false })

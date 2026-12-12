@@ -346,6 +346,20 @@ fun SettingsCategoryAbout(navController: NavController, viewModel: com.sapuseven
 			}
 		)
 
+		var showReport by remember { mutableStateOf(false) }
+		Preference(
+			title = { Text(stringResource(com.sapuseven.untis.core.ui.R.string.core_ui_report_entry)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_report_now_desc)) },
+			onClick = { showReport = true },
+			leadingContent = {
+				Icon(
+					painter = painterResource(R.drawable.feature_settings_general_reports_breadcrumbs),
+					contentDescription = null
+				)
+			}
+		)
+		if (showReport) com.sapuseven.untis.core.ui.report.ErrorReportDialog(afterCrash = false, onDismiss = { showReport = false })
+
 		val scope = rememberCoroutineScope()
 		var exportingLogs by remember { mutableStateOf(false) }
 		val logsTitle = stringResource(R.string.feature_settings_preference_info_export_logs)

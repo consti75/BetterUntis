@@ -201,4 +201,16 @@
 	<string name="preference_notifications_visibility_hidden">Verborgen</string>
 	<string name="preference_notifications_visibility_long">Lange naam</string>
 	<string name="preference_notifications_visibility_short">Korte naam</string>
+	<string name="core_ui_report_kind_bug">Probleem</string>
+	<string name="core_ui_report_kind_idea">Idee of wens</string>
+	<string name="core_ui_report_text_dev">Beschrijf het probleem of je idee. „Naar de ontwikkelaar sturen” opent je e-mailapp met het kant-en-klare bericht; je kunt eerst de hele tekst bekijken.</string>
+	<string name="core_ui_report_description_idea">Wat zou je graag willen zien?</string>
+	<string name="core_ui_report_send_developer">Naar de ontwikkelaar sturen</string>
+	<string name="core_ui_report_share_other">Op een andere manier delen (bijv. WhatsApp) …</string>
+	<string name="core_ui_report_show">Rapport bekijken</string>
+	<string name="core_ui_report_hide">Rapport verbergen</string>
+	<string name="core_ui_report_attach">Schermafbeelding bijvoegen</string>
+	<string name="core_ui_report_attached">Schermafbeelding bijgevoegd</string>
+	<string name="core_ui_report_attach_remove">Verwijderen</string>
+	<string name="core_ui_report_entry">Een probleem of idee melden</string>
 </resources>

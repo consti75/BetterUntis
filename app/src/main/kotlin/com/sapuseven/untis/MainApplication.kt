@@ -44,7 +44,7 @@ class MainApplication : Application(), Configuration.Provider {
 
 		// Abstürze speichern, damit beim nächsten Start ein Fehlerbericht angeboten werden kann
 		ErrorReport.install(this)
-		ErrorReport.developerEmail = BuildConfig.REPORT_EMAIL
+		if (BuildConfig.REPORT_EMAIL.isNotBlank()) ErrorReport.developerEmail = BuildConfig.REPORT_EMAIL
 		// In-App-Updates nur in der über GitHub verteilten Version (FOSS)
 		com.sapuseven.untis.core.ui.update.AppUpdater.enabled = BuildConfig.FLAVOR == "foss"
 		com.sapuseven.untis.core.ui.update.AppUpdater.currentBuild = BuildConfig.CI_BUILD

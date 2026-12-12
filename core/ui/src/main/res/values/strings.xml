@@ -593,4 +593,16 @@
         <item>You can open this tour again any time: Settings → About</item>
     </string-array>
     <string name="core_ui_update_test_hint">🧪 Test version – new features that are still being tested. It may contain bugs.</string>
+    <string name="core_ui_report_kind_bug">Problem</string>
+    <string name="core_ui_report_kind_idea">Idea or wish</string>
+    <string name="core_ui_report_text_dev">Describe the problem or your idea. “Send to developer” opens your e-mail app with the finished message – you can check the full text first.</string>
+    <string name="core_ui_report_description_idea">What would you like to see?</string>
+    <string name="core_ui_report_send_developer">Send to developer</string>
+    <string name="core_ui_report_share_other">Share another way (e.g. WhatsApp) …</string>
+    <string name="core_ui_report_show">Show report</string>
+    <string name="core_ui_report_hide">Hide report</string>
+    <string name="core_ui_report_attach">Attach screenshot</string>
+    <string name="core_ui_report_attached">Screenshot attached</string>
+    <string name="core_ui_report_attach_remove">Remove</string>
+    <string name="core_ui_report_entry">Report a problem or idea</string>
 </resources>

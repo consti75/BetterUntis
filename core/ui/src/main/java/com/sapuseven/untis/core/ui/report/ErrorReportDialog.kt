@@ -2,7 +2,13 @@ package com.sapuseven.untis.core.ui.report
 
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
+import androidx.compose.material3.FilterChip
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.core.net.toUri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,7 +36,7 @@ import com.sapuseven.untis.core.ui.R
 import kotlinx.coroutines.launch
 
 /**
- * Fenster zum Senden eines Fehlerberichts.
+ * Fenster zum Senden eines Fehlerberichts oder einer Idee an den Entwickler.
  * @param afterCrash `true`, wenn die App beim letzten Mal abgestürzt ist (anderer Titel/Text)
  */
 @Composable
@@ -40,20 +46,32 @@ fun ErrorReportDialog(
 ) {
 	val context = LocalContext.current
 	val scope = rememberCoroutineScope()
+	var idea by rememberSaveable { mutableStateOf(false) }
 	var description by rememberSaveable { mutableStateOf("") }
 	var includeTechnical by rememberSaveable { mutableStateOf(true) }
 	var sending by rememberSaveable { mutableStateOf(false) }
+	var showReport by rememberSaveable { mutableStateOf(false) }
+	var attachment by rememberSaveable { mutableStateOf<String?>(null) }
+	val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+		if (uri != null) attachment = uri.toString()
+	}
 
 	fun send(viaEmail: Boolean) {
 		if (sending) return
 		sending = true
 		scope.launch {
-			val report = ErrorReport.build(context, description, includeTechnical)
+			val report = ErrorReport.build(context, description, includeTechnical && !idea, idea)
 			ErrorReport.markCrashSeen(context)
-			runCatching { ErrorReport.send(context, report, viaEmail) }
+			runCatching { ErrorReport.send(context, report, viaEmail, attachment?.toUri(), idea) }
 			sending = false
 			onDismiss()
 		}
+	}
+
+	// Vorschau: genau der Text, der verschickt wird
+	var preview by remember { mutableStateOf("") }
+	LaunchedEffect(showReport, description, includeTechnical, idea) {
+		if (showReport) preview = ErrorReport.build(context, description, includeTechnical && !idea, idea)
 	}
 
 	MegaAlertDialog(
@@ -69,18 +87,22 @@ fun ErrorReportDialog(
 				modifier = Modifier.verticalScroll(rememberScrollState()),
 				verticalArrangement = Arrangement.spacedBy(12.dp)
 			) {
-				Text(stringResource(if (afterCrash) R.string.core_ui_report_crash_text else R.string.core_ui_report_text))
+				Text(stringResource(if (afterCrash) R.string.core_ui_report_crash_text else R.string.core_ui_report_text_dev))
+				if (!afterCrash) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+					FilterChip(selected = !idea, onClick = { idea = false }, label = { Text(stringResource(R.string.core_ui_report_kind_bug)) })
+					FilterChip(selected = idea, onClick = { idea = true }, label = { Text(stringResource(R.string.core_ui_report_kind_idea)) })
+				}
 				OutlinedTextField(
 					value = description,
 					onValueChange = { description = it },
-					label = { Text(stringResource(R.string.core_ui_report_description)) },
-					placeholder = { Text(stringResource(R.string.core_ui_report_description_hint)) },
+					label = { Text(stringResource(if (idea) R.string.core_ui_report_description_idea else R.string.core_ui_report_description)) },
+					placeholder = { if (!idea) Text(stringResource(R.string.core_ui_report_description_hint)) },
 					minLines = 3,
 					modifier = Modifier
 						.fillMaxWidth()
 						.heightIn(max = 220.dp)
 				)
-				Row(
+				if (!idea) Row(
 					verticalAlignment = Alignment.CenterVertically,
 					modifier = Modifier
 						.fillMaxWidth()
@@ -89,22 +111,36 @@ fun ErrorReportDialog(
 					Checkbox(checked = includeTechnical, onCheckedChange = { includeTechnical = it })
 					Text(stringResource(R.string.core_ui_report_include_technical), style = MaterialTheme.typography.bodyMedium)
 				}
+				Row(verticalAlignment = Alignment.CenterVertically) {
+					TextButton(onClick = { picker.launch("image/*") }) {
+						Text(stringResource(if (attachment == null) R.string.core_ui_report_attach else R.string.core_ui_report_attached))
+					}
+					if (attachment != null) TextButton(onClick = { attachment = null }) {
+						Text(stringResource(R.string.core_ui_report_attach_remove))
+					}
+				}
+				TextButton(onClick = { showReport = !showReport }) {
+					Text(stringResource(if (showReport) R.string.core_ui_report_hide else R.string.core_ui_report_show))
+				}
+				if (showReport) Text(
+					preview,
+					style = MaterialTheme.typography.bodySmall,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					modifier = Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState())
+				)
 				Text(
 					stringResource(R.string.core_ui_report_privacy),
 					style = MaterialTheme.typography.bodySmall,
 					color = MaterialTheme.colorScheme.onSurfaceVariant
 				)
+				TextButton(onClick = { send(viaEmail = false) }, enabled = !sending) {
+					Text(stringResource(R.string.core_ui_report_share_other))
+				}
 			}
 		},
 		confirmButton = {
-			Row {
-				if (ErrorReport.developerEmail.isNotBlank())
-					TextButton(onClick = { send(viaEmail = true) }, enabled = !sending) {
-						Text(stringResource(R.string.core_ui_report_send_email))
-					}
-				TextButton(onClick = { send(viaEmail = false) }, enabled = !sending) {
-					Text(stringResource(R.string.core_ui_report_send))
-				}
+			TextButton(onClick = { send(viaEmail = true) }, enabled = !sending) {
+				Text(stringResource(R.string.core_ui_report_send_developer))
 			}
 		},
 		dismissButton = {

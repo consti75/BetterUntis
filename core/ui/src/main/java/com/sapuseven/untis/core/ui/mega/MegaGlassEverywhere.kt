@@ -18,7 +18,6 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
@@ -240,17 +239,16 @@ fun Modifier.megaGlassBar(default: Color): Modifier {
 fun megaScreenColor(default: Color = MaterialTheme.colorScheme.background): Color =
 	if (megaGlassEverywhere()) Color.Transparent else default
 
-/** Kopfzeilen: durchsichtig, beim Scrollen eine getönte Glasfläche */
+/**
+ * Kopfzeilen: immer dieselbe Farbe – beim Scrollen färbt sich die Leiste nicht mehr um
+ * (der Inhalt läuft nicht unter die Leiste, eine eigene Scroll-Farbe ist unnötig).
+ * Mit Glas-Optik durchsichtig, damit der Farbverlauf durchscheint.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun megaTopBarColors(default: TopAppBarColors): TopAppBarColors =
-	if (!megaGlassEverywhere()) default
-	else default.copy(
-		containerColor = Color.Transparent,
-		// beim Scrollen fast deckend, damit darunter durchlaufender Text nicht stört
-		scrolledContainerColor = MegaFrost.fill(false, MegaGlassDefaults.isDark())
-			.compositeOver(MaterialTheme.colorScheme.background).copy(alpha = 0.94f)
-	)
+	if (!megaGlassEverywhere()) default.copy(scrolledContainerColor = default.containerColor)
+	else default.copy(containerColor = Color.Transparent, scrolledContainerColor = Color.Transparent)
 
 /** Karten: getönte Glasfläche statt der deckenden Farbe [default] */
 @Composable

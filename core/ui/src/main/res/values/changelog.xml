@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_7">
+        <item>Top bar no longer changes colour when you scroll</item>
+        <item>Enter grade: types are now split into oral and written</item>
+        <item>Enter grade: glass look, and the window no longer jumps or closes by accident while scrolling</item>
+        <item>Grades: removed the note “stay on this phone only” – grades are also included in the backup</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_6">
         <item>Fixed: the app no longer crashes on Android 6</item>
         <item>Notifications (changes, reminders, wake-up alarm) now appear in the app language instead of always in German</item>

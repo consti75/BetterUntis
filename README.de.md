@@ -80,7 +80,7 @@ im Schulalltag kommen von mir.
 - Nachrichten lesen und schreiben (mit Anhängen), freie Räume finden
 
 Noten, abgehakte Hausaufgaben, eigene Prüfungen, Notizen und Lehrkraft-Verspätungen
-werden nur auf deinem Handy gespeichert und nicht an die Schule geschickt.
+werden nicht an die Schule geschickt. Sie bleiben auf deinem Handy und sind in der Sicherung enthalten.
 
 **Uhr-App (Wear OS)**
 - Tagesplan, nächste Stunde als Kachel und Komplikation, Hausaufgaben vom Handy

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_7">
+        <item>La barra superior ya no cambia de color al desplazarte</item>
+        <item>Añadir nota: los tipos ahora están separados en orales y escritos</item>
+        <item>Añadir nota: aspecto de cristal, y la ventana ya no salta ni se cierra por error al desplazarte</item>
+        <item>Notas: eliminado el aviso «solo en este móvil»: las notas también se incluyen en la copia de seguridad</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_6">
         <item>Corregido: la app ya no se cierra inesperadamente en Android 6</item>
         <item>Las notificaciones (cambios, recordatorios, despertador) aparecen ahora en el idioma de la app en lugar de siempre en alemán</item>

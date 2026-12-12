@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_7">
+        <item>Linjen øverst skifter ikke lenger farge når du blar</item>
+        <item>Legg inn karakter: typene er nå delt i muntlig og skriftlig</item>
+        <item>Legg inn karakter: glasseffekt, og vinduet hopper ikke lenger og lukkes ikke ved et uhell når du blar</item>
+        <item>Karakterer: fjernet merknaden «bare på denne telefonen» – karakterene er også med i sikkerhetskopien</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_6">
         <item>Rettet: appen krasjer ikke lenger på Android 6</item>
         <item>Varsler (endringer, påminnelser, vekkerklokke) vises nå på appens språk i stedet for alltid på tysk</item>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_7">
+        <item>De balk bovenaan verandert niet meer van kleur tijdens het scrollen</item>
+        <item>Cijfer invoeren: de soorten zijn nu verdeeld in mondeling en schriftelijk</item>
+        <item>Cijfer invoeren: glaslook, en het venster springt niet meer en sluit niet meer per ongeluk tijdens het scrollen</item>
+        <item>Cijfers: melding „alleen op deze telefoon” verwijderd – cijfers zitten ook in de back-up</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_6">
         <item>Opgelost: de app crasht niet meer op Android 6</item>
         <item>Meldingen (wijzigingen, herinneringen, wekker) verschijnen nu in de app-taal in plaats van altijd in het Duits</item>

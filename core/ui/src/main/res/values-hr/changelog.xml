@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_7">
+        <item>Gornja traka više ne mijenja boju pri pomicanju</item>
+        <item>Unos ocjene: vrste su sada podijeljene na usmene i pismene</item>
+        <item>Unos ocjene: izgled stakla, a prozor pri pomicanju više ne skače i ne zatvara se slučajno</item>
+        <item>Ocjene: uklonjena napomena „samo na ovom mobitelu” – ocjene su uključene i u sigurnosnu kopiju</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_6">
         <item>Ispravljeno: aplikacija se više ne ruši na Androidu 6</item>
         <item>Obavijesti (promjene, podsjetnici, budilica) sada se prikazuju na jeziku aplikacije umjesto uvijek na njemačkom</item>

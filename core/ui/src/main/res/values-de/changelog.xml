@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_7">
+        <item>Die Leiste oben färbt sich beim Scrollen nicht mehr um</item>
+        <item>Note eintragen: Die Arten sind jetzt nach mündlich und schriftlich getrennt</item>
+        <item>Note eintragen: Glas-Optik, und das Fenster springt beim Scrollen nicht mehr und schließt sich nicht mehr aus Versehen</item>
+        <item>Noten: Hinweis „bleiben nur auf diesem Handy“ entfernt – die Noten sind auch in der Sicherung enthalten</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_6">
         <item>Behoben: Die App stürzt auf Android 6 nicht mehr ab</item>
         <item>Benachrichtigungen (Änderungen, Erinnerungen, Wecker) erscheinen jetzt in der App-Sprache statt immer auf Deutsch</item>

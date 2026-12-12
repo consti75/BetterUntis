@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_7">
+        <item>Goiko barrak ez du kolorez aldatzen korritzean</item>
+        <item>Nota sartu: motak ahozko eta idatzizkoetan bereizita daude orain</item>
+        <item>Nota sartu: kristal itxura, eta leihoak ez du jauzirik egiten eta ez da nahi gabe ixten korritzean</item>
+        <item>Notak: «mugikor honetan bakarrik» oharra kendu da; notak babeskopian ere badaude</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_6">
         <item>Konponduta: aplikazioa ez da gehiago ixten Android 6-n</item>
         <item>Jakinarazpenak (aldaketak, gogorarazleak, iratzargailua) aplikazioaren hizkuntzan agertzen dira orain, beti alemanez agertu beharrean</item>

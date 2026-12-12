@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_7">
+        <item>A felső sáv görgetéskor már nem változtat színt</item>
+        <item>Jegy beírása: a típusok most szóbelire és írásbelire vannak bontva</item>
+        <item>Jegy beírása: üveghatás, és az ablak görgetéskor már nem ugrik és nem zárul be véletlenül</item>
+        <item>Jegyek: eltávolítva a „csak ezen a telefonon” megjegyzés – a jegyek a biztonsági mentésben is benne vannak</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_6">
         <item>Javítva: az alkalmazás már nem omlik össze Android 6-on</item>
         <item>Az értesítések (változások, emlékeztetők, ébresztő) mostantól az alkalmazás nyelvén jelennek meg, nem mindig németül</item>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_7">
+        <item>Górny pasek nie zmienia już koloru podczas przewijania</item>
+        <item>Dodawanie oceny: rodzaje są teraz podzielone na ustne i pisemne</item>
+        <item>Dodawanie oceny: efekt szkła, a okno nie skacze już i nie zamyka się przypadkiem podczas przewijania</item>
+        <item>Oceny: usunięto dopisek „tylko na tym telefonie” – oceny są też w kopii zapasowej</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_6">
         <item>Naprawiono: aplikacja nie ulega już awarii na Androidzie 6</item>
         <item>Powiadomienia (zmiany, przypomnienia, budzik) pojawiają się teraz w języku aplikacji zamiast zawsze po niemiecku</item>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_7">
+        <item>顶部栏在滚动时不再变色</item>
+        <item>添加成绩：类型现在分为口头和书面</item>
+        <item>添加成绩：玻璃效果，滚动时窗口不再跳动，也不会意外关闭</item>
+        <item>成绩：移除了“只保存在这部手机上”的提示——成绩也包含在备份中</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_6">
         <item>已修复：应用在 Android 6 上不再崩溃</item>
         <item>通知（变更、提醒、起床闹钟）现在使用应用语言显示，而不再总是德语</item>

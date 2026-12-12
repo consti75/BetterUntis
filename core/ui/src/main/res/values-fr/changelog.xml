@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_7_7">
+        <item>La barre du haut ne change plus de couleur quand tu fais défiler</item>
+        <item>Saisir une note : les types sont maintenant séparés en oral et écrit</item>
+        <item>Saisir une note : effet verre, et la fenêtre ne saute plus et ne se ferme plus par erreur en faisant défiler</item>
+        <item>Notes : suppression de la mention « uniquement sur ce téléphone » – les notes sont aussi incluses dans la sauvegarde</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_7_6">
         <item>Corrigé : l’app ne plante plus sous Android 6</item>
         <item>Les notifications (changements, rappels, réveil) s’affichent maintenant dans la langue de l’app au lieu de toujours en allemand</item>

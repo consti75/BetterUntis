@@ -77,8 +77,8 @@ everyday school life are mine.
 - Record teachers' lateness and see statistics on cancelled lessons
 - Read and write messages (with attachments), find free rooms
 
-Grades, ticked-off homework, your own exams, notes and teacher lateness are stored only
-on your phone and are not sent to the school.
+Grades, ticked-off homework, your own exams, notes and teacher lateness are not sent to
+the school. They stay on your phone and are included in the backup.
 
 **Watch app (Wear OS)**
 - Today's timetable, next lesson as a tile and complication, homework from the phone

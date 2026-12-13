@@ -411,4 +411,9 @@
 	<string name="feature_settings_preferences_theme_color">主题色</string>
 	<string name="feature_settings_preferences_theme_color_system">系统主题色</string>
 	<string name="feature_settings_preferences_timetable_summary">个人课程表、取消的课、显示的课时、现在和接下来</string>
+	<string name="feature_settings_mega_power_group">省电</string>
+	<string name="feature_settings_mega_power_save">省电模式下减少特效</string>
+	<string name="feature_settings_mega_power_save_desc">开启省电模式时：关闭玻璃模糊并缩短过渡动画</string>
+	<string name="feature_settings_mega_power_low_battery">电量低时也减少</string>
+	<string name="feature_settings_mega_power_low_battery_desc">电量低于 20% 时也减少，即使未开启省电模式（充电时除外）</string>
 </resources>

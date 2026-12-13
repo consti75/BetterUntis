@@ -394,4 +394,9 @@
 	<string name="feature_settings_preference_info_update_check_desc">Potraži novu verziju na GitHubu i izravno je instaliraj</string>
 	<string name="feature_settings_preference_info_update_test">Nudi testne verzije</string>
 	<string name="feature_settings_preference_info_update_test_desc">Nudi i nove verzije koje se još testiraju (mogu sadržavati greške). Isključeno: samo stabilne verzije</string>
+	<string name="feature_settings_mega_power_group">Štednja energije</string>
+	<string name="feature_settings_mega_power_save">Manje efekata u načinu štednje baterije</string>
+	<string name="feature_settings_mega_power_save_desc">Dok je štednja baterije uključena: bez zamućenja stakla i kraći prijelazi</string>
+	<string name="feature_settings_mega_power_low_battery">I kad je baterija slaba</string>
+	<string name="feature_settings_mega_power_low_battery_desc">I ispod 20 % baterije, čak i bez štednje (ne tijekom punjenja)</string>
 </resources>

@@ -96,6 +96,30 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 
 	}
 
+	// Energiesparmodus: weniger Effekte (Glas-Unschärfe aus, kürzere Übergänge)
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_power_group)) {
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_power_save)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_power_save),
+			summary = { Text(stringResource(R.string.feature_settings_mega_power_save_desc)) },
+			settingsDataSource = data,
+			value = { it.megaPowerSaveReduce },
+			onValueChange = { megaPowerSaveReduce = it }
+		)
+
+		// Zusätzlich bei niedrigem Akku – nur, wenn die Reduzierung an ist
+		if (settings?.megaPowerSaveReduce != false) {
+			SwitchPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_power_low_battery)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_power_low_battery),
+				summary = { Text(stringResource(R.string.feature_settings_mega_power_low_battery_desc)) },
+				settingsDataSource = data,
+				value = { it.megaPowerSaveLowBattery },
+				onValueChange = { megaPowerSaveLowBattery = it }
+			)
+		}
+	}
+
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_glass_group_colors)) {
 		ListPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_glass_colors)) },

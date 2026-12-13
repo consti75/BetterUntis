@@ -196,6 +196,10 @@ message UserSettings {
   bool newContentExams = 110;
   // MEGA Untis: wie oft nach Neuem gesucht wird, in Minuten
   int32 newContentInterval = 111 [default = 60];
+  // MEGA Untis: im Energiesparmodus Glas-Unschärfe aus und kürzere Übergänge
+  bool megaPowerSaveReduce = 112 [default = true];
+  // MEGA Untis: dasselbe auch bei niedrigem Akku (unter 20 %)
+  bool megaPowerSaveLowBattery = 113;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

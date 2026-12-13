@@ -847,4 +847,9 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_preference_info_onboarding_desc">Show the short tour of the app again</string>
     <string name="feature_settings_preference_info_update_test">Offer test versions</string>
     <string name="feature_settings_preference_info_update_test_desc">Also offer new versions that are still being tested (may contain bugs). Off: only stable versions</string>
+    <string name="feature_settings_mega_power_group">Battery saving</string>
+    <string name="feature_settings_mega_power_save">Fewer effects in battery saver</string>
+    <string name="feature_settings_mega_power_save_desc">While battery saver is on: no glass blur and shorter transitions</string>
+    <string name="feature_settings_mega_power_low_battery">Also when the battery is low</string>
+    <string name="feature_settings_mega_power_low_battery_desc">Also below 20 % battery, even without battery saver (not while charging)</string>
 </resources>

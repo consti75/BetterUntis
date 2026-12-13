@@ -105,6 +105,8 @@ data class MegaDesign(
 	val glassColorStrength: Float = 1f,
 	/** Glas in der Designfarbe tönen statt weiß/rauchgrau */
 	val glassTint: Boolean = false,
+	/** Energiesparmodus (bzw. niedriger Akku): weniger Effekte, kürzere Übergänge (siehe MegaPowerSave.kt) */
+	val reducedEffects: Boolean = false,
 ) {
 	/** Platz über der Navigationsleiste des Systems, den die schwebende Leiste belegt. */
 	val bottomBarSpace get() = MegaGlassDefaults.BarHeight + MegaGlassDefaults.BarBottomMargin + 8.dp

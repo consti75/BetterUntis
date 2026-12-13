@@ -76,6 +76,7 @@ import com.sapuseven.untis.feature.settings.navigation.settingsRoute
 import com.sapuseven.untis.feature.settings.navigation.settingsScreen
 import com.sapuseven.untis.feature.timetable.navigation.MoreRoute
 import com.sapuseven.untis.feature.timetable.navigation.TAB_FADE_IN_MILLIS
+import com.sapuseven.untis.feature.timetable.navigation.REDUCED_FADE_MILLIS
 import com.sapuseven.untis.feature.timetable.navigation.TAB_FADE_OUT_MILLIS
 import com.sapuseven.untis.feature.timetable.navigation.TimetableBaseRoute
 import com.sapuseven.untis.feature.timetable.navigation.TimetableRoute
@@ -114,6 +115,8 @@ fun AppNavHost(
 	megaDesign: MegaDesign = MegaDesign(),
 ) {
 	val currentPeriodTransition by rememberUpdatedState(periodTransition)
+	// Energiesparmodus: Seiten nur kurz überblenden statt schieben
+	val currentReduced by rememberUpdatedState(megaDesign.reducedEffects)
 
 	// Wechsel zwischen zwei Knöpfen der schwebenden Leiste: nur kurz überblenden
 	val isTabSwitch: AnimatedContentTransitionScope<NavBackStackEntry>.() -> Boolean = remember {
@@ -144,18 +147,22 @@ fun AppNavHost(
 					startDestination = startDestination,
 					enterTransition = {
 						if (isTabSwitch()) fadeIn(tween(TAB_FADE_IN_MILLIS))
+						else if (currentReduced) fadeIn(tween(REDUCED_FADE_MILLIS))
 						else fadeIn(tween(250)) + slideInHorizontally { it / 2 }
 					},
 					exitTransition = {
 						if (isTabSwitch()) fadeOut(tween(TAB_FADE_OUT_MILLIS))
+						else if (currentReduced) fadeOut(tween(REDUCED_FADE_MILLIS))
 						else fadeOut(tween(200)) + slideOutHorizontally { -it / 2 }
 					},
 					popEnterTransition = {
 						if (isTabSwitch()) fadeIn(tween(TAB_FADE_IN_MILLIS))
+						else if (currentReduced) fadeIn(tween(REDUCED_FADE_MILLIS))
 						else fadeIn(tween(250)) + slideInHorizontally { -it / 2 }
 					},
 					popExitTransition = {
 						if (isTabSwitch()) fadeOut(tween(TAB_FADE_OUT_MILLIS))
+						else if (currentReduced) fadeOut(tween(REDUCED_FADE_MILLIS))
 						else fadeOut(tween(200)) + slideOutHorizontally { it / 2 }
 					},
 				) {
@@ -198,6 +205,7 @@ fun AppNavHost(
 						},
 						periodTransition = { currentPeriodTransition },
 						isTabSwitch = isTabSwitch,
+						reducedEffects = { currentReduced },
 						tabOverlay = {
 							MegaTabOverlay(
 								tab = overlayTabState.value,

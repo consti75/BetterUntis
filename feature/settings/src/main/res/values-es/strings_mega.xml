@@ -424,4 +424,9 @@
 	<string name="feature_settings_preferences_notifications_summary">Modo en tiempo real, recordatorios de deberes, info de recreos</string>
 	<string name="feature_settings_preferences_styling_summary">Paquetes de colores, colores, imágenes de asignaturas, texto y tamaño, modo oscuro, icono de la app</string>
 	<string name="feature_settings_preferences_timetable_summary">Horario personal, clases canceladas, horas mostradas, ahora y después</string>
+	<string name="feature_settings_mega_power_group">Ahorro de energía</string>
+	<string name="feature_settings_mega_power_save">Menos efectos en ahorro de batería</string>
+	<string name="feature_settings_mega_power_save_desc">Con el ahorro de batería activado: sin desenfoque del cristal y transiciones más cortas</string>
+	<string name="feature_settings_mega_power_low_battery">También con batería baja</string>
+	<string name="feature_settings_mega_power_low_battery_desc">También por debajo del 20 % de batería, sin ahorro de batería (no mientras se carga)</string>
 </resources>

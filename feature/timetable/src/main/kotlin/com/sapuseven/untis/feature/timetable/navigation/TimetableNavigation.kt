@@ -115,13 +115,16 @@ fun NavGraphBuilder.timetableScreen(
 	periodTransition: () -> PeriodTransition = { PeriodTransition.TRANSITION_SHEET },
 	isTabSwitch: AnimatedContentTransitionScope<NavBackStackEntry>.() -> Boolean = { false },
 	tabOverlay: @Composable () -> Unit = {},
+	/** Energiesparmodus: kürzere Überblendung */
+	reducedEffects: () -> Boolean = { false },
 ) {
+	val fadeMillis = { if (reducedEffects()) REDUCED_FADE_MILLIS else 500 }
 	navigation<TimetableBaseRoute>(startDestination = TimetableRoute()) {
 		composable<TimetableRoute>(
 			typeMap = mapOf(typeOf<ElementType>() to NavType.EnumType(ElementType::class.java)),
 			enterTransition = {
 				if (isTabSwitch()) fadeIn(tween(TAB_FADE_IN_MILLIS))
-				else fadeIn(animationSpec = tween(500))
+				else fadeIn(animationSpec = tween(fadeMillis()))
 			},
 			exitTransition = {
 				if (targetState.destination.hasRoute(PeriodDetailsRoute::class))
@@ -129,7 +132,7 @@ fun NavGraphBuilder.timetableScreen(
 				else if (isTabSwitch())
 					fadeOut(tween(TAB_FADE_OUT_MILLIS))
 				else
-					fadeOut(animationSpec = tween(500))
+					fadeOut(animationSpec = tween(fadeMillis()))
 			},
 			popEnterTransition = {
 				if (initialState.destination.hasRoute(PeriodDetailsRoute::class))
@@ -137,11 +140,11 @@ fun NavGraphBuilder.timetableScreen(
 				else if (isTabSwitch())
 					fadeIn(tween(TAB_FADE_IN_MILLIS))
 				else
-					fadeIn(animationSpec = tween(500))
+					fadeIn(animationSpec = tween(fadeMillis()))
 			},
 			popExitTransition = {
 				if (isTabSwitch()) fadeOut(tween(TAB_FADE_OUT_MILLIS))
-				else fadeOut(animationSpec = tween(500))
+				else fadeOut(animationSpec = tween(fadeMillis()))
 			},
 		) { entry ->
 			val (id, type) = entry.toRoute<TimetableRoute>()
@@ -251,6 +254,9 @@ fun NavGraphBuilder.periodDetailsScreen(
 /** Wechsel zwischen den Knöpfen der schwebenden Leiste: kurzes Überblenden statt Schieben */
 const val TAB_FADE_IN_MILLIS = 220
 const val TAB_FADE_OUT_MILLIS = 120
+
+/** Energiesparmodus: Seitenwechsel nur kurz überblenden */
+const val REDUCED_FADE_MILLIS = 120
 
 /** „Mehr“-Seite als Inhalt (für die Ebene über dem Stundenplan im neuen Design) */
 @Composable

@@ -830,4 +830,9 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_preference_info_onboarding_desc">Die kurze Tour durch die App noch einmal ansehen</string>
     <string name="feature_settings_preference_info_update_test">Test-Versionen anbieten</string>
     <string name="feature_settings_preference_info_update_test_desc">Auch neue Versionen anbieten, die noch getestet werden (können Fehler haben). Aus: nur stabile Versionen</string>
+    <string name="feature_settings_mega_power_group">Energiesparen</string>
+    <string name="feature_settings_mega_power_save">Effekte im Energiesparmodus reduzieren</string>
+    <string name="feature_settings_mega_power_save_desc">Solange der Energiesparmodus an ist: keine Glas-Unschärfe und kürzere Übergänge</string>
+    <string name="feature_settings_mega_power_low_battery">Auch bei niedrigem Akku</string>
+    <string name="feature_settings_mega_power_low_battery_desc">Auch unter 20 % Akku, ohne Energiesparmodus (nicht beim Laden)</string>
 </resources>

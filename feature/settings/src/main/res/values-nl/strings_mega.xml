@@ -460,4 +460,9 @@
 	<string name="feature_settings_preferences_theme_color_system">Themakleur van het systeem</string>
 	<string name="feature_settings_preferences_timetable">Rooster</string>
 	<string name="feature_settings_preferences_timetable_summary">Persoonlijk rooster, uitgevallen lessen, getoonde uren, nu &amp; straks</string>
+	<string name="feature_settings_mega_power_group">Energiebesparing</string>
+	<string name="feature_settings_mega_power_save">Minder effecten in batterijbesparing</string>
+	<string name="feature_settings_mega_power_save_desc">Zolang batterijbesparing aan staat: geen glasvervaging en kortere overgangen</string>
+	<string name="feature_settings_mega_power_low_battery">Ook bij een lege batterij</string>
+	<string name="feature_settings_mega_power_low_battery_desc">Ook onder 20 % batterij, zelfs zonder batterijbesparing (niet tijdens het opladen)</string>
 </resources>

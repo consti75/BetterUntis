@@ -409,4 +409,9 @@
 	<string name="feature_settings_preferences_notifications_summary">Режим реального времени, напоминания о домашних заданиях, информация о переменах</string>
 	<string name="feature_settings_preferences_styling_summary">Цветовые пакеты, цвета, изображения предметов, текст и размер, тёмная тема, значок приложения</string>
 	<string name="feature_settings_preferences_timetable_summary">Личное расписание, отменённые уроки, показываемые часы, сейчас и далее</string>
+	<string name="feature_settings_mega_power_group">Энергосбережение</string>
+	<string name="feature_settings_mega_power_save">Меньше эффектов в режиме энергосбережения</string>
+	<string name="feature_settings_mega_power_save_desc">Пока включено энергосбережение: без размытия стекла и с более короткими переходами</string>
+	<string name="feature_settings_mega_power_low_battery">Также при низком заряде</string>
+	<string name="feature_settings_mega_power_low_battery_desc">Также при заряде ниже 20 %, даже без энергосбережения (не во время зарядки)</string>
 </resources>

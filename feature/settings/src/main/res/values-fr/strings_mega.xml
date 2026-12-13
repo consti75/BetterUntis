@@ -404,4 +404,9 @@
 	<string name="feature_settings_preferences_general_summary">Langue, silencieux en cours, rapports d’erreur</string>
 	<string name="feature_settings_preferences_info_summary">Version, licence, contributeurs</string>
 	<string name="feature_settings_preferences_notifications_summary">Mode temps réel, rappels de devoirs, infos de pause</string>
+	<string name="feature_settings_mega_power_group">Économie d\'énergie</string>
+	<string name="feature_settings_mega_power_save">Moins d\'effets en économie de batterie</string>
+	<string name="feature_settings_mega_power_save_desc">Tant que l\'économiseur de batterie est actif : pas de flou du verre et des transitions plus courtes</string>
+	<string name="feature_settings_mega_power_low_battery">Aussi quand la batterie est faible</string>
+	<string name="feature_settings_mega_power_low_battery_desc">Aussi sous 20 % de batterie, même sans économiseur (pas pendant la charge)</string>
 </resources>

@@ -415,4 +415,9 @@
 	<string name="feature_settings_preferences_theme_color">Temafarge</string>
 	<string name="feature_settings_preferences_theme_color_system">Systemets temafarge</string>
 	<string name="feature_settings_preferences_timetable_summary">Personlig timeplan, avlyste timer, viste timer, nå og neste</string>
+	<string name="feature_settings_mega_power_group">Strømsparing</string>
+	<string name="feature_settings_mega_power_save">Færre effekter i strømsparingsmodus</string>
+	<string name="feature_settings_mega_power_save_desc">Mens strømsparing er på: ingen glassuskarphet og kortere overganger</string>
+	<string name="feature_settings_mega_power_low_battery">Også når batteriet er lavt</string>
+	<string name="feature_settings_mega_power_low_battery_desc">Også under 20 % batteri, selv uten strømsparing (ikke under lading)</string>
 </resources>

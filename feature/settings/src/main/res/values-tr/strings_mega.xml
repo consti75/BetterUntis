@@ -403,4 +403,9 @@
 	<string name="feature_settings_preference_reports_info_desc">Bir şey çalışmazsa veya uygulama çökerse buradan rapor gönderebilirsin. WhatsApp, e-posta veya benzeri ile gönderilir – önceden içinde tam olarak ne olduğunu görürsün. Şifreler ve giriş bilgileri otomatik olarak kaldırılır.</string>
 	<string name="feature_settings_preference_timetable_range_index_reset_desc">Saat numaraları her zaman 1\'den başlar</string>
 	<string name="feature_settings_preferences_default_color">Varsayılan renk</string>
+	<string name="feature_settings_mega_power_group">Enerji tasarrufu</string>
+	<string name="feature_settings_mega_power_save">Pil tasarrufunda daha az efekt</string>
+	<string name="feature_settings_mega_power_save_desc">Pil tasarrufu açıkken: cam bulanıklığı yok ve geçişler daha kısa</string>
+	<string name="feature_settings_mega_power_low_battery">Pil düşükken de</string>
+	<string name="feature_settings_mega_power_low_battery_desc">Pil %20\'nin altındayken de, pil tasarrufu olmadan da (şarj sırasında değil)</string>
 </resources>

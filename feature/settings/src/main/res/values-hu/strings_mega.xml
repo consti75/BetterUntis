@@ -457,4 +457,9 @@
 	<string name="feature_settings_preferences_theme_color_system">Rendszer témaszíne</string>
 	<string name="feature_settings_preferences_timetable">Órarend</string>
 	<string name="feature_settings_preferences_timetable_summary">Saját órarend, elmaradó órák, megjelenített órák, most és következő</string>
+	<string name="feature_settings_mega_power_group">Energiatakarékosság</string>
+	<string name="feature_settings_mega_power_save">Kevesebb effektus energiatakarékos módban</string>
+	<string name="feature_settings_mega_power_save_desc">Amíg az energiatakarékos mód be van kapcsolva: nincs üvegelmosás, rövidebb átmenetek</string>
+	<string name="feature_settings_mega_power_low_battery">Alacsony akkumulátorszintnél is</string>
+	<string name="feature_settings_mega_power_low_battery_desc">20 % alatti akkumulátorszintnél is, energiatakarékos mód nélkül (töltés közben nem)</string>
 </resources>

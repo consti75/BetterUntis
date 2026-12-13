@@ -467,4 +467,9 @@
 	<string name="feature_settings_preferences_theme_color_system">Systemowy kolor motywu</string>
 	<string name="feature_settings_preferences_timetable">Plan lekcji</string>
 	<string name="feature_settings_preferences_timetable_summary">Plan osobisty, odwołane lekcje, wyświetlane godziny, teraz i dalej</string>
+	<string name="feature_settings_mega_power_group">Oszczędzanie energii</string>
+	<string name="feature_settings_mega_power_save">Mniej efektów w trybie oszczędzania baterii</string>
+	<string name="feature_settings_mega_power_save_desc">Gdy oszczędzanie baterii jest włączone: bez rozmycia szkła i krótsze przejścia</string>
+	<string name="feature_settings_mega_power_low_battery">Także przy niskim poziomie baterii</string>
+	<string name="feature_settings_mega_power_low_battery_desc">Także poniżej 20 % baterii, nawet bez trybu oszczędzania (nie podczas ładowania)</string>
 </resources>

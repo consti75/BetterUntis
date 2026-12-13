@@ -415,4 +415,9 @@
 	<string name="feature_settings_preferences_theme_color">Gaiaren kolorea</string>
 	<string name="feature_settings_preferences_theme_color_system">Sistemaren gaiaren kolorea</string>
 	<string name="feature_settings_preferences_timetable_summary">Ordutegi pertsonala, bertan behera geratutako klaseak, erakutsitako orduak, orain eta hurrengoa</string>
+	<string name="feature_settings_mega_power_group">Energia aurreztea</string>
+	<string name="feature_settings_mega_power_save">Efektu gutxiago bateria aurrezteko moduan</string>
+	<string name="feature_settings_mega_power_save_desc">Bateria aurrezteko modua aktibatuta dagoen bitartean: beiraren lausotzerik ez eta trantsizio laburragoak</string>
+	<string name="feature_settings_mega_power_low_battery">Bateria baxua dagoenean ere bai</string>
+	<string name="feature_settings_mega_power_low_battery_desc">Bateria % 20tik behera dagoenean ere bai, aurrezte modurik gabe (ez kargatzen ari denean)</string>
 </resources>

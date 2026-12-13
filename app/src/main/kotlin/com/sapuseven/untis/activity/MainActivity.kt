@@ -1,6 +1,7 @@
 package com.sapuseven.untis.activity
 
 import android.content.Intent
+import com.sapuseven.untis.core.ui.mega.withReducedEffects
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -147,6 +148,11 @@ class MainActivity : ComponentActivity() {
 				}
 
 				// could wrap this in CompositionLocalProvider and provide dependencies injected at the top
+				// MEGA Untis: im Energiesparmodus weniger Effekte (abschaltbar unter Glas-Optik)
+				val reducedEffects = com.sapuseven.untis.core.ui.mega.rememberMegaReducedEffects(
+					(uiState as? MainActivityUiState.Success)?.userSettings
+				)
+
 				AppTheme(
 					darkTheme = themeSettings.darkTheme,
 					darkThemeOled = themeSettings.darkThemeOled,
@@ -157,7 +163,8 @@ class MainActivity : ComponentActivity() {
 						periodTransition = (uiState as? MainActivityUiState.Success)?.userSettings?.periodDetailsTransition
 							?.takeIf { it != com.sapuseven.untis.core.datastore.model.PeriodTransition.UNRECOGNIZED }
 							?: com.sapuseven.untis.core.datastore.model.PeriodTransition.TRANSITION_SHEET,
-						megaDesign = com.sapuseven.untis.core.ui.mega.megaDesignOf((uiState as? MainActivityUiState.Success)?.userSettings),
+						megaDesign = com.sapuseven.untis.core.ui.mega.megaDesignOf((uiState as? MainActivityUiState.Success)?.userSettings)
+							.withReducedEffects(reducedEffects),
 					)
 
 					// Nach einem Absturz: Fehlerbericht anbieten (abschaltbar in den Einstellungen)
@@ -187,7 +194,7 @@ class MainActivity : ComponentActivity() {
 					) { granted -> if (granted) enableNews() }
 					if (onboarding && successState != null) {
 						androidx.compose.runtime.CompositionLocalProvider(
-							com.sapuseven.untis.core.ui.mega.LocalMegaDesign provides com.sapuseven.untis.core.ui.mega.megaDesignOf(successState.userSettings)
+							com.sapuseven.untis.core.ui.mega.LocalMegaDesign provides com.sapuseven.untis.core.ui.mega.megaDesignOf(successState.userSettings).withReducedEffects(reducedEffects)
 						) {
 							com.sapuseven.untis.core.ui.onboarding.OnboardingDialog(
 								onDismiss = {

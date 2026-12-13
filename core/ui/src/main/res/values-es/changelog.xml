@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_2">
+        <item>Nuevo en Efecto cristal → Ahorro de energía: menos efectos mientras el ahorro de batería está activado; sin desenfoque del cristal y transiciones más cortas (activado por defecto, se puede desactivar)</item>
+        <item>Opcional: reducir los efectos también cuando la batería está por debajo del 20 %</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_1">
         <item>Estadísticas: ahora los profesores se comparan de forma justa según lo a menudo que los tenéis; elige «Justo», «Porcentaje» o «Cantidad»</item>
         <item>Estadísticas: cada profesor muestra las clases por semana y cuántos días faltó</item>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_2">
+        <item>Cam görünümü → Enerji tasarrufu altında yeni: pil tasarrufu açıkken daha az efekt – cam bulanıklığı yok ve geçişler daha kısa (varsayılan olarak açık, kapatılabilir)</item>
+        <item>İsteğe bağlı: pil %20\'nin altındayken de efektleri azalt</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_1">
         <item>İstatistik: öğretmenler artık onları ne sıklıkla gördüğünüze göre adil karşılaştırılıyor – “Adil”, “Oran” veya “Sayı” seç</item>
         <item>İstatistik: her öğretmende haftalık ders sayısı ve kaç gün olmadığı gösteriliyor</item>

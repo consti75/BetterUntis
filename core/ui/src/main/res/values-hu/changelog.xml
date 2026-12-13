@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_2">
+        <item>Új az Üveghatás → Energiatakarékosság alatt: kevesebb effektus, amíg az energiatakarékos mód be van kapcsolva – nincs üvegelmosás, rövidebb átmenetek (alapból bekapcsolva, kikapcsolható)</item>
+        <item>Igény szerint: az effektusok csökkentése 20 % alatti akkumulátorszintnél is</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_1">
         <item>Statisztika: a tanárokat most igazságosan hasonlítja össze ahhoz mérten, milyen gyakran vannak nálatok – válaszd: „Igazságos”, „Arány” vagy „Szám”</item>
         <item>Statisztika: minden tanárnál látszik a heti óraszám és hogy hány napon hiányzott</item>

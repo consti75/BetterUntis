@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_2">
+        <item>Neu unter Glas-Optik → Energiesparen: weniger Effekte, solange der Energiesparmodus an ist – keine Glas-Unschärfe und kürzere Übergänge (standardmäßig an, abschaltbar)</item>
+        <item>Auf Wunsch: Effekte auch reduzieren, wenn der Akku unter 20 % ist</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_1">
         <item>Statistik: Lehrkräfte werden jetzt fair im Verhältnis dazu verglichen, wie oft ihr sie habt – wählbar „Fair“, „Anteil“ oder „Anzahl“</item>
         <item>Statistik: Bei jeder Lehrkraft steht, wie viele Stunden pro Woche ihr sie habt und an wie vielen Tagen sie gefehlt hat</item>

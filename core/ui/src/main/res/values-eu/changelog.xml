@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_2">
+        <item>Berria Beira itxura → Energia aurreztea atalean: efektu gutxiago bateria aurrezteko modua aktibatuta dagoen bitartean; beiraren lausotzerik ez eta trantsizio laburragoak (lehenetsiz aktibatuta, desaktiba daiteke)</item>
+        <item>Aukeran: efektuak murriztu bateria % 20tik behera dagoenean ere</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_1">
         <item>Estatistikak: irakasleak orain bidezko eran konparatzen dira, zenbatetan dituzuen kontuan hartuta; aukeratu «Bidezkoa», «Ehunekoa» edo «Kopurua»</item>
         <item>Estatistikak: irakasle bakoitzak asteko eskolak eta zenbat egunetan falta izan den erakusten du</item>

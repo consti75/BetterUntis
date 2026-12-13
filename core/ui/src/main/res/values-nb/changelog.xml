@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_2">
+        <item>Nytt under Glasseffekt → Strømsparing: færre effekter mens strømsparing er på – ingen glassuskarphet og kortere overganger (på som standard, kan slås av)</item>
+        <item>Valgfritt: reduser effektene også når batteriet er under 20 %</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_1">
         <item>Statistikk: lærerne sammenlignes nå rettferdig ut fra hvor ofte dere har dem – velg «Rettferdig», «Andel» eller «Antall»</item>
         <item>Statistikk: for hver lærer vises timer per uke og hvor mange dager læreren var borte</item>

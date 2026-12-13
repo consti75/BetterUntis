@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_2">
+        <item>Nouveau dans Effet verre → Économie d’énergie : moins d’effets tant que l’économiseur de batterie est actif – pas de flou du verre et des transitions plus courtes (activé par défaut, désactivable)</item>
+        <item>En option : réduire aussi les effets quand la batterie est sous 20 %</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_1">
         <item>Statistiques : les enseignants sont désormais comparés équitablement selon la fréquence où vous les avez – choisis « Équitable », « Part » ou « Nombre »</item>
         <item>Statistiques : chaque enseignant affiche les cours par semaine et le nombre de jours d’absence</item>

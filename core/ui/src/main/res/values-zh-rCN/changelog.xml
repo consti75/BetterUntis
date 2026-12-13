@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_2">
+        <item>玻璃效果 → 省电中新增：开启省电模式时减少特效——关闭玻璃模糊并缩短过渡动画（默认开启，可关闭）</item>
+        <item>可选：电量低于 20% 时也减少特效</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_1">
         <item>统计：现在会按你们上课频率公平比较老师——可选“公平”“比例”或“数量”</item>
         <item>统计：每位老师都会显示每周课时数以及缺席了几天</item>

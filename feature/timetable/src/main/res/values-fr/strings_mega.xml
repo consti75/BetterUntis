@@ -164,4 +164,16 @@
 	<string name="feature_timetable_mega_week_short">Sem. %1$d</string>
 	<string name="feature_timetable_projected_hint">Aperçu : Untis n’a pas encore publié cette semaine. Voici l’emploi du temps habituel des semaines précédentes – les remplacements et annulations apparaîtront dès que la semaine sera publiée.</string>
 	<string name="feature_timetable_weekview_open_datepicker">Ouvrir le sélecteur de date</string>
+	<string name="feature_timetable_mega_stats_order_fair">Équitable</string>
+	<string name="feature_timetable_mega_stats_order_share">Part</string>
+	<string name="feature_timetable_mega_stats_order_count">Nombre</string>
+	<string name="feature_timetable_mega_stats_order_fair_hint">Comparé équitablement à la fréquence où vous l’avez : un·e enseignant·e que vous voyez peu compte plus prudemment, une seule semaine d’absence ne le ou la met pas tout de suite en tête.</string>
+	<string name="feature_timetable_mega_stats_order_share_hint">Trié selon la part de ses cours qui n’ont pas eu lieu comme prévu.</string>
+	<string name="feature_timetable_mega_stats_order_count_hint">Trié selon le nombre de cours qui n’ont pas eu lieu comme prévu.</string>
+	<string name="feature_timetable_mega_stats_per_week">≈ %1$s cours par semaine</string>
+	<string name="feature_timetable_mega_stats_few_lessons">Peu de cours – le pourcentage peut beaucoup varier</string>
+	<plurals name="feature_timetable_mega_stats_missed_days">
+		<item quantity="one">absent·e %1$d jour</item>
+		<item quantity="other">absent·e %1$d jours</item>
+	</plurals>
 </resources>

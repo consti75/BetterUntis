@@ -606,4 +606,16 @@
     <string name="feature_timetable_mega_absence_present">Present</string>
     <string name="feature_timetable_mega_absence_start">Absence start time</string>
     <string name="feature_timetable_mega_absence_end">Absence end time</string>
+    <string name="feature_timetable_mega_stats_order_fair">Fair</string>
+    <string name="feature_timetable_mega_stats_order_share">Share</string>
+    <string name="feature_timetable_mega_stats_order_count">Count</string>
+    <string name="feature_timetable_mega_stats_order_fair_hint">Compared fairly to how often you have them: teachers you only have for a few lessons count more cautiously, so one missed week doesn\'t put them straight at the top.</string>
+    <string name="feature_timetable_mega_stats_order_share_hint">Sorted by the share of their own lessons that didn\'t take place as planned.</string>
+    <string name="feature_timetable_mega_stats_order_count_hint">Sorted by the number of lessons that didn\'t take place as planned.</string>
+    <string name="feature_timetable_mega_stats_per_week">≈ %1$s lessons per week</string>
+    <string name="feature_timetable_mega_stats_few_lessons">Only a few lessons – the percentage can jump a lot</string>
+    <plurals name="feature_timetable_mega_stats_missed_days">
+        <item quantity="one">not there on %1$d day</item>
+        <item quantity="other">not there on %1$d days</item>
+    </plurals>
 </resources>

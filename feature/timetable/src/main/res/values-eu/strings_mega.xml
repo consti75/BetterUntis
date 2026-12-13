@@ -173,4 +173,16 @@
 	<string name="feature_timetable_user_edit_hint">Sakatu erabiltzaile bat editatzeko</string>
 	<string name="feature_timetable_user_list">Editatu erabiltzaileak</string>
 	<string name="feature_timetable_weekview_open_datepicker">Ireki data-hautatzailea</string>
+	<string name="feature_timetable_mega_stats_order_fair">Bidezkoa</string>
+	<string name="feature_timetable_mega_stats_order_share">Ehunekoa</string>
+	<string name="feature_timetable_mega_stats_order_count">Kopurua</string>
+	<string name="feature_timetable_mega_stats_order_fair_hint">Zenbatetan duzuen kontuan hartuta konparatuta: eskola gutxi ematen dituenak kontu handiagoz zenbatzen du, eta aste bateko hutsegiteak ez du berehala goian jartzen.</string>
+	<string name="feature_timetable_mega_stats_order_share_hint">Aurreikusi bezala egin ez ziren bere eskolen ehunekoaren arabera ordenatuta.</string>
+	<string name="feature_timetable_mega_stats_order_count_hint">Aurreikusi bezala egin ez ziren eskolen kopuruaren arabera ordenatuta.</string>
+	<string name="feature_timetable_mega_stats_per_week">≈ %1$s eskola astean</string>
+	<string name="feature_timetable_mega_stats_few_lessons">Eskola gutxi: ehunekoa asko alda daiteke</string>
+	<plurals name="feature_timetable_mega_stats_missed_days">
+		<item quantity="one">egun %1$d ez zegoen</item>
+		<item quantity="other">%1$d egunetan ez zegoen</item>
+	</plurals>
 </resources>

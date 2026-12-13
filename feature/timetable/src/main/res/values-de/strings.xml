@@ -585,4 +585,16 @@
     <string name="feature_timetable_mega_absence_present">Anwesend</string>
     <string name="feature_timetable_mega_absence_start">Beginn der Abwesenheit</string>
     <string name="feature_timetable_mega_absence_end">Ende der Abwesenheit</string>
+    <string name="feature_timetable_mega_stats_order_fair">Fair</string>
+    <string name="feature_timetable_mega_stats_order_share">Anteil</string>
+    <string name="feature_timetable_mega_stats_order_count">Anzahl</string>
+    <string name="feature_timetable_mega_stats_order_fair_hint">Fair im Verhältnis dazu, wie oft ihr die Lehrkraft habt: Wer nur wenige Stunden bei euch hat, zählt vorsichtiger – eine einzige Fehlwoche bringt sie nicht gleich ganz nach oben.</string>
+    <string name="feature_timetable_mega_stats_order_share_hint">Sortiert nach dem Anteil der eigenen Stunden, die nicht wie geplant stattfanden.</string>
+    <string name="feature_timetable_mega_stats_order_count_hint">Sortiert nach der Zahl der Stunden, die nicht wie geplant stattfanden.</string>
+    <string name="feature_timetable_mega_stats_per_week">≈ %1$s Std. pro Woche</string>
+    <string name="feature_timetable_mega_stats_few_lessons">Nur wenige Stunden – der Prozentwert schwankt stark</string>
+    <plurals name="feature_timetable_mega_stats_missed_days">
+        <item quantity="one">an %1$d Tag nicht da</item>
+        <item quantity="other">an %1$d Tagen nicht da</item>
+    </plurals>
 </resources>

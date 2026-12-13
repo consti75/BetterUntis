@@ -39,6 +39,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,6 +58,7 @@ import com.sapuseven.untis.core.domain.statistics.StatisticsRange
 import com.sapuseven.untis.core.domain.statistics.SubjectStatistic
 import com.sapuseven.untis.core.domain.statistics.TeacherStatistic
 import com.sapuseven.untis.core.domain.statistics.TimetableStatisticsResult
+import com.sapuseven.untis.core.domain.statistics.TeacherOrder
 import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
 import com.sapuseven.untis.core.ui.mega.MegaGlassPage
 import com.sapuseven.untis.core.ui.mega.glassCard
@@ -124,6 +126,9 @@ internal fun StatisticsContent(
 	onRange: (StatisticsRange) -> Unit,
 	modifier: Modifier = Modifier,
 ) {
+	// MEGA Untis: Reihenfolge der Lehrkräfte – standardmäßig fair im Verhältnis zu den Stunden
+	var order by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(TeacherOrder.FAIR) }
+	val onOrder: (TeacherOrder) -> Unit = { order = it }
 	val bottom = LocalMegaDesign.current.bottomBarSpace + 16.dp
 	LazyColumn(
 		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = bottom),
@@ -157,10 +162,11 @@ internal fun StatisticsContent(
 				if (result.lessons == 0) {
 					item(key = "empty") { InfoText(stringResource(R.string.feature_timetable_mega_stats_empty)) }
 				} else {
-					val teachers = result.teachers.filter { it.lessons > 0 }
 					item(key = "teachers-title") { SectionTitle(stringResource(R.string.feature_timetable_mega_stats_teachers)) }
+					item(key = "teachers-order") { OrderPicker(order, onOrder) }
+					val teachers = result.teachersSorted(order)
 					items(teachers, key = { "t-${it.id}" }) { t ->
-						TeacherCard(t, rank = teachers.indexOf(t), maxMissed = teachers.firstOrNull()?.missed ?: 0)
+						TeacherCard(t, result, rank = teachers.indexOf(t), modifier = Modifier.animateItem())
 					}
 					val coverers = result.teachers.filter { it.covered > 0 }.sortedByDescending { it.covered }.take(5)
 					if (coverers.isNotEmpty()) {
@@ -307,15 +313,58 @@ private fun StackedBar(total: Int, cancelled: Int, substituted: Int, absent: Int
 	}
 }
 
+/** Auswahl der Reihenfolge: fair verglichen, nach Anteil oder nach Anzahl */
 @Composable
-private fun TeacherCard(t: TeacherStatistic, rank: Int, maxMissed: Int) {
-	StatCard(Modifier.animateContentSize()) {
+private fun OrderPicker(order: TeacherOrder, onOrder: (TeacherOrder) -> Unit) {
+	Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+		SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+			val orders = TeacherOrder.entries
+			orders.forEachIndexed { index, o ->
+				SegmentedButton(
+					selected = order == o,
+					onClick = { onOrder(o) },
+					shape = SegmentedButtonDefaults.itemShape(index, orders.size),
+					icon = {},
+					label = {
+						Text(
+							stringResource(
+								when (o) {
+									TeacherOrder.FAIR -> R.string.feature_timetable_mega_stats_order_fair
+									TeacherOrder.SHARE -> R.string.feature_timetable_mega_stats_order_share
+									TeacherOrder.COUNT -> R.string.feature_timetable_mega_stats_order_count
+								}
+							),
+							maxLines = 1,
+							overflow = TextOverflow.Ellipsis
+						)
+					}
+				)
+			}
+		}
+		Text(
+			stringResource(
+				when (order) {
+					TeacherOrder.FAIR -> R.string.feature_timetable_mega_stats_order_fair_hint
+					TeacherOrder.SHARE -> R.string.feature_timetable_mega_stats_order_share_hint
+					TeacherOrder.COUNT -> R.string.feature_timetable_mega_stats_order_count_hint
+				}
+			),
+			style = MaterialTheme.typography.bodySmall,
+			color = MaterialTheme.colorScheme.onSurfaceVariant,
+			modifier = Modifier.padding(horizontal = 4.dp)
+		)
+	}
+}
+
+@Composable
+private fun TeacherCard(t: TeacherStatistic, result: TimetableStatisticsResult, rank: Int, modifier: Modifier = Modifier) {
+	StatCard(modifier.animateContentSize()) {
 		Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
 			Row(verticalAlignment = Alignment.CenterVertically) {
 				Text(
 					when {
 						t.missed == 0 -> "✅"
-						rank == 0 && t.missed == maxMissed -> "🥇"
+						rank == 0 -> "🥇"
 						rank == 1 -> "🥈"
 						rank == 2 -> "🥉"
 						else -> "•"
@@ -352,6 +401,26 @@ private fun TeacherCard(t: TeacherStatistic, rank: Int, maxMissed: Int) {
 				).joinToString(" · "),
 				style = MaterialTheme.typography.bodySmall,
 				color = MaterialTheme.colorScheme.onSurfaceVariant
+			)
+			// Einordnung: wie oft wir die Lehrkraft haben und an wie vielen Tagen sie gefehlt hat
+			val locale = androidx.core.os.ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: java.util.Locale.getDefault()
+			val perWeek = result.lessonsPerWeek(t)
+			Text(
+				listOfNotNull(
+					perWeek.takeIf { it > 0 }?.let {
+						stringResource(R.string.feature_timetable_mega_stats_per_week, java.text.DecimalFormat("0.#", java.text.DecimalFormatSymbols.getInstance(locale)).format(it))
+					},
+					t.missedDays.takeIf { it > 0 }?.let {
+						pluralStringResource(R.plurals.feature_timetable_mega_stats_missed_days, it, it)
+					},
+				).joinToString(" · "),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant
+			)
+			if (t.missed > 0 && t.lessons < TimetableStatisticsResult.FEW_LESSONS) Text(
+				stringResource(R.string.feature_timetable_mega_stats_few_lessons),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.tertiary
 			)
 		}
 	}

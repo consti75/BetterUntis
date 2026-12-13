@@ -11,6 +11,7 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.isoDayNumber
 import kotlinx.datetime.minus
 import kotlinx.datetime.toInstant
 import kotlin.math.roundToInt
@@ -26,6 +27,8 @@ enum class StatisticsRange { MONTH, HALF_YEAR, SCHOOL_YEAR }
  * @property substituted davon von jemand anderem vertreten
  * @property absent davon „Lehrkraft fehlt“ ohne eingetragene Vertretung
  * @property covered Vertretungen, die diese Lehrkraft für andere gehalten hat
+ * @property days Schultage, an denen diese Lehrkraft eigene Stunden bei uns hatte
+ * @property missedDays davon Tage, an denen mindestens eine ihrer Stunden nicht wie geplant war
  */
 data class TeacherStatistic(
 	val id: Long,
@@ -36,6 +39,8 @@ data class TeacherStatistic(
 	val substituted: Int,
 	val absent: Int,
 	val covered: Int,
+	val days: Int = 0,
+	val missedDays: Int = 0,
 ) {
 	val missed get() = cancelled + substituted + absent
 	val missedPercent get() = if (lessons == 0) 0 else (missed * 100.0 / lessons).roundToInt()
@@ -65,10 +70,53 @@ data class TimetableStatisticsResult(
 	val roomChanges: Int,
 	val teachers: List<TeacherStatistic>,
 	val subjects: List<SubjectStatistic>,
+	/** Schulwochen im Zeitraum (Wochen mit mindestens einer Stunde) */
+	val weeks: Int = 0,
 ) {
 	val held get() = lessons - cancelled
 	val missed get() = cancelled + substituted + absent
+
+	/** Durchschnittlicher Anteil verpasster Stunden über alle Lehrkräfte */
+	val averageMissedShare: Double
+		get() {
+			val own = teachers.filter { it.lessons > 0 }
+			val total = own.sumOf { it.lessons }
+			return if (total == 0) 0.0 else own.sumOf { it.missed }.toDouble() / total
+		}
+
+	/** Stunden pro Woche, die wir diese Lehrkraft im Schnitt haben */
+	fun lessonsPerWeek(t: TeacherStatistic): Double = if (weeks == 0) 0.0 else t.lessons.toDouble() / weeks
+
+	/**
+	 * Fairer Anteil für die Rangliste: Wer nur wenige Stunden bei uns hat, wird zum Durchschnitt
+	 * gezogen (so, als hätte die Lehrkraft zusätzlich [FAIR_PRIOR_LESSONS] ganz normale Stunden).
+	 * Eine einzige Fehlwoche bei 2 Wochenstunden zählt damit nicht mehr wie ein Dauerausfall.
+	 */
+	fun fairShare(t: TeacherStatistic): Double =
+		(t.missed + FAIR_PRIOR_LESSONS * averageMissedShare) / (t.lessons + FAIR_PRIOR_LESSONS)
+
+	/** Lehrkräfte in der gewählten Reihenfolge (nur mit eigenen Stunden) */
+	fun teachersSorted(order: TeacherOrder): List<TeacherStatistic> {
+		val own = teachers.filter { it.lessons > 0 }
+		val byName = compareBy<TeacherStatistic> { it.displayName.lowercase() }
+		return when (order) {
+			TeacherOrder.FAIR -> own.sortedWith(compareByDescending<TeacherStatistic> { fairShare(it) }.thenByDescending { it.missed }.then(byName))
+			TeacherOrder.SHARE -> own.sortedWith(compareByDescending<TeacherStatistic> { it.missed.toDouble() / it.lessons }.thenByDescending { it.lessons }.then(byName))
+			TeacherOrder.COUNT -> own.sortedWith(compareByDescending<TeacherStatistic> { it.missed }.thenByDescending { it.missedPercent }.then(byName))
+		}
+	}
+
+	companion object {
+		/** Stärke des Ausgleichs beim fairen Vergleich (in Schulstunden) */
+		const val FAIR_PRIOR_LESSONS = 10.0
+
+		/** Unter so vielen Stunden ist der Prozentwert wenig aussagekräftig */
+		const val FEW_LESSONS = 10
+	}
 }
+
+/** Reihenfolge der Lehrkräfte in der Statistik */
+enum class TeacherOrder { FAIR, SHARE, COUNT }
 
 /**
  * Statistik über den eigenen Stundenplan (MEGA Untis): Welche Lehrkraft war wie oft nicht da,
@@ -123,6 +171,9 @@ object TimetableStatistics {
 		var substituted = 0
 		var absent = 0
 		var roomChanges = 0
+		val teacherDays = HashMap<Long, MutableSet<LocalDate>>()
+		val teacherMissedDays = HashMap<Long, MutableSet<LocalDate>>()
+		val schoolWeeks = HashSet<LocalDate>()
 
 		relevant.forEach { period ->
 			val n = units(period)
@@ -135,6 +186,8 @@ object TimetableStatistics {
 				(replacedTeachers.isNotEmpty() && currentTeachers.isEmpty()))
 
 			lessons += n
+			val day = period.startDateTime.date
+			schoolWeeks += day.minus(day.dayOfWeek.isoDayNumber - 1, DateTimeUnit.DAY)
 			if (isCancelled) cancelled += n
 			if (isSubstitution) substituted += n
 			if (isAbsent) absent += n
@@ -152,6 +205,8 @@ object TimetableStatistics {
 					substituted = old.substituted + if (isSubstitution) n else 0,
 					absent = old.absent + if (isAbsent) n else 0,
 				)
+				teacherDays.getOrPut(t.id) { HashSet() } += day
+				if (isCancelled || isSubstitution || isAbsent) teacherMissedDays.getOrPut(t.id) { HashSet() } += day
 			}
 			if (isSubstitution) currentTeachers.distinctBy { it.id }.forEach { t ->
 				val old = teachers[t.id] ?: TeacherStatistic(t.id, t.shortName, t.longName, 0, 0, 0, 0, 0)
@@ -179,7 +234,9 @@ object TimetableStatistics {
 			substituted = substituted,
 			absent = absent,
 			roomChanges = roomChanges,
+			weeks = schoolWeeks.size,
 			teachers = teachers.values
+				.map { it.copy(days = teacherDays[it.id]?.size ?: 0, missedDays = teacherMissedDays[it.id]?.size ?: 0) }
 				.filter { it.lessons > 0 || it.covered > 0 }
 				.sortedWith(compareByDescending<TeacherStatistic> { it.missed }.thenByDescending { it.missedPercent }.thenBy { it.displayName.lowercase() }),
 			subjects = subjects.values

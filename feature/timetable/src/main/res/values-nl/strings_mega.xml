@@ -189,4 +189,16 @@
 	<string name="feature_timetable_user_edit_hint">Tik op een gebruiker om te bewerken</string>
 	<string name="feature_timetable_user_list">Gebruikers bewerken</string>
 	<string name="feature_timetable_weekview_open_datepicker">Datumkiezer openen</string>
+	<string name="feature_timetable_mega_stats_order_fair">Eerlijk</string>
+	<string name="feature_timetable_mega_stats_order_share">Aandeel</string>
+	<string name="feature_timetable_mega_stats_order_count">Aantal</string>
+	<string name="feature_timetable_mega_stats_order_fair_hint">Eerlijk vergeleken met hoe vaak jullie de docent hebben: wie maar weinig lessen geeft, telt voorzichtiger mee, zodat één gemiste week niet meteen bovenaan staat.</string>
+	<string name="feature_timetable_mega_stats_order_share_hint">Gesorteerd op het aandeel van de eigen lessen dat niet volgens plan verliep.</string>
+	<string name="feature_timetable_mega_stats_order_count_hint">Gesorteerd op het aantal lessen dat niet volgens plan verliep.</string>
+	<string name="feature_timetable_mega_stats_per_week">≈ %1$s lessen per week</string>
+	<string name="feature_timetable_mega_stats_few_lessons">Maar weinig lessen – het percentage kan sterk schommelen</string>
+	<plurals name="feature_timetable_mega_stats_missed_days">
+		<item quantity="one">op %1$d dag afwezig</item>
+		<item quantity="other">op %1$d dagen afwezig</item>
+	</plurals>
 </resources>

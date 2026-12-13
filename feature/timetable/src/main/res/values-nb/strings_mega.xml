@@ -170,4 +170,16 @@
 	<string name="feature_timetable_user_edit_hint">Trykk på en bruker for å redigere</string>
 	<string name="feature_timetable_user_list">Rediger brukere</string>
 	<string name="feature_timetable_weekview_open_datepicker">Åpne datovelger</string>
+	<string name="feature_timetable_mega_stats_order_fair">Rettferdig</string>
+	<string name="feature_timetable_mega_stats_order_share">Andel</string>
+	<string name="feature_timetable_mega_stats_order_count">Antall</string>
+	<string name="feature_timetable_mega_stats_order_fair_hint">Rettferdig sammenlignet med hvor ofte dere har læreren: den som har få timer hos dere, teller mer forsiktig, så én borte-uke ikke gir topplassering med en gang.</string>
+	<string name="feature_timetable_mega_stats_order_share_hint">Sortert etter andelen av egne timer som ikke gikk som planlagt.</string>
+	<string name="feature_timetable_mega_stats_order_count_hint">Sortert etter antall timer som ikke gikk som planlagt.</string>
+	<string name="feature_timetable_mega_stats_per_week">≈ %1$s timer per uke</string>
+	<string name="feature_timetable_mega_stats_few_lessons">Bare få timer – prosenten kan svinge mye</string>
+	<plurals name="feature_timetable_mega_stats_missed_days">
+		<item quantity="one">borte %1$d dag</item>
+		<item quantity="other">borte %1$d dager</item>
+	</plurals>
 </resources>

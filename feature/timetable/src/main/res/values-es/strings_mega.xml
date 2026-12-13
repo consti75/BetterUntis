@@ -178,4 +178,16 @@
 	</plurals>
 	<string name="feature_timetable_user_edit_hint">Toca un usuario para editarlo</string>
 	<string name="feature_timetable_weekview_open_datepicker">Abrir selector de fecha</string>
+	<string name="feature_timetable_mega_stats_order_fair">Justo</string>
+	<string name="feature_timetable_mega_stats_order_share">Porcentaje</string>
+	<string name="feature_timetable_mega_stats_order_count">Cantidad</string>
+	<string name="feature_timetable_mega_stats_order_fair_hint">Comparado de forma justa con lo a menudo que lo tenéis: quien da pocas clases cuenta con más cautela, así una sola semana de ausencia no lo pone directamente arriba.</string>
+	<string name="feature_timetable_mega_stats_order_share_hint">Ordenado por el porcentaje de sus propias clases que no se dieron según lo previsto.</string>
+	<string name="feature_timetable_mega_stats_order_count_hint">Ordenado por el número de clases que no se dieron según lo previsto.</string>
+	<string name="feature_timetable_mega_stats_per_week">≈ %1$s clases por semana</string>
+	<string name="feature_timetable_mega_stats_few_lessons">Solo pocas clases: el porcentaje puede variar mucho</string>
+	<plurals name="feature_timetable_mega_stats_missed_days">
+		<item quantity="one">no estuvo %1$d día</item>
+		<item quantity="other">no estuvo %1$d días</item>
+	</plurals>
 </resources>

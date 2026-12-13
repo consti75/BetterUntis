@@ -66,4 +66,35 @@ class TimetableStatisticsTest {
 		assertEquals(LocalDate(2026, 11, 11), TimetableStatistics.rangeStart(StatisticsRange.MONTH, LocalDate(2026, 12, 11), year))
 		assertEquals(LocalDate(2026, 9, 7), TimetableStatistics.rangeStart(StatisticsRange.MONTH, LocalDate(2026, 9, 20), year))
 	}
+
+	@Test
+	fun countsDaysAndWeeks() {
+		val periods = listOf(
+			p(2, 8, listOf(teacher(1, "MÜL")), listOf(PeriodState.CANCELLED)),
+			p(2, 9, listOf(teacher(1, "MÜL")), listOf(PeriodState.CANCELLED)),
+			p(3, 8, listOf(teacher(1, "MÜL"))),
+			p(10, 8, listOf(teacher(1, "MÜL"))),
+		)
+		val result = TimetableStatistics.compute(periods, LocalDate(2026, 11, 1), LocalDateTime(2026, 11, 30, 0, 0))
+		val mul = result.teachers.first()
+		assertEquals(3, mul.days)
+		assertEquals(1, mul.missedDays)
+		assertEquals(2, result.weeks)
+		assertEquals(2.0, result.lessonsPerWeek(mul))
+	}
+
+	@Test
+	fun fairOrderPullsFewLessonsToAverage() {
+		// A: 6 von 24 Stunden (viele Stunden), B: 2 von 6 (eine Fehlwoche bei wenigen Stunden)
+		val a = TeacherStatistic(1, "A", "A", lessons = 24, cancelled = 6, substituted = 0, absent = 0, covered = 0)
+		val b = TeacherStatistic(2, "B", "B", lessons = 6, cancelled = 2, substituted = 0, absent = 0, covered = 0)
+		val c = TeacherStatistic(3, "C", "C", lessons = 40, cancelled = 2, substituted = 0, absent = 0, covered = 0)
+		val result = TimetableStatisticsResult(
+			LocalDate(2026, 11, 1), LocalDate(2026, 11, 30), 70, 10, 0, 0, 0, listOf(a, b, c), emptyList(), weeks = 4
+		)
+		// Nach reinem Anteil liegt B (33 %) vor A (25 %), fair verglichen liegt A vorn
+		assertEquals(listOf(2L, 1L, 3L), result.teachersSorted(TeacherOrder.SHARE).map { it.id })
+		assertEquals(listOf(1L, 2L, 3L), result.teachersSorted(TeacherOrder.FAIR).map { it.id })
+		assertEquals(listOf(1L, 2L, 3L), result.teachersSorted(TeacherOrder.COUNT).map { it.id })
+	}
 }

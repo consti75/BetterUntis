@@ -173,4 +173,15 @@
 	<string name="feature_timetable_user_edit_hint">点击用户进行编辑</string>
 	<string name="feature_timetable_user_list">编辑用户</string>
 	<string name="feature_timetable_weekview_open_datepicker">打开日期选择器</string>
+	<string name="feature_timetable_mega_stats_order_fair">公平</string>
+	<string name="feature_timetable_mega_stats_order_share">比例</string>
+	<string name="feature_timetable_mega_stats_order_count">数量</string>
+	<string name="feature_timetable_mega_stats_order_fair_hint">按你们上这位老师课的频率公平比较：课很少的老师会被谨慎计算，一周没来不会让他直接排到最前。</string>
+	<string name="feature_timetable_mega_stats_order_share_hint">按其本人课程中未按计划进行的比例排序。</string>
+	<string name="feature_timetable_mega_stats_order_count_hint">按未按计划进行的课时数排序。</string>
+	<string name="feature_timetable_mega_stats_per_week">每周约 %1$s 节课</string>
+	<string name="feature_timetable_mega_stats_few_lessons">课时很少——百分比可能波动很大</string>
+	<plurals name="feature_timetable_mega_stats_missed_days">
+		<item quantity="other">%1$d 天不在</item>
+	</plurals>
 </resources>

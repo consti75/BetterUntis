@@ -180,4 +180,18 @@
 	<string name="feature_timetable_mega_topic_none">Тема урока ещё не внесена</string>
 	<string name="feature_timetable_mega_week_short">Нед. %1$d</string>
 	<string name="feature_timetable_projected_hint">Предпросмотр: Untis ещё не опубликовал эту неделю. Это обычное расписание предыдущих недель — замены и отмены появятся, как только неделя будет опубликована.</string>
+	<string name="feature_timetable_mega_stats_order_fair">Честно</string>
+	<string name="feature_timetable_mega_stats_order_share">Доля</string>
+	<string name="feature_timetable_mega_stats_order_count">Число</string>
+	<string name="feature_timetable_mega_stats_order_fair_hint">Честное сравнение с учётом того, как часто у вас этот учитель: у кого мало уроков, тот учитывается осторожнее, и одна пропущенная неделя не поднимает его сразу наверх.</string>
+	<string name="feature_timetable_mega_stats_order_share_hint">По доле своих уроков, которые прошли не по плану.</string>
+	<string name="feature_timetable_mega_stats_order_count_hint">По числу уроков, которые прошли не по плану.</string>
+	<string name="feature_timetable_mega_stats_per_week">≈ %1$s урока в неделю</string>
+	<string name="feature_timetable_mega_stats_few_lessons">Мало уроков — процент может сильно колебаться</string>
+	<plurals name="feature_timetable_mega_stats_missed_days">
+		<item quantity="one">отсутствовал(а) %1$d день</item>
+		<item quantity="few">отсутствовал(а) %1$d дня</item>
+		<item quantity="many">отсутствовал(а) %1$d дней</item>
+		<item quantity="other">отсутствовал(а) %1$d дня</item>
+	</plurals>
 </resources>

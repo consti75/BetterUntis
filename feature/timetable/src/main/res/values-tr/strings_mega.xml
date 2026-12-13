@@ -166,4 +166,16 @@
 	<string name="feature_timetable_projected_hint">Önizleme: Untis bu haftayı henüz yayınlamadı. Bu, önceki haftalardaki normal programdır – yerine dersler ve iptaller hafta yayınlanır yayınlanmaz görünür.</string>
 	<string name="feature_timetable_user_edit_hint">Düzenlemek için bir kullanıcıya dokun</string>
 	<string name="feature_timetable_weekview_open_datepicker">Tarih seçiciyi aç</string>
+	<string name="feature_timetable_mega_stats_order_fair">Adil</string>
+	<string name="feature_timetable_mega_stats_order_share">Oran</string>
+	<string name="feature_timetable_mega_stats_order_count">Sayı</string>
+	<string name="feature_timetable_mega_stats_order_fair_hint">Öğretmeni ne sıklıkla gördüğünüze göre adil karşılaştırma: az dersi olan öğretmen daha temkinli sayılır, tek bir eksik hafta onu hemen en üste taşımaz.</string>
+	<string name="feature_timetable_mega_stats_order_share_hint">Plana göre yapılmayan kendi derslerinin oranına göre sıralı.</string>
+	<string name="feature_timetable_mega_stats_order_count_hint">Plana göre yapılmayan derslerin sayısına göre sıralı.</string>
+	<string name="feature_timetable_mega_stats_per_week">Haftada ≈ %1$s ders</string>
+	<string name="feature_timetable_mega_stats_few_lessons">Yalnızca birkaç ders – yüzde çok oynayabilir</string>
+	<plurals name="feature_timetable_mega_stats_missed_days">
+		<item quantity="one">%1$d gün yoktu</item>
+		<item quantity="other">%1$d gün yoktu</item>
+	</plurals>
 </resources>

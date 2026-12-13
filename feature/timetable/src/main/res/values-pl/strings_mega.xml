@@ -208,4 +208,18 @@
 	<string name="feature_timetable_user_edit_hint">Dotknij użytkownika, aby edytować</string>
 	<string name="feature_timetable_user_list">Edytuj użytkowników</string>
 	<string name="feature_timetable_weekview_open_datepicker">Otwórz wybór daty</string>
+	<string name="feature_timetable_mega_stats_order_fair">Sprawiedliwie</string>
+	<string name="feature_timetable_mega_stats_order_share">Udział</string>
+	<string name="feature_timetable_mega_stats_order_count">Liczba</string>
+	<string name="feature_timetable_mega_stats_order_fair_hint">Sprawiedliwie w stosunku do tego, jak często macie tę osobę: ktoś, kto ma u was mało lekcji, liczy się ostrożniej, więc jeden opuszczony tydzień nie wynosi go od razu na szczyt.</string>
+	<string name="feature_timetable_mega_stats_order_share_hint">Posortowane według udziału własnych lekcji, które nie odbyły się zgodnie z planem.</string>
+	<string name="feature_timetable_mega_stats_order_count_hint">Posortowane według liczby lekcji, które nie odbyły się zgodnie z planem.</string>
+	<string name="feature_timetable_mega_stats_per_week">≈ %1$s lekcji tygodniowo</string>
+	<string name="feature_timetable_mega_stats_few_lessons">Tylko kilka lekcji – procent może mocno się wahać</string>
+	<plurals name="feature_timetable_mega_stats_missed_days">
+		<item quantity="one">nieobecny/a przez %1$d dzień</item>
+		<item quantity="few">nieobecny/a przez %1$d dni</item>
+		<item quantity="many">nieobecny/a przez %1$d dni</item>
+		<item quantity="other">nieobecny/a przez %1$d dnia</item>
+	</plurals>
 </resources>

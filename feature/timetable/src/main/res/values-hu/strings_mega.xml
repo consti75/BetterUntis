@@ -178,4 +178,16 @@
 	</plurals>
 	<string name="feature_timetable_user_edit_hint">Koppints egy felhasználóra a szerkesztéshez</string>
 	<string name="feature_timetable_weekview_open_datepicker">Dátumválasztó megnyitása</string>
+	<string name="feature_timetable_mega_stats_order_fair">Igazságos</string>
+	<string name="feature_timetable_mega_stats_order_share">Arány</string>
+	<string name="feature_timetable_mega_stats_order_count">Szám</string>
+	<string name="feature_timetable_mega_stats_order_fair_hint">Igazságosan, ahhoz mérten, milyen gyakran van nálatok: akinek kevés órája van, óvatosabban számít, így egyetlen kimaradt hét nem teszi rögtön az élre.</string>
+	<string name="feature_timetable_mega_stats_order_share_hint">A saját óráinak aránya szerint rendezve, amelyek nem a terv szerint zajlottak.</string>
+	<string name="feature_timetable_mega_stats_order_count_hint">A nem terv szerint zajlott órák száma szerint rendezve.</string>
+	<string name="feature_timetable_mega_stats_per_week">≈ heti %1$s óra</string>
+	<string name="feature_timetable_mega_stats_few_lessons">Csak kevés óra – a százalék erősen ingadozhat</string>
+	<plurals name="feature_timetable_mega_stats_missed_days">
+		<item quantity="one">%1$d napon nem volt ott</item>
+		<item quantity="other">%1$d napon nem volt ott</item>
+	</plurals>
 </resources>

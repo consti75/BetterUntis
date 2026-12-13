@@ -171,4 +171,17 @@
 	<string name="feature_timetable_mega_topic_none">Gradivo sata još nije uneseno</string>
 	<string name="feature_timetable_mega_week_short">Tj. %1$d</string>
 	<string name="feature_timetable_projected_hint">Pregled: Untis još nije objavio ovaj tjedan. Ovo je redovni raspored iz prethodnih tjedana – zamjene i otkazivanja pojavit će se čim tjedan bude objavljen.</string>
+	<string name="feature_timetable_mega_stats_order_fair">Pravedno</string>
+	<string name="feature_timetable_mega_stats_order_share">Udio</string>
+	<string name="feature_timetable_mega_stats_order_count">Broj</string>
+	<string name="feature_timetable_mega_stats_order_fair_hint">Pravedno u odnosu na to koliko često ga/je imate: tko ima malo sati kod vas, broji se opreznije, pa ga jedan propušteni tjedan ne stavlja odmah na vrh.</string>
+	<string name="feature_timetable_mega_stats_order_share_hint">Poredano po udjelu vlastitih sati koji nisu održani prema planu.</string>
+	<string name="feature_timetable_mega_stats_order_count_hint">Poredano po broju sati koji nisu održani prema planu.</string>
+	<string name="feature_timetable_mega_stats_per_week">≈ %1$s sati tjedno</string>
+	<string name="feature_timetable_mega_stats_few_lessons">Samo malo sati – postotak može jako varirati</string>
+	<plurals name="feature_timetable_mega_stats_missed_days">
+		<item quantity="one">nije bio/la %1$d dan</item>
+		<item quantity="few">nije bio/la %1$d dana</item>
+		<item quantity="other">nije bio/la %1$d dana</item>
+	</plurals>
 </resources>

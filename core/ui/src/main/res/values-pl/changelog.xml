@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_1">
+        <item>Statystyki: nauczyciele są teraz porównywani sprawiedliwie względem tego, jak często ich macie – wybierz „Sprawiedliwie”, „Udział” lub „Liczba”</item>
+        <item>Statystyki: przy każdym nauczycielu widać liczbę lekcji w tygodniu i liczbę dni nieobecności</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_0">
         <item>Wersja stabilna: wszystkie ulepszenia z wersji testowych 2.7.1–2.7.8 są teraz dostępne dla wszystkich (zobacz wpisy poniżej)</item>
     </string-array>

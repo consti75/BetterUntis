@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_1">
+        <item>Statisztika: a tanárokat most igazságosan hasonlítja össze ahhoz mérten, milyen gyakran vannak nálatok – válaszd: „Igazságos”, „Arány” vagy „Szám”</item>
+        <item>Statisztika: minden tanárnál látszik a heti óraszám és hogy hány napon hiányzott</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_0">
         <item>Stabil verzió: a 2.7.1–2.7.8 tesztverziók minden újítása mostantól mindenkinek elérhető (lásd az alábbi bejegyzéseket)</item>
     </string-array>

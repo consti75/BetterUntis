@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_1">
+        <item>Statistieken: docenten worden nu eerlijk vergeleken met hoe vaak jullie ze hebben – kies „Eerlijk”, „Aandeel” of „Aantal”</item>
+        <item>Statistieken: bij elke docent staat hoeveel lessen per week jullie hebben en op hoeveel dagen die afwezig was</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_0">
         <item>Stabiele versie: alle verbeteringen van de testversies 2.7.1 t/m 2.7.8 zijn nu voor iedereen inbegrepen (zie de items hieronder)</item>
     </string-array>

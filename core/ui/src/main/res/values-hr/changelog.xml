@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_1">
+        <item>Statistika: nastavnici se sada uspoređuju pravedno prema tome koliko ih često imate – odaberi „Pravedno”, „Udio” ili „Broj”</item>
+        <item>Statistika: uz svakog nastavnika stoji koliko sati tjedno ga imate i koliko dana nije bio</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_0">
         <item>Stabilna verzija: sva poboljšanja testnih verzija od 2.7.1 do 2.7.8 sada su uključena za sve (pogledaj stavke ispod)</item>
     </string-array>

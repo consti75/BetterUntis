@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_1">
+        <item>Estatistikak: irakasleak orain bidezko eran konparatzen dira, zenbatetan dituzuen kontuan hartuta; aukeratu «Bidezkoa», «Ehunekoa» edo «Kopurua»</item>
+        <item>Estatistikak: irakasle bakoitzak asteko eskolak eta zenbat egunetan falta izan den erakusten du</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_0">
         <item>Bertsio egonkorra: 2.7.1 eta 2.7.8 proba-bertsioetako hobekuntza guztiak orain denontzat daude (ikusi beheko sarrerak)</item>
     </string-array>

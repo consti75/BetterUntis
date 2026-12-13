@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_1">
+        <item>Statistikk: lærerne sammenlignes nå rettferdig ut fra hvor ofte dere har dem – velg «Rettferdig», «Andel» eller «Antall»</item>
+        <item>Statistikk: for hver lærer vises timer per uke og hvor mange dager læreren var borte</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_0">
         <item>Stabil versjon: alle forbedringene fra testversjonene 2.7.1 til 2.7.8 er nå med for alle (se oppføringene under)</item>
     </string-array>

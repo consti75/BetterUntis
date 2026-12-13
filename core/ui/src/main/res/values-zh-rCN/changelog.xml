@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_1">
+        <item>统计：现在会按你们上课频率公平比较老师——可选“公平”“比例”或“数量”</item>
+        <item>统计：每位老师都会显示每周课时数以及缺席了几天</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_0">
         <item>稳定版：测试版 2.7.1 至 2.7.8 的所有改进现已面向所有人提供（见下方条目）</item>
     </string-array>

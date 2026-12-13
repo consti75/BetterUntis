@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_1">
+        <item>Estadísticas: ahora los profesores se comparan de forma justa según lo a menudo que los tenéis; elige «Justo», «Porcentaje» o «Cantidad»</item>
+        <item>Estadísticas: cada profesor muestra las clases por semana y cuántos días faltó</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_0">
         <item>Versión estable: todas las mejoras de las versiones de prueba 2.7.1 a 2.7.8 ya están incluidas para todos (consulta las entradas de abajo)</item>
     </string-array>

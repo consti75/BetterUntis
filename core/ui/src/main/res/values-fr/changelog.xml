@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_1">
+        <item>Statistiques : les enseignants sont désormais comparés équitablement selon la fréquence où vous les avez – choisis « Équitable », « Part » ou « Nombre »</item>
+        <item>Statistiques : chaque enseignant affiche les cours par semaine et le nombre de jours d’absence</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_0">
         <item>Version stable : toutes les améliorations des versions de test 2.7.1 à 2.7.8 sont désormais incluses pour tout le monde (voir les entrées ci-dessous)</item>
     </string-array>

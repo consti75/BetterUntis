@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_1">
+        <item>Статистика: учителя теперь честно сравниваются с учётом того, как часто они у вас ведут – выберите «Честно», «Доля» или «Число»</item>
+        <item>Статистика: у каждого учителя видно, сколько уроков в неделю он ведёт и сколько дней отсутствовал</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_0">
         <item>Стабильная версия: все улучшения тестовых версий с 2.7.1 по 2.7.8 теперь доступны всем (см. записи ниже)</item>
     </string-array>

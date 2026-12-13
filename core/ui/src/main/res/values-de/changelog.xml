@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_1">
+        <item>Statistik: Lehrkräfte werden jetzt fair im Verhältnis dazu verglichen, wie oft ihr sie habt – wählbar „Fair“, „Anteil“ oder „Anzahl“</item>
+        <item>Statistik: Bei jeder Lehrkraft steht, wie viele Stunden pro Woche ihr sie habt und an wie vielen Tagen sie gefehlt hat</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_0">
         <item>Stabile Version: Alle Verbesserungen der Test-Versionen 2.7.1 bis 2.7.8 sind jetzt für alle enthalten (siehe die Einträge darunter)</item>
     </string-array>

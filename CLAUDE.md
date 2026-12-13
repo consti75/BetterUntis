@@ -29,3 +29,10 @@ MEGA Untis ist ein GPLv3-Fork von BetterUntis (Kotlin, Jetpack Compose, Material
   bei Bedarf README (Deutsch und Englisch).
 - Test-Versionen sind GitHub-Vorabversionen; stabil wird ein Build nur mit `[stabil]` in der
   Commit-Nachricht.
+
+## Geplant (noch nicht umsetzen, erst auf Zuruf)
+
+- Energiesparmodus: Schalter „Effekte im Energiesparmodus reduzieren“ (Standard an). Bei
+  aktivem Energiesparmodus (`PowerManager.isPowerSaveMode`) die Glas-Unschärfe abschalten und
+  Übergänge kürzer machen; eventuell auch bei niedrigem Akku (unter 20 %). Anlass: Bei wenig
+  Akku wirken die Übergänge zäh.

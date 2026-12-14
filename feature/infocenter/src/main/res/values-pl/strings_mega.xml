@@ -180,13 +180,11 @@
 	<string name="feature_infocenter_mega_need_button">Czego potrzebuję? (kalkulator ocen)</string>
 	<string name="feature_infocenter_mega_need_close">Zamknij</string>
 	<string name="feature_infocenter_mega_need_current">%1$s: obecna średnia %2$s</string>
-	<string name="feature_infocenter_mega_need_hint">Obliczone na podstawie twoich ocen, pisemne liczą się w %1$d%%. O dokładnie x,5 decyduje nauczyciel, więc kalkulator pozostaje poniżej.</string>
 	<string name="feature_infocenter_mega_need_impossible">Nie da się jedną oceną: nawet z 1 twoja średnia wyniosłaby %2$s (dla %1$d: poniżej x,5).</string>
 	<string name="feature_infocenter_mega_need_next">Następna ocena</string>
 	<string name="feature_infocenter_mega_need_oral">Ustna</string>
 	<string name="feature_infocenter_mega_need_target">Wymarzona ocena na świadectwie</string>
 	<string name="feature_infocenter_mega_need_title">Czego potrzebuję?</string>
-	<string name="feature_infocenter_mega_need_what_if">Co jeśli … (nowa średnia)</string>
 	<string name="feature_infocenter_mega_need_written">Pisemne</string>
 	<string name="feature_infocenter_mega_no_subject">(bez tematu)</string>
 	<string name="feature_infocenter_mega_note">Notatka (opcjonalnie)</string>
@@ -213,4 +211,15 @@
 	<string name="feature_infocenter_mega_grade_group_oral">Ustne</string>
 	<string name="feature_infocenter_mega_grade_group_written">Pisemne</string>
 	<string name="feature_infocenter_mega_grade_type_written_exam">Sprawdzian / klasówka</string>
+	<string name="feature_infocenter_mega_need_both">Obie</string>
+	<string name="feature_infocenter_mega_need_at_least_both">Potrzebujesz co najmniej %1$s z obu ocen, aby mieć %2$d.</string>
+	<string name="feature_infocenter_mega_need_impossible_both">Nie da się: nawet z dwiema 1 twoja średnia wyniosłaby %2$s (dla %1$d: poniżej x,5).</string>
+	<string name="feature_infocenter_mega_need_combos">Albo na przykład</string>
+	<string name="feature_infocenter_mega_need_combo_written">ze sprawdzianu</string>
+	<string name="feature_infocenter_mega_need_combo_oral">ustna co najmniej</string>
+	<string name="feature_infocenter_mega_need_combo_any">ustna dowolna</string>
+	<string name="feature_infocenter_mega_need_try">Wypróbuj: jaką ocenę dostaniesz?</string>
+	<string name="feature_infocenter_mega_need_try_average">Nowa średnia</string>
+	<string name="feature_infocenter_mega_need_try_report">Świadectwo %1$s</string>
+	<string name="feature_infocenter_mega_need_hint_short">Obliczone na podstawie twoich ocen. Pisemne liczą się w %1$d%%.</string>
 </resources>

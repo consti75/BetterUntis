@@ -157,13 +157,11 @@
 	<string name="feature_infocenter_mega_need_button">Wat heb ik nodig? (cijfercalculator)</string>
 	<string name="feature_infocenter_mega_need_close">Sluiten</string>
 	<string name="feature_infocenter_mega_need_current">%1$s: huidig gemiddelde %2$s</string>
-	<string name="feature_infocenter_mega_need_hint">Berekend met je eigen cijfers, schriftelijk telt %1$d %%. Over precies x,5 beslist de docent, dus de calculator blijft eronder.</string>
 	<string name="feature_infocenter_mega_need_impossible">Niet haalbaar met één cijfer: zelfs met een 1 zou je gemiddelde %2$s zijn (voor een %1$d: onder x,5).</string>
 	<string name="feature_infocenter_mega_need_next">Volgend cijfer</string>
 	<string name="feature_infocenter_mega_need_oral">Mondeling</string>
 	<string name="feature_infocenter_mega_need_target">Gewenst cijfer op het rapport</string>
 	<string name="feature_infocenter_mega_need_title">Wat heb ik nodig?</string>
-	<string name="feature_infocenter_mega_need_what_if">Wat als … (nieuw gemiddelde)</string>
 	<string name="feature_infocenter_mega_need_written">Schriftelijk</string>
 	<string name="feature_infocenter_mega_no_subject">(geen onderwerp)</string>
 	<string name="feature_infocenter_mega_note">Notitie (optioneel)</string>
@@ -186,4 +184,15 @@
 	<string name="feature_infocenter_mega_grade_group_oral">Mondeling</string>
 	<string name="feature_infocenter_mega_grade_group_written">Schriftelijk</string>
 	<string name="feature_infocenter_mega_grade_type_written_exam">Proefwerk / toets</string>
+	<string name="feature_infocenter_mega_need_both">Beide</string>
+	<string name="feature_infocenter_mega_need_at_least_both">Je hebt in beide cijfers minstens een %1$s nodig voor een %2$d.</string>
+	<string name="feature_infocenter_mega_need_impossible_both">Niet haalbaar: zelfs met twee keer een 1 zou je gemiddelde %2$s zijn (voor een %1$d: onder x,5).</string>
+	<string name="feature_infocenter_mega_need_combos">Of bijvoorbeeld</string>
+	<string name="feature_infocenter_mega_need_combo_written">voor de toets</string>
+	<string name="feature_infocenter_mega_need_combo_oral">mondeling minstens</string>
+	<string name="feature_infocenter_mega_need_combo_any">mondeling maakt niet uit</string>
+	<string name="feature_infocenter_mega_need_try">Probeer het: welk cijfer krijg je?</string>
+	<string name="feature_infocenter_mega_need_try_average">Nieuw gemiddelde</string>
+	<string name="feature_infocenter_mega_need_try_report">Rapport %1$s</string>
+	<string name="feature_infocenter_mega_need_hint_short">Berekend met je eigen cijfers. Schriftelijk telt %1$d %%.</string>
 </resources>

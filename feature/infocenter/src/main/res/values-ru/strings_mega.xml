@@ -169,13 +169,11 @@
 	<string name="feature_infocenter_mega_need_button">Что мне нужно? (калькулятор оценок)</string>
 	<string name="feature_infocenter_mega_need_close">Закрыть</string>
 	<string name="feature_infocenter_mega_need_current">%1$s: текущий средний балл %2$s</string>
-	<string name="feature_infocenter_mega_need_hint">Рассчитано по вашим оценкам, письменные составляют %1$d %%. Ровно x,5 решает учитель, поэтому калькулятор остаётся ниже.</string>
 	<string name="feature_infocenter_mega_need_impossible">Невозможно одной оценкой: даже с 1 ваш средний балл был бы %2$s (для %1$d: ниже x,5).</string>
 	<string name="feature_infocenter_mega_need_next">Следующая оценка</string>
 	<string name="feature_infocenter_mega_need_oral">Устно</string>
 	<string name="feature_infocenter_mega_need_target">Желаемая оценка в табеле</string>
 	<string name="feature_infocenter_mega_need_title">Что мне нужно?</string>
-	<string name="feature_infocenter_mega_need_what_if">А что если … (новый средний балл)</string>
 	<string name="feature_infocenter_mega_need_written">Письменные</string>
 	<string name="feature_infocenter_mega_no_subject">(без темы)</string>
 	<string name="feature_infocenter_mega_note">Заметка (необязательно)</string>
@@ -195,4 +193,15 @@
 	<string name="feature_infocenter_mega_grade_group_oral">Устные</string>
 	<string name="feature_infocenter_mega_grade_group_written">Письменные</string>
 	<string name="feature_infocenter_mega_grade_type_written_exam">Контрольная работа</string>
+	<string name="feature_infocenter_mega_need_both">Обе</string>
+	<string name="feature_infocenter_mega_need_at_least_both">Нужно как минимум %1$s по обеим оценкам, чтобы получить %2$d.</string>
+	<string name="feature_infocenter_mega_need_impossible_both">Невозможно: даже с двумя 1 ваш средний балл был бы %2$s (для %1$d: ниже x,5).</string>
+	<string name="feature_infocenter_mega_need_combos">Или, например</string>
+	<string name="feature_infocenter_mega_need_combo_written">за работу</string>
+	<string name="feature_infocenter_mega_need_combo_oral">устно минимум</string>
+	<string name="feature_infocenter_mega_need_combo_any">устно любая</string>
+	<string name="feature_infocenter_mega_need_try">Попробуйте: какую оценку вы получите?</string>
+	<string name="feature_infocenter_mega_need_try_average">Новый средний балл</string>
+	<string name="feature_infocenter_mega_need_try_report">Табель %1$s</string>
+	<string name="feature_infocenter_mega_need_hint_short">Рассчитано по вашим оценкам. Письменные составляют %1$d %%.</string>
 </resources>

@@ -149,13 +149,11 @@
 	<string name="feature_infocenter_mega_need_button">Neye ihtiyacım var? (not hesaplayıcı)</string>
 	<string name="feature_infocenter_mega_need_close">Kapat</string>
 	<string name="feature_infocenter_mega_need_current">%1$s: güncel ortalama %2$s</string>
-	<string name="feature_infocenter_mega_need_hint">Kendi notlarınla hesaplandı, yazılı %%%1$d sayılır. Tam x,5\'e öğretmen karar verir, bu yüzden hesaplayıcı altında kalır.</string>
 	<string name="feature_infocenter_mega_need_impossible">Tek notla mümkün değil: 1 alsan bile ortalaman %2$s olur (%1$d için: x,5\'in altında).</string>
 	<string name="feature_infocenter_mega_need_next">Sonraki not</string>
 	<string name="feature_infocenter_mega_need_oral">Sözlü</string>
 	<string name="feature_infocenter_mega_need_target">Karnede istenen not</string>
 	<string name="feature_infocenter_mega_need_title">Neye ihtiyacım var?</string>
-	<string name="feature_infocenter_mega_need_what_if">Ya … olursa? (yeni ortalama)</string>
 	<string name="feature_infocenter_mega_need_written">Yazılı</string>
 	<string name="feature_infocenter_mega_no_subject">(konu yok)</string>
 	<string name="feature_infocenter_mega_note">Not (isteğe bağlı)</string>
@@ -175,4 +173,15 @@
 	<string name="feature_infocenter_mega_grade_group_oral">Sözlü</string>
 	<string name="feature_infocenter_mega_grade_group_written">Yazılı</string>
 	<string name="feature_infocenter_mega_grade_type_written_exam">Yazılı sınav</string>
+	<string name="feature_infocenter_mega_need_both">İkisi de</string>
+	<string name="feature_infocenter_mega_need_at_least_both">%2$d için iki notta da en az %1$s gerekiyor.</string>
+	<string name="feature_infocenter_mega_need_impossible_both">Mümkün değil: iki tane 1 alsan bile ortalaman %2$s olur (%1$d için: x,5\'in altında).</string>
+	<string name="feature_infocenter_mega_need_combos">Ya da örneğin</string>
+	<string name="feature_infocenter_mega_need_combo_written">sınavda</string>
+	<string name="feature_infocenter_mega_need_combo_oral">sözlü en az</string>
+	<string name="feature_infocenter_mega_need_combo_any">sözlü fark etmez</string>
+	<string name="feature_infocenter_mega_need_try">Dene: hangi notu alacaksın?</string>
+	<string name="feature_infocenter_mega_need_try_average">Yeni ortalama</string>
+	<string name="feature_infocenter_mega_need_try_report">Karne %1$s</string>
+	<string name="feature_infocenter_mega_need_hint_short">Kendi notlarınla hesaplandı. Yazılı %%%1$d sayılır.</string>
 </resources>

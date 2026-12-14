@@ -160,13 +160,11 @@
 	<string name="feature_infocenter_mega_need_button">Zer behar dut? (nota-kalkulagailua)</string>
 	<string name="feature_infocenter_mega_need_close">Itxi</string>
 	<string name="feature_infocenter_mega_need_current">%1$s: oraingo batez bestekoa %2$s</string>
-	<string name="feature_infocenter_mega_need_hint">Zure noten arabera kalkulatua; idatzizkoak % %1$d balio du. Zehazki x,5 irakasleak erabakitzen du, beraz kalkulagailua azpitik geratzen da.</string>
 	<string name="feature_infocenter_mega_need_impossible">Ezin da nota batekin lortu: 1 batekin ere zure batez bestekoa %2$s litzateke (%1$d baterako: x,5 azpitik).</string>
 	<string name="feature_infocenter_mega_need_next">Hurrengo nota</string>
 	<string name="feature_infocenter_mega_need_oral">Ahozkoa</string>
 	<string name="feature_infocenter_mega_need_target">Txostenean nahi duzun nota</string>
 	<string name="feature_infocenter_mega_need_title">Zer behar dut?</string>
-	<string name="feature_infocenter_mega_need_what_if">Eta baldin…? (batez besteko berria)</string>
 	<string name="feature_infocenter_mega_need_written">Idatzizkoa</string>
 	<string name="feature_infocenter_mega_no_subject">(gairik gabe)</string>
 	<string name="feature_infocenter_mega_note">Oharra (aukerakoa)</string>
@@ -186,4 +184,15 @@
 	<string name="feature_infocenter_mega_grade_group_oral">Ahozkoa</string>
 	<string name="feature_infocenter_mega_grade_group_written">Idatzizkoa</string>
 	<string name="feature_infocenter_mega_grade_type_written_exam">Azterketa idatzia</string>
+	<string name="feature_infocenter_mega_need_both">Biak</string>
+	<string name="feature_infocenter_mega_need_at_least_both">Gutxienez %1$s bat behar duzu bi notetan %2$d bat lortzeko.</string>
+	<string name="feature_infocenter_mega_need_impossible_both">Ezin da lortu: bi 1ekin ere zure batez bestekoa %2$s litzateke (%1$d baterako: x,5 azpitik).</string>
+	<string name="feature_infocenter_mega_need_combos">Edo adibidez</string>
+	<string name="feature_infocenter_mega_need_combo_written">azterketan</string>
+	<string name="feature_infocenter_mega_need_combo_oral">ahozkoa gutxienez</string>
+	<string name="feature_infocenter_mega_need_combo_any">ahozkoa edozein</string>
+	<string name="feature_infocenter_mega_need_try">Probatu: zein nota aterako duzu?</string>
+	<string name="feature_infocenter_mega_need_try_average">Batez besteko berria</string>
+	<string name="feature_infocenter_mega_need_try_report">Txostena %1$s</string>
+	<string name="feature_infocenter_mega_need_hint_short">Zure noten arabera kalkulatua. Idatzizkoak %% %1$d balio du.</string>
 </resources>

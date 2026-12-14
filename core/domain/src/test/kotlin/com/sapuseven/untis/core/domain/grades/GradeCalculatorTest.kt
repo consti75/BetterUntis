@@ -91,4 +91,23 @@ class GradeCalculatorTest {
 		assertEquals(2.0, (impossible as NeededGrade.Impossible).bestAverage, 0.001)
 		assertFalse(GradeCalculator.gradeSteps.any { kotlin.math.abs(it % 1.0 - 0.5) < 0.001 })
 	}
+
+	@Test
+	fun neededGradeForWrittenAndOralTogether() {
+		// Nebenfach (30 % schriftlich): schriftlich 4, mündlich 3 → Schnitt 3,3
+		val grades = listOf(grade(4.0, GradeType.WRITTEN), grade(3.0, GradeType.ORAL))
+		// Beide gleich: mit zwei Zweien → schriftl. 3, mündl. 2,5 → 2,65 → reicht nicht für eine 2
+		val both = GradeCalculator.neededGradeBoth(grades, mainSubject = false, targetReport = 2)
+		assertTrue(both is NeededGrade.AtLeast)
+		val value = (both as NeededGrade.AtLeast).value
+		assertTrue(GradeCalculator.averageWithBoth(grades, false, value, value) < 2.5)
+		// Schlechter als „value“ reicht nicht mehr
+		val next = GradeCalculator.gradeSteps.first { it > value }
+		assertTrue(GradeCalculator.averageWithBoth(grades, false, next, next) >= 2.5)
+		// Mit einer 1 in der Arbeit reicht mündlich eine schlechtere Note als mit einer 3
+		val oralWith1 = GradeCalculator.neededOralWith(grades, false, 1.0, 3)
+		val oralWith3 = GradeCalculator.neededOralWith(grades, false, 3.0, 3)
+		assertTrue(oralWith1 is NeededGrade.AtLeast || oralWith1 == NeededGrade.Always)
+		if (oralWith1 is NeededGrade.AtLeast && oralWith3 is NeededGrade.AtLeast) assertTrue(oralWith1.value >= oralWith3.value)
+	}
 }

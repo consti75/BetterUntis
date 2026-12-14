@@ -154,13 +154,11 @@
 	<string name="feature_infocenter_mega_need_button">De quoi ai-je besoin ? (calculateur de notes)</string>
 	<string name="feature_infocenter_mega_need_close">Fermer</string>
 	<string name="feature_infocenter_mega_need_current">%1$s : moyenne actuelle %2$s</string>
-	<string name="feature_infocenter_mega_need_hint">Calculé avec tes propres notes, l’écrit compte pour %1$d %%. Pour exactement x,5, c’est l’enseignant qui décide, donc le calculateur reste en dessous.</string>
 	<string name="feature_infocenter_mega_need_impossible">Impossible avec une seule note : même avec un 1, ta moyenne serait %2$s (pour un %1$d : en dessous de x,5).</string>
 	<string name="feature_infocenter_mega_need_next">Prochaine note</string>
 	<string name="feature_infocenter_mega_need_oral">Oral</string>
 	<string name="feature_infocenter_mega_need_target">Note souhaitée au bulletin</string>
 	<string name="feature_infocenter_mega_need_title">De quoi ai-je besoin ?</string>
-	<string name="feature_infocenter_mega_need_what_if">Et si… (nouvelle moyenne)</string>
 	<string name="feature_infocenter_mega_need_written">Écrit</string>
 	<string name="feature_infocenter_mega_no_subject">(sans objet)</string>
 	<string name="feature_infocenter_mega_note">Mémo (facultatif)</string>
@@ -180,4 +178,15 @@
 	<string name="feature_infocenter_mega_grade_group_oral">Oral</string>
 	<string name="feature_infocenter_mega_grade_group_written">Écrit</string>
 	<string name="feature_infocenter_mega_grade_type_written_exam">Contrôle / devoir surveillé</string>
+	<string name="feature_infocenter_mega_need_both">Les deux</string>
+	<string name="feature_infocenter_mega_need_at_least_both">Il te faut au moins un %1$s dans les deux notes pour un %2$d.</string>
+	<string name="feature_infocenter_mega_need_impossible_both">Impossible : même avec deux 1, ta moyenne serait %2$s (pour un %1$d : en dessous de x,5).</string>
+	<string name="feature_infocenter_mega_need_combos">Ou par exemple</string>
+	<string name="feature_infocenter_mega_need_combo_written">au contrôle</string>
+	<string name="feature_infocenter_mega_need_combo_oral">oral au moins</string>
+	<string name="feature_infocenter_mega_need_combo_any">oral : n’importe</string>
+	<string name="feature_infocenter_mega_need_try">Essaie : quelle note vas-tu avoir ?</string>
+	<string name="feature_infocenter_mega_need_try_average">Nouvelle moyenne</string>
+	<string name="feature_infocenter_mega_need_try_report">Bulletin %1$s</string>
+	<string name="feature_infocenter_mega_need_hint_short">Calculé avec tes propres notes. L’écrit compte pour %1$d %%.</string>
 </resources>

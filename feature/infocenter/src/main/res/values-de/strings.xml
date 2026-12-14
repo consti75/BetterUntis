@@ -567,8 +567,6 @@
     <string name="feature_infocenter_mega_need_always">Sicher! Mit jeder Note reicht es für eine %1$d.</string>
     <string name="feature_infocenter_mega_need_at_least">Du brauchst mindestens eine %1$s für eine %2$d.</string>
     <string name="feature_infocenter_mega_need_impossible">Mit einer Note nicht erreichbar: Selbst mit einer 1 wäre dein Schnitt %2$s (für eine %1$d: unter x,5).</string>
-    <string name="feature_infocenter_mega_need_what_if">Was wäre, wenn … (neuer Schnitt)</string>
-    <string name="feature_infocenter_mega_need_hint">Gerechnet mit deinen eingetragenen Noten, schriftlich zählt %1$d %%. Bei genau x,5 entscheidet die Lehrkraft – darum rechnet der Rechner sicher darunter.</string>
     <string name="feature_infocenter_mega_need_close">Schließen</string>
     <string name="feature_infocenter_mega_grade_add_title_for">Neue Note in %1$s</string>
     <string name="feature_infocenter_mega_grade_subject_graded_hint">Fächer, die schon Noten haben, fehlen hier – neue Noten dafür trägst du direkt im Fach ein.</string>
@@ -582,4 +580,15 @@
     <string name="feature_infocenter_mega_grade_group_oral">Mündlich</string>
     <string name="feature_infocenter_mega_grade_group_written">Schriftlich</string>
     <string name="feature_infocenter_mega_grade_type_written_exam">Arbeit / Klausur</string>
+    <string name="feature_infocenter_mega_need_both">Beides</string>
+    <string name="feature_infocenter_mega_need_at_least_both">Du brauchst in beiden Noten mindestens eine %1$s für eine %2$d.</string>
+    <string name="feature_infocenter_mega_need_impossible_both">Nicht erreichbar: Selbst mit zwei Einsen wäre dein Schnitt %2$s (für eine %1$d: unter x,5).</string>
+    <string name="feature_infocenter_mega_need_combos">Oder zum Beispiel</string>
+    <string name="feature_infocenter_mega_need_combo_written">in der Arbeit</string>
+    <string name="feature_infocenter_mega_need_combo_oral">mündlich mindestens</string>
+    <string name="feature_infocenter_mega_need_combo_any">mündlich jede Note</string>
+    <string name="feature_infocenter_mega_need_try">Probier aus: Welche Note bekommst du?</string>
+    <string name="feature_infocenter_mega_need_try_average">Neuer Schnitt</string>
+    <string name="feature_infocenter_mega_need_try_report">Zeugnis %1$s</string>
+    <string name="feature_infocenter_mega_need_hint_short">Gerechnet mit deinen eingetragenen Noten. Schriftlich zählt %1$d %%.</string>
 </resources>

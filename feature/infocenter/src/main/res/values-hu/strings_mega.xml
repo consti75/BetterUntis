@@ -149,13 +149,11 @@
 	<string name="feature_infocenter_mega_need_button">Mi kell nekem? (jegykalkulátor)</string>
 	<string name="feature_infocenter_mega_need_close">Bezárás</string>
 	<string name="feature_infocenter_mega_need_current">%1$s: jelenlegi átlag %2$s</string>
-	<string name="feature_infocenter_mega_need_hint">A saját jegyeid alapján számolva, az írásbeli %1$d%%-ot ér. Pontosan x,5 esetén a tanár dönt, ezért a kalkulátor alatta marad.</string>
 	<string name="feature_infocenter_mega_need_impossible">Egy jeggyel nem érhető el: még egy 1-essel is %2$s lenne az átlagod (a(z) %1$d-hoz/-hez: x,5 alatt).</string>
 	<string name="feature_infocenter_mega_need_next">Következő jegy</string>
 	<string name="feature_infocenter_mega_need_oral">Szóbeli</string>
 	<string name="feature_infocenter_mega_need_target">Kívánt jegy a bizonyítványban</string>
 	<string name="feature_infocenter_mega_need_title">Mi kell nekem?</string>
-	<string name="feature_infocenter_mega_need_what_if">Mi lenne, ha … (új átlag)</string>
 	<string name="feature_infocenter_mega_need_written">Írásbeli</string>
 	<string name="feature_infocenter_mega_no_subject">(nincs tárgy)</string>
 	<string name="feature_infocenter_mega_note">Jegyzet (nem kötelező)</string>
@@ -175,4 +173,15 @@
 	<string name="feature_infocenter_mega_grade_group_oral">Szóbeli</string>
 	<string name="feature_infocenter_mega_grade_group_written">Írásbeli</string>
 	<string name="feature_infocenter_mega_grade_type_written_exam">Dolgozat / témazáró</string>
+	<string name="feature_infocenter_mega_need_both">Mindkettő</string>
+	<string name="feature_infocenter_mega_need_at_least_both">Mindkét jegyből legalább %1$s kell a(z) %2$d-hoz/-hez.</string>
+	<string name="feature_infocenter_mega_need_impossible_both">Nem érhető el: még két 1-essel is %2$s lenne az átlagod (a(z) %1$d-hoz/-hez: x,5 alatt).</string>
+	<string name="feature_infocenter_mega_need_combos">Vagy például</string>
+	<string name="feature_infocenter_mega_need_combo_written">a dolgozatra</string>
+	<string name="feature_infocenter_mega_need_combo_oral">szóbeli legalább</string>
+	<string name="feature_infocenter_mega_need_combo_any">szóbeli bármi</string>
+	<string name="feature_infocenter_mega_need_try">Próbáld ki: milyen jegyet kapsz?</string>
+	<string name="feature_infocenter_mega_need_try_average">Új átlag</string>
+	<string name="feature_infocenter_mega_need_try_report">Bizonyítvány %1$s</string>
+	<string name="feature_infocenter_mega_need_hint_short">A saját jegyeid alapján számolva. Az írásbeli %1$d%%-ot ér.</string>
 </resources>

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -21,7 +22,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -34,6 +34,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.text.TextAutoSize
 import com.sapuseven.untis.core.domain.grades.GradeCalculator
 import com.sapuseven.untis.core.domain.grades.NeededGrade
 import com.sapuseven.untis.core.model.grades.Grade
@@ -58,10 +60,15 @@ internal fun GradeNeedDialog(
 	// Vorschlag: eine Note besser als die aktuelle Zeugnisnote
 	val suggested = current?.let { (ceil(it - 0.5).toInt() - 1).coerceIn(1, 5) } ?: 2
 	var target by rememberSaveable { mutableIntStateOf(suggested) }
-	var written by rememberSaveable { mutableStateOf(true) }
-	val result = remember(grades, mainSubject, written, target) {
-		GradeCalculator.neededGrade(grades, mainSubject, written, target)
+	// 0 = schriftlich, 1 = mündlich, 2 = beides (Arbeit + mündliche Note zusammen)
+	var kind by rememberSaveable { mutableIntStateOf(KIND_WRITTEN) }
+	val result = remember(grades, mainSubject, kind, target) {
+		if (kind == KIND_BOTH) GradeCalculator.neededGradeBoth(grades, mainSubject, target)
+		else GradeCalculator.neededGrade(grades, mainSubject, kind == KIND_WRITTEN, target)
 	}
+	// Zum Ausprobieren: welche Note(n) man bekommen könnte
+	var tryWritten by rememberSaveable { mutableIntStateOf(suggested) }
+	var tryOral by rememberSaveable { mutableIntStateOf(suggested) }
 
 	MegaAlertDialog(
 		onDismissRequest = onDismiss,
@@ -70,7 +77,7 @@ internal fun GradeNeedDialog(
 			Column(
 				verticalArrangement = Arrangement.spacedBy(12.dp),
 				modifier = Modifier
-					.heightIn(max = 520.dp)
+					.heightIn(max = 560.dp)
 					.verticalScroll(rememberScrollState())
 			) {
 				Text(
@@ -83,62 +90,52 @@ internal fun GradeNeedDialog(
 				)
 
 				Text(stringResource(R.string.feature_infocenter_mega_need_target), style = MaterialTheme.typography.titleSmall)
+				GradePicker(selected = target, range = 1..5, onSelect = { target = it })
+
+				Text(stringResource(R.string.feature_infocenter_mega_need_next), style = MaterialTheme.typography.titleSmall)
+				val kinds = listOf(
+					R.string.feature_infocenter_mega_need_written,
+					R.string.feature_infocenter_mega_need_oral,
+					R.string.feature_infocenter_mega_need_both,
+				)
 				SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-					(1..5).forEach { grade ->
+					kinds.forEachIndexed { index, label ->
 						SegmentedButton(
-							selected = target == grade,
-							onClick = { target = grade },
-							shape = SegmentedButtonDefaults.itemShape(grade - 1, 5),
+							selected = kind == index,
+							onClick = { kind = index },
+							shape = SegmentedButtonDefaults.itemShape(index, kinds.size),
 							icon = {},
-							label = { Text(grade.toString()) }
+							label = { Text(stringResource(label), maxLines = 1, autoSize = TextAutoSize.StepBased(maxFontSize = 14.sp)) }
 						)
 					}
 				}
 
-				Text(stringResource(R.string.feature_infocenter_mega_need_next), style = MaterialTheme.typography.titleSmall)
-				SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-					SegmentedButton(
-						selected = written,
-						onClick = { written = true },
-						shape = SegmentedButtonDefaults.itemShape(0, 2),
-						label = { Text(stringResource(R.string.feature_infocenter_mega_need_written)) }
-					)
-					SegmentedButton(
-						selected = !written,
-						onClick = { written = false },
-						shape = SegmentedButtonDefaults.itemShape(1, 2),
-						label = { Text(stringResource(R.string.feature_infocenter_mega_need_oral)) }
-					)
+				NeedResult(result, target, both = kind == KIND_BOTH)
+
+				// Arbeit + mündlich: andere Kombinationen, die auch reichen
+				if (kind == KIND_BOTH && result !is NeededGrade.Impossible) {
+					BothCombinations(grades, mainSubject, target)
 				}
 
-				NeedResult(result, target)
-
-				// „Was wäre, wenn …“ für ganze Noten
-				Text(stringResource(R.string.feature_infocenter_mega_need_what_if), style = MaterialTheme.typography.titleSmall)
-				Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
-					(1..6).forEach { grade ->
-						val avg = GradeCalculator.averageWith(grades, mainSubject, written, grade.toDouble())
-						Column(
-							horizontalAlignment = Alignment.CenterHorizontally,
-							modifier = Modifier
-								.weight(1f)
-								.clip(RoundedCornerShape(10.dp))
-								.background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
-								.padding(vertical = 6.dp)
-						) {
-							Text(grade.toString(), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-							Text(
-								GradeCalculator.formatAverage(avg),
-								style = MaterialTheme.typography.labelSmall,
-								color = gradeColor(avg)
-							)
-						}
-					}
+				// Ausprobieren: Welche Note(n) bekomme ich – und was heißt das für den Schnitt?
+				Text(stringResource(R.string.feature_infocenter_mega_need_try), style = MaterialTheme.typography.titleSmall)
+				if (kind == KIND_BOTH) {
+					Text(stringResource(R.string.feature_infocenter_mega_need_written), style = MaterialTheme.typography.labelLarge)
+					GradePicker(selected = tryWritten, range = 1..6, onSelect = { tryWritten = it })
+					Text(stringResource(R.string.feature_infocenter_mega_need_oral), style = MaterialTheme.typography.labelLarge)
+					GradePicker(selected = tryOral, range = 1..6, onSelect = { tryOral = it })
+				} else {
+					GradePicker(selected = tryWritten, range = 1..6, onSelect = { tryWritten = it })
 				}
+				val tryAverage = if (kind == KIND_BOTH)
+					GradeCalculator.averageWithBoth(grades, mainSubject, tryWritten.toDouble(), tryOral.toDouble())
+				else
+					GradeCalculator.averageWith(grades, mainSubject, kind == KIND_WRITTEN, tryWritten.toDouble())
+				TryResult(tryAverage)
 
 				Text(
 					stringResource(
-						R.string.feature_infocenter_mega_need_hint,
+						R.string.feature_infocenter_mega_need_hint_short,
 						if (mainSubject) GradeCalculator.MAIN_WRITTEN_PERCENT else GradeCalculator.SIDE_WRITTEN_PERCENT
 					),
 					style = MaterialTheme.typography.bodySmall,
@@ -152,8 +149,132 @@ internal fun GradeNeedDialog(
 	)
 }
 
+private const val KIND_WRITTEN = 0
+private const val KIND_BOTH = 2
+
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun NeedResult(result: NeededGrade, target: Int) {
+private fun GradePicker(selected: Int, range: IntRange, onSelect: (Int) -> Unit) {
+	val count = range.count()
+	SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+		range.forEachIndexed { index, grade ->
+			SegmentedButton(
+				selected = selected == grade,
+				onClick = { onSelect(grade) },
+				shape = SegmentedButtonDefaults.itemShape(index, count),
+				icon = {},
+				label = { Text(grade.toString()) }
+			)
+		}
+	}
+}
+
+/** Neuer Schnitt und Zeugnisnote für die ausprobierte Note */
+@Composable
+private fun TryResult(average: Double) {
+	val color = gradeColor(average)
+	Row(
+		verticalAlignment = Alignment.CenterVertically,
+		modifier = Modifier
+			.fillMaxWidth()
+			.clip(RoundedCornerShape(16.dp))
+			.background(color.copy(alpha = 0.16f))
+			.padding(horizontal = 14.dp, vertical = 10.dp)
+	) {
+		Text(
+			stringResource(R.string.feature_infocenter_mega_need_try_average),
+			style = MaterialTheme.typography.bodyMedium,
+			modifier = Modifier.weight(1f)
+		)
+		Text(
+			GradeCalculator.formatAverage(average),
+			style = MaterialTheme.typography.titleMedium,
+			fontWeight = FontWeight.Bold,
+			color = color
+		)
+		Text(
+			stringResource(R.string.feature_infocenter_mega_need_try_report, GradeCalculator.reportGrade(average)),
+			style = MaterialTheme.typography.bodyMedium,
+			modifier = Modifier.padding(start = 12.dp)
+		)
+	}
+}
+
+/** „Oder zum Beispiel“: für jede mögliche Arbeitsnote die mündliche Note, die noch reicht */
+@Composable
+private fun BothCombinations(grades: List<Grade>, mainSubject: Boolean, target: Int) {
+	val rows = remember(grades, mainSubject, target) {
+		(1..6).map { w -> w to GradeCalculator.neededOralWith(grades, mainSubject, w.toDouble(), target) }
+			.filter { it.second !is NeededGrade.Impossible }
+	}
+	if (rows.size < 2) return
+	Text(stringResource(R.string.feature_infocenter_mega_need_combos), style = MaterialTheme.typography.titleSmall)
+	Column(
+		verticalArrangement = Arrangement.spacedBy(2.dp),
+		modifier = Modifier
+			.fillMaxWidth()
+			.clip(RoundedCornerShape(16.dp))
+			.background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+			.padding(vertical = 6.dp)
+	) {
+		rows.forEach { (written, oral) ->
+			Row(
+				verticalAlignment = Alignment.CenterVertically,
+				modifier = Modifier
+					.fillMaxWidth()
+					.padding(horizontal = 12.dp, vertical = 4.dp)
+			) {
+				GradeBadge(written.toString(), gradeColor(written.toDouble()))
+				Text(
+					stringResource(R.string.feature_infocenter_mega_need_combo_written),
+					style = MaterialTheme.typography.bodyMedium,
+					modifier = Modifier
+						.padding(horizontal = 8.dp)
+						.weight(1f)
+				)
+				when (oral) {
+					is NeededGrade.AtLeast -> {
+						Text(
+							stringResource(R.string.feature_infocenter_mega_need_combo_oral),
+							style = MaterialTheme.typography.bodySmall,
+							color = MaterialTheme.colorScheme.onSurfaceVariant,
+							modifier = Modifier.padding(end = 8.dp)
+						)
+						GradeBadge(GradeCalculator.format(oral.value), gradeColor(oral.value))
+					}
+
+					else -> Text(
+						stringResource(R.string.feature_infocenter_mega_need_combo_any),
+						style = MaterialTheme.typography.bodySmall,
+						color = MaterialTheme.colorScheme.onSurfaceVariant
+					)
+				}
+			}
+		}
+	}
+}
+
+@Composable
+private fun GradeBadge(text: String, color: Color) {
+	Box(
+		contentAlignment = Alignment.Center,
+		modifier = Modifier
+			.widthIn(min = 36.dp)
+			.clip(RoundedCornerShape(8.dp))
+			.background(color)
+			.padding(horizontal = 8.dp, vertical = 2.dp)
+	) {
+		Text(
+			text,
+			style = MaterialTheme.typography.labelLarge,
+			fontWeight = FontWeight.Bold,
+			color = if (color.luminance() > 0.5f) Color.Black else Color.White
+		)
+	}
+}
+
+@Composable
+private fun NeedResult(result: NeededGrade, target: Int, both: Boolean = false) {
 	val (color, big, text) = when (result) {
 		NeededGrade.Always -> Triple(
 			gradeColor(1.0), "✓",
@@ -162,12 +283,18 @@ private fun NeedResult(result: NeededGrade, target: Int) {
 
 		is NeededGrade.AtLeast -> Triple(
 			gradeColor(result.value), GradeCalculator.format(result.value),
-			stringResource(R.string.feature_infocenter_mega_need_at_least, GradeCalculator.format(result.value), target)
+			stringResource(
+				if (both) R.string.feature_infocenter_mega_need_at_least_both else R.string.feature_infocenter_mega_need_at_least,
+				GradeCalculator.format(result.value), target
+			)
 		)
 
 		is NeededGrade.Impossible -> Triple(
 			gradeColor(6.0), "✗",
-			stringResource(R.string.feature_infocenter_mega_need_impossible, target, GradeCalculator.formatAverage(result.bestAverage))
+			stringResource(
+				if (both) R.string.feature_infocenter_mega_need_impossible_both else R.string.feature_infocenter_mega_need_impossible,
+				target, GradeCalculator.formatAverage(result.bestAverage)
+			)
 		)
 	}
 	Row(

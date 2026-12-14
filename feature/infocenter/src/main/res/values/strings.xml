@@ -588,8 +588,6 @@
     <string name="feature_infocenter_mega_need_always">Safe! You get a %1$d with any grade.</string>
     <string name="feature_infocenter_mega_need_at_least">You need at least a %1$s for a %2$d.</string>
     <string name="feature_infocenter_mega_need_impossible">Not possible with one grade: even with a 1 your average is %2$s (needed for a %1$d: below x.5).</string>
-    <string name="feature_infocenter_mega_need_what_if">What if … (new average)</string>
-    <string name="feature_infocenter_mega_need_hint">Calculated with your own grades, written counts %1$d %%. Exactly x.5 is decided by the teacher, so the calculator stays below.</string>
     <string name="feature_infocenter_mega_need_close">Close</string>
     <string name="feature_infocenter_mega_grade_add_title_for">New grade in %1$s</string>
     <string name="feature_infocenter_mega_grade_subject_graded_hint">Subjects that already have grades are not listed here – add new grades for them directly in the subject.</string>
@@ -603,4 +601,15 @@
     <string name="feature_infocenter_mega_grade_group_oral">Oral</string>
     <string name="feature_infocenter_mega_grade_group_written">Written</string>
     <string name="feature_infocenter_mega_grade_type_written_exam">Class test / exam</string>
+    <string name="feature_infocenter_mega_need_both">Both</string>
+    <string name="feature_infocenter_mega_need_at_least_both">You need at least a %1$s in both grades for a %2$d.</string>
+    <string name="feature_infocenter_mega_need_impossible_both">Not possible: even with two 1s your average would be %2$s (needed for a %1$d: below x.5).</string>
+    <string name="feature_infocenter_mega_need_combos">Or for example</string>
+    <string name="feature_infocenter_mega_need_combo_written">in the test</string>
+    <string name="feature_infocenter_mega_need_combo_oral">oral at least</string>
+    <string name="feature_infocenter_mega_need_combo_any">any oral grade</string>
+    <string name="feature_infocenter_mega_need_try">Try it: which grade will you get?</string>
+    <string name="feature_infocenter_mega_need_try_average">New average</string>
+    <string name="feature_infocenter_mega_need_try_report">Report %1$s</string>
+    <string name="feature_infocenter_mega_need_hint_short">Calculated with your own grades. Written counts %1$d %%.</string>
 </resources>

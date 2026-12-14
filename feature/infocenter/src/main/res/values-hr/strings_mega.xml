@@ -159,13 +159,11 @@
 	<string name="feature_infocenter_mega_need_button">Što mi treba? (kalkulator ocjena)</string>
 	<string name="feature_infocenter_mega_need_close">Zatvori</string>
 	<string name="feature_infocenter_mega_need_current">%1$s: trenutačni prosjek %2$s</string>
-	<string name="feature_infocenter_mega_need_hint">Izračunato s tvojim ocjenama, pismeno vrijedi %1$d %%. O točno x,5 odlučuje nastavnik, pa kalkulator ostaje ispod.</string>
 	<string name="feature_infocenter_mega_need_impossible">Nije moguće s jednom ocjenom: čak i s 1 tvoj bi prosjek bio %2$s (za %1$d: ispod x,5).</string>
 	<string name="feature_infocenter_mega_need_next">Sljedeća ocjena</string>
 	<string name="feature_infocenter_mega_need_oral">Usmeno</string>
 	<string name="feature_infocenter_mega_need_target">Željena ocjena u svjedodžbi</string>
 	<string name="feature_infocenter_mega_need_title">Što mi treba?</string>
-	<string name="feature_infocenter_mega_need_what_if">Što ako … (novi prosjek)</string>
 	<string name="feature_infocenter_mega_need_written">Pismeno</string>
 	<string name="feature_infocenter_mega_no_subject">(bez predmeta)</string>
 	<string name="feature_infocenter_mega_note">Bilješka (neobavezno)</string>
@@ -184,4 +182,15 @@
 	<string name="feature_infocenter_mega_grade_group_oral">Usmeno</string>
 	<string name="feature_infocenter_mega_grade_group_written">Pismeno</string>
 	<string name="feature_infocenter_mega_grade_type_written_exam">Pismeni ispit</string>
+	<string name="feature_infocenter_mega_need_both">Oboje</string>
+	<string name="feature_infocenter_mega_need_at_least_both">Trebaš barem %1$s u obje ocjene za %2$d.</string>
+	<string name="feature_infocenter_mega_need_impossible_both">Nije moguće: čak i s dvije jedinice tvoj bi prosjek bio %2$s (za %1$d: ispod x,5).</string>
+	<string name="feature_infocenter_mega_need_combos">Ili na primjer</string>
+	<string name="feature_infocenter_mega_need_combo_written">u ispitu</string>
+	<string name="feature_infocenter_mega_need_combo_oral">usmeno barem</string>
+	<string name="feature_infocenter_mega_need_combo_any">usmeno bilo koja</string>
+	<string name="feature_infocenter_mega_need_try">Isprobaj: koju ćeš ocjenu dobiti?</string>
+	<string name="feature_infocenter_mega_need_try_average">Novi prosjek</string>
+	<string name="feature_infocenter_mega_need_try_report">Svjedodžba %1$s</string>
+	<string name="feature_infocenter_mega_need_hint_short">Izračunato s tvojim ocjenama. Pismeno vrijedi %1$d %%.</string>
 </resources>

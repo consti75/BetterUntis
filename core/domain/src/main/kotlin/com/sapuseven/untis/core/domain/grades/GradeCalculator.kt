@@ -98,6 +98,34 @@ object GradeCalculator {
 		return average(grades + extra, mainSubject).total ?: value
 	}
 
+	/** Gesamtschnitt, wenn eine schriftliche Note [writtenValue] und eine mündliche [oralValue] dazukommen */
+	fun averageWithBoth(grades: List<Grade>, mainSubject: Boolean, writtenValue: Double, oralValue: Double): Double =
+		average(grades + extraGrade(true, writtenValue) + extraGrade(false, oralValue), mainSubject).total ?: writtenValue
+
+	/**
+	 * Notenrechner, Fall „Arbeit + mündliche Note zusammen“ (z. B. Klassenarbeit, mit der auch gleich
+	 * die mündliche Note kommt): Welche Note muss in beiden mindestens stehen (beide gleich)?
+	 */
+	fun neededGradeBoth(grades: List<Grade>, mainSubject: Boolean, targetReport: Int): NeededGrade {
+		val limit = targetReport + 0.5 - 0.0001
+		val reaching = gradeSteps.filter { averageWithBoth(grades, mainSubject, it, it) <= limit }
+		return when {
+			reaching.isEmpty() -> NeededGrade.Impossible(averageWithBoth(grades, mainSubject, 1.0, 1.0))
+			reaching.max() >= 6.0 -> NeededGrade.Always
+			else -> NeededGrade.AtLeast(reaching.max())
+		}
+	}
+
+	/** Welche mündliche Note reicht noch, wenn die schriftliche Note [writtenValue] ist? */
+	fun neededOralWith(grades: List<Grade>, mainSubject: Boolean, writtenValue: Double, targetReport: Int): NeededGrade =
+		neededGrade(grades + extraGrade(true, writtenValue), mainSubject, written = false, targetReport = targetReport)
+
+	private fun extraGrade(written: Boolean, value: Double) = Grade(
+		id = -1, subject = "",
+		type = if (written) com.sapuseven.untis.core.model.grades.GradeType.WRITTEN else com.sapuseven.untis.core.model.grades.GradeType.ORAL,
+		value = value, date = kotlinx.datetime.LocalDate(2000, 1, 1)
+	)
+
 	/**
 	 * Notenrechner „Was brauche ich?“ (MEGA Untis): Welche Note muss die nächste
 	 * schriftliche bzw. mündliche Note mindestens sein, damit im Zeugnis [targetReport] steht?

@@ -193,4 +193,14 @@
 	<string name="feature_infocenter_mega_need_try_average">Nytt snitt</string>
 	<string name="feature_infocenter_mega_need_try_report">Vitnemål %1$s</string>
 	<string name="feature_infocenter_mega_need_hint_short">Beregnet med dine egne karakterer. Skriftlig teller %1$d %%.</string>
+	<string name="feature_infocenter_mega_grades_half_1">1. halvår</string>
+	<string name="feature_infocenter_mega_grades_half_2">2. halvår</string>
+	<string name="feature_infocenter_mega_grades_older">Tidligere skoleår</string>
+	<string name="feature_infocenter_mega_grades_older_selected">Skoleår %1$s · %2$s</string>
+	<string name="feature_infocenter_mega_grades_back_current">Tilbake til nå</string>
+	<string name="feature_infocenter_mega_grades_report_day">Halvårsvurdering: %s</string>
+	<string name="feature_infocenter_mega_grades_period_empty">Ingen karakterer i dette halvåret ennå.\nTrykk på + for å legge til en.</string>
+	<string name="feature_infocenter_mega_grades_new_half_title">Nytt halvår!</string>
+	<string name="feature_infocenter_mega_grades_new_half_text">Karakterene fra 1. halvår finner du øverst under «1. halvår».</string>
+	<string name="feature_infocenter_mega_grades_new_half_ok">Skjønner</string>
 </resources>

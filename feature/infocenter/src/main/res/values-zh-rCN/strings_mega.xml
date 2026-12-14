@@ -185,4 +185,14 @@
 	<string name="feature_infocenter_mega_need_try_average">新平均分</string>
 	<string name="feature_infocenter_mega_need_try_report">成绩单 %1$s</string>
 	<string name="feature_infocenter_mega_need_hint_short">根据你自己的成绩计算。笔试占 %1$d%%。</string>
+	<string name="feature_infocenter_mega_grades_half_1">上学期</string>
+	<string name="feature_infocenter_mega_grades_half_2">下学期</string>
+	<string name="feature_infocenter_mega_grades_older">以前的学年</string>
+	<string name="feature_infocenter_mega_grades_older_selected">%1$s 学年 · %2$s</string>
+	<string name="feature_infocenter_mega_grades_back_current">回到当前</string>
+	<string name="feature_infocenter_mega_grades_report_day">学期成绩单：%s</string>
+	<string name="feature_infocenter_mega_grades_period_empty">本学期还没有成绩。\n点 + 添加。</string>
+	<string name="feature_infocenter_mega_grades_new_half_title">新学期！</string>
+	<string name="feature_infocenter_mega_grades_new_half_text">上学期的成绩在顶部的“上学期”里。</string>
+	<string name="feature_infocenter_mega_grades_new_half_ok">知道了</string>
 </resources>

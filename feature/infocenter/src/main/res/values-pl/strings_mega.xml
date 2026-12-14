@@ -222,4 +222,14 @@
 	<string name="feature_infocenter_mega_need_try_average">Nowa średnia</string>
 	<string name="feature_infocenter_mega_need_try_report">Świadectwo %1$s</string>
 	<string name="feature_infocenter_mega_need_hint_short">Obliczone na podstawie twoich ocen. Pisemne liczą się w %1$d%%.</string>
+	<string name="feature_infocenter_mega_grades_half_1">1. półrocze</string>
+	<string name="feature_infocenter_mega_grades_half_2">2. półrocze</string>
+	<string name="feature_infocenter_mega_grades_older">Wcześniejsze lata szkolne</string>
+	<string name="feature_infocenter_mega_grades_older_selected">Rok szkolny %1$s · %2$s</string>
+	<string name="feature_infocenter_mega_grades_back_current">Wróć do teraz</string>
+	<string name="feature_infocenter_mega_grades_report_day">Świadectwo półroczne: %s</string>
+	<string name="feature_infocenter_mega_grades_period_empty">W tym półroczu nie ma jeszcze ocen.\nDotknij +, aby dodać.</string>
+	<string name="feature_infocenter_mega_grades_new_half_title">Nowe półrocze!</string>
+	<string name="feature_infocenter_mega_grades_new_half_text">Oceny z 1. półrocza znajdziesz u góry pod „1. półrocze”.</string>
+	<string name="feature_infocenter_mega_grades_new_half_ok">Jasne</string>
 </resources>

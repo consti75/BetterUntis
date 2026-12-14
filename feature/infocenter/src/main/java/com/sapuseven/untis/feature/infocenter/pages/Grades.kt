@@ -72,6 +72,16 @@ import com.sapuseven.untis.feature.infocenter.SubjectChoice
 import kotlinx.datetime.toJavaLocalDate
 import java.time.format.DateTimeFormatter
 import kotlin.math.roundToInt
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.runtime.mutableIntStateOf
+import com.sapuseven.untis.core.domain.region.HalfYearInfo
+import com.sapuseven.untis.core.domain.region.HalfYearPeriod
+import com.sapuseven.untis.core.ui.utils.LocalizedDate
+import kotlinx.datetime.Clock
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.todayIn
 
 /** Name der Notenart */
 @StringRes
@@ -110,6 +120,9 @@ fun GradesPage(
 	onAddGrade: (SubjectChoice?) -> Unit,
 	onDeleteGrade: (Grade) -> Unit,
 	onSetMainSubject: (subject: String, main: Boolean) -> Unit,
+	halfYear: HalfYearInfo? = null,
+	hintSeen: Int? = null,
+	onHintSeen: (Int) -> Unit = {},
 ) {
 	if (book == null) {
 		Box(Modifier.fillMaxSize()) { InfoCenterLoading() }
@@ -135,7 +148,27 @@ fun GradesPage(
 		return
 	}
 
-	val subjects = book.grades.groupBy { it.subject }.map { (short, grades) ->
+	// MEGA Untis: Noten nach Halbjahren getrennt
+	val today = remember { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
+	val current = remember(halfYear, today) { halfYear?.periodOf(today) }
+	val periodOfGrade = remember(halfYear, book.grades) {
+		if (halfYear == null) emptyMap() else book.grades.associate { it.id to halfYear.periodOf(it.date) }
+	}
+	var selectedKey by rememberSaveable { mutableIntStateOf(0) }
+	val selected = current?.let { cur ->
+		if (selectedKey == 0) cur else HalfYearPeriod(selectedKey / 10, selectedKey % 10)
+	}
+	val olderPeriods = remember(periodOfGrade, current) {
+		if (current == null) emptyList()
+		else periodOfGrade.values.filter { it.schoolYear < current.schoolYear }.groupingBy { it }.eachCount()
+			.toList().sortedByDescending { it.first }
+	}
+	val shownGrades = if (selected == null) book.grades else book.grades.filter { periodOfGrade[it.id] == selected }
+	val showHint = current != null && current.half == 2 && hintSeen != current.key &&
+		periodOfGrade.values.any { it == HalfYearPeriod(current.schoolYear, 1) }
+	var showOlder by remember { mutableStateOf(false) }
+
+	val subjects = shownGrades.groupBy { it.subject }.map { (short, grades) ->
 		val long = grades.lastOrNull { it.subjectLong.isNotBlank() }?.subjectLong.orEmpty()
 		val main = GradeCalculator.isMainSubject(book, short, long)
 		SubjectGrades(SubjectChoice(short, long), grades.sortedByDescending { it.date }, main, GradeCalculator.average(grades, main))
@@ -149,7 +182,33 @@ fun GradesPage(
 		modifier = Modifier.fillMaxSize()
 	) {
 		// MEGA Untis: nur Ein-/Ausblenden animieren, kein verzögertes Nachrutschen beim Auf-/Zuklappen
-		item(key = "overview") { OverviewCard(subjects, book.grades.size, Modifier.animateItem(placementSpec = null)) }
+		if (halfYear != null && current != null && selected != null) {
+			item(key = "halfyear") {
+				HalfYearSelector(
+					info = halfYear,
+					current = current,
+					selected = selected,
+					hasOlder = olderPeriods.isNotEmpty(),
+					onSelect = { selectedKey = if (it == current) 0 else it.key },
+					onShowOlder = { showOlder = true },
+				)
+			}
+			if (showHint) item(key = "halfyear-hint") {
+				HalfYearHintCard(onOk = { onHintSeen(current.key) }, modifier = Modifier.animateItem(placementSpec = null))
+			}
+		}
+		if (shownGrades.isEmpty()) item(key = "period-empty") {
+			Text(
+				stringResource(R.string.feature_infocenter_mega_grades_period_empty),
+				textAlign = TextAlign.Center,
+				style = MaterialTheme.typography.bodyLarge,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				modifier = Modifier
+					.fillMaxWidth()
+					.padding(horizontal = 16.dp, vertical = 32.dp)
+			)
+		}
+		else item(key = "overview") { OverviewCard(subjects, shownGrades.size, Modifier.animateItem(placementSpec = null)) }
 		items(subjects, key = { "subject-${it.subject.short}" }) { item ->
 			SubjectGradeCard(
 				item = item,
@@ -163,6 +222,147 @@ fun GradesPage(
 			)
 		}
 	}
+
+	if (showOlder) OlderPeriodsDialog(
+		periods = olderPeriods,
+		onSelect = {
+			selectedKey = it.key
+			showOlder = false
+		},
+		onDismiss = { showOlder = false },
+	)
+}
+
+private fun schoolYearLabel(year: Int) = "%d/%02d".format(year, (year + 1) % 100)
+
+@Composable
+private fun halfLabel(half: Int) = stringResource(
+	if (half == 1) R.string.feature_infocenter_mega_grades_half_1 else R.string.feature_infocenter_mega_grades_half_2
+)
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun HalfYearSelector(
+	info: HalfYearInfo,
+	current: HalfYearPeriod,
+	selected: HalfYearPeriod,
+	hasOlder: Boolean,
+	onSelect: (HalfYearPeriod) -> Unit,
+	onShowOlder: () -> Unit,
+) {
+	Column(Modifier.fillMaxWidth()) {
+		if (selected.schoolYear != current.schoolYear) {
+			Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+				Text(
+					stringResource(R.string.feature_infocenter_mega_grades_older_selected, schoolYearLabel(selected.schoolYear), halfLabel(selected.half)),
+					style = MaterialTheme.typography.titleSmall,
+					fontWeight = FontWeight.SemiBold,
+					color = MaterialTheme.colorScheme.onSurface,
+					modifier = Modifier
+						.weight(1f)
+						.padding(start = 4.dp)
+				)
+				TextButton(onClick = { onSelect(current) }) {
+					Text(stringResource(R.string.feature_infocenter_mega_grades_back_current))
+				}
+			}
+		} else {
+			SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+				listOf(1, 2).forEachIndexed { index, half ->
+					val period = HalfYearPeriod(current.schoolYear, half)
+					SegmentedButton(
+						selected = selected == period,
+						onClick = { onSelect(period) },
+						shape = SegmentedButtonDefaults.itemShape(index, 2),
+						label = { Text(halfLabel(half), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+					)
+				}
+			}
+		}
+		Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+			val report = info.report(selected.schoolYear)
+			Text(
+				stringResource(
+					R.string.feature_infocenter_mega_grades_report_day,
+					LocalizedDate.formatter("ddMMyyyy").format(report.date.toJavaLocalDate())
+				),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				modifier = Modifier
+					.weight(1f)
+					.padding(start = 4.dp, top = 6.dp, bottom = 2.dp)
+			)
+			if (hasOlder) TextButton(onClick = onShowOlder) {
+				Text(stringResource(R.string.feature_infocenter_mega_grades_older), maxLines = 1)
+			}
+		}
+	}
+}
+
+@Composable
+private fun HalfYearHintCard(onOk: () -> Unit, modifier: Modifier = Modifier) {
+	Card(
+		colors = megaCardColors(CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)),
+		border = megaCardBorder(),
+		modifier = modifier.fillMaxWidth()
+	) {
+		Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 14.dp, bottom = 4.dp)) {
+			Text(
+				stringResource(R.string.feature_infocenter_mega_grades_new_half_title),
+				style = MaterialTheme.typography.titleMedium,
+				fontWeight = FontWeight.SemiBold,
+				color = MaterialTheme.colorScheme.onTertiaryContainer
+			)
+			Text(
+				stringResource(R.string.feature_infocenter_mega_grades_new_half_text),
+				style = MaterialTheme.typography.bodyMedium,
+				color = MaterialTheme.colorScheme.onTertiaryContainer,
+				modifier = Modifier.padding(top = 4.dp, end = 8.dp)
+			)
+			TextButton(onClick = onOk, modifier = Modifier.align(Alignment.End)) {
+				Text(stringResource(R.string.feature_infocenter_mega_grades_new_half_ok))
+			}
+		}
+	}
+}
+
+@Composable
+private fun OlderPeriodsDialog(
+	periods: List<Pair<HalfYearPeriod, Int>>,
+	onSelect: (HalfYearPeriod) -> Unit,
+	onDismiss: () -> Unit,
+) {
+	MegaAlertDialog(
+		onDismissRequest = onDismiss,
+		title = { Text(stringResource(R.string.feature_infocenter_mega_grades_older)) },
+		text = {
+			Column {
+				periods.forEach { (period, count) ->
+					Row(
+						verticalAlignment = Alignment.CenterVertically,
+						modifier = Modifier
+							.fillMaxWidth()
+							.clickable { onSelect(period) }
+							.padding(vertical = 12.dp, horizontal = 4.dp)
+					) {
+						Text(
+							"${schoolYearLabel(period.schoolYear)} · ${halfLabel(period.half)}",
+							style = MaterialTheme.typography.bodyLarge,
+							modifier = Modifier.weight(1f)
+						)
+						Text(
+							pluralStringResource(R.plurals.feature_infocenter_mega_grades_count, count, count),
+							style = MaterialTheme.typography.bodyMedium,
+							color = MaterialTheme.colorScheme.onSurfaceVariant
+						)
+					}
+				}
+			}
+		},
+		confirmButton = {
+			TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
+		}
+	)
 }
 
 internal data class SubjectGrades(

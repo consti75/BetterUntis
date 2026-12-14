@@ -204,4 +204,14 @@
 	<string name="feature_infocenter_mega_need_try_average">Новый средний балл</string>
 	<string name="feature_infocenter_mega_need_try_report">Табель %1$s</string>
 	<string name="feature_infocenter_mega_need_hint_short">Рассчитано по вашим оценкам. Письменные составляют %1$d %%.</string>
+	<string name="feature_infocenter_mega_grades_half_1">1-е полугодие</string>
+	<string name="feature_infocenter_mega_grades_half_2">2-е полугодие</string>
+	<string name="feature_infocenter_mega_grades_older">Прошлые учебные годы</string>
+	<string name="feature_infocenter_mega_grades_older_selected">Учебный год %1$s · %2$s</string>
+	<string name="feature_infocenter_mega_grades_back_current">Вернуться к текущему</string>
+	<string name="feature_infocenter_mega_grades_report_day">Табель за полугодие: %s</string>
+	<string name="feature_infocenter_mega_grades_period_empty">В этом полугодии пока нет оценок.\nНажми +, чтобы добавить.</string>
+	<string name="feature_infocenter_mega_grades_new_half_title">Новое полугодие!</string>
+	<string name="feature_infocenter_mega_grades_new_half_text">Оценки за 1-е полугодие — вверху, во вкладке «1-е полугодие».</string>
+	<string name="feature_infocenter_mega_grades_new_half_ok">Понятно</string>
 </resources>

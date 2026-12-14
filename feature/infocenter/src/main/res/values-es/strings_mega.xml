@@ -192,4 +192,14 @@
 	<string name="feature_infocenter_mega_need_try_average">Nueva media</string>
 	<string name="feature_infocenter_mega_need_try_report">Boletín %1$s</string>
 	<string name="feature_infocenter_mega_need_hint_short">Calculado con tus propias notas. Lo escrito cuenta un %1$d %%.</string>
+	<string name="feature_infocenter_mega_grades_half_1">1.er semestre</string>
+	<string name="feature_infocenter_mega_grades_half_2">2.º semestre</string>
+	<string name="feature_infocenter_mega_grades_older">Cursos anteriores</string>
+	<string name="feature_infocenter_mega_grades_older_selected">Curso %1$s · %2$s</string>
+	<string name="feature_infocenter_mega_grades_back_current">Volver a ahora</string>
+	<string name="feature_infocenter_mega_grades_report_day">Boletín de evaluación: %s</string>
+	<string name="feature_infocenter_mega_grades_period_empty">Aún no hay notas en este semestre.\nToca + para añadir una.</string>
+	<string name="feature_infocenter_mega_grades_new_half_title">¡Nuevo semestre!</string>
+	<string name="feature_infocenter_mega_grades_new_half_text">Tus notas del 1.er semestre están arriba en «1.er semestre».</string>
+	<string name="feature_infocenter_mega_grades_new_half_ok">Entendido</string>
 </resources>

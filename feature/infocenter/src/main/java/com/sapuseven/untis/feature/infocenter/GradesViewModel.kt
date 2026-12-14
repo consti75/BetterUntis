@@ -37,8 +37,26 @@ class GradesViewModel @Inject constructor(
 	private val gradeBook: GradeBookRepository,
 	private val getOwnSubjects: GetOwnSubjectsUseCase,
 	private val reminders: HomeworkReminderController,
+	private val halfYearUseCase: com.sapuseven.untis.core.domain.region.HalfYearUseCase,
+	private val userSettings: com.sapuseven.untis.core.datastore.UserSettingsDataSource,
 ) : ViewModel() {
 	private val currentUser = userRepository.observeActiveUser()
+
+	/** MEGA Untis: Einteilung in Halbjahre (Bundesland, Halbjahreszeugnis) */
+	val halfYear: StateFlow<com.sapuseven.untis.core.domain.region.HalfYearInfo?> = currentUser
+		.filterNotNull()
+		.flatMapLatest { halfYearUseCase(it) }
+		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+	/** Für welches Halbjahr (Schuljahr * 10 + Halbjahr) der Hinweis „Neues Halbjahr“ schon gesehen wurde */
+	val halfYearHintSeen: StateFlow<Int?> = currentUser
+		.filterNotNull()
+		.flatMapLatest { user -> userSettings.getSettings(user.id).mapLatest { it.halfYearHintSeen } }
+		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+	fun markHalfYearHintSeen(key: Int) {
+		viewModelScope.launch { userSettings.updateSettings { halfYearHintSeen = key } }
+	}
 
 	val book: StateFlow<GradeBook?> = currentUser
 		.filterNotNull()

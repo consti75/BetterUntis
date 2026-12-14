@@ -612,4 +612,14 @@
     <string name="feature_infocenter_mega_need_try_average">New average</string>
     <string name="feature_infocenter_mega_need_try_report">Report %1$s</string>
     <string name="feature_infocenter_mega_need_hint_short">Calculated with your own grades. Written counts %1$d %%.</string>
+    <string name="feature_infocenter_mega_grades_half_1">1st half-year</string>
+    <string name="feature_infocenter_mega_grades_half_2">2nd half-year</string>
+    <string name="feature_infocenter_mega_grades_older">Earlier school years</string>
+    <string name="feature_infocenter_mega_grades_older_selected">School year %1$s · %2$s</string>
+    <string name="feature_infocenter_mega_grades_back_current">Back to now</string>
+    <string name="feature_infocenter_mega_grades_report_day">Half-year report: %s</string>
+    <string name="feature_infocenter_mega_grades_period_empty">No grades in this half-year yet.\nTap + to add one.</string>
+    <string name="feature_infocenter_mega_grades_new_half_title">New half-year!</string>
+    <string name="feature_infocenter_mega_grades_new_half_text">Your grades from the 1st half-year are at the top under “1st half-year”.</string>
+    <string name="feature_infocenter_mega_grades_new_half_ok">Got it</string>
 </resources>

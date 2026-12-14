@@ -78,6 +78,8 @@ fun ExamsScreen(
 	val colors by viewModel.timetableColors.collectAsStateWithLifecycle()
 	val book by gradesViewModel.book.collectAsStateWithLifecycle()
 	val subjects by gradesViewModel.subjects.collectAsStateWithLifecycle()
+	val halfYear by gradesViewModel.halfYear.collectAsStateWithLifecycle()
+	val halfYearHintSeen by gradesViewModel.halfYearHintSeen.collectAsStateWithLifecycle()
 	var page by rememberSaveable { mutableIntStateOf(0) }
 	var addExam by rememberSaveable { mutableStateOf(false) }
 	var addGrade by rememberSaveable { mutableStateOf(false) }
@@ -110,7 +112,10 @@ fun ExamsScreen(
 						addGrade = true
 					},
 					onDeleteGrade = { gradesViewModel.deleteGrade(it.id) },
-					onSetMainSubject = gradesViewModel::setMainSubject
+					onSetMainSubject = gradesViewModel::setMainSubject,
+					halfYear = halfYear,
+					hintSeen = halfYearHintSeen,
+					onHintSeen = gradesViewModel::markHalfYearHintSeen
 				)
 			}
 		}

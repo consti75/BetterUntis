@@ -184,4 +184,14 @@
 	<string name="feature_infocenter_mega_need_try_average">Új átlag</string>
 	<string name="feature_infocenter_mega_need_try_report">Bizonyítvány %1$s</string>
 	<string name="feature_infocenter_mega_need_hint_short">A saját jegyeid alapján számolva. Az írásbeli %1$d%%-ot ér.</string>
+	<string name="feature_infocenter_mega_grades_half_1">1. félév</string>
+	<string name="feature_infocenter_mega_grades_half_2">2. félév</string>
+	<string name="feature_infocenter_mega_grades_older">Korábbi tanévek</string>
+	<string name="feature_infocenter_mega_grades_older_selected">%1$s tanév · %2$s</string>
+	<string name="feature_infocenter_mega_grades_back_current">Vissza a mostanihoz</string>
+	<string name="feature_infocenter_mega_grades_report_day">Félévi bizonyítvány: %s</string>
+	<string name="feature_infocenter_mega_grades_period_empty">Ebben a félévben még nincs jegy.\nKoppints a + gombra a hozzáadáshoz.</string>
+	<string name="feature_infocenter_mega_grades_new_half_title">Új félév!</string>
+	<string name="feature_infocenter_mega_grades_new_half_text">Az 1. félév jegyeit fent találod az „1. félév” alatt.</string>
+	<string name="feature_infocenter_mega_grades_new_half_ok">Rendben</string>
 </resources>

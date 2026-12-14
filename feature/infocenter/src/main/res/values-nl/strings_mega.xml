@@ -195,4 +195,14 @@
 	<string name="feature_infocenter_mega_need_try_average">Nieuw gemiddelde</string>
 	<string name="feature_infocenter_mega_need_try_report">Rapport %1$s</string>
 	<string name="feature_infocenter_mega_need_hint_short">Berekend met je eigen cijfers. Schriftelijk telt %1$d %%.</string>
+	<string name="feature_infocenter_mega_grades_half_1">1e semester</string>
+	<string name="feature_infocenter_mega_grades_half_2">2e semester</string>
+	<string name="feature_infocenter_mega_grades_older">Eerdere schooljaren</string>
+	<string name="feature_infocenter_mega_grades_older_selected">Schooljaar %1$s · %2$s</string>
+	<string name="feature_infocenter_mega_grades_back_current">Terug naar nu</string>
+	<string name="feature_infocenter_mega_grades_report_day">Halfjaarrapport: %s</string>
+	<string name="feature_infocenter_mega_grades_period_empty">Nog geen cijfers in dit semester.\nTik op + om er een toe te voegen.</string>
+	<string name="feature_infocenter_mega_grades_new_half_title">Nieuw semester!</string>
+	<string name="feature_infocenter_mega_grades_new_half_text">Je cijfers van het 1e semester staan bovenaan onder ‘1e semester’.</string>
+	<string name="feature_infocenter_mega_grades_new_half_ok">Begrepen</string>
 </resources>

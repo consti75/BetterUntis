@@ -193,4 +193,14 @@
 	<string name="feature_infocenter_mega_need_try_average">Novi prosjek</string>
 	<string name="feature_infocenter_mega_need_try_report">Svjedodžba %1$s</string>
 	<string name="feature_infocenter_mega_need_hint_short">Izračunato s tvojim ocjenama. Pismeno vrijedi %1$d %%.</string>
+	<string name="feature_infocenter_mega_grades_half_1">1. polugodište</string>
+	<string name="feature_infocenter_mega_grades_half_2">2. polugodište</string>
+	<string name="feature_infocenter_mega_grades_older">Ranije školske godine</string>
+	<string name="feature_infocenter_mega_grades_older_selected">Školska godina %1$s · %2$s</string>
+	<string name="feature_infocenter_mega_grades_back_current">Natrag na sada</string>
+	<string name="feature_infocenter_mega_grades_report_day">Polugodišnja svjedodžba: %s</string>
+	<string name="feature_infocenter_mega_grades_period_empty">U ovom polugodištu još nema ocjena.\nDodirni + za dodavanje.</string>
+	<string name="feature_infocenter_mega_grades_new_half_title">Novo polugodište!</string>
+	<string name="feature_infocenter_mega_grades_new_half_text">Tvoje ocjene iz 1. polugodišta nalaze se gore pod „1. polugodište“.</string>
+	<string name="feature_infocenter_mega_grades_new_half_ok">U redu</string>
 </resources>

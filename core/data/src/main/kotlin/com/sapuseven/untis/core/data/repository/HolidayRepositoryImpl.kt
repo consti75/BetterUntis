@@ -3,7 +3,8 @@ package com.sapuseven.untis.core.data.repository
 import android.util.Log
 import com.sapuseven.untis.core.data.service.RestSessionManager
 import com.sapuseven.untis.core.database.dao.UserDao
-import com.sapuseven.untis.core.domain.holiday.HessenHolidays
+import com.sapuseven.untis.core.domain.region.SchoolRegionRepository
+import com.sapuseven.untis.core.domain.region.StateHolidays
 import com.sapuseven.untis.core.domain.holiday.HolidayRepository
 import com.sapuseven.untis.core.model.timetable.SchoolHoliday
 import com.sapuseven.untis.core.model.user.User
@@ -28,13 +29,14 @@ import javax.inject.Singleton
  * Ferien und Feiertage. Quellen (zusammengeführt):
  * 1. Stammdaten der alten Untis-API (beim Login gespeichert)
  * 2. `app/data` der neuen REST-API (einmal täglich geladen und gespeichert)
- * 3. gesetzliche Feiertage in Hessen (berechnet) – nur, wenn Untis den Tag nicht schon abdeckt
+ * 3. gesetzliche Feiertage des Bundeslands der Schule (berechnet) – nur, wenn Untis den Tag nicht schon abdeckt
  */
 @Singleton
 class HolidayRepositoryImpl @Inject constructor(
 	@Named("cacheDir") private val cacheDir: File,
 	private val userDao: UserDao,
 	private val restSessionManager: RestSessionManager,
+	private val schoolRegion: SchoolRegionRepository,
 ) : HolidayRepository {
 	companion object {
 		private const val TAG = "Holidays"
@@ -102,11 +104,17 @@ class HolidayRepositoryImpl @Inject constructor(
 	}
 
 	private val mutex = Mutex()
-	private val memory = mutableMapOf<Long, Pair<Long, List<SchoolHoliday>>>()
+	private val memory = mutableMapOf<Long, Triple<Long, String?, List<SchoolHoliday>>>()
 
-	override suspend fun getHolidays(user: User): List<SchoolHoliday> = mutex.withLock {
+	override suspend fun getHolidays(user: User): List<SchoolHoliday> {
+		// Bundesland vorab bestimmen (kann einmalig die Schulsuche fragen)
+		val state = runCatching { schoolRegion.state(user) }.getOrNull()
+		return getHolidays(user, state)
+	}
+
+	private suspend fun getHolidays(user: User, state: com.sapuseven.untis.core.model.region.GermanState?): List<SchoolHoliday> = mutex.withLock {
 		val now = System.currentTimeMillis()
-		memory[user.id]?.let { (time, list) -> if (now - time < 60 * 60 * 1000L) return list }
+		memory[user.id]?.let { (time, code, list) -> if (now - time < 60 * 60 * 1000L && code == state?.code) return list }
 
 		val fromDb = runCatching {
 			userDao.getByIdWithData(user.id)?.holidays.orEmpty().mapNotNull { h ->
@@ -123,11 +131,11 @@ class HolidayRepositoryImpl @Inject constructor(
 		val untis = mergeDuplicates(fromDb + fromRest)
 
 		val year = Clock.System.todayIn(TimeZone.currentSystemDefault()).year
-		val legal = (year - 1..year + 1).flatMap { HessenHolidays.forYear(it) }
+		val legal = if (state == null) emptyList() else (year - 1..year + 1).flatMap { StateHolidays.forYear(state, it) }
 			.filter { holiday -> untis.none { holiday.start in it } }
 
 		val result = (untis + legal).sortedBy { it.start }
-		memory[user.id] = now to result
+		memory[user.id] = Triple(now, state?.code, result)
 		result
 	}
 

@@ -429,4 +429,16 @@
 	<string name="feature_settings_mega_power_save_desc">Con el ahorro de batería activado: sin desenfoque del cristal y transiciones más cortas</string>
 	<string name="feature_settings_mega_power_low_battery">También con batería baja</string>
 	<string name="feature_settings_mega_power_low_battery_desc">También por debajo del 20 % de batería, sin ahorro de batería (no mientras se carga)</string>
+	<string name="feature_settings_mega_category_school">Centro y semestre</string>
+	<string name="feature_settings_mega_school_state">Estado federado</string>
+	<string name="feature_settings_mega_school_state_desc">Determina los festivos en el horario y cuándo empieza el 2.º semestre</string>
+	<string name="feature_settings_mega_school_state_auto">Automático (detectado: %1$s)</string>
+	<string name="feature_settings_mega_school_state_auto_unknown">Automático (no detectado: elige uno)</string>
+	<string name="feature_settings_mega_school_state_none">Ninguno (centro fuera de Alemania)</string>
+	<string name="feature_settings_mega_half_year_report">Boletín de mitad de curso</string>
+	<string name="feature_settings_mega_half_year_report_official">%1$s · fecha oficial</string>
+	<string name="feature_settings_mega_half_year_report_rule">%1$s · según la regla del estado; toca para cambiar</string>
+	<string name="feature_settings_mega_half_year_report_custom">%1$s · elegido por ti</string>
+	<string name="feature_settings_mega_half_year_report_reset">Usar fecha automática</string>
+	<string name="feature_settings_mega_half_year_report_reset_desc">Vuelve a calcular la fecha según el estado</string>
 </resources>

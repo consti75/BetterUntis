@@ -465,4 +465,16 @@
 	<string name="feature_settings_mega_power_save_desc">Zolang batterijbesparing aan staat: geen glasvervaging en kortere overgangen</string>
 	<string name="feature_settings_mega_power_low_battery">Ook bij een lege batterij</string>
 	<string name="feature_settings_mega_power_low_battery_desc">Ook onder 20 % batterij, zelfs zonder batterijbesparing (niet tijdens het opladen)</string>
+	<string name="feature_settings_mega_category_school">School en halfjaar</string>
+	<string name="feature_settings_mega_school_state">Deelstaat</string>
+	<string name="feature_settings_mega_school_state_desc">Bepaalt de feestdagen in het rooster en wanneer het 2e halfjaar begint</string>
+	<string name="feature_settings_mega_school_state_auto">Automatisch (herkend: %1$s)</string>
+	<string name="feature_settings_mega_school_state_auto_unknown">Automatisch (niet herkend – kies er een)</string>
+	<string name="feature_settings_mega_school_state_none">Geen (school niet in Duitsland)</string>
+	<string name="feature_settings_mega_half_year_report">Halfjaarrapport</string>
+	<string name="feature_settings_mega_half_year_report_official">%1$s · officiële datum</string>
+	<string name="feature_settings_mega_half_year_report_rule">%1$s · volgens de regel van de deelstaat – tik om te wijzigen</string>
+	<string name="feature_settings_mega_half_year_report_custom">%1$s · zelf gekozen</string>
+	<string name="feature_settings_mega_half_year_report_reset">Automatische datum gebruiken</string>
+	<string name="feature_settings_mega_half_year_report_reset_desc">Berekent de datum opnieuw op basis van de deelstaat</string>
 </resources>

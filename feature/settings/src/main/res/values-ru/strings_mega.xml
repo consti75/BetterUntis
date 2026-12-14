@@ -414,4 +414,16 @@
 	<string name="feature_settings_mega_power_save_desc">Пока включено энергосбережение: без размытия стекла и с более короткими переходами</string>
 	<string name="feature_settings_mega_power_low_battery">Также при низком заряде</string>
 	<string name="feature_settings_mega_power_low_battery_desc">Также при заряде ниже 20 %, даже без энергосбережения (не во время зарядки)</string>
+	<string name="feature_settings_mega_category_school">Школа и полугодие</string>
+	<string name="feature_settings_mega_school_state">Федеральная земля</string>
+	<string name="feature_settings_mega_school_state_desc">Определяет праздники в расписании и начало 2-го полугодия</string>
+	<string name="feature_settings_mega_school_state_auto">Автоматически (определено: %1$s)</string>
+	<string name="feature_settings_mega_school_state_auto_unknown">Автоматически (не определено – выберите)</string>
+	<string name="feature_settings_mega_school_state_none">Нет (школа не в Германии)</string>
+	<string name="feature_settings_mega_half_year_report">Табель за полугодие</string>
+	<string name="feature_settings_mega_half_year_report_official">%1$s · официальная дата</string>
+	<string name="feature_settings_mega_half_year_report_rule">%1$s · по правилу земли – нажмите, чтобы изменить</string>
+	<string name="feature_settings_mega_half_year_report_custom">%1$s · выбрано вами</string>
+	<string name="feature_settings_mega_half_year_report_reset">Использовать автоматическую дату</string>
+	<string name="feature_settings_mega_half_year_report_reset_desc">Снова вычисляет дату по федеральной земле</string>
 </resources>

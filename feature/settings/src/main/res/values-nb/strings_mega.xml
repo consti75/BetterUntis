@@ -420,4 +420,16 @@
 	<string name="feature_settings_mega_power_save_desc">Mens strømsparing er på: ingen glassuskarphet og kortere overganger</string>
 	<string name="feature_settings_mega_power_low_battery">Også når batteriet er lavt</string>
 	<string name="feature_settings_mega_power_low_battery_desc">Også under 20 % batteri, selv uten strømsparing (ikke under lading)</string>
+	<string name="feature_settings_mega_category_school">Skole og halvår</string>
+	<string name="feature_settings_mega_school_state">Delstat</string>
+	<string name="feature_settings_mega_school_state_desc">Bestemmer helligdagene i timeplanen og når 2. halvår begynner</string>
+	<string name="feature_settings_mega_school_state_auto">Automatisk (gjenkjent: %1$s)</string>
+	<string name="feature_settings_mega_school_state_auto_unknown">Automatisk (ikke gjenkjent – velg)</string>
+	<string name="feature_settings_mega_school_state_none">Ingen (skolen er ikke i Tyskland)</string>
+	<string name="feature_settings_mega_half_year_report">Halvårsvitnemål</string>
+	<string name="feature_settings_mega_half_year_report_official">%1$s · offisiell dato</string>
+	<string name="feature_settings_mega_half_year_report_rule">%1$s · etter delstatens regel – trykk for å endre</string>
+	<string name="feature_settings_mega_half_year_report_custom">%1$s · valgt av deg</string>
+	<string name="feature_settings_mega_half_year_report_reset">Bruk automatisk dato</string>
+	<string name="feature_settings_mega_half_year_report_reset_desc">Beregner datoen på nytt ut fra delstaten</string>
 </resources>

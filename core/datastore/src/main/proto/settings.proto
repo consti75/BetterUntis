@@ -200,6 +200,12 @@ message UserSettings {
   bool megaPowerSaveReduce = 112 [default = true];
   // MEGA Untis: dasselbe auch bei niedrigem Akku (unter 20 %)
   bool megaPowerSaveLowBattery = 113;
+  // MEGA Untis: Bundesland der Schule ("" = automatisch erkennen, "-" = keins/nicht in Deutschland, sonst Kürzel wie "HE")
+  string schoolState = 114;
+  // MEGA Untis: selbst gewählter Tag des Halbjahreszeugnisses (Tage seit 1970, 0 = automatisch)
+  int64 halfYearReportOverride = 115;
+  // MEGA Untis: Hinweis „Neues Halbjahr“ gesehen für (Schuljahr * 10 + Halbjahr)
+  int32 halfYearHintSeen = 116;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

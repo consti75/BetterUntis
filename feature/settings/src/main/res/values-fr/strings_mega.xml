@@ -409,4 +409,16 @@
 	<string name="feature_settings_mega_power_save_desc">Tant que l\'économiseur de batterie est actif : pas de flou du verre et des transitions plus courtes</string>
 	<string name="feature_settings_mega_power_low_battery">Aussi quand la batterie est faible</string>
 	<string name="feature_settings_mega_power_low_battery_desc">Aussi sous 20 % de batterie, même sans économiseur (pas pendant la charge)</string>
+	<string name="feature_settings_mega_category_school">École et semestre</string>
+	<string name="feature_settings_mega_school_state">Land</string>
+	<string name="feature_settings_mega_school_state_desc">Détermine les jours fériés dans l’emploi du temps et le début du 2ᵉ semestre</string>
+	<string name="feature_settings_mega_school_state_auto">Automatique (détecté : %1$s)</string>
+	<string name="feature_settings_mega_school_state_auto_unknown">Automatique (non détecté – choisis-en un)</string>
+	<string name="feature_settings_mega_school_state_none">Aucun (école hors d’Allemagne)</string>
+	<string name="feature_settings_mega_half_year_report">Bulletin semestriel</string>
+	<string name="feature_settings_mega_half_year_report_official">%1$s · date officielle</string>
+	<string name="feature_settings_mega_half_year_report_rule">%1$s · selon la règle du Land – touche pour modifier</string>
+	<string name="feature_settings_mega_half_year_report_custom">%1$s · choisi par toi</string>
+	<string name="feature_settings_mega_half_year_report_reset">Utiliser la date automatique</string>
+	<string name="feature_settings_mega_half_year_report_reset_desc">Recalcule la date d’après le Land</string>
 </resources>

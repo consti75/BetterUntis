@@ -399,4 +399,16 @@
 	<string name="feature_settings_mega_power_save_desc">Dok je štednja baterije uključena: bez zamućenja stakla i kraći prijelazi</string>
 	<string name="feature_settings_mega_power_low_battery">I kad je baterija slaba</string>
 	<string name="feature_settings_mega_power_low_battery_desc">I ispod 20 % baterije, čak i bez štednje (ne tijekom punjenja)</string>
+	<string name="feature_settings_mega_category_school">Škola i polugodište</string>
+	<string name="feature_settings_mega_school_state">Savezna pokrajina</string>
+	<string name="feature_settings_mega_school_state_desc">Određuje praznike u rasporedu i kada počinje 2. polugodište</string>
+	<string name="feature_settings_mega_school_state_auto">Automatski (prepoznato: %1$s)</string>
+	<string name="feature_settings_mega_school_state_auto_unknown">Automatski (nije prepoznato – odaberi)</string>
+	<string name="feature_settings_mega_school_state_none">Nijedna (škola nije u Njemačkoj)</string>
+	<string name="feature_settings_mega_half_year_report">Polugodišnja svjedodžba</string>
+	<string name="feature_settings_mega_half_year_report_official">%1$s · službeni datum</string>
+	<string name="feature_settings_mega_half_year_report_rule">%1$s · prema pravilu pokrajine – dodirni za promjenu</string>
+	<string name="feature_settings_mega_half_year_report_custom">%1$s · tvoj odabir</string>
+	<string name="feature_settings_mega_half_year_report_reset">Koristi automatski datum</string>
+	<string name="feature_settings_mega_half_year_report_reset_desc">Ponovno izračunava datum prema pokrajini</string>
 </resources>

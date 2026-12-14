@@ -416,4 +416,16 @@
 	<string name="feature_settings_mega_power_save_desc">开启省电模式时：关闭玻璃模糊并缩短过渡动画</string>
 	<string name="feature_settings_mega_power_low_battery">电量低时也减少</string>
 	<string name="feature_settings_mega_power_low_battery_desc">电量低于 20% 时也减少，即使未开启省电模式（充电时除外）</string>
+	<string name="feature_settings_mega_category_school">学校与学期</string>
+	<string name="feature_settings_mega_school_state">联邦州</string>
+	<string name="feature_settings_mega_school_state_desc">决定课表中的法定假日以及第二学期何时开始</string>
+	<string name="feature_settings_mega_school_state_auto">自动（已识别：%1$s）</string>
+	<string name="feature_settings_mega_school_state_auto_unknown">自动（未识别——请选择）</string>
+	<string name="feature_settings_mega_school_state_none">无（学校不在德国）</string>
+	<string name="feature_settings_mega_half_year_report">学期成绩单</string>
+	<string name="feature_settings_mega_half_year_report_official">%1$s · 官方日期</string>
+	<string name="feature_settings_mega_half_year_report_rule">%1$s · 按联邦州规则计算——点按可修改</string>
+	<string name="feature_settings_mega_half_year_report_custom">%1$s · 你自己选择的</string>
+	<string name="feature_settings_mega_half_year_report_reset">使用自动日期</string>
+	<string name="feature_settings_mega_half_year_report_reset_desc">重新根据联邦州计算日期</string>
 </resources>

@@ -1,0 +1,68 @@
+package com.sapuseven.untis.core.domain.region
+
+import com.sapuseven.untis.core.datastore.UserSettingsDataSource
+import com.sapuseven.untis.core.domain.holiday.HolidayRepository
+import com.sapuseven.untis.core.model.region.GermanState
+import com.sapuseven.untis.core.model.timetable.SchoolHoliday
+import com.sapuseven.untis.core.model.user.User
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.datetime.DatePeriod
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.plus
+import javax.inject.Inject
+
+/** Ein Halbjahr: Schuljahr (Jahr des Beginns im Sommer) und 1 oder 2 */
+data class HalfYearPeriod(val schoolYear: Int, val half: Int) : Comparable<HalfYearPeriod> {
+	override fun compareTo(other: HalfYearPeriod) = compareValuesBy(this, other, { it.schoolYear }, { it.half })
+	val key: Int get() = schoolYear * 10 + half
+}
+
+/**
+ * Alles, was man zum Einteilen in Halbjahre braucht (MEGA Untis).
+ *
+ * @property state gültiges Bundesland (selbst gewählt oder erkannt), `null` = keins
+ * @property detected automatisch erkanntes Bundesland
+ * @property override selbst gewählter Tag des Halbjahreszeugnisses
+ */
+data class HalfYearInfo(
+	val state: GermanState?,
+	val detected: GermanState?,
+	val holidays: List<SchoolHoliday>,
+	val override: LocalDate?,
+) {
+	/** Tag des Halbjahreszeugnisses; [custom] = selbst gewählt */
+	data class Report(val date: LocalDate, val official: Boolean, val custom: Boolean)
+
+	fun report(schoolYear: Int): Report {
+		override?.takeIf { HalfYearCalendar.schoolYearOf(it) == schoolYear }?.let { return Report(it, official = false, custom = true) }
+		val day = HalfYearCalendar.reportDay(state, schoolYear, holidays)
+		return Report(day.date, day.official, custom = false)
+	}
+
+	fun periodOf(date: LocalDate): HalfYearPeriod {
+		val year = HalfYearCalendar.schoolYearOf(date)
+		val start = report(year).date.plus(DatePeriod(days = 1))
+		return HalfYearPeriod(year, if (date < start) 1 else 2)
+	}
+}
+
+class HalfYearUseCase @Inject constructor(
+	private val region: SchoolRegionRepository,
+	private val holidays: HolidayRepository,
+	private val settings: UserSettingsDataSource,
+) {
+	operator fun invoke(user: User): Flow<HalfYearInfo> =
+		settings.getSettings(user.id)
+			.map { it.schoolState to it.halfYearReportOverride }
+			.distinctUntilChanged()
+			.map { (_, override) ->
+				HalfYearInfo(
+					state = runCatching { region.state(user) }.getOrNull(),
+					detected = runCatching { region.detectedState(user) }.getOrNull(),
+					holidays = runCatching { holidays.getHolidays(user) }.getOrDefault(emptyList()),
+					override = override.takeIf { it != 0L }?.let { LocalDate.fromEpochDays(it.toInt()) },
+				)
+			}
+}

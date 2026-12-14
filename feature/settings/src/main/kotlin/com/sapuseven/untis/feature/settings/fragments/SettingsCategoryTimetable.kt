@@ -49,6 +49,9 @@ fun SettingsCategoryTimetable(
 		HiddenSubjectsPreference(viewModel)
 	}
 
+	// MEGA Untis: Bundesland (Feiertage, Halbjahre) und Halbjahreszeugnis
+	SchoolRegionPreferences(viewModel)
+
 	PreferenceGroup(stringResource(id = R.string.feature_settings_preference_category_display_options)) {
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_preference_timetable_hide_cancelled)) },

@@ -50,7 +50,13 @@ class SettingsViewModel @AssistedInject constructor(
 	private val latenessRepository: com.sapuseven.untis.core.domain.lateness.TeacherLatenessRepository,
 	private val latenessPrompts: com.sapuseven.untis.core.domain.lateness.TeacherLatenessPromptController,
 	private val newContentController: com.sapuseven.untis.core.domain.newcontent.NewContentController,
+	private val halfYearUseCase: com.sapuseven.untis.core.domain.region.HalfYearUseCase,
 ) : ViewModel() {
+	/** MEGA Untis: Bundesland und Halbjahreszeugnis der aktiven Schule */
+	val halfYear: kotlinx.coroutines.flow.StateFlow<com.sapuseven.untis.core.domain.region.HalfYearInfo?> =
+		halfYearUseCase(userRepository.getActiveUser())
+			.stateIn(viewModelScope, kotlinx.coroutines.flow.SharingStarted.WhileSubscribed(5000), null)
+
 	@AssistedFactory
 	interface Factory {
 		fun create(colorScheme: ColorScheme): SettingsViewModel

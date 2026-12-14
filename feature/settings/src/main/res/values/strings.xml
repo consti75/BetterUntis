@@ -852,4 +852,16 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_power_save_desc">While battery saver is on: no glass blur and shorter transitions</string>
     <string name="feature_settings_mega_power_low_battery">Also when the battery is low</string>
     <string name="feature_settings_mega_power_low_battery_desc">Also below 20 % battery, even without battery saver (not while charging)</string>
+    <string name="feature_settings_mega_category_school">School &amp; half-year</string>
+    <string name="feature_settings_mega_school_state">State</string>
+    <string name="feature_settings_mega_school_state_desc">Determines the public holidays in the timetable and when the 2nd half-year starts</string>
+    <string name="feature_settings_mega_school_state_auto">Automatic (detected: %1$s)</string>
+    <string name="feature_settings_mega_school_state_auto_unknown">Automatic (not detected – please choose)</string>
+    <string name="feature_settings_mega_school_state_none">None (school not in Germany)</string>
+    <string name="feature_settings_mega_half_year_report">Half-year report</string>
+    <string name="feature_settings_mega_half_year_report_official">%1$s · official date</string>
+    <string name="feature_settings_mega_half_year_report_rule">%1$s · calculated from your state’s rule – tap to change</string>
+    <string name="feature_settings_mega_half_year_report_custom">%1$s · chosen by you</string>
+    <string name="feature_settings_mega_half_year_report_reset">Use automatic date</string>
+    <string name="feature_settings_mega_half_year_report_reset_desc">Calculates the date from your state again</string>
 </resources>

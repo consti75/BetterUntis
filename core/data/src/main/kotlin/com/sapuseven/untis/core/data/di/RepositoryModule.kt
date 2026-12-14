@@ -58,6 +58,11 @@ internal interface RepositoryModule {
 	): com.sapuseven.untis.core.domain.holiday.HolidayRepository
 
 	@Binds
+	fun bindSchoolRegionRepository(
+		impl: com.sapuseven.untis.core.data.repository.SchoolRegionRepositoryImpl,
+	): com.sapuseven.untis.core.domain.region.SchoolRegionRepository
+
+	@Binds
 	fun bindUserRepository(
 		impl: UserRepositoryImpl,
 	): UserRepository

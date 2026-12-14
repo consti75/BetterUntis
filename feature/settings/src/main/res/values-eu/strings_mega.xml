@@ -420,4 +420,16 @@
 	<string name="feature_settings_mega_power_save_desc">Bateria aurrezteko modua aktibatuta dagoen bitartean: beiraren lausotzerik ez eta trantsizio laburragoak</string>
 	<string name="feature_settings_mega_power_low_battery">Bateria baxua dagoenean ere bai</string>
 	<string name="feature_settings_mega_power_low_battery_desc">Bateria % 20tik behera dagoenean ere bai, aurrezte modurik gabe (ez kargatzen ari denean)</string>
+	<string name="feature_settings_mega_category_school">Ikastetxea eta seihilekoa</string>
+	<string name="feature_settings_mega_school_state">Estatu federatua</string>
+	<string name="feature_settings_mega_school_state_desc">Ordutegiko jaiegunak eta 2. seihilekoa noiz hasten den zehazten du</string>
+	<string name="feature_settings_mega_school_state_auto">Automatikoa (detektatua: %1$s)</string>
+	<string name="feature_settings_mega_school_state_auto_unknown">Automatikoa (ez da detektatu; aukeratu bat)</string>
+	<string name="feature_settings_mega_school_state_none">Bat ere ez (ikastetxea ez dago Alemanian)</string>
+	<string name="feature_settings_mega_half_year_report">Seihileko txostena</string>
+	<string name="feature_settings_mega_half_year_report_official">%1$s · data ofiziala</string>
+	<string name="feature_settings_mega_half_year_report_rule">%1$s · estatuaren arauaren arabera; ukitu aldatzeko</string>
+	<string name="feature_settings_mega_half_year_report_custom">%1$s · zuk aukeratua</string>
+	<string name="feature_settings_mega_half_year_report_reset">Data automatikoa erabili</string>
+	<string name="feature_settings_mega_half_year_report_reset_desc">Data berriro kalkulatzen du estatuaren arabera</string>
 </resources>

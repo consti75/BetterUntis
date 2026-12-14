@@ -408,4 +408,16 @@
 	<string name="feature_settings_mega_power_save_desc">Pil tasarrufu açıkken: cam bulanıklığı yok ve geçişler daha kısa</string>
 	<string name="feature_settings_mega_power_low_battery">Pil düşükken de</string>
 	<string name="feature_settings_mega_power_low_battery_desc">Pil %20\'nin altındayken de, pil tasarrufu olmadan da (şarj sırasında değil)</string>
+	<string name="feature_settings_mega_category_school">Okul ve dönem</string>
+	<string name="feature_settings_mega_school_state">Eyalet</string>
+	<string name="feature_settings_mega_school_state_desc">Ders programındaki resmî tatilleri ve 2. dönemin ne zaman başladığını belirler</string>
+	<string name="feature_settings_mega_school_state_auto">Otomatik (algılanan: %1$s)</string>
+	<string name="feature_settings_mega_school_state_auto_unknown">Otomatik (algılanamadı – lütfen seç)</string>
+	<string name="feature_settings_mega_school_state_none">Hiçbiri (okul Almanya’da değil)</string>
+	<string name="feature_settings_mega_half_year_report">Dönem karnesi</string>
+	<string name="feature_settings_mega_half_year_report_official">%1$s · resmî tarih</string>
+	<string name="feature_settings_mega_half_year_report_rule">%1$s · eyalet kuralına göre – değiştirmek için dokun</string>
+	<string name="feature_settings_mega_half_year_report_custom">%1$s · senin seçimin</string>
+	<string name="feature_settings_mega_half_year_report_reset">Otomatik tarihi kullan</string>
+	<string name="feature_settings_mega_half_year_report_reset_desc">Tarihi eyalete göre yeniden hesaplar</string>
 </resources>

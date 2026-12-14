@@ -472,4 +472,16 @@
 	<string name="feature_settings_mega_power_save_desc">Gdy oszczędzanie baterii jest włączone: bez rozmycia szkła i krótsze przejścia</string>
 	<string name="feature_settings_mega_power_low_battery">Także przy niskim poziomie baterii</string>
 	<string name="feature_settings_mega_power_low_battery_desc">Także poniżej 20 % baterii, nawet bez trybu oszczędzania (nie podczas ładowania)</string>
+	<string name="feature_settings_mega_category_school">Szkoła i półrocze</string>
+	<string name="feature_settings_mega_school_state">Kraj związkowy</string>
+	<string name="feature_settings_mega_school_state_desc">Określa święta w planie lekcji i początek 2. półrocza</string>
+	<string name="feature_settings_mega_school_state_auto">Automatycznie (wykryto: %1$s)</string>
+	<string name="feature_settings_mega_school_state_auto_unknown">Automatycznie (nie wykryto – wybierz)</string>
+	<string name="feature_settings_mega_school_state_none">Brak (szkoła poza Niemcami)</string>
+	<string name="feature_settings_mega_half_year_report">Świadectwo półroczne</string>
+	<string name="feature_settings_mega_half_year_report_official">%1$s · termin oficjalny</string>
+	<string name="feature_settings_mega_half_year_report_rule">%1$s · według zasady kraju związkowego – dotknij, aby zmienić</string>
+	<string name="feature_settings_mega_half_year_report_custom">%1$s · wybrane przez ciebie</string>
+	<string name="feature_settings_mega_half_year_report_reset">Użyj automatycznego terminu</string>
+	<string name="feature_settings_mega_half_year_report_reset_desc">Ponownie oblicza termin według kraju związkowego</string>
 </resources>

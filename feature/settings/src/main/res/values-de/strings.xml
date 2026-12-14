@@ -835,4 +835,16 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_power_save_desc">Solange der Energiesparmodus an ist: keine Glas-Unschärfe und kürzere Übergänge</string>
     <string name="feature_settings_mega_power_low_battery">Auch bei niedrigem Akku</string>
     <string name="feature_settings_mega_power_low_battery_desc">Auch unter 20 % Akku, ohne Energiesparmodus (nicht beim Laden)</string>
+    <string name="feature_settings_mega_category_school">Schule &amp; Halbjahr</string>
+    <string name="feature_settings_mega_school_state">Bundesland</string>
+    <string name="feature_settings_mega_school_state_desc">Bestimmt die Feiertage im Stundenplan und wann das 2. Halbjahr beginnt</string>
+    <string name="feature_settings_mega_school_state_auto">Automatisch (erkannt: %1$s)</string>
+    <string name="feature_settings_mega_school_state_auto_unknown">Automatisch (nicht erkannt – bitte wählen)</string>
+    <string name="feature_settings_mega_school_state_none">Keins (Schule nicht in Deutschland)</string>
+    <string name="feature_settings_mega_half_year_report">Halbjahreszeugnis</string>
+    <string name="feature_settings_mega_half_year_report_official">%1$s · amtlicher Termin</string>
+    <string name="feature_settings_mega_half_year_report_rule">%1$s · nach der Regel des Bundeslands – antippen zum Ändern</string>
+    <string name="feature_settings_mega_half_year_report_custom">%1$s · selbst gewählt</string>
+    <string name="feature_settings_mega_half_year_report_reset">Automatischen Termin verwenden</string>
+    <string name="feature_settings_mega_half_year_report_reset_desc">Berechnet den Termin wieder aus dem Bundesland</string>
 </resources>

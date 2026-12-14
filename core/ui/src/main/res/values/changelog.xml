@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_5">
+        <item>Grade calculator is tidier: “Try it out” now has its own page – tap “Try it out” at the bottom, “Back” takes you back</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_4">
         <item>Grades are now split into half-years: at the top of the Grades tab you choose “1st half-year” or “2nd half-year”; on report day the app switches by itself</item>
         <item>Older grades stay: under “Earlier school years” you can still view and edit them; the grade calculator only counts the chosen half-year</item>

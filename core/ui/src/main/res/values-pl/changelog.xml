@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_5">
+        <item>Kalkulator ocen bardziej przejrzysty: „Wypróbuj” ma teraz własną stronę – dotknij „Wypróbuj” na dole, „Wstecz” wraca</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_4">
         <item>Oceny podzielone na półrocza: u góry karty Oceny wybierasz „1. półrocze” lub „2. półrocze”; w dniu wydania świadectw aplikacja przełącza się sama</item>
         <item>Stare oceny zostają: w „Wcześniejszych latach szkolnych” nadal możesz je przeglądać i edytować; kalkulator liczy tylko wybrane półrocze</item>

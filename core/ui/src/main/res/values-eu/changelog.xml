@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_5">
+        <item>Nota-kalkulagailua txukunago: «Probatu» atalak orain bere orria du; sakatu behean «Probatu», eta «Atzera» sakatuta itzuliko zara</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_4">
         <item>Notak seihilekoka bereizita: Notak fitxaren goialdean «1. seihilekoa» edo «2. seihilekoa» aukeratzen duzu; txostenaren egunean aplikazioak berak aldatzen du</item>
         <item>Nota zaharrak geratzen dira: «Aurreko ikasturteak» atalean ikusi eta editatu ditzakezu; nota-kalkulagailuak aukeratutako seihilekoa bakarrik kontatzen du</item>

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_5">
+        <item>Kalkulator ocjena je pregledniji: „Isprobaj” sada ima svoju stranicu – dodirni „Isprobaj” dolje, „Natrag” te vraća</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_4">
         <item>Ocjene podijeljene po polugodištima: na vrhu kartice Ocjene biraš „1. polugodište” ili „2. polugodište”; na dan svjedodžbe aplikacija sama prebacuje</item>
         <item>Stare ocjene ostaju: pod „Ranije školske godine” i dalje ih možeš gledati i uređivati; kalkulator broji samo odabrano polugodište</item>

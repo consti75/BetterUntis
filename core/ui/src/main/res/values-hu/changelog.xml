@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_5">
+        <item>Átláthatóbb jegykalkulátor: a „Kipróbálás” most külön oldalon van – koppints lent a „Kipróbálás” gombra, a „Vissza” visszavisz</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_4">
         <item>Jegyek félévekre bontva: a Jegyek lap tetején választod az „1. félév” vagy „2. félév” részt; a bizonyítványosztás napján az app magától vált</item>
         <item>A régi jegyek megmaradnak: a „Korábbi tanévek” alatt továbbra is megnézheted és szerkesztheted őket; a jegykalkulátor csak a választott félévet számolja</item>

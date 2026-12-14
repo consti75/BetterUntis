@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_5">
+        <item>Calculateur de notes plus clair : « Essayer » a maintenant sa propre page – touche « Essayer » en bas, « Retour » te ramène</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_4">
         <item>Notes séparées par semestre : en haut de l’onglet Notes, tu choisis « 1er semestre » ou « 2e semestre » ; le jour du bulletin, l’appli change toute seule</item>
         <item>Les anciennes notes restent : sous « Années précédentes », tu peux encore les voir et les modifier ; le calculateur ne compte que le semestre choisi</item>

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_5">
+        <item>Ryddigere karakterkalkulator: «Prøv selv» har nå sin egen side – trykk «Prøv selv» nederst, «Tilbake» tar deg tilbake</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_4">
         <item>Karakterer delt i halvår: øverst i Karakterer-fanen velger du «1. halvår» eller «2. halvår»; på vurderingsdagen bytter appen selv</item>
         <item>Gamle karakterer blir værende: under «Tidligere skoleår» kan du fortsatt se og endre dem; karakterkalkulatoren teller bare valgt halvår</item>

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_5">
+        <item>Not hesaplayıcı daha düzenli: “Dene” artık kendi sayfasında – alttaki “Dene”ye dokun, “Geri” seni geri götürür</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_4">
         <item>Notlar dönemlere ayrıldı: Notlar sekmesinin üstünde “1. dönem” veya “2. dönem” seçersin; karne günü uygulama kendisi geçer</item>
         <item>Eski notlar kalır: “Önceki öğretim yılları” altında onları görmeye ve düzenlemeye devam edebilirsin; not hesaplayıcı yalnızca seçilen dönemi sayar</item>

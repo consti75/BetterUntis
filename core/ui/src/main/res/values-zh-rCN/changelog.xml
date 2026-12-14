@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_5">
+        <item>成绩计算器更整洁：“试一试”现在有单独的一页——点底部的“试一试”，点“返回”回去</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_4">
         <item>成绩按学期分开：在“成绩”页顶部选择“上学期”或“下学期”；发成绩单那天应用会自动切换</item>
         <item>旧成绩会保留：在“以前的学年”中仍可查看和编辑；成绩计算器只计算所选学期</item>

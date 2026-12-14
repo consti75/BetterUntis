@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_5">
+        <item>Calculadora de notas más ordenada: «Probar» tiene ahora su propia página; toca «Probar» abajo y «Atrás» te devuelve</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_4">
         <item>Notas separadas por semestres: arriba en la pestaña Notas eliges «1.er semestre» o «2.º semestre»; el día del boletín la app cambia sola</item>
         <item>Las notas antiguas se quedan: en «Cursos anteriores» puedes verlas y editarlas; la calculadora de notas solo cuenta el semestre elegido</item>

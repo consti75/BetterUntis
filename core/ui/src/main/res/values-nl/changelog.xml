@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_5">
+        <item>Cijfercalculator overzichtelijker: ‘Uitproberen’ heeft nu een eigen pagina – tik onderaan op ‘Uitproberen’, ‘Terug’ brengt je terug</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_4">
         <item>Cijfers per semester gescheiden: bovenaan het tabblad Cijfers kies je ‘1e semester’ of ‘2e semester’; op de rapportdag wisselt de app vanzelf</item>
         <item>Oude cijfers blijven: onder ‘Eerdere schooljaren’ kun je ze nog bekijken en bewerken; de cijfercalculator telt alleen het gekozen semester</item>

@@ -232,4 +232,6 @@
 	<string name="feature_infocenter_mega_grades_new_half_title">Nowe półrocze!</string>
 	<string name="feature_infocenter_mega_grades_new_half_text">Oceny z 1. półrocza znajdziesz u góry pod „1. półrocze”.</string>
 	<string name="feature_infocenter_mega_grades_new_half_ok">Jasne</string>
+	<string name="feature_infocenter_mega_need_try_open">Wypróbuj</string>
+	<string name="feature_infocenter_mega_need_back">Wstecz</string>
 </resources>

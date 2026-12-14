@@ -202,4 +202,6 @@
 	<string name="feature_infocenter_mega_grades_new_half_title">¡Nuevo semestre!</string>
 	<string name="feature_infocenter_mega_grades_new_half_text">Tus notas del 1.er semestre están arriba en «1.er semestre».</string>
 	<string name="feature_infocenter_mega_grades_new_half_ok">Entendido</string>
+	<string name="feature_infocenter_mega_need_try_open">Probar</string>
+	<string name="feature_infocenter_mega_need_back">Atrás</string>
 </resources>

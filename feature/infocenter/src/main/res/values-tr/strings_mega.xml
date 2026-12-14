@@ -194,4 +194,6 @@
 	<string name="feature_infocenter_mega_grades_new_half_title">Yeni dönem!</string>
 	<string name="feature_infocenter_mega_grades_new_half_text">1. dönem notların yukarıda „1. dönem” altında.</string>
 	<string name="feature_infocenter_mega_grades_new_half_ok">Tamam</string>
+	<string name="feature_infocenter_mega_need_try_open">Dene</string>
+	<string name="feature_infocenter_mega_need_back">Geri</string>
 </resources>

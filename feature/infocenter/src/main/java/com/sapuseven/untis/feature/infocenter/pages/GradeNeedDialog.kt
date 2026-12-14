@@ -24,6 +24,13 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -72,77 +79,105 @@ internal fun GradeNeedDialog(
 	var tryWritten by rememberSaveable { mutableIntStateOf(suggested) }
 	var tryOral by rememberSaveable { mutableIntStateOf(suggested) }
 
+	// MEGA Untis: „Ausprobieren“ liegt auf einer eigenen zweiten Seite
+	var tryPage by rememberSaveable { mutableStateOf(false) }
+	val hint: @Composable () -> Unit = {
+		Text(
+			stringResource(
+				R.string.feature_infocenter_mega_need_hint_short,
+				if (mainSubject) GradeCalculator.MAIN_WRITTEN_PERCENT else GradeCalculator.SIDE_WRITTEN_PERCENT
+			),
+			style = MaterialTheme.typography.bodySmall,
+			color = MaterialTheme.colorScheme.onSurfaceVariant
+		)
+	}
+	val kindSelector: @Composable () -> Unit = {
+		val kinds = listOf(
+			R.string.feature_infocenter_mega_need_written,
+			R.string.feature_infocenter_mega_need_oral,
+			R.string.feature_infocenter_mega_need_both,
+		)
+		SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+			kinds.forEachIndexed { index, label ->
+				SegmentedButton(
+					selected = kind == index,
+					onClick = { kind = index },
+					shape = SegmentedButtonDefaults.itemShape(index, kinds.size),
+					icon = {},
+					label = { Text(stringResource(label), maxLines = 1, softWrap = false, autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 14.sp)) }
+				)
+			}
+		}
+	}
+
 	MegaAlertDialog(
 		onDismissRequest = onDismiss,
-		title = { Text(stringResource(R.string.feature_infocenter_mega_need_title)) },
+		title = {
+			Text(stringResource(if (tryPage) R.string.feature_infocenter_mega_need_try_open else R.string.feature_infocenter_mega_need_title))
+		},
 		text = {
-			Column(
-				verticalArrangement = Arrangement.spacedBy(12.dp),
-				modifier = Modifier
-					.heightIn(max = 560.dp)
-					.verticalScroll(rememberScrollState())
-			) {
-				Text(
-					stringResource(
-						R.string.feature_infocenter_mega_need_current,
-						subjectName,
-						current?.let(GradeCalculator::formatAverage) ?: "–"
-					),
-					style = MaterialTheme.typography.bodyMedium
-				)
-
-				Text(stringResource(R.string.feature_infocenter_mega_need_target), style = MaterialTheme.typography.titleSmall)
-				GradePicker(selected = target, range = 1..5, onSelect = { target = it })
-
-				Text(stringResource(R.string.feature_infocenter_mega_need_next), style = MaterialTheme.typography.titleSmall)
-				val kinds = listOf(
-					R.string.feature_infocenter_mega_need_written,
-					R.string.feature_infocenter_mega_need_oral,
-					R.string.feature_infocenter_mega_need_both,
-				)
-				SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-					kinds.forEachIndexed { index, label ->
-						SegmentedButton(
-							selected = kind == index,
-							onClick = { kind = index },
-							shape = SegmentedButtonDefaults.itemShape(index, kinds.size),
-							icon = {},
-							label = { Text(stringResource(label), maxLines = 1, softWrap = false, autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 14.sp)) }
+			AnimatedContent(
+				targetState = tryPage,
+				transitionSpec = {
+					val dir = if (targetState) 1 else -1
+					(slideInHorizontally { it / 4 * dir } + fadeIn()) togetherWith (slideOutHorizontally { -it / 4 * dir } + fadeOut())
+				},
+				label = "gradeNeedPage"
+			) { onTryPage ->
+				Column(
+					verticalArrangement = Arrangement.spacedBy(12.dp),
+					modifier = Modifier
+						.heightIn(max = 560.dp)
+						.verticalScroll(rememberScrollState())
+				) {
+					if (!onTryPage) {
+						Text(
+							stringResource(
+								R.string.feature_infocenter_mega_need_current,
+								subjectName,
+								current?.let(GradeCalculator::formatAverage) ?: "–"
+							),
+							style = MaterialTheme.typography.bodyMedium
 						)
+
+						Text(stringResource(R.string.feature_infocenter_mega_need_target), style = MaterialTheme.typography.titleSmall)
+						GradePicker(selected = target, range = 1..5, onSelect = { target = it })
+
+						Text(stringResource(R.string.feature_infocenter_mega_need_next), style = MaterialTheme.typography.titleSmall)
+						kindSelector()
+
+						NeedResult(result, target, both = kind == KIND_BOTH)
+
+						// Arbeit + mündlich: andere Kombinationen, die auch reichen
+						if (kind == KIND_BOTH && result !is NeededGrade.Impossible) {
+							BothCombinations(grades, mainSubject, target)
+						}
+						hint()
+					} else {
+						// Ausprobieren: Welche Note(n) bekomme ich – und was heißt das für den Schnitt?
+						Text(stringResource(R.string.feature_infocenter_mega_need_try), style = MaterialTheme.typography.bodyMedium)
+						kindSelector()
+						if (kind == KIND_BOTH) {
+							Text(stringResource(R.string.feature_infocenter_mega_need_written), style = MaterialTheme.typography.labelLarge)
+							GradePicker(selected = tryWritten, range = 1..6, onSelect = { tryWritten = it })
+							Text(stringResource(R.string.feature_infocenter_mega_need_oral), style = MaterialTheme.typography.labelLarge)
+							GradePicker(selected = tryOral, range = 1..6, onSelect = { tryOral = it })
+						} else {
+							GradePicker(selected = tryWritten, range = 1..6, onSelect = { tryWritten = it })
+						}
+						val tryAverage = if (kind == KIND_BOTH)
+							GradeCalculator.averageWithBoth(grades, mainSubject, tryWritten.toDouble(), tryOral.toDouble())
+						else
+							GradeCalculator.averageWith(grades, mainSubject, kind == KIND_WRITTEN, tryWritten.toDouble())
+						TryResult(tryAverage)
+						hint()
 					}
 				}
-
-				NeedResult(result, target, both = kind == KIND_BOTH)
-
-				// Arbeit + mündlich: andere Kombinationen, die auch reichen
-				if (kind == KIND_BOTH && result !is NeededGrade.Impossible) {
-					BothCombinations(grades, mainSubject, target)
-				}
-
-				// Ausprobieren: Welche Note(n) bekomme ich – und was heißt das für den Schnitt?
-				Text(stringResource(R.string.feature_infocenter_mega_need_try), style = MaterialTheme.typography.titleSmall)
-				if (kind == KIND_BOTH) {
-					Text(stringResource(R.string.feature_infocenter_mega_need_written), style = MaterialTheme.typography.labelLarge)
-					GradePicker(selected = tryWritten, range = 1..6, onSelect = { tryWritten = it })
-					Text(stringResource(R.string.feature_infocenter_mega_need_oral), style = MaterialTheme.typography.labelLarge)
-					GradePicker(selected = tryOral, range = 1..6, onSelect = { tryOral = it })
-				} else {
-					GradePicker(selected = tryWritten, range = 1..6, onSelect = { tryWritten = it })
-				}
-				val tryAverage = if (kind == KIND_BOTH)
-					GradeCalculator.averageWithBoth(grades, mainSubject, tryWritten.toDouble(), tryOral.toDouble())
-				else
-					GradeCalculator.averageWith(grades, mainSubject, kind == KIND_WRITTEN, tryWritten.toDouble())
-				TryResult(tryAverage)
-
-				Text(
-					stringResource(
-						R.string.feature_infocenter_mega_need_hint_short,
-						if (mainSubject) GradeCalculator.MAIN_WRITTEN_PERCENT else GradeCalculator.SIDE_WRITTEN_PERCENT
-					),
-					style = MaterialTheme.typography.bodySmall,
-					color = MaterialTheme.colorScheme.onSurfaceVariant
-				)
+			}
+		},
+		dismissButton = {
+			TextButton(onClick = { tryPage = !tryPage }) {
+				Text(stringResource(if (tryPage) R.string.feature_infocenter_mega_need_back else R.string.feature_infocenter_mega_need_try_open))
 			}
 		},
 		confirmButton = {

@@ -622,4 +622,6 @@
     <string name="feature_infocenter_mega_grades_new_half_title">New half-year!</string>
     <string name="feature_infocenter_mega_grades_new_half_text">Your grades from the 1st half-year are at the top under “1st half-year”.</string>
     <string name="feature_infocenter_mega_grades_new_half_ok">Got it</string>
+    <string name="feature_infocenter_mega_need_try_open">Try it out</string>
+    <string name="feature_infocenter_mega_need_back">Back</string>
 </resources>

@@ -205,4 +205,6 @@
 	<string name="feature_infocenter_mega_grades_new_half_title">Seihileko berria!</string>
 	<string name="feature_infocenter_mega_grades_new_half_text">1. seihilekoko notak goian daude, «1. seihilekoa» atalean.</string>
 	<string name="feature_infocenter_mega_grades_new_half_ok">Ados</string>
+	<string name="feature_infocenter_mega_need_try_open">Probatu</string>
+	<string name="feature_infocenter_mega_need_back">Atzera</string>
 </resources>

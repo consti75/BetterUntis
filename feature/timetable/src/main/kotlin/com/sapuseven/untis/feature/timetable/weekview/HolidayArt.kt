@@ -5,7 +5,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Canvas
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.CanvasDrawScope
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
+import kotlin.math.roundToInt
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
@@ -92,7 +98,7 @@ internal fun DrawScope.drawHolidayArt(theme: HolidayTheme, seed: Long, textTop: 
 			val r = rand(seed, i)
 			val x = small / 2 + r * (w - small)
 			if (y + small / 2 < textTop || y - small / 2 > textBottom || abs(x - w / 2) > w * 0.32f)
-				drawMotif(sprinkle, Offset(x, y), small, rand(seed, i + 101), alpha = 0.45f)
+				drawMotifCached(sprinkle, Offset(x, y), small, rand(seed, i + 101), alpha = 0.45f)
 			y += small * (2.2f + rand(seed, i + 57) * 1.6f)
 			i++
 		}
@@ -107,10 +113,60 @@ internal fun DrawScope.drawHolidayArt(theme: HolidayTheme, seed: Long, textTop: 
 	while (y + s / 2 < h) {
 		val motif = theme.motifs[(i + shift) % theme.motifs.size]
 		val wobble = (rand(seed, i + 7) - 0.5f) * w * 0.16f
-		drawMotif(motif, Offset(w / 2 + wobble, y), s, rand(seed, i + 31))
+		drawMotifCached(motif, Offset(w / 2 + wobble, y), s, rand(seed, i + 31))
 		y += step
 		i++
 	}
+}
+
+/**
+ * Schneller Weg für die Motive: Jedes Motiv wird nur einmal als kleines Bild gemalt und danach
+ * nur noch kopiert. So muss das Handy beim Wischen durch Ferienwochen nicht jedes Mal
+ * Hunderte Formen (Pfade, gestrichelte Linien …) neu berechnen.
+ */
+private fun DrawScope.drawMotifCached(motif: Motif, c: Offset, s: Float, r: Float, alpha: Float = 1f) {
+	val sizePx = s.roundToInt()
+	if (sizePx <= 0) return
+	// Zufallswert auf wenige Stufen runden, damit sich die Bilder wiederverwenden lassen
+	val step = (r * MOTIF_VARIANTS).toInt().coerceIn(0, MOTIF_VARIANTS - 1)
+	val sprite = MotifSprites.get(motif, sizePx, step, alpha, density) ?: run {
+		drawMotif(motif, c, s, r, alpha)
+		return
+	}
+	val half = sprite.width / 2
+	drawImage(sprite, topLeft = Offset((c.x - half).roundToInt().toFloat(), (c.y - half).roundToInt().toFloat()))
+}
+
+private const val MOTIF_VARIANTS = 12
+
+/** Zwischenspeicher der fertig gemalten Motive (klein, wird bei Bedarf geleert) */
+private object MotifSprites {
+	private data class Key(val motif: Motif, val sizePx: Int, val step: Int, val alpha: Float)
+
+	private const val MAX_ENTRIES = 96
+	private val cache = object : LinkedHashMap<Key, ImageBitmap>(32, 0.75f, true) {
+		override fun removeEldestEntry(eldest: MutableMap.MutableEntry<Key, ImageBitmap>?) = size > MAX_ENTRIES
+	}
+
+	fun get(motif: Motif, sizePx: Int, step: Int, alpha: Float, density: Float): ImageBitmap? {
+		val key = Key(motif, sizePx, step, alpha)
+		cache[key]?.let { return it }
+		return try {
+			// etwas Rand um das Motiv, falls ein Teil (Schleife, Strahlen) über das Quadrat hinausragt
+			val side = (sizePx * SPRITE_SCALE).roundToInt().coerceAtLeast(1)
+			val bitmap = ImageBitmap(side, side)
+			val center = side / 2f
+			CanvasDrawScope().draw(Density(density), LayoutDirection.Ltr, Canvas(bitmap), Size(side.toFloat(), side.toFloat())) {
+				drawMotif(motif, Offset(center, center), sizePx.toFloat(), (step + 0.5f) / MOTIF_VARIANTS, alpha)
+			}
+			cache[key] = bitmap
+			bitmap
+		} catch (_: Throwable) {
+			null // z. B. zu wenig Speicher: dann wie früher direkt zeichnen
+		}
+	}
+
+	private const val SPRITE_SCALE = 1.5f
 }
 
 /** Pseudo-Zufall 0..1, immer gleich für gleiche Eingaben */

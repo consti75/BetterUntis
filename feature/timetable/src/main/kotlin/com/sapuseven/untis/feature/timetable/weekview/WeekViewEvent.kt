@@ -57,7 +57,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -261,25 +261,25 @@ fun <T> WeekViewEvent(
 					}
 				}
 			}
-			.drawWithContent {
-				if (isFullDayEvent) event.holidayTheme?.let { theme ->
-					val textSize = textMeasurer.measure(event.title.asAnnotatedString(), holidayTextStyle)
-					val textTop = (size.width - textSize.size.height) / 2
-					drawHolidayArt(theme, event.start.date.toEpochDays().toLong(), textTop, textTop + textSize.size.width, isDark)
-				}
-				drawContent()
-				if (isFullDayEvent) {
-					val textSize = textMeasurer.measure(event.title.asAnnotatedString(), holidayTextStyle)
-
+			.drawWithCache {
+				if (!isFullDayEvent) return@drawWithCache onDrawWithContent { drawContent() }
+				// Ferien: Name nur einmal vermessen (nicht bei jedem Bild), danach nur noch zeichnen
+				val title = event.title.asAnnotatedString()
+				val holidayLayout = textMeasurer.measure(
+					title,
+					style = holidayTextStyle + textStyle,
+					overflow = TextOverflow.Visible,
+					softWrap = false
+				)
+				val textTop = (size.width - holidayLayout.size.height) / 2
+				onDrawWithContent {
+					event.holidayTheme?.let { theme ->
+						drawHolidayArt(theme, event.start.date.toEpochDays().toLong(), textTop, textTop + holidayLayout.size.width, isDark)
+					}
+					drawContent()
 					rotate(90f, Offset(0f, 0f)) {
-						translate((size.width - textSize.size.height) / 2, -(size.width + textSize.size.height) / 2) {
-							drawText(
-								textMeasurer,
-								text = event.title.asAnnotatedString(),
-								style = holidayTextStyle + textStyle,
-								overflow = TextOverflow.Visible,
-								softWrap = false
-							)
+						translate((size.width - holidayLayout.size.height) / 2, -(size.width + holidayLayout.size.height) / 2) {
+							drawText(holidayLayout)
 						}
 					}
 				}

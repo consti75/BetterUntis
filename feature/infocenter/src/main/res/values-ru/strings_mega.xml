@@ -197,9 +197,9 @@
 	<string name="feature_infocenter_mega_need_at_least_both">Нужно как минимум %1$s по обеим оценкам, чтобы получить %2$d.</string>
 	<string name="feature_infocenter_mega_need_impossible_both">Невозможно: даже с двумя 1 ваш средний балл был бы %2$s (для %1$d: ниже x,5).</string>
 	<string name="feature_infocenter_mega_need_combos">Или, например</string>
-	<string name="feature_infocenter_mega_need_combo_written">за работу</string>
-	<string name="feature_infocenter_mega_need_combo_oral">устно минимум</string>
-	<string name="feature_infocenter_mega_need_combo_any">устно любая</string>
+	<string name="feature_infocenter_mega_need_combo_written">Работа</string>
+	<string name="feature_infocenter_mega_need_combo_oral">Устно минимум</string>
+	<string name="feature_infocenter_mega_need_combo_any">любая</string>
 	<string name="feature_infocenter_mega_need_try">Попробуйте: какую оценку вы получите?</string>
 	<string name="feature_infocenter_mega_need_try_average">Новый средний балл</string>
 	<string name="feature_infocenter_mega_need_try_report">Табель %1$s</string>

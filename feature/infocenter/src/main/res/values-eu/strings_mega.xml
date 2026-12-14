@@ -188,9 +188,9 @@
 	<string name="feature_infocenter_mega_need_at_least_both">Gutxienez %1$s bat behar duzu bi notetan %2$d bat lortzeko.</string>
 	<string name="feature_infocenter_mega_need_impossible_both">Ezin da lortu: bi 1ekin ere zure batez bestekoa %2$s litzateke (%1$d baterako: x,5 azpitik).</string>
 	<string name="feature_infocenter_mega_need_combos">Edo adibidez</string>
-	<string name="feature_infocenter_mega_need_combo_written">azterketan</string>
-	<string name="feature_infocenter_mega_need_combo_oral">ahozkoa gutxienez</string>
-	<string name="feature_infocenter_mega_need_combo_any">ahozkoa edozein</string>
+	<string name="feature_infocenter_mega_need_combo_written">Azterketa</string>
+	<string name="feature_infocenter_mega_need_combo_oral">Ahozkoa gutxienez</string>
+	<string name="feature_infocenter_mega_need_combo_any">edozein</string>
 	<string name="feature_infocenter_mega_need_try">Probatu: zein nota aterako duzu?</string>
 	<string name="feature_infocenter_mega_need_try_average">Batez besteko berria</string>
 	<string name="feature_infocenter_mega_need_try_report">Txostena %1$s</string>

@@ -605,9 +605,9 @@
     <string name="feature_infocenter_mega_need_at_least_both">You need at least a %1$s in both grades for a %2$d.</string>
     <string name="feature_infocenter_mega_need_impossible_both">Not possible: even with two 1s your average would be %2$s (needed for a %1$d: below x.5).</string>
     <string name="feature_infocenter_mega_need_combos">Or for example</string>
-    <string name="feature_infocenter_mega_need_combo_written">in the test</string>
-    <string name="feature_infocenter_mega_need_combo_oral">oral at least</string>
-    <string name="feature_infocenter_mega_need_combo_any">any oral grade</string>
+    <string name="feature_infocenter_mega_need_combo_written">Test</string>
+    <string name="feature_infocenter_mega_need_combo_oral">Oral at least</string>
+    <string name="feature_infocenter_mega_need_combo_any">any grade</string>
     <string name="feature_infocenter_mega_need_try">Try it: which grade will you get?</string>
     <string name="feature_infocenter_mega_need_try_average">New average</string>
     <string name="feature_infocenter_mega_need_try_report">Report %1$s</string>

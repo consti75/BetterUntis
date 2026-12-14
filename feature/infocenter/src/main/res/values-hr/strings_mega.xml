@@ -186,9 +186,9 @@
 	<string name="feature_infocenter_mega_need_at_least_both">Trebaš barem %1$s u obje ocjene za %2$d.</string>
 	<string name="feature_infocenter_mega_need_impossible_both">Nije moguće: čak i s dvije jedinice tvoj bi prosjek bio %2$s (za %1$d: ispod x,5).</string>
 	<string name="feature_infocenter_mega_need_combos">Ili na primjer</string>
-	<string name="feature_infocenter_mega_need_combo_written">u ispitu</string>
-	<string name="feature_infocenter_mega_need_combo_oral">usmeno barem</string>
-	<string name="feature_infocenter_mega_need_combo_any">usmeno bilo koja</string>
+	<string name="feature_infocenter_mega_need_combo_written">Ispit</string>
+	<string name="feature_infocenter_mega_need_combo_oral">Usmeno barem</string>
+	<string name="feature_infocenter_mega_need_combo_any">bilo koja</string>
 	<string name="feature_infocenter_mega_need_try">Isprobaj: koju ćeš ocjenu dobiti?</string>
 	<string name="feature_infocenter_mega_need_try_average">Novi prosjek</string>
 	<string name="feature_infocenter_mega_need_try_report">Svjedodžba %1$s</string>

@@ -182,9 +182,9 @@
 	<string name="feature_infocenter_mega_need_at_least_both">Il te faut au moins un %1$s dans les deux notes pour un %2$d.</string>
 	<string name="feature_infocenter_mega_need_impossible_both">Impossible : même avec deux 1, ta moyenne serait %2$s (pour un %1$d : en dessous de x,5).</string>
 	<string name="feature_infocenter_mega_need_combos">Ou par exemple</string>
-	<string name="feature_infocenter_mega_need_combo_written">au contrôle</string>
-	<string name="feature_infocenter_mega_need_combo_oral">oral au moins</string>
-	<string name="feature_infocenter_mega_need_combo_any">oral : n’importe</string>
+	<string name="feature_infocenter_mega_need_combo_written">Contrôle</string>
+	<string name="feature_infocenter_mega_need_combo_oral">Oral au moins</string>
+	<string name="feature_infocenter_mega_need_combo_any">n’importe laquelle</string>
 	<string name="feature_infocenter_mega_need_try">Essaie : quelle note vas-tu avoir ?</string>
 	<string name="feature_infocenter_mega_need_try_average">Nouvelle moyenne</string>
 	<string name="feature_infocenter_mega_need_try_report">Bulletin %1$s</string>

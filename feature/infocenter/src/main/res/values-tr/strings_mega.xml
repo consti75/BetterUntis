@@ -177,9 +177,9 @@
 	<string name="feature_infocenter_mega_need_at_least_both">%2$d için iki notta da en az %1$s gerekiyor.</string>
 	<string name="feature_infocenter_mega_need_impossible_both">Mümkün değil: iki tane 1 alsan bile ortalaman %2$s olur (%1$d için: x,5\'in altında).</string>
 	<string name="feature_infocenter_mega_need_combos">Ya da örneğin</string>
-	<string name="feature_infocenter_mega_need_combo_written">sınavda</string>
-	<string name="feature_infocenter_mega_need_combo_oral">sözlü en az</string>
-	<string name="feature_infocenter_mega_need_combo_any">sözlü fark etmez</string>
+	<string name="feature_infocenter_mega_need_combo_written">Sınav</string>
+	<string name="feature_infocenter_mega_need_combo_oral">Sözlü en az</string>
+	<string name="feature_infocenter_mega_need_combo_any">herhangi biri</string>
 	<string name="feature_infocenter_mega_need_try">Dene: hangi notu alacaksın?</string>
 	<string name="feature_infocenter_mega_need_try_average">Yeni ortalama</string>
 	<string name="feature_infocenter_mega_need_try_report">Karne %1$s</string>

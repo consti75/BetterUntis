@@ -215,9 +215,9 @@
 	<string name="feature_infocenter_mega_need_at_least_both">Potrzebujesz co najmniej %1$s z obu ocen, aby mieć %2$d.</string>
 	<string name="feature_infocenter_mega_need_impossible_both">Nie da się: nawet z dwiema 1 twoja średnia wyniosłaby %2$s (dla %1$d: poniżej x,5).</string>
 	<string name="feature_infocenter_mega_need_combos">Albo na przykład</string>
-	<string name="feature_infocenter_mega_need_combo_written">ze sprawdzianu</string>
-	<string name="feature_infocenter_mega_need_combo_oral">ustna co najmniej</string>
-	<string name="feature_infocenter_mega_need_combo_any">ustna dowolna</string>
+	<string name="feature_infocenter_mega_need_combo_written">Sprawdzian</string>
+	<string name="feature_infocenter_mega_need_combo_oral">Ustna co najmniej</string>
+	<string name="feature_infocenter_mega_need_combo_any">dowolna</string>
 	<string name="feature_infocenter_mega_need_try">Wypróbuj: jaką ocenę dostaniesz?</string>
 	<string name="feature_infocenter_mega_need_try_average">Nowa średnia</string>
 	<string name="feature_infocenter_mega_need_try_report">Świadectwo %1$s</string>

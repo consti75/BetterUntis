@@ -5,6 +5,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
@@ -105,7 +107,7 @@ internal fun GradeNeedDialog(
 							onClick = { kind = index },
 							shape = SegmentedButtonDefaults.itemShape(index, kinds.size),
 							icon = {},
-							label = { Text(stringResource(label), maxLines = 1, autoSize = TextAutoSize.StepBased(maxFontSize = 14.sp)) }
+							label = { Text(stringResource(label), maxLines = 1, softWrap = false, autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 14.sp)) }
 						)
 					}
 				}
@@ -217,37 +219,56 @@ private fun BothCombinations(grades: List<Grade>, mainSubject: Boolean, target: 
 			.background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
 			.padding(vertical = 6.dp)
 	) {
+		// Kopfzeile einmal oben: links die Note in der Arbeit, rechts die mündliche Note, die mindestens nötig ist
+		Row(
+			verticalAlignment = Alignment.Bottom,
+			modifier = Modifier
+				.fillMaxWidth()
+				.padding(horizontal = 12.dp, vertical = 4.dp)
+		) {
+			Text(
+				stringResource(R.string.feature_infocenter_mega_need_combo_written),
+				style = MaterialTheme.typography.labelMedium,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				textAlign = TextAlign.Center,
+				modifier = Modifier.weight(1f)
+			)
+			Spacer(Modifier.width(24.dp))
+			Text(
+				stringResource(R.string.feature_infocenter_mega_need_combo_oral),
+				style = MaterialTheme.typography.labelMedium,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				textAlign = TextAlign.Center,
+				modifier = Modifier.weight(1f)
+			)
+		}
 		rows.forEach { (written, oral) ->
 			Row(
 				verticalAlignment = Alignment.CenterVertically,
 				modifier = Modifier
 					.fillMaxWidth()
-					.padding(horizontal = 12.dp, vertical = 4.dp)
+					.padding(horizontal = 12.dp, vertical = 3.dp)
 			) {
-				GradeBadge(written.toString(), gradeColor(written.toDouble()))
+				Box(contentAlignment = Alignment.Center, modifier = Modifier.weight(1f)) {
+					GradeBadge(written.toString(), gradeColor(written.toDouble()))
+				}
 				Text(
-					stringResource(R.string.feature_infocenter_mega_need_combo_written),
-					style = MaterialTheme.typography.bodyMedium,
-					modifier = Modifier
-						.padding(horizontal = 8.dp)
-						.weight(1f)
+					"→",
+					style = MaterialTheme.typography.bodyLarge,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					textAlign = TextAlign.Center,
+					modifier = Modifier.width(24.dp)
 				)
-				when (oral) {
-					is NeededGrade.AtLeast -> {
-						Text(
-							stringResource(R.string.feature_infocenter_mega_need_combo_oral),
-							style = MaterialTheme.typography.bodySmall,
-							color = MaterialTheme.colorScheme.onSurfaceVariant,
-							modifier = Modifier.padding(end = 8.dp)
-						)
+				Box(contentAlignment = Alignment.Center, modifier = Modifier.weight(1f)) {
+					if (oral is NeededGrade.AtLeast) {
 						GradeBadge(GradeCalculator.format(oral.value), gradeColor(oral.value))
+					} else {
+						Text(
+							stringResource(R.string.feature_infocenter_mega_need_combo_any),
+							style = MaterialTheme.typography.bodyMedium,
+							textAlign = TextAlign.Center
+						)
 					}
-
-					else -> Text(
-						stringResource(R.string.feature_infocenter_mega_need_combo_any),
-						style = MaterialTheme.typography.bodySmall,
-						color = MaterialTheme.colorScheme.onSurfaceVariant
-					)
 				}
 			}
 		}
@@ -255,10 +276,10 @@ private fun BothCombinations(grades: List<Grade>, mainSubject: Boolean, target: 
 }
 
 @Composable
-private fun GradeBadge(text: String, color: Color) {
+private fun GradeBadge(text: String, color: Color, modifier: Modifier = Modifier) {
 	Box(
 		contentAlignment = Alignment.Center,
-		modifier = Modifier
+		modifier = modifier
 			.widthIn(min = 36.dp)
 			.clip(RoundedCornerShape(8.dp))
 			.background(color)

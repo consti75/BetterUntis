@@ -188,9 +188,9 @@
 	<string name="feature_infocenter_mega_need_at_least_both">Je hebt in beide cijfers minstens een %1$s nodig voor een %2$d.</string>
 	<string name="feature_infocenter_mega_need_impossible_both">Niet haalbaar: zelfs met twee keer een 1 zou je gemiddelde %2$s zijn (voor een %1$d: onder x,5).</string>
 	<string name="feature_infocenter_mega_need_combos">Of bijvoorbeeld</string>
-	<string name="feature_infocenter_mega_need_combo_written">voor de toets</string>
-	<string name="feature_infocenter_mega_need_combo_oral">mondeling minstens</string>
-	<string name="feature_infocenter_mega_need_combo_any">mondeling maakt niet uit</string>
+	<string name="feature_infocenter_mega_need_combo_written">Toets</string>
+	<string name="feature_infocenter_mega_need_combo_oral">Mondeling minstens</string>
+	<string name="feature_infocenter_mega_need_combo_any">elk cijfer</string>
 	<string name="feature_infocenter_mega_need_try">Probeer het: welk cijfer krijg je?</string>
 	<string name="feature_infocenter_mega_need_try_average">Nieuw gemiddelde</string>
 	<string name="feature_infocenter_mega_need_try_report">Rapport %1$s</string>

@@ -178,9 +178,9 @@
 	<string name="feature_infocenter_mega_need_at_least_both">要拿到 %2$d，两次成绩都至少需要 %1$s。</string>
 	<string name="feature_infocenter_mega_need_impossible_both">无法达到：即使两次都考 1，你的平均分也是 %2$s（要得 %1$d：需低于 x.5）。</string>
 	<string name="feature_infocenter_mega_need_combos">或者例如</string>
-	<string name="feature_infocenter_mega_need_combo_written">笔试得</string>
+	<string name="feature_infocenter_mega_need_combo_written">笔试</string>
 	<string name="feature_infocenter_mega_need_combo_oral">口头至少</string>
-	<string name="feature_infocenter_mega_need_combo_any">口头任意</string>
+	<string name="feature_infocenter_mega_need_combo_any">任意</string>
 	<string name="feature_infocenter_mega_need_try">试一试：你会得几分？</string>
 	<string name="feature_infocenter_mega_need_try_average">新平均分</string>
 	<string name="feature_infocenter_mega_need_try_report">成绩单 %1$s</string>

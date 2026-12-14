@@ -584,9 +584,9 @@
     <string name="feature_infocenter_mega_need_at_least_both">Du brauchst in beiden Noten mindestens eine %1$s für eine %2$d.</string>
     <string name="feature_infocenter_mega_need_impossible_both">Nicht erreichbar: Selbst mit zwei Einsen wäre dein Schnitt %2$s (für eine %1$d: unter x,5).</string>
     <string name="feature_infocenter_mega_need_combos">Oder zum Beispiel</string>
-    <string name="feature_infocenter_mega_need_combo_written">in der Arbeit</string>
-    <string name="feature_infocenter_mega_need_combo_oral">mündlich mindestens</string>
-    <string name="feature_infocenter_mega_need_combo_any">mündlich jede Note</string>
+    <string name="feature_infocenter_mega_need_combo_written">Arbeit</string>
+    <string name="feature_infocenter_mega_need_combo_oral">Mündlich mindestens</string>
+    <string name="feature_infocenter_mega_need_combo_any">jede Note</string>
     <string name="feature_infocenter_mega_need_try">Probier aus: Welche Note bekommst du?</string>
     <string name="feature_infocenter_mega_need_try_average">Neuer Schnitt</string>
     <string name="feature_infocenter_mega_need_try_report">Zeugnis %1$s</string>

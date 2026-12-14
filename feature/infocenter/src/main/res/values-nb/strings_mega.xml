@@ -186,9 +186,9 @@
 	<string name="feature_infocenter_mega_need_at_least_both">Du trenger minst en %1$s i begge karakterene for en %2$d.</string>
 	<string name="feature_infocenter_mega_need_impossible_both">Ikke mulig: selv med to 1-ere ville snittet ditt vært %2$s (for en %1$d: under x,5).</string>
 	<string name="feature_infocenter_mega_need_combos">Eller for eksempel</string>
-	<string name="feature_infocenter_mega_need_combo_written">på prøven</string>
-	<string name="feature_infocenter_mega_need_combo_oral">muntlig minst</string>
-	<string name="feature_infocenter_mega_need_combo_any">muntlig hva som helst</string>
+	<string name="feature_infocenter_mega_need_combo_written">Prøve</string>
+	<string name="feature_infocenter_mega_need_combo_oral">Muntlig minst</string>
+	<string name="feature_infocenter_mega_need_combo_any">hvilken som helst</string>
 	<string name="feature_infocenter_mega_need_try">Prøv: hvilken karakter får du?</string>
 	<string name="feature_infocenter_mega_need_try_average">Nytt snitt</string>
 	<string name="feature_infocenter_mega_need_try_report">Vitnemål %1$s</string>

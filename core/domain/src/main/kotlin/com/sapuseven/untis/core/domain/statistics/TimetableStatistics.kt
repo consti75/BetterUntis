@@ -106,6 +106,17 @@ data class TimetableStatisticsResult(
 		}
 	}
 
+	/**
+	 * `true`, wenn alle drei Sortierungen bei den Lehrkräften mit Ausfällen dieselbe Reihenfolge
+	 * ergeben – dann sieht es so aus, als würde die Auswahl nichts tun (MEGA Untis)
+	 */
+	val ordersAgree: Boolean
+		get() {
+			fun ids(order: TeacherOrder) = teachersSorted(order).filter { it.missed > 0 }.map { it.id }
+			val fair = ids(TeacherOrder.FAIR)
+			return fair.size > 1 && fair == ids(TeacherOrder.SHARE) && fair == ids(TeacherOrder.COUNT)
+		}
+
 	companion object {
 		/** Stärke des Ausgleichs beim fairen Vergleich (in Schulstunden) */
 		const val FAIR_PRIOR_LESSONS = 10.0

@@ -163,7 +163,7 @@ internal fun StatisticsContent(
 					item(key = "empty") { InfoText(stringResource(R.string.feature_timetable_mega_stats_empty)) }
 				} else {
 					item(key = "teachers-title") { SectionTitle(stringResource(R.string.feature_timetable_mega_stats_teachers)) }
-					item(key = "teachers-order") { OrderPicker(order, onOrder) }
+					item(key = "teachers-order") { OrderPicker(order, onOrder, sameOrder = result.ordersAgree) }
 					val teachers = result.teachersSorted(order)
 					items(teachers, key = { "t-${it.id}" }) { t ->
 						TeacherCard(t, result, rank = teachers.indexOf(t), modifier = Modifier.animateItem())
@@ -315,7 +315,7 @@ private fun StackedBar(total: Int, cancelled: Int, substituted: Int, absent: Int
 
 /** Auswahl der Reihenfolge: fair verglichen, nach Anteil oder nach Anzahl */
 @Composable
-private fun OrderPicker(order: TeacherOrder, onOrder: (TeacherOrder) -> Unit) {
+private fun OrderPicker(order: TeacherOrder, onOrder: (TeacherOrder) -> Unit, sameOrder: Boolean = false) {
 	Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
 		SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
 			val orders = TeacherOrder.entries
@@ -351,6 +351,13 @@ private fun OrderPicker(order: TeacherOrder, onOrder: (TeacherOrder) -> Unit) {
 			),
 			style = MaterialTheme.typography.bodySmall,
 			color = MaterialTheme.colorScheme.onSurfaceVariant,
+			modifier = Modifier.padding(horizontal = 4.dp)
+		)
+		// Alle drei Sortierungen gleich: kurz erklären, damit es nicht wie ein Fehler wirkt
+		if (sameOrder) Text(
+			stringResource(R.string.feature_timetable_mega_stats_order_same),
+			style = MaterialTheme.typography.bodySmall,
+			color = MaterialTheme.colorScheme.tertiary,
 			modifier = Modifier.padding(horizontal = 4.dp)
 		)
 	}

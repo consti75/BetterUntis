@@ -190,4 +190,5 @@
 		<item quantity="one">no estuvo %1$d día</item>
 		<item quantity="other">no estuvo %1$d días</item>
 	</plurals>
+	<string name="feature_timetable_mega_stats_order_same">En este periodo los tres órdenes dan la misma clasificación: los profesores que faltaron perdieron casi siempre el mismo número de clases. En un periodo más largo (semestre, curso) los órdenes difieren.</string>
 </resources>

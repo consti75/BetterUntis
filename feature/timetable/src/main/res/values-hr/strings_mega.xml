@@ -184,4 +184,5 @@
 		<item quantity="few">nije bio/la %1$d dana</item>
 		<item quantity="other">nije bio/la %1$d dana</item>
 	</plurals>
+	<string name="feature_timetable_mega_stats_order_same">U ovom razdoblju sva tri redoslijeda daju isti poredak – odsutni nastavnici uglavnom su propustili jednak broj sati. U duljem razdoblju (polugodište, školska godina) redoslijedi se razlikuju.</string>
 </resources>

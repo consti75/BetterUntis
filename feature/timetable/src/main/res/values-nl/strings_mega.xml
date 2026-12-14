@@ -201,4 +201,5 @@
 		<item quantity="one">op %1$d dag afwezig</item>
 		<item quantity="other">op %1$d dagen afwezig</item>
 	</plurals>
+	<string name="feature_timetable_mega_stats_order_same">In deze periode geven alle drie de volgordes dezelfde ranglijst – de afwezige leraren misten meestal evenveel lessen. Over een langere periode (semester, schooljaar) verschillen de volgordes.</string>
 </resources>

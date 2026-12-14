@@ -97,4 +97,22 @@ class TimetableStatisticsTest {
 		assertEquals(listOf(1L, 2L, 3L), result.teachersSorted(TeacherOrder.FAIR).map { it.id })
 		assertEquals(listOf(1L, 2L, 3L), result.teachersSorted(TeacherOrder.COUNT).map { it.id })
 	}
+
+	@Test
+	fun detectsWhenAllOrdersAgree() {
+		// Wie im letzten Monat beim Nutzer: einer mit vielen Ausfällen, sonst je 2 verpasste Stunden
+		fun t(id: Long, lessons: Int, missed: Int) =
+			TeacherStatistic(id, "T$id", "T$id", lessons = lessons, cancelled = missed, substituted = 0, absent = 0, covered = 0)
+		val same = TimetableStatisticsResult(
+			LocalDate(2026, 11, 1), LocalDate(2026, 11, 30), 137, 20, 0, 0, 0,
+			listOf(t(1, 26, 8), t(2, 8, 2), t(3, 10, 2), t(4, 15, 2), t(5, 12, 0)), emptyList(), weeks = 4
+		)
+		assertEquals(true, same.ordersAgree)
+		val a = TeacherStatistic(1, "A", "A", lessons = 24, cancelled = 6, substituted = 0, absent = 0, covered = 0)
+		val b = TeacherStatistic(2, "B", "B", lessons = 6, cancelled = 2, substituted = 0, absent = 0, covered = 0)
+		val different = TimetableStatisticsResult(
+			LocalDate(2026, 11, 1), LocalDate(2026, 11, 30), 30, 8, 0, 0, 0, listOf(a, b), emptyList(), weeks = 4
+		)
+		assertEquals(false, different.ordersAgree)
+	}
 }

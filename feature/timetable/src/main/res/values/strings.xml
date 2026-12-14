@@ -618,4 +618,5 @@
         <item quantity="one">not there on %1$d day</item>
         <item quantity="other">not there on %1$d days</item>
     </plurals>
+    <string name="feature_timetable_mega_stats_order_same">In this period all three orders give the same ranking – the teachers who were missing mostly missed the same number of lessons. Over a longer period (half-year, school year) the orders differ.</string>
 </resources>

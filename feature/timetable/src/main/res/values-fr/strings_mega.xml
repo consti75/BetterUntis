@@ -176,4 +176,5 @@
 		<item quantity="one">absent·e %1$d jour</item>
 		<item quantity="other">absent·e %1$d jours</item>
 	</plurals>
+	<string name="feature_timetable_mega_stats_order_same">Sur cette période, les trois tris donnent le même classement – les enseignants absents ont surtout manqué le même nombre d’heures. Sur une période plus longue (semestre, année scolaire), les tris diffèrent.</string>
 </resources>

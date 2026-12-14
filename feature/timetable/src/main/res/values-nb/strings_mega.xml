@@ -182,4 +182,5 @@
 		<item quantity="one">borte %1$d dag</item>
 		<item quantity="other">borte %1$d dager</item>
 	</plurals>
+	<string name="feature_timetable_mega_stats_order_same">I denne perioden gir alle tre rekkefølgene samme rangering – lærerne som var borte, gikk stort sett glipp av like mange timer. Over en lengre periode (halvår, skoleår) blir rekkefølgene forskjellige.</string>
 </resources>

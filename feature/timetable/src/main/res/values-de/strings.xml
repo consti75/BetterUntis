@@ -597,4 +597,5 @@
         <item quantity="one">an %1$d Tag nicht da</item>
         <item quantity="other">an %1$d Tagen nicht da</item>
     </plurals>
+    <string name="feature_timetable_mega_stats_order_same">In diesem Zeitraum ergeben alle drei Sortierungen dieselbe Reihenfolge – die fehlenden Lehrkräfte haben meist gleich viele Stunden verpasst. Über einen längeren Zeitraum (Halbjahr, Schuljahr) unterscheiden sie sich.</string>
 </resources>

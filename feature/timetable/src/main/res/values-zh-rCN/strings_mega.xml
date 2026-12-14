@@ -184,4 +184,5 @@
 	<plurals name="feature_timetable_mega_stats_missed_days">
 		<item quantity="other">%1$d 天不在</item>
 	</plurals>
+	<string name="feature_timetable_mega_stats_order_same">在这段时间内，三种排序结果相同——缺课的老师大多缺了相同数量的课。时间更长时（学期、学年）排序会不同。</string>
 </resources>

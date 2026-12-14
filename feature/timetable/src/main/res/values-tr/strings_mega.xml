@@ -178,4 +178,5 @@
 		<item quantity="one">%1$d gün yoktu</item>
 		<item quantity="other">%1$d gün yoktu</item>
 	</plurals>
+	<string name="feature_timetable_mega_stats_order_same">Bu dönemde üç sıralama da aynı sonucu veriyor – gelmeyen öğretmenler çoğunlukla aynı sayıda ders kaçırdı. Daha uzun bir dönemde (dönem, öğretim yılı) sıralamalar farklılaşır.</string>
 </resources>

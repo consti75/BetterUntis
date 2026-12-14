@@ -1,0 +1,11 @@
+# MEGA Untis: Basis-Profil für Android (ART). Android übersetzt diesen Code schon bei der Installation
+# bzw. kurz danach in Maschinencode, statt ihn beim ersten Öffnen einer Seite erst zu interpretieren –
+# das verhindert Ruckler beim ersten Aufruf von Stundenplan, Leiste, „Mehr“, Noten usw.
+# Die Compose-Bibliotheken bringen ihr eigenes Profil mit; hier kommt der eigene Code dazu.
+HSPLcom/sapuseven/untis/**->**(**)**
+Lcom/sapuseven/untis/**;
+HSPLde/consti75/**->**(**)**
+Lde/consti75/**;
+# Glas-Unschärfe der Leiste
+HSPLdev/chrisbanes/haze/**->**(**)**
+Ldev/chrisbanes/haze/**;

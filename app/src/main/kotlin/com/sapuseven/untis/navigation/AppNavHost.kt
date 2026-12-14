@@ -1,13 +1,18 @@
 package com.sapuseven.untis.navigation
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.SizeTransform
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.OnBackPressedDispatcherOwner
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.updateTransition
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import kotlinx.coroutines.delay
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -344,6 +349,12 @@ private fun FeatureRoute.moreRoutes() = listOf(
  * Hausaufgaben, Prüfungen, Fehlzeiten und „Mehr“ als Ebene über dem Stundenplan: Der Plan bleibt
  * darunter bestehen und muss beim Zurückwechseln nicht neu aufgebaut werden – der Wechsel bleibt
  * dadurch weich. Die Daten bleiben ebenfalls geladen.
+ *
+ * MEGA Untis (Leistung): Eine einmal geöffnete Seite bleibt danach im Hintergrund bestehen und wird
+ * beim nächsten Antippen nur noch eingeblendet, statt im ersten Bild der Animation komplett neu
+ * aufgebaut zu werden (das war das Ruckeln beim Wechseln). Verdeckte Seiten werden weder vermessen
+ * noch gezeichnet und reagieren nicht auf die Zurück-Taste. „Mehr“ wird kurz nach dem Start schon
+ * still vorbereitet – es lädt nichts aus dem Internet.
  */
 @Composable
 private fun MegaTabOverlay(
@@ -353,33 +364,79 @@ private fun MegaTabOverlay(
 ) {
 	BackHandler(enabled = tab != null, onBack = onClose)
 
-	AnimatedContent(
-		targetState = tab,
-		transitionSpec = {
-			val enter = fadeIn(tween(TAB_FADE_IN_MILLIS, delayMillis = 30)) +
-					scaleIn(tween(TAB_FADE_IN_MILLIS + 60, easing = FastOutSlowInEasing), initialScale = 0.96f)
-			val exit = if (targetState == null)
-				// zurück zum Stundenplan: Seite blendet aus und wird dabei minimal kleiner
-				fadeOut(tween(TAB_FADE_IN_MILLIS)) + scaleOut(tween(TAB_FADE_IN_MILLIS), targetScale = 0.98f)
-			else fadeOut(tween(TAB_FADE_OUT_MILLIS))
-			(if (targetState == null) EnterTransition.None else enter)
-				.togetherWith(if (initialState == null) ExitTransition.None else exit)
-				.using(SizeTransform(clip = false))
-		},
-		contentAlignment = Alignment.Center,
-		modifier = Modifier.fillMaxSize(),
-		label = "megaTab"
-	) { page ->
-		when (page) {
-			null -> Box(Modifier.fillMaxSize())
-			MegaTab.HOMEWORK -> HomeworkScreen(onBackClick = onClose)
-			MegaTab.EXAMS -> ExamsScreen(onBackClick = onClose)
-			MegaTab.ABSENCES -> AbsencesScreen(onBackClick = onClose)
-			MegaTab.MORE -> more()
-			MegaTab.TIMETABLE -> Box(Modifier.fillMaxSize())
+	val visited = remember { mutableStateListOf<MegaTab>() }
+	val page = tab?.takeIf { it != MegaTab.TIMETABLE }
+	if (page != null && page !in visited) visited += page
+	LaunchedEffect(Unit) {
+		delay(PREWARM_DELAY_MILLIS)
+		if (MegaTab.MORE !in visited) visited.add(0, MegaTab.MORE)
+	}
+
+	// Zurück-Taste für verdeckte Seiten: läuft ins Leere
+	val lifecycleOwner = LocalLifecycleOwner.current
+	val inertBack = remember(lifecycleOwner) {
+		object : OnBackPressedDispatcherOwner {
+			override val onBackPressedDispatcher = OnBackPressedDispatcher()
+			override val lifecycle get() = lifecycleOwner.lifecycle
+		}
+	}
+	val realBack = LocalOnBackPressedDispatcherOwner.current
+
+	Box(Modifier.fillMaxSize()) {
+		visited.forEach { item ->
+			key(item) {
+				val shown = item == page
+				val transition = updateTransition(shown, label = "megaTab-$item")
+				val alpha by transition.animateFloat(
+					transitionSpec = {
+						if (targetState) tween(TAB_FADE_IN_MILLIS, delayMillis = 30)
+						else tween(if (page == null) TAB_FADE_IN_MILLIS else TAB_FADE_OUT_MILLIS)
+					},
+					label = "alpha"
+				) { if (it) 1f else 0f }
+				val scale by transition.animateFloat(
+					transitionSpec = {
+						if (targetState) tween(TAB_FADE_IN_MILLIS + 60, easing = FastOutSlowInEasing)
+						else tween(TAB_FADE_IN_MILLIS)
+					},
+					label = "scale"
+				) { if (it) 1f else if (page == null) 0.98f else 0.96f }
+				val active = shown || transition.currentState || transition.isRunning
+
+				CompositionLocalProvider(
+					LocalOnBackPressedDispatcherOwner provides (if (shown) realBack ?: inertBack else inertBack)
+				) {
+					Box(
+						Modifier
+							.fillMaxSize()
+							.then(
+								if (active) Modifier.graphicsLayer {
+									this.alpha = alpha
+									scaleX = scale
+									scaleY = scale
+								}
+								// verdeckt: nicht vermessen, nicht zeichnen – kostet nichts
+								else Modifier.layout { _, constraints ->
+									layout(constraints.maxWidth, constraints.maxHeight) {}
+								}
+							)
+					) {
+						when (item) {
+							MegaTab.HOMEWORK -> HomeworkScreen(onBackClick = onClose)
+							MegaTab.EXAMS -> ExamsScreen(onBackClick = onClose)
+							MegaTab.ABSENCES -> AbsencesScreen(onBackClick = onClose)
+							MegaTab.MORE -> more()
+							MegaTab.TIMETABLE -> Unit
+						}
+					}
+				}
+			}
 		}
 	}
 }
+
+/** So lange nach dem Start wird „Mehr“ still vorbereitet (der Stundenplan hat Vorrang) */
+private const val PREWARM_DELAY_MILLIS = 2_500L
 
 /**
  * Wechselt zu einem Knopf der schwebenden Leiste. Liegt der Stundenplan oben, wird die Seite nur als

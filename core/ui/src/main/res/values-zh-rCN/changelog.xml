@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_4">
+        <item>成绩按学期分开：在“成绩”页顶部选择“上学期”或“下学期”；发成绩单那天应用会自动切换</item>
+        <item>旧成绩会保留：在“以前的学年”中仍可查看和编辑；成绩计算器只计算所选学期</item>
+        <item>应用会识别学校所在的联邦州并显示该州的节假日——覆盖德国全部 16 个州</item>
+        <item>新增于 设置 → 课程表 → 学校与学期：可自行更改联邦州和学期成绩单的日期</item>
+        <item>成绩计算器：“两者”现在以小表格显示，不再有内容被截断</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_3">
         <item>成绩计算器：“如果……”部分更简单了——点一个分数，就能看到新的平均分和成绩单分数</item>
         <item>成绩计算器：新增“两者”，适用于同时给出口头成绩的考试——显示两次各需多少分，以及其他同样可行的组合</item>

@@ -73,6 +73,8 @@ everyday school life are mine.
 - Homework sorted by due date, to tick off
 - Exams with a countdown, including ones you add yourself
 - Grades per subject with average, expected report grade and a grade calculator ("What do I need?")
+- Grades split into half-years; earlier half-years and school years stay available
+- Recognises the German state of your school and shows its public holidays and report day (all 16 states, can be changed)
 - Absences with totals by reason
 - Record teachers' lateness and see statistics on cancelled lessons
 - Read and write messages (with attachments), find free rooms
@@ -150,3 +152,6 @@ MEGA Untis contributors (changes in this fork).
 This program is free software: you can redistribute it and/or modify it under the terms
 of the GNU General Public License, version 3, as published by the Free Software
 Foundation. See [LICENSE](LICENSE) for the full text.
+
+The mapping of postcodes and towns to German states comes from
+[GeoNames](https://www.geonames.org/) (licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).

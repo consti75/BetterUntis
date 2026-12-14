@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_4">
+        <item>Notak seihilekoka bereizita: Notak fitxaren goialdean «1. seihilekoa» edo «2. seihilekoa» aukeratzen duzu; txostenaren egunean aplikazioak berak aldatzen du</item>
+        <item>Nota zaharrak geratzen dira: «Aurreko ikasturteak» atalean ikusi eta editatu ditzakezu; nota-kalkulagailuak aukeratutako seihilekoa bakarrik kontatzen du</item>
+        <item>Aplikazioak zure ikastetxearen estatu federatua ezagutzen du eta bertako jaiegunak erakusten ditu, Alemaniako 16 estatuetarako</item>
+        <item>Berria Ezarpenak → Ordutegia → Ikastetxea eta seihilekoa atalean: aldatu zuk zeuk estatua eta ebaluazio-txostenaren eguna</item>
+        <item>Nota-kalkulagailua: «Biak» taula txiki gisa agertzen da orain, ez da ezer mozten</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_3">
         <item>Nota-kalkulagailua: «Eta baldin…?» atala orain errazagoa da; ukitu nota bat eta batez besteko berria eta txostenaren nota ikusiko dituzu</item>
         <item>Nota-kalkulagailua: «Biak» berria, ahozko nota ere dakarren azterketarako; bietan zer behar duzun eta balio duten beste konbinazioak erakusten ditu</item>

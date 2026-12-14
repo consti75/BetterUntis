@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_4">
+        <item>Ocjene podijeljene po polugodištima: na vrhu kartice Ocjene biraš „1. polugodište” ili „2. polugodište”; na dan svjedodžbe aplikacija sama prebacuje</item>
+        <item>Stare ocjene ostaju: pod „Ranije školske godine” i dalje ih možeš gledati i uređivati; kalkulator broji samo odabrano polugodište</item>
+        <item>Aplikacija prepoznaje saveznu pokrajinu tvoje škole i prikazuje njezine praznike – za svih 16 njemačkih pokrajina</item>
+        <item>Novo u Postavke → Raspored → Škola i polugodište: sam promijeni pokrajinu i dan polugodišnje svjedodžbe</item>
+        <item>Kalkulator ocjena: „Oboje” se sada prikazuje kao mala tablica, ništa se više ne odsijeca</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_3">
         <item>Kalkulator ocjena: dio „Što ako” sada je jednostavniji – dodirni ocjenu i vidi novi prosjek i ocjenu u svjedodžbi</item>
         <item>Kalkulator ocjena: novo „Oboje” za ispit uz koji dolazi i usmena ocjena – pokazuje što ti treba u obje i druge kombinacije koje također vrijede</item>

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_4">
+        <item>Notes séparées par semestre : en haut de l’onglet Notes, tu choisis « 1er semestre » ou « 2e semestre » ; le jour du bulletin, l’appli change toute seule</item>
+        <item>Les anciennes notes restent : sous « Années précédentes », tu peux encore les voir et les modifier ; le calculateur ne compte que le semestre choisi</item>
+        <item>L’appli reconnaît le Land de ton école et affiche ses jours fériés – pour les 16 Länder allemands</item>
+        <item>Nouveau dans Réglages → Emploi du temps → École et semestre : change toi-même le Land et le jour du bulletin semestriel</item>
+        <item>Calculateur de notes : « Les deux » s’affiche maintenant sous forme de petit tableau, plus rien n’est coupé</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_3">
         <item>Calculateur de notes : la partie « Et si… » est plus simple – touche une note et vois ta nouvelle moyenne et la note du bulletin</item>
         <item>Calculateur de notes : nouveau « Les deux » pour un contrôle qui donne aussi la note d’oral – montre ce qu’il te faut dans les deux et d’autres combinaisons qui marchent aussi</item>

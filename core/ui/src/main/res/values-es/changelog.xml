@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_4">
+        <item>Notas separadas por semestres: arriba en la pestaña Notas eliges «1.er semestre» o «2.º semestre»; el día del boletín la app cambia sola</item>
+        <item>Las notas antiguas se quedan: en «Cursos anteriores» puedes verlas y editarlas; la calculadora de notas solo cuenta el semestre elegido</item>
+        <item>La app reconoce el estado federado de tu colegio y muestra sus festivos, para los 16 estados de Alemania</item>
+        <item>Nuevo en Ajustes → Horario → Centro y semestre: cambia tú mismo el estado y el día del boletín de evaluación</item>
+        <item>Calculadora de notas: «Ambas» se muestra ahora como una pequeña tabla, ya no se corta nada</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_3">
         <item>Calculadora de notas: la parte «¿Y si…?» ahora es más sencilla; toca una nota y verás tu nueva media y la nota del boletín</item>
         <item>Calculadora de notas: nuevo «Ambas» para un examen que también trae la nota oral; muestra lo que necesitas en ambas y otras combinaciones que también sirven</item>

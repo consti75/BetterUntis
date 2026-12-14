@@ -75,6 +75,8 @@ im Schulalltag kommen von mir.
 - Hausaufgaben nach Fälligkeit, zum Abhaken
 - Prüfungen mit Countdown, auch selbst eingetragene
 - Noten pro Fach mit Schnitt, voraussichtlicher Zeugnisnote und Notenrechner („Was brauche ich?“)
+- Noten nach Halbjahren getrennt; frühere Halbjahre und Schuljahre bleiben abrufbar
+- Erkennt das Bundesland der Schule und zeigt dessen Feiertage und Zeugnistermin (alle 16 Länder, änderbar)
 - Fehlzeiten mit Summen nach Grund
 - Verspätungen von Lehrkräften erfassen und Statistik zu Ausfällen
 - Nachrichten lesen und schreiben (mit Anhängen), freie Räume finden
@@ -154,3 +156,6 @@ Dieses Programm ist freie Software: Du kannst es unter den Bedingungen der
 GNU General Public License, Version 3, wie von der Free Software Foundation
 veröffentlicht, weitergeben und/oder verändern. Den vollständigen Text findest du
 in der Datei [LICENSE](LICENSE).
+
+Die Zuordnung von Postleitzahlen und Orten zu Bundesländern stammt aus
+[GeoNames](https://www.geonames.org/) (Lizenz [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).

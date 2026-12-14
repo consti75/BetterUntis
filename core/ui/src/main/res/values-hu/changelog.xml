@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_4">
+        <item>Jegyek félévekre bontva: a Jegyek lap tetején választod az „1. félév” vagy „2. félév” részt; a bizonyítványosztás napján az app magától vált</item>
+        <item>A régi jegyek megmaradnak: a „Korábbi tanévek” alatt továbbra is megnézheted és szerkesztheted őket; a jegykalkulátor csak a választott félévet számolja</item>
+        <item>Az app felismeri az iskolád tartományát, és annak ünnepnapjait mutatja – mind a 16 német tartományra</item>
+        <item>Új a Beállítások → Órarend → Iskola és félév alatt: a tartományt és a félévi bizonyítvány napját magad is módosíthatod</item>
+        <item>Jegykalkulátor: a „Mindkettő” most kis táblázatként jelenik meg, semmi sem vágódik le</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_3">
         <item>Jegykalkulátor: a „Mi lenne, ha” rész most egyszerűbb – koppints egy jegyre, és látod az új átlagot és a bizonyítványjegyet</item>
         <item>Jegykalkulátor: új „Mindkettő” olyan dolgozathoz, amellyel szóbeli jegy is jár – megmutatja, mi kell mindkettőből, és más kombinációkat, amelyek szintén elegendők</item>

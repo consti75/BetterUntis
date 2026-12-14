@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_4">
+        <item>Oceny podzielone na półrocza: u góry karty Oceny wybierasz „1. półrocze” lub „2. półrocze”; w dniu wydania świadectw aplikacja przełącza się sama</item>
+        <item>Stare oceny zostają: w „Wcześniejszych latach szkolnych” nadal możesz je przeglądać i edytować; kalkulator liczy tylko wybrane półrocze</item>
+        <item>Aplikacja rozpoznaje kraj związkowy twojej szkoły i pokazuje jego święta – dla wszystkich 16 niemieckich krajów związkowych</item>
+        <item>Nowość w Ustawienia → Plan lekcji → Szkoła i półrocze: sam zmień kraj związkowy i dzień świadectwa półrocznego</item>
+        <item>Kalkulator ocen: „Obie” wyświetla się teraz jako mała tabela, nic nie jest już ucinane</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_3">
         <item>Kalkulator ocen: część „Co jeśli” jest teraz prostsza – dotknij oceny i zobacz nową średnią i ocenę na świadectwie</item>
         <item>Kalkulator ocen: nowe „Obie” dla sprawdzianu, z którym przychodzi też ocena ustna – pokazuje, czego potrzebujesz z obu, i inne kombinacje, które też wystarczą</item>

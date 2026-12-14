@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_4">
+        <item>Cijfers per semester gescheiden: bovenaan het tabblad Cijfers kies je ‘1e semester’ of ‘2e semester’; op de rapportdag wisselt de app vanzelf</item>
+        <item>Oude cijfers blijven: onder ‘Eerdere schooljaren’ kun je ze nog bekijken en bewerken; de cijfercalculator telt alleen het gekozen semester</item>
+        <item>De app herkent de deelstaat van je school en toont de feestdagen daarvan – voor alle 16 Duitse deelstaten</item>
+        <item>Nieuw onder Instellingen → Rooster → School en halfjaar: verander zelf de deelstaat en de dag van het halfjaarrapport</item>
+        <item>Cijfercalculator: ‘Beide’ verschijnt nu als een kleine tabel, er wordt niets meer afgesneden</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_3">
         <item>Cijfercalculator: het deel „Wat als” is nu eenvoudiger – tik op een cijfer en zie je nieuwe gemiddelde en rapportcijfer</item>
         <item>Cijfercalculator: nieuw „Beide” voor een toets waarbij je ook het mondelinge cijfer krijgt – toont wat je in beide nodig hebt en andere combinaties die ook volstaan</item>

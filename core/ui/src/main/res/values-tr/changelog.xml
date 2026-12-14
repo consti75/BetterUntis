@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_4">
+        <item>Notlar dönemlere ayrıldı: Notlar sekmesinin üstünde “1. dönem” veya “2. dönem” seçersin; karne günü uygulama kendisi geçer</item>
+        <item>Eski notlar kalır: “Önceki öğretim yılları” altında onları görmeye ve düzenlemeye devam edebilirsin; not hesaplayıcı yalnızca seçilen dönemi sayar</item>
+        <item>Uygulama okulunun bulunduğu eyaleti tanır ve oranın resmi tatillerini gösterir – Almanya’nın 16 eyaletinin hepsi için</item>
+        <item>Ayarlar → Ders programı → Okul ve dönem altında yeni: eyaleti ve dönem karnesinin gününü kendin değiştir</item>
+        <item>Not hesaplayıcı: “İkisi de” artık küçük bir tablo olarak görünür, hiçbir şey kesilmez</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_3">
         <item>Not hesaplayıcı: “Ya … olursa” bölümü artık daha kolay – bir nota dokun, yeni ortalaman ve karne notun görünsün</item>
         <item>Not hesaplayıcı: sözlü notu da getiren sınavlar için yeni “İkisi de” – ikisinde de ne gerektiğini ve yine yeten diğer kombinasyonları gösterir</item>

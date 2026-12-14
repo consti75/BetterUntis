@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_4">
+        <item>Karakterer delt i halvår: øverst i Karakterer-fanen velger du «1. halvår» eller «2. halvår»; på vurderingsdagen bytter appen selv</item>
+        <item>Gamle karakterer blir værende: under «Tidligere skoleår» kan du fortsatt se og endre dem; karakterkalkulatoren teller bare valgt halvår</item>
+        <item>Appen gjenkjenner delstaten skolen din ligger i og viser helligdagene der – for alle 16 tyske delstater</item>
+        <item>Nytt under Innstillinger → Timeplan → Skole og halvår: endre selv delstat og dagen for halvårsvurderingen</item>
+        <item>Karakterkalkulator: «Begge» vises nå som en liten tabell, ingenting blir kuttet lenger</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_3">
         <item>Karakterkalkulator: «Hva om»-delen er nå enklere – trykk på en karakter og se nytt snitt og vitnemålskarakter</item>
         <item>Karakterkalkulator: nytt «Begge» for en prøve som også gir muntlig karakter – viser hva du trenger i begge, og andre kombinasjoner som også holder</item>

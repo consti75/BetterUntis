@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_4">
+        <item>Grades are now split into half-years: at the top of the Grades tab you choose “1st half-year” or “2nd half-year”; on report day the app switches by itself</item>
+        <item>Older grades stay: under “Earlier school years” you can still view and edit them; the grade calculator only counts the chosen half-year</item>
+        <item>The app recognises the federal state of your school and shows its public holidays – for all 16 German states</item>
+        <item>New under Settings → Timetable → School &amp; half-year: change the state and the date of the half-year report yourself</item>
+        <item>Grade calculator: “Both” is now shown as a small table, nothing gets cut off any more</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_3">
         <item>Grade calculator: the “What if” part is now easier – tap a grade and see your new average and report grade</item>
         <item>Grade calculator: new “Both” for a test that also brings the oral grade – shows what you need in both, and other combinations that also work</item>

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_4">
+        <item>Noten nach Halbjahren getrennt: Oben im Noten-Tab wählst du „1. Halbjahr“ oder „2. Halbjahr“; am Zeugnistag wechselt die App von selbst</item>
+        <item>Alte Noten bleiben: Unter „Frühere Schuljahre“ kannst du sie weiter ansehen und bearbeiten; der Notenrechner zählt nur das gewählte Halbjahr</item>
+        <item>Die App erkennt das Bundesland deiner Schule und zeigt dessen Feiertage – für alle 16 Bundesländer</item>
+        <item>Neu unter Einstellungen → Stundenplan → Schule &amp; Halbjahr: Bundesland und Tag des Halbjahreszeugnisses selbst ändern</item>
+        <item>Notenrechner: „Beides“ erscheint jetzt als kleine Tabelle, nichts wird mehr abgeschnitten</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_3">
         <item>Notenrechner: Der „Was wäre, wenn“-Teil ist jetzt einfacher – Note antippen, dann stehen neuer Schnitt und Zeugnisnote da</item>
         <item>Notenrechner: neu „Beides“ für eine Arbeit, mit der auch die mündliche Note kommt – zeigt, was du in beiden brauchst, und andere Kombinationen, die auch reichen</item>

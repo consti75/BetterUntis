@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_3">
+        <item>Not hesaplayıcı: “Ya … olursa” bölümü artık daha kolay – bir nota dokun, yeni ortalaman ve karne notun görünsün</item>
+        <item>Not hesaplayıcı: sözlü notu da getiren sınavlar için yeni “İkisi de” – ikisinde de ne gerektiğini ve yine yeten diğer kombinasyonları gösterir</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_2">
         <item>Cam görünümü → Enerji tasarrufu altında yeni: pil tasarrufu açıkken daha az efekt – cam bulanıklığı yok ve geçişler daha kısa (varsayılan olarak açık, kapatılabilir)</item>
         <item>İsteğe bağlı: pil %20\'nin altındayken de efektleri azalt</item>

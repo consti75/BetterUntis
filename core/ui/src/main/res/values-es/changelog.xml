@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_3">
+        <item>Calculadora de notas: la parte «¿Y si…?» ahora es más sencilla; toca una nota y verás tu nueva media y la nota del boletín</item>
+        <item>Calculadora de notas: nuevo «Ambas» para un examen que también trae la nota oral; muestra lo que necesitas en ambas y otras combinaciones que también sirven</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_2">
         <item>Nuevo en Efecto cristal → Ahorro de energía: menos efectos mientras el ahorro de batería está activado; sin desenfoque del cristal y transiciones más cortas (activado por defecto, se puede desactivar)</item>
         <item>Opcional: reducir los efectos también cuando la batería está por debajo del 20 %</item>

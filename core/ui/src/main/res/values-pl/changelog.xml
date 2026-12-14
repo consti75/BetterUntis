@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_3">
+        <item>Kalkulator ocen: część „Co jeśli” jest teraz prostsza – dotknij oceny i zobacz nową średnią i ocenę na świadectwie</item>
+        <item>Kalkulator ocen: nowe „Obie” dla sprawdzianu, z którym przychodzi też ocena ustna – pokazuje, czego potrzebujesz z obu, i inne kombinacje, które też wystarczą</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_2">
         <item>Nowość w Efekt szkła → Oszczędzanie energii: mniej efektów, gdy oszczędzanie baterii jest włączone – bez rozmycia szkła i krótsze przejścia (domyślnie włączone, można wyłączyć)</item>
         <item>Opcjonalnie: ograniczaj efekty także, gdy bateria spadnie poniżej 20 %</item>

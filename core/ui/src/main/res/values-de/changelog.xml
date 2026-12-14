@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_3">
+        <item>Notenrechner: Der „Was wäre, wenn“-Teil ist jetzt einfacher – Note antippen, dann stehen neuer Schnitt und Zeugnisnote da</item>
+        <item>Notenrechner: neu „Beides“ für eine Arbeit, mit der auch die mündliche Note kommt – zeigt, was du in beiden brauchst, und andere Kombinationen, die auch reichen</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_2">
         <item>Neu unter Glas-Optik → Energiesparen: weniger Effekte, solange der Energiesparmodus an ist – keine Glas-Unschärfe und kürzere Übergänge (standardmäßig an, abschaltbar)</item>
         <item>Auf Wunsch: Effekte auch reduzieren, wenn der Akku unter 20 % ist</item>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_3">
+        <item>Nota-kalkulagailua: «Eta baldin…?» atala orain errazagoa da; ukitu nota bat eta batez besteko berria eta txostenaren nota ikusiko dituzu</item>
+        <item>Nota-kalkulagailua: «Biak» berria, ahozko nota ere dakarren azterketarako; bietan zer behar duzun eta balio duten beste konbinazioak erakusten ditu</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_2">
         <item>Berria Beira itxura → Energia aurreztea atalean: efektu gutxiago bateria aurrezteko modua aktibatuta dagoen bitartean; beiraren lausotzerik ez eta trantsizio laburragoak (lehenetsiz aktibatuta, desaktiba daiteke)</item>
         <item>Aukeran: efektuak murriztu bateria % 20tik behera dagoenean ere</item>

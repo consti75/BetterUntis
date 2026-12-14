@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_3">
+        <item>Cijfercalculator: het deel „Wat als” is nu eenvoudiger – tik op een cijfer en zie je nieuwe gemiddelde en rapportcijfer</item>
+        <item>Cijfercalculator: nieuw „Beide” voor een toets waarbij je ook het mondelinge cijfer krijgt – toont wat je in beide nodig hebt en andere combinaties die ook volstaan</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_2">
         <item>Nieuw onder Glaseffect → Energiebesparing: minder effecten zolang batterijbesparing aan staat – geen glasvervaging en kortere overgangen (standaard aan, uit te zetten)</item>
         <item>Optioneel: effecten ook beperken als de batterij onder 20 % is</item>

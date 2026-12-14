@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_3">
+        <item>Jegykalkulátor: a „Mi lenne, ha” rész most egyszerűbb – koppints egy jegyre, és látod az új átlagot és a bizonyítványjegyet</item>
+        <item>Jegykalkulátor: új „Mindkettő” olyan dolgozathoz, amellyel szóbeli jegy is jár – megmutatja, mi kell mindkettőből, és más kombinációkat, amelyek szintén elegendők</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_2">
         <item>Új az Üveghatás → Energiatakarékosság alatt: kevesebb effektus, amíg az energiatakarékos mód be van kapcsolva – nincs üvegelmosás, rövidebb átmenetek (alapból bekapcsolva, kikapcsolható)</item>
         <item>Igény szerint: az effektusok csökkentése 20 % alatti akkumulátorszintnél is</item>

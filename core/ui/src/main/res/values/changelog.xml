@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_3">
+        <item>Grade calculator: the “What if” part is now easier – tap a grade and see your new average and report grade</item>
+        <item>Grade calculator: new “Both” for a test that also brings the oral grade – shows what you need in both, and other combinations that also work</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_2">
         <item>New option under Glass look → Battery saving: fewer effects while battery saver is on – no glass blur and shorter transitions (on by default, can be switched off)</item>
         <item>Optional: also reduce effects when the battery is below 20 %</item>

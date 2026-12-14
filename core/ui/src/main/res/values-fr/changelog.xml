@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_3">
+        <item>Calculateur de notes : la partie « Et si… » est plus simple – touche une note et vois ta nouvelle moyenne et la note du bulletin</item>
+        <item>Calculateur de notes : nouveau « Les deux » pour un contrôle qui donne aussi la note d’oral – montre ce qu’il te faut dans les deux et d’autres combinaisons qui marchent aussi</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_2">
         <item>Nouveau dans Effet verre → Économie d’énergie : moins d’effets tant que l’économiseur de batterie est actif – pas de flou du verre et des transitions plus courtes (activé par défaut, désactivable)</item>
         <item>En option : réduire aussi les effets quand la batterie est sous 20 %</item>

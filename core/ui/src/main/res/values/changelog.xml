@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_7">
+        <item>Smoother switching in the bar: Homework, Exams &amp; grades, Absences and More are no longer rebuilt every time you tap them – once opened, they stay ready in the background</item>
+        <item>“More” is prepared quietly shortly after the start, so it opens without delay the first time too</item>
+        <item>Android now translates the app’s code in advance after installing, so pages no longer stutter the first time you open them</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_6">
         <item>Faster app: the code is now optimised when it is built – pages open more smoothly and the download is about half as big</item>
         <item>Pages under “More” (choose timetable, statistics …) open without the long blurry crossfade</item>

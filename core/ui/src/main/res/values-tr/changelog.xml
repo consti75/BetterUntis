@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_7">
+        <item>Çubukta daha akıcı geçiş: Ödevler, Sınavlar ve notlar, Devamsızlıklar ve Daha fazla artık her dokunuşta yeniden oluşturulmuyor – bir kez açıldıktan sonra arka planda hazır bekliyor</item>
+        <item>“Daha fazla” başlatmadan kısa süre sonra sessizce hazırlanır, böylece ilk seferde de beklemeden açılır</item>
+        <item>Android artık kurulumdan sonra uygulamanın kodunu önceden derliyor – sayfalar ilk açılışta takılmıyor</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_6">
         <item>Daha hızlı uygulama: kod artık derlenirken optimize ediliyor – sayfalar daha akıcı açılıyor ve indirme boyutu yarı yarıya küçüldü</item>
         <item>“Daha fazla” altındaki sayfalar (ders programı seç, istatistik …) uzun ve bulanık geçiş olmadan açılır</item>

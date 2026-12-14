@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_7">
+        <item>Changement plus fluide dans la barre : Devoirs, Contrôles et notes, Absences et Plus ne sont plus reconstruits à chaque appui – une fois ouverts, ils restent prêts en arrière-plan</item>
+        <item>« Plus » est préparé discrètement peu après le démarrage et s’ouvre donc sans attendre dès la première fois</item>
+        <item>Android compile désormais le code de l’appli à l’avance après l’installation – les pages ne saccadent plus à la première ouverture</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_6">
         <item>Appli plus rapide : le code est désormais optimisé à la compilation – les pages s’ouvrent plus fluidement et le téléchargement est deux fois plus léger</item>
         <item>Les pages sous « Plus » (choisir l’emploi du temps, statistiques…) s’ouvrent sans long fondu flou</item>

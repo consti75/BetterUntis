@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_7">
+        <item>Barrako aldaketa arinagoa: Etxeko lanak, Azterketak eta notak, Hutsegiteak eta Gehiago ez dira berreraikitzen sakatzen dituzun bakoitzean; behin irekita, atzealdean prest geratzen dira</item>
+        <item>«Gehiago» isilean prestatzen da abiarazi eta gutxira, eta lehen aldian ere atzerapenik gabe irekitzen da</item>
+        <item>Android-ek aplikazioaren kodea aldez aurretik itzultzen du instalatu ondoren; orriek ez dute jada kolpekarik egiten lehen aldiz irekitzean</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_6">
         <item>Aplikazio azkarragoa: kodea orain optimizatu egiten da eraikitzean; orriak arinago irekitzen dira eta deskarga erdia da</item>
         <item>«Gehiago» ataleko orriak (ordutegia aukeratu, estatistikak…) lausotze luzerik gabe irekitzen dira</item>

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_7">
+        <item>Soepeler wisselen in de balk: Huiswerk, Toetsen en cijfers, Afwezigheden en Meer worden niet meer bij elke tik opnieuw opgebouwd – eenmaal geopend blijven ze klaar op de achtergrond</item>
+        <item>‘Meer’ wordt kort na het starten al stil voorbereid en opent daardoor ook de eerste keer zonder vertraging</item>
+        <item>Android vertaalt de code van de app nu al na de installatie vooraf – pagina’s haperen niet meer als je ze voor het eerst opent</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_6">
         <item>Snellere app: de code wordt nu bij het bouwen geoptimaliseerd – pagina’s openen soepeler en de download is ongeveer half zo groot</item>
         <item>Pagina’s onder ‘Meer’ (rooster kiezen, statistieken …) openen zonder lange, wazige overgang</item>

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_7">
+        <item>Płynniejsze przełączanie na pasku: Zadania, Sprawdziany i oceny, Nieobecności i Więcej nie są już budowane od nowa przy każdym dotknięciu – raz otwarte czekają gotowe w tle</item>
+        <item>„Więcej” jest po cichu przygotowywane krótko po starcie, więc także za pierwszym razem otwiera się bez opóźnienia</item>
+        <item>Android tłumaczy teraz kod aplikacji z wyprzedzeniem po instalacji – strony nie przycinają się już przy pierwszym otwarciu</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_6">
         <item>Szybsza aplikacja: kod jest teraz optymalizowany przy budowaniu – strony otwierają się płynniej, a plik do pobrania jest o połowę mniejszy</item>
         <item>Strony w „Więcej” (wybór planu, statystyki…) otwierają się bez długiego, rozmytego przenikania</item>

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_7">
+        <item>Flüssigerer Wechsel in der Leiste: Hausaufgaben, Prüfungen &amp; Noten, Fehlzeiten und Mehr werden nicht mehr bei jedem Antippen neu aufgebaut – einmal geöffnet, bleiben sie im Hintergrund bereit</item>
+        <item>„Mehr“ wird kurz nach dem Start schon still vorbereitet und öffnet sich dadurch auch beim ersten Mal ohne Verzögerung</item>
+        <item>Android übersetzt den Code der App jetzt schon nach der Installation vorab – Seiten ruckeln beim ersten Öffnen nicht mehr</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_6">
         <item>Schnellere App: Der Code wird beim Bauen jetzt optimiert – Seiten öffnen flüssiger und der Download ist etwa halb so groß</item>
         <item>Seiten unter „Mehr“ (Stundenplan wählen, Statistik …) öffnen ohne langes, unscharfes Überblenden</item>

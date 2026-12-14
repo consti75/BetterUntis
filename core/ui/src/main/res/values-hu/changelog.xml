@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_7">
+        <item>Simább váltás a sávban: a Házi feladatok, Dolgozatok és jegyek, Hiányzások és Továbbiak nem épülnek újra minden koppintáskor – egyszer megnyitva készenlétben maradnak a háttérben</item>
+        <item>A „Továbbiak” az indítás után röviddel csendben előkészül, így első alkalommal is késlekedés nélkül nyílik meg</item>
+        <item>Az Android mostantól telepítés után előre lefordítja az app kódját – az oldalak első megnyitáskor sem akadoznak</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_6">
         <item>Gyorsabb app: a kód most optimalizálva készül – az oldalak simábban nyílnak, a letöltés feleakkora</item>
         <item>A „Továbbiak” alatti oldalak (órarend választása, statisztika…) hosszú, homályos áttűnés nélkül nyílnak</item>

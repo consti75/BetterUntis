@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_7">
+        <item>底栏切换更流畅：作业、考试与成绩、缺勤和“更多”不再每次点击都重新构建——打开一次后会在后台保持就绪</item>
+        <item>启动后不久会在后台悄悄准备好“更多”，所以第一次打开也没有延迟</item>
+        <item>安装后 Android 会提前编译应用代码——页面第一次打开时不再卡顿</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_6">
         <item>应用更快：现在构建时会优化代码——页面打开更流畅，下载大小约减半</item>
         <item>“更多”下的页面（选择课程表、统计……）打开时不再有长时间模糊的淡入淡出</item>

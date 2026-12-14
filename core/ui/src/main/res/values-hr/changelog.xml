@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_7">
+        <item>Glađe prebacivanje u traci: Zadaće, Ispiti i ocjene, Izostanci i Više više se ne grade iznova pri svakom dodiru – kad se jednom otvore, ostaju spremni u pozadini</item>
+        <item>„Više” se tiho pripremi ubrzo nakon pokretanja pa se i prvi put otvara bez čekanja</item>
+        <item>Android sada nakon instalacije unaprijed prevodi kod aplikacije – stranice više ne trzaju pri prvom otvaranju</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_6">
         <item>Brža aplikacija: kod se sada optimizira pri izradi – stranice se otvaraju glađe, a preuzimanje je upola manje</item>
         <item>Stranice pod „Više” (odabir rasporeda, statistika…) otvaraju se bez dugog mutnog pretapanja</item>

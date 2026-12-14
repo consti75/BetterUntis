@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_7">
+        <item>Cambio más fluido en la barra: Deberes, Exámenes y notas, Ausencias y Más ya no se reconstruyen cada vez que los tocas; una vez abiertos, quedan listos en segundo plano</item>
+        <item>«Más» se prepara en silencio poco después de iniciar, así se abre sin retraso también la primera vez</item>
+        <item>Android traduce ahora el código de la app por adelantado tras instalarla; las páginas ya no dan tirones la primera vez que las abres</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_6">
         <item>App más rápida: el código ahora se optimiza al compilarlo; las páginas se abren con más fluidez y la descarga ocupa la mitad</item>
         <item>Las páginas de «Más» (elegir horario, estadísticas…) se abren sin el largo fundido borroso</item>

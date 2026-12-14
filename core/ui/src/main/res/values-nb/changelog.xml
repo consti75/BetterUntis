@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_7">
+        <item>Jevnere bytte i linjen: Lekser, Prøver og karakterer, Fravær og Mer bygges ikke lenger opp på nytt hver gang du trykker – når de først er åpnet, står de klare i bakgrunnen</item>
+        <item>«Mer» klargjøres stille kort tid etter oppstart og åpnes derfor uten forsinkelse også første gang</item>
+        <item>Android oversetter nå appens kode på forhånd etter installasjonen – sidene hakker ikke lenger første gang du åpner dem</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_6">
         <item>Raskere app: koden optimaliseres nå når den bygges – sidene åpnes jevnere og nedlastingen er omtrent halvparten så stor</item>
         <item>Sider under «Mer» (velg timeplan, statistikk …) åpnes uten lang, uskarp overgang</item>

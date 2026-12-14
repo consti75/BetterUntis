@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_0">
+        <item>Stabile Version: Alle Verbesserungen der Test-Versionen 2.8.1 bis 2.8.8 sind jetzt für alle enthalten (siehe die Einträge darunter)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_8">
         <item>Ferienwochen im Stundenplan wischen flüssiger: Die Ferienbilder werden einmal gemalt und danach wiederverwendet, statt jedes Mal neu gezeichnet zu werden</item>
     </string-array>

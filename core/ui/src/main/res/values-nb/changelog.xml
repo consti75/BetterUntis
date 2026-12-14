@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_0">
+        <item>Stabil versjon: alle forbedringene fra testversjonene 2.8.1 til 2.8.8 er nå med for alle (se oppføringene under)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_8">
         <item>Ferieuker i timeplanen blar jevnere: feriebildene tegnes én gang og brukes deretter på nytt i stedet for å tegnes på nytt hver gang</item>
     </string-array>

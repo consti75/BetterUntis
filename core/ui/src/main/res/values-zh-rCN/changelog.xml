@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_0">
+        <item>稳定版：测试版 2.8.1 至 2.8.8 的所有改进现已面向所有人提供（见下方条目）</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_8">
         <item>课表中的假期周滑动更流畅：假期图案只绘制一次，之后重复使用，而不是每次都重新绘制</item>
     </string-array>

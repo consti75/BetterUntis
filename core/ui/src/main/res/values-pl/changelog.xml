@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_0">
+        <item>Wersja stabilna: wszystkie ulepszenia z wersji testowych 2.8.1–2.8.8 są teraz dostępne dla wszystkich (zobacz wpisy poniżej)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_8">
         <item>Tygodnie ferii w planie lekcji przewijają się płynniej: obrazki ferii są rysowane raz, a potem używane ponownie zamiast rysowania ich za każdym razem od nowa</item>
     </string-array>

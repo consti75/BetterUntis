@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_0">
+        <item>Kararlı sürüm: 2.8.1\'den 2.8.8\'e kadar test sürümlerinin tüm iyileştirmeleri artık herkes için dahil (aşağıdaki girişlere bak)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_8">
         <item>Ders programındaki tatil haftaları daha akıcı kayar: tatil resimleri bir kez çizilip sonra yeniden kullanılır, her seferinde baştan çizilmez</item>
     </string-array>

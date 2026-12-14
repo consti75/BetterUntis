@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_0">
+        <item>Stabilna verzija: sva poboljšanja testnih verzija od 2.8.1 do 2.8.8 sada su uključena za sve (pogledaj stavke ispod)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_8">
         <item>Tjedni praznika u rasporedu glađe se listaju: slike praznika iscrtaju se jednom i zatim ponovno koriste umjesto da se svaki put crtaju iznova</item>
     </string-array>

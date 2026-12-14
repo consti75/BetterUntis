@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_0">
+        <item>Versión estable: todas las mejoras de las versiones de prueba 2.8.1 a 2.8.8 ya están incluidas para todos (consulta las entradas de abajo)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_8">
         <item>Las semanas de vacaciones del horario se deslizan con más fluidez: los dibujos de vacaciones se pintan una vez y luego se reutilizan en lugar de redibujarse cada vez</item>
     </string-array>

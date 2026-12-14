@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_8">
+        <item>Ferieuker i timeplanen blar jevnere: feriebildene tegnes én gang og brukes deretter på nytt i stedet for å tegnes på nytt hver gang</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_7">
         <item>Jevnere bytte i linjen: Lekser, Prøver og karakterer, Fravær og Mer bygges ikke lenger opp på nytt hver gang du trykker – når de først er åpnet, står de klare i bakgrunnen</item>
         <item>«Mer» klargjøres stille kort tid etter oppstart og åpnes derfor uten forsinkelse også første gang</item>

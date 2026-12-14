@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_8">
+        <item>Ferienwochen im Stundenplan wischen flüssiger: Die Ferienbilder werden einmal gemalt und danach wiederverwendet, statt jedes Mal neu gezeichnet zu werden</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_7">
         <item>Flüssigerer Wechsel in der Leiste: Hausaufgaben, Prüfungen &amp; Noten, Fehlzeiten und Mehr werden nicht mehr bei jedem Antippen neu aufgebaut – einmal geöffnet, bleiben sie im Hintergrund bereit</item>
         <item>„Mehr“ wird kurz nach dem Start schon still vorbereitet und öffnet sich dadurch auch beim ersten Mal ohne Verzögerung</item>

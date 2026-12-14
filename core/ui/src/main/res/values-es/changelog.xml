@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_8">
+        <item>Las semanas de vacaciones del horario se deslizan con más fluidez: los dibujos de vacaciones se pintan una vez y luego se reutilizan en lugar de redibujarse cada vez</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_7">
         <item>Cambio más fluido en la barra: Deberes, Exámenes y notas, Ausencias y Más ya no se reconstruyen cada vez que los tocas; una vez abiertos, quedan listos en segundo plano</item>
         <item>«Más» se prepara en silencio poco después de iniciar, así se abre sin retraso también la primera vez</item>

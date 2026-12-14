@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_8">
+        <item>Tjedni praznika u rasporedu glađe se listaju: slike praznika iscrtaju se jednom i zatim ponovno koriste umjesto da se svaki put crtaju iznova</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_7">
         <item>Glađe prebacivanje u traci: Zadaće, Ispiti i ocjene, Izostanci i Više više se ne grade iznova pri svakom dodiru – kad se jednom otvore, ostaju spremni u pozadini</item>
         <item>„Više” se tiho pripremi ubrzo nakon pokretanja pa se i prvi put otvara bez čekanja</item>

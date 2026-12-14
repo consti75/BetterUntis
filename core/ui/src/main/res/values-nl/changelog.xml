@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_8">
+        <item>Vakantieweken in het rooster scrollen soepeler: de vakantieplaatjes worden één keer getekend en daarna hergebruikt in plaats van telkens opnieuw getekend</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_7">
         <item>Soepeler wisselen in de balk: Huiswerk, Toetsen en cijfers, Afwezigheden en Meer worden niet meer bij elke tik opnieuw opgebouwd – eenmaal geopend blijven ze klaar op de achtergrond</item>
         <item>‘Meer’ wordt kort na het starten al stil voorbereid en opent daardoor ook de eerste keer zonder vertraging</item>

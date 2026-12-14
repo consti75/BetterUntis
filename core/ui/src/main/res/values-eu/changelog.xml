@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_8">
+        <item>Ordutegiko opor-asteak arinago mugitzen dira: opor-irudiak behin margotzen dira eta gero berrerabili egiten dira, aldi bakoitzean berriro marraztu beharrean</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_7">
         <item>Barrako aldaketa arinagoa: Etxeko lanak, Azterketak eta notak, Hutsegiteak eta Gehiago ez dira berreraikitzen sakatzen dituzun bakoitzean; behin irekita, atzealdean prest geratzen dira</item>
         <item>«Gehiago» isilean prestatzen da abiarazi eta gutxira, eta lehen aldian ere atzerapenik gabe irekitzen da</item>

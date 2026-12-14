@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_8">
+        <item>Holiday weeks in the timetable scroll more smoothly: the holiday pictures are painted once and then reused instead of being redrawn every time</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_7">
         <item>Smoother switching in the bar: Homework, Exams &amp; grades, Absences and More are no longer rebuilt every time you tap them – once opened, they stay ready in the background</item>
         <item>“More” is prepared quietly shortly after the start, so it opens without delay the first time too</item>

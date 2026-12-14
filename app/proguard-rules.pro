@@ -80,3 +80,15 @@
 -dontwarn javax.lang.model.util.Types
 -dontwarn javax.tools.Diagnostic$Kind
 -dontwarn org.slf4j.impl.StaticLoggerBinder
+
+# MEGA Untis: R8 nur zum Optimieren und Verkleinern – Klassennamen bleiben, damit
+# Fehlerprotokolle lesbar bleiben und nichts über Reflexion kaputtgeht
+-dontobfuscate
+
+# Einstellungen (Proto-DataStore): protobuf-lite liest die Felder per Reflexion
+-keep class * extends com.google.protobuf.GeneratedMessageLite { *; }
+
+# Alle eigenen serialisierbaren Klassen (Sicherung, Navigation, Netzwerk, Uhr-Abgleich)
+-keep @kotlinx.serialization.Serializable class com.sapuseven.untis.** { *; }
+-keep @kotlinx.serialization.Serializable class de.consti75.** { *; }
+-keepclassmembers enum com.sapuseven.untis.** { *; }

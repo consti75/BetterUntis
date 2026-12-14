@@ -67,8 +67,9 @@ android {
 		}
 
 		release {
-			// Code-Verkleinerung (R8) vorerst aus: robuster, solange wir viel an der API ändern.
-			isMinifyEnabled = false
+			// R8 optimiert den Code (spürbar flüssiger, kleinere APK). Namen bleiben erhalten
+			// (-dontobfuscate in proguard-rules.pro), damit Fehlerprotokolle lesbar bleiben.
+			isMinifyEnabled = true
 			isShrinkResources = false
 			proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
 

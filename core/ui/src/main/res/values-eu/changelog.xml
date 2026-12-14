@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_6">
+        <item>Aplikazio azkarragoa: kodea orain optimizatu egiten da eraikitzean; orriak arinago irekitzen dira eta deskarga erdia da</item>
+        <item>«Gehiago» ataleko orriak (ordutegia aukeratu, estatistikak…) lausotze luzerik gabe irekitzen dira</item>
+        <item>Nota-kalkulagailua: «Probatu»-ra aldatzea garbi irristatzen da, leihoak ez du tamainaz salto egiten</item>
+        <item>Estatistikak: ohar batek azaltzen du hiru ordenek sailkapen bera ematen dutenean (askotan hilabete bakarrean)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_5">
         <item>Nota-kalkulagailua txukunago: «Probatu» atalak orain bere orria du; sakatu behean «Probatu», eta «Atzera» sakatuta itzuliko zara</item>
     </string-array>

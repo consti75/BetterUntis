@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_6">
+        <item>Brža aplikacija: kod se sada optimizira pri izradi – stranice se otvaraju glađe, a preuzimanje je upola manje</item>
+        <item>Stranice pod „Više” (odabir rasporeda, statistika…) otvaraju se bez dugog mutnog pretapanja</item>
+        <item>Kalkulator ocjena: prijelaz na „Isprobaj” glatko klizi, prozor više ne skače u veličini</item>
+        <item>Statistika: napomena objašnjava kada sva tri redoslijeda daju isti poredak (često u samo jednom mjesecu)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_5">
         <item>Kalkulator ocjena je pregledniji: „Isprobaj” sada ima svoju stranicu – dodirni „Isprobaj” dolje, „Natrag” te vraća</item>
     </string-array>

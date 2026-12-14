@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_6">
+        <item>Raskere app: koden optimaliseres nå når den bygges – sidene åpnes jevnere og nedlastingen er omtrent halvparten så stor</item>
+        <item>Sider under «Mer» (velg timeplan, statistikk …) åpnes uten lang, uskarp overgang</item>
+        <item>Karakterkalkulator: byttet til «Prøv selv» glir rent, vinduet hopper ikke lenger i størrelse</item>
+        <item>Statistikk: en merknad forklarer når alle tre rekkefølgene gir samme rangering (ofte over bare én måned)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_5">
         <item>Ryddigere karakterkalkulator: «Prøv selv» har nå sin egen side – trykk «Prøv selv» nederst, «Tilbake» tar deg tilbake</item>
     </string-array>

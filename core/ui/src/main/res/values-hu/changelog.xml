@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_6">
+        <item>Gyorsabb app: a kód most optimalizálva készül – az oldalak simábban nyílnak, a letöltés feleakkora</item>
+        <item>A „Továbbiak” alatti oldalak (órarend választása, statisztika…) hosszú, homályos áttűnés nélkül nyílnak</item>
+        <item>Jegykalkulátor: a „Kipróbálás” oldalra váltás simán csúszik, az ablak mérete nem ugrál</item>
+        <item>Statisztika: megjegyzés jelzi, ha mindhárom sorrend ugyanazt a rangsort adja (gyakran egy hónapnál)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_5">
         <item>Átláthatóbb jegykalkulátor: a „Kipróbálás” most külön oldalon van – koppints lent a „Kipróbálás” gombra, a „Vissza” visszavisz</item>
     </string-array>

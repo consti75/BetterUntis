@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_6">
+        <item>应用更快：现在构建时会优化代码——页面打开更流畅，下载大小约减半</item>
+        <item>“更多”下的页面（选择课程表、统计……）打开时不再有长时间模糊的淡入淡出</item>
+        <item>成绩计算器：切换到“试一试”时平滑滑动，窗口大小不再跳动</item>
+        <item>统计：当三种排序结果相同时（常见于只有一个月），会有提示说明</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_5">
         <item>成绩计算器更整洁：“试一试”现在有单独的一页——点底部的“试一试”，点“返回”回去</item>
     </string-array>

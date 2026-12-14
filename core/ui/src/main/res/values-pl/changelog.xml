@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_6">
+        <item>Szybsza aplikacja: kod jest teraz optymalizowany przy budowaniu – strony otwierają się płynniej, a plik do pobrania jest o połowę mniejszy</item>
+        <item>Strony w „Więcej” (wybór planu, statystyki…) otwierają się bez długiego, rozmytego przenikania</item>
+        <item>Kalkulator ocen: przejście do „Wypróbuj” płynnie przesuwa stronę, okno nie skacze już rozmiarem</item>
+        <item>Statystyki: uwaga wyjaśnia, kiedy wszystkie trzy sortowania dają tę samą kolejność (często przy jednym miesiącu)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_5">
         <item>Kalkulator ocen bardziej przejrzysty: „Wypróbuj” ma teraz własną stronę – dotknij „Wypróbuj” na dole, „Wstecz” wraca</item>
     </string-array>

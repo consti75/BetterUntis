@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_6">
+        <item>Daha hızlı uygulama: kod artık derlenirken optimize ediliyor – sayfalar daha akıcı açılıyor ve indirme boyutu yarı yarıya küçüldü</item>
+        <item>“Daha fazla” altındaki sayfalar (ders programı seç, istatistik …) uzun ve bulanık geçiş olmadan açılır</item>
+        <item>Not hesaplayıcı: “Dene” sayfasına geçiş düzgün kayar, pencere artık boyut değiştirip zıplamaz</item>
+        <item>İstatistik: üç sıralamanın aynı sonucu verdiği durumlarda (çoğu zaman tek ayda) bir not bunu açıklar</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_5">
         <item>Not hesaplayıcı daha düzenli: “Dene” artık kendi sayfasında – alttaki “Dene”ye dokun, “Geri” seni geri götürür</item>
     </string-array>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_6">
+        <item>Schnellere App: Der Code wird beim Bauen jetzt optimiert – Seiten öffnen flüssiger und der Download ist etwa halb so groß</item>
+        <item>Seiten unter „Mehr“ (Stundenplan wählen, Statistik …) öffnen ohne langes, unscharfes Überblenden</item>
+        <item>Notenrechner: Der Wechsel zu „Ausprobieren“ gleitet sauber, das Fenster springt nicht mehr in der Größe</item>
+        <item>Statistik: Ein Hinweis erklärt, wenn alle drei Sortierungen dieselbe Reihenfolge ergeben (oft bei nur einem Monat)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_5">
         <item>Notenrechner aufgeräumt: „Ausprobieren“ hat jetzt eine eigene Seite – unten auf „Ausprobieren“ tippen, „Zurück“ führt zurück</item>
     </string-array>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_6">
+        <item>Appli plus rapide : le code est désormais optimisé à la compilation – les pages s’ouvrent plus fluidement et le téléchargement est deux fois plus léger</item>
+        <item>Les pages sous « Plus » (choisir l’emploi du temps, statistiques…) s’ouvrent sans long fondu flou</item>
+        <item>Calculateur de notes : le passage à « Essayer » glisse proprement, la fenêtre ne saute plus en taille</item>
+        <item>Statistiques : une remarque explique quand les trois tris donnent le même classement (souvent sur un seul mois)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_5">
         <item>Calculateur de notes plus clair : « Essayer » a maintenant sa propre page – touche « Essayer » en bas, « Retour » te ramène</item>
     </string-array>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_8_6">
+        <item>Snellere app: de code wordt nu bij het bouwen geoptimaliseerd – pagina’s openen soepeler en de download is ongeveer half zo groot</item>
+        <item>Pagina’s onder ‘Meer’ (rooster kiezen, statistieken …) openen zonder lange, wazige overgang</item>
+        <item>Cijfercalculator: de overstap naar ‘Uitproberen’ glijdt netjes, het venster verspringt niet meer in grootte</item>
+        <item>Statistieken: een opmerking legt uit wanneer alle drie de volgordes dezelfde ranglijst geven (vaak bij één maand)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_8_5">
         <item>Cijfercalculator overzichtelijker: ‘Uitproberen’ heeft nu een eigen pagina – tik onderaan op ‘Uitproberen’, ‘Terug’ brengt je terug</item>
     </string-array>

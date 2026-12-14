@@ -31,6 +31,11 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -116,18 +121,29 @@ internal fun GradeNeedDialog(
 			Text(stringResource(if (tryPage) R.string.feature_infocenter_mega_need_try_open else R.string.feature_infocenter_mega_need_title))
 		},
 		text = {
+			// Beide Seiten bleiben mindestens so hoch wie die höchste bisher gezeigte Seite – so springt
+			// das Fenster beim Umblättern nicht in der Größe, und die Seiten gleiten sauber nebeneinander
+			val density = LocalDensity.current
+			var pageMinHeight by remember(kind) { mutableIntStateOf(0) }
 			AnimatedContent(
 				targetState = tryPage,
 				transitionSpec = {
 					val dir = if (targetState) 1 else -1
-					(slideInHorizontally { it / 4 * dir } + fadeIn()) togetherWith (slideOutHorizontally { -it / 4 * dir } + fadeOut())
+					(slideInHorizontally(tween(PAGE_MILLIS, easing = FastOutSlowInEasing)) { it * dir } +
+						fadeIn(tween(PAGE_MILLIS / 2, delayMillis = PAGE_MILLIS / 4)))
+						.togetherWith(
+							slideOutHorizontally(tween(PAGE_MILLIS, easing = FastOutSlowInEasing)) { -it * dir } +
+								fadeOut(tween(PAGE_MILLIS / 2))
+						)
+						.using(SizeTransform(clip = true) { _, _ -> tween(PAGE_MILLIS, easing = FastOutSlowInEasing) })
 				},
 				label = "gradeNeedPage"
 			) { onTryPage ->
 				Column(
 					verticalArrangement = Arrangement.spacedBy(12.dp),
 					modifier = Modifier
-						.heightIn(max = 560.dp)
+						.heightIn(min = with(density) { pageMinHeight.toDp() }, max = 560.dp)
+						.onSizeChanged { if (it.height > pageMinHeight) pageMinHeight = it.height }
 						.verticalScroll(rememberScrollState())
 				) {
 					if (!onTryPage) {
@@ -187,6 +203,7 @@ internal fun GradeNeedDialog(
 }
 
 private const val KIND_WRITTEN = 0
+private const val PAGE_MILLIS = 280
 private const val KIND_BOTH = 2
 
 @OptIn(ExperimentalMaterial3Api::class)

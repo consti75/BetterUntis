@@ -129,11 +129,11 @@ object ChangeNotifier {
 		else -> 0xFF8E24AA.toInt()
 	}
 
-	/** z. B. "Morgen, 3. Std · Geschichte" */
+	/** z. B. "Morgen, 3. Std · Geschichte" oder "Heute, 1.–2. Std · Kunst" */
 	fun title(change: LessonChange, timeGrid: TimeGrid?, today: LocalDate, texts: ChangeTexts = ChangeTexts.GERMAN): String {
 		val l = change.lesson
 		val subject = l.subjectLong.ifBlank { l.subject }.ifBlank { texts.lesson }
-		return "${dayLabel(l.start.date, today, texts)}, ${hourLabel(l.start, timeGrid, texts)} · $subject"
+		return "${dayLabel(l.start.date, today, texts)}, ${hourLabel(l.start, l.end, timeGrid, texts)} · $subject"
 	}
 
 	/** z. B. "Fällt aus" oder "Vertretung · Lehrkraft: MÜL → SCH" */
@@ -147,19 +147,44 @@ object ChangeNotifier {
 		else -> texts.dateLabel(date)
 	}
 
-	/** "3. Std" wenn die Startzeit im Stundenraster vorkommt, sonst die Uhrzeit */
-	fun hourLabel(start: LocalDateTime, timeGrid: TimeGrid?, texts: ChangeTexts = ChangeTexts.GERMAN): String {
-		val unit = timeGrid?.days
-			?.firstOrNull { it.dayOfWeek == start.dayOfWeek }
-			?.units?.firstOrNull { it.startTime == start.time }
-			?: timeGrid?.days?.flatMap { it.units }?.firstOrNull { it.startTime == start.time }
-		val label = unit?.label?.trim().orEmpty()
+	/**
+	 * "3. Std" oder bei Doppelstunden "1.–2. Std", passend zum Stundenraster der Schule.
+	 * Hat die Schule ihre Stunden nicht nummeriert, wird einfach durchgezählt.
+	 * Passt die Zeit gar nicht ins Raster, steht die Uhrzeit da.
+	 */
+	fun hourLabel(start: LocalDateTime, end: LocalDateTime? = null, timeGrid: TimeGrid?, texts: ChangeTexts = ChangeTexts.GERMAN): String {
+		val units = (timeGrid?.days?.firstOrNull { it.dayOfWeek == start.dayOfWeek }?.units
+			?: timeGrid?.days?.firstOrNull()?.units).orEmpty().sortedBy { it.startTime }
+		val first = units.indexOfFirst { it.startTime == start.time }
+			.takeIf { it >= 0 } ?: units.indexOfFirst { start.time >= it.startTime && start.time < it.endTime }
+		if (first < 0) return start.time.hhmm()
+		val last = end?.let { e ->
+			units.indexOfLast { e.time > it.startTime && e.time <= it.endTime }
+				.takeIf { it >= 0 } ?: units.indexOfLast { it.startTime < e.time }
+		}?.coerceAtLeast(first) ?: first
+
+		fun number(index: Int): String? {
+			val label = units[index].label.trim()
+			return when {
+				label.isNotEmpty() && label.all { it.isDigit() } -> label
+				label.isEmpty() -> (index + 1).toString()
+				else -> null
+			}
+		}
+
+		val a = number(first)
+		val b = number(last)
 		return when {
-			label.isNotEmpty() && label.all { it.isDigit() } -> texts.period(label)
-			label.isNotEmpty() -> label
-			else -> start.time.hhmm()
+			first == last && a != null -> texts.period(a)
+			first == last -> units[first].label.trim()
+			a != null && b != null -> texts.periodRange(a, b)
+			else -> "${units[first].label.trim()}–${units[last].label.trim()}"
 		}
 	}
+
+	/** Alte Form (nur Beginn), z. B. für Aufrufer ohne Ende */
+	fun hourLabel(start: LocalDateTime, timeGrid: TimeGrid?, texts: ChangeTexts = ChangeTexts.GERMAN): String =
+		hourLabel(start, null, timeGrid, texts)
 
 	private fun LocalTime.hhmm() = "${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}"
 }

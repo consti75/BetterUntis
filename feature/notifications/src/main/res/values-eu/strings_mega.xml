@@ -134,4 +134,5 @@
 	<string name="feature_notifications_mega_wake_up_title">Jaikitzeko ordua!</string>
 	<string name="feature_notifications_text_motd_message">%1$d mezu</string>
 	<string name="feature_notifications_text_motd_title">Ikastetxearen gaurko mezuak</string>
+	<string name="feature_notifications_mega_change_period_range">%1$s.–%2$s. orduak</string>
 </resources>

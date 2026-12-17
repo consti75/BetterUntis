@@ -130,4 +130,5 @@
 	<string name="feature_notifications_mega_wake_up_text_subject">İlk ders %1$s\'de: %2$s</string>
 	<string name="feature_notifications_mega_wake_up_text_test">Çalar saatin böyle çalar.</string>
 	<string name="feature_notifications_mega_wake_up_title">Kalkma zamanı!</string>
+	<string name="feature_notifications_mega_change_period_range">%1$s–%2$s. ders</string>
 </resources>

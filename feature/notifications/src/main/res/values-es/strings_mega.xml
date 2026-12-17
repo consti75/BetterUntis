@@ -141,4 +141,5 @@
 	<string name="feature_notifications_text_motd_message">%1$d mensajes</string>
 	<string name="feature_notifications_text_motd_title">Mensajes del centro de hoy</string>
 	<string name="feature_notifications_text_title">Recreo hasta las %1$s</string>
+	<string name="feature_notifications_mega_change_period_range">%1$s.ª–%2$s.ª hora</string>
 </resources>

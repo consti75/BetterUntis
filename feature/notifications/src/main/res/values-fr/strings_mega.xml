@@ -133,4 +133,5 @@
 	<string name="feature_notifications_mega_wake_up_title">C’est l’heure de se lever !</string>
 	<string name="feature_notifications_text_motd_message">%1$d messages</string>
 	<string name="feature_notifications_text_motd_title">Messages de l’école du jour</string>
+	<string name="feature_notifications_mega_change_period_range">%1$se–%2$se heures</string>
 </resources>

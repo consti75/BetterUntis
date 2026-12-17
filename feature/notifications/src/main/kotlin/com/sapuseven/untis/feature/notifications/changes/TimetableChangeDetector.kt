@@ -100,7 +100,12 @@ object TimetableChangeDetector {
 
 		newMap.values.forEach { n ->
 			val o = oldMap[n.key]
+			// Stunde neu geteilt (z. B. Doppelstunde → zwei Einzelstunden)? Dann mit der alten Stunde vergleichen,
+			// die diese Zeit schon abgedeckt hat – das ist keine „zusätzliche Stunde“.
+			val cover = if (o == null) old.lessons.firstOrNull { it.key != n.key && covers(it, n) && relevant(it) } else null
 			when {
+				cover != null -> compare(cover, n, texts)?.let { changes += it }
+
 				o == null && n.cancelled ->
 					changes += LessonChange(n, texts.cancelled, emptyList(), LessonChange.Kind.CANCELLED)
 
@@ -119,11 +124,23 @@ object TimetableChangeDetector {
 		}
 
 		oldMap.values.filter { it.key !in newMap && !it.cancelled }.forEach { o ->
-			changes += LessonChange(o, texts.removed, emptyList(), LessonChange.Kind.REMOVED)
+			// In einer anderen Stunde aufgegangen (z. B. zwei Einzelstunden → eine Doppelstunde)?
+			// Dann melden, was sich für diese Zeit wirklich geändert hat (oft: „fällt aus“).
+			val cover = new.lessons.firstOrNull { it.key != o.key && covers(it, o) }
+			if (cover != null) {
+				compare(o, cover.copy(key = o.key, start = o.start, end = o.end), texts)?.let { changes += it }
+			} else {
+				changes += LessonChange(o, texts.removed, emptyList(), LessonChange.Kind.REMOVED)
+			}
 		}
 
 		return changes.sortedBy { it.lesson.start }
 	}
+
+	/** Gleiches Fach und [outer] umfasst die ganze Zeit von [inner] */
+	private fun covers(outer: LessonState, inner: LessonState) =
+		outer.subject == inner.subject && outer.subject.isNotBlank() &&
+			outer.start <= inner.start && outer.end >= inner.end
 
 	private fun compare(o: LessonState, n: LessonState, texts: ChangeTexts): LessonChange? {
 		val details = mutableListOf<String>()

@@ -134,4 +134,5 @@
 	<string name="feature_notifications_mega_wake_up_title">På tide å stå opp!</string>
 	<string name="feature_notifications_text_motd_message">%1$d meldinger</string>
 	<string name="feature_notifications_text_motd_title">Dagens skolemeldinger</string>
+	<string name="feature_notifications_mega_change_period_range">%1$s.–%2$s. time</string>
 </resources>

@@ -136,4 +136,61 @@ class TimetableChangeDetectorTest {
 		val b = snap(period(LocalDate(2026, 12, 14), first.first, first.second, "M", "MÜL", "A104"))
 		assertTrue(TimetableChangeDetector.diff(a, b, nowMondayEvening).isEmpty())
 	}
+
+	private val grid = TimeGrid(listOf(TimeGridDay(DayOfWeek.TUESDAY, listOf(
+		TimeGridUnit("", first.first, first.second),
+		TimeGridUnit("", second.first, second.second),
+		TimeGridUnit("", third.first, third.second),
+	))))
+
+	@Test
+	fun doubleLessonCancelled_showsBothPeriods() {
+		val a = snap(period(tuesday, first.first, second.second, "KU", "ABC", "07-04"))
+		val b = snap(period(tuesday, first.first, second.second, "KU", "ABC", "07-04", listOf(PeriodState.CANCELLED)))
+		val changes = TimetableChangeDetector.diff(a, b, nowMondayEvening)
+		assertEquals(1, changes.size)
+		assertEquals("Morgen, 1.–2. Std · KU", ChangeNotifier.title(changes[0], grid, monday))
+	}
+
+	@Test
+	fun unlabelledGrid_isCounted() {
+		val a = snap(period(tuesday, third.first, third.second, "M", "MÜL", "A104"))
+		val b = snap(period(tuesday, third.first, third.second, "M", "MÜL", "A104", listOf(PeriodState.CANCELLED)))
+		val changes = TimetableChangeDetector.diff(a, b, nowMondayEvening)
+		assertEquals("Morgen, 3. Std · M", ChangeNotifier.title(changes[0], grid, monday))
+	}
+
+	@Test
+	fun doubleLessonSplit_isNotAnExtraLesson() {
+		val a = snap(period(tuesday, first.first, second.second, "KU", "ABC", "07-04"))
+		val b = snap(
+			period(tuesday, first.first, first.second, "KU", "ABC", "07-04", listOf(PeriodState.CANCELLED)),
+			period(tuesday, second.first, second.second, "KU", "ABC", "07-04"),
+		)
+		val changes = TimetableChangeDetector.diff(a, b, nowMondayEvening)
+		assertEquals(1, changes.size)
+		assertEquals(LessonChange.Kind.CANCELLED, changes[0].kind)
+		assertEquals("Morgen, 1. Std · KU", ChangeNotifier.title(changes[0], grid, monday))
+	}
+
+	@Test
+	fun splitPartMergedIntoCancelledLesson_saysCancelled() {
+		val a = snap(
+			period(tuesday, first.first, first.second, "KU", "ABC", "07-04", listOf(PeriodState.CANCELLED)),
+			period(tuesday, second.first, second.second, "KU", "ABC", "07-04"),
+		)
+		val b = snap(period(tuesday, first.first, second.second, "KU", "ABC", "07-04", listOf(PeriodState.CANCELLED)))
+		val changes = TimetableChangeDetector.diff(a, b, nowMondayEvening)
+		assertEquals(1, changes.size)
+		assertEquals("fällt aus", changes[0].headline)
+		assertEquals("Morgen, 2. Std · KU", ChangeNotifier.title(changes[0], grid, monday))
+	}
+
+	@Test
+	fun reallyRemovedLesson_stillReported() {
+		val a = snap(period(tuesday, third.first, third.second, "M", "MÜL", "A104"))
+		val b = snap()
+		val changes = TimetableChangeDetector.diff(a, b, nowMondayEvening)
+		assertEquals(LessonChange.Kind.REMOVED, changes.single().kind)
+	}
 }

@@ -157,4 +157,5 @@
 	<string name="feature_notifications_text_motd_message">Wiadomości: %1$d</string>
 	<string name="feature_notifications_text_motd_title">Dzisiejsze wiadomości szkolne</string>
 	<string name="feature_notifications_text_title">Przerwa do %1$s</string>
+	<string name="feature_notifications_mega_change_period_range">lekcje %1$s–%2$s</string>
 </resources>

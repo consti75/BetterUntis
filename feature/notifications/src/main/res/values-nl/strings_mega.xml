@@ -145,4 +145,5 @@
 	<string name="feature_notifications_text_motd_message">%1$d berichten</string>
 	<string name="feature_notifications_text_motd_title">Schoolberichten van vandaag</string>
 	<string name="feature_notifications_text_title">Pauze tot %1$s</string>
+	<string name="feature_notifications_mega_change_period_range">%1$se–%2$se uur</string>
 </resources>

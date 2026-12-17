@@ -134,4 +134,5 @@
 	<string name="feature_notifications_mega_wake_up_title">Ideje felkelni!</string>
 	<string name="feature_notifications_text_motd_message">%1$d üzenet</string>
 	<string name="feature_notifications_text_motd_title">Az iskola mai üzenetei</string>
+	<string name="feature_notifications_mega_change_period_range">%1$s–%2$s. óra</string>
 </resources>

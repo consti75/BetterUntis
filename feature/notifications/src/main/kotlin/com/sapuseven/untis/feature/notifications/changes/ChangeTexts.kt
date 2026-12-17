@@ -38,10 +38,13 @@ data class ChangeTexts(
 	val dayAfterTomorrow: String,
 	/** „3. Std“ – %1$s = Nummer der Stunde */
 	val period: String,
+	/** „1.–2. Std“ – %1$s = erste, %2$s = letzte Stunde */
+	val periodRange: String = "%1\$s.–%2\$s. Std",
 	val dateLabel: (LocalDate) -> String,
 ) {
 	fun teacherMissing(names: String) = String.format(teacherMissing, labelTeacher, names)
 	fun period(label: String) = String.format(period, label)
+	fun periodRange(first: String, last: String) = String.format(periodRange, first, last)
 
 	companion object {
 		val GERMAN = ChangeTexts(
@@ -110,6 +113,7 @@ data class ChangeTexts(
 				tomorrow = c.getString(R.string.feature_notifications_mega_change_tomorrow),
 				dayAfterTomorrow = c.getString(R.string.feature_notifications_mega_change_day_after_tomorrow),
 				period = c.getString(R.string.feature_notifications_mega_change_period),
+				periodRange = c.getString(R.string.feature_notifications_mega_change_period_range),
 				dateLabel = { date -> date.toJavaLocalDate().format(dateFormat) },
 			)
 		}

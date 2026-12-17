@@ -144,4 +144,5 @@
         <item quantity="one">%1$s – due in %2$d day</item>
         <item quantity="other">%1$s – due in %2$d days</item>
     </plurals>
+    <string name="feature_notifications_mega_change_period_range">Periods %1$s–%2$s</string>
 </resources>

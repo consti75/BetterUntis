@@ -146,4 +146,5 @@
 	<string name="feature_notifications_mega_wake_up_title">Пора вставать!</string>
 	<string name="feature_notifications_text_motd_message">Сообщений: %1$d</string>
 	<string name="feature_notifications_text_motd_title">Сегодняшние сообщения школы</string>
+	<string name="feature_notifications_mega_change_period_range">%1$s–%2$s-й уроки</string>
 </resources>

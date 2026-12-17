@@ -9,6 +9,7 @@ android {
 
 dependencies {
 	implementation(projects.core.domain)
+	implementation(projects.core.ai)
 	implementation(libs.accompanist.permissions)
 	implementation(libs.coil)
 	implementation(libs.androidx.work)

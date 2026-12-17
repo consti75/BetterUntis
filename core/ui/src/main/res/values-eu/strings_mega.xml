@@ -188,4 +188,9 @@
 	<string name="core_ui_report_attached">Pantaila-argazkia erantsita</string>
 	<string name="core_ui_report_attach_remove">Kendu</string>
 	<string name="core_ui_report_entry">Arazo bat edo ideia bat jakinarazi</string>
+	<string name="core_ui_ai_hint_title">Berria: AA funtzioak</string>
+	<string name="core_ui_ai_hint_text">MEGA Untisek orain Microsoft Teams-erako aipamenak antzeman ditzake eskola, etxeko lan eta ordezkapenen testuetan, eta Teams botoi bat erakutsi. AA zure telefonoan bakarrik dabil, ez da ezer bidaltzen. Horretarako, 165 MB inguruko eredu bat behin deskargatzen da.</string>
+	<string name="core_ui_ai_hint_later">Edozein unetan alda dezakezu Ezarpenak → AA atalean.</string>
+	<string name="core_ui_ai_hint_enable">Aktibatu</string>
+	<string name="core_ui_ai_hint_decline">Ez, eskerrik asko</string>
 </resources>

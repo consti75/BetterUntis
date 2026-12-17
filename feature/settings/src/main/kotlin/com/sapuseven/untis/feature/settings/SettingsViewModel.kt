@@ -51,6 +51,8 @@ class SettingsViewModel @AssistedInject constructor(
 	private val latenessPrompts: com.sapuseven.untis.core.domain.lateness.TeacherLatenessPromptController,
 	private val newContentController: com.sapuseven.untis.core.domain.newcontent.NewContentController,
 	private val halfYearUseCase: com.sapuseven.untis.core.domain.region.HalfYearUseCase,
+	internal val modelDownloader: com.sapuseven.untis.core.ai.ModelDownloader,
+	internal val teamsDetector: com.sapuseven.untis.core.ai.TeamsDetector,
 ) : ViewModel() {
 	/** MEGA Untis: Bundesland und Halbjahreszeugnis der aktiven Schule */
 	val halfYear: kotlinx.coroutines.flow.StateFlow<com.sapuseven.untis.core.domain.region.HalfYearInfo?> =
@@ -266,6 +268,15 @@ class SettingsViewModel @AssistedInject constructor(
 		(current - selected).takeIf { it.isNotEmpty() }?.let { latenessRepository.setAsk(userId, it, false) }
 		(selected - current).takeIf { it.isNotEmpty() }?.let { latenessRepository.setAsk(userId, it, true) }
 		latenessPrompts.refresh()
+	}
+
+	/** MEGA Untis: Teams-Kanal eines Fachs setzen (null = entfernen) */
+	suspend fun setTeamsChannel(subject: String, link: String?) {
+		userSettingsDataSource.updateSettings {
+			val map = com.sapuseven.untis.core.ai.TeamsChannels.parse(teamsChannels).toMutableMap()
+			if (link == null) map.remove(subject) else map[subject] = link
+			teamsChannels = com.sapuseven.untis.core.ai.TeamsChannels.serialize(map)
+		}
 	}
 
 	fun profileCount(): Int = runCatching { userRepository.getAllUsers().size }.getOrDefault(0)

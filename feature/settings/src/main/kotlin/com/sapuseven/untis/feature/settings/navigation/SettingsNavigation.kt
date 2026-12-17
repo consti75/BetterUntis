@@ -67,6 +67,10 @@ data object SettingsRoute {
 	@Serializable
 	data object Backup
 
+	/** Lokale KI-Funktionen (MEGA Untis) */
+	@Serializable
+	data object Ai
+
 	@Serializable
 	data object About {
 
@@ -202,6 +206,15 @@ fun NavGraphBuilder.settingsScreen(
 				title = stringResource(id = R.string.feature_settings_mega_backup)
 			) { viewModel ->
 				com.sapuseven.untis.feature.settings.fragments.SettingsCategoryBackup(viewModel)
+			}
+		}
+
+		composable<SettingsRoute.Ai> {
+			SettingsCategoryScreen(
+				navController = navController,
+				title = stringResource(id = R.string.feature_settings_mega_ai)
+			) { viewModel ->
+				com.sapuseven.untis.feature.settings.fragments.SettingsCategoryAi(viewModel)
 			}
 		}
 

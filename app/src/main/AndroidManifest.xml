@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:tools="http://schemas.android.com/tools">
 
+	<!-- MEGA Untis: LiteRT-LM (lokale KI) verlangt Android 7; darunter bleibt die KI aus -->
+	<uses-sdk tools:overrideLibrary="com.google.ai.edge.litertlm,com.google.ai.edge.litert.impl,com.google.ai.edge.litert" />
+
 	<uses-feature
 		android:name="android.hardware.camera"
 		android:required="false" />

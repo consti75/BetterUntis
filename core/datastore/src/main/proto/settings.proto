@@ -210,6 +210,8 @@ message UserSettings {
   string halfYearWeighting = 117;
   // MEGA Untis: Festtags-Optik (Schnee an Weihnachten, Feuerwerk an Silvester)
   bool megaSeasonal = 118 [default = true];
+  // MEGA Untis: Teams-Kanal je Fach (JSON {"Fach": "https://teams.microsoft.com/l/channel/…"})
+  string teamsChannels = 119;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)
@@ -232,6 +234,13 @@ message GlobalSettings {
   int64 updateCheckLast = 9;                   // letzte automatische Prüfung (Epoch-Millis)
   string updateSkippedTag = 10;                // „Diese Version überspringen“ (Release-Tag, z. B. build-45)
   bool updateTestVersions = 11;                // auch Test-Versionen (GitHub-Vorabversionen) anbieten
+  // MEGA Untis: lokale KI-Funktionen (laufen nur auf dem Gerät; Modelle werden erst beim Einschalten geladen)
+  bool aiEnabled = 12;                          // Hauptschalter, anfangs aus
+  int32 aiHint = 13;                            // einmaliger Hinweis: 0 = noch nicht gezeigt, 1 = „Nein danke“, 2 = angenommen
+  bool aiTeams = 14;                            // Teams-Hinweise in Infotexten erkennen
+  float aiTeamsThreshold = 15 [default = 0.6];  // ab welcher Ähnlichkeit ein Text als Teams-Hinweis gilt
+  bool aiAssistant = 16;                        // KI-Knopf in der Leiste
+  string aiAssistantModel = 17;                 // „megauntis“ (Standard) oder „qwen3“ (Ersatz)
 }
 
 message Settings {

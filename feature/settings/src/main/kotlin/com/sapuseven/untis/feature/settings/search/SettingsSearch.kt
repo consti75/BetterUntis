@@ -110,6 +110,12 @@ fun searchSettings(query: String, text: (Int) -> String): List<SettingsSearchEnt
 
 /** Alle durchsuchbaren Einstellungen */
 val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
+	SettingsSearchEntry(R.string.feature_settings_mega_ai_enable, R.string.feature_settings_mega_ai_intro, null, R.string.feature_settings_mega_ai) { SettingsRoute.Ai },
+	SettingsSearchEntry(R.string.feature_settings_mega_ai_teams, R.string.feature_settings_mega_ai_teams_desc, R.string.feature_settings_mega_ai_category_teams, R.string.feature_settings_mega_ai) { SettingsRoute.Ai },
+	SettingsSearchEntry(R.string.feature_settings_mega_ai_threshold, null, R.string.feature_settings_mega_ai_category_teams, R.string.feature_settings_mega_ai) { SettingsRoute.Ai },
+	SettingsSearchEntry(R.string.feature_settings_mega_ai_test, R.string.feature_settings_mega_ai_test_desc, R.string.feature_settings_mega_ai_category_teams, R.string.feature_settings_mega_ai) { SettingsRoute.Ai },
+	SettingsSearchEntry(R.string.feature_settings_mega_ai_category_channels, R.string.feature_settings_mega_ai_channels_hint, null, R.string.feature_settings_mega_ai) { SettingsRoute.Ai },
+	SettingsSearchEntry(R.string.feature_settings_mega_ai_delete_all, null, null, R.string.feature_settings_mega_ai) { SettingsRoute.Ai },
 	SettingsSearchEntry(R.string.feature_settings_mega_presets, R.string.feature_settings_mega_presets_desc_subject, null, R.string.feature_settings_preferences_styling) { SettingsRoute.Styling },
 	SettingsSearchEntry(R.string.feature_settings_mega_subject_colors_title, R.string.feature_settings_mega_subject_colors_hint, null, R.string.feature_settings_preferences_styling) { SettingsRoute.SubjectColors },
 	SettingsSearchEntry(R.string.feature_settings_preference_automute_enable, R.string.feature_settings_preference_automute_enable_summary, R.string.feature_settings_preference_category_general_automute, R.string.feature_settings_preferences_general) { SettingsRoute.General },

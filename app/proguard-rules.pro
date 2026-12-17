@@ -92,3 +92,12 @@
 -keep @kotlinx.serialization.Serializable class com.sapuseven.untis.** { *; }
 -keep @kotlinx.serialization.Serializable class de.consti75.** { *; }
 -keepclassmembers enum com.sapuseven.untis.** { *; }
+
+# Lokale KI (LiteRT-LM): die native Bibliothek ruft Klassen und Felder über JNI beim Namen auf
+-keep class com.google.ai.edge.litertlm.** { *; }
+-keep class com.google.ai.edge.litert.** { *; }
+-dontwarn com.google.ai.edge.litertlm.**
+-dontwarn com.google.ai.edge.litert.**
+# kotlin-reflect ist absichtlich nicht dabei (nur für tool(ToolSet) nötig, das MEGA Untis nicht nutzt)
+-dontwarn kotlin.reflect.full.**
+-dontwarn kotlin.reflect.jvm.**

@@ -177,6 +177,19 @@ fun SettingsScreen(
 			)
 
 			SettingsCategory(
+				key = SettingsRoute.Ai,
+				title = { Text(stringResource(id = R.string.feature_settings_mega_ai)) },
+				summary = { Text(stringResource(id = R.string.feature_settings_mega_ai_summary)) },
+				icon = {
+					Icon(
+						imageVector = com.sapuseven.untis.core.ui.mega.MegaIcons.AiSparkle,
+						contentDescription = null
+					)
+				},
+				onNavigate = onNavigate
+			)
+
+			SettingsCategory(
 				key = SettingsRoute.About,
 				title = { Text(stringResource(id = R.string.feature_settings_preferences_info)) },
 				summary = { Text(stringResource(id = R.string.feature_settings_preferences_info_summary)) },

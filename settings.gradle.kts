@@ -37,6 +37,7 @@ enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 include(":app")
 include(":wear")
+include(":core:ai")
 include(":core:api")
 include(":core:data")
 include(":core:database")

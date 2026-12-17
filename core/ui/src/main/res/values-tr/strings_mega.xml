@@ -179,4 +179,9 @@
 	<string name="core_ui_report_attached">Ekran görüntüsü eklendi</string>
 	<string name="core_ui_report_attach_remove">Kaldır</string>
 	<string name="core_ui_report_entry">Sorun veya fikir bildir</string>
+	<string name="core_ui_ai_hint_title">Yeni: Yapay zekâ özellikleri</string>
+	<string name="core_ui_ai_hint_text">MEGA Untis artık ders, ödev ve yerine ders metinlerinde Microsoft Teams\'e yapılan göndermeleri tanıyıp bir Teams düğmesi gösterebilir. Yapay zekâ yalnızca telefonunda çalışır, hiçbir şey gönderilmez. Bunun için yaklaşık 165 MB\'lık bir model bir kez indirilir.</string>
+	<string name="core_ui_ai_hint_later">Bunu istediğin zaman Ayarlar → Yapay zekâ bölümünden değiştirebilirsin.</string>
+	<string name="core_ui_ai_hint_enable">Aç</string>
+	<string name="core_ui_ai_hint_decline">Hayır, teşekkürler</string>
 </resources>

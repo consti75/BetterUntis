@@ -1,0 +1,43 @@
+name: KI-Modelle spiegeln
+
+# Kopiert die freien KI-Modelle (Apache 2.0) einmalig und unverändert ins Release „ki-modelle“.
+# Die App lädt sie nur von dort – und nur, wenn man die KI-Funktionen einschaltet.
+# Das Release ist eine Vorabversion ohne APK: Der Update-Knopf der App beachtet es nicht.
+
+on:
+  push:
+    paths:
+      - 'tools/ki-modelle/**'
+      - '.github/workflows/ki-modelle.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  spiegeln:
+    name: Modelle prüfen und hochladen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release anlegen und fehlende Dateien hochladen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ki-modelle"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --target "$GITHUB_SHA" --prerelease --latest=false \
+              --title "KI-Modelle (Teams-Erkennung, Ersatz-Assistent)" \
+              --notes "Unveränderte Kopien freier KI-Modelle (Apache 2.0) für die lokalen KI-Funktionen von MEGA Untis. **Keine App-Version** – die App lädt diese Dateien nur, wenn man die KI-Funktionen einschaltet. Herkunft, Lizenz und Prüfsummen stehen in NOTICE.txt."
+          fi
+          HAVE=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          grep -v '^#' tools/ki-modelle/modelle.txt | while read -r NAME URL SHA; do
+            [ -z "$NAME" ] && continue
+            if echo "$HAVE" | grep -qx "$NAME"; then echo "$NAME ist schon da"; continue; fi
+            curl -fL --retry 4 -o "$NAME" "$URL"
+            echo "$SHA  $NAME" | sha256sum -c -
+            gh release upload "$TAG" "$NAME"
+            rm -f "$NAME"
+          done
+          gh release upload "$TAG" tools/ki-modelle/NOTICE.txt --clobber

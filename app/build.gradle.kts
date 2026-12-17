@@ -79,6 +79,10 @@ android {
 
 	packaging {
 		resources.excludes.add("META-INF/gradle/incremental.annotation.processors")
+		// Lokale KI läuft nur auf 64-Bit-Geräten: die 32-Bit-Hilfsbibliothek wäre nur Ballast
+		jniLibs.excludes.add("lib/armeabi-v7a/libLiteRt.so")
+		// Native Bibliotheken komprimiert in die APK (sonst +35 MB Download); Android entpackt sie beim Installieren
+		jniLibs.useLegacyPackaging = true
 	}
 
 	lint {
@@ -105,6 +109,7 @@ dependencies {
 	implementation(projects.feature.settings)
 	implementation(projects.feature.timetable)
 
+	implementation(projects.core.ai)
 	implementation(projects.core.api)
 	implementation(projects.core.data)
 	implementation(projects.core.database)

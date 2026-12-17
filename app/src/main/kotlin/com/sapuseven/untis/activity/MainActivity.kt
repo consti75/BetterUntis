@@ -53,6 +53,9 @@ class MainActivity : ComponentActivity() {
 	@javax.inject.Inject
 	lateinit var globalSettings: com.sapuseven.untis.core.datastore.GlobalSettingsDataSource
 
+	@javax.inject.Inject
+	lateinit var modelDownloader: com.sapuseven.untis.core.ai.ModelDownloader
+
 	private val viewModel: MainActivityViewModel by viewModels()
 
 	// MEGA Untis: Sprachwechsel ohne Neustart der Activity (kein schwarzer Bildschirm) –
@@ -251,6 +254,30 @@ class MainActivity : ComponentActivity() {
 								onSkip = { skipped -> lifecycleScope.launch { globalSettings.updateSettings { updateSkippedTag = skipped.tag } } },
 							)
 						}
+					}
+
+					// MEGA Untis: einmaliger Hinweis auf die KI-Funktionen (nicht direkt nach der Einführung,
+					// nach „Nein danke“ nie wieder; nur auf Geräten, die die KI ausführen können)
+					val aiHintState by remember { globalSettings.getSettings().map { if (it.aiEnabled) 2 else it.aiHint } }
+						.collectAsStateWithLifecycle(initialValue = -1)
+					val onboardingThisStart = remember { com.sapuseven.untis.core.ui.onboarding.Onboarding.pending(this@MainActivity) }
+					if (aiHintState == 0 && successState != null && !onboardingThisStart && !onboardingVisible &&
+						whatsNew.isEmpty() && update == null && (!pendingCrash || !reportingEnabled) &&
+						com.sapuseven.untis.core.ai.AiSupport.isSupported
+					) {
+						com.sapuseven.untis.core.ui.ai.AiHintDialog(
+							onEnable = {
+								lifecycleScope.launch {
+									globalSettings.updateSettings {
+										aiHint = 2
+										aiEnabled = true
+										aiTeams = true
+									}
+									modelDownloader.download(com.sapuseven.untis.core.ai.AiModel.TEAMS_EMBEDDING)
+								}
+							},
+							onDecline = { lifecycleScope.launch { globalSettings.updateSettings { aiHint = 1 } } }
+						)
 					}
 				}
 			}

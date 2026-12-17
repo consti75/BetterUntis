@@ -630,4 +630,7 @@
     <string name="feature_infocenter_mega_grades_year_double">The 2nd half-year counts double (1 : 2)</string>
     <string name="feature_infocenter_mega_grades_year_hint">Estimate – in the end the teacher decides. Change the weighting in Settings → Timetable → School &amp; half-year.</string>
     <string name="feature_infocenter_mega_need_with_first_half">Includes the 1st half-year (average %1$s)</string>
+    <string name="feature_infocenter_mega_teams_open">Open Teams</string>
+    <string name="feature_infocenter_mega_teams_open_channel">Open channel in Teams</string>
+    <string name="feature_infocenter_mega_teams_missing">Teams could not be opened.</string>
 </resources>

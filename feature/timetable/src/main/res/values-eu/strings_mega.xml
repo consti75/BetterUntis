@@ -195,4 +195,10 @@
 	<string name="feature_timetable_mega_greeting_christmas">Eguberri on!</string>
 	<string name="feature_timetable_mega_greeting_new_year_eve">Urtezahar on – %1$d-ra!</string>
 	<string name="feature_timetable_mega_greeting_new_year">Urte berri on %1$d!</string>
+	<string name="feature_timetable_mega_teams">Teams</string>
+	<string name="feature_timetable_mega_teams_hint">Teams oharra</string>
+	<string name="feature_timetable_mega_teams_open">Ireki Teams</string>
+	<string name="feature_timetable_mega_teams_open_channel">Ireki kanala Teamsen</string>
+	<string name="feature_timetable_mega_teams_missing">Ezin izan da Teams ireki.</string>
+	<string name="feature_timetable_mega_teams_channel_tip">Aholkua: gorde ikasgai honen Teams kanala Ezarpenak → AA atalean, eta botoiak zuzenean irekiko du.</string>
 </resources>

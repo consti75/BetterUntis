@@ -200,4 +200,10 @@
 	<string name="feature_timetable_mega_greeting_christmas">¡Feliz Navidad!</string>
 	<string name="feature_timetable_mega_greeting_new_year_eve">¡Feliz Nochevieja – a por %1$d!</string>
 	<string name="feature_timetable_mega_greeting_new_year">¡Feliz Año Nuevo %1$d!</string>
+	<string name="feature_timetable_mega_teams">Teams</string>
+	<string name="feature_timetable_mega_teams_hint">Aviso de Teams</string>
+	<string name="feature_timetable_mega_teams_open">Abrir Teams</string>
+	<string name="feature_timetable_mega_teams_open_channel">Abrir canal en Teams</string>
+	<string name="feature_timetable_mega_teams_missing">No se pudo abrir Teams.</string>
+	<string name="feature_timetable_mega_teams_channel_tip">Consejo: guarda el canal de Teams de esta asignatura en Ajustes → IA y el botón lo abrirá directamente.</string>
 </resources>

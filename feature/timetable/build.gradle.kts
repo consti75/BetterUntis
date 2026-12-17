@@ -9,6 +9,7 @@ android {
 
 dependencies {
 	implementation(projects.core.domain)
+	implementation(projects.core.ai)
 	implementation(libs.androidx.compose.animation)
 	implementation(libs.androidx.animation)
 	implementation(libs.coil)

@@ -194,4 +194,10 @@
 	<string name="feature_timetable_mega_greeting_christmas">Sretan Božić!</string>
 	<string name="feature_timetable_mega_greeting_new_year_eve">Sretan doček – idemo u %1$d.!</string>
 	<string name="feature_timetable_mega_greeting_new_year">Sretna Nova %1$d.!</string>
+	<string name="feature_timetable_mega_teams">Teams</string>
+	<string name="feature_timetable_mega_teams_hint">Uputa na Teams</string>
+	<string name="feature_timetable_mega_teams_open">Otvori Teams</string>
+	<string name="feature_timetable_mega_teams_open_channel">Otvori kanal u Teamsu</string>
+	<string name="feature_timetable_mega_teams_missing">Teams se nije mogao otvoriti.</string>
+	<string name="feature_timetable_mega_teams_channel_tip">Savjet: spremi Teams kanal ovog predmeta u Postavke → AI – tada ga gumb otvara izravno.</string>
 </resources>

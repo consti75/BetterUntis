@@ -240,4 +240,7 @@
 	<string name="feature_infocenter_mega_grades_year_double">2. półrocze liczy się podwójnie (1 : 2)</string>
 	<string name="feature_infocenter_mega_grades_year_hint">Szacunek – ostatecznie decyduje nauczyciel. Zmień wagę w Ustawienia → Plan lekcji → Szkoła.</string>
 	<string name="feature_infocenter_mega_need_with_first_half">Z uwzględnieniem 1. półrocza (średnia %1$s)</string>
+	<string name="feature_infocenter_mega_teams_open">Otwórz Teams</string>
+	<string name="feature_infocenter_mega_teams_open_channel">Otwórz kanał w Teams</string>
+	<string name="feature_infocenter_mega_teams_missing">Nie udało się otworzyć Teams.</string>
 </resources>

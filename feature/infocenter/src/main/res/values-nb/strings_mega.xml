@@ -211,4 +211,7 @@
 	<string name="feature_infocenter_mega_grades_year_double">2. halvår teller dobbelt (1 : 2)</string>
 	<string name="feature_infocenter_mega_grades_year_hint">Anslag – til slutt bestemmer læreren. Endre vektingen under Innstillinger → Timeplan → Skole.</string>
 	<string name="feature_infocenter_mega_need_with_first_half">Med 1. halvår (snitt %1$s)</string>
+	<string name="feature_infocenter_mega_teams_open">Åpne Teams</string>
+	<string name="feature_infocenter_mega_teams_open_channel">Åpne kanalen i Teams</string>
+	<string name="feature_infocenter_mega_teams_missing">Kunne ikke åpne Teams.</string>
 </resources>

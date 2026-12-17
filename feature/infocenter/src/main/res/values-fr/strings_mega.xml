@@ -207,4 +207,7 @@
 	<string name="feature_infocenter_mega_grades_year_double">Le 2e semestre compte double (1 : 2)</string>
 	<string name="feature_infocenter_mega_grades_year_hint">Estimation – au final, c’est l’enseignant qui décide. Modifier la pondération dans Réglages → Emploi du temps → École.</string>
 	<string name="feature_infocenter_mega_need_with_first_half">Avec le 1er semestre (moyenne %1$s)</string>
+	<string name="feature_infocenter_mega_teams_open">Ouvrir Teams</string>
+	<string name="feature_infocenter_mega_teams_open_channel">Ouvrir le canal dans Teams</string>
+	<string name="feature_infocenter_mega_teams_missing">Impossible d’ouvrir Teams.</string>
 </resources>

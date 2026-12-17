@@ -232,4 +232,10 @@
 	<string name="feature_timetable_mega_greeting_christmas">Wesołych Świąt!</string>
 	<string name="feature_timetable_mega_greeting_new_year_eve">Udanego sylwestra – witaj, %1$d!</string>
 	<string name="feature_timetable_mega_greeting_new_year">Szczęśliwego Nowego Roku %1$d!</string>
+	<string name="feature_timetable_mega_teams">Teams</string>
+	<string name="feature_timetable_mega_teams_hint">Wskazówka dot. Teams</string>
+	<string name="feature_timetable_mega_teams_open">Otwórz Teams</string>
+	<string name="feature_timetable_mega_teams_open_channel">Otwórz kanał w Teams</string>
+	<string name="feature_timetable_mega_teams_missing">Nie udało się otworzyć Teams.</string>
+	<string name="feature_timetable_mega_teams_channel_tip">Wskazówka: zapisz kanał Teams tego przedmiotu w Ustawienia → AI – wtedy przycisk otworzy go od razu.</string>
 </resources>

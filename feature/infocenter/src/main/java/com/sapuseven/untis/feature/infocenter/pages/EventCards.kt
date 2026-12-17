@@ -296,6 +296,8 @@ private fun HomeworkCard(
 						modifier = Modifier.padding(top = 4.dp)
 					)
 				}
+				// MEGA Untis: Teams-Knopf, wenn der Text auf Teams verweist
+				TeamsChip(item.subject?.shortName, remember(item.text, item.remark) { listOfNotNull(item.text, item.remark) })
 				if (item.attachments.isNotEmpty()) {
 					Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 6.dp)) {
 						Icon(painterResource(R.drawable.feature_infocenter_attachments), null, Modifier.size(16.dp))

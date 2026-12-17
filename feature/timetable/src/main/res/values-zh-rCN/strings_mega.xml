@@ -194,4 +194,10 @@
 	<string name="feature_timetable_mega_greeting_christmas">圣诞快乐！</string>
 	<string name="feature_timetable_mega_greeting_new_year_eve">跨年快乐，迎接%1$d年！</string>
 	<string name="feature_timetable_mega_greeting_new_year">%1$d年新年快乐！</string>
+	<string name="feature_timetable_mega_teams">Teams</string>
+	<string name="feature_timetable_mega_teams_hint">Teams 提示</string>
+	<string name="feature_timetable_mega_teams_open">打开 Teams</string>
+	<string name="feature_timetable_mega_teams_open_channel">在 Teams 中打开频道</string>
+	<string name="feature_timetable_mega_teams_missing">无法打开 Teams。</string>
+	<string name="feature_timetable_mega_teams_channel_tip">提示：在 设置 → AI 中保存此科目的 Teams 频道，按钮就会直接打开它。</string>
 </resources>

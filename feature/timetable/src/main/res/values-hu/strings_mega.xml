@@ -200,4 +200,10 @@
 	<string name="feature_timetable_mega_greeting_christmas">Boldog karácsonyt!</string>
 	<string name="feature_timetable_mega_greeting_new_year_eve">Boldog szilvesztert – irány %1$d!</string>
 	<string name="feature_timetable_mega_greeting_new_year">Boldog új évet, %1$d!</string>
+	<string name="feature_timetable_mega_teams">Teams</string>
+	<string name="feature_timetable_mega_teams_hint">Utalás a Teamsre</string>
+	<string name="feature_timetable_mega_teams_open">Teams megnyitása</string>
+	<string name="feature_timetable_mega_teams_open_channel">Csatorna megnyitása a Teamsben</string>
+	<string name="feature_timetable_mega_teams_missing">A Teams nem nyitható meg.</string>
+	<string name="feature_timetable_mega_teams_channel_tip">Tipp: mentsd el a tantárgy Teams-csatornáját a Beállítások → MI menüben – akkor a gomb közvetlenül azt nyitja meg.</string>
 </resources>

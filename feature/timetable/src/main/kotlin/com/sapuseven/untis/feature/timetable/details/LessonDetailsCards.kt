@@ -44,6 +44,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -95,6 +96,18 @@ internal fun LessonExtras(
 				else -> infoTexts.filter { it.type != InfoTextType.PERIOD_INFO }
 			}
 			InfoTextsCard(visibleInfos.map { it.text })
+
+			// MEGA Untis: Teams-Knopf (Hinweis im Text erkannt oder Kanal des Fachs hinterlegt)
+			val loaded = current as? LessonDetailsState.Loaded
+			val teamsTexts = remember(infoTexts, loaded) {
+				infoTexts.map { it.text } + listOfNotNull(loaded?.details?.notes, loaded?.details?.topic) +
+					loaded?.details?.homeworks.orEmpty().map { it.text }
+			}
+			val subject = remember(period) {
+				period.elements.filter { it.type == com.sapuseven.untis.core.model.timetable.ElementType.SUBJECT }
+					.let { all -> all.firstOrNull { !it.replaced } ?: all.firstOrNull() }?.shortName
+			}
+			TeamsCard(subject, teamsTexts)
 
 			when (current) {
 				null, LessonDetailsState.Loading -> SectionCard(

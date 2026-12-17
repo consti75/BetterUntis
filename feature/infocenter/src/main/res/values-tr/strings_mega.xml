@@ -202,4 +202,7 @@
 	<string name="feature_infocenter_mega_grades_year_double">2. dönem iki kat sayılır (1 : 2)</string>
 	<string name="feature_infocenter_mega_grades_year_hint">Tahmin – son kararı öğretmen verir. Ağırlığı Ayarlar → Ders programı → Okul altında değiştir.</string>
 	<string name="feature_infocenter_mega_need_with_first_half">1. dönem dahil (ortalama %1$s)</string>
+	<string name="feature_infocenter_mega_teams_open">Teams\'i aç</string>
+	<string name="feature_infocenter_mega_teams_open_channel">Kanalı Teams\'te aç</string>
+	<string name="feature_infocenter_mega_teams_missing">Teams açılamadı.</string>
 </resources>

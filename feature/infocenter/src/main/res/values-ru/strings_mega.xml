@@ -222,4 +222,7 @@
 	<string name="feature_infocenter_mega_grades_year_double">2-е полугодие весит вдвое больше (1 : 2)</string>
 	<string name="feature_infocenter_mega_grades_year_hint">Оценка примерная — в итоге решает учитель. Изменить вес: Настройки → Расписание → Школа.</string>
 	<string name="feature_infocenter_mega_need_with_first_half">С учётом 1-го полугодия (средний %1$s)</string>
+	<string name="feature_infocenter_mega_teams_open">Открыть Teams</string>
+	<string name="feature_infocenter_mega_teams_open_channel">Открыть канал в Teams</string>
+	<string name="feature_infocenter_mega_teams_missing">Не удалось открыть Teams.</string>
 </resources>

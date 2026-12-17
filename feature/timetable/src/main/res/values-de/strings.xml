@@ -607,4 +607,10 @@
     <string name="feature_timetable_mega_greeting_christmas">Frohe Weihnachten!</string>
     <string name="feature_timetable_mega_greeting_new_year_eve">Guten Rutsch ins Jahr %1$d!</string>
     <string name="feature_timetable_mega_greeting_new_year">Frohes neues Jahr %1$d!</string>
+    <string name="feature_timetable_mega_teams">Teams</string>
+    <string name="feature_timetable_mega_teams_hint">Hinweis auf Teams</string>
+    <string name="feature_timetable_mega_teams_open">Teams öffnen</string>
+    <string name="feature_timetable_mega_teams_open_channel">Kanal in Teams öffnen</string>
+    <string name="feature_timetable_mega_teams_missing">Teams konnte nicht geöffnet werden.</string>
+    <string name="feature_timetable_mega_teams_channel_tip">Tipp: Hinterlege unter Einstellungen → KI den Teams-Kanal dieses Fachs – dann öffnet der Knopf ihn direkt.</string>
 </resources>

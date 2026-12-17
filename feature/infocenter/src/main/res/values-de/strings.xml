@@ -609,4 +609,7 @@
     <string name="feature_infocenter_mega_grades_year_double">Das 2. Halbjahr zählt doppelt (1 : 2)</string>
     <string name="feature_infocenter_mega_grades_year_hint">Schätzung – am Ende entscheidet die Lehrkraft. Gewichtung ändern unter Einstellungen → Stundenplan → Schule &amp; Halbjahr.</string>
     <string name="feature_infocenter_mega_need_with_first_half">Mit 1. Halbjahr gerechnet (Schnitt %1$s)</string>
+    <string name="feature_infocenter_mega_teams_open">Teams öffnen</string>
+    <string name="feature_infocenter_mega_teams_open_channel">Kanal in Teams öffnen</string>
+    <string name="feature_infocenter_mega_teams_missing">Teams konnte nicht geöffnet werden.</string>
 </resources>

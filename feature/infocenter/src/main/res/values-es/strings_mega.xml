@@ -210,4 +210,7 @@
 	<string name="feature_infocenter_mega_grades_year_double">El 2.º semestre cuenta el doble (1 : 2)</string>
 	<string name="feature_infocenter_mega_grades_year_hint">Estimación: al final decide el profesorado. Cambia la ponderación en Ajustes → Horario → Centro.</string>
 	<string name="feature_infocenter_mega_need_with_first_half">Incluye el 1.er semestre (media %1$s)</string>
+	<string name="feature_infocenter_mega_teams_open">Abrir Teams</string>
+	<string name="feature_infocenter_mega_teams_open_channel">Abrir canal en Teams</string>
+	<string name="feature_infocenter_mega_teams_missing">No se pudo abrir Teams.</string>
 </resources>

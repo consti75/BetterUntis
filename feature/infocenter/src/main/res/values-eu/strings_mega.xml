@@ -213,4 +213,7 @@
 	<string name="feature_infocenter_mega_grades_year_double">2. seihilekoak bikoitza balio du (1 : 2)</string>
 	<string name="feature_infocenter_mega_grades_year_hint">Estimazioa: azkenean irakasleak erabakitzen du. Haztapena aldatu: Ezarpenak → Ordutegia → Ikastetxea.</string>
 	<string name="feature_infocenter_mega_need_with_first_half">1. seihilekoa barne (batez bestekoa %1$s)</string>
+	<string name="feature_infocenter_mega_teams_open">Ireki Teams</string>
+	<string name="feature_infocenter_mega_teams_open_channel">Ireki kanala Teamsen</string>
+	<string name="feature_infocenter_mega_teams_missing">Ezin izan da Teams ireki.</string>
 </resources>

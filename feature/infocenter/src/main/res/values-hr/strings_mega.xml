@@ -211,4 +211,7 @@
 	<string name="feature_infocenter_mega_grades_year_double">2. polugodište vrijedi dvostruko (1 : 2)</string>
 	<string name="feature_infocenter_mega_grades_year_hint">Procjena – na kraju odlučuje nastavnik. Promijeni omjer u Postavke → Raspored → Škola.</string>
 	<string name="feature_infocenter_mega_need_with_first_half">Uključeno 1. polugodište (prosjek %1$s)</string>
+	<string name="feature_infocenter_mega_teams_open">Otvori Teams</string>
+	<string name="feature_infocenter_mega_teams_open_channel">Otvori kanal u Teamsu</string>
+	<string name="feature_infocenter_mega_teams_missing">Teams se nije mogao otvoriti.</string>
 </resources>

@@ -433,4 +433,10 @@
 	<string name="feature_settings_mega_half_year_weighting_equal">Оба одинаково (1 : 1)</string>
 	<string name="feature_settings_mega_half_year_weighting_double">2-е полугодие вдвое (1 : 2)</string>
 	<string name="feature_settings_mega_half_year_weighting_only">Только 2-е полугодие (например, старшие классы)</string>
+	<string name="feature_settings_mega_seasonal">Праздничное оформление</string>
+	<string name="feature_settings_mega_seasonal_desc">Снег в рождественские дни (24–26 декабря) и фейерверк в новогоднюю ночь, с поздравлением в расписании – только в эти дни. В режиме энергосбережения без анимации</string>
+	<string name="feature_settings_mega_seasonal_preview_christmas">Предпросмотр: Рождество</string>
+	<string name="feature_settings_mega_seasonal_preview_new_year">Предпросмотр: канун Нового года</string>
+	<string name="feature_settings_mega_seasonal_preview_desc">Сразу показывает оформление во всём приложении – пока ты не завершишь предпросмотр или не закроешь приложение</string>
+	<string name="feature_settings_mega_seasonal_preview_stop">Завершить предпросмотр</string>
 </resources>

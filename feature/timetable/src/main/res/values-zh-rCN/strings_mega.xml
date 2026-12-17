@@ -191,4 +191,7 @@
 	<string name="feature_timetable_mega_detail_classes">班级</string>
 	<string name="feature_timetable_mega_detail_room">教室</string>
 	<string name="feature_timetable_mega_detail_rooms">教室</string>
+	<string name="feature_timetable_mega_greeting_christmas">圣诞快乐！</string>
+	<string name="feature_timetable_mega_greeting_new_year_eve">跨年快乐，迎接%1$d年！</string>
+	<string name="feature_timetable_mega_greeting_new_year">%1$d年新年快乐！</string>
 </resources>

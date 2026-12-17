@@ -191,4 +191,7 @@
 	<string name="feature_timetable_mega_detail_classes">Razredi</string>
 	<string name="feature_timetable_mega_detail_room">Učionica</string>
 	<string name="feature_timetable_mega_detail_rooms">Učionice</string>
+	<string name="feature_timetable_mega_greeting_christmas">Sretan Božić!</string>
+	<string name="feature_timetable_mega_greeting_new_year_eve">Sretan doček – idemo u %1$d.!</string>
+	<string name="feature_timetable_mega_greeting_new_year">Sretna Nova %1$d.!</string>
 </resources>

@@ -208,6 +208,8 @@ message UserSettings {
   int32 halfYearHintSeen = 116;
   // MEGA Untis: wie das 1. Halbjahr in die Jahresnote zählt ("" = je nach Bundesland, sonst EQUAL / SECOND_DOUBLE / SECOND_ONLY)
   string halfYearWeighting = 117;
+  // MEGA Untis: Festtags-Optik (Schnee an Weihnachten, Feuerwerk an Silvester)
+  bool megaSeasonal = 118 [default = true];
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

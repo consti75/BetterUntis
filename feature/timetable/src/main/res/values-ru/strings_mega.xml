@@ -201,4 +201,7 @@
 	<string name="feature_timetable_mega_detail_classes">Классы</string>
 	<string name="feature_timetable_mega_detail_room">Кабинет</string>
 	<string name="feature_timetable_mega_detail_rooms">Кабинеты</string>
+	<string name="feature_timetable_mega_greeting_christmas">Счастливого Рождества!</string>
+	<string name="feature_timetable_mega_greeting_new_year_eve">С наступающим %1$d годом!</string>
+	<string name="feature_timetable_mega_greeting_new_year">С Новым %1$d годом!</string>
 </resources>

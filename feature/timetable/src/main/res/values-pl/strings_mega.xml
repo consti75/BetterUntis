@@ -229,4 +229,7 @@
 	<string name="feature_timetable_mega_detail_classes">Klasy</string>
 	<string name="feature_timetable_mega_detail_room">Sala</string>
 	<string name="feature_timetable_mega_detail_rooms">Sale</string>
+	<string name="feature_timetable_mega_greeting_christmas">Wesołych Świąt!</string>
+	<string name="feature_timetable_mega_greeting_new_year_eve">Udanego sylwestra – witaj, %1$d!</string>
+	<string name="feature_timetable_mega_greeting_new_year">Szczęśliwego Nowego Roku %1$d!</string>
 </resources>

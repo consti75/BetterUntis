@@ -183,4 +183,7 @@
 	<string name="feature_timetable_mega_detail_classes">Classes</string>
 	<string name="feature_timetable_mega_detail_room">Salle</string>
 	<string name="feature_timetable_mega_detail_rooms">Salles</string>
+	<string name="feature_timetable_mega_greeting_christmas">Joyeux Noël !</string>
+	<string name="feature_timetable_mega_greeting_new_year_eve">Bon réveillon – en route pour %1$d !</string>
+	<string name="feature_timetable_mega_greeting_new_year">Bonne année %1$d !</string>
 </resources>

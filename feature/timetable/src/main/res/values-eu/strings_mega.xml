@@ -192,4 +192,7 @@
 	<string name="feature_timetable_mega_detail_classes">Taldeak</string>
 	<string name="feature_timetable_mega_detail_room">Gela</string>
 	<string name="feature_timetable_mega_detail_rooms">Gelak</string>
+	<string name="feature_timetable_mega_greeting_christmas">Eguberri on!</string>
+	<string name="feature_timetable_mega_greeting_new_year_eve">Urtezahar on – %1$d-ra!</string>
+	<string name="feature_timetable_mega_greeting_new_year">Urte berri on %1$d!</string>
 </resources>

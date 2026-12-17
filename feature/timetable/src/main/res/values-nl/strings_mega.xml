@@ -208,4 +208,7 @@
 	<string name="feature_timetable_mega_detail_classes">Klassen</string>
 	<string name="feature_timetable_mega_detail_room">Lokaal</string>
 	<string name="feature_timetable_mega_detail_rooms">Lokalen</string>
+	<string name="feature_timetable_mega_greeting_christmas">Vrolijk kerstfeest!</string>
+	<string name="feature_timetable_mega_greeting_new_year_eve">Een goede jaarwisseling – op naar %1$d!</string>
+	<string name="feature_timetable_mega_greeting_new_year">Gelukkig nieuwjaar %1$d!</string>
 </resources>

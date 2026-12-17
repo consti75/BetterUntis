@@ -189,4 +189,7 @@
 	<string name="feature_timetable_mega_detail_classes">Klasser</string>
 	<string name="feature_timetable_mega_detail_room">Rom</string>
 	<string name="feature_timetable_mega_detail_rooms">Rom</string>
+	<string name="feature_timetable_mega_greeting_christmas">God jul!</string>
+	<string name="feature_timetable_mega_greeting_new_year_eve">Godt nyttår – videre til %1$d!</string>
+	<string name="feature_timetable_mega_greeting_new_year">Godt nytt år %1$d!</string>
 </resources>

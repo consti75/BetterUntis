@@ -395,6 +395,46 @@ fun SettingsStylingBackground(viewModel: SettingsViewModel) {
 			value = { it.holidayIllustrations },
 			onValueChange = { holidayIllustrations = it }
 		)
+
+		// MEGA Untis: Festtags-Optik (Schnee an Weihnachten, Feuerwerk an Silvester) mit Vorschau
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_seasonal)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_seasonal),
+			summary = { Text(stringResource(R.string.feature_settings_mega_seasonal_desc)) },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.megaSeasonal },
+			onValueChange = { megaSeasonal = it }
+		)
+
+		val preview = com.sapuseven.untis.core.ui.mega.MegaSeasons.preview
+		if (preview != null) {
+			Preference(
+				title = { Text(stringResource(R.string.feature_settings_mega_seasonal_preview_stop)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_seasonal_preview_stop),
+				summary = {
+					Text(
+						stringResource(
+							if (preview == com.sapuseven.untis.core.ui.mega.MegaSeason.CHRISTMAS) R.string.feature_settings_mega_seasonal_preview_christmas
+							else R.string.feature_settings_mega_seasonal_preview_new_year
+						)
+					)
+				},
+				onClick = { com.sapuseven.untis.core.ui.mega.MegaSeasons.preview = null }
+			)
+		} else {
+			Preference(
+				title = { Text(stringResource(R.string.feature_settings_mega_seasonal_preview_christmas)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_seasonal_preview_christmas),
+				summary = { Text(stringResource(R.string.feature_settings_mega_seasonal_preview_desc)) },
+				onClick = { com.sapuseven.untis.core.ui.mega.MegaSeasons.preview = com.sapuseven.untis.core.ui.mega.MegaSeason.CHRISTMAS }
+			)
+			Preference(
+				title = { Text(stringResource(R.string.feature_settings_mega_seasonal_preview_new_year)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_seasonal_preview_new_year),
+				summary = { Text(stringResource(R.string.feature_settings_mega_seasonal_preview_desc)) },
+				onClick = { com.sapuseven.untis.core.ui.mega.MegaSeasons.preview = com.sapuseven.untis.core.ui.mega.MegaSeason.NEW_YEAR }
+			)
+		}
 	}
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_background)) {

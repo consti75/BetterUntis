@@ -153,11 +153,16 @@ class MainActivity : ComponentActivity() {
 					(uiState as? MainActivityUiState.Success)?.userSettings
 				)
 
+				val season = com.sapuseven.untis.core.ui.mega.rememberMegaSeason(
+					(uiState as? MainActivityUiState.Success)?.userSettings?.megaSeasonal ?: true
+				)
+
 				AppTheme(
 					darkTheme = themeSettings.darkTheme,
 					darkThemeOled = themeSettings.darkThemeOled,
 					themeColor = themeSettings.themeColor,
 				) {
+					androidx.compose.runtime.CompositionLocalProvider(com.sapuseven.untis.core.ui.mega.LocalMegaSeason provides season) {
 					MainApp(
 						startDestination = startDestination,
 						periodTransition = (uiState as? MainActivityUiState.Success)?.userSettings?.periodDetailsTransition
@@ -166,6 +171,9 @@ class MainActivity : ComponentActivity() {
 						megaDesign = com.sapuseven.untis.core.ui.mega.megaDesignOf((uiState as? MainActivityUiState.Success)?.userSettings)
 							.withReducedEffects(reducedEffects),
 					)
+					}
+					// MEGA Untis: Festtags-Optik über der ganzen App (nur an den Festtagen oder als Vorschau)
+					com.sapuseven.untis.core.ui.mega.MegaSeasonOverlay(season = season, reduced = reducedEffects)
 
 					// Nach einem Absturz: Fehlerbericht anbieten (abschaltbar in den Einstellungen)
 					val reportingEnabled by remember { globalSettings.getSettings().map { it.errorReportingEnable } }

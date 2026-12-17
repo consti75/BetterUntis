@@ -185,4 +185,7 @@
 	<string name="feature_timetable_mega_detail_classes">Sınıflar</string>
 	<string name="feature_timetable_mega_detail_room">Derslik</string>
 	<string name="feature_timetable_mega_detail_rooms">Derslikler</string>
+	<string name="feature_timetable_mega_greeting_christmas">Mutlu Noeller!</string>
+	<string name="feature_timetable_mega_greeting_new_year_eve">İyi yıllar – merhaba %1$d!</string>
+	<string name="feature_timetable_mega_greeting_new_year">Mutlu yıllar %1$d!</string>
 </resources>

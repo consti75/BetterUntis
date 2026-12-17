@@ -404,3 +404,13 @@ fun holidayCountdownText(
 		else -> pluralStringResource(R.plurals.feature_timetable_mega_holiday_school_days, schoolDays, name, schoolDays)
 	}
 }
+
+/** MEGA Untis: Gruß an den Festtagen – „Frohe Weihnachten!“, „Guten Rutsch ins Jahr 2027!“, „Frohes neues Jahr 2027!“ */
+@Composable
+fun seasonGreeting(season: com.sapuseven.untis.core.ui.mega.MegaSeason?, now: kotlinx.datetime.LocalDateTime): String? = when (season) {
+	null -> null
+	com.sapuseven.untis.core.ui.mega.MegaSeason.CHRISTMAS -> "🎄 " + stringResource(R.string.feature_timetable_mega_greeting_christmas)
+	com.sapuseven.untis.core.ui.mega.MegaSeason.NEW_YEAR ->
+		if (now.monthNumber == 1) "🥂 " + stringResource(R.string.feature_timetable_mega_greeting_new_year, now.year)
+		else "🎆 " + stringResource(R.string.feature_timetable_mega_greeting_new_year_eve, now.year + 1)
+}

@@ -197,4 +197,7 @@
 	<string name="feature_timetable_mega_detail_classes">Osztályok</string>
 	<string name="feature_timetable_mega_detail_room">Terem</string>
 	<string name="feature_timetable_mega_detail_rooms">Termek</string>
+	<string name="feature_timetable_mega_greeting_christmas">Boldog karácsonyt!</string>
+	<string name="feature_timetable_mega_greeting_new_year_eve">Boldog szilvesztert – irány %1$d!</string>
+	<string name="feature_timetable_mega_greeting_new_year">Boldog új évet, %1$d!</string>
 </resources>

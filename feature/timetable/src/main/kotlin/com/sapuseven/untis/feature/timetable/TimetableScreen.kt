@@ -9,6 +9,7 @@ import com.sapuseven.untis.feature.timetable.weekview.demoHighlightTime
 import com.sapuseven.untis.feature.timetable.weekview.LocalHighlightBadges
 import com.sapuseven.untis.feature.timetable.mega.nextHolidays
 import com.sapuseven.untis.feature.timetable.mega.holidayCountdownText
+import com.sapuseven.untis.feature.timetable.mega.seasonGreeting
 import com.sapuseven.untis.feature.timetable.mega.schoolOverToday
 import com.sapuseven.untis.feature.timetable.mega.computeLessonGlance
 import com.sapuseven.untis.feature.timetable.mega.MegaLessonGlance
@@ -144,9 +145,11 @@ internal fun TimetableScreen(
 					}
 					MegaTimetableTopBar(
 						// Ist der Unterricht heute vorbei, zählt der heutige Tag nicht mehr mit (echte Uhrzeit, nicht Testmodus)
-						holidayText = holiday?.let {
-							holidayCountdownText(it, nowLocal.date, uiState.holidays, todayOver = schoolOverToday(events, nowLocal))
-						},
+						// MEGA Untis: an den Festtagen ein Gruß statt des Ferien-Countdowns
+						holidayText = seasonGreeting(com.sapuseven.untis.core.ui.mega.LocalMegaSeason.current, nowLocal)
+							?: holiday?.let {
+								holidayCountdownText(it, nowLocal.date, uiState.holidays, todayOver = schoolOverToday(events, nowLocal))
+							},
 						glance = glance?.let { (g, glanceNow) ->
 							{
 								MegaLessonGlance(

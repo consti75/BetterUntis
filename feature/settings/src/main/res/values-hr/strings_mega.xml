@@ -418,4 +418,10 @@
 	<string name="feature_settings_mega_half_year_weighting_equal">Oba jednako (1 : 1)</string>
 	<string name="feature_settings_mega_half_year_weighting_double">2. polugodište dvostruko (1 : 2)</string>
 	<string name="feature_settings_mega_half_year_weighting_only">Samo 2. polugodište (npr. viši razredi)</string>
+	<string name="feature_settings_mega_seasonal">Blagdanski izgled</string>
+	<string name="feature_settings_mega_seasonal_desc">Snijeg na Božić (24.–26. prosinca) i vatromet na Silvestrovo, uz čestitku u rasporedu – samo tih dana. U načinu štednje baterije bez animacije</string>
+	<string name="feature_settings_mega_seasonal_preview_christmas">Pregled: Božić</string>
+	<string name="feature_settings_mega_seasonal_preview_new_year">Pregled: Silvestrovo</string>
+	<string name="feature_settings_mega_seasonal_preview_desc">Odmah prikazuje izgled u cijeloj aplikaciji – dok ne završiš pregled ili zatvoriš aplikaciju</string>
+	<string name="feature_settings_mega_seasonal_preview_stop">Završi pregled</string>
 </resources>

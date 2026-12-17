@@ -604,4 +604,7 @@
     <string name="feature_timetable_mega_detail_classes">Klassen</string>
     <string name="feature_timetable_mega_detail_room">Raum</string>
     <string name="feature_timetable_mega_detail_rooms">Räume</string>
+    <string name="feature_timetable_mega_greeting_christmas">Frohe Weihnachten!</string>
+    <string name="feature_timetable_mega_greeting_new_year_eve">Guten Rutsch ins Jahr %1$d!</string>
+    <string name="feature_timetable_mega_greeting_new_year">Frohes neues Jahr %1$d!</string>
 </resources>

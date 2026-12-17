@@ -435,4 +435,10 @@
 	<string name="feature_settings_mega_half_year_weighting_equal">两者相同（1 : 1）</string>
 	<string name="feature_settings_mega_half_year_weighting_double">下学期双倍（1 : 2）</string>
 	<string name="feature_settings_mega_half_year_weighting_only">仅下学期（例如高中阶段）</string>
+	<string name="feature_settings_mega_seasonal">节日外观</string>
+	<string name="feature_settings_mega_seasonal_desc">圣诞节期间（12月24日至26日）飘雪，除夕夜放烟花，并在课程表中显示祝福——仅在这些日子。省电模式下不播放动画</string>
+	<string name="feature_settings_mega_seasonal_preview_christmas">预览：圣诞节</string>
+	<string name="feature_settings_mega_seasonal_preview_new_year">预览：跨年夜</string>
+	<string name="feature_settings_mega_seasonal_preview_desc">立即在整个应用中显示该外观——直到你结束预览或关闭应用</string>
+	<string name="feature_settings_mega_seasonal_preview_stop">结束预览</string>
 </resources>

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -197,26 +198,86 @@ private fun AbsenceReasonTotals(absences: List<AbsenceEntry>) {
 				fontWeight = FontWeight.Bold,
 				modifier = Modifier.padding(bottom = 6.dp)
 			)
-			totals.forEach { total ->
-				Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp)) {
-					Column(Modifier.weight(1f)) {
+			// Farbe je Grund: überwiegend entschuldigt = grün, nicht entschuldigt = rot, offen = orange
+			val statusByReason = androidx.compose.runtime.remember(absences) {
+				absences.groupBy { it.absence.absenceReason.trim().replaceFirstChar(Char::uppercaseChar) }
+					.mapValues { (_, list) -> list.groupingBy { it.absence.status() }.eachCount().maxByOrNull { it.value }?.key }
+			}
+			val maxMinutes = totals.maxOf { it.minutes }.coerceAtLeast(1)
+			Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+				totals.forEach { total ->
+					ReasonTile(total, statusByReason[total.reason]?.color() ?: MaterialTheme.colorScheme.primary, total.minutes.toFloat() / maxMinutes)
+				}
+			}
+		}
+	}
+}
+
+/** Ein Grund als eigene Kachel: Name, große Summe, kleine Angaben und ein Balken im Vergleich zum größten Grund */
+@Composable
+private fun ReasonTile(total: com.sapuseven.untis.core.domain.infocenter.AbsenceReasonTotal, accent: Color, share: Float) {
+	Surface(
+		shape = RoundedCornerShape(16.dp),
+		color = accent.copy(alpha = 0.12f),
+		modifier = Modifier.fillMaxWidth()
+	) {
+		Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+			Row(verticalAlignment = Alignment.CenterVertically) {
+				Box(
+					Modifier
+						.size(10.dp)
+						.background(accent, androidx.compose.foundation.shape.CircleShape)
+				)
+				Spacer(Modifier.width(10.dp))
+				Text(
+					total.name.ifBlank { stringResource(R.string.feature_infocenter_absence_reason_unknown) },
+					style = MaterialTheme.typography.titleSmall,
+					fontWeight = FontWeight.SemiBold,
+					maxLines = 2,
+					overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+					modifier = Modifier.weight(1f)
+				)
+			}
+			Row(
+				verticalAlignment = Alignment.Bottom,
+				modifier = Modifier.padding(top = 8.dp)
+			) {
+				Column(Modifier.weight(1f)) {
+					Text(
+						pluralStringResource(R.plurals.feature_infocenter_mega_absences_count, total.count, total.count),
+						style = MaterialTheme.typography.bodySmall,
+						color = MaterialTheme.colorScheme.onSurfaceVariant
+					)
+					total.lessons?.let {
 						Text(
-							total.name.ifBlank { stringResource(R.string.feature_infocenter_absence_reason_unknown) },
-							style = MaterialTheme.typography.bodyLarge
-						)
-						Text(
-							pluralStringResource(R.plurals.feature_infocenter_mega_absences_count, total.count, total.count) +
-									(total.lessons?.let { " · " + pluralStringResource(R.plurals.feature_infocenter_mega_absences_lessons, it, it) } ?: ""),
+							pluralStringResource(R.plurals.feature_infocenter_mega_absences_lessons, it, it),
 							style = MaterialTheme.typography.bodySmall,
 							color = MaterialTheme.colorScheme.onSurfaceVariant
 						)
 					}
-					Text(
-						durationText(total.minutes),
-						style = MaterialTheme.typography.titleSmall,
-						fontWeight = FontWeight.Bold
-					)
 				}
+				Text(
+					durationText(total.minutes),
+					style = MaterialTheme.typography.titleLarge,
+					fontWeight = FontWeight.Bold,
+					color = accent.copy(alpha = 1f).let { androidx.compose.ui.graphics.lerp(it, MaterialTheme.colorScheme.onSurface, 0.35f) },
+					maxLines = 1
+				)
+			}
+			// Anteil im Vergleich zum größten Grund
+			Box(
+				Modifier
+					.padding(top = 10.dp)
+					.fillMaxWidth()
+					.height(6.dp)
+					.background(accent.copy(alpha = 0.18f), RoundedCornerShape(3.dp))
+			) {
+				Box(
+					Modifier
+						.fillMaxWidth(share.coerceIn(0.03f, 1f))
+						.height(6.dp)
+						.background(accent, RoundedCornerShape(3.dp))
+				)
 			}
 		}
 	}

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_7">
+        <item>Nieuw: AI-functies die alleen op je telefoon draaien (Instellingen → AI). In het begin staat alles uit; de modellen worden pas gedownload als je een functie inschakelt en kunnen daar weer worden verwijderd</item>
+        <item>Teams-hints: verwijst de tekst van een les, huiswerk of vervanging naar Teams (bijv. ‘de opdracht staat in het kanaal’), dan verschijnt een Teams-knop – ook als het woord ‘Teams’ er niet in staat</item>
+        <item>Per vak kun je het Teams-kanaal opslaan; de knop opent dan direct het juiste kanaal in de Teams-app</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_6">
         <item>Veel rijkere feestlook: een grote, volle dennenslinger met fluwelen lint, glanzende kerstballen, dennenappels en twinkelende lichtjes op het rooster</item>
         <item>Lichtsnoeren in de pauzes tussen de lessen en sneeuw op elke les en elke kaart</item>

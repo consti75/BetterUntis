@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_7">
+        <item>Yeni: yalnızca telefonunda çalışan yapay zekâ özellikleri (Ayarlar → Yapay zekâ). Başta hepsi kapalıdır; modeller yalnızca bir özelliği açınca indirilir ve orada yeniden silinebilir</item>
+        <item>Teams ipuçları: Bir dersin, ödevin veya yerine dersin metni Teams\'e yönlendiriyorsa (ör. “ödev kanalda”), bir Teams düğmesi görünür – “Teams” kelimesi geçmese bile</item>
+        <item>Her ders için Teams kanalını kaydedebilirsin; düğme o zaman doğru kanalı doğrudan Teams uygulamasında açar</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_6">
         <item>Çok daha zengin bayram görünümü: ders programında kadife kurdeleli, parlak süslü, kozalaklı ve yanıp sönen ışıklı büyük, gür bir çam çelengi</item>
         <item>Dersler arasındaki teneffüslerde ışık zincirleri ve her dersin ve her kartın üzerinde kar</item>

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_7">
+        <item>New: AI features that run only on your phone (Settings → AI). Everything is off at first; the models are only downloaded when you switch a feature on, and you can delete them again there</item>
+        <item>Teams hints: if the text of a lesson, homework or substitution points to Teams (e.g. “the assignment is in the channel”), a Teams button appears – even if the word “Teams” isn’t there</item>
+        <item>You can save the Teams channel of each subject; the button then opens the right channel directly in the Teams app</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_6">
         <item>Much richer holiday look: a big, full fir garland with a velvet ribbon, shiny baubles, pine cones and twinkling lights on the timetable</item>
         <item>Fairy lights in the breaks between lessons and snow on every lesson and card</item>

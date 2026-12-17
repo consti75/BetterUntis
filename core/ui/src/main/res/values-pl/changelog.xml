@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_7">
+        <item>Nowość: funkcje AI działające tylko na telefonie (Ustawienia → AI). Na początku wszystko jest wyłączone; modele są pobierane dopiero po włączeniu funkcji i można je tam ponownie usunąć</item>
+        <item>Wskazówki Teams: jeśli tekst lekcji, zadania domowego lub zastępstwa odsyła do Teams (np. „zadanie jest na kanale”), pojawia się przycisk Teams – nawet gdy słowo „Teams” w nim nie występuje</item>
+        <item>Dla każdego przedmiotu można zapisać kanał Teams; przycisk otwiera wtedy od razu właściwy kanał w aplikacji Teams</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_6">
         <item>Dużo bogatszy świąteczny wygląd: duża, gęsta girlanda z jedliny z aksamitną wstążką, błyszczącymi bombkami, szyszkami i migającymi lampkami w planie lekcji</item>
         <item>Lampki w przerwach między lekcjami i śnieg na każdej lekcji i każdej karcie</item>

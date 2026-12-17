@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_7">
+        <item>Berria: zure telefonoan bakarrik dabiltzan AA funtzioak (Ezarpenak → AA). Hasieran dena itzalita dago; ereduak funtzio bat aktibatzean bakarrik deskargatzen dira, eta bertan ezaba daitezke berriro</item>
+        <item>Teams oharrak: eskola, etxeko lan edo ordezkapen baten testuak Teamsera bidaltzen badu (adib. „lana kanalean dago“), Teams botoi bat agertzen da – „Teams“ hitza agertu ez arren</item>
+        <item>Ikasgai bakoitzaren Teams kanala gorde dezakezu; orduan botoiak zuzenean irekitzen du kanal egokia Teams aplikazioan</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_6">
         <item>Jai-itxura askoz aberatsagoa: izei-girlanda handi eta trinkoa belusezko zintarekin, bola distiratsuekin, pinaburuekin eta argitxoekin ordutegian</item>
         <item>Argi-kateak eskolen arteko atsedenaldietan eta elurra eskola eta txartel bakoitzaren gainean</item>

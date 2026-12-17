@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_7">
+        <item>Nytt: KI-funksjoner som bare kjører på telefonen (Innstillinger → KI). Alt er av i starten; modellene lastes bare ned når du slår på en funksjon, og kan slettes igjen der</item>
+        <item>Teams-hint: Viser teksten til en time, lekse eller vikartime til Teams (f.eks. «oppgaven ligger i kanalen»), vises en Teams-knapp – også når ordet «Teams» ikke står der</item>
+        <item>Du kan lagre Teams-kanalen for hvert fag; knappen åpner da riktig kanal direkte i Teams-appen</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_6">
         <item>Mye rikere høytidspreg: en stor, tett granguirlande med fløyelsbånd, skinnende kuler, kongler og blinkende lys på timeplanen</item>
         <item>Lysslynger i friminuttene mellom timene og snø på hver time og hvert kort</item>

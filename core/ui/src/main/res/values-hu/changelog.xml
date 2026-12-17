@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_7">
+        <item>Új: csak a telefonodon futó MI-funkciók (Beállítások → MI). Kezdetben minden ki van kapcsolva; a modellek csak egy funkció bekapcsolásakor töltődnek le, és ott újra törölhetők</item>
+        <item>Teams-utalások: ha egy óra, házi feladat vagy helyettesítés szövege a Teamsre utal (pl. „a feladat a csatornában van”), megjelenik egy Teams gomb – akkor is, ha a „Teams” szó nem szerepel benne</item>
+        <item>Minden tantárgyhoz elmentheted a Teams-csatornát; a gomb ekkor közvetlenül a megfelelő csatornát nyitja meg a Teams appban</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_6">
         <item>Sokkal gazdagabb ünnepi megjelenés: nagy, dús fenyőfüzér bársonyszalaggal, csillogó gömbökkel, tobozokkal és pislákoló fényekkel az órarenden</item>
         <item>Fényfüzérek az órák közötti szünetekben és hó minden órán és kártyán</item>

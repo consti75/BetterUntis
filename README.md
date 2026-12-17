@@ -82,6 +82,10 @@ everyday school life are mine.
 Grades, ticked-off homework, your own exams, notes and teacher lateness are not sent to
 the school. They stay on your phone and are included in the backup.
 
+**AI on your phone (optional)**
+- Spots hints to Teams in lesson, homework and substitution texts and shows a Teams button that opens the subject's channel
+- Runs entirely on the device, nothing is sent anywhere; off at first, the models are only downloaded when you switch it on
+
 **Watch app (Wear OS)**
 - Today's timetable, next lesson as a tile and complication, homework from the phone
 - The teacher-lateness question right on the watch

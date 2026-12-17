@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_7">
+        <item>Novo: AI funkcije koje rade samo na tvom mobitelu (Postavke → AI). Na početku je sve isključeno; modeli se preuzimaju tek kad uključiš funkciju i tamo ih možeš ponovno izbrisati</item>
+        <item>Teams upute: ako tekst sata, zadaće ili zamjene upućuje na Teams (npr. „zadatak je u kanalu”), pojavljuje se gumb za Teams – čak i kad riječ „Teams” uopće ne piše</item>
+        <item>Za svaki predmet možeš spremiti Teams kanal; gumb tada izravno otvara pravi kanal u aplikaciji Teams</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_6">
         <item>Puno bogatiji blagdanski izgled: velika, gusta jelova girlanda s baršunastom vrpcom, sjajnim kuglicama, šišarkama i lampicama u rasporedu</item>
         <item>Lampice u odmorima između sati i snijeg na svakom satu i svakoj kartici</item>

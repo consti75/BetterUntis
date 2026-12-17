@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_7">
+        <item>Neu: KI-Funktionen, die nur auf dem Handy laufen (Einstellungen → KI). Am Anfang ist alles aus; die Modelle werden erst beim Einschalten heruntergeladen und lassen sich dort wieder löschen</item>
+        <item>Teams-Hinweise: Verweist der Text einer Stunde, Hausaufgabe oder Vertretung auf Teams (z. B. „Arbeitsauftrag steht im Kanal“), erscheint ein Teams-Knopf – auch wenn das Wort „Teams“ gar nicht vorkommt</item>
+        <item>Für jedes Fach lässt sich der Teams-Kanal hinterlegen; der Knopf öffnet dann direkt den richtigen Kanal in der Teams-App</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_6">
         <item>Viel üppigere Festtags-Optik: große, dichte Tannengirlande mit Samtband, glänzenden Kugeln, Tannenzapfen und funkelnden Lichtern am Stundenplan</item>
         <item>Lichterketten in den Pausen zwischen den Stunden und Schnee auf jeder Stunde und jedem Kärtchen</item>

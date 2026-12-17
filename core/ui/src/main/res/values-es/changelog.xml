@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_7">
+        <item>Novedad: funciones de IA que funcionan solo en tu móvil (Ajustes → IA). Al principio todo está desactivado; los modelos solo se descargan al activar una función y se pueden volver a borrar allí</item>
+        <item>Avisos de Teams: si el texto de una clase, unos deberes o una sustitución remite a Teams (p. ej. “la tarea está en el canal”), aparece un botón de Teams, aunque no aparezca la palabra “Teams”</item>
+        <item>Puedes guardar el canal de Teams de cada asignatura; el botón abre entonces directamente el canal correcto en la app de Teams</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_6">
         <item>Aspecto festivo mucho más rico: una guirnalda de abeto grande y frondosa con cinta de terciopelo, bolas brillantes, piñas y lucecitas en el horario</item>
         <item>Guirnaldas de luces en los recreos entre clases y nieve sobre cada clase y cada tarjeta</item>

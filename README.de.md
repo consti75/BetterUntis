@@ -84,6 +84,10 @@ im Schulalltag kommen von mir.
 Noten, abgehakte Hausaufgaben, eigene Prüfungen, Notizen und Lehrkraft-Verspätungen
 werden nicht an die Schule geschickt. Sie bleiben auf deinem Handy und sind in der Sicherung enthalten.
 
+**KI auf dem Handy (freiwillig)**
+- Erkennt in Texten zu Stunden, Hausaufgaben und Vertretungen Hinweise auf Teams und zeigt einen Teams-Knopf, der den Kanal des Fachs öffnet
+- Läuft komplett auf dem Gerät, nichts wird verschickt; anfangs aus, die Modelle werden erst beim Einschalten geladen
+
 **Uhr-App (Wear OS)**
 - Tagesplan, nächste Stunde als Kachel und Komplikation, Hausaufgaben vom Handy
 - Frage nach der Lehrkraft-Verspätung direkt auf der Uhr

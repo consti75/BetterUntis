@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_7">
+        <item>新功能：只在手机上运行的 AI 功能（设置 → AI）。默认全部关闭；只有开启某项功能时才会下载模型，也可以在那里删除</item>
+        <item>Teams 提示：如果课程、作业或代课的文本指向 Teams（例如“作业在频道里”），就会出现 Teams 按钮——即使文本里没有“Teams”这个词</item>
+        <item>可以为每个科目保存 Teams 频道；按钮会直接在 Teams 应用中打开正确的频道</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_6">
         <item>更丰富的节日装扮：课表上有一条又大又茂密的松枝花环，配有丝绒缎带、闪亮彩球、松果和闪烁的小灯</item>
         <item>课间休息处挂上彩灯，每节课和每张卡片上都有积雪</item>

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_8">
+        <item>Új: MI-asszisztens – kapcsold be a „MI-gomb a sávban” lehetőséget a Beállítások → MI menüben. Megnyílik egy csevegés, ahová írhatsz vagy beszélhetsz, pl. „Notiz für nächste Woche Donnerstag Sport 5./6. Stunde: Badmintonschläger mitnehmen”</item>
+        <item>Az asszisztens jegyzeteket, házi feladatokat, jegyeket és saját dolgozatokat vesz fel – de csak miután a kártyát a Mentés, Szerkesztés vagy Mégse gombbal jóváhagyod. Egy mondatban több utasítás több kártyát ad</item>
+        <item>Olyan kérdésekre is válaszol, mint „Mit kell holnapra elkészítenem?” vagy „Milyen dolgozatokat írunk jövő héten?” – csak az app dolgaiban segít, és teljesen a telefonon fut</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_7">
         <item>Új: csak a telefonodon futó MI-funkciók (Beállítások → MI). Kezdetben minden ki van kapcsolva; a modellek csak egy funkció bekapcsolásakor töltődnek le, és ott újra törölhetők</item>
         <item>Teams-utalások: ha egy óra, házi feladat vagy helyettesítés szövege a Teamsre utal (pl. „a feladat a csatornában van”), megjelenik egy Teams gomb – akkor is, ha a „Teams” szó nem szerepel benne</item>

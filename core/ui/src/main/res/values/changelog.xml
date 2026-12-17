@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_8">
+        <item>New: AI assistant – switch on “AI button in the bar” in Settings → AI. A chat opens where you can type or speak, e.g. “note for Sport next Thursday, 5th/6th lesson: bring badminton racket”</item>
+        <item>The assistant adds notes, homework, grades and your own exams – but only after you confirm a card with Save, Edit or Cancel. Several commands in one sentence give several cards</item>
+        <item>It also answers questions like “What do I have to finish for tomorrow?” or “Which tests do we have next week?” – it only helps with things from the app and runs completely on your phone</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_7">
         <item>New: AI features that run only on your phone (Settings → AI). Everything is off at first; the models are only downloaded when you switch a feature on, and you can delete them again there</item>
         <item>Teams hints: if the text of a lesson, homework or substitution points to Teams (e.g. “the assignment is in the channel”), a Teams button appears – even if the word “Teams” isn’t there</item>

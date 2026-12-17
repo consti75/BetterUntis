@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_8">
+        <item>Berria: AA laguntzailea – aktibatu «AA botoia barran» Ezarpenak → AA atalean. Txat bat irekitzen da, idatzi edo hitz egin dezakezuna, adib. «Notiz für nächste Woche Donnerstag Sport 5./6. Stunde: Badmintonschläger mitnehmen»</item>
+        <item>Laguntzaileak oharrak, etxeko lanak, kalifikazioak eta azterketak idazten ditu – baina txartela Gorde, Editatu edo Utzi botoiekin berresten duzunean bakarrik. Esaldi bateko hainbat aginduk hainbat txartel ematen dituzte</item>
+        <item>«Zer izan behar dut eginda biharko?» edo «Zein azterketa ditugu hurrengo astean?» bezalako galderei ere erantzuten die – aplikazioko gaietan bakarrik laguntzen du eta osorik telefonoan dabil</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_7">
         <item>Berria: zure telefonoan bakarrik dabiltzan AA funtzioak (Ezarpenak → AA). Hasieran dena itzalita dago; ereduak funtzio bat aktibatzean bakarrik deskargatzen dira, eta bertan ezaba daitezke berriro</item>
         <item>Teams oharrak: eskola, etxeko lan edo ordezkapen baten testuak Teamsera bidaltzen badu (adib. „lana kanalean dago“), Teams botoi bat agertzen da – „Teams“ hitza agertu ez arren</item>

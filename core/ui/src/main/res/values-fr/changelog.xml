@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_8">
+        <item>Nouveau : assistant IA – active « Bouton IA dans la barre » dans Réglages → IA. Un chat s’ouvre où tu peux écrire ou parler, p. ex. « Notiz für nächste Woche Donnerstag Sport 5./6. Stunde: Badmintonschläger mitnehmen »</item>
+        <item>L’assistant note remarques, devoirs, notes et contrôles personnels – mais seulement après confirmation de la carte avec Enregistrer, Modifier ou Annuler. Plusieurs ordres dans une phrase donnent plusieurs cartes</item>
+        <item>Il répond aussi à des questions comme « Que dois-je avoir fini pour demain ? » ou « Quels contrôles avons-nous la semaine prochaine ? » – il n’aide que pour ce qui concerne l’appli et fonctionne entièrement sur ton téléphone</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_7">
         <item>Nouveau : des fonctions d’IA qui fonctionnent uniquement sur ton téléphone (Paramètres → IA). Tout est désactivé au départ ; les modèles ne sont téléchargés qu’à l’activation d’une fonction et peuvent y être supprimés</item>
         <item>Indices Teams : si le texte d’un cours, d’un devoir ou d’un remplacement renvoie à Teams (p. ex. « le travail est dans le canal »), un bouton Teams apparaît – même sans le mot « Teams »</item>

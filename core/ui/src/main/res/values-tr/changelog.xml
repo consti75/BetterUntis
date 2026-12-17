@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_8">
+        <item>Yeni: YZ asistanı – Ayarlar → YZ bölümünde “Çubukta YZ düğmesi”ni aç. Yazabileceğin ya da konuşabileceğin bir sohbet açılır, ör. “Notiz für nächste Woche Donnerstag Sport 5./6. Stunde: Badmintonschläger mitnehmen”</item>
+        <item>Asistan kendi notlarını, ödevleri, notları ve kendi sınavlarını ekler – ama yalnızca kartı Kaydet, Düzenle veya İptal ile onayladıktan sonra. Tek cümlede birden fazla komut birden fazla kart oluşturur</item>
+        <item>“Yarına kadar neyi bitirmem gerekiyor?” ya da “Gelecek hafta hangi sınavlar var?” gibi soruları da yanıtlar – yalnızca uygulamayla ilgili konularda yardım eder ve tamamen telefonunda çalışır</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_7">
         <item>Yeni: yalnızca telefonunda çalışan yapay zekâ özellikleri (Ayarlar → Yapay zekâ). Başta hepsi kapalıdır; modeller yalnızca bir özelliği açınca indirilir ve orada yeniden silinebilir</item>
         <item>Teams ipuçları: Bir dersin, ödevin veya yerine dersin metni Teams\'e yönlendiriyorsa (ör. “ödev kanalda”), bir Teams düğmesi görünür – “Teams” kelimesi geçmese bile</item>

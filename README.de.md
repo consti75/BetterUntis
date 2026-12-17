@@ -86,6 +86,7 @@ werden nicht an die Schule geschickt. Sie bleiben auf deinem Handy und sind in d
 
 **KI auf dem Handy (freiwillig)**
 - Erkennt in Texten zu Stunden, Hausaufgaben und Vertretungen Hinweise auf Teams und zeigt einen Teams-Knopf, der den Kanal des Fachs öffnet
+- KI-Assistent über den Funkel-Knopf in der Leiste: Notizen, Hausaufgaben, Noten und eigene Prüfungen per Text oder Sprache eintragen – gespeichert wird erst nach Bestätigung; beantwortet auch Fragen wie „Was muss ich für morgen erledigt haben?“
 - Läuft komplett auf dem Gerät, nichts wird verschickt; anfangs aus, die Modelle werden erst beim Einschalten geladen
 
 **Uhr-App (Wear OS)**

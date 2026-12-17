@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_8">
+        <item>Neu: KI-Assistent – unter Einstellungen → KI „KI-Knopf in der Leiste“ einschalten. Es öffnet sich ein Chat, in den du schreiben oder sprechen kannst, z. B. „Notiz für nächste Woche Donnerstag Sport 5./6. Stunde: Badmintonschläger mitnehmen“</item>
+        <item>Der Assistent trägt Notizen, Hausaufgaben, Noten und eigene Prüfungen ein – aber erst, wenn du die Karte mit Speichern, Bearbeiten oder Abbrechen bestätigst. Mehrere Befehle in einem Satz ergeben mehrere Karten</item>
+        <item>Er beantwortet auch Fragen wie „Was muss ich für morgen erledigt haben?“ oder „Welche Arbeiten schreiben wir nächste Woche?“ – er hilft nur bei Dingen aus der App und läuft komplett auf dem Handy</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_7">
         <item>Neu: KI-Funktionen, die nur auf dem Handy laufen (Einstellungen → KI). Am Anfang ist alles aus; die Modelle werden erst beim Einschalten heruntergeladen und lassen sich dort wieder löschen</item>
         <item>Teams-Hinweise: Verweist der Text einer Stunde, Hausaufgabe oder Vertretung auf Teams (z. B. „Arbeitsauftrag steht im Kanal“), erscheint ein Teams-Knopf – auch wenn das Wort „Teams“ gar nicht vorkommt</item>

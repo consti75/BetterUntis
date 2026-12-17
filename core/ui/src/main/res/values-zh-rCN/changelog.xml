@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_8">
+        <item>新功能：AI 助手——在“设置 → AI”中开启“导航栏中的 AI 按钮”。会打开一个聊天窗口，你可以输入或说话，例如“Notiz für nächste Woche Donnerstag Sport 5./6. Stunde: Badmintonschläger mitnehmen”</item>
+        <item>助手会记录笔记、作业、成绩和自己的考试——但只有在你用“保存”“编辑”或“取消”确认卡片后才会保存。一句话里有多个指令就会出现多张卡片</item>
+        <item>它还能回答“明天之前我要完成什么？”或“下周我们有哪些考试？”这类问题——只帮助处理应用里的内容，并且完全在手机上运行</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_7">
         <item>新功能：只在手机上运行的 AI 功能（设置 → AI）。默认全部关闭；只有开启某项功能时才会下载模型，也可以在那里删除</item>
         <item>Teams 提示：如果课程、作业或代课的文本指向 Teams（例如“作业在频道里”），就会出现 Teams 按钮——即使文本里没有“Teams”这个词</item>

@@ -473,4 +473,13 @@
 	<string name="feature_settings_mega_ai_storage">Prostor AI modela: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Izbriši sve AI modele</string>
 	<string name="feature_settings_mega_ai_channels_empty">Još nisu pronađeni predmeti. Jednom otvori raspored.</string>
+	<string name="feature_settings_mega_ai_category_assistant">Asistent</string>
+	<string name="feature_settings_mega_ai_assistant">AI gumb na traci</string>
+	<string name="feature_settings_mega_ai_assistant_desc">Chat za upis bilješki, zadaća, ocjena i ispita te za pregled, tekstom ili glasom. Uvijek pita prije spremanja.</string>
+	<string name="feature_settings_mega_ai_assistant_model">Jezični model</string>
+	<string name="feature_settings_mega_ai_assistant_megauntis">MEGA Untis model (treniran za ovu aplikaciju)</string>
+	<string name="feature_settings_mega_ai_assistant_qwen">Qwen3 0.6B (zamjena)</string>
+	<string name="feature_settings_mega_ai_assistant_unpublished">Još nije objavljeno</string>
+	<string name="feature_settings_mega_ai_model_assistant">Model asistenta · Licenca: %1$s</string>
+	<string name="feature_settings_mega_ai_gemma_terms">Gemma uvjeti korištenja</string>
 </resources>

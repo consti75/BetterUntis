@@ -205,7 +205,7 @@
 	<string name="core_ui_report_attach_remove">Usuń</string>
 	<string name="core_ui_report_entry">Zgłoś problem lub pomysł</string>
 	<string name="core_ui_ai_hint_title">Nowość: funkcje AI</string>
-	<string name="core_ui_ai_hint_text">MEGA Untis potrafi teraz rozpoznać w tekstach lekcji, zadań domowych i zastępstw odwołania do Microsoft Teams i pokazać przycisk Teams. AI działa wyłącznie na Twoim telefonie – nic nie jest wysyłane. W tym celu jednorazowo pobierany jest model o rozmiarze ok. 165 MB.</string>
+	<string name="core_ui_ai_hint_text">MEGA Untis potrafi teraz rozpoznać w tekstach lekcji, zadań domowych i zastępstw odwołania do Microsoft Teams i pokazać przycisk Teams. AI działa wyłącznie na Twoim telefonie – nic nie jest wysyłane. W tym celu jednorazowo pobierany jest model o rozmiarze ok. 165 MB. W ustawieniach AI możesz też włączyć asystenta, który zapisze za ciebie notatki, zadania domowe, oceny i sprawdziany.</string>
 	<string name="core_ui_ai_hint_later">Możesz to zmienić w każdej chwili w Ustawienia → AI.</string>
 	<string name="core_ui_ai_hint_enable">Włącz</string>
 	<string name="core_ui_ai_hint_decline">Nie, dziękuję</string>

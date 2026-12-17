@@ -606,7 +606,7 @@
     <string name="core_ui_report_attach_remove">Remove</string>
     <string name="core_ui_report_entry">Report a problem or idea</string>
     <string name="core_ui_ai_hint_title">New: AI features</string>
-    <string name="core_ui_ai_hint_text">MEGA Untis can now detect hints to Microsoft Teams in lesson, homework and substitution texts and show a Teams button. The AI runs only on your phone – nothing is sent anywhere. For this, a model of about 165 MB is downloaded once.</string>
+    <string name="core_ui_ai_hint_text">MEGA Untis can now detect hints to Microsoft Teams in lesson, homework and substitution texts and show a Teams button. The AI runs only on your phone – nothing is sent anywhere. For this, a model of about 165 MB is downloaded once. In the AI settings you can also switch on an assistant that adds notes, homework, grades and exams for you.</string>
     <string name="core_ui_ai_hint_later">You can change this at any time under Settings → AI.</string>
     <string name="core_ui_ai_hint_enable">Switch on</string>
     <string name="core_ui_ai_hint_decline">No thanks</string>

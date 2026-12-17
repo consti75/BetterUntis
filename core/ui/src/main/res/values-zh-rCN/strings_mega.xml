@@ -189,7 +189,7 @@
 	<string name="core_ui_report_attach_remove">移除</string>
 	<string name="core_ui_report_entry">报告问题或想法</string>
 	<string name="core_ui_ai_hint_title">新功能：AI 功能</string>
-	<string name="core_ui_ai_hint_text">MEGA Untis 现在可以识别课程、作业和代课文本中指向 Microsoft Teams 的提示，并显示 Teams 按钮。AI 只在你的手机上运行，不会发送任何内容。为此需要一次性下载约 165 MB 的模型。</string>
+	<string name="core_ui_ai_hint_text">MEGA Untis 现在可以识别课程、作业和代课文本中指向 Microsoft Teams 的提示，并显示 Teams 按钮。AI 只在你的手机上运行，不会发送任何内容。为此需要一次性下载约 165 MB 的模型。在 AI 设置中，你还可以开启一个助手，帮你记录笔记、作业、成绩和考试。</string>
 	<string name="core_ui_ai_hint_later">你可以随时在 设置 → AI 中更改。</string>
 	<string name="core_ui_ai_hint_enable">开启</string>
 	<string name="core_ui_ai_hint_decline">不用了，谢谢</string>

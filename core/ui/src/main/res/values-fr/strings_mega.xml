@@ -177,7 +177,7 @@
 	<string name="core_ui_report_attach_remove">Retirer</string>
 	<string name="core_ui_report_entry">Signaler un problème ou une idée</string>
 	<string name="core_ui_ai_hint_title">Nouveau : fonctions d’IA</string>
-	<string name="core_ui_ai_hint_text">MEGA Untis peut désormais repérer des renvois à Microsoft Teams dans les textes des cours, devoirs et remplacements et afficher un bouton Teams. L’IA fonctionne uniquement sur ton téléphone – rien n’est envoyé. Pour cela, un modèle d’environ 165 Mo est téléchargé une seule fois.</string>
+	<string name="core_ui_ai_hint_text">MEGA Untis peut désormais repérer des renvois à Microsoft Teams dans les textes des cours, devoirs et remplacements et afficher un bouton Teams. L’IA fonctionne uniquement sur ton téléphone – rien n’est envoyé. Pour cela, un modèle d’environ 165 Mo est téléchargé une seule fois. Dans les réglages IA, tu peux aussi activer un assistant qui note pour toi remarques, devoirs, notes et contrôles.</string>
 	<string name="core_ui_ai_hint_later">Tu peux modifier cela à tout moment dans Paramètres → IA.</string>
 	<string name="core_ui_ai_hint_enable">Activer</string>
 	<string name="core_ui_ai_hint_decline">Non merci</string>

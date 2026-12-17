@@ -177,7 +177,7 @@
 	<string name="core_ui_report_attach_remove">Убрать</string>
 	<string name="core_ui_report_entry">Сообщить о проблеме или идее</string>
 	<string name="core_ui_ai_hint_title">Новое: функции ИИ</string>
-	<string name="core_ui_ai_hint_text">MEGA Untis теперь умеет находить в текстах уроков, домашних заданий и замен отсылки к Microsoft Teams и показывать кнопку Teams. ИИ работает только на твоём телефоне – ничего никуда не отправляется. Для этого один раз скачивается модель размером около 165 МБ.</string>
+	<string name="core_ui_ai_hint_text">MEGA Untis теперь умеет находить в текстах уроков, домашних заданий и замен отсылки к Microsoft Teams и показывать кнопку Teams. ИИ работает только на твоём телефоне – ничего никуда не отправляется. Для этого один раз скачивается модель размером около 165 МБ. В настройках ИИ можно также включить ассистента, который записывает за тебя заметки, домашние задания, оценки и контрольные.</string>
 	<string name="core_ui_ai_hint_later">Это можно изменить в любой момент в разделе Настройки → ИИ.</string>
 	<string name="core_ui_ai_hint_enable">Включить</string>
 	<string name="core_ui_ai_hint_decline">Нет, спасибо</string>

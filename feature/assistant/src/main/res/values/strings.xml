@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_assistant_title">AI assistant</string>
+    <string name="feature_assistant_nav">AI</string>
+    <string name="feature_assistant_subtitle">Only helps with your timetable, homework, exams, grades and notes. Works best in German. Everything stays on your phone.</string>
+    <string name="feature_assistant_input_hint">What should I add or show?</string>
+    <string name="feature_assistant_listening">Listening …</string>
+    <string name="feature_assistant_send">Send</string>
+    <string name="feature_assistant_mic">Voice input</string>
+    <string name="feature_assistant_close">Close</string>
+    <string name="feature_assistant_clear">New chat</string>
+    <string name="feature_assistant_example_1" translatable="false">Notiz für morgen Sport: Turnschuhe mitnehmen</string>
+    <string name="feature_assistant_example_2" translatable="false">Was muss ich für morgen erledigt haben?</string>
+    <string name="feature_assistant_example_3" translatable="false">Welche Arbeiten schreiben wir nächste Woche?</string>
+    <string name="feature_assistant_example_4" translatable="false">Ich habe in Mathe eine 2+ bekommen</string>
+    <string name="feature_assistant_model_needed">The assistant needs a language model that is downloaded once (%1$s). After that it runs on your phone without internet.</string>
+    <string name="feature_assistant_model_download">Download</string>
+    <string name="feature_assistant_model_downloading">Downloading … %1$s</string>
+    <string name="feature_assistant_model_verifying">Checking …</string>
+    <string name="feature_assistant_model_failed">Download failed. Try again?</string>
+    <string name="feature_assistant_gemma_terms">Gemma Terms of Use</string>
+    <string name="feature_assistant_info_out_of_scope">I can\'t help with that. I only help with your timetable, homework, exams, grades and notes.</string>
+    <string name="feature_assistant_info_not_understood">I didn\'t understand that. Please try again a bit differently, e.g. with subject and day.</string>
+    <string name="feature_assistant_info_error">The language model could not be started.</string>
+    <string name="feature_assistant_info_model_missing">Please download the language model first.</string>
+    <string name="feature_assistant_info_no_user">Please log in first.</string>
+    <string name="feature_assistant_card_note">Note for a lesson</string>
+    <string name="feature_assistant_card_homework">Homework</string>
+    <string name="feature_assistant_card_grade">Grade</string>
+    <string name="feature_assistant_card_exam">Exam</string>
+    <string name="feature_assistant_field_subject">Subject</string>
+    <string name="feature_assistant_field_day">Day</string>
+    <string name="feature_assistant_field_period">Lesson</string>
+    <string name="feature_assistant_field_text">Text</string>
+    <string name="feature_assistant_field_grade">Grade</string>
+    <string name="feature_assistant_field_type">Type</string>
+    <string name="feature_assistant_period_value">Lesson %1$s</string>
+    <string name="feature_assistant_problem_no_subject">Which subject? Please choose it under “Edit”.</string>
+    <string name="feature_assistant_problem_no_date">Which day? Please choose it under “Edit”.</string>
+    <string name="feature_assistant_problem_no_lesson">There is no matching lesson on that day. Please change the day or subject.</string>
+    <string name="feature_assistant_problem_no_grade">I didn\'t recognise the grade.</string>
+    <string name="feature_assistant_problem_no_text">What should the note say?</string>
+    <string name="feature_assistant_save">Save</string>
+    <string name="feature_assistant_edit">Edit</string>
+    <string name="feature_assistant_cancel">Cancel</string>
+    <string name="feature_assistant_saved">Saved</string>
+    <string name="feature_assistant_cancelled">Discarded</string>
+    <string name="feature_assistant_homework_prefix">Homework:</string>
+    <string name="feature_assistant_result_homework">Homework</string>
+    <string name="feature_assistant_result_exams">Exams</string>
+    <string name="feature_assistant_result_timetable">Timetable</string>
+    <string name="feature_assistant_result_grades">Grades</string>
+    <string name="feature_assistant_result_notes">Notes</string>
+    <string name="feature_assistant_result_empty">Nothing found.</string>
+    <string name="feature_assistant_gemma_notice" translatable="false">Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms</string>
+</resources>

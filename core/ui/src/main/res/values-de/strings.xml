@@ -176,7 +176,7 @@
     <string name="core_ui_report_attach_remove">Entfernen</string>
     <string name="core_ui_report_entry">Fehler melden oder Idee senden</string>
     <string name="core_ui_ai_hint_title">Neu: KI-Funktionen</string>
-    <string name="core_ui_ai_hint_text">MEGA Untis kann jetzt in Texten zu Stunden, Hausaufgaben und Vertretungen Hinweise auf Microsoft Teams erkennen und einen Teams-Knopf zeigen. Die KI läuft nur auf deinem Handy – nichts wird verschickt. Dafür wird einmalig ein Modell mit ca. 165 MB heruntergeladen.</string>
+    <string name="core_ui_ai_hint_text">MEGA Untis kann jetzt in Texten zu Stunden, Hausaufgaben und Vertretungen Hinweise auf Microsoft Teams erkennen und einen Teams-Knopf zeigen. Die KI läuft nur auf deinem Handy – nichts wird verschickt. Dafür wird einmalig ein Modell mit ca. 165 MB heruntergeladen. In den KI-Einstellungen kannst du außerdem einen Assistenten einschalten, der Notizen, Hausaufgaben, Noten und Prüfungen für dich einträgt.</string>
     <string name="core_ui_ai_hint_later">Du kannst das jederzeit unter Einstellungen → KI ändern.</string>
     <string name="core_ui_ai_hint_enable">Einschalten</string>
     <string name="core_ui_ai_hint_decline">Nein danke</string>

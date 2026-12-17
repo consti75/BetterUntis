@@ -85,7 +85,7 @@ import kotlinx.datetime.todayIn
 
 /** Name der Notenart */
 @StringRes
-internal fun GradeType.gradeLabel(): Int = when (this) {
+fun GradeType.gradeLabel(): Int = when (this) {
 	GradeType.ORAL -> R.string.feature_infocenter_mega_grade_type_oral
 	GradeType.VOCAB -> R.string.feature_infocenter_mega_grade_type_vocab
 	GradeType.SHORT_TEST -> R.string.feature_infocenter_mega_grade_type_short
@@ -96,7 +96,7 @@ internal fun GradeType.gradeLabel(): Int = when (this) {
 
 /** Name der Prüfungsart */
 @StringRes
-internal fun GradeType.examLabel(): Int = when (this) {
+fun GradeType.examLabel(): Int = when (this) {
 	GradeType.WRITTEN -> R.string.feature_infocenter_mega_exam_type_written
 	GradeType.ORAL -> R.string.feature_infocenter_mega_exam_type_oral
 	else -> gradeLabel()
@@ -104,7 +104,7 @@ internal fun GradeType.examLabel(): Int = when (this) {
 
 /** Farbe einer Note: grün (gut) bis rot (schlecht) */
 @Composable
-internal fun gradeColor(value: Double): Color = when {
+fun gradeColor(value: Double): Color = when {
 	value < 1.5 -> Color(0xFF1B9E4B)
 	value < 2.5 -> Color(0xFF5DB12F)
 	value < 3.5 -> Color(0xFFE0A100)

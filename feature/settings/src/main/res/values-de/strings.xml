@@ -909,4 +909,13 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_ai_storage">Speicher der KI-Modelle: %1$s</string>
     <string name="feature_settings_mega_ai_delete_all">Alle KI-Modelle löschen</string>
     <string name="feature_settings_mega_ai_channels_empty">Noch keine Fächer gefunden. Öffne einmal den Stundenplan.</string>
+    <string name="feature_settings_mega_ai_category_assistant">Assistent</string>
+    <string name="feature_settings_mega_ai_assistant">KI-Knopf in der Leiste</string>
+    <string name="feature_settings_mega_ai_assistant_desc">Ein Chat zum Eintragen von Notizen, Hausaufgaben, Noten und Prüfungen und zum Nachschauen – per Text oder Sprache. Vor dem Speichern fragt er immer nach.</string>
+    <string name="feature_settings_mega_ai_assistant_model">Sprachmodell</string>
+    <string name="feature_settings_mega_ai_assistant_megauntis">MEGA-Untis-Modell (für diese App trainiert)</string>
+    <string name="feature_settings_mega_ai_assistant_qwen">Qwen3 0.6B (Ersatz)</string>
+    <string name="feature_settings_mega_ai_assistant_unpublished">Noch nicht veröffentlicht</string>
+    <string name="feature_settings_mega_ai_model_assistant">Assistent-Modell · Lizenz: %1$s</string>
+    <string name="feature_settings_mega_ai_gemma_terms">Gemma-Nutzungsbedingungen</string>
 </resources>

@@ -488,4 +488,13 @@
 	<string name="feature_settings_mega_ai_storage">Место, занятое моделями ИИ: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Удалить все модели ИИ</string>
 	<string name="feature_settings_mega_ai_channels_empty">Предметы пока не найдены. Открой один раз расписание.</string>
+	<string name="feature_settings_mega_ai_category_assistant">Ассистент</string>
+	<string name="feature_settings_mega_ai_assistant">Кнопка ИИ на панели</string>
+	<string name="feature_settings_mega_ai_assistant_desc">Чат для записи заметок, домашних заданий, оценок и контрольных и для их просмотра – текстом или голосом. Перед сохранением всегда спрашивает.</string>
+	<string name="feature_settings_mega_ai_assistant_model">Языковая модель</string>
+	<string name="feature_settings_mega_ai_assistant_megauntis">Модель MEGA Untis (обучена для этого приложения)</string>
+	<string name="feature_settings_mega_ai_assistant_qwen">Qwen3 0.6B (запасная)</string>
+	<string name="feature_settings_mega_ai_assistant_unpublished">Ещё не опубликована</string>
+	<string name="feature_settings_mega_ai_model_assistant">Модель ассистента · Лицензия: %1$s</string>
+	<string name="feature_settings_mega_ai_gemma_terms">Условия использования Gemma</string>
 </resources>

@@ -926,4 +926,14 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_ai_storage">Storage used by AI models: %1$s</string>
     <string name="feature_settings_mega_ai_delete_all">Delete all AI models</string>
     <string name="feature_settings_mega_ai_channels_empty">No subjects found yet. Open the timetable once.</string>
+    <string name="feature_settings_mega_ai_category_assistant">Assistant</string>
+    <string name="feature_settings_mega_ai_assistant">AI button in the bar</string>
+    <string name="feature_settings_mega_ai_assistant_desc">A chat for adding notes, homework, grades and exams and for looking things up – by text or voice. It always asks before saving anything.</string>
+    <string name="feature_settings_mega_ai_assistant_model">Language model</string>
+    <string name="feature_settings_mega_ai_assistant_megauntis">MEGA Untis model (trained for this app)</string>
+    <string name="feature_settings_mega_ai_assistant_qwen">Qwen3 0.6B (fallback)</string>
+    <string name="feature_settings_mega_ai_assistant_unpublished">Not published yet</string>
+    <string name="feature_settings_mega_ai_model_assistant">Assistant model · License: %1$s</string>
+    <string name="feature_settings_mega_ai_gemma_terms">Gemma Terms of Use</string>
+    <string name="feature_settings_mega_ai_gemma_notice" translatable="false">Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms</string>
 </resources>

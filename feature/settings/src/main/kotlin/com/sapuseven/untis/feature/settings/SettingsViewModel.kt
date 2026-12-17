@@ -53,6 +53,7 @@ class SettingsViewModel @AssistedInject constructor(
 	private val halfYearUseCase: com.sapuseven.untis.core.domain.region.HalfYearUseCase,
 	internal val modelDownloader: com.sapuseven.untis.core.ai.ModelDownloader,
 	internal val teamsDetector: com.sapuseven.untis.core.ai.TeamsDetector,
+	internal val assistantEngine: com.sapuseven.untis.core.ai.assistant.AssistantEngine,
 ) : ViewModel() {
 	/** MEGA Untis: Bundesland und Halbjahreszeugnis der aktiven Schule */
 	val halfYear: kotlinx.coroutines.flow.StateFlow<com.sapuseven.untis.core.domain.region.HalfYearInfo?> =

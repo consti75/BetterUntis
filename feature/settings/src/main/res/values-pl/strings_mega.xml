@@ -546,4 +546,13 @@
 	<string name="feature_settings_mega_ai_storage">Miejsce zajmowane przez modele AI: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Usuń wszystkie modele AI</string>
 	<string name="feature_settings_mega_ai_channels_empty">Nie znaleziono jeszcze przedmiotów. Otwórz raz plan lekcji.</string>
+	<string name="feature_settings_mega_ai_category_assistant">Asystent</string>
+	<string name="feature_settings_mega_ai_assistant">Przycisk AI na pasku</string>
+	<string name="feature_settings_mega_ai_assistant_desc">Czat do zapisywania notatek, zadań domowych, ocen i sprawdzianów oraz do ich sprawdzania – tekstem lub głosem. Zawsze pyta przed zapisaniem.</string>
+	<string name="feature_settings_mega_ai_assistant_model">Model językowy</string>
+	<string name="feature_settings_mega_ai_assistant_megauntis">Model MEGA Untis (wytrenowany dla tej aplikacji)</string>
+	<string name="feature_settings_mega_ai_assistant_qwen">Qwen3 0.6B (zapasowy)</string>
+	<string name="feature_settings_mega_ai_assistant_unpublished">Jeszcze nieopublikowany</string>
+	<string name="feature_settings_mega_ai_model_assistant">Model asystenta · Licencja: %1$s</string>
+	<string name="feature_settings_mega_ai_gemma_terms">Warunki korzystania z Gemma</string>
 </resources>

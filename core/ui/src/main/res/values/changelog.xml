@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_6">
+        <item>Much richer holiday look: a big, full fir garland with a velvet ribbon, shiny baubles, pine cones and twinkling lights on the timetable</item>
+        <item>Fairy lights in the breaks between lessons and snow on every lesson and card</item>
+        <item>Every page looks a bit different: hanging baubles, stars and candy canes on some, fir branches in the corners on others, a string of colourful lights elsewhere – and the decoration now reaches the edges everywhere</item>
+        <item>New Year’s Eve gets its own versions: tinsel with disco balls, hanging stars, streamers and confetti from the corners, bunting in the breaks and confetti on the lessons</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_5">
         <item>Much more fireworks on New Year’s Eve: several rockets at once, five kinds of bursts (sphere, ring, double ring, golden willow, crackling glitter) and glowing trails behind the rockets</item>
         <item>Christmas decorations all over the app: a fir garland with red bows, baubles and twinkling lights hangs on the timetable and the top bars, holly on the bottom bar, red bows on the Now/Next boxes and a Santa hat on the profile button</item>

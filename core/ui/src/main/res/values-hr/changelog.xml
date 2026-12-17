@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_6">
+        <item>Puno bogatiji blagdanski izgled: velika, gusta jelova girlanda s baršunastom vrpcom, sjajnim kuglicama, šišarkama i lampicama u rasporedu</item>
+        <item>Lampice u odmorima između sati i snijeg na svakom satu i svakoj kartici</item>
+        <item>Svaka stranica izgleda malo drukčije: negdje viseće kuglice, zvijezde i bombonski štapići, negdje jelove grančice u kutovima, negdje šarene lampice – a ukrasi sada posvuda sežu do ruba</item>
+        <item>Silvestrovo ima vlastite inačice: šljokice s disko kuglama, viseće zvijezde, serpentine i konfeti iz kutova, zastavice u odmorima i konfeti na satima</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_5">
         <item>Puno više vatrometa na Silvestrovo: više raketa odjednom, pet vrsta (kugla, prsten, dvostruki prsten, zlatna vrba, pucketavi šljokičasti) i tragovi iskri iza raketa</item>
         <item>Božićni ukrasi u cijeloj aplikaciji: jelova girlanda s crvenim mašnama, kuglicama i lampicama na rasporedu i gornjim trakama, božikovina na donjoj traci, crvene mašne na kućicama Sada/Sljedeće i kapa Djeda Božićnjaka na gumbu profila</item>

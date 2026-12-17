@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_6">
+        <item>Jai-itxura askoz aberatsagoa: izei-girlanda handi eta trinkoa belusezko zintarekin, bola distiratsuekin, pinaburuekin eta argitxoekin ordutegian</item>
+        <item>Argi-kateak eskolen arteko atsedenaldietan eta elurra eskola eta txartel bakoitzaren gainean</item>
+        <item>Orrialde bakoitzak itxura apur bat desberdina du: batzuetan bola, izar eta karamelu-makil zintzilikariak, beste batzuetan izei-adarrak txokoetan, bestetan koloretako argi-katea – eta orain apaingarriak ertzeraino iristen dira nonahi</item>
+        <item>Urtezahar egunak bere bertsioak ditu: lameta diskoteka-bolekin, izar zintzilikariak, serpentinak eta konfetia txokoetatik, banderatxoak atsedenaldietan eta konfetia eskolen gainean</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_5">
         <item>Su artifizial askoz gehiago urtezahar egunean: hainbat suziri batera, bost mota (bola, eraztuna, eraztun bikoitza, sahats urrekara, distira kraskatsua) eta txinparta-arrastoak suzirien atzean</item>
         <item>Gabonetako apaingarriak aplikazio osoan: izei-girlanda begizta gorri, bola eta argitxoekin ordutegian eta goiko barretan, gorostia beheko barran, begizta gorriak Orain/Hurrengoa laukietan eta Olentzero-txapela profilaren botoian</item>

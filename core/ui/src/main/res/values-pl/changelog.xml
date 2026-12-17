@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_6">
+        <item>Dużo bogatszy świąteczny wygląd: duża, gęsta girlanda z jedliny z aksamitną wstążką, błyszczącymi bombkami, szyszkami i migającymi lampkami w planie lekcji</item>
+        <item>Lampki w przerwach między lekcjami i śnieg na każdej lekcji i każdej karcie</item>
+        <item>Każda strona wygląda trochę inaczej: tu wiszące bombki, gwiazdki i laski cukrowe, tam gałązki jedliny w rogach, gdzie indziej kolorowe lampki – a dekoracje sięgają teraz wszędzie do samej krawędzi</item>
+        <item>Sylwester ma własne wersje: łańcuchy z kulami dyskotekowymi, wiszące gwiazdy, serpentyny i konfetti z rogów, chorągiewki w przerwach i konfetti na lekcjach</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_5">
         <item>Dużo więcej fajerwerków w sylwestra: kilka rakiet naraz, pięć rodzajów (kula, pierścień, podwójny pierścień, złota wierzba, trzaskający brokat) i smugi iskier za rakietami</item>
         <item>Świąteczne dekoracje w całej aplikacji: girlanda z jodły z czerwonymi kokardami, bombkami i migającymi światełkami na planie lekcji i górnych paskach, ostrokrzew na dolnym pasku, czerwone kokardy na polach Teraz/Następna i czapka Mikołaja na przycisku profilu</item>

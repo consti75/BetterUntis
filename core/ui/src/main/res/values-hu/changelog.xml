@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_6">
+        <item>Sokkal gazdagabb ünnepi megjelenés: nagy, dús fenyőfüzér bársonyszalaggal, csillogó gömbökkel, tobozokkal és pislákoló fényekkel az órarenden</item>
+        <item>Fényfüzérek az órák közötti szünetekben és hó minden órán és kártyán</item>
+        <item>Minden oldal kicsit másképp néz ki: hol függő gömbök, csillagok és cukorpálcák, hol fenyőágak a sarkokban, hol színes fényfüzér – és a díszítés most mindenhol a szélekig ér</item>
+        <item>A szilveszter saját változatokat kap: girland diszkógömbökkel, függő csillagok, szerpentinek és konfetti a sarkokból, zászlófüzérek a szünetekben és konfetti az órákon</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_5">
         <item>Sokkal több tűzijáték szilveszterkor: egyszerre több rakéta, ötféle robbanás (gömb, gyűrű, dupla gyűrű, arany szomorúfűz, sziporkázó csillogás) és szikracsóva a rakéták mögött</item>
         <item>Karácsonyi díszek az egész alkalmazásban: fenyőfüzér piros masnikkal, gömbökkel és pislákoló fényekkel az órarenden és a felső sávokon, magyal az alsó sávon, piros masnik a Most/Következő dobozokon és mikulássapka a profilgombon</item>

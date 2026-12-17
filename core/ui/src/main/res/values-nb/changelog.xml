@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_6">
+        <item>Mye rikere høytidspreg: en stor, tett granguirlande med fløyelsbånd, skinnende kuler, kongler og blinkende lys på timeplanen</item>
+        <item>Lysslynger i friminuttene mellom timene og snø på hver time og hvert kort</item>
+        <item>Hver side ser litt annerledes ut: noen steder hengende kuler, stjerner og polkagriser, andre steder grankvister i hjørnene, ellers en fargerik lysslynge – og pynten når nå helt ut til kanten overalt</item>
+        <item>Nyttårsaften får egne varianter: glitter med discokuler, hengende stjerner, serpentiner og konfetti fra hjørnene, flaggborder i friminuttene og konfetti på timene</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_5">
         <item>Mye mer fyrverkeri på nyttårsaften: flere raketter samtidig, fem typer (kule, ring, dobbel ring, gyllen pil, sprakende glitter) og gnistspor bak rakettene</item>
         <item>Julepynt i hele appen: en granbar-girlander med røde sløyfer, julekuler og blinkende lys på timeplanen og linjene øverst, kristtorn på linjen nederst, røde sløyfer på Nå/Neste-boksene og en nisselue på profilknappen</item>

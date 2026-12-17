@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_6">
+        <item>Décor de fête bien plus riche : une grande guirlande de sapin bien fournie avec un ruban de velours, des boules brillantes, des pommes de pin et de petites lumières sur l’emploi du temps</item>
+        <item>Des guirlandes lumineuses dans les pauses entre les cours et de la neige sur chaque cours et chaque carte</item>
+        <item>Chaque page est un peu différente : tantôt des boules, étoiles et sucres d’orge suspendus, tantôt des branches de sapin dans les coins, tantôt une guirlande de lumières colorées – et la décoration va maintenant partout jusqu’aux bords</item>
+        <item>La Saint-Sylvestre a ses propres versions : guirlandes scintillantes avec boules à facettes, étoiles suspendues, serpentins et confettis depuis les coins, fanions dans les pauses et confettis sur les cours</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_5">
         <item>Beaucoup plus de feux d’artifice à la Saint-Sylvestre : plusieurs fusées à la fois, cinq types (sphère, anneau, double anneau, saule doré, crépitement scintillant) et des traînées d’étincelles derrière les fusées</item>
         <item>Décorations de Noël dans toute l’appli : une guirlande de sapin avec nœuds rouges, boules et petites lumières sur l’emploi du temps et les barres du haut, du houx sur la barre du bas, des nœuds rouges sur les cases Maintenant/Suivant et un bonnet de Père Noël sur le bouton de profil</item>

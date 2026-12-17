@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_6">
+        <item>Çok daha zengin bayram görünümü: ders programında kadife kurdeleli, parlak süslü, kozalaklı ve yanıp sönen ışıklı büyük, gür bir çam çelengi</item>
+        <item>Dersler arasındaki teneffüslerde ışık zincirleri ve her dersin ve her kartın üzerinde kar</item>
+        <item>Her sayfa biraz farklı görünüyor: kimi zaman asılı süsler, yıldızlar ve baston şekerler, kimi zaman köşelerde çam dalları, kimi zaman renkli bir ışık zinciri – ve süsler artık her yerde kenara kadar uzanıyor</item>
+        <item>Yılbaşı gecesinin kendi çeşitleri var: disko toplu simli süsler, asılı yıldızlar, köşelerden serpantin ve konfeti, teneffüslerde bayrak süsleri ve derslerin üzerinde konfeti</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_5">
         <item>Yılbaşı gecesi çok daha fazla havai fişek: aynı anda birden çok roket, beş tür (küre, halka, çift halka, altın söğüt, çıtırdayan sim) ve roketlerin arkasında kıvılcım izleri</item>
         <item>Tüm uygulamada Noel süsleri: ders programında ve üst çubuklarda kırmızı fiyonklu, süs toplu ve ışıklı çam girlandı, alt çubukta çobanpüskülü, Şimdi/Sonraki kutularında kırmızı fiyonklar ve profil düğmesinde Noel Baba şapkası</item>

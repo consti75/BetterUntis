@@ -17,6 +17,7 @@ data class ChangelogEntry(val version: String, @ArrayRes val items: Int)
  */
 object Changelog {
 	val entries: List<ChangelogEntry> = listOf(
+		ChangelogEntry("2.9.6", R.array.core_ui_changelog_2_9_6),
 		ChangelogEntry("2.9.5", R.array.core_ui_changelog_2_9_5),
 		ChangelogEntry("2.9.4", R.array.core_ui_changelog_2_9_4),
 		ChangelogEntry("2.9.3", R.array.core_ui_changelog_2_9_3),

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_6">
+        <item>Veel rijkere feestlook: een grote, volle dennenslinger met fluwelen lint, glanzende kerstballen, dennenappels en twinkelende lichtjes op het rooster</item>
+        <item>Lichtsnoeren in de pauzes tussen de lessen en sneeuw op elke les en elke kaart</item>
+        <item>Elke pagina ziet er net iets anders uit: soms hangende kerstballen, sterren en zuurstokken, soms dennentakken in de hoeken, soms een gekleurd lichtsnoer – en de versiering loopt nu overal door tot aan de rand</item>
+        <item>Oudejaarsavond krijgt eigen varianten: klatergoud met discoballen, hangende sterren, serpentines en confetti uit de hoeken, vlaggetjes in de pauzes en confetti op de lessen</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_5">
         <item>Veel meer vuurwerk op oudejaarsavond: meerdere pijlen tegelijk, vijf soorten (bol, ring, dubbele ring, gouden treurwilg, knetterend glitter) en vonkensporen achter de pijlen</item>
         <item>Kerstversiering in de hele app: een dennenslinger met rode strikken, kerstballen en twinkelende lichtjes aan het rooster en de balken bovenaan, hulst aan de balk onderaan, rode strikken op de Nu/Volgende-vakjes en een kerstmuts op de profielknop</item>

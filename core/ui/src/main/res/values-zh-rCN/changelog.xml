@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_6">
+        <item>更丰富的节日装扮：课表上有一条又大又茂密的松枝花环，配有丝绒缎带、闪亮彩球、松果和闪烁的小灯</item>
+        <item>课间休息处挂上彩灯，每节课和每张卡片上都有积雪</item>
+        <item>每个页面都略有不同：有的挂着彩球、星星和拐杖糖，有的角落里有松枝，有的挂着彩色灯串——而且装饰现在处处都延伸到屏幕边缘</item>
+        <item>除夕有自己的版本：带迪斯科球的彩带、悬挂的星星、从角落飘出的彩带和彩纸屑、课间的彩旗以及课程上的彩纸屑</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_5">
         <item>跨年夜烟花大大增加：多枚火箭同时升空，五种烟花（球形、环形、双环、金色垂柳、噼啪闪光），火箭身后还有火花尾迹</item>
         <item>整个应用都有圣诞装饰：课程表和顶部栏挂着带红色蝴蝶结、彩球和闪烁小灯的松枝花环，底部栏有冬青枝，“现在/下一节”方框上有红色蝴蝶结，个人资料按钮上戴着圣诞帽</item>

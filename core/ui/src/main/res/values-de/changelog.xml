@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_6">
+        <item>Viel üppigere Festtags-Optik: große, dichte Tannengirlande mit Samtband, glänzenden Kugeln, Tannenzapfen und funkelnden Lichtern am Stundenplan</item>
+        <item>Lichterketten in den Pausen zwischen den Stunden und Schnee auf jeder Stunde und jedem Kärtchen</item>
+        <item>Jede Seite sieht etwas anders aus: mal hängende Kugeln, Sterne und Zuckerstangen, mal Tannenzweige in den Ecken, mal eine bunte Lichterkette – und überall reicht die Deko jetzt bis an den Rand</item>
+        <item>Silvester bekommt eigene Varianten: Lametta mit Discokugeln, hängende Sterne, Luftschlangen und Konfetti aus den Ecken, Wimpelketten in den Pausen und Konfetti auf den Stunden</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_5">
         <item>Viel mehr Feuerwerk an Silvester: mehrere Raketen gleichzeitig, fünf Arten (Kugel, Ring, Doppelring, goldene Trauerweide, Knister-Glitzer) und Funkenspuren hinter den Raketen</item>
         <item>Weihnachtsdeko in der ganzen App: Tannengirlande mit roten Schleifen, Kugeln und funkelnden Lichtern am Stundenplan und an den Leisten oben, Stechpalme an der Leiste unten, rote Schleifen an den Jetzt/Nächste-Kästchen und eine Weihnachtsmütze auf dem Profil-Knopf</item>

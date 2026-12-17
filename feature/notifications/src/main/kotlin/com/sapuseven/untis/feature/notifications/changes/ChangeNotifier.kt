@@ -22,6 +22,21 @@ import kotlinx.datetime.plus
 import kotlinx.datetime.DatePeriod
 
 /**
+ * Wie die Stunden gezählt werden – genau wie im Stundenplan (Einstellung „Stundenbereich“).
+ * @param range angezeigter Bereich, z. B. 2 bis 10, wenn die 0. Stunde ausgeblendet ist
+ * @param restartAtOne Nummerierung beginnt beim ersten angezeigten Stundenblock wieder bei 1
+ */
+data class HourNumbering(val range: Pair<Int, Int>? = null, val restartAtOne: Boolean = false) {
+	companion object {
+		/** „2-10“ → (2, 10); leer oder ungültig → kein Bereich */
+		fun parseRange(text: String?): Pair<Int, Int>? {
+			val parts = text?.split('-')?.mapNotNull { it.trim().toIntOrNull() } ?: return null
+			return if (parts.size == 2 && parts[0] in 1..parts[1]) parts[0] to parts[1] else null
+		}
+	}
+}
+
+/**
  * Baut und verschickt die Benachrichtigungen des Echtzeit-Modus.
  */
 object ChangeNotifier {
@@ -62,7 +77,7 @@ object ChangeNotifier {
 	}
 
 	@SuppressLint("MissingPermission")
-	fun notifyChanges(context: Context, userId: Long, changes: List<LessonChange>, timeGrid: TimeGrid?, now: LocalDateTime) {
+	fun notifyChanges(context: Context, userId: Long, changes: List<LessonChange>, timeGrid: TimeGrid?, now: LocalDateTime, numbering: HourNumbering = HourNumbering()) {
 		if (changes.isEmpty() || !canPost(context)) return
 		setupChannels(context)
 		val nm = NotificationManagerCompat.from(context)
@@ -70,7 +85,7 @@ object ChangeNotifier {
 		val c = AppLanguage.localized(context)
 
 		changes.forEach { change ->
-			val title = title(change, timeGrid, now.date, texts)
+			val title = title(change, timeGrid, now.date, texts, numbering)
 			val text = text(change)
 			val notification = NotificationCompat.Builder(context, CHANNEL_CHANGES)
 				.setSmallIcon(R.drawable.feature_notifications_clock)
@@ -93,7 +108,7 @@ object ChangeNotifier {
 				.setContentTitle(c.getString(R.string.feature_notifications_mega_changes_summary_title))
 				.setContentText(c.resources.getQuantityString(R.plurals.feature_notifications_mega_changes_summary, changes.size, changes.size))
 				.setStyle(NotificationCompat.InboxStyle().also { style ->
-					changes.take(6).forEach { style.addLine(title(it, timeGrid, now.date, texts) + " – " + it.headline) }
+					changes.take(6).forEach { style.addLine(title(it, timeGrid, now.date, texts, numbering) + " – " + it.headline) }
 				})
 				.setGroup(GROUP_CHANGES)
 				.setGroupSummary(true)
@@ -130,10 +145,10 @@ object ChangeNotifier {
 	}
 
 	/** z. B. "Morgen, 3. Std · Geschichte" oder "Heute, 1.–2. Std · Kunst" */
-	fun title(change: LessonChange, timeGrid: TimeGrid?, today: LocalDate, texts: ChangeTexts = ChangeTexts.GERMAN): String {
+	fun title(change: LessonChange, timeGrid: TimeGrid?, today: LocalDate, texts: ChangeTexts = ChangeTexts.GERMAN, numbering: HourNumbering = HourNumbering()): String {
 		val l = change.lesson
 		val subject = l.subjectLong.ifBlank { l.subject }.ifBlank { texts.lesson }
-		return "${dayLabel(l.start.date, today, texts)}, ${hourLabel(l.start, l.end, timeGrid, texts)} · $subject"
+		return "${dayLabel(l.start.date, today, texts)}, ${hourLabel(l.start, l.end, timeGrid, texts, numbering)} · $subject"
 	}
 
 	/** z. B. "Fällt aus" oder "Vertretung · Lehrkraft: MÜL → SCH" */
@@ -152,9 +167,9 @@ object ChangeNotifier {
 	 * Hat die Schule ihre Stunden nicht nummeriert, wird einfach durchgezählt.
 	 * Passt die Zeit gar nicht ins Raster, steht die Uhrzeit da.
 	 */
-	fun hourLabel(start: LocalDateTime, end: LocalDateTime? = null, timeGrid: TimeGrid?, texts: ChangeTexts = ChangeTexts.GERMAN): String {
-		val units = (timeGrid?.days?.firstOrNull { it.dayOfWeek == start.dayOfWeek }?.units
-			?: timeGrid?.days?.firstOrNull()?.units).orEmpty().sortedBy { it.startTime }
+	fun hourLabel(start: LocalDateTime, end: LocalDateTime? = null, timeGrid: TimeGrid?, texts: ChangeTexts = ChangeTexts.GERMAN, numbering: HourNumbering = HourNumbering()): String {
+		// dieselbe Stundenliste wie im Stundenplan (der Tag mit den meisten Stunden)
+		val units = timeGrid?.days?.maxByOrNull { it.units.size }?.units.orEmpty()
 		val first = units.indexOfFirst { it.startTime == start.time }
 			.takeIf { it >= 0 } ?: units.indexOfFirst { start.time >= it.startTime && start.time < it.endTime }
 		if (first < 0) return start.time.hhmm()
@@ -164,6 +179,8 @@ object ChangeNotifier {
 		}?.coerceAtLeast(first) ?: first
 
 		fun number(index: Int): String? {
+			// Wie im Stundenplan: bei „neu bei 1 beginnen“ zählt der erste angezeigte Block als 1
+			if (numbering.restartAtOne) return (index + 2 - (numbering.range?.first ?: 1)).toString()
 			val label = units[index].label.trim()
 			return when {
 				label.isNotEmpty() && label.all { it.isDigit() } -> label

@@ -148,7 +148,8 @@ class ChangeWatchEngine @Inject constructor(
 		).firstOrNull() ?: throw IllegalStateException(res.getString(R.string.feature_notifications_mega_change_no_response))
 
 		// MEGA Untis: Änderungen bei ausgeblendeten Fächern nicht melden
-		val hidden = userSettingsDataSource.getSettings(user.id).first().hiddenSubjectsList
+		val settings = userSettingsDataSource.getSettings(user.id).first()
+		val hidden = settings.hiddenSubjectsList
 		val newSnapshot = TimetableChangeDetector.snapshot(timetable.periods.filter { !it.isHiddenBy(hidden) }, start, end)
 		val file = File(dir, "${user.id}.json")
 		val oldSnapshot = file.takeIf { it.exists() }?.let {
@@ -164,7 +165,10 @@ class ChangeWatchEngine @Inject constructor(
 
 		if (changes.isNotEmpty()) {
 			Log.i(TAG, "${changes.size} Änderung(en) für Nutzer ${user.id}")
-			ChangeNotifier.notifyChanges(context, user.id, changes, user.timeGrid, now)
+			ChangeNotifier.notifyChanges(
+				context, user.id, changes, user.timeGrid, now,
+				HourNumbering(HourNumbering.parseRange(settings.timetableRange), settings.timetableRangeIndexReset)
+			)
 			// Widgets, Wecker usw. auf den neuen Stand bringen
 			updateListeners.forEach { listener ->
 				runCatching { listener.onTimetableChanged(user.id) }

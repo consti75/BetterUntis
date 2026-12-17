@@ -193,4 +193,23 @@ class TimetableChangeDetectorTest {
 		val changes = TimetableChangeDetector.diff(a, b, nowMondayEvening)
 		assertEquals(LessonChange.Kind.REMOVED, changes.single().kind)
 	}
+
+	@Test
+	fun hiddenZeroPeriod_countsLikeTimetable() {
+		// Schule hat eine 0. Stunde vor 8 Uhr, im Stundenplan ausgeblendet (Bereich 2–4, neu bei 1 beginnen)
+		val withZero = TimeGrid(listOf(TimeGridDay(DayOfWeek.TUESDAY, listOf(
+			TimeGridUnit("", LocalTime(7, 10), LocalTime(7, 55)),
+			TimeGridUnit("", first.first, first.second),
+			TimeGridUnit("", second.first, second.second),
+			TimeGridUnit("", third.first, third.second),
+		))))
+		val a = snap(period(tuesday, second.first, third.second, "SP", "RAD", "Forum 1"))
+		val b = snap(period(tuesday, second.first, third.second, "SP", "RAD", "42-Matten"))
+		val change = TimetableChangeDetector.diff(a, b, nowMondayEvening).single()
+		assertEquals("Morgen, 3.–4. Std · SP", ChangeNotifier.title(change, withZero, monday))
+		assertEquals(
+			"Morgen, 2.–3. Std · SP",
+			ChangeNotifier.title(change, withZero, monday, numbering = HourNumbering(HourNumbering.parseRange("2-4"), restartAtOne = true))
+		)
+	}
 }

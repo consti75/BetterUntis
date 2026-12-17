@@ -202,4 +202,10 @@
 		<item quantity="other">op %1$d dagen afwezig</item>
 	</plurals>
 	<string name="feature_timetable_mega_stats_order_same">In deze periode geven alle drie de volgordes dezelfde ranglijst – de afwezige leraren misten meestal evenveel lessen. Over een langere periode (semester, schooljaar) verschillen de volgordes.</string>
+	<string name="feature_timetable_mega_detail_teacher">Docent</string>
+	<string name="feature_timetable_mega_detail_teachers">Docenten</string>
+	<string name="feature_timetable_mega_detail_class">Klas</string>
+	<string name="feature_timetable_mega_detail_classes">Klassen</string>
+	<string name="feature_timetable_mega_detail_room">Lokaal</string>
+	<string name="feature_timetable_mega_detail_rooms">Lokalen</string>
 </resources>

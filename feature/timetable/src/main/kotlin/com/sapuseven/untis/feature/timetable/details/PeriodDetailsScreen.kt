@@ -3,7 +3,6 @@ package com.sapuseven.untis.feature.timetable.details
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import com.sapuseven.untis.core.ui.mega.megaTopBarColors
-import com.sapuseven.untis.core.ui.mega.glassCard
 import com.sapuseven.untis.core.ui.mega.megaScreenColor
 import com.sapuseven.untis.core.ui.mega.megaBackdrop
 import androidx.compose.material3.TopAppBarDefaults
@@ -33,7 +32,6 @@ import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
@@ -300,69 +298,15 @@ private fun TimetableItemDetailsDialogPage(
 			)
 		}
 
-		val glass = com.sapuseven.untis.core.ui.mega.megaGlassEverywhere()
-		// mit „Glas-Optik überall“ trennt die Glaskarte darunter – keine Linie nötig
-		if (glass) Spacer(Modifier.height(20.dp))
-		else HorizontalDivider(
-			color = MaterialTheme.colorScheme.outline,
-			modifier = Modifier
-				.padding(top = 24.dp, bottom = 12.dp)
-				.padding(horizontal = 16.dp)
-		)
+		Spacer(Modifier.height(16.dp))
 
-		// MEGA Untis: Lehrkräfte, Klassen und Räume mit „Glas-Optik überall“ gemeinsam auf einer Glaskarte
-		Column(
-			modifier = if (glass && (period.teachers.isNotEmpty() || period.classes.isNotEmpty() || period.rooms.isNotEmpty()))
-				Modifier
-					.padding(horizontal = 16.dp, vertical = 4.dp)
-					.glassCard(RoundedCornerShape(20.dp), panel = true)
-					.padding(vertical = 4.dp)
-			else Modifier
-		) {
-		// Lesson teachers
-		TimetableItemDetailsDialogElement(
-			elements = period.teachers,
+		// MEGA Untis: Lehrkraft, Klasse und Raum als Kacheln
+		LessonPeopleTiles(
+			teachers = period.teachers,
+			classes = period.classes,
+			rooms = period.rooms,
 			onElementClick = { onElementClick(it) },
-			useLongName = true,
-			icon = {
-				Icon(
-					painter = painterResource(id = com.sapuseven.untis.core.ui.R.drawable.core_ui_teachers),
-					contentDescription = stringResource(id = R.string.feature_timetable_teachers),
-					tint = MaterialTheme.colorScheme.onSurface,
-					modifier = Modifier.padding(start = 8.dp)
-				)
-			}
 		)
-
-		// Lesson classes
-		TimetableItemDetailsDialogElement(
-			elements = period.classes,
-			onElementClick = { onElementClick(it) },
-			icon = {
-				Icon(
-					painter = painterResource(id = com.sapuseven.untis.core.ui.R.drawable.core_ui_classes),
-					contentDescription = stringResource(id = R.string.feature_timetable_classes),
-					tint = MaterialTheme.colorScheme.onSurface,
-					modifier = Modifier.padding(start = 8.dp)
-				)
-			}
-		)
-
-		// Lesson rooms
-		TimetableItemDetailsDialogElement(
-			elements = period.rooms,
-			onElementClick = { onElementClick(it) },
-			icon = {
-				Icon(
-					painter = painterResource(id = com.sapuseven.untis.core.ui.R.drawable.core_ui_rooms),
-					contentDescription = stringResource(id = R.string.feature_timetable_rooms),
-					tint = MaterialTheme.colorScheme.onSurface,
-					modifier = Modifier.padding(start = 8.dp)
-				)
-			}
-		)
-
-		}
 
 		// MEGA Untis: Lehrstoff, Notiz und Hausaufgaben
 		LessonExtras(details, period, Modifier.padding(top = 4.dp), onToggleHomework)
@@ -592,40 +536,6 @@ private fun TimetableItemDetailsDialogPage(
 			)
 		}*/
 	}
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun TimetableItemDetailsDialogElement(
-	elements: List<Element>,
-	icon: (@Composable () -> Unit)? = null,
-	useLongName: Boolean = false,
-	onElementClick: (element: Element) -> Unit
-) {
-	if (elements.isNotEmpty())
-		ListItem(
-			headlineContent = {
-				FlowRow(
-					horizontalArrangement = Arrangement.spacedBy(8.dp)
-				) {
-					elements.forEach { element ->
-						Text(
-							text = if (useLongName) element.longName else element.shortName,
-							style = LocalTextStyle.current.let {
-								if (element.replaced) it.copy(textDecoration = TextDecoration.LineThrough) else it
-							},
-							modifier = Modifier
-								.clip(RoundedCornerShape(50))
-								.clickable {
-									onElementClick(element)
-								}
-								.padding(8.dp)
-						)
-					}
-				}
-			},
-			leadingContent = icon
-		)
 }
 
 /*	var dismissed by rememberSaveable { mutableStateOf(false) }

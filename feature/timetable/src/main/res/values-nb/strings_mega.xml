@@ -183,4 +183,10 @@
 		<item quantity="other">borte %1$d dager</item>
 	</plurals>
 	<string name="feature_timetable_mega_stats_order_same">I denne perioden gir alle tre rekkefølgene samme rangering – lærerne som var borte, gikk stort sett glipp av like mange timer. Over en lengre periode (halvår, skoleår) blir rekkefølgene forskjellige.</string>
+	<string name="feature_timetable_mega_detail_teacher">Lærer</string>
+	<string name="feature_timetable_mega_detail_teachers">Lærere</string>
+	<string name="feature_timetable_mega_detail_class">Klasse</string>
+	<string name="feature_timetable_mega_detail_classes">Klasser</string>
+	<string name="feature_timetable_mega_detail_room">Rom</string>
+	<string name="feature_timetable_mega_detail_rooms">Rom</string>
 </resources>

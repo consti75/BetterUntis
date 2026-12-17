@@ -223,4 +223,10 @@
 		<item quantity="other">nieobecny/a przez %1$d dnia</item>
 	</plurals>
 	<string name="feature_timetable_mega_stats_order_same">W tym okresie wszystkie trzy sortowania dają tę samą kolejność – nieobecni nauczyciele opuścili przeważnie tyle samo lekcji. W dłuższym okresie (półrocze, rok szkolny) kolejność się różni.</string>
+	<string name="feature_timetable_mega_detail_teacher">Nauczyciel</string>
+	<string name="feature_timetable_mega_detail_teachers">Nauczyciele</string>
+	<string name="feature_timetable_mega_detail_class">Klasa</string>
+	<string name="feature_timetable_mega_detail_classes">Klasy</string>
+	<string name="feature_timetable_mega_detail_room">Sala</string>
+	<string name="feature_timetable_mega_detail_rooms">Sale</string>
 </resources>

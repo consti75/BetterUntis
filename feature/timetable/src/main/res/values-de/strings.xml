@@ -598,4 +598,10 @@
         <item quantity="other">an %1$d Tagen nicht da</item>
     </plurals>
     <string name="feature_timetable_mega_stats_order_same">In diesem Zeitraum ergeben alle drei Sortierungen dieselbe Reihenfolge – die fehlenden Lehrkräfte haben meist gleich viele Stunden verpasst. Über einen längeren Zeitraum (Halbjahr, Schuljahr) unterscheiden sie sich.</string>
+    <string name="feature_timetable_mega_detail_teacher">Lehrkraft</string>
+    <string name="feature_timetable_mega_detail_teachers">Lehrkräfte</string>
+    <string name="feature_timetable_mega_detail_class">Klasse</string>
+    <string name="feature_timetable_mega_detail_classes">Klassen</string>
+    <string name="feature_timetable_mega_detail_room">Raum</string>
+    <string name="feature_timetable_mega_detail_rooms">Räume</string>
 </resources>

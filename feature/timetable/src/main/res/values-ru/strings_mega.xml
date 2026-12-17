@@ -195,4 +195,10 @@
 		<item quantity="other">отсутствовал(а) %1$d дня</item>
 	</plurals>
 	<string name="feature_timetable_mega_stats_order_same">В этот период все три сортировки дают одинаковый порядок – отсутствовавшие учителя в основном пропустили одинаковое число уроков. За более длинный период (полугодие, учебный год) порядок различается.</string>
+	<string name="feature_timetable_mega_detail_teacher">Учитель</string>
+	<string name="feature_timetable_mega_detail_teachers">Учителя</string>
+	<string name="feature_timetable_mega_detail_class">Класс</string>
+	<string name="feature_timetable_mega_detail_classes">Классы</string>
+	<string name="feature_timetable_mega_detail_room">Кабинет</string>
+	<string name="feature_timetable_mega_detail_rooms">Кабинеты</string>
 </resources>

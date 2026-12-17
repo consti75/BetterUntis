@@ -191,4 +191,10 @@
 		<item quantity="other">%1$d napon nem volt ott</item>
 	</plurals>
 	<string name="feature_timetable_mega_stats_order_same">Ebben az időszakban mindhárom sorrend ugyanazt a rangsort adja – a hiányzó tanárok többnyire ugyanannyi órát mulasztottak. Hosszabb időszakon (félév, tanév) a sorrendek eltérnek.</string>
+	<string name="feature_timetable_mega_detail_teacher">Tanár</string>
+	<string name="feature_timetable_mega_detail_teachers">Tanárok</string>
+	<string name="feature_timetable_mega_detail_class">Osztály</string>
+	<string name="feature_timetable_mega_detail_classes">Osztályok</string>
+	<string name="feature_timetable_mega_detail_room">Terem</string>
+	<string name="feature_timetable_mega_detail_rooms">Termek</string>
 </resources>

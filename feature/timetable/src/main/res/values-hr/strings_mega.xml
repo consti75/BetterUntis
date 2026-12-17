@@ -185,4 +185,10 @@
 		<item quantity="other">nije bio/la %1$d dana</item>
 	</plurals>
 	<string name="feature_timetable_mega_stats_order_same">U ovom razdoblju sva tri redoslijeda daju isti poredak – odsutni nastavnici uglavnom su propustili jednak broj sati. U duljem razdoblju (polugodište, školska godina) redoslijedi se razlikuju.</string>
+	<string name="feature_timetable_mega_detail_teacher">Nastavnik</string>
+	<string name="feature_timetable_mega_detail_teachers">Nastavnici</string>
+	<string name="feature_timetable_mega_detail_class">Razred</string>
+	<string name="feature_timetable_mega_detail_classes">Razredi</string>
+	<string name="feature_timetable_mega_detail_room">Učionica</string>
+	<string name="feature_timetable_mega_detail_rooms">Učionice</string>
 </resources>

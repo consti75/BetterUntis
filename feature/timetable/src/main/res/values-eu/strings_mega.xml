@@ -186,4 +186,10 @@
 		<item quantity="other">%1$d egunetan ez zegoen</item>
 	</plurals>
 	<string name="feature_timetable_mega_stats_order_same">Epe honetan hiru ordenek sailkapen bera ematen dute: falta izan diren irakasleek gehienetan eskola-ordu kopuru bera galdu dute. Epe luzeago batean (seihilekoa, ikasturtea) ordenak desberdinak dira.</string>
+	<string name="feature_timetable_mega_detail_teacher">Irakaslea</string>
+	<string name="feature_timetable_mega_detail_teachers">Irakasleak</string>
+	<string name="feature_timetable_mega_detail_class">Taldea</string>
+	<string name="feature_timetable_mega_detail_classes">Taldeak</string>
+	<string name="feature_timetable_mega_detail_room">Gela</string>
+	<string name="feature_timetable_mega_detail_rooms">Gelak</string>
 </resources>

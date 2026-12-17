@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_5">
+        <item>Mye mer fyrverkeri på nyttårsaften: flere raketter samtidig, fem typer (kule, ring, dobbel ring, gyllen pil, sprakende glitter) og gnistspor bak rakettene</item>
+        <item>Julepynt i hele appen: en granbar-girlander med røde sløyfer, julekuler og blinkende lys på timeplanen og linjene øverst, kristtorn på linjen nederst, røde sløyfer på Nå/Neste-boksene og en nisselue på profilknappen</item>
+        <item>På nyttårsaften henger det i stedet glitter i gull og sølv med serpentiner og stjerner</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_4">
         <item>Høytidspreg: i juledagene (24.–26. desember) daler mild snø over hele appen, på nyttårsaften er det fyrverkeri – med en hilsen i timeplanen. Bare på disse dagene, uten animasjon i strømsparingsmodus</item>
         <item>Vil du se det allerede nå? Innstillinger → Tilpasning → Bakgrunn og ferier → «Forhåndsvisning: jul» eller «Forhåndsvisning: nyttårsaften»; der kan det også slås av</item>

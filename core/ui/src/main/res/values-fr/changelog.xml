@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_5">
+        <item>Beaucoup plus de feux d’artifice à la Saint-Sylvestre : plusieurs fusées à la fois, cinq types (sphère, anneau, double anneau, saule doré, crépitement scintillant) et des traînées d’étincelles derrière les fusées</item>
+        <item>Décorations de Noël dans toute l’appli : une guirlande de sapin avec nœuds rouges, boules et petites lumières sur l’emploi du temps et les barres du haut, du houx sur la barre du bas, des nœuds rouges sur les cases Maintenant/Suivant et un bonnet de Père Noël sur le bouton de profil</item>
+        <item>À la Saint-Sylvestre, ce sont des guirlandes dorées et argentées avec des serpentins et des étoiles</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_4">
         <item>Ambiance de fête : les jours de Noël (24–26 décembre), une neige douce tombe sur toute l’appli, et à la Saint-Sylvestre il y a un feu d’artifice – avec un message dans l’emploi du temps. Seulement ces jours-là, sans animation en mode économie d’énergie</item>
         <item>Envie de la voir dès maintenant ? Réglages → Personnalisation → Arrière-plan et vacances → « Aperçu : Noël » ou « Aperçu : Saint-Sylvestre » ; tu peux aussi la désactiver à cet endroit</item>

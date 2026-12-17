@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_5">
+        <item>Dużo więcej fajerwerków w sylwestra: kilka rakiet naraz, pięć rodzajów (kula, pierścień, podwójny pierścień, złota wierzba, trzaskający brokat) i smugi iskier za rakietami</item>
+        <item>Świąteczne dekoracje w całej aplikacji: girlanda z jodły z czerwonymi kokardami, bombkami i migającymi światełkami na planie lekcji i górnych paskach, ostrokrzew na dolnym pasku, czerwone kokardy na polach Teraz/Następna i czapka Mikołaja na przycisku profilu</item>
+        <item>W sylwestra wisi zamiast tego złota i srebrna lameta z serpentynami i gwiazdkami</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_4">
         <item>Świąteczny wygląd: w dni Bożego Narodzenia (24–26 grudnia) po całej aplikacji prószy delikatny śnieg, a w sylwestra są fajerwerki – z życzeniami w planie lekcji. Tylko w te dni, w trybie oszczędzania baterii bez animacji</item>
         <item>Chcesz zobaczyć już teraz? Ustawienia → Motyw → Tło i ferie → „Podgląd: Boże Narodzenie” lub „Podgląd: sylwester”; tam można go też wyłączyć</item>

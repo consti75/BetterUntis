@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_5">
+        <item>Sokkal több tűzijáték szilveszterkor: egyszerre több rakéta, ötféle robbanás (gömb, gyűrű, dupla gyűrű, arany szomorúfűz, sziporkázó csillogás) és szikracsóva a rakéták mögött</item>
+        <item>Karácsonyi díszek az egész alkalmazásban: fenyőfüzér piros masnikkal, gömbökkel és pislákoló fényekkel az órarenden és a felső sávokon, magyal az alsó sávon, piros masnik a Most/Következő dobozokon és mikulássapka a profilgombon</item>
+        <item>Szilveszterkor helyette arany és ezüst girland lóg szerpentinekkel és csillagokkal</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_4">
         <item>Ünnepi megjelenés: a karácsonyi napokon (december 24–26.) finom hó hullik az egész alkalmazásban, szilveszterkor tűzijáték van – üdvözlettel az órarendben. Csak ezeken a napokon, energiatakarékos módban animáció nélkül</item>
         <item>Már most megnéznéd? Beállítások → Téma → Háttér és szünetek → „Előnézet: karácsony” vagy „Előnézet: szilveszter”; ott ki is kapcsolható</item>

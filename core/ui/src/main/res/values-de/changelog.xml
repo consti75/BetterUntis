@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_5">
+        <item>Viel mehr Feuerwerk an Silvester: mehrere Raketen gleichzeitig, fünf Arten (Kugel, Ring, Doppelring, goldene Trauerweide, Knister-Glitzer) und Funkenspuren hinter den Raketen</item>
+        <item>Weihnachtsdeko in der ganzen App: Tannengirlande mit roten Schleifen, Kugeln und funkelnden Lichtern am Stundenplan und an den Leisten oben, Stechpalme an der Leiste unten, rote Schleifen an den Jetzt/Nächste-Kästchen und eine Weihnachtsmütze auf dem Profil-Knopf</item>
+        <item>An Silvester hängt stattdessen Lametta in Gold und Silber mit Luftschlangen und Sternen</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_4">
         <item>Festtags-Optik: An den Weihnachtstagen (24.–26. Dezember) rieselt sanfter Schnee über die ganze App, an Silvester gibt es Feuerwerk – mit Gruß im Stundenplan. Nur an diesen Tagen, im Energiesparmodus ohne Animation</item>
         <item>Schon jetzt ansehen? Einstellungen → Design → Hintergrund &amp; Ferien → „Vorschau: Weihnachten“ oder „Vorschau: Silvester“; dort lässt sich die Optik auch abschalten</item>

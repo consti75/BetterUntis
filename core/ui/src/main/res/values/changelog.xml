@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_5">
+        <item>Much more fireworks on New Year’s Eve: several rockets at once, five kinds of bursts (sphere, ring, double ring, golden willow, crackling glitter) and glowing trails behind the rockets</item>
+        <item>Christmas decorations all over the app: a fir garland with red bows, baubles and twinkling lights hangs on the timetable and the top bars, holly on the bottom bar, red bows on the Now/Next boxes and a Santa hat on the profile button</item>
+        <item>On New Year’s Eve the garlands are made of gold and silver tinsel with streamers and stars</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_4">
         <item>Holiday look: on the Christmas days (24–26 December) snow gently falls over the whole app, on New Year’s Eve there are fireworks – with a greeting in the timetable. Only on these days, without animation in battery saver mode</item>
         <item>Want to see it already? Settings → Design → Background &amp; holidays → “Preview: Christmas” or “Preview: New Year’s Eve”; the look can also be switched off there</item>

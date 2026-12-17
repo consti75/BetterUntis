@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_5">
+        <item>Puno više vatrometa na Silvestrovo: više raketa odjednom, pet vrsta (kugla, prsten, dvostruki prsten, zlatna vrba, pucketavi šljokičasti) i tragovi iskri iza raketa</item>
+        <item>Božićni ukrasi u cijeloj aplikaciji: jelova girlanda s crvenim mašnama, kuglicama i lampicama na rasporedu i gornjim trakama, božikovina na donjoj traci, crvene mašne na kućicama Sada/Sljedeće i kapa Djeda Božićnjaka na gumbu profila</item>
+        <item>Na Silvestrovo umjesto toga vise zlatne i srebrne šljokice s trakama i zvjezdicama</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_4">
         <item>Blagdanski izgled: na Božić (24.–26. prosinca) nježan snijeg pada po cijeloj aplikaciji, a na Silvestrovo je vatromet – uz čestitku u rasporedu. Samo tih dana, u načinu štednje baterije bez animacije</item>
         <item>Želiš ga vidjeti već sada? Postavke → Tema → Pozadina i praznici → „Pregled: Božić” ili „Pregled: Silvestrovo”; ondje ga možeš i isključiti</item>

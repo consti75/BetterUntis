@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_5">
+        <item>Muchos más fuegos artificiales en Nochevieja: varios cohetes a la vez, cinco tipos (esfera, anillo, doble anillo, sauce dorado, purpurina crepitante) y estelas de chispas tras los cohetes</item>
+        <item>Decoración navideña en toda la app: una guirnalda de abeto con lazos rojos, bolas y lucecitas en el horario y en las barras superiores, acebo en la barra inferior, lazos rojos en las casillas Ahora/Siguiente y un gorro de Papá Noel en el botón de perfil</item>
+        <item>En Nochevieja cuelga en su lugar espumillón dorado y plateado con serpentinas y estrellas</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_4">
         <item>Aspecto festivo: en los días de Navidad (24–26 de diciembre) cae nieve suave sobre toda la app y en Nochevieja hay fuegos artificiales, con un saludo en el horario. Solo esos días, sin animación en modo de ahorro de batería</item>
         <item>¿Quieres verlo ya? Configuración → Tema → Fondo y vacaciones → «Vista previa: Navidad» o «Vista previa: Nochevieja»; ahí también puedes desactivarlo</item>

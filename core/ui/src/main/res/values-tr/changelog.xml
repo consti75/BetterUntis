@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_5">
+        <item>Yılbaşı gecesi çok daha fazla havai fişek: aynı anda birden çok roket, beş tür (küre, halka, çift halka, altın söğüt, çıtırdayan sim) ve roketlerin arkasında kıvılcım izleri</item>
+        <item>Tüm uygulamada Noel süsleri: ders programında ve üst çubuklarda kırmızı fiyonklu, süs toplu ve ışıklı çam girlandı, alt çubukta çobanpüskülü, Şimdi/Sonraki kutularında kırmızı fiyonklar ve profil düğmesinde Noel Baba şapkası</item>
+        <item>Yılbaşı gecesi bunun yerine serpantin ve yıldızlı altın ve gümüş simli süsler asılı</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_4">
         <item>Bayram görünümü: Noel günlerinde (24–26 Aralık) tüm uygulamaya hafif kar yağar, yılbaşı gecesi havai fişek vardır – ders programında bir tebrikle. Yalnızca bu günlerde, güç tasarrufu modunda animasyon olmadan</item>
         <item>Şimdiden görmek ister misin? Ayarlar → Tema → Arka plan ve tatiller → „Önizleme: Noel” veya „Önizleme: Yılbaşı gecesi”; orada kapatılabilir de</item>

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_5">
+        <item>Su artifizial askoz gehiago urtezahar egunean: hainbat suziri batera, bost mota (bola, eraztuna, eraztun bikoitza, sahats urrekara, distira kraskatsua) eta txinparta-arrastoak suzirien atzean</item>
+        <item>Gabonetako apaingarriak aplikazio osoan: izei-girlanda begizta gorri, bola eta argitxoekin ordutegian eta goiko barretan, gorostia beheko barran, begizta gorriak Orain/Hurrengoa laukietan eta Olentzero-txapela profilaren botoian</item>
+        <item>Urtezahar egunean, horren ordez, urrezko eta zilarrezko distira-girlandak daude, serpentina eta izarrekin</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_4">
         <item>Jai-itxura: Gabon egunetan (abenduaren 24–26) elur leuna erortzen da aplikazio osoan, eta urtezahar egunean su artifizialak daude, ordutegian agur batekin. Egun horietan bakarrik, bateria aurrezteko moduan animaziorik gabe</item>
         <item>Orain ikusi nahi duzu? Ezarpenak → Pertsonalizazioa → Atzeko planoa eta oporrak → «Aurrebista: Gabonak» edo «Aurrebista: Urtezahar eguna»; bertan desaktibatu ere egin daiteke</item>

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_5">
+        <item>Veel meer vuurwerk op oudejaarsavond: meerdere pijlen tegelijk, vijf soorten (bol, ring, dubbele ring, gouden treurwilg, knetterend glitter) en vonkensporen achter de pijlen</item>
+        <item>Kerstversiering in de hele app: een dennenslinger met rode strikken, kerstballen en twinkelende lichtjes aan het rooster en de balken bovenaan, hulst aan de balk onderaan, rode strikken op de Nu/Volgende-vakjes en een kerstmuts op de profielknop</item>
+        <item>Op oudejaarsavond hangt er in plaats daarvan goud en zilver klatergoud met serpentines en sterren</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_4">
         <item>Feestlook: op de kerstdagen (24–26 december) valt er zachte sneeuw over de hele app, op oudejaarsavond is er vuurwerk – met een groet in het rooster. Alleen op die dagen, zonder animatie in de batterijbesparingsmodus</item>
         <item>Nu al bekijken? Instellingen → Thema → Achtergrond &amp; vakanties → „Voorbeeld: Kerstmis” of „Voorbeeld: oudejaarsavond”; daar kun je het ook uitschakelen</item>

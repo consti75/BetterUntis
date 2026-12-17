@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_5">
+        <item>跨年夜烟花大大增加：多枚火箭同时升空，五种烟花（球形、环形、双环、金色垂柳、噼啪闪光），火箭身后还有火花尾迹</item>
+        <item>整个应用都有圣诞装饰：课程表和顶部栏挂着带红色蝴蝶结、彩球和闪烁小灯的松枝花环，底部栏有冬青枝，“现在/下一节”方框上有红色蝴蝶结，个人资料按钮上戴着圣诞帽</item>
+        <item>跨年夜则换成金银彩带，配有纸带和星星</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_4">
         <item>节日外观：圣诞节期间（12月24日至26日）整个应用会飘落轻柔的雪花，除夕夜会有烟花，并在课程表中显示祝福。仅在这些日子显示，省电模式下不播放动画</item>
         <item>想现在就看看？设置 → 自定义 → 背景和假期 → “预览：圣诞节”或“预览：跨年夜”；也可以在那里关闭</item>

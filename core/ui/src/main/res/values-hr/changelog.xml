@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_2">
+        <item>Obavijesti sada broje satove točno kao tvoj raspored – ako sakriješ 0. sat u postavkama rasporeda, promjena u 5. satu zove se i „5. sat”</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_1">
         <item>Obavijesti o promjenama rasporeda sada navode školske sate, npr. „Danas, 1.–2. sat · Likovni – otpada”</item>
         <item>Ako škola podijeli ili spoji dvosat, aplikacija to više ne javlja pogrešno kao „dodatni sat” ili „više nije u rasporedu”, nego kaže što se stvarno promijenilo</item>

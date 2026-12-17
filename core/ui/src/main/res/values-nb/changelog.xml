@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_2">
+        <item>Varsler nummererer nå timene akkurat som timeplanen din – skjuler du en 0. time i timeplaninnstillingene, heter en endring i 5. time også «5. time»</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_1">
         <item>Varsler om endringer i timeplanen nevner nå skoletimene, f.eks. «I dag, 1.–2. time · Kunst – avlyst»</item>
         <item>Hvis skolen deler eller slår sammen en dobbeltime, melder appen det ikke lenger feilaktig som «ekstra time» eller «ikke lenger i timeplanen», men sier hva som faktisk er endret</item>

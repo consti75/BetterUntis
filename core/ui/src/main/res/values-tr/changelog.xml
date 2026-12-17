@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_2">
+        <item>Bildirimler dersleri artık tam ders programın gibi numaralandırıyor – ders programı ayarlarında 0. dersi gizlersen 5. dersteki değişiklik de „5. ders” olarak geçer</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_1">
         <item>Ders programı değişikliği bildirimleri artık ders saatlerini belirtiyor, ör. „Bugün, 1–2. ders · Resim – iptal”</item>
         <item>Okul bir blok dersi böler veya birleştirirse uygulama bunu artık yanlışlıkla „ek ders” veya „artık programda yok” olarak bildirmiyor, gerçekte neyin değiştiğini söylüyor</item>

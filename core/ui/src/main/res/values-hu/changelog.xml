@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_2">
+        <item>Az értesítések most pontosan úgy számozzák az órákat, mint az órarended – ha elrejtesz egy 0. órát az órarend beállításaiban, az 5. óra változása is „5. óra” lesz</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_1">
         <item>Az órarend-változásokról szóló értesítések mostantól megnevezik a tanórákat, pl. „Ma, 1–2. óra · Rajz – elmarad”</item>
         <item>Ha az iskola szétbont vagy összevon egy dupla órát, az app már nem jelzi tévesen „plusz óraként” vagy „már nincs az órarendben”, hanem azt mondja, ami valóban változott</item>

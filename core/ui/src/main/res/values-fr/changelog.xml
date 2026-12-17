@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_2">
+        <item>Les notifications numérotent désormais les cours exactement comme ton emploi du temps : si tu masques une heure 0 dans les réglages de l’emploi du temps, un changement au 5e cours s’appelle aussi « 5e heure »</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_1">
         <item>Les notifications de changements d’emploi du temps indiquent maintenant les heures de cours, p. ex. « Aujourd’hui, 1re–2e heures · Arts – annulé »</item>
         <item>Si l’établissement scinde ou regroupe un cours double, l’appli ne le signale plus à tort comme « cours supplémentaire » ou « plus dans l’emploi du temps », mais indique ce qui a vraiment changé</item>

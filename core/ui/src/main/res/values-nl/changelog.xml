@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_2">
+        <item>Meldingen nummeren de lessen nu precies zoals je rooster – verberg je een 0e uur in de roosterinstellingen, dan heet een wijziging in het 5e uur ook „5e uur”</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_1">
         <item>Meldingen over roosterwijzigingen noemen nu de lesuren, bijv. „Vandaag, 1e–2e uur · Kunst – vervalt”</item>
         <item>Als de school een blokuur splitst of samenvoegt, meldt de app dat niet meer ten onrechte als „extra les” of „niet meer in het rooster”, maar zegt wat er echt veranderd is</item>

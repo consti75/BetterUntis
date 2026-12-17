@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_2">
+        <item>Jakinarazpenek orain zure ordutegiak bezala zenbatzen dituzte eskolak: ordutegiaren ezarpenetan 0. ordua ezkutatzen baduzu, 5. eskolako aldaketari ere «5. ordua» deitzen zaio</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_1">
         <item>Ordutegi-aldaketen jakinarazpenek eskola-orduak aipatzen dituzte orain, adib. «Gaur, 1.–2. orduak · Arte – bertan behera»</item>
         <item>Ikastetxeak eskola bikoitz bat zatitu edo batzen badu, aplikazioak ez du jada oker «eskola gehigarri» edo «ez dago ordutegian» gisa jakinarazten, benetan zer aldatu den baizik</item>

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_2">
+        <item>通知现在与课表完全一致地编号：如果你在课表设置中隐藏了第 0 节，第 5 节的变更也会显示为“第 5 节”</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_1">
         <item>课表变更通知现在会写明节次，例如“今天，第 1–2 节 · 美术 – 取消”</item>
         <item>学校拆分或合并连堂课时，应用不再错误地提示“新增课程”或“已不在课表中”，而是说明真正的变化</item>

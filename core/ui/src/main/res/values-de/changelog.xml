@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_2">
+        <item>Benachrichtigungen zählen die Stunden jetzt genau wie dein Stundenplan – blendest du in den Stundenplan-Einstellungen eine 0. Stunde aus, heißt eine Änderung in der 5. Stunde auch „5. Std“</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_1">
         <item>Meldungen zu Stundenplan-Änderungen nennen jetzt die Schulstunden, z. B. „Heute, 1.–2. Std · Kunst – fällt aus“</item>
         <item>Teilt oder verbindet die Schule eine Doppelstunde, meldet die App das nicht mehr fälschlich als „zusätzliche Stunde“ oder „nicht mehr im Plan“, sondern sagt, was sich wirklich geändert hat</item>

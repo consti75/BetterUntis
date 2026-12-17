@@ -436,7 +436,7 @@
 	<string name="feature_settings_mega_half_year_weighting_double">下学期双倍（1 : 2）</string>
 	<string name="feature_settings_mega_half_year_weighting_only">仅下学期（例如高中阶段）</string>
 	<string name="feature_settings_mega_seasonal">节日外观</string>
-	<string name="feature_settings_mega_seasonal_desc">圣诞节期间（12月24日至26日）飘雪，并挂上带红色蝴蝶结和彩球的松枝花环；除夕夜有烟花和金色彩带，课程表中还会显示祝福——仅在这些日子。省电模式下不播放动画</string>
+	<string name="feature_settings_mega_seasonal_desc">圣诞节期间（12 月 24–26 日）有雪花、松枝花环、悬挂的彩球和彩灯——连课间休息处也有；除夕有烟花、彩带、迪斯科球和彩旗，课表中还有问候。仅在这些日子显示。省电模式下无动画</string>
 	<string name="feature_settings_mega_seasonal_preview_christmas">预览：圣诞节</string>
 	<string name="feature_settings_mega_seasonal_preview_new_year">预览：跨年夜</string>
 	<string name="feature_settings_mega_seasonal_preview_desc">立即在整个应用中显示该外观——直到你结束预览或关闭应用</string>

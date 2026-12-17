@@ -1,6 +1,7 @@
 package com.sapuseven.untis.feature.timetable.mega
 
 import com.sapuseven.untis.core.ui.mega.megaSeasonBow
+import com.sapuseven.untis.core.ui.mega.megaSeasonCap
 import kotlinx.datetime.plus
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek
@@ -109,6 +110,7 @@ fun MegaLessonGlance(
 			modifier = Modifier
 				.weight(1f)
 				.fillMaxHeight()
+				.megaSeasonCap(16.dp)
 				.megaSeasonBow()
 		) { item ->
 			if (item != null) LessonCard(item, isNow = true, now = now, onClick = { onClick(item) })
@@ -120,6 +122,7 @@ fun MegaLessonGlance(
 			modifier = Modifier
 				.weight(1f)
 				.fillMaxHeight()
+				.megaSeasonCap(16.dp)
 				.megaSeasonBow()
 		) { item ->
 			if (item != null) LessonCard(item, isNow = false, now = now, onClick = { onClick(item) })

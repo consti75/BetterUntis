@@ -53,6 +53,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import com.sapuseven.untis.core.ui.mega.LocalMegaBarState
+import com.sapuseven.untis.core.ui.mega.megaSeasonCap
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -230,6 +231,8 @@ fun <T> WeekViewEvent(
 			.fillMaxSize()
 			.padding(outerPadding)
 			.then(modifier)
+			// MEGA Untis: Schneehaube (Weihnachten) bzw. Konfetti (Silvester) auf jeder Stunde
+			.then(if (isFullDayEvent) Modifier else Modifier.megaSeasonCap(eventStyle.cornerRadius.dp))
 	) {
 	Box(
 		modifier = Modifier

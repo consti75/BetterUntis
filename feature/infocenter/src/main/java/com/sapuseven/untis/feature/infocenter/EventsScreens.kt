@@ -1,6 +1,7 @@
 package com.sapuseven.untis.feature.infocenter
 
-import com.sapuseven.untis.core.ui.mega.megaSeasonGarland
+import com.sapuseven.untis.core.ui.mega.MegaDecorStyle
+import com.sapuseven.untis.core.ui.mega.megaSeasonTopDecor
 import com.sapuseven.untis.core.ui.mega.megaTopBarColors
 import com.sapuseven.untis.core.ui.mega.megaScreenColor
 import com.sapuseven.untis.core.ui.mega.megaBackdrop
@@ -244,7 +245,7 @@ private fun EventsScaffold(title: String, onBackClick: () -> Unit, content: @Com
 		contentColor = MaterialTheme.colorScheme.onBackground,
 		topBar = {
 			CenterAlignedTopAppBar(
-				modifier = Modifier.megaSeasonGarland(),
+				modifier = Modifier.megaSeasonTopDecor(MegaDecorStyle.LIGHTS),
 				title = { Text(title) },
 				colors = megaTopBarColors(TopAppBarDefaults.centerAlignedTopAppBarColors()),
 			)

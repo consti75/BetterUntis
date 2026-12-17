@@ -1,6 +1,8 @@
 package com.sapuseven.untis.feature.timetable.more
 
-import com.sapuseven.untis.core.ui.mega.megaSeasonGarland
+import com.sapuseven.untis.core.ui.mega.megaSeasonCap
+import com.sapuseven.untis.core.ui.mega.megaSeasonOrnaments
+import androidx.compose.ui.layout.layout
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import com.sapuseven.untis.core.ui.mega.megaBackdrop
@@ -124,7 +126,18 @@ internal fun MoreScreen(
 				.verticalScroll(scroll)
 				.padding(horizontal = 16.dp)
 		) {
-			Spacer(Modifier.windowInsetsTopHeight(WindowInsets.statusBars).fillMaxWidth().megaSeasonGarland())
+			Spacer(
+				Modifier
+					.windowInsetsTopHeight(WindowInsets.statusBars)
+					// Festtags-Deko über die ganze Breite (der Rand der Spalte wird ausgeglichen)
+					.layout { measurable, constraints ->
+						val extra = 32.dp.roundToPx()
+						val full = constraints.maxWidth + extra
+						val placeable = measurable.measure(constraints.copy(minWidth = full, maxWidth = full))
+						layout(constraints.maxWidth, placeable.height) { placeable.place(-extra / 2, 0) }
+					}
+					.megaSeasonOrnaments(calmStart = 150.dp)
+			)
 			Text(
 				text = stringResource(R.string.feature_timetable_mega_more_title),
 				style = MaterialTheme.typography.headlineMedium,
@@ -305,6 +318,7 @@ private fun ProfileCard(name: String, school: String, onClick: () -> Unit) {
 		modifier = Modifier
 			.fillMaxWidth()
 			.pressScale(interaction, 0.98f)
+			.megaSeasonCap(28.dp)
 			.glassCard(shape, selected = true, panel = true)
 			.clickable(interaction, ripple(), onClick = onClick)
 			.padding(16.dp)
@@ -374,6 +388,7 @@ private fun GlassGroup(content: @Composable () -> Unit) {
 	Column(
 		Modifier
 			.fillMaxWidth()
+			.megaSeasonCap(24.dp)
 			.glassCard(RoundedCornerShape(24.dp), panel = true)
 	) {
 		content()

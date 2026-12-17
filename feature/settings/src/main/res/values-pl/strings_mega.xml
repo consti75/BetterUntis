@@ -492,7 +492,7 @@
 	<string name="feature_settings_mega_half_year_weighting_double">2. półrocze podwójnie (1 : 2)</string>
 	<string name="feature_settings_mega_half_year_weighting_only">Tylko 2. półrocze (np. szkoła ponadpodstawowa)</string>
 	<string name="feature_settings_mega_seasonal">Świąteczny wygląd</string>
-	<string name="feature_settings_mega_seasonal_desc">Śnieg, girlandy z jodły z czerwonymi kokardami i bombkami w dni Bożego Narodzenia (24–26 grudnia), fajerwerki i lameta w sylwestra, z życzeniami w planie lekcji – tylko w te dni. W trybie oszczędzania baterii bez animacji</string>
+	<string name="feature_settings_mega_seasonal_desc">Śnieg, girlandy z jedliny, wiszące bombki i lampki – także w przerwach między lekcjami – w dni Bożego Narodzenia (24–26 grudnia); fajerwerki, łańcuchy, kule dyskotekowe i chorągiewki w sylwestra, z życzeniami w planie lekcji. Tylko w te dni. Bez animacji w trybie oszczędzania energii</string>
 	<string name="feature_settings_mega_seasonal_preview_christmas">Podgląd: Boże Narodzenie</string>
 	<string name="feature_settings_mega_seasonal_preview_new_year">Podgląd: sylwester</string>
 	<string name="feature_settings_mega_seasonal_preview_desc">Od razu pokazuje wygląd w całej aplikacji – dopóki nie zakończysz podglądu lub nie zamkniesz aplikacji</string>

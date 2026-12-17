@@ -1,6 +1,7 @@
 package com.sapuseven.untis.feature.settings
 
-import com.sapuseven.untis.core.ui.mega.megaSeasonGarland
+import com.sapuseven.untis.core.ui.mega.MegaDecorStyle
+import com.sapuseven.untis.core.ui.mega.megaSeasonTopDecor
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -50,7 +51,7 @@ fun SettingsCategoryScreen(
 		modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
 		topBar = {
 			CenterAlignedTopAppBar(
-				modifier = Modifier.megaSeasonGarland(),
+				modifier = Modifier.megaSeasonTopDecor(MegaDecorStyle.LIGHTS),
 				colors = com.sapuseven.untis.core.ui.mega.megaTopBarColors(androidx.compose.material3.TopAppBarDefaults.centerAlignedTopAppBarColors()),
 				title = {
 					Text(

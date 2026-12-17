@@ -4,6 +4,9 @@ package com.sapuseven.untis.feature.timetable.weekview
 
 import com.sapuseven.untis.core.ui.mega.megaScreenColor
 import com.sapuseven.untis.core.ui.mega.glassCard
+import com.sapuseven.untis.core.ui.mega.LocalMegaSeason
+import com.sapuseven.untis.core.ui.mega.MegaSeason
+import com.sapuseven.untis.core.ui.mega.drawMegaBreakDecor
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -454,6 +457,32 @@ fun DrawScope.weekViewContentGrid(
 	)
 }
 
+/** MEGA Untis: Lichterkette bzw. Wimpelkette in jeder Pause zwischen zwei Stunden, je Tag */
+private fun DrawScope.weekViewBreakDecor(
+	season: MegaSeason,
+	numDays: Int,
+	startTime: LocalTime,
+	hourHeight: Dp,
+	hourList: List<TimeGridUnit>,
+) {
+	val units = hourList.sortedBy { it.startTime }
+	val dayWidth = size.width / numDays
+	val inset = 2.dp.toPx()
+	var index = 0
+	for (i in 0 until units.size - 1) {
+		val from = units[i].endTime
+		val to = units[i + 1].startTime
+		if (to <= from) continue
+		val top = ChronoUnit.MINUTES.between(startTime, from.toJavaLocalTime()) / 60f * hourHeight.toPx()
+		val bottom = ChronoUnit.MINUTES.between(startTime, to.toJavaLocalTime()) / 60f * hourHeight.toPx()
+		if (bottom <= 0f || top >= size.height) continue
+		repeat(numDays) { day ->
+			drawMegaBreakDecor(season, day * dayWidth + inset, top, (day + 1) * dayWidth - inset, bottom, index * 3 + day)
+		}
+		index++
+	}
+}
+
 fun DrawScope.weekViewBackground(
 	numDays: Int = 5,
 	startDate: LocalDate,
@@ -663,6 +692,9 @@ fun <T> WeekViewContent(
 		events.sortedBy(WeekViewEvent<*>::start)
 	}
 
+	// MEGA Untis: Festtags-Deko in den Pausen
+	val season = LocalMegaSeason.current
+
 	// Anzahl der Tage, deren Stunden schon aufgebaut sind
 	var readyDays by remember { mutableIntStateOf(if (progressive) 0 else Int.MAX_VALUE) }
 	if (progressive) LaunchedEffect(Unit) {
@@ -721,6 +753,8 @@ fun <T> WeekViewContent(
 					dividerColor = dividerColor,
 					dividerWidth = dividerWidth
 				)
+
+				if (season != null) weekViewBreakDecor(season, numDays, startTime, hourHeight, hourList)
 
 				drawContent()
 

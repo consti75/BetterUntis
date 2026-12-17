@@ -1,6 +1,7 @@
 package com.sapuseven.untis.feature.infocenter
 
-import com.sapuseven.untis.core.ui.mega.megaSeasonGarland
+import com.sapuseven.untis.core.ui.mega.MegaDecorStyle
+import com.sapuseven.untis.core.ui.mega.megaSeasonTopDecor
 import androidx.compose.material3.MaterialTheme
 import com.sapuseven.untis.core.ui.mega.megaBackdrop
 import com.sapuseven.untis.core.ui.mega.megaScreenColor
@@ -79,7 +80,7 @@ fun InfoCenterScreen(
 		containerColor = megaScreenColor(),
 		contentColor = MaterialTheme.colorScheme.onBackground,
 		topBar = {
-			CenterAlignedTopAppBar(modifier = Modifier.megaSeasonGarland(), colors = megaTopBarColors(androidx.compose.material3.TopAppBarDefaults.centerAlignedTopAppBarColors()), title = {
+			CenterAlignedTopAppBar(modifier = Modifier.megaSeasonTopDecor(MegaDecorStyle.BRANCHES), colors = megaTopBarColors(androidx.compose.material3.TopAppBarDefaults.centerAlignedTopAppBarColors()), title = {
 				Text(stringResource(id = when {
 					isCurrentRoute(InfoCenterRoute.Absences) -> R.string.feature_infocenter_page_absences
 					isCurrentRoute(InfoCenterRoute.OfficeHours) -> R.string.feature_infocenter_page_officehours

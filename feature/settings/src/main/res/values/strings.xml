@@ -872,7 +872,7 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_half_year_weighting_double">2nd half-year double (1 : 2)</string>
     <string name="feature_settings_mega_half_year_weighting_only">Only the 2nd half-year (e.g. upper school)</string>
     <string name="feature_settings_mega_seasonal">Holiday look</string>
-    <string name="feature_settings_mega_seasonal_desc">Snow, fir garlands with red bows and baubles on the Christmas days (24–26 December), fireworks and tinsel on New Year’s Eve, with a greeting in the timetable – only on these days. No animation in battery saver mode</string>
+    <string name="feature_settings_mega_seasonal_desc">Snow, fir garlands, hanging baubles and fairy lights – even in the breaks between lessons – on the Christmas days (24–26 December); fireworks, tinsel, disco balls and bunting on New Year’s Eve, with a greeting in the timetable. Only on these days. No animation in battery saver mode</string>
     <string name="feature_settings_mega_seasonal_preview_christmas">Preview: Christmas</string>
     <string name="feature_settings_mega_seasonal_preview_new_year">Preview: New Year’s Eve</string>
     <string name="feature_settings_mega_seasonal_preview_desc">Shows the look in the whole app right away – until you end the preview or close the app</string>

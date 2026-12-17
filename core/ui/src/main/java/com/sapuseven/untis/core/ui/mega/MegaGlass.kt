@@ -284,6 +284,9 @@ fun MegaPillBar(
 				.widthIn(max = MegaGlassDefaults.BarInset * 2 + MegaGlassDefaults.SlotMaxWidth * items.size)
 				.fillMaxWidth()
 				.height(MegaGlassDefaults.BarHeight)
+				// Festtags-Optik: Zweige an den Ecken der Leiste
+				.megaSeasonSprig()
+				.megaSeasonSprig(atEnd = true)
 				.glassFill(MegaGlassDefaults.containerColor(), shape)
 				.border(MegaGlassDefaults.EdgeWidth, MegaGlassDefaults.borderBrush(), shape)
 		) {

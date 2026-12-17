@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.roomfinder
 
+import com.sapuseven.untis.core.ui.mega.megaSeasonGarland
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -83,6 +84,7 @@ fun RoomFinderScreen(
 		contentColor = MaterialTheme.colorScheme.onBackground,
 		topBar = {
 			CenterAlignedTopAppBar(
+				modifier = Modifier.megaSeasonGarland(),
 				colors = com.sapuseven.untis.core.ui.mega.megaTopBarColors(androidx.compose.material3.TopAppBarDefaults.centerAlignedTopAppBarColors()),
 				title = {
 					Text(stringResource(id = R.string.feature_roomfinder_title))

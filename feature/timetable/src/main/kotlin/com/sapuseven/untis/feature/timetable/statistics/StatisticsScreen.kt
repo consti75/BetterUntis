@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.timetable.statistics
 
+import com.sapuseven.untis.core.ui.mega.megaSeasonGarland
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
@@ -101,6 +102,7 @@ internal fun StatisticsScreen(
 				contentColor = MaterialTheme.colorScheme.onBackground,
 				topBar = {
 					TopAppBar(
+						modifier = Modifier.megaSeasonGarland(),
 						colors = megaTopBarColors(TopAppBarDefaults.topAppBarColors()),
 						title = { Text(stringResource(R.string.feature_timetable_mega_stats_title)) },
 						navigationIcon = {

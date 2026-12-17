@@ -440,7 +440,7 @@
 	<string name="feature_settings_mega_half_year_weighting_double">2. halvår dobbelt (1 : 2)</string>
 	<string name="feature_settings_mega_half_year_weighting_only">Bare 2. halvår (f.eks. videregående)</string>
 	<string name="feature_settings_mega_seasonal">Høytidspreg</string>
-	<string name="feature_settings_mega_seasonal_desc">Snø i juledagene (24.–26. desember) og fyrverkeri på nyttårsaften, med en hilsen i timeplanen – bare på disse dagene. Uten animasjon i strømsparingsmodus</string>
+	<string name="feature_settings_mega_seasonal_desc">Snø, granbar-girlandere med røde sløyfer og julekuler i juledagene (24.–26. desember), fyrverkeri og glitter på nyttårsaften, med en hilsen i timeplanen – bare på disse dagene. Uten animasjon i strømsparingsmodus</string>
 	<string name="feature_settings_mega_seasonal_preview_christmas">Forhåndsvisning: jul</string>
 	<string name="feature_settings_mega_seasonal_preview_new_year">Forhåndsvisning: nyttårsaften</string>
 	<string name="feature_settings_mega_seasonal_preview_desc">Viser preget i hele appen med en gang – til du avslutter forhåndsvisningen eller lukker appen</string>

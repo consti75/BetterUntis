@@ -482,7 +482,7 @@
 	<string name="feature_settings_mega_half_year_weighting_double">2. félév duplán (1 : 2)</string>
 	<string name="feature_settings_mega_half_year_weighting_only">Csak a 2. félév (pl. felső tagozat)</string>
 	<string name="feature_settings_mega_seasonal">Ünnepi megjelenés</string>
-	<string name="feature_settings_mega_seasonal_desc">Hó a karácsonyi napokon (december 24–26.) és tűzijáték szilveszterkor, üdvözlettel az órarendben – csak ezeken a napokon. Energiatakarékos módban animáció nélkül</string>
+	<string name="feature_settings_mega_seasonal_desc">Hó, fenyőfüzérek piros masnikkal és gömbökkel a karácsonyi napokon (december 24–26.), tűzijáték és girland szilveszterkor, üdvözlettel az órarendben – csak ezeken a napokon. Energiatakarékos módban animáció nélkül</string>
 	<string name="feature_settings_mega_seasonal_preview_christmas">Előnézet: karácsony</string>
 	<string name="feature_settings_mega_seasonal_preview_new_year">Előnézet: szilveszter</string>
 	<string name="feature_settings_mega_seasonal_preview_desc">Azonnal megmutatja a megjelenést az egész alkalmazásban – amíg be nem fejezed az előnézetet vagy be nem zárod az alkalmazást</string>

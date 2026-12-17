@@ -429,7 +429,7 @@
 	<string name="feature_settings_mega_half_year_weighting_double">2e semestre double (1 : 2)</string>
 	<string name="feature_settings_mega_half_year_weighting_only">Seulement le 2e semestre (p. ex. lycée)</string>
 	<string name="feature_settings_mega_seasonal">Ambiance de fête</string>
-	<string name="feature_settings_mega_seasonal_desc">De la neige les jours de Noël (24–26 décembre) et un feu d’artifice à la Saint-Sylvestre, avec un message dans l’emploi du temps – seulement ces jours-là. Sans animation en mode économie d’énergie</string>
+	<string name="feature_settings_mega_seasonal_desc">De la neige, des guirlandes de sapin avec nœuds rouges et boules les jours de Noël (24–26 décembre), un feu d’artifice et des guirlandes dorées à la Saint-Sylvestre, avec un message dans l’emploi du temps – seulement ces jours-là. Sans animation en mode économie d’énergie</string>
 	<string name="feature_settings_mega_seasonal_preview_christmas">Aperçu : Noël</string>
 	<string name="feature_settings_mega_seasonal_preview_new_year">Aperçu : Saint-Sylvestre</string>
 	<string name="feature_settings_mega_seasonal_preview_desc">Affiche l’ambiance tout de suite dans toute l’appli – jusqu’à ce que tu arrêtes l’aperçu ou fermes l’appli</string>

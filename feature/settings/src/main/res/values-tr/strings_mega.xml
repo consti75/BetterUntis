@@ -428,7 +428,7 @@
 	<string name="feature_settings_mega_half_year_weighting_double">2. dönem iki kat (1 : 2)</string>
 	<string name="feature_settings_mega_half_year_weighting_only">Yalnızca 2. dönem (ör. üst sınıflar)</string>
 	<string name="feature_settings_mega_seasonal">Bayram görünümü</string>
-	<string name="feature_settings_mega_seasonal_desc">Noel günlerinde (24–26 Aralık) kar, yılbaşı gecesi havai fişek ve ders programında bir tebrik – yalnızca bu günlerde. Güç tasarrufu modunda animasyon yok</string>
+	<string name="feature_settings_mega_seasonal_desc">Noel günlerinde (24–26 Aralık) kar, kırmızı fiyonklu ve süs toplu çam girlandları, yılbaşı gecesi havai fişek ve simli süsler, ders programında bir tebrikle – yalnızca bu günlerde. Güç tasarrufu modunda animasyon yok</string>
 	<string name="feature_settings_mega_seasonal_preview_christmas">Önizleme: Noel</string>
 	<string name="feature_settings_mega_seasonal_preview_new_year">Önizleme: Yılbaşı gecesi</string>
 	<string name="feature_settings_mega_seasonal_preview_desc">Görünümü hemen tüm uygulamada gösterir – önizlemeyi bitirene veya uygulamayı kapatana kadar</string>

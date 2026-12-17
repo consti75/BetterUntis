@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.navigation
 
+import com.sapuseven.untis.core.ui.mega.megaSeasonGarland
 import com.sapuseven.untis.feature.settings.search.searchSettings
 import com.sapuseven.untis.feature.settings.search.SettingsSearchEntry
 import com.sapuseven.untis.feature.settings.search.SettingsHighlight
@@ -53,6 +54,7 @@ fun SettingsScreen(
 		contentColor = MaterialTheme.colorScheme.onBackground,
 		topBar = {
 			CenterAlignedTopAppBar(
+				modifier = Modifier.megaSeasonGarland(),
 				colors = com.sapuseven.untis.core.ui.mega.megaTopBarColors(androidx.compose.material3.TopAppBarDefaults.centerAlignedTopAppBarColors()),
 				title = {
 					Text(stringResource(id = R.string.feature_settings_activity_title_settings))

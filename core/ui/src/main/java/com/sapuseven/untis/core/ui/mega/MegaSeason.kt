@@ -28,6 +28,7 @@ import kotlin.math.cos
 import kotlin.math.exp
 import kotlin.math.min
 import kotlin.math.sin
+import kotlin.math.sqrt
 import kotlin.random.Random
 
 /** MEGA Untis: Festtags-Optik – nur an bestimmten Tagen aktiv */
@@ -220,7 +221,7 @@ private val fireworkColors = intArrayOf(
 )
 
 private class Fireworks(val dark: Boolean) : Particles() {
-	val rockets = 6
+	val rockets = 16
 	val rx = FloatArray(rockets)
 	val ry = FloatArray(rockets)
 	val rvx = FloatArray(rockets)
@@ -229,7 +230,8 @@ private class Fireworks(val dark: Boolean) : Particles() {
 	val rAlive = BooleanArray(rockets)
 	val rColor = IntArray(rockets)
 
-	val sparks = 800
+	// Funken (auch die Funkenspur der Raketen)
+	val sparks = 2400
 	val sx = FloatArray(sparks)
 	val sy = FloatArray(sparks)
 	val svx = FloatArray(sparks)
@@ -237,125 +239,180 @@ private class Fireworks(val dark: Boolean) : Particles() {
 	val sLife = FloatArray(sparks)
 	val sMax = FloatArray(sparks)
 	val sColor = IntArray(sparks)
-	val sTwinkle = BooleanArray(sparks)
+	val sGravity = FloatArray(sparks)  // Anteil der Schwerkraft (Trauerweide fällt stärker)
+	val sDrag = FloatArray(sparks)
+	val sSize = FloatArray(sparks)
+	val sGlitter = BooleanArray(sparks) // knistert am Ende weiß
+	val sOn = BooleanArray(sparks)      // in diesem Bild sichtbar (Funkeln)
 	var nextSpark = 0
 
-	val flashes = 6
+	val flashes = 16
 	val fx = FloatArray(flashes)
 	val fy = FloatArray(flashes)
 	val fLife = FloatArray(flashes)
 	val fColor = IntArray(flashes)
 	var nextFlash = 0
 
-	var untilLaunch = 0.3f
+	var untilLaunch = 0.2f
 
 	override fun onResize() {}
 
 	fun launch() {
 		val slot = (0 until rockets).firstOrNull { !rAlive[it] } ?: return
-		rx[slot] = width * (0.15f + Random.nextFloat() * 0.7f)
+		rx[slot] = width * (0.08f + Random.nextFloat() * 0.84f)
 		ry[slot] = height + 8f * dp
-		// Höhe des Knalls: oberes Drittel bis Mitte
-		val burstY = height * (0.12f + Random.nextFloat() * 0.3f)
-		// Steigzeit 1,2–1,8 s: Bremsung so wählen, dass die Rakete genau dort oben stehen bleibt
-		val rise = 1.2f + Random.nextFloat() * 0.6f
+		// Höhe des Knalls: oberes Viertel bis knapp über die Mitte
+		val burstY = height * (0.1f + Random.nextFloat() * 0.38f)
+		// Steigzeit 1,0–1,6 s: Bremsung so wählen, dass die Rakete genau dort oben stehen bleibt
+		val rise = 1.0f + Random.nextFloat() * 0.6f
 		rAcc[slot] = 2f * (ry[slot] - burstY) / (rise * rise)
 		rvy[slot] = -rAcc[slot] * rise
-		rvx[slot] = (Random.nextFloat() - 0.5f) * 40f * dp
+		rvx[slot] = (Random.nextFloat() - 0.5f) * 50f * dp
 		rColor[slot] = fireworkColors[Random.nextInt(fireworkColors.size)]
 		rAlive[slot] = true
 	}
 
+	private fun spark(x: Float, y: Float, vx: Float, vy: Float, life: Float, color: Int, gravity: Float, drag: Float, size: Float, glitter: Boolean) {
+		val i = nextSpark
+		nextSpark = (nextSpark + 1) % sparks
+		sx[i] = x; sy[i] = y
+		svx[i] = vx; svy[i] = vy
+		sMax[i] = life; sLife[i] = life
+		sColor[i] = color
+		sGravity[i] = gravity
+		sDrag[i] = drag
+		sSize[i] = size
+		sGlitter[i] = glitter
+		sOn[i] = true
+	}
+
+	/** Fünf Arten: Kugel, Ring, Doppelring, Trauerweide (golden, hängt lange) und Knister-Glitzer */
 	fun burst(x: Float, y: Float, color: Int) {
-		val second = if (Random.nextFloat() < 0.35f) fireworkColors[Random.nextInt(fireworkColors.size)] else color
-		val n = 70 + Random.nextInt(30)
-		val speed = (170f + Random.nextFloat() * 90f) * dp
-		val ring = Random.nextFloat() < 0.3f
-		for (k in 0 until n) {
-			val i = nextSpark
-			nextSpark = (nextSpark + 1) % sparks
-			val a = (k.toFloat() / n) * 2f * PI.toFloat() + Random.nextFloat() * 0.12f
-			val v = if (ring) speed * (0.92f + Random.nextFloat() * 0.08f) else speed * (0.35f + Random.nextFloat() * 0.65f)
-			sx[i] = x; sy[i] = y
-			svx[i] = cos(a) * v
-			svy[i] = sin(a) * v
-			sMax[i] = 1.1f + Random.nextFloat() * 0.8f
-			sLife[i] = sMax[i]
-			sColor[i] = if (k % 2 == 0) color else second
+		val second = fireworkColors[Random.nextInt(fireworkColors.size)]
+		val tau = 2f * PI.toFloat()
+		val base = (170f + Random.nextFloat() * 110f) * dp
+		when (Random.nextInt(10)) {
+			in 0..2 -> { // Kugel, zweifarbig
+				val n = 90 + Random.nextInt(40)
+				for (k in 0 until n) {
+					val a = Random.nextFloat() * tau
+					val v = base * sqrt(Random.nextFloat())
+					spark(x, y, cos(a) * v, sin(a) * v, 1.3f + Random.nextFloat() * 0.8f, if (k % 3 == 0) second else color, 0.6f, 1.25f, 1f, false)
+				}
+			}
+			in 3..4 -> { // Ring
+				val n = 64 + Random.nextInt(20)
+				for (k in 0 until n) {
+					val a = k.toFloat() / n * tau
+					val v = base * (0.95f + Random.nextFloat() * 0.05f)
+					spark(x, y, cos(a) * v, sin(a) * v, 1.5f + Random.nextFloat() * 0.5f, color, 0.45f, 1.2f, 1.1f, false)
+				}
+			}
+			5 -> { // Doppelring in zwei Farben
+				for (ring in 0..1) {
+					val n = 56
+					val v = base * (if (ring == 0) 1f else 0.55f)
+					for (k in 0 until n) {
+						val a = (k + ring * 0.5f) / n * tau
+						spark(x, y, cos(a) * v, sin(a) * v, 1.6f, if (ring == 0) color else second, 0.45f, 1.2f, 1f, false)
+					}
+				}
+			}
+			in 6..7 -> { // Trauerweide: golden, lange Spuren, fällt langsam herab
+				val n = 80 + Random.nextInt(30)
+				for (k in 0 until n) {
+					val a = Random.nextFloat() * tau
+					val v = base * 0.8f * (0.5f + Random.nextFloat() * 0.5f)
+					spark(x, y, cos(a) * v, sin(a) * v, 2.6f + Random.nextFloat() * 1f, 0xFFFFC46B.toInt(), 1.1f, 1.7f, 0.9f, true)
+				}
+			}
+			else -> { // Knister-Glitzer: weiß-silbern, funkelt stark
+				val n = 110 + Random.nextInt(40)
+				for (k in 0 until n) {
+					val a = Random.nextFloat() * tau
+					val v = base * 0.9f * sqrt(Random.nextFloat())
+					spark(x, y, cos(a) * v, sin(a) * v, 1.2f + Random.nextFloat() * 1f, if (k % 4 == 0) color else 0xFFF5F5F5.toInt(), 0.7f, 1.4f, 0.85f, true)
+				}
+			}
 		}
 		val f = nextFlash
 		nextFlash = (nextFlash + 1) % flashes
-		fx[f] = x; fy[f] = y; fLife[f] = 0.3f; fColor[f] = color
+		fx[f] = x; fy[f] = y; fLife[f] = 0.35f; fColor[f] = color
 	}
 
 	override fun step(dt: Float) {
-		// Um Mitternacht (23:58–0:05) ein dichteres Finale
+		// Mehrere Raketen gleichzeitig; um Mitternacht (23:58–0:05) ein dichtes Finale
 		untilLaunch -= dt
 		if (untilLaunch <= 0f) {
-			launch()
 			val c = Calendar.getInstance()
 			val minuteOfDay = c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE)
 			val finale = minuteOfDay >= 23 * 60 + 58 || minuteOfDay <= 5
-			untilLaunch = if (finale) 0.25f + Random.nextFloat() * 0.35f else 0.9f + Random.nextFloat() * 1.4f
+			val salvo = when {
+				finale -> 2 + Random.nextInt(3)
+				Random.nextFloat() < 0.25f -> 2 + Random.nextInt(2)
+				else -> 1
+			}
+			repeat(salvo) { launch() }
+			untilLaunch = if (finale) 0.15f + Random.nextFloat() * 0.25f else 0.35f + Random.nextFloat() * 0.5f
 		}
 		for (i in 0 until rockets) {
 			if (!rAlive[i]) continue
 			rvy[i] += rAcc[i] * dt
 			rx[i] += rvx[i] * dt
 			ry[i] += rvy[i] * dt
+			// Funkenspur hinter der Rakete
+			if (Random.nextFloat() < 0.8f) {
+				spark(
+					rx[i], ry[i], (Random.nextFloat() - 0.5f) * 20f * dp, (Random.nextFloat()) * 25f * dp,
+					0.3f + Random.nextFloat() * 0.25f, 0xFFFFD180.toInt(), 0.3f, 2f, 0.6f, false
+				)
+			}
 			if (rvy[i] >= -rAcc[i] * 0.06f) {
 				rAlive[i] = false
 				burst(rx[i], ry[i], rColor[i])
 			}
 		}
 		for (f in 0 until flashes) if (fLife[f] > 0f) fLife[f] -= dt
-		// Funken: Luftwiderstand und Schwerkraft, am Ende funkeln sie
-		val drag = exp(-1.25f * dt)
-		val gravity = 38f * dp
+		val gravity = 40f * dp
 		for (i in 0 until sparks) {
 			if (sLife[i] <= 0f) continue
 			sLife[i] -= dt
+			val drag = exp(-sDrag[i] * dt)
 			svx[i] *= drag
-			svy[i] = svy[i] * drag + gravity * dt
+			svy[i] = svy[i] * drag + gravity * sGravity[i] * dt
 			sx[i] += svx[i] * dt
 			sy[i] += svy[i] * dt
-			sTwinkle[i] = sLife[i] < sMax[i] * 0.3f && Random.nextFloat() < 0.35f
+			val life = sLife[i] / sMax[i]
+			sOn[i] = !(life < (if (sGlitter[i]) 0.45f else 0.25f) && Random.nextFloat() < (if (sGlitter[i]) 0.55f else 0.3f))
 		}
 	}
 
 	override fun DrawScope.render() {
-		val sparkAlpha = if (dark) 1f else 0.9f
-		for (i in 0 until rockets) {
-			if (!rAlive[i]) continue
-			val color = Color(rColor[i])
-			drawLine(
-				color.copy(alpha = 0.45f * sparkAlpha),
-				Offset(rx[i], ry[i]),
-				Offset(rx[i] - rvx[i] * 0.06f, ry[i] - rvy[i] * 0.06f),
-				1.6f * dp, StrokeCap.Round
-			)
-			drawCircle(color.copy(alpha = sparkAlpha), 2.2f * dp, Offset(rx[i], ry[i]))
-		}
-		// Kurzes Aufleuchten beim Knall
+		val sparkAlpha = if (dark) 1f else 0.92f
+		// Kurzes Aufleuchten beim Knall (hinter den Funken)
 		for (f in 0 until flashes) {
 			if (fLife[f] <= 0f) continue
-			val t = (fLife[f] / 0.3f).coerceIn(0f, 1f)
-			drawCircle(Color(fColor[f]).copy(alpha = 0.22f * t), (18f + 26f * (1f - t)) * dp, Offset(fx[f], fy[f]))
+			val t = (fLife[f] / 0.35f).coerceIn(0f, 1f)
+			drawCircle(Color(fColor[f]).copy(alpha = 0.25f * t), (22f + 34f * (1f - t)) * dp, Offset(fx[f], fy[f]))
+		}
+		for (i in 0 until rockets) {
+			if (!rAlive[i]) continue
+			drawCircle(Color(0xFFFFF3E0).copy(alpha = sparkAlpha), 2.4f * dp, Offset(rx[i], ry[i]))
 		}
 		for (i in 0 until sparks) {
-			if (sLife[i] <= 0f) continue
+			if (sLife[i] <= 0f || !sOn[i]) continue
 			val life = sLife[i] / sMax[i]
-			var alpha = min(1f, life * 1.4f)
-			if (sTwinkle[i]) alpha *= 0.3f
-			val color = Color(sColor[i])
-			// Leuchtspur hinter dem Funken, vorne ein heller Kopf
+			val alpha = min(1f, life * 1.5f) * sparkAlpha
+			// Am Ende knistern Glitzer-Funken weiß
+			val color = if (sGlitter[i] && life < 0.35f) Color.White else Color(sColor[i])
+			val size = sSize[i] * dp
 			drawLine(
-				color.copy(alpha = alpha * sparkAlpha * 0.55f),
+				color.copy(alpha = alpha * 0.5f),
 				Offset(sx[i], sy[i]),
-				Offset(sx[i] - svx[i] * 0.09f, sy[i] - svy[i] * 0.09f),
-				(1.2f + life * 1.4f) * dp, StrokeCap.Round
+				Offset(sx[i] - svx[i] * 0.1f, sy[i] - svy[i] * 0.1f),
+				(1.1f + life * 1.3f) * size, StrokeCap.Round
 			)
-			drawCircle(color.copy(alpha = alpha * sparkAlpha), (1.1f + life * 1.3f) * dp, Offset(sx[i], sy[i]))
+			drawCircle(color.copy(alpha = alpha), (1f + life * 1.3f) * size, Offset(sx[i], sy[i]))
 		}
 	}
 }

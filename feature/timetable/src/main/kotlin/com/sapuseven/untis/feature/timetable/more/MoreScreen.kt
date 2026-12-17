@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.timetable.more
 
+import com.sapuseven.untis.core.ui.mega.megaSeasonGarland
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import com.sapuseven.untis.core.ui.mega.megaBackdrop
@@ -123,7 +124,7 @@ internal fun MoreScreen(
 				.verticalScroll(scroll)
 				.padding(horizontal = 16.dp)
 		) {
-			Spacer(Modifier.windowInsetsTopHeight(WindowInsets.statusBars))
+			Spacer(Modifier.windowInsetsTopHeight(WindowInsets.statusBars).fillMaxWidth().megaSeasonGarland())
 			Text(
 				text = stringResource(R.string.feature_timetable_mega_more_title),
 				style = MaterialTheme.typography.headlineMedium,

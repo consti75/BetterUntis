@@ -449,7 +449,7 @@
 	<string name="feature_settings_mega_half_year_weighting_double">2.º semestre doble (1 : 2)</string>
 	<string name="feature_settings_mega_half_year_weighting_only">Solo el 2.º semestre (p. ej. bachillerato)</string>
 	<string name="feature_settings_mega_seasonal">Aspecto festivo</string>
-	<string name="feature_settings_mega_seasonal_desc">Nieve en los días de Navidad (24–26 de diciembre) y fuegos artificiales en Nochevieja, con un saludo en el horario – solo esos días. Sin animación en modo de ahorro de batería</string>
+	<string name="feature_settings_mega_seasonal_desc">Nieve, guirnaldas de abeto con lazos rojos y bolas en los días de Navidad (24–26 de diciembre), fuegos artificiales y espumillón en Nochevieja, con un saludo en el horario – solo esos días. Sin animación en modo de ahorro de batería</string>
 	<string name="feature_settings_mega_seasonal_preview_christmas">Vista previa: Navidad</string>
 	<string name="feature_settings_mega_seasonal_preview_new_year">Vista previa: Nochevieja</string>
 	<string name="feature_settings_mega_seasonal_preview_desc">Muestra el aspecto en toda la app al instante – hasta que termines la vista previa o cierres la app</string>

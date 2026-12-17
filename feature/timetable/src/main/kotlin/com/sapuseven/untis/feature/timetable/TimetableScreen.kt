@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.timetable
 
+import com.sapuseven.untis.core.ui.mega.megaSeasonHat
+import com.sapuseven.untis.core.ui.mega.megaSeasonGarland
 import com.sapuseven.untis.core.ui.mega.MegaGlassDefaults
 import com.sapuseven.untis.core.ui.mega.megaGlassEverywhere
 import com.sapuseven.untis.core.ui.mega.megaScreenColor
@@ -27,6 +29,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ripple
@@ -182,6 +185,7 @@ internal fun TimetableScreen(
 						showToday = uiState.currentPage != 0,
 						onToday = { todayRequest++ },
 					) {
+						Box(Modifier.megaSeasonHat()) {
 						UserSelectorAction(
 							users = uiState.userList,
 							currentSelection = uiState.user,
@@ -194,6 +198,7 @@ internal fun TimetableScreen(
 								onUserListClick()
 							}
 						)
+						}
 					}
 				}
 			},
@@ -285,6 +290,23 @@ internal fun TimetableScreen(
 							.fillMaxSize()
 						//.disabled(disabled = needsPersonalTimetable)
 					) { startPadding ->
+						// MEGA Untis: Festtags-Girlande oben am Stundenplan, an jedem Tag befestigt
+						Box(
+							Modifier
+								.fillMaxWidth()
+								.height(0.dp)
+								.megaSeasonGarland(lift = 6.dp) { width, dp ->
+									val side = startPadding.value * dp
+									val col = (width - side) / MEGA_WEEK_DAYS
+									FloatArray(MEGA_WEEK_DAYS + 2) { i ->
+										when (i) {
+											0 -> 0f
+											MEGA_WEEK_DAYS + 1 -> width
+											else -> side + col * (i - 0.5f)
+										}
+									}
+								}
+						)
 						// Feedback button
 						IconButton(
 							modifier = Modifier

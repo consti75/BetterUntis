@@ -205,4 +205,10 @@
 	<string name="feature_infocenter_mega_grades_new_half_ok">U redu</string>
 	<string name="feature_infocenter_mega_need_try_open">Isprobaj</string>
 	<string name="feature_infocenter_mega_need_back">Natrag</string>
+	<string name="feature_infocenter_mega_grades_year_title">Godišnja ocjena s 1. polugodištem</string>
+	<string name="feature_infocenter_mega_grades_year_halves">1. polug. %1$s · 2. polug. %2$s</string>
+	<string name="feature_infocenter_mega_grades_year_equal">Oba polugodišta vrijede jednako (1 : 1)</string>
+	<string name="feature_infocenter_mega_grades_year_double">2. polugodište vrijedi dvostruko (1 : 2)</string>
+	<string name="feature_infocenter_mega_grades_year_hint">Procjena – na kraju odlučuje nastavnik. Promijeni omjer u Postavke → Raspored → Škola.</string>
+	<string name="feature_infocenter_mega_need_with_first_half">Uključeno 1. polugodište (prosjek %1$s)</string>
 </resources>

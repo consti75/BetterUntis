@@ -204,4 +204,10 @@
 	<string name="feature_infocenter_mega_grades_new_half_ok">Entendido</string>
 	<string name="feature_infocenter_mega_need_try_open">Probar</string>
 	<string name="feature_infocenter_mega_need_back">Atrás</string>
+	<string name="feature_infocenter_mega_grades_year_title">Nota anual con el 1.er semestre</string>
+	<string name="feature_infocenter_mega_grades_year_halves">1.er sem. %1$s · 2.º sem. %2$s</string>
+	<string name="feature_infocenter_mega_grades_year_equal">Ambos semestres cuentan igual (1 : 1)</string>
+	<string name="feature_infocenter_mega_grades_year_double">El 2.º semestre cuenta el doble (1 : 2)</string>
+	<string name="feature_infocenter_mega_grades_year_hint">Estimación: al final decide el profesorado. Cambia la ponderación en Ajustes → Horario → Centro.</string>
+	<string name="feature_infocenter_mega_need_with_first_half">Incluye el 1.er semestre (media %1$s)</string>
 </resources>

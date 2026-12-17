@@ -168,10 +168,18 @@ fun GradesPage(
 		periodOfGrade.values.any { it == HalfYearPeriod(current.schoolYear, 1) }
 	var showOlder by remember { mutableStateOf(false) }
 
+	// MEGA Untis: im 2. Halbjahr zählt das 1. Halbjahr in die Jahresnote mit (Gewichtung je nach Bundesland/Einstellung)
+	val weighting = halfYear?.weighting
+	val firstHalfGrades = if (selected != null && selected.half == 2 && weighting != null && weighting.first > 0)
+		book.grades.filter { periodOfGrade[it.id] == HalfYearPeriod(selected.schoolYear, 1) }.groupBy { it.subject }
+	else emptyMap()
+
 	val subjects = shownGrades.groupBy { it.subject }.map { (short, grades) ->
 		val long = grades.lastOrNull { it.subjectLong.isNotBlank() }?.subjectLong.orEmpty()
 		val main = GradeCalculator.isMainSubject(book, short, long)
-		SubjectGrades(SubjectChoice(short, long), grades.sortedByDescending { it.date }, main, GradeCalculator.average(grades, main))
+		val mix = firstHalfGrades[short]?.let { GradeCalculator.average(it, main).total }
+			?.let { com.sapuseven.untis.core.domain.grades.YearMix(it, weighting!!) }
+		SubjectGrades(SubjectChoice(short, long), grades.sortedByDescending { it.date }, main, GradeCalculator.average(grades, main), mix)
 	}.sortedBy { it.subject.displayName.lowercase() }
 
 	var expanded by rememberSaveable { mutableStateOf<String?>(null) }
@@ -370,7 +378,12 @@ internal data class SubjectGrades(
 	val grades: List<Grade>,
 	val main: Boolean,
 	val average: SubjectAverage,
-)
+	/** MEGA Untis: im 2. Halbjahr der Schnitt des 1. Halbjahres und die Gewichtung (für die Jahresnote) */
+	val mix: com.sapuseven.untis.core.domain.grades.YearMix? = null,
+) {
+	/** Schnitt fürs Zeugnis: im 2. Halbjahr mit dem 1. Halbjahr verrechnet */
+	val reportAverage: Double? get() = average.total?.let { mix?.apply(it) ?: it }
+}
 
 @Composable
 private fun OverviewCard(subjects: List<SubjectGrades>, count: Int, modifier: Modifier = Modifier) {
@@ -422,7 +435,7 @@ private fun SubjectGradeCard(
 	var deleting by remember { mutableStateOf<Grade?>(null) }
 	var calculator by remember { mutableStateOf(false) }
 	if (calculator) {
-		GradeNeedDialog(item.subject.displayName, item.grades, item.main, onDismiss = { calculator = false })
+		GradeNeedDialog(item.subject.displayName, item.grades, item.main, onDismiss = { calculator = false }, mix = item.mix)
 	}
 
 	Card(
@@ -462,7 +475,7 @@ private fun SubjectGradeCard(
 					color = MaterialTheme.colorScheme.onSurfaceVariant,
 					modifier = Modifier.padding(top = 2.dp)
 				)
-				item.average.total?.let {
+				item.reportAverage?.let {
 					Text(
 						stringResource(R.string.feature_infocenter_mega_grades_report_short, GradeCalculator.reportGrade(it)),
 						style = MaterialTheme.typography.labelMedium,
@@ -512,6 +525,8 @@ private fun SubjectGradeCard(
 						highlight = true
 					)
 				}
+
+				item.mix?.let { mix -> item.average.total?.let { second -> YearGradeCard(mix, second) } }
 
 				Text(
 					stringResource(R.string.feature_infocenter_mega_grades_distribution),
@@ -574,6 +589,65 @@ private fun SubjectGradeCard(
 				TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.feature_infocenter_mega_cancel)) }
 			}
 		)
+	}
+}
+
+/** MEGA Untis: Jahresnote aus beiden Halbjahren (Schätzung) */
+@Composable
+private fun YearGradeCard(mix: com.sapuseven.untis.core.domain.grades.YearMix, secondHalf: Double) {
+	val year = mix.apply(secondHalf)
+	Surface(
+		shape = RoundedCornerShape(16.dp),
+		color = MaterialTheme.colorScheme.tertiaryContainer,
+		modifier = Modifier
+			.fillMaxWidth()
+			.padding(top = 10.dp)
+	) {
+		Column(Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
+			Row(verticalAlignment = Alignment.CenterVertically) {
+				Column(Modifier.weight(1f)) {
+					Text(
+						stringResource(R.string.feature_infocenter_mega_grades_year_title),
+						style = MaterialTheme.typography.titleSmall,
+						fontWeight = FontWeight.Bold,
+						color = MaterialTheme.colorScheme.onTertiaryContainer
+					)
+					Text(
+						stringResource(
+							R.string.feature_infocenter_mega_grades_year_halves,
+							GradeCalculator.formatAverage(mix.firstHalf),
+							GradeCalculator.formatAverage(secondHalf)
+						),
+						style = MaterialTheme.typography.bodySmall,
+						color = MaterialTheme.colorScheme.onTertiaryContainer
+					)
+				}
+				Column(horizontalAlignment = Alignment.End) {
+					Text(
+						GradeCalculator.formatAverage(year),
+						style = MaterialTheme.typography.titleLarge,
+						fontWeight = FontWeight.Bold,
+						color = MaterialTheme.colorScheme.onTertiaryContainer
+					)
+					Text(
+						stringResource(R.string.feature_infocenter_mega_grades_report_short, GradeCalculator.reportGrade(year)),
+						style = MaterialTheme.typography.labelMedium,
+						fontWeight = FontWeight.Bold,
+						color = MaterialTheme.colorScheme.onTertiaryContainer
+					)
+				}
+			}
+			Text(
+				stringResource(
+					if (mix.weighting == com.sapuseven.untis.core.domain.grades.HalfYearWeighting.SECOND_DOUBLE)
+						R.string.feature_infocenter_mega_grades_year_double
+					else R.string.feature_infocenter_mega_grades_year_equal
+				) + " · " + stringResource(R.string.feature_infocenter_mega_grades_year_hint),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.8f),
+				modifier = Modifier.padding(top = 6.dp)
+			)
+		}
 	}
 }
 

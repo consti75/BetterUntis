@@ -474,4 +474,11 @@
 	<string name="feature_settings_mega_half_year_report_custom">%1$s · általad választva</string>
 	<string name="feature_settings_mega_half_year_report_reset">Automatikus időpont használata</string>
 	<string name="feature_settings_mega_half_year_report_reset_desc">Újra kiszámolja az időpontot a tartomány alapján</string>
+	<string name="feature_settings_mega_half_year_weighting">1. félév az év végi jegyben</string>
+	<string name="feature_settings_mega_half_year_weighting_desc">Hogyan számítanak az 1. félév jegyei az év végi bizonyítványba (jegykalkulátor)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto">Ahogy %1$s területén szokás (%2$s)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto_unknown">Automatikus (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_equal">Mindkettő egyformán (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_double">2. félév duplán (1 : 2)</string>
+	<string name="feature_settings_mega_half_year_weighting_only">Csak a 2. félév (pl. felső tagozat)</string>
 </resources>

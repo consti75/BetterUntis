@@ -484,4 +484,11 @@
 	<string name="feature_settings_mega_half_year_report_custom">%1$s · wybrane przez ciebie</string>
 	<string name="feature_settings_mega_half_year_report_reset">Użyj automatycznego terminu</string>
 	<string name="feature_settings_mega_half_year_report_reset_desc">Ponownie oblicza termin według kraju związkowego</string>
+	<string name="feature_settings_mega_half_year_weighting">1. półrocze w ocenie rocznej</string>
+	<string name="feature_settings_mega_half_year_weighting_desc">Jak oceny z 1. półrocza liczą się do świadectwa na koniec roku (kalkulator ocen)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto">Jak zwykle w: %1$s (%2$s)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto_unknown">Automatycznie (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_equal">Oba tak samo (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_double">2. półrocze podwójnie (1 : 2)</string>
+	<string name="feature_settings_mega_half_year_weighting_only">Tylko 2. półrocze (np. szkoła ponadpodstawowa)</string>
 </resources>

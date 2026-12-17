@@ -441,4 +441,11 @@
 	<string name="feature_settings_mega_half_year_report_custom">%1$s · elegido por ti</string>
 	<string name="feature_settings_mega_half_year_report_reset">Usar fecha automática</string>
 	<string name="feature_settings_mega_half_year_report_reset_desc">Vuelve a calcular la fecha según el estado</string>
+	<string name="feature_settings_mega_half_year_weighting">1.er semestre en la nota anual</string>
+	<string name="feature_settings_mega_half_year_weighting_desc">Cómo cuentan las notas del 1.er semestre en el boletín de final de curso (calculadora de notas)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto">Como es habitual en %1$s (%2$s)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto_unknown">Automático (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_equal">Ambos igual (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_double">2.º semestre doble (1 : 2)</string>
+	<string name="feature_settings_mega_half_year_weighting_only">Solo el 2.º semestre (p. ej. bachillerato)</string>
 </resources>

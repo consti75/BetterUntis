@@ -31,7 +31,13 @@ data class HalfYearInfo(
 	val detected: GermanState?,
 	val holidays: List<SchoolHoliday>,
 	val override: LocalDate?,
+	/** Einstellung „1. Halbjahr in der Jahresnote“ ("" = je nach Bundesland) */
+	val weightingSetting: String = "",
 ) {
+	/** Wie das 1. Halbjahr in die Jahresnote zählt */
+	val weighting: com.sapuseven.untis.core.domain.grades.HalfYearWeighting
+		get() = com.sapuseven.untis.core.domain.grades.HalfYearWeighting.resolve(weightingSetting, state)
+
 	/** Tag des Halbjahreszeugnisses; [custom] = selbst gewählt */
 	data class Report(val date: LocalDate, val official: Boolean, val custom: Boolean)
 
@@ -55,14 +61,15 @@ class HalfYearUseCase @Inject constructor(
 ) {
 	operator fun invoke(user: User): Flow<HalfYearInfo> =
 		settings.getSettings(user.id)
-			.map { it.schoolState to it.halfYearReportOverride }
+			.map { Triple(it.schoolState, it.halfYearReportOverride, it.halfYearWeighting) }
 			.distinctUntilChanged()
-			.map { (_, override) ->
+			.map { (_, override, weighting) ->
 				HalfYearInfo(
 					state = runCatching { region.state(user) }.getOrNull(),
 					detected = runCatching { region.detectedState(user) }.getOrNull(),
 					holidays = runCatching { holidays.getHolidays(user) }.getOrDefault(emptyList()),
 					override = override.takeIf { it != 0L }?.let { LocalDate.fromEpochDays(it.toInt()) },
+					weightingSetting = weighting,
 				)
 			}
 }

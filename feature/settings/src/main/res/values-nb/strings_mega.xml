@@ -432,4 +432,11 @@
 	<string name="feature_settings_mega_half_year_report_custom">%1$s · valgt av deg</string>
 	<string name="feature_settings_mega_half_year_report_reset">Bruk automatisk dato</string>
 	<string name="feature_settings_mega_half_year_report_reset_desc">Beregner datoen på nytt ut fra delstaten</string>
+	<string name="feature_settings_mega_half_year_weighting">1. halvår i årskarakteren</string>
+	<string name="feature_settings_mega_half_year_weighting_desc">Hvordan karakterene fra 1. halvår teller på vitnemålet ved skoleårets slutt (karakterkalkulator)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto">Som vanlig i %1$s (%2$s)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto_unknown">Automatisk (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_equal">Begge likt (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_double">2. halvår dobbelt (1 : 2)</string>
+	<string name="feature_settings_mega_half_year_weighting_only">Bare 2. halvår (f.eks. videregående)</string>
 </resources>

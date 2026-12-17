@@ -847,4 +847,11 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_half_year_report_custom">%1$s · selbst gewählt</string>
     <string name="feature_settings_mega_half_year_report_reset">Automatischen Termin verwenden</string>
     <string name="feature_settings_mega_half_year_report_reset_desc">Berechnet den Termin wieder aus dem Bundesland</string>
+    <string name="feature_settings_mega_half_year_weighting">1. Halbjahr in der Jahresnote</string>
+    <string name="feature_settings_mega_half_year_weighting_desc">Wie die Noten des 1. Halbjahres ins Zeugnis am Schuljahresende eingehen (Notenrechner)</string>
+    <string name="feature_settings_mega_half_year_weighting_auto">Wie in %1$s üblich (%2$s)</string>
+    <string name="feature_settings_mega_half_year_weighting_auto_unknown">Automatisch (1 : 1)</string>
+    <string name="feature_settings_mega_half_year_weighting_equal">Beide gleich (1 : 1)</string>
+    <string name="feature_settings_mega_half_year_weighting_double">2. Halbjahr doppelt (1 : 2)</string>
+    <string name="feature_settings_mega_half_year_weighting_only">Nur das 2. Halbjahr (z. B. Oberstufe)</string>
 </resources>

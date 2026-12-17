@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sapuseven.compose.protostore.ui.preferences.Preference
+import com.sapuseven.untis.core.domain.grades.HalfYearWeighting
 import com.sapuseven.untis.core.domain.region.HalfYearCalendar
 import com.sapuseven.untis.core.domain.region.SchoolStateSetting
 import com.sapuseven.untis.core.model.region.GermanState
@@ -55,6 +56,31 @@ internal fun SchoolRegionPreferences(viewModel: SettingsViewModel) {
 			settingsDataSource = data,
 			value = { it.schoolState.takeIf { code -> code in entries } ?: SchoolStateSetting.AUTO },
 			onValueChange = { schoolState = it }
+		)
+
+		// MEGA Untis: Wie zählt das 1. Halbjahr in die Jahresnote? Standard je nach Bundesland.
+		val weightLabel = @Composable { w: HalfYearWeighting ->
+			stringResource(
+				when (w) {
+					HalfYearWeighting.EQUAL -> R.string.feature_settings_mega_half_year_weighting_equal
+					HalfYearWeighting.SECOND_DOUBLE -> R.string.feature_settings_mega_half_year_weighting_double
+					HalfYearWeighting.SECOND_ONLY -> R.string.feature_settings_mega_half_year_weighting_only
+				}
+			)
+		}
+		val weightAuto = info?.state?.let {
+			stringResource(R.string.feature_settings_mega_half_year_weighting_auto, it.displayName, weightLabel(HalfYearWeighting.forState(it)))
+		} ?: stringResource(R.string.feature_settings_mega_half_year_weighting_auto_unknown)
+		ListPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_half_year_weighting)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_half_year_weighting),
+			summary = { Text(stringResource(R.string.feature_settings_mega_half_year_weighting_desc)) },
+			supportingContent = { value, _ -> Text(value.second) },
+			entries = arrayOf(HalfYearWeighting.AUTO) + HalfYearWeighting.entries.map { it.name },
+			entryLabels = arrayOf(weightAuto) + HalfYearWeighting.entries.map { weightLabel(it) },
+			settingsDataSource = data,
+			value = { it.halfYearWeighting.takeIf { v -> HalfYearWeighting.entries.any { e -> e.name == v } } ?: HalfYearWeighting.AUTO },
+			onValueChange = { halfYearWeighting = it }
 		)
 
 		val today = remember { Clock.System.todayIn(TimeZone.currentSystemDefault()) }

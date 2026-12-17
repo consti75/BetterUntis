@@ -624,4 +624,10 @@
     <string name="feature_infocenter_mega_grades_new_half_ok">Got it</string>
     <string name="feature_infocenter_mega_need_try_open">Try it out</string>
     <string name="feature_infocenter_mega_need_back">Back</string>
+    <string name="feature_infocenter_mega_grades_year_title">Year grade with 1st half-year</string>
+    <string name="feature_infocenter_mega_grades_year_halves">1st half %1$s · 2nd half %2$s</string>
+    <string name="feature_infocenter_mega_grades_year_equal">Both half-years count equally (1 : 1)</string>
+    <string name="feature_infocenter_mega_grades_year_double">The 2nd half-year counts double (1 : 2)</string>
+    <string name="feature_infocenter_mega_grades_year_hint">Estimate – in the end the teacher decides. Change the weighting in Settings → Timetable → School &amp; half-year.</string>
+    <string name="feature_infocenter_mega_need_with_first_half">Includes the 1st half-year (average %1$s)</string>
 </resources>

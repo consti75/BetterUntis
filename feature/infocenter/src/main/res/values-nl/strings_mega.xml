@@ -207,4 +207,10 @@
 	<string name="feature_infocenter_mega_grades_new_half_ok">Begrepen</string>
 	<string name="feature_infocenter_mega_need_try_open">Uitproberen</string>
 	<string name="feature_infocenter_mega_need_back">Terug</string>
+	<string name="feature_infocenter_mega_grades_year_title">Jaarcijfer met 1e halfjaar</string>
+	<string name="feature_infocenter_mega_grades_year_halves">1e hj. %1$s · 2e hj. %2$s</string>
+	<string name="feature_infocenter_mega_grades_year_equal">Beide halfjaren tellen even zwaar (1 : 1)</string>
+	<string name="feature_infocenter_mega_grades_year_double">Het 2e halfjaar telt dubbel (1 : 2)</string>
+	<string name="feature_infocenter_mega_grades_year_hint">Schatting – uiteindelijk beslist de docent. Weging wijzigen onder Instellingen → Rooster → School.</string>
+	<string name="feature_infocenter_mega_need_with_first_half">Met 1e halfjaar gerekend (gemiddelde %1$s)</string>
 </resources>

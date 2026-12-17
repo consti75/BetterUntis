@@ -92,33 +92,36 @@ object GradeCalculator {
 	val gradeSteps: List<Double> = (4..24).map { it / 4.0 }.filterNot { abs(it % 1.0 - 0.5) < 0.001 }
 
 	/** Gesamtschnitt, wenn noch eine Note [value] der Art „schriftlich“ ([written]) dazukommt */
-	fun averageWith(grades: List<Grade>, mainSubject: Boolean, written: Boolean, value: Double): Double {
+	fun averageWith(grades: List<Grade>, mainSubject: Boolean, written: Boolean, value: Double, mix: YearMix? = null): Double {
 		val type = if (written) com.sapuseven.untis.core.model.grades.GradeType.WRITTEN else com.sapuseven.untis.core.model.grades.GradeType.ORAL
 		val extra = Grade(id = -1, subject = "", type = type, value = value, date = kotlinx.datetime.LocalDate(2000, 1, 1))
-		return average(grades + extra, mainSubject).total ?: value
+		val half = average(grades + extra, mainSubject).total ?: value
+		return mix?.apply(half) ?: half
 	}
 
 	/** Gesamtschnitt, wenn eine schriftliche Note [writtenValue] und eine mündliche [oralValue] dazukommen */
-	fun averageWithBoth(grades: List<Grade>, mainSubject: Boolean, writtenValue: Double, oralValue: Double): Double =
-		average(grades + extraGrade(true, writtenValue) + extraGrade(false, oralValue), mainSubject).total ?: writtenValue
+	fun averageWithBoth(grades: List<Grade>, mainSubject: Boolean, writtenValue: Double, oralValue: Double, mix: YearMix? = null): Double {
+		val half = average(grades + extraGrade(true, writtenValue) + extraGrade(false, oralValue), mainSubject).total ?: writtenValue
+		return mix?.apply(half) ?: half
+	}
 
 	/**
 	 * Notenrechner, Fall „Arbeit + mündliche Note zusammen“ (z. B. Klassenarbeit, mit der auch gleich
 	 * die mündliche Note kommt): Welche Note muss in beiden mindestens stehen (beide gleich)?
 	 */
-	fun neededGradeBoth(grades: List<Grade>, mainSubject: Boolean, targetReport: Int): NeededGrade {
+	fun neededGradeBoth(grades: List<Grade>, mainSubject: Boolean, targetReport: Int, mix: YearMix? = null): NeededGrade {
 		val limit = targetReport + 0.5 - 0.0001
-		val reaching = gradeSteps.filter { averageWithBoth(grades, mainSubject, it, it) <= limit }
+		val reaching = gradeSteps.filter { averageWithBoth(grades, mainSubject, it, it, mix) <= limit }
 		return when {
-			reaching.isEmpty() -> NeededGrade.Impossible(averageWithBoth(grades, mainSubject, 1.0, 1.0))
+			reaching.isEmpty() -> NeededGrade.Impossible(averageWithBoth(grades, mainSubject, 1.0, 1.0, mix))
 			reaching.max() >= 6.0 -> NeededGrade.Always
 			else -> NeededGrade.AtLeast(reaching.max())
 		}
 	}
 
 	/** Welche mündliche Note reicht noch, wenn die schriftliche Note [writtenValue] ist? */
-	fun neededOralWith(grades: List<Grade>, mainSubject: Boolean, writtenValue: Double, targetReport: Int): NeededGrade =
-		neededGrade(grades + extraGrade(true, writtenValue), mainSubject, written = false, targetReport = targetReport)
+	fun neededOralWith(grades: List<Grade>, mainSubject: Boolean, writtenValue: Double, targetReport: Int, mix: YearMix? = null): NeededGrade =
+		neededGrade(grades + extraGrade(true, writtenValue), mainSubject, written = false, targetReport = targetReport, mix = mix)
 
 	private fun extraGrade(written: Boolean, value: Double) = Grade(
 		id = -1, subject = "",
@@ -133,12 +136,12 @@ object GradeCalculator {
 	 * @return die schlechteste Note, die noch reicht; [NeededGrade.Always] wenn jede Note reicht,
 	 * [NeededGrade.Impossible] wenn nicht einmal eine 1 reicht
 	 */
-	fun neededGrade(grades: List<Grade>, mainSubject: Boolean, written: Boolean, targetReport: Int): NeededGrade {
+	fun neededGrade(grades: List<Grade>, mainSubject: Boolean, written: Boolean, targetReport: Int, mix: YearMix? = null): NeededGrade {
 		// Genau ,5 entscheidet die Lehrkraft – sicher ist die Wunschnote nur darunter
 		val limit = targetReport + 0.5 - 0.0001
-		val reaching = gradeSteps.filter { averageWith(grades, mainSubject, written, it) <= limit }
+		val reaching = gradeSteps.filter { averageWith(grades, mainSubject, written, it, mix) <= limit }
 		return when {
-			reaching.isEmpty() -> NeededGrade.Impossible(averageWith(grades, mainSubject, written, 1.0))
+			reaching.isEmpty() -> NeededGrade.Impossible(averageWith(grades, mainSubject, written, 1.0, mix))
 			reaching.max() >= 6.0 -> NeededGrade.Always
 			else -> NeededGrade.AtLeast(reaching.max())
 		}

@@ -477,4 +477,11 @@
 	<string name="feature_settings_mega_half_year_report_custom">%1$s · zelf gekozen</string>
 	<string name="feature_settings_mega_half_year_report_reset">Automatische datum gebruiken</string>
 	<string name="feature_settings_mega_half_year_report_reset_desc">Berekent de datum opnieuw op basis van de deelstaat</string>
+	<string name="feature_settings_mega_half_year_weighting">1e halfjaar in het jaarcijfer</string>
+	<string name="feature_settings_mega_half_year_weighting_desc">Hoe de cijfers van het 1e halfjaar meetellen voor het rapport aan het eind van het schooljaar (cijferrekenaar)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto">Zoals gebruikelijk in %1$s (%2$s)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto_unknown">Automatisch (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_equal">Beide gelijk (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_double">2e halfjaar dubbel (1 : 2)</string>
+	<string name="feature_settings_mega_half_year_weighting_only">Alleen het 2e halfjaar (bijv. bovenbouw)</string>
 </resources>

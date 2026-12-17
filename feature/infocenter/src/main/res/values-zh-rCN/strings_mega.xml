@@ -197,4 +197,10 @@
 	<string name="feature_infocenter_mega_grades_new_half_ok">知道了</string>
 	<string name="feature_infocenter_mega_need_try_open">试一试</string>
 	<string name="feature_infocenter_mega_need_back">返回</string>
+	<string name="feature_infocenter_mega_grades_year_title">含上学期的学年成绩</string>
+	<string name="feature_infocenter_mega_grades_year_halves">上学期 %1$s · 下学期 %2$s</string>
+	<string name="feature_infocenter_mega_grades_year_equal">两个学期权重相同（1 : 1）</string>
+	<string name="feature_infocenter_mega_grades_year_double">下学期按双倍计算（1 : 2）</string>
+	<string name="feature_infocenter_mega_grades_year_hint">仅为估算——最终由老师决定。可在 设置 → 课表 → 学校 中修改权重。</string>
+	<string name="feature_infocenter_mega_need_with_first_half">已计入上学期（平均 %1$s）</string>
 </resources>

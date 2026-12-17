@@ -426,4 +426,11 @@
 	<string name="feature_settings_mega_half_year_report_custom">%1$s · выбрано вами</string>
 	<string name="feature_settings_mega_half_year_report_reset">Использовать автоматическую дату</string>
 	<string name="feature_settings_mega_half_year_report_reset_desc">Снова вычисляет дату по федеральной земле</string>
+	<string name="feature_settings_mega_half_year_weighting">1-е полугодие в годовой оценке</string>
+	<string name="feature_settings_mega_half_year_weighting_desc">Как оценки 1-го полугодия учитываются в табеле в конце учебного года (калькулятор оценок)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto">Как принято в %1$s (%2$s)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto_unknown">Автоматически (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_equal">Оба одинаково (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_double">2-е полугодие вдвое (1 : 2)</string>
+	<string name="feature_settings_mega_half_year_weighting_only">Только 2-е полугодие (например, старшие классы)</string>
 </resources>

@@ -420,4 +420,11 @@
 	<string name="feature_settings_mega_half_year_report_custom">%1$s · senin seçimin</string>
 	<string name="feature_settings_mega_half_year_report_reset">Otomatik tarihi kullan</string>
 	<string name="feature_settings_mega_half_year_report_reset_desc">Tarihi eyalete göre yeniden hesaplar</string>
+	<string name="feature_settings_mega_half_year_weighting">Yıl sonu notunda 1. dönem</string>
+	<string name="feature_settings_mega_half_year_weighting_desc">1. dönem notlarının yıl sonu karnesine nasıl yansıdığı (not hesaplayıcı)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto">%1$s için olağan şekilde (%2$s)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto_unknown">Otomatik (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_equal">İkisi eşit (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_double">2. dönem iki kat (1 : 2)</string>
+	<string name="feature_settings_mega_half_year_weighting_only">Yalnızca 2. dönem (ör. üst sınıflar)</string>
 </resources>

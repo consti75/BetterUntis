@@ -69,16 +69,18 @@ internal fun GradeNeedDialog(
 	grades: List<Grade>,
 	mainSubject: Boolean,
 	onDismiss: () -> Unit,
+	/** MEGA Untis: im 2. Halbjahr wird das 1. Halbjahr in die Jahresnote eingerechnet */
+	mix: com.sapuseven.untis.core.domain.grades.YearMix? = null,
 ) {
-	val current = GradeCalculator.average(grades, mainSubject).total
+	val current = GradeCalculator.average(grades, mainSubject).total?.let { mix?.apply(it) ?: it }
 	// Vorschlag: eine Note besser als die aktuelle Zeugnisnote
 	val suggested = current?.let { (ceil(it - 0.5).toInt() - 1).coerceIn(1, 5) } ?: 2
 	var target by rememberSaveable { mutableIntStateOf(suggested) }
 	// 0 = schriftlich, 1 = mündlich, 2 = beides (Arbeit + mündliche Note zusammen)
 	var kind by rememberSaveable { mutableIntStateOf(KIND_WRITTEN) }
-	val result = remember(grades, mainSubject, kind, target) {
-		if (kind == KIND_BOTH) GradeCalculator.neededGradeBoth(grades, mainSubject, target)
-		else GradeCalculator.neededGrade(grades, mainSubject, kind == KIND_WRITTEN, target)
+	val result = remember(grades, mainSubject, kind, target, mix) {
+		if (kind == KIND_BOTH) GradeCalculator.neededGradeBoth(grades, mainSubject, target, mix)
+		else GradeCalculator.neededGrade(grades, mainSubject, kind == KIND_WRITTEN, target, mix)
 	}
 	// Zum Ausprobieren: welche Note(n) man bekommen könnte
 	var tryWritten by rememberSaveable { mutableIntStateOf(suggested) }
@@ -95,6 +97,18 @@ internal fun GradeNeedDialog(
 			style = MaterialTheme.typography.bodySmall,
 			color = MaterialTheme.colorScheme.onSurfaceVariant
 		)
+		mix?.let {
+			Text(
+				stringResource(R.string.feature_infocenter_mega_need_with_first_half, GradeCalculator.formatAverage(it.firstHalf)) + " · " +
+					stringResource(
+						if (it.weighting == com.sapuseven.untis.core.domain.grades.HalfYearWeighting.SECOND_DOUBLE)
+							R.string.feature_infocenter_mega_grades_year_double
+						else R.string.feature_infocenter_mega_grades_year_equal
+					),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.tertiary
+			)
+		}
 	}
 	val kindSelector: @Composable () -> Unit = {
 		val kinds = listOf(
@@ -166,7 +180,7 @@ internal fun GradeNeedDialog(
 
 						// Arbeit + mündlich: andere Kombinationen, die auch reichen
 						if (kind == KIND_BOTH && result !is NeededGrade.Impossible) {
-							BothCombinations(grades, mainSubject, target)
+							BothCombinations(grades, mainSubject, target, mix)
 						}
 						hint()
 					} else {
@@ -182,9 +196,9 @@ internal fun GradeNeedDialog(
 							GradePicker(selected = tryWritten, range = 1..6, onSelect = { tryWritten = it })
 						}
 						val tryAverage = if (kind == KIND_BOTH)
-							GradeCalculator.averageWithBoth(grades, mainSubject, tryWritten.toDouble(), tryOral.toDouble())
+							GradeCalculator.averageWithBoth(grades, mainSubject, tryWritten.toDouble(), tryOral.toDouble(), mix)
 						else
-							GradeCalculator.averageWith(grades, mainSubject, kind == KIND_WRITTEN, tryWritten.toDouble())
+							GradeCalculator.averageWith(grades, mainSubject, kind == KIND_WRITTEN, tryWritten.toDouble(), mix)
 						TryResult(tryAverage)
 						hint()
 					}
@@ -256,9 +270,9 @@ private fun TryResult(average: Double) {
 
 /** „Oder zum Beispiel“: für jede mögliche Arbeitsnote die mündliche Note, die noch reicht */
 @Composable
-private fun BothCombinations(grades: List<Grade>, mainSubject: Boolean, target: Int) {
-	val rows = remember(grades, mainSubject, target) {
-		(1..6).map { w -> w to GradeCalculator.neededOralWith(grades, mainSubject, w.toDouble(), target) }
+private fun BothCombinations(grades: List<Grade>, mainSubject: Boolean, target: Int, mix: com.sapuseven.untis.core.domain.grades.YearMix? = null) {
+	val rows = remember(grades, mainSubject, target, mix) {
+		(1..6).map { w -> w to GradeCalculator.neededOralWith(grades, mainSubject, w.toDouble(), target, mix) }
 			.filter { it.second !is NeededGrade.Impossible }
 	}
 	if (rows.size < 2) return

@@ -205,4 +205,10 @@
 	<string name="feature_infocenter_mega_grades_new_half_ok">Skjønner</string>
 	<string name="feature_infocenter_mega_need_try_open">Prøv selv</string>
 	<string name="feature_infocenter_mega_need_back">Tilbake</string>
+	<string name="feature_infocenter_mega_grades_year_title">Årskarakter med 1. halvår</string>
+	<string name="feature_infocenter_mega_grades_year_halves">1. halvår %1$s · 2. halvår %2$s</string>
+	<string name="feature_infocenter_mega_grades_year_equal">Begge halvår teller likt (1 : 1)</string>
+	<string name="feature_infocenter_mega_grades_year_double">2. halvår teller dobbelt (1 : 2)</string>
+	<string name="feature_infocenter_mega_grades_year_hint">Anslag – til slutt bestemmer læreren. Endre vektingen under Innstillinger → Timeplan → Skole.</string>
+	<string name="feature_infocenter_mega_need_with_first_half">Med 1. halvår (snitt %1$s)</string>
 </resources>

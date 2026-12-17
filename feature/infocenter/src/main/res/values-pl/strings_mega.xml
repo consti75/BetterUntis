@@ -234,4 +234,10 @@
 	<string name="feature_infocenter_mega_grades_new_half_ok">Jasne</string>
 	<string name="feature_infocenter_mega_need_try_open">Wypróbuj</string>
 	<string name="feature_infocenter_mega_need_back">Wstecz</string>
+	<string name="feature_infocenter_mega_grades_year_title">Ocena roczna z 1. półroczem</string>
+	<string name="feature_infocenter_mega_grades_year_halves">1. półr. %1$s · 2. półr. %2$s</string>
+	<string name="feature_infocenter_mega_grades_year_equal">Oba półrocza liczą się tak samo (1 : 1)</string>
+	<string name="feature_infocenter_mega_grades_year_double">2. półrocze liczy się podwójnie (1 : 2)</string>
+	<string name="feature_infocenter_mega_grades_year_hint">Szacunek – ostatecznie decyduje nauczyciel. Zmień wagę w Ustawienia → Plan lekcji → Szkoła.</string>
+	<string name="feature_infocenter_mega_need_with_first_half">Z uwzględnieniem 1. półrocza (średnia %1$s)</string>
 </resources>

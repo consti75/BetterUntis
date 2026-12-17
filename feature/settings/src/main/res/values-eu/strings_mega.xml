@@ -432,4 +432,11 @@
 	<string name="feature_settings_mega_half_year_report_custom">%1$s · zuk aukeratua</string>
 	<string name="feature_settings_mega_half_year_report_reset">Data automatikoa erabili</string>
 	<string name="feature_settings_mega_half_year_report_reset_desc">Data berriro kalkulatzen du estatuaren arabera</string>
+	<string name="feature_settings_mega_half_year_weighting">1. seihilekoa urteko notan</string>
+	<string name="feature_settings_mega_half_year_weighting_desc">Nola zenbatzen diren 1. seihilekoko notak ikasturte amaierako txostenean (nota-kalkulagailua)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto">%1$s-n ohikoa bezala (%2$s)</string>
+	<string name="feature_settings_mega_half_year_weighting_auto_unknown">Automatikoa (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_equal">Biak berdin (1 : 1)</string>
+	<string name="feature_settings_mega_half_year_weighting_double">2. seihilekoa bikoitza (1 : 2)</string>
+	<string name="feature_settings_mega_half_year_weighting_only">2. seihilekoa bakarrik (adib. batxilergoa)</string>
 </resources>

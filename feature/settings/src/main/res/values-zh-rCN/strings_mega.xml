@@ -428,4 +428,11 @@
 	<string name="feature_settings_mega_half_year_report_custom">%1$s · 你自己选择的</string>
 	<string name="feature_settings_mega_half_year_report_reset">使用自动日期</string>
 	<string name="feature_settings_mega_half_year_report_reset_desc">重新根据联邦州计算日期</string>
+	<string name="feature_settings_mega_half_year_weighting">学年成绩中的上学期</string>
+	<string name="feature_settings_mega_half_year_weighting_desc">上学期成绩如何计入学年末成绩单（成绩计算器）</string>
+	<string name="feature_settings_mega_half_year_weighting_auto">按 %1$s 的惯例（%2$s）</string>
+	<string name="feature_settings_mega_half_year_weighting_auto_unknown">自动（1 : 1）</string>
+	<string name="feature_settings_mega_half_year_weighting_equal">两者相同（1 : 1）</string>
+	<string name="feature_settings_mega_half_year_weighting_double">下学期双倍（1 : 2）</string>
+	<string name="feature_settings_mega_half_year_weighting_only">仅下学期（例如高中阶段）</string>
 </resources>

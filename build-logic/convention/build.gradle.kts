@@ -17,6 +17,8 @@ java {
 kotlin {
 	compilerOptions {
 		jvmTarget = JvmTarget.JVM_17
+		// Die Gradle-Plugins von Kotlin 2.4 / KSP 2.3 sind mit neuerem Kotlin gebaut als das in Gradle eingebaute
+		freeCompilerArgs.add("-Xskip-metadata-version-check")
 	}
 }
 

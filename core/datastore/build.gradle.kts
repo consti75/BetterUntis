@@ -1,5 +1,4 @@
 import org.gradle.internal.extensions.stdlib.capitalized
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
 	alias(libs.plugins.betteruntis.android.library)
@@ -38,8 +37,12 @@ protobuf {
 		onVariants(selector().all()) { variant ->
 			afterEvaluate {
 				val capName = variant.name.capitalized()
-				tasks.getByName<KotlinCompile>("ksp${capName}Kotlin") {
-					setSource(tasks.getByName("generate${capName}Proto").outputs)
+				// KSP2: Proto-Klassen zuerst erzeugen, damit KSP sie sieht
+				tasks.named("ksp${capName}Kotlin") {
+					dependsOn("generate${capName}Proto")
+					(this as? com.google.devtools.ksp.gradle.KspAATask)?.kspConfig?.sourceRoots?.from(
+						tasks.getByName("generate${capName}Proto").outputs
+					)
 				}
 			}
 		}

@@ -12,6 +12,8 @@ class HiltConventionPlugin : Plugin<Project> {
 
 			dependencies {
 				"ksp"(libs.findLibrary("hilt.compiler").get())
+				// Hilt muss Klassen lesen können, die mit Kotlin 2.4 gebaut sind
+				"ksp"(libs.findLibrary("kotlin.metadata.jvm").get())
 			}
 
 			// Add support for Jvm Module, base on org.jetbrains.kotlin.jvm

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_3">
+        <item>Karakterkalkulator: i 2. halvår teller nå også karakterene fra 1. halvår med i årskarakteren – fagkortet viser forventet årskarakter, og «Hva trenger jeg?» regner med 1. halvår</item>
+        <item>Vektingen avhenger av delstaten din: i Rheinland-Pfalz og Brandenburg teller 2. halvår dobbelt, ellers teller begge likt; du kan endre det under Innstillinger → Timeplan → Skole og halvår (også «Bare 2. halvår», f.eks. for videregående trinn)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_2">
         <item>Varsler nummererer nå timene akkurat som timeplanen din – skjuler du en 0. time i timeplaninnstillingene, heter en endring i 5. time også «5. time»</item>
     </string-array>

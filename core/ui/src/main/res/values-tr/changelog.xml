@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_3">
+        <item>Not hesaplayıcı: 2. dönemde artık 1. dönemin notları da yıl sonu notuna sayılıyor – bir dersin kartı beklenen yıl sonu notunu gösteriyor ve „Neye ihtiyacım var?” 1. dönemi de hesaba katıyor</item>
+        <item>Ağırlık eyaletine göre değişir: Rheinland-Pfalz ve Brandenburg’da 2. dönem iki kat sayılır, diğer yerlerde ikisi eşit sayılır; bunu Ayarlar → Ders Programı → Okul ve dönem altında değiştirebilirsin (ör. lise üst kademe için „Yalnızca 2. dönem” de var)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_2">
         <item>Bildirimler dersleri artık tam ders programın gibi numaralandırıyor – ders programı ayarlarında 0. dersi gizlersen 5. dersteki değişiklik de „5. ders” olarak geçer</item>
     </string-array>

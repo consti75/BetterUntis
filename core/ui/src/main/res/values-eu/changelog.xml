@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_3">
+        <item>Nota-kalkulagailua: 2. seihilekoan 1. seihilekoko notak ere urteko notan sartzen dira orain – ikasgai baten txartelak aurreikusitako urteko nota erakusten du, eta «Zer behar dut?» atalak 1. seihilekoa ere kontuan hartzen du</item>
+        <item>Haztapena zure estatu federatuaren araberakoa da: Renania-Palatinatuan eta Brandenburgen 2. seihilekoak bikoitza balio du, beste lekuetan biek berdin; aldatu dezakezu Ezarpenak → Ordutegiak → Ikastetxea eta seihilekoa atalean (baita «2. seihilekoa soilik» ere, adib. batxilergorako)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_2">
         <item>Jakinarazpenek orain zure ordutegiak bezala zenbatzen dituzte eskolak: ordutegiaren ezarpenetan 0. ordua ezkutatzen baduzu, 5. eskolako aldaketari ere «5. ordua» deitzen zaio</item>
     </string-array>

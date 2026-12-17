@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_3">
+        <item>Jegykalkulátor: a 2. félévben most az 1. félév jegyei is beleszámítanak az év végi jegybe – a tantárgy kártyája mutatja a várható év végi jegyet, a „Mire van szükségem?” pedig az 1. félévet is figyelembe veszi</item>
+        <item>A súlyozás a tartományodtól függ: Rajna-vidék-Pfalzban és Brandenburgban a 2. félév duplán számít, máshol a kettő egyformán; ezt a Beállítások → Órarend → Iskola és félév alatt módosíthatod (van „Csak 2. félév” is, pl. a felső tagozatnak)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_2">
         <item>Az értesítések most pontosan úgy számozzák az órákat, mint az órarended – ha elrejtesz egy 0. órát az órarend beállításaiban, az 5. óra változása is „5. óra” lesz</item>
     </string-array>

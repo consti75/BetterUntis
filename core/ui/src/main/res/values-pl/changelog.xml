@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_3">
+        <item>Kalkulator ocen: w 2. półroczu oceny z 1. półrocza teraz też liczą się do oceny rocznej – karta przedmiotu pokazuje przewidywaną ocenę roczną, a „Czego potrzebuję?” uwzględnia 1. półrocze</item>
+        <item>Waga zależy od twojego kraju związkowego: w Nadrenii-Palatynacie i Brandenburgii 2. półrocze liczy się podwójnie, gdzie indziej oba tak samo; możesz to zmienić w Ustawienia → Plan lekcji → Szkoła i półrocze (także „Tylko 2. półrocze”, np. dla szkoły ponadpodstawowej)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_2">
         <item>Powiadomienia numerują teraz lekcje dokładnie tak jak twój plan – jeśli ukryjesz lekcję 0 w ustawieniach planu, zmiana na 5. lekcji też nazywa się „5. lekcja”</item>
     </string-array>

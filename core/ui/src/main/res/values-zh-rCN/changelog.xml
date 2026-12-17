@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_3">
+        <item>成绩计算器：在第二学期，第一学期的成绩现在也会计入学年成绩——科目卡片会显示预计的学年成绩，“我需要多少分？”也会把第一学期算进去</item>
+        <item>权重取决于你所在的联邦州：在莱茵兰-普法尔茨州和勃兰登堡州第二学期按双倍计算，其他州两个学期同等计算；你可以在 设置 → 课程表 → 学校与学期 中更改（也可选“仅第二学期”，例如适用于高中阶段）</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_2">
         <item>通知现在与课表完全一致地编号：如果你在课表设置中隐藏了第 0 节，第 5 节的变更也会显示为“第 5 节”</item>
     </string-array>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_3">
+        <item>Cijfercalculator: in het 2e halfjaar tellen de cijfers van het 1e halfjaar nu ook mee voor het jaarcijfer – de kaart van een vak toont het verwachte jaarcijfer en „Wat heb ik nodig?” rekent het 1e halfjaar mee</item>
+        <item>De weging hangt af van je deelstaat: in Rijnland-Palts en Brandenburg telt het 2e halfjaar dubbel, elders tellen beide even zwaar; je kunt dit wijzigen onder Instellingen → Rooster → School en halfjaar (ook „Alleen 2e halfjaar”, bijv. voor de bovenbouw)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_2">
         <item>Meldingen nummeren de lessen nu precies zoals je rooster – verberg je een 0e uur in de roosterinstellingen, dan heet een wijziging in het 5e uur ook „5e uur”</item>
     </string-array>

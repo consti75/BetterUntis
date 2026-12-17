@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_3">
+        <item>Calculadora de notas: en el 2.º semestre las notas del 1.er semestre ahora también cuentan para la nota anual: la tarjeta de una asignatura muestra la nota anual prevista y «¿Qué necesito?» incluye el 1.er semestre</item>
+        <item>La ponderación depende de tu estado federado: en Renania-Palatinado y Brandeburgo el 2.º semestre cuenta el doble, en los demás ambos cuentan igual; puedes cambiarlo en Configuración → Horario → Centro y semestre (también «Solo 2.º semestre», p. ej. para bachillerato)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_2">
         <item>Los avisos numeran ahora las clases igual que tu horario: si ocultas una hora 0 en los ajustes del horario, un cambio en la 5.ª clase también se llama «5.ª hora»</item>
     </string-array>

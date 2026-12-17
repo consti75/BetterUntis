@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_3">
+        <item>Calculateur de notes : au 2e semestre, les notes du 1er semestre comptent désormais aussi pour la note annuelle – la carte d’une matière affiche la note annuelle prévue et « De quoi ai-je besoin ? » tient compte du 1er semestre</item>
+        <item>La pondération dépend de ton Land : en Rhénanie-Palatinat et dans le Brandebourg, le 2e semestre compte double, ailleurs les deux comptent autant ; tu peux la modifier sous Réglages → Emploi du temps → École et semestre (aussi « 2e semestre seulement », p. ex. pour le lycée)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_2">
         <item>Les notifications numérotent désormais les cours exactement comme ton emploi du temps : si tu masques une heure 0 dans les réglages de l’emploi du temps, un changement au 5e cours s’appelle aussi « 5e heure »</item>
     </string-array>

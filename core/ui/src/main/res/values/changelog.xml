@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_3">
+        <item>Grade calculator: in the 2nd half-year the grades of the 1st half-year now count towards the year grade too – the card of a subject shows the expected year grade, and “What do I need?” includes the 1st half-year</item>
+        <item>The weighting depends on your state: in Rhineland-Palatinate and Brandenburg the 2nd half-year counts double, elsewhere both count equally; you can change it under Settings → Timetable → School &amp; half-year (also “2nd half-year only”, e.g. for upper school)</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_2">
         <item>Notifications now number the lessons exactly like your timetable – if you hide a period 0 in the timetable settings, a change in the 5th lesson is also called “5th lesson”</item>
     </string-array>

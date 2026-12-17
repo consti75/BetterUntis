@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_4">
+        <item>Świąteczny wygląd: w dni Bożego Narodzenia (24–26 grudnia) po całej aplikacji prószy delikatny śnieg, a w sylwestra są fajerwerki – z życzeniami w planie lekcji. Tylko w te dni, w trybie oszczędzania baterii bez animacji</item>
+        <item>Chcesz zobaczyć już teraz? Ustawienia → Motyw → Tło i ferie → „Podgląd: Boże Narodzenie” lub „Podgląd: sylwester”; tam można go też wyłączyć</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_3">
         <item>Kalkulator ocen: w 2. półroczu oceny z 1. półrocza teraz też liczą się do oceny rocznej – karta przedmiotu pokazuje przewidywaną ocenę roczną, a „Czego potrzebuję?” uwzględnia 1. półrocze</item>
         <item>Waga zależy od twojego kraju związkowego: w Nadrenii-Palatynacie i Brandenburgii 2. półrocze liczy się podwójnie, gdzie indziej oba tak samo; możesz to zmienić w Ustawienia → Plan lekcji → Szkoła i półrocze (także „Tylko 2. półrocze”, np. dla szkoły ponadpodstawowej)</item>

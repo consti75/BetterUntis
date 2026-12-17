@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_4">
+        <item>Ambiance de fête : les jours de Noël (24–26 décembre), une neige douce tombe sur toute l’appli, et à la Saint-Sylvestre il y a un feu d’artifice – avec un message dans l’emploi du temps. Seulement ces jours-là, sans animation en mode économie d’énergie</item>
+        <item>Envie de la voir dès maintenant ? Réglages → Personnalisation → Arrière-plan et vacances → « Aperçu : Noël » ou « Aperçu : Saint-Sylvestre » ; tu peux aussi la désactiver à cet endroit</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_3">
         <item>Calculateur de notes : au 2e semestre, les notes du 1er semestre comptent désormais aussi pour la note annuelle – la carte d’une matière affiche la note annuelle prévue et « De quoi ai-je besoin ? » tient compte du 1er semestre</item>
         <item>La pondération dépend de ton Land : en Rhénanie-Palatinat et dans le Brandebourg, le 2e semestre compte double, ailleurs les deux comptent autant ; tu peux la modifier sous Réglages → Emploi du temps → École et semestre (aussi « 2e semestre seulement », p. ex. pour le lycée)</item>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_4">
+        <item>Jai-itxura: Gabon egunetan (abenduaren 24–26) elur leuna erortzen da aplikazio osoan, eta urtezahar egunean su artifizialak daude, ordutegian agur batekin. Egun horietan bakarrik, bateria aurrezteko moduan animaziorik gabe</item>
+        <item>Orain ikusi nahi duzu? Ezarpenak → Pertsonalizazioa → Atzeko planoa eta oporrak → «Aurrebista: Gabonak» edo «Aurrebista: Urtezahar eguna»; bertan desaktibatu ere egin daiteke</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_3">
         <item>Nota-kalkulagailua: 2. seihilekoan 1. seihilekoko notak ere urteko notan sartzen dira orain – ikasgai baten txartelak aurreikusitako urteko nota erakusten du, eta «Zer behar dut?» atalak 1. seihilekoa ere kontuan hartzen du</item>
         <item>Haztapena zure estatu federatuaren araberakoa da: Renania-Palatinatuan eta Brandenburgen 2. seihilekoak bikoitza balio du, beste lekuetan biek berdin; aldatu dezakezu Ezarpenak → Ordutegiak → Ikastetxea eta seihilekoa atalean (baita «2. seihilekoa soilik» ere, adib. batxilergorako)</item>

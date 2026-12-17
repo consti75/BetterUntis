@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_4">
+        <item>Blagdanski izgled: na Božić (24.–26. prosinca) nježan snijeg pada po cijeloj aplikaciji, a na Silvestrovo je vatromet – uz čestitku u rasporedu. Samo tih dana, u načinu štednje baterije bez animacije</item>
+        <item>Želiš ga vidjeti već sada? Postavke → Tema → Pozadina i praznici → „Pregled: Božić” ili „Pregled: Silvestrovo”; ondje ga možeš i isključiti</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_3">
         <item>Kalkulator ocjena: u 2. polugodištu sada se i ocjene iz 1. polugodišta računaju u godišnju ocjenu – kartica predmeta prikazuje očekivanu godišnju ocjenu, a „Što mi treba?” uključuje 1. polugodište</item>
         <item>Ponderiranje ovisi o tvojoj saveznoj državi: u Porajnju-Falačkoj i Brandenburgu 2. polugodište vrijedi dvostruko, drugdje oba jednako; možeš to promijeniti pod Postavke → Raspored sati → Škola i polugodište (također „Samo 2. polugodište”, npr. za višu razinu)</item>

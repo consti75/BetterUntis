@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_4">
+        <item>Festtags-Optik: An den Weihnachtstagen (24.–26. Dezember) rieselt sanfter Schnee über die ganze App, an Silvester gibt es Feuerwerk – mit Gruß im Stundenplan. Nur an diesen Tagen, im Energiesparmodus ohne Animation</item>
+        <item>Schon jetzt ansehen? Einstellungen → Design → Hintergrund &amp; Ferien → „Vorschau: Weihnachten“ oder „Vorschau: Silvester“; dort lässt sich die Optik auch abschalten</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_3">
         <item>Notenrechner: Im 2. Halbjahr zählen jetzt auch die Noten aus dem 1. Halbjahr zur Jahresnote – die Karte eines Fachs zeigt die voraussichtliche Jahresnote, und „Was brauche ich?“ rechnet das 1. Halbjahr mit ein</item>
         <item>Die Gewichtung richtet sich nach deinem Bundesland: In Rheinland-Pfalz und Brandenburg zählt das 2. Halbjahr doppelt, sonst beide gleich; ändern kannst du das unter Einstellungen → Stundenplan → Schule &amp; Halbjahr (auch „Nur 2. Halbjahr“, z. B. für die Oberstufe)</item>

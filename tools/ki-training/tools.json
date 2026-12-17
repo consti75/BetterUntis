@@ -1,0 +1,42 @@
+[
+  {"function": {"name": "notiz_eintragen", "description": "Speichert eine eigene Notiz zu einer Stunde (z. B. etwas mitbringen).", "parameters": {"type": "OBJECT", "properties": {
+    "fach": {"type": "STRING", "description": "Fach, genau wie gesagt"},
+    "wann": {"type": "STRING", "description": "Tag, genau wie gesagt (z. B. morgen, nächsten Mittwoch, 19.12.)"},
+    "stunde": {"type": "STRING", "description": "Stunde, falls genannt (z. B. 5./6.)"},
+    "text": {"type": "STRING", "description": "Inhalt der Notiz"}
+  }, "required": ["text"]}}},
+  {"function": {"name": "note_eintragen", "description": "Trägt eine erhaltene Note ein.", "parameters": {"type": "OBJECT", "properties": {
+    "fach": {"type": "STRING", "description": "Fach, genau wie gesagt"},
+    "note": {"type": "STRING", "description": "Note oder Punkte, genau wie gesagt"},
+    "art": {"type": "STRING", "description": "Art, falls genannt (z. B. Klassenarbeit, Test, mündlich)"},
+    "wann": {"type": "STRING", "description": "Datum, falls genannt"}
+  }, "required": ["fach", "note"]}}},
+  {"function": {"name": "hausaufgabe_eintragen", "description": "Speichert eine eigene Hausaufgabe.", "parameters": {"type": "OBJECT", "properties": {
+    "fach": {"type": "STRING", "description": "Fach, genau wie gesagt"},
+    "aufgabe": {"type": "STRING", "description": "Was zu tun ist"},
+    "bis": {"type": "STRING", "description": "Fälligkeit, falls genannt"}
+  }, "required": ["aufgabe"]}}},
+  {"function": {"name": "pruefung_eintragen", "description": "Trägt eine eigene Prüfung ein (Klassenarbeit, Test, Referat ...).", "parameters": {"type": "OBJECT", "properties": {
+    "fach": {"type": "STRING", "description": "Fach, genau wie gesagt"},
+    "art": {"type": "STRING", "description": "Art der Prüfung, falls genannt"},
+    "wann": {"type": "STRING", "description": "Tag, genau wie gesagt"}
+  }, "required": ["fach", "wann"]}}},
+  {"function": {"name": "zeige_hausaufgaben", "description": "Zeigt offene Hausaufgaben.", "parameters": {"type": "OBJECT", "properties": {
+    "zeitraum": {"type": "STRING", "description": "Zeitraum, falls genannt (z. B. morgen, diese Woche)"},
+    "fach": {"type": "STRING", "description": "Fach, falls genannt"}
+  }, "required": []}}},
+  {"function": {"name": "zeige_pruefungen", "description": "Zeigt anstehende Prüfungen.", "parameters": {"type": "OBJECT", "properties": {
+    "zeitraum": {"type": "STRING", "description": "Zeitraum, falls genannt"},
+    "fach": {"type": "STRING", "description": "Fach, falls genannt"}
+  }, "required": []}}},
+  {"function": {"name": "zeige_stundenplan", "description": "Zeigt den Stundenplan eines Tages.", "parameters": {"type": "OBJECT", "properties": {
+    "wann": {"type": "STRING", "description": "Tag, falls genannt"}
+  }, "required": []}}},
+  {"function": {"name": "zeige_noten", "description": "Zeigt Noten und Durchschnitt.", "parameters": {"type": "OBJECT", "properties": {
+    "fach": {"type": "STRING", "description": "Fach, falls genannt"}
+  }, "required": []}}},
+  {"function": {"name": "zeige_notizen", "description": "Zeigt eigene Notizen.", "parameters": {"type": "OBJECT", "properties": {
+    "zeitraum": {"type": "STRING", "description": "Zeitraum, falls genannt"},
+    "fach": {"type": "STRING", "description": "Fach, falls genannt"}
+  }, "required": []}}}
+]

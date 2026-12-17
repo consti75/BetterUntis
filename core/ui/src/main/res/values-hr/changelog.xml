@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_1">
+        <item>Obavijesti o promjenama rasporeda sada navode školske sate, npr. „Danas, 1.–2. sat · Likovni – otpada”</item>
+        <item>Ako škola podijeli ili spoji dvosat, aplikacija to više ne javlja pogrešno kao „dodatni sat” ili „više nije u rasporedu”, nego kaže što se stvarno promijenilo</item>
+        <item>Izostanci: zbrojevi po razlogu sada su pregledne obojene pločice s velikim zbrojem i trakom za usporedbu</item>
+        <item>Detalji sata: nastavnik, razred i učionica prikazani su u urednim pločicama</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_0">
         <item>Stabilna verzija: sva poboljšanja testnih verzija od 2.8.1 do 2.8.8 sada su uključena za sve (pogledaj stavke ispod)</item>
     </string-array>

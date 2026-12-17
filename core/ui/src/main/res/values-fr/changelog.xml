@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_1">
+        <item>Les notifications de changements d’emploi du temps indiquent maintenant les heures de cours, p. ex. « Aujourd’hui, 1re–2e heures · Arts – annulé »</item>
+        <item>Si l’établissement scinde ou regroupe un cours double, l’appli ne le signale plus à tort comme « cours supplémentaire » ou « plus dans l’emploi du temps », mais indique ce qui a vraiment changé</item>
+        <item>Absences : les totaux par motif sont désormais des tuiles colorées et claires avec un grand total et une barre de comparaison</item>
+        <item>Détails du cours : enseignant, classe et salle apparaissent dans des tuiles bien rangées</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_0">
         <item>Version stable : toutes les améliorations des versions de test 2.8.1 à 2.8.8 sont désormais incluses pour tout le monde (voir les entrées ci-dessous)</item>
     </string-array>

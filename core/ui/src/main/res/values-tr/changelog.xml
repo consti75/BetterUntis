@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_1">
+        <item>Ders programı değişikliği bildirimleri artık ders saatlerini belirtiyor, ör. „Bugün, 1–2. ders · Resim – iptal”</item>
+        <item>Okul bir blok dersi böler veya birleştirirse uygulama bunu artık yanlışlıkla „ek ders” veya „artık programda yok” olarak bildirmiyor, gerçekte neyin değiştiğini söylüyor</item>
+        <item>Devamsızlıklar: nedene göre toplamlar artık büyük toplam ve karşılaştırma çubuğu olan anlaşılır renkli kutucuklar</item>
+        <item>Ders ayrıntıları: öğretmen, sınıf ve derslik düzenli kutucuklarda gösteriliyor</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_0">
         <item>Kararlı sürüm: 2.8.1\'den 2.8.8\'e kadar test sürümlerinin tüm iyileştirmeleri artık herkes için dahil (aşağıdaki girişlere bak)</item>
     </string-array>

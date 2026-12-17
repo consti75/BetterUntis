@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_1">
+        <item>Ordutegi-aldaketen jakinarazpenek eskola-orduak aipatzen dituzte orain, adib. «Gaur, 1.–2. orduak · Arte – bertan behera»</item>
+        <item>Ikastetxeak eskola bikoitz bat zatitu edo batzen badu, aplikazioak ez du jada oker «eskola gehigarri» edo «ez dago ordutegian» gisa jakinarazten, benetan zer aldatu den baizik</item>
+        <item>Hutsegiteak: arrazoiaren araberako batuketak kolore-lauza argiak dira orain, batuketa handiarekin eta konparazio-barrarekin</item>
+        <item>Eskolaren xehetasunak: irakaslea, taldea eta gela lauza txukunetan agertzen dira</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_0">
         <item>Bertsio egonkorra: 2.8.1 eta 2.8.8 proba-bertsioetako hobekuntza guztiak orain denontzat daude (ikusi beheko sarrerak)</item>
     </string-array>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_1">
+        <item>Meldungen zu Stundenplan-Änderungen nennen jetzt die Schulstunden, z. B. „Heute, 1.–2. Std · Kunst – fällt aus“</item>
+        <item>Teilt oder verbindet die Schule eine Doppelstunde, meldet die App das nicht mehr fälschlich als „zusätzliche Stunde“ oder „nicht mehr im Plan“, sondern sagt, was sich wirklich geändert hat</item>
+        <item>Fehlzeiten: Die Summen nach Grund sind jetzt übersichtliche farbige Kacheln mit großer Summe und Vergleichsbalken</item>
+        <item>Stundendetails: Lehrkraft, Klasse und Raum stehen jetzt in aufgeräumten Kacheln</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_0">
         <item>Stabile Version: Alle Verbesserungen der Test-Versionen 2.8.1 bis 2.8.8 sind jetzt für alle enthalten (siehe die Einträge darunter)</item>
     </string-array>

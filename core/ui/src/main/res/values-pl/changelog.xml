@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_1">
+        <item>Powiadomienia o zmianach w planie podają teraz numery lekcji, np. „Dziś, lekcje 1–2 · Plastyka – odwołana”</item>
+        <item>Gdy szkoła dzieli lub łączy lekcję podwójną, aplikacja nie zgłasza już tego błędnie jako „dodatkowa lekcja” ani „nie ma już w planie”, tylko mówi, co naprawdę się zmieniło</item>
+        <item>Nieobecności: sumy według powodu to teraz czytelne kolorowe kafelki z dużą sumą i paskiem do porównania</item>
+        <item>Szczegóły lekcji: nauczyciel, klasa i sala są pokazane w schludnych kafelkach</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_0">
         <item>Wersja stabilna: wszystkie ulepszenia z wersji testowych 2.8.1–2.8.8 są teraz dostępne dla wszystkich (zobacz wpisy poniżej)</item>
     </string-array>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_1">
+        <item>Az órarend-változásokról szóló értesítések mostantól megnevezik a tanórákat, pl. „Ma, 1–2. óra · Rajz – elmarad”</item>
+        <item>Ha az iskola szétbont vagy összevon egy dupla órát, az app már nem jelzi tévesen „plusz óraként” vagy „már nincs az órarendben”, hanem azt mondja, ami valóban változott</item>
+        <item>Hiányzások: az okonkénti összesítések most áttekinthető színes csempék nagy összeggel és összehasonlító sávval</item>
+        <item>Óra részletei: a tanár, az osztály és a terem rendezett csempéken jelenik meg</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_0">
         <item>Stabil verzió: a 2.8.1–2.8.8 tesztverziók minden újítása mostantól mindenkinek elérhető (lásd az alábbi bejegyzéseket)</item>
     </string-array>

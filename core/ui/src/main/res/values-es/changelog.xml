@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_1">
+        <item>Los avisos de cambios en el horario indican ahora las horas de clase, p. ej. «Hoy, 1.ª–2.ª hora · Arte – se cancela»</item>
+        <item>Si el centro divide o une una clase doble, la app ya no lo avisa por error como «clase adicional» o «ya no está en el horario», sino que dice lo que realmente cambió</item>
+        <item>Ausencias: los totales por motivo son ahora fichas de colores claras con un total grande y una barra para comparar</item>
+        <item>Detalles de la clase: docente, grupo y aula se muestran en fichas ordenadas</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_0">
         <item>Versión estable: todas las mejoras de las versiones de prueba 2.8.1 a 2.8.8 ya están incluidas para todos (consulta las entradas de abajo)</item>
     </string-array>

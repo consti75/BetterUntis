@@ -212,6 +212,8 @@ message UserSettings {
   bool megaSeasonal = 118 [default = true];
   // MEGA Untis: Teams-Kanal je Fach (JSON {"Fach": "https://teams.microsoft.com/l/channel/…"})
   string teamsChannels = 119;
+  // MEGA Untis: wann der Teams-Knopf je Fach erscheint (JSON {"Fach": "OFF"|"ALWAYS"}, fehlt = nur wenn erkannt)
+  string teamsModes = 120;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)
@@ -238,7 +240,7 @@ message GlobalSettings {
   bool aiEnabled = 12;                          // Hauptschalter, anfangs aus
   int32 aiHint = 13;                            // einmaliger Hinweis: 0 = noch nicht gezeigt, 1 = „Nein danke“, 2 = angenommen
   bool aiTeams = 14;                            // Teams-Hinweise in Infotexten erkennen
-  float aiTeamsThreshold = 15 [default = 0.6];  // ab welcher Ähnlichkeit ein Text als Teams-Hinweis gilt
+  float aiTeamsThreshold = 15 [default = 0.4];  // ab welcher Ähnlichkeit ein Text als Teams-Hinweis gilt
   bool aiAssistant = 16;                        // nicht mehr genutzt (früherer KI-Assistent)
   string aiAssistantModel = 17;                 // nicht mehr genutzt (früherer KI-Assistent)
 }

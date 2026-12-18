@@ -29,7 +29,7 @@ data class TeamsHint(val score: Float, val sentence: String, val byKeyword: Bool
  *
  * Arbeitsweise: Der Text wird in Sätze zerlegt; jeder Satz wird mit EmbeddingGemma in einen
  * Vektor umgewandelt und mit ~15 Beispielsätzen verglichen (Skalarprodukt normierter Vektoren).
- * Ab der eingestellten Schwelle (Standard 0,6) gilt der Text als Teams-Hinweis.
+ * Ab der eingestellten Schwelle (Standard 0,4 = höchste Empfindlichkeit) gilt der Text als Teams-Hinweis.
  *
  * Alles läuft auf dem Gerät. Ergebnisse werden je Text zwischengespeichert, das Modell wird nach
  * einer Minute ohne Anfragen wieder freigegeben.

@@ -211,10 +211,7 @@
 	<string name="feature_timetable_mega_greeting_christmas">Vrolijk kerstfeest!</string>
 	<string name="feature_timetable_mega_greeting_new_year_eve">Een goede jaarwisseling – op naar %1$d!</string>
 	<string name="feature_timetable_mega_greeting_new_year">Gelukkig nieuwjaar %1$d!</string>
-	<string name="feature_timetable_mega_teams">Teams</string>
-	<string name="feature_timetable_mega_teams_hint">Verwijzing naar Teams</string>
 	<string name="feature_timetable_mega_teams_open">Teams openen</string>
 	<string name="feature_timetable_mega_teams_open_channel">Kanaal openen in Teams</string>
 	<string name="feature_timetable_mega_teams_missing">Teams kon niet worden geopend.</string>
-	<string name="feature_timetable_mega_teams_channel_tip">Tip: sla het Teams-kanaal van dit vak op onder Instellingen → AI – dan opent de knop het direct.</string>
 </resources>

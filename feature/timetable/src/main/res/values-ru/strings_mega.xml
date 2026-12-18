@@ -204,10 +204,7 @@
 	<string name="feature_timetable_mega_greeting_christmas">Счастливого Рождества!</string>
 	<string name="feature_timetable_mega_greeting_new_year_eve">С наступающим %1$d годом!</string>
 	<string name="feature_timetable_mega_greeting_new_year">С Новым %1$d годом!</string>
-	<string name="feature_timetable_mega_teams">Teams</string>
-	<string name="feature_timetable_mega_teams_hint">Отсылка к Teams</string>
 	<string name="feature_timetable_mega_teams_open">Открыть Teams</string>
 	<string name="feature_timetable_mega_teams_open_channel">Открыть канал в Teams</string>
 	<string name="feature_timetable_mega_teams_missing">Не удалось открыть Teams.</string>
-	<string name="feature_timetable_mega_teams_channel_tip">Совет: сохрани канал Teams этого предмета в разделе Настройки → ИИ – тогда кнопка откроет его сразу.</string>
 </resources>

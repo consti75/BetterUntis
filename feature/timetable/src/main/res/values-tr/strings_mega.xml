@@ -188,10 +188,7 @@
 	<string name="feature_timetable_mega_greeting_christmas">Mutlu Noeller!</string>
 	<string name="feature_timetable_mega_greeting_new_year_eve">İyi yıllar – merhaba %1$d!</string>
 	<string name="feature_timetable_mega_greeting_new_year">Mutlu yıllar %1$d!</string>
-	<string name="feature_timetable_mega_teams">Teams</string>
-	<string name="feature_timetable_mega_teams_hint">Teams\'e yönlendirme</string>
 	<string name="feature_timetable_mega_teams_open">Teams\'i aç</string>
 	<string name="feature_timetable_mega_teams_open_channel">Kanalı Teams\'te aç</string>
 	<string name="feature_timetable_mega_teams_missing">Teams açılamadı.</string>
-	<string name="feature_timetable_mega_teams_channel_tip">İpucu: Bu dersin Teams kanalını Ayarlar → Yapay zekâ bölümüne kaydet; düğme onu doğrudan açar.</string>
 </resources>

@@ -12,6 +12,18 @@ import org.json.JSONObject
  * Den Link bekommt man in Teams über „⋯“ am Kanal → „Link zum Kanal abrufen“. Er öffnet die
  * Teams-App direkt im richtigen Kanal (ohne Anmeldung in MEGA Untis, ohne Schul-Administrator).
  */
+/** Wann der Teams-Knopf bei einem Fach erscheint */
+enum class TeamsMode {
+	/** Nie */
+	OFF,
+
+	/** Nur wenn im Text ein Hinweis auf Teams erkannt wurde (Standard) */
+	DETECTED,
+
+	/** Immer, auch ohne erkannten Hinweis */
+	ALWAYS,
+}
+
 object TeamsChannels {
 	fun parse(json: String?): Map<String, String> {
 		if (json.isNullOrBlank()) return emptyMap()
@@ -20,6 +32,13 @@ object TeamsChannels {
 			obj.keys().asSequence().associateWith { obj.getString(it) }
 		}.getOrDefault(emptyMap())
 	}
+
+	/** Wann der Teams-Knopf je Fach erscheint (Kurzname → Modus); fehlt ein Fach = [TeamsMode.DETECTED] */
+	fun parseModes(json: String?): Map<String, TeamsMode> =
+		parse(json).mapNotNull { (k, v) -> runCatching { TeamsMode.valueOf(v) }.getOrNull()?.let { k to it } }.toMap()
+
+	fun serializeModes(map: Map<String, TeamsMode>): String =
+		serialize(map.filterValues { it != TeamsMode.DETECTED }.mapValues { it.value.name })
 
 	fun serialize(map: Map<String, String>): String =
 		if (map.isEmpty()) "" else JSONObject(map.toSortedMap()).toString()

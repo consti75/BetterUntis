@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -19,6 +20,7 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -39,12 +41,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
-import com.sapuseven.untis.core.ai.AiLicense
 import com.sapuseven.untis.core.ai.AiModel
 import com.sapuseven.untis.core.ai.AiSupport
 import com.sapuseven.untis.core.ai.DownloadError
 import com.sapuseven.untis.core.ai.ModelState
 import com.sapuseven.untis.core.ai.TeamsChannels
+import com.sapuseven.untis.core.ai.TeamsMode
 import com.sapuseven.untis.core.datastore.model.GlobalSettings
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 import com.sapuseven.untis.core.ui.mega.MegaIcons
@@ -152,7 +154,7 @@ fun SettingsCategoryAi(viewModel: SettingsViewModel) {
 	}
 
 	if (aiOn && global.aiTeams) {
-		TeamsChannelsGroup(viewModel, TeamsChannels.parse(user?.teamsChannels))
+		TeamsChannelsGroup(viewModel, TeamsChannels.parse(user?.teamsChannels), TeamsChannels.parseModes(user?.teamsModes))
 	}
 
 	// Speicher aller Modelle
@@ -260,6 +262,9 @@ internal fun ModelCard(
 	}
 }
 
+private const val MIN_THRESHOLD = 0.4f
+private const val MAX_THRESHOLD = 0.85f
+
 @Composable
 private fun ThresholdSlider(value: Float, onChange: (Float) -> Unit) {
 	var current by remember(value) { mutableFloatStateOf(value) }
@@ -275,11 +280,12 @@ private fun ThresholdSlider(value: Float, onChange: (Float) -> Unit) {
 			style = MaterialTheme.typography.bodyMedium,
 			color = MaterialTheme.colorScheme.onSurfaceVariant
 		)
+		// Rechts = empfindlicher (niedrigere Schwelle)
 		Slider(
-			value = current,
-			onValueChange = { current = (it * 20).let(Math::round) / 20f },
+			value = MAX_THRESHOLD + MIN_THRESHOLD - current,
+			onValueChange = { current = ((MAX_THRESHOLD + MIN_THRESHOLD - it) * 20).let(Math::round) / 20f },
 			onValueChangeFinished = { onChange(current) },
-			valueRange = 0.4f..0.85f,
+			valueRange = MIN_THRESHOLD..MAX_THRESHOLD,
 			steps = 8
 		)
 	}
@@ -359,7 +365,7 @@ private fun TeamsTestDialog(viewModel: SettingsViewModel, threshold: Float, onDi
 
 /** Teams-Kanal je Fach hinterlegen */
 @Composable
-private fun TeamsChannelsGroup(viewModel: SettingsViewModel, channels: Map<String, String>) {
+private fun TeamsChannelsGroup(viewModel: SettingsViewModel, channels: Map<String, String>, modes: Map<String, TeamsMode>) {
 	val scope = rememberCoroutineScope()
 	val context = LocalContext.current
 	val elements by viewModel.elements.collectAsState()
@@ -374,10 +380,10 @@ private fun TeamsChannelsGroup(viewModel: SettingsViewModel, channels: Map<Strin
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_ai_category_channels), Modifier.searchTarget(R.string.feature_settings_mega_ai_category_channels)) {
 		Text(
-			stringResource(R.string.feature_settings_mega_ai_channels_hint),
+			stringResource(R.string.feature_settings_mega_ai_channels_hint) + "\n\n" + stringResource(R.string.feature_settings_mega_ai_channels_mode_hint),
 			style = MaterialTheme.typography.bodyMedium,
 			color = MaterialTheme.colorScheme.onSurfaceVariant,
-			modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_ai_mode_title).padding(horizontal = 16.dp, vertical = 8.dp)
 		)
 		if (mySubjects == null) LinearProgressIndicator(Modifier.fillMaxWidth().padding(16.dp))
 		else if (subjects.isEmpty()) Text(
@@ -390,13 +396,17 @@ private fun TeamsChannelsGroup(viewModel: SettingsViewModel, channels: Map<Strin
 			ListItem(
 				headlineContent = { Text(name) },
 				supportingContent = {
-					Text(stringResource(if (link != null) R.string.feature_settings_mega_ai_channel_set else R.string.feature_settings_mega_ai_channel_none))
+					Text(
+						stringResource(if (link != null) R.string.feature_settings_mega_ai_channel_set else R.string.feature_settings_mega_ai_channel_none) +
+							" · " + stringResource(modeShortLabel(modes[subject.shortName] ?: TeamsMode.DETECTED))
+					)
 				},
 				leadingContent = {
 					Icon(
 						MegaIcons.Group,
 						contentDescription = null,
-						tint = if (link != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+						tint = if (modes[subject.shortName] == TeamsMode.OFF) MaterialTheme.colorScheme.outline
+						else if (link != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
 					)
 				},
 				colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -408,12 +418,27 @@ private fun TeamsChannelsGroup(viewModel: SettingsViewModel, channels: Map<Strin
 	editing?.let { (short, name) ->
 		val clipboard = LocalClipboardManager.current
 		var input by remember(short) { mutableStateOf(channels[short].orEmpty()) }
+		var mode by remember(short) { mutableStateOf(modes[short] ?: TeamsMode.DETECTED) }
 		val normalized = TeamsChannels.normalizeLink(input)
 		MegaAlertDialog(
 			onDismissRequest = { editing = null },
 			title = { Text(stringResource(R.string.feature_settings_mega_ai_channel_title, name)) },
 			text = {
-				Column {
+				Column(Modifier.verticalScroll(rememberScrollState())) {
+					Text(stringResource(R.string.feature_settings_mega_ai_mode_title), style = MaterialTheme.typography.titleSmall)
+					TeamsMode.entries.reversed().forEach { option ->
+						Row(
+							verticalAlignment = Alignment.CenterVertically,
+							modifier = Modifier
+								.fillMaxWidth()
+								.clickable { mode = option }
+								.padding(vertical = 2.dp)
+						) {
+							RadioButton(selected = mode == option, onClick = { mode = option })
+							Text(stringResource(modeLabel(option)), style = MaterialTheme.typography.bodyMedium)
+						}
+					}
+					Spacer(Modifier.height(12.dp))
 					OutlinedTextField(
 						value = input,
 						onValueChange = { input = it },
@@ -443,9 +468,12 @@ private fun TeamsChannelsGroup(viewModel: SettingsViewModel, channels: Map<Strin
 			},
 			confirmButton = {
 				TextButton(
-					enabled = normalized != null,
+					enabled = input.isBlank() || normalized != null,
 					onClick = {
-						scope.launch { viewModel.setTeamsChannel(short, normalized) }
+						scope.launch {
+							viewModel.setTeamsChannel(short, normalized)
+							viewModel.setTeamsMode(short, mode)
+						}
 						editing = null
 					}
 				) { Text(stringResource(R.string.feature_settings_mega_ai_save)) }
@@ -455,4 +483,16 @@ private fun TeamsChannelsGroup(viewModel: SettingsViewModel, channels: Map<Strin
 			}
 		)
 	}
+}
+
+private fun modeLabel(mode: TeamsMode): Int = when (mode) {
+	TeamsMode.ALWAYS -> R.string.feature_settings_mega_ai_mode_always
+	TeamsMode.DETECTED -> R.string.feature_settings_mega_ai_mode_detected
+	TeamsMode.OFF -> R.string.feature_settings_mega_ai_mode_off
+}
+
+private fun modeShortLabel(mode: TeamsMode): Int = when (mode) {
+	TeamsMode.ALWAYS -> R.string.feature_settings_mega_ai_mode_always_short
+	TeamsMode.DETECTED -> R.string.feature_settings_mega_ai_mode_detected_short
+	TeamsMode.OFF -> R.string.feature_settings_mega_ai_mode_off_short
 }

@@ -21,20 +21,27 @@ class TeamsLookup @Inject constructor(
 	private val userSettings: UserSettingsDataSource,
 ) {
 	/**
-	 * @param subject Kurzname des Fachs (für den hinterlegten Kanal)
+	 * @param subject Kurzname des Fachs (für Kanal und Einstellung „immer / nur wenn erkannt / nie“)
 	 * @param texts Infotexte (Stunden-Info, Notiz der Lehrkraft, Hausaufgaben, Vertretungstext)
-	 * @return null, wenn weder ein Hinweis erkannt wurde noch ein Kanal hinterlegt ist
+	 * @return null, wenn der Knopf nicht erscheinen soll
 	 */
 	suspend fun lookup(subject: String?, texts: List<String>): TeamsInfo? {
-		val channels = runCatching { TeamsChannels.parse(userSettings.getSettings().first().teamsChannels) }.getOrDefault(emptyMap())
-		val channel = subject?.let { channels[it] }
+		if (!detector.isEnabled()) return null
+		val settings = runCatching { userSettings.getSettings().first() }.getOrNull()
+		val channel = subject?.let { TeamsChannels.parse(settings?.teamsChannels)[it] }
+		val mode = subject?.let { TeamsChannels.parseModes(settings?.teamsModes)[it] } ?: TeamsMode.DETECTED
+		when (mode) {
+			TeamsMode.OFF -> return null
+			TeamsMode.ALWAYS -> return TeamsInfo(null, channel)
+			TeamsMode.DETECTED -> {}
+		}
 		val hint = texts
 			.map { stripHtml(it) }
 			.filter { it.isNotBlank() }
 			.distinct()
 			.mapNotNull { runCatching { detector.check(it) }.getOrNull() }
 			.maxByOrNull { it.score }
-		if (hint == null && channel == null) return null
+			?: return null
 		return TeamsInfo(hint, channel)
 	}
 

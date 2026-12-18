@@ -3,7 +3,13 @@ package com.sapuseven.untis.feature.infocenter.pages
 import android.widget.Toast
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AssistChip
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.ui.Alignment
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,7 +30,7 @@ import com.sapuseven.untis.feature.infocenter.R
 import dagger.hilt.android.EntryPointAccessors
 
 /**
- * MEGA Untis: Teams-Knopf an einer Hausaufgabe, wenn ihr Text auf Teams verweist (lokale KI).
+ * MEGA Untis: kleiner Teams-Knopf an einer Hausaufgabe (wann er erscheint, stellt man je Fach ein).
  * Öffnet den hinterlegten Kanal des Fachs oder sonst die Teams-App.
  */
 @Composable
@@ -33,23 +39,32 @@ internal fun TeamsChip(subject: String?, texts: List<String>, modifier: Modifier
 	var info by remember { mutableStateOf<TeamsInfo?>(null) }
 	LaunchedEffect(subject, texts) {
 		val lookup = EntryPointAccessors.fromApplication(context.applicationContext, AiEntryPoint::class.java).teamsLookup()
-		info = runCatching { lookup.lookup(subject, texts) }.getOrNull()?.takeIf { it.hint != null }
+		info = runCatching { lookup.lookup(subject, texts) }.getOrNull()
 	}
 	val current = info ?: return
-	AssistChip(
+	Surface(
 		onClick = {
 			val ok = current.channel?.let { TeamsChannels.open(context, it) } ?: TeamsChannels.openApp(context)
 			if (!ok) Toast.makeText(context, R.string.feature_infocenter_mega_teams_missing, Toast.LENGTH_LONG).show()
 		},
-		label = {
+		shape = CircleShape,
+		color = MaterialTheme.colorScheme.surfaceContainerHigh,
+		contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+		modifier = modifier.padding(top = 6.dp)
+	) {
+		Row(
+			verticalAlignment = Alignment.CenterVertically,
+			modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+		) {
+			Icon(MegaIcons.Group, contentDescription = null, modifier = Modifier.size(14.dp))
+			Spacer(Modifier.width(5.dp))
 			Text(
 				stringResource(
 					if (current.channel != null) R.string.feature_infocenter_mega_teams_open_channel
 					else R.string.feature_infocenter_mega_teams_open
-				)
+				),
+				style = MaterialTheme.typography.labelSmall
 			)
-		},
-		leadingIcon = { Icon(MegaIcons.Group, contentDescription = null, modifier = Modifier.size(18.dp)) },
-		modifier = modifier.padding(top = 4.dp)
-	)
+		}
+	}
 }

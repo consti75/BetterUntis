@@ -192,10 +192,7 @@
 	<string name="feature_timetable_mega_greeting_christmas">God jul!</string>
 	<string name="feature_timetable_mega_greeting_new_year_eve">Godt nyttår – videre til %1$d!</string>
 	<string name="feature_timetable_mega_greeting_new_year">Godt nytt år %1$d!</string>
-	<string name="feature_timetable_mega_teams">Teams</string>
-	<string name="feature_timetable_mega_teams_hint">Henvisning til Teams</string>
 	<string name="feature_timetable_mega_teams_open">Åpne Teams</string>
 	<string name="feature_timetable_mega_teams_open_channel">Åpne kanalen i Teams</string>
 	<string name="feature_timetable_mega_teams_missing">Kunne ikke åpne Teams.</string>
-	<string name="feature_timetable_mega_teams_channel_tip">Tips: lagre Teams-kanalen for dette faget under Innstillinger → KI – da åpner knappen den direkte.</string>
 </resources>

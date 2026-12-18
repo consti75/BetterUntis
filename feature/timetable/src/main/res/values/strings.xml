@@ -628,10 +628,7 @@
     <string name="feature_timetable_mega_greeting_christmas">Merry Christmas!</string>
     <string name="feature_timetable_mega_greeting_new_year_eve">Happy New Year’s Eve – on to %1$d!</string>
     <string name="feature_timetable_mega_greeting_new_year">Happy New Year %1$d!</string>
-    <string name="feature_timetable_mega_teams">Teams</string>
-    <string name="feature_timetable_mega_teams_hint">Hint to Teams</string>
     <string name="feature_timetable_mega_teams_open">Open Teams</string>
     <string name="feature_timetable_mega_teams_open_channel">Open channel in Teams</string>
     <string name="feature_timetable_mega_teams_missing">Teams could not be opened.</string>
-    <string name="feature_timetable_mega_teams_channel_tip">Tip: save this subject’s Teams channel under Settings → AI – then the button opens it directly.</string>
 </resources>

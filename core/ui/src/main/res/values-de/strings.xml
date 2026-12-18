@@ -180,7 +180,6 @@
     <string name="core_ui_ai_hint_later">Du kannst das jederzeit unter Einstellungen → KI ändern.</string>
     <string name="core_ui_ai_hint_enable">Einschalten</string>
     <string name="core_ui_ai_hint_decline">Nein danke</string>
-    <string name="core_ui_mega_details_block_people">Lehrkraft, Klasse &amp; Raum</string>
     <string name="core_ui_mega_details_block_info">Hinweise</string>
     <string name="core_ui_mega_details_block_teams">Teams-Knopf</string>
     <string name="core_ui_mega_details_block_topic">Lehrstoff</string>
@@ -193,7 +192,9 @@
     <string name="core_ui_mega_details_layout_down">Nach unten</string>
     <string name="core_ui_mega_details_layout_hide_empty">Leere Karten ausblenden</string>
     <string name="core_ui_mega_details_layout_hide_empty_desc">z. B. „Kein Lehrstoff eingetragen“</string>
-    <string name="core_ui_mega_details_layout_reset">Standard wiederherstellen</string>
     <string name="core_ui_mega_details_layout_save">Speichern</string>
     <string name="core_ui_mega_details_layout_cancel">Abbrechen</string>
+    <string name="core_ui_mega_details_block_teacher">Lehrkraft</string>
+    <string name="core_ui_mega_details_block_class">Klasse</string>
+    <string name="core_ui_mega_details_block_room">Raum</string>
 </resources>

@@ -1,6 +1,29 @@
 package com.sapuseven.untis.feature.timetable.details
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -77,8 +100,9 @@ import com.sapuseven.untis.core.ui.R as CoreR
 
 /**
  * MEGA Untis: Stunden-Details anordnen – oben eine Live-Vorschau mit den echten Karten (genau so,
- * wie es später aussieht), unten die Einstellungen für den angetippten Block: anzeigen, verschieben
- * und Größe. Gespeichert wird erst mit „Speichern“.
+ * wie es später aussieht). Blöcke lassen sich dort mit dem Finger verschieben (gedrückt halten) und
+ * am Griff in der Breite ziehen; unten die Einstellungen für den gewählten Block: anzeigen, verschieben,
+ * Breite und Größe. Gespeichert wird erst mit „Speichern“.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,6 +121,17 @@ internal fun DetailsLayoutEditor(
 	var showEmpty by remember { mutableStateOf(initialShowEmpty) }
 	var selected by remember { mutableStateOf(initial.order.first()) }
 
+	// Ziehen in der Vorschau: Lage der Blöcke (bezogen auf die Fläche der Blöcke) und Finger
+	var grid by remember { mutableStateOf<LayoutCoordinates?>(null) }
+	val coords = remember { HashMap<DetailsBlock, LayoutCoordinates>() }
+	val bounds = remember { mutableStateMapOf<DetailsBlock, Rect>() }
+	var dragged by remember { mutableStateOf<DetailsBlock?>(null) }
+	var finger by remember { mutableStateOf(Offset.Zero) }
+	var grab by remember { mutableStateOf(Offset.Zero) }
+	var lastTarget by remember { mutableStateOf<DetailsBlock?>(null) }
+	val haptics = LocalHapticFeedback.current
+	val gapPx = with(LocalDensity.current) { BlockGap.toPx() }
+
 	MegaGlassPage {
 		Scaffold(
 			containerColor = megaScreenColor(),
@@ -109,6 +144,15 @@ internal fun DetailsLayoutEditor(
 						IconButton(onClick = onCancel) {
 							Icon(Icons.Outlined.Close, stringResource(CoreR.string.core_ui_mega_details_layout_cancel))
 						}
+					},
+					actions = {
+						TextButton(
+							onClick = {
+								layout = DetailsLayout()
+								showEmpty = false
+							},
+							enabled = !layout.isDefault() || showEmpty,
+						) { Text(stringResource(R.string.feature_timetable_mega_layout_reset), maxLines = 1) }
 					},
 				)
 			}
@@ -124,7 +168,13 @@ internal fun DetailsLayoutEditor(
 					stringResource(R.string.feature_timetable_mega_layout_preview),
 					style = MaterialTheme.typography.labelLarge,
 					color = MaterialTheme.colorScheme.primary,
-					modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 6.dp)
+					modifier = Modifier.padding(start = 24.dp, end = 24.dp)
+				)
+				Text(
+					stringResource(R.string.feature_timetable_mega_layout_hint),
+					style = MaterialTheme.typography.bodySmall,
+					color = MaterialTheme.colorScheme.onSurfaceVariant,
+					modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 2.dp, bottom = 6.dp)
 				)
 				Surface(
 					shape = RoundedCornerShape(28.dp),
@@ -138,7 +188,7 @@ internal fun DetailsLayoutEditor(
 					Column(
 						horizontalAlignment = Alignment.CenterHorizontally,
 						modifier = Modifier
-							.verticalScroll(rememberScrollState())
+							.verticalScroll(rememberScrollState(), enabled = dragged == null)
 							.padding(vertical = 12.dp)
 					) {
 						Text(
@@ -156,8 +206,99 @@ internal fun DetailsLayoutEditor(
 							lateness = lateness,
 							latenessAskAll = false,
 							latenessEnabled = latenessEnabled,
+							front = dragged,
+							modifier = Modifier.onGloballyPositioned { grid = it },
+							emptyContent = { block -> EmptyBlockPlaceholder(block) },
 							wrap = { block, content ->
-								PreviewBlock(selected = block == selected, onClick = { selected = block }, content = content)
+								val isDragged = dragged == block
+								Box(
+									Modifier.onGloballyPositioned { c ->
+										coords[block] = c
+										grid?.takeIf { it.isAttached }?.let { g -> bounds[block] = g.localBoundingBoxOf(c, false) }
+									}
+								) {
+									// sichtbarer Block – folgt beim Ziehen dem Finger
+									PreviewFrame(
+										selected = block == selected,
+										lifted = isDragged,
+										modifier = Modifier.graphicsLayer {
+											if (isDragged) {
+												val b = bounds[block] ?: return@graphicsLayer
+												translationX = finger.x - grab.x - b.left
+												translationY = finger.y - grab.y - b.top
+											}
+										},
+										content = content,
+									)
+									// fängt Antippen und Ziehen ab (die Knöpfe in der Vorschau reagieren nicht)
+									Box(
+										Modifier
+											.matchParentSize()
+											.pointerInput(block) { detectTapGestures { selected = block } }
+											.pointerInput(block) {
+												fun toGrid(local: Offset): Offset {
+													val g = grid
+													val c = coords[block]
+													return if (g != null && c != null && g.isAttached && c.isAttached) g.localPositionOf(c, local) else local
+												}
+												detectDragGesturesAfterLongPress(
+													onDragStart = { start ->
+														selected = block
+														finger = toGrid(start)
+														grab = finger - (bounds[block]?.topLeft ?: Offset.Zero)
+														lastTarget = null
+														dragged = block
+														haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+													},
+													onDragEnd = { dragged = null },
+													onDragCancel = { dragged = null },
+													onDrag = { change, _ ->
+														change.consume()
+														finger = toGrid(change.position)
+														// über der Mitte eines anderen Blocks? → dorthin rücken
+														val target = bounds.entries.firstOrNull { (other, rect) ->
+															other != block && other in layout.visible && rect.deflate(minOf(rect.width, rect.height) * 0.2f).contains(finger)
+														}?.key
+														if (target != null && target != lastTarget) {
+															layout = layout.moveTo(block, layout.order.indexOf(target))
+															haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+														}
+														lastTarget = target
+													},
+												)
+											}
+									)
+									// Griff rechts: Breite ziehen (rastet bei ⅓, ½, ⅔ und ganz ein)
+									if (block == selected && !isDragged) {
+										var startWidth by remember { mutableStateOf(0f) }
+										var moved by remember { mutableStateOf(0f) }
+										WidthHandle(
+											modifier = Modifier
+												.align(Alignment.CenterEnd)
+												.pointerInput(block) {
+													detectHorizontalDragGestures(
+														onDragStart = {
+															startWidth = bounds[block]?.width ?: 0f
+															moved = 0f
+														},
+														onHorizontalDrag = { change, amount ->
+															change.consume()
+															moved += amount
+															val unit = ((grid?.size?.width ?: 0) + gapPx) / DetailsLayout.FULL
+															if (unit > 0f) {
+																val units = ((startWidth + moved + gapPx) / unit).roundToInt().coerceIn(1, DetailsLayout.FULL)
+																val next = layout.withWidth(block, units)
+																if (next.widthOf(block) != layout.widthOf(block)) {
+																	layout = next
+																	haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+																}
+															}
+														},
+													)
+												}
+										)
+									}
+								}
 							}
 						)
 					}
@@ -220,19 +361,50 @@ internal fun DetailsLayoutEditor(
 							Switch(checked = shown, onCheckedChange = { layout = layout.toggle(selected) })
 						}
 
+						// Breite: ein Drittel, halb, zwei Drittel, ganz
+						Row(
+							verticalAlignment = Alignment.CenterVertically,
+							horizontalArrangement = Arrangement.spacedBy(6.dp),
+							modifier = Modifier.padding(start = 20.dp, end = 16.dp, top = 4.dp)
+						) {
+							Text(stringResource(R.string.feature_timetable_mega_layout_width), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+							DetailsLayout.WIDTHS.forEach { width ->
+								FilterChip(
+									selected = layout.widthOf(selected) == width,
+									onClick = { layout = layout.withWidth(selected, width) },
+									enabled = shown,
+									label = {
+										Text(
+											when (width) {
+												2 -> "⅓"
+												3 -> "½"
+												4 -> "⅔"
+												else -> stringResource(R.string.feature_timetable_mega_layout_width_full)
+											}
+										)
+									}
+								)
+							}
+						}
+
 						val size = layout.sizeOf(selected)
-						Row(Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp)) {
-							Text(stringResource(R.string.feature_timetable_mega_layout_size), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+						Row(
+							verticalAlignment = Alignment.CenterVertically,
+							modifier = Modifier.padding(start = 20.dp, end = 20.dp)
+						) {
+							Text(stringResource(R.string.feature_timetable_mega_layout_size), style = MaterialTheme.typography.bodyLarge)
+							Slider(
+								value = size.toFloat(),
+								onValueChange = { layout = layout.withSize(selected, (it / 5f).roundToInt() * 5) },
+								valueRange = DetailsLayout.MIN_SIZE.toFloat()..DetailsLayout.MAX_SIZE.toFloat(),
+								steps = (DetailsLayout.MAX_SIZE - DetailsLayout.MIN_SIZE) / 5 - 1,
+								enabled = shown,
+								modifier = Modifier
+									.weight(1f)
+									.padding(horizontal = 12.dp)
+							)
 							Text("$size %", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
 						}
-						Slider(
-							value = size.toFloat(),
-							onValueChange = { layout = layout.withSize(selected, (it / 5f).roundToInt() * 5) },
-							valueRange = DetailsLayout.MIN_SIZE.toFloat()..DetailsLayout.MAX_SIZE.toFloat(),
-							steps = (DetailsLayout.MAX_SIZE - DetailsLayout.MIN_SIZE) / 5 - 1,
-							enabled = shown,
-							modifier = Modifier.padding(horizontal = 16.dp)
-						)
 
 						HorizontalDivider(Modifier.padding(horizontal = 16.dp, vertical = 4.dp))
 						Row(
@@ -254,17 +426,11 @@ internal fun DetailsLayoutEditor(
 						}
 
 						Row(
-							horizontalArrangement = Arrangement.spacedBy(8.dp),
-							modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)
+							horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+							modifier = Modifier
+								.fillMaxWidth()
+								.padding(start = 16.dp, end = 16.dp, top = 4.dp)
 						) {
-							OutlinedButton(
-								onClick = {
-									layout = DetailsLayout()
-									showEmpty = false
-								},
-								enabled = !layout.isDefault() || showEmpty,
-								modifier = Modifier.weight(1f)
-							) { Text(stringResource(CoreR.string.core_ui_mega_details_layout_reset), maxLines = 1) }
 							OutlinedButton(onClick = onCancel) { Text(stringResource(CoreR.string.core_ui_mega_details_layout_cancel)) }
 							Button(onClick = { onSave(layout, showEmpty) }) { Text(stringResource(CoreR.string.core_ui_mega_details_layout_save)) }
 						}
@@ -275,19 +441,83 @@ internal fun DetailsLayoutEditor(
 	}
 }
 
-/** Block in der Vorschau: antippbar (die Knöpfe darin reagieren nicht) und farbig umrandet, wenn gewählt */
+/** Block in der Vorschau: farbig umrandet, wenn gewählt; hebt sich beim Ziehen leicht an */
 @Composable
-private fun PreviewBlock(selected: Boolean, onClick: () -> Unit, content: @Composable () -> Unit) {
+private fun PreviewFrame(selected: Boolean, lifted: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
 	val border by animateColorAsState(
 		if (selected) MaterialTheme.colorScheme.primary else Color.Transparent, label = "previewBorder"
 	)
-	Box(Modifier.padding(horizontal = 4.dp)) {
+	val lift by animateFloatAsState(if (lifted) 1f else 0f, label = "previewLift")
+	val shape = RoundedCornerShape(22.dp)
+	Box(
+		modifier
+			.graphicsLayer {
+				scaleX = 1f + 0.04f * lift
+				scaleY = 1f + 0.04f * lift
+				shadowElevation = 14.dp.toPx() * lift
+				this.shape = shape
+				alpha = 1f - 0.1f * lift
+			}
+	) {
 		content()
 		Box(
 			Modifier
 				.matchParentSize()
-				.border(2.dp, border, RoundedCornerShape(24.dp))
-				.clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+				.border(2.dp, border, shape)
+		)
+	}
+}
+
+/** Griff am rechten Rand des gewählten Blocks */
+@Composable
+private fun WidthHandle(modifier: Modifier) {
+	Box(
+		contentAlignment = Alignment.Center,
+		modifier = modifier
+			.padding(end = 2.dp)
+			.size(width = 22.dp, height = 44.dp)
+			.background(MaterialTheme.colorScheme.primary, RoundedCornerShape(11.dp))
+	) {
+		Icon(
+			painterResource(R.drawable.feature_timetable_mega_width_handle),
+			contentDescription = stringResource(R.string.feature_timetable_mega_layout_resize),
+			tint = MaterialTheme.colorScheme.onPrimary,
+			modifier = Modifier.size(18.dp)
+		)
+	}
+}
+
+/** Platzhalter für einen Block, der bei dieser Stunde gerade nichts zu zeigen hat */
+@Composable
+private fun EmptyBlockPlaceholder(block: DetailsBlock) {
+	val outline = MaterialTheme.colorScheme.outline
+	Column(
+		horizontalAlignment = Alignment.CenterHorizontally,
+		verticalArrangement = Arrangement.Center,
+		modifier = Modifier
+			.fillMaxWidth()
+			.fillBlockHeight()
+			.heightIn(min = 64.dp)
+			.drawBehind {
+				drawRoundRect(
+					color = outline,
+					cornerRadius = CornerRadius(20.dp.toPx()),
+					style = Stroke(width = 1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f)))
+				)
+			}
+			.padding(12.dp)
+	) {
+		Text(
+			stringResource(block.label),
+			style = MaterialTheme.typography.titleSmall,
+			textAlign = TextAlign.Center,
+			color = MaterialTheme.colorScheme.onSurfaceVariant
+		)
+		Text(
+			stringResource(R.string.feature_timetable_mega_layout_empty),
+			style = MaterialTheme.typography.bodySmall,
+			textAlign = TextAlign.Center,
+			color = MaterialTheme.colorScheme.onSurfaceVariant
 		)
 	}
 }

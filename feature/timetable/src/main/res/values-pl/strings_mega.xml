@@ -243,4 +243,10 @@
 	<string name="feature_timetable_mega_sample_teacher_note">Karta pracy jest w Teams.</string>
 	<string name="feature_timetable_mega_sample_homework">Podręcznik s. 42, zad. 3</string>
 	<string name="feature_timetable_mega_sample_my_note">Zabrać kalkulator</string>
+	<string name="feature_timetable_mega_layout_reset">Resetuj</string>
+	<string name="feature_timetable_mega_layout_hint">Dotknij, aby wybrać · przytrzymaj i przeciągnij, aby przesunąć · przeciągnij uchwyt po prawej, aby zmienić szerokość</string>
+	<string name="feature_timetable_mega_layout_width">Szerokość</string>
+	<string name="feature_timetable_mega_layout_width_full">Cała</string>
+	<string name="feature_timetable_mega_layout_empty">teraz puste</string>
+	<string name="feature_timetable_mega_layout_resize">Zmień szerokość</string>
 </resources>

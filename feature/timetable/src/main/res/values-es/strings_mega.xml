@@ -211,4 +211,10 @@
 	<string name="feature_timetable_mega_sample_teacher_note">La hoja de ejercicios está en Teams.</string>
 	<string name="feature_timetable_mega_sample_homework">Libro pág. 42, ejercicio 3</string>
 	<string name="feature_timetable_mega_sample_my_note">Traer calculadora</string>
+	<string name="feature_timetable_mega_layout_reset">Restablecer</string>
+	<string name="feature_timetable_mega_layout_hint">Toca para seleccionar · mantén pulsado y arrastra para mover · arrastra el tirador de la derecha para cambiar el ancho</string>
+	<string name="feature_timetable_mega_layout_width">Ancho</string>
+	<string name="feature_timetable_mega_layout_width_full">Completo</string>
+	<string name="feature_timetable_mega_layout_empty">vacío ahora</string>
+	<string name="feature_timetable_mega_layout_resize">Cambiar ancho</string>
 </resources>

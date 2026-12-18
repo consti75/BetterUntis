@@ -181,7 +181,6 @@
 	<string name="core_ui_ai_hint_later">Это можно изменить в любой момент в разделе Настройки → ИИ.</string>
 	<string name="core_ui_ai_hint_enable">Включить</string>
 	<string name="core_ui_ai_hint_decline">Нет, спасибо</string>
-	<string name="core_ui_mega_details_block_people">Учитель, класс и кабинет</string>
 	<string name="core_ui_mega_details_block_info">Примечания</string>
 	<string name="core_ui_mega_details_block_teams">Кнопка Teams</string>
 	<string name="core_ui_mega_details_block_topic">Тема урока</string>
@@ -194,7 +193,9 @@
 	<string name="core_ui_mega_details_layout_down">Вниз</string>
 	<string name="core_ui_mega_details_layout_hide_empty">Скрывать пустые карточки</string>
 	<string name="core_ui_mega_details_layout_hide_empty_desc">например, «Тема урока не указана»</string>
-	<string name="core_ui_mega_details_layout_reset">Сбросить по умолчанию</string>
 	<string name="core_ui_mega_details_layout_save">Сохранить</string>
 	<string name="core_ui_mega_details_layout_cancel">Отмена</string>
+	<string name="core_ui_mega_details_block_teacher">Учитель</string>
+	<string name="core_ui_mega_details_block_class">Класс</string>
+	<string name="core_ui_mega_details_block_room">Кабинет</string>
 </resources>

@@ -184,7 +184,6 @@
 	<string name="core_ui_ai_hint_later">Bunu istediğin zaman Ayarlar → Yapay zekâ bölümünden değiştirebilirsin.</string>
 	<string name="core_ui_ai_hint_enable">Aç</string>
 	<string name="core_ui_ai_hint_decline">Hayır, teşekkürler</string>
-	<string name="core_ui_mega_details_block_people">Öğretmen, sınıf ve derslik</string>
 	<string name="core_ui_mega_details_block_info">Notlar</string>
 	<string name="core_ui_mega_details_block_teams">Teams düğmesi</string>
 	<string name="core_ui_mega_details_block_topic">Ders konusu</string>
@@ -197,7 +196,9 @@
 	<string name="core_ui_mega_details_layout_down">Aşağı taşı</string>
 	<string name="core_ui_mega_details_layout_hide_empty">Boş kartları gizle</string>
 	<string name="core_ui_mega_details_layout_hide_empty_desc">ör. “Ders konusu girilmedi”</string>
-	<string name="core_ui_mega_details_layout_reset">Varsayılana döndür</string>
 	<string name="core_ui_mega_details_layout_save">Kaydet</string>
 	<string name="core_ui_mega_details_layout_cancel">İptal</string>
+	<string name="core_ui_mega_details_block_teacher">Öğretmen</string>
+	<string name="core_ui_mega_details_block_class">Sınıf</string>
+	<string name="core_ui_mega_details_block_room">Derslik</string>
 </resources>

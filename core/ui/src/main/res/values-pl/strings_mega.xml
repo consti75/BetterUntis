@@ -209,7 +209,6 @@
 	<string name="core_ui_ai_hint_later">Możesz to zmienić w każdej chwili w Ustawienia → AI.</string>
 	<string name="core_ui_ai_hint_enable">Włącz</string>
 	<string name="core_ui_ai_hint_decline">Nie, dziękuję</string>
-	<string name="core_ui_mega_details_block_people">Nauczyciel, klasa i sala</string>
 	<string name="core_ui_mega_details_block_info">Uwagi</string>
 	<string name="core_ui_mega_details_block_teams">Przycisk Teams</string>
 	<string name="core_ui_mega_details_block_topic">Temat lekcji</string>
@@ -222,7 +221,9 @@
 	<string name="core_ui_mega_details_layout_down">W dół</string>
 	<string name="core_ui_mega_details_layout_hide_empty">Ukryj puste karty</string>
 	<string name="core_ui_mega_details_layout_hide_empty_desc">np. „Nie wpisano tematu”</string>
-	<string name="core_ui_mega_details_layout_reset">Przywróć domyślne</string>
 	<string name="core_ui_mega_details_layout_save">Zapisz</string>
 	<string name="core_ui_mega_details_layout_cancel">Anuluj</string>
+	<string name="core_ui_mega_details_block_teacher">Nauczyciel</string>
+	<string name="core_ui_mega_details_block_class">Klasa</string>
+	<string name="core_ui_mega_details_block_room">Sala</string>
 </resources>

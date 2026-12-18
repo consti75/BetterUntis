@@ -205,4 +205,10 @@
 	<string name="feature_timetable_mega_sample_teacher_note">练习单在 Teams 里。</string>
 	<string name="feature_timetable_mega_sample_homework">课本第 42 页，第 3 题</string>
 	<string name="feature_timetable_mega_sample_my_note">带计算器</string>
+	<string name="feature_timetable_mega_layout_reset">重置</string>
+	<string name="feature_timetable_mega_layout_hint">点按选择 · 长按并拖动以移动 · 拖动右侧手柄更改宽度</string>
+	<string name="feature_timetable_mega_layout_width">宽度</string>
+	<string name="feature_timetable_mega_layout_width_full">整行</string>
+	<string name="feature_timetable_mega_layout_empty">当前为空</string>
+	<string name="feature_timetable_mega_layout_resize">更改宽度</string>
 </resources>

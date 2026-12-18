@@ -193,7 +193,6 @@
 	<string name="core_ui_ai_hint_later">Ezt bármikor módosíthatod a Beállítások → MI menüben.</string>
 	<string name="core_ui_ai_hint_enable">Bekapcsolás</string>
 	<string name="core_ui_ai_hint_decline">Nem, köszönöm</string>
-	<string name="core_ui_mega_details_block_people">Tanár, osztály és terem</string>
 	<string name="core_ui_mega_details_block_info">Megjegyzések</string>
 	<string name="core_ui_mega_details_block_teams">Teams gomb</string>
 	<string name="core_ui_mega_details_block_topic">Tananyag</string>
@@ -206,7 +205,9 @@
 	<string name="core_ui_mega_details_layout_down">Le</string>
 	<string name="core_ui_mega_details_layout_hide_empty">Üres kártyák elrejtése</string>
 	<string name="core_ui_mega_details_layout_hide_empty_desc">pl. „Nincs tananyag megadva”</string>
-	<string name="core_ui_mega_details_layout_reset">Alapértelmezés visszaállítása</string>
 	<string name="core_ui_mega_details_layout_save">Mentés</string>
 	<string name="core_ui_mega_details_layout_cancel">Mégse</string>
+	<string name="core_ui_mega_details_block_teacher">Tanár</string>
+	<string name="core_ui_mega_details_block_class">Osztály</string>
+	<string name="core_ui_mega_details_block_room">Terem</string>
 </resources>

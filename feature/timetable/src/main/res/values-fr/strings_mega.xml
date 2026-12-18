@@ -197,4 +197,10 @@
 	<string name="feature_timetable_mega_sample_teacher_note">La fiche d’exercices est dans Teams.</string>
 	<string name="feature_timetable_mega_sample_homework">Livre p. 42, exercice 3</string>
 	<string name="feature_timetable_mega_sample_my_note">Apporter une calculatrice</string>
+	<string name="feature_timetable_mega_layout_reset">Réinitialiser</string>
+	<string name="feature_timetable_mega_layout_hint">Touchez pour sélectionner · maintenez et faites glisser pour déplacer · faites glisser la poignée à droite pour changer la largeur</string>
+	<string name="feature_timetable_mega_layout_width">Largeur</string>
+	<string name="feature_timetable_mega_layout_width_full">Entier</string>
+	<string name="feature_timetable_mega_layout_empty">vide pour l’instant</string>
+	<string name="feature_timetable_mega_layout_resize">Modifier la largeur</string>
 </resources>

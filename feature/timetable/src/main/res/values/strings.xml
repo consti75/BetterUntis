@@ -639,4 +639,10 @@
     <string name="feature_timetable_mega_sample_teacher_note">The worksheet is in Teams.</string>
     <string name="feature_timetable_mega_sample_homework">Book p. 42, exercise 3</string>
     <string name="feature_timetable_mega_sample_my_note">Bring a calculator</string>
+    <string name="feature_timetable_mega_layout_reset">Reset</string>
+    <string name="feature_timetable_mega_layout_hint">Tap to select · hold and drag to move · drag the handle on the right to change the width</string>
+    <string name="feature_timetable_mega_layout_width">Width</string>
+    <string name="feature_timetable_mega_layout_width_full">Full</string>
+    <string name="feature_timetable_mega_layout_empty">empty right now</string>
+    <string name="feature_timetable_mega_layout_resize">Change width</string>
 </resources>

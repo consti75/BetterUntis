@@ -211,4 +211,10 @@
 	<string name="feature_timetable_mega_sample_teacher_note">A feladatlap a Teamsben van.</string>
 	<string name="feature_timetable_mega_sample_homework">Könyv 42. o., 3. feladat</string>
 	<string name="feature_timetable_mega_sample_my_note">Számológépet hozni</string>
+	<string name="feature_timetable_mega_layout_reset">Visszaállítás</string>
+	<string name="feature_timetable_mega_layout_hint">Koppints a kijelöléshez · tartsd lenyomva és húzd az áthelyezéshez · a jobb oldali fogantyút húzva változik a szélesség</string>
+	<string name="feature_timetable_mega_layout_width">Szélesség</string>
+	<string name="feature_timetable_mega_layout_width_full">Teljes</string>
+	<string name="feature_timetable_mega_layout_empty">most üres</string>
+	<string name="feature_timetable_mega_layout_resize">Szélesség módosítása</string>
 </resources>

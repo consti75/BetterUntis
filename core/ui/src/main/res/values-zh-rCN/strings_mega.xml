@@ -193,7 +193,6 @@
 	<string name="core_ui_ai_hint_later">你可以随时在 设置 → AI 中更改。</string>
 	<string name="core_ui_ai_hint_enable">开启</string>
 	<string name="core_ui_ai_hint_decline">不用了，谢谢</string>
-	<string name="core_ui_mega_details_block_people">教师、班级和教室</string>
 	<string name="core_ui_mega_details_block_info">提示</string>
 	<string name="core_ui_mega_details_block_teams">Teams 按钮</string>
 	<string name="core_ui_mega_details_block_topic">授课内容</string>
@@ -206,7 +205,9 @@
 	<string name="core_ui_mega_details_layout_down">下移</string>
 	<string name="core_ui_mega_details_layout_hide_empty">隐藏空卡片</string>
 	<string name="core_ui_mega_details_layout_hide_empty_desc">例如“未填写授课内容”</string>
-	<string name="core_ui_mega_details_layout_reset">恢复默认</string>
 	<string name="core_ui_mega_details_layout_save">保存</string>
 	<string name="core_ui_mega_details_layout_cancel">取消</string>
+	<string name="core_ui_mega_details_block_teacher">教师</string>
+	<string name="core_ui_mega_details_block_class">班级</string>
+	<string name="core_ui_mega_details_block_room">教室</string>
 </resources>

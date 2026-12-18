@@ -618,4 +618,10 @@
     <string name="feature_timetable_mega_sample_teacher_note">Das Arbeitsblatt liegt in Teams.</string>
     <string name="feature_timetable_mega_sample_homework">Buch S. 42, Aufgabe 3</string>
     <string name="feature_timetable_mega_sample_my_note">Taschenrechner mitbringen</string>
+    <string name="feature_timetable_mega_layout_reset">Zurücksetzen</string>
+    <string name="feature_timetable_mega_layout_hint">Antippen zum Auswählen · gedrückt halten und ziehen zum Verschieben · am Griff rechts ziehen für die Breite</string>
+    <string name="feature_timetable_mega_layout_width">Breite</string>
+    <string name="feature_timetable_mega_layout_width_full">Ganz</string>
+    <string name="feature_timetable_mega_layout_empty">gerade leer</string>
+    <string name="feature_timetable_mega_layout_resize">Breite ändern</string>
 </resources>

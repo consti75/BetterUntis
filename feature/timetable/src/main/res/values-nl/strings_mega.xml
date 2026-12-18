@@ -222,4 +222,10 @@
 	<string name="feature_timetable_mega_sample_teacher_note">Het werkblad staat in Teams.</string>
 	<string name="feature_timetable_mega_sample_homework">Boek blz. 42, opdracht 3</string>
 	<string name="feature_timetable_mega_sample_my_note">Rekenmachine meenemen</string>
+	<string name="feature_timetable_mega_layout_reset">Herstellen</string>
+	<string name="feature_timetable_mega_layout_hint">Tik om te selecteren · houd vast en sleep om te verplaatsen · sleep de greep rechts om de breedte te wijzigen</string>
+	<string name="feature_timetable_mega_layout_width">Breedte</string>
+	<string name="feature_timetable_mega_layout_width_full">Volledig</string>
+	<string name="feature_timetable_mega_layout_empty">nu leeg</string>
+	<string name="feature_timetable_mega_layout_resize">Breedte wijzigen</string>
 </resources>

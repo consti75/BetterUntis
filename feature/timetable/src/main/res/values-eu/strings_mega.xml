@@ -206,4 +206,10 @@
 	<string name="feature_timetable_mega_sample_teacher_note">Ariketa-orria Teams-en dago.</string>
 	<string name="feature_timetable_mega_sample_homework">Liburua 42. or., 3. ariketa</string>
 	<string name="feature_timetable_mega_sample_my_note">Kalkulagailua ekarri</string>
+	<string name="feature_timetable_mega_layout_reset">Berrezarri</string>
+	<string name="feature_timetable_mega_layout_hint">Ukitu hautatzeko · eutsi eta arrastatu mugitzeko · arrastatu eskuineko heldulekua zabalera aldatzeko</string>
+	<string name="feature_timetable_mega_layout_width">Zabalera</string>
+	<string name="feature_timetable_mega_layout_width_full">Osoa</string>
+	<string name="feature_timetable_mega_layout_empty">hutsik orain</string>
+	<string name="feature_timetable_mega_layout_resize">Aldatu zabalera</string>
 </resources>

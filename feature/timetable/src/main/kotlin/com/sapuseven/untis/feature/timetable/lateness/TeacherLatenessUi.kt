@@ -98,7 +98,7 @@ internal fun TeacherLatenessCard(
 	val over = TeacherLatenessCalculator.isOver(period.endDateTime, now)
 	var showAll by remember { mutableStateOf(false) }
 
-	Column(modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+	Column(modifier) {
 		SectionCard(
 			icon = painterResource(R.drawable.feature_timetable_mega_lateness),
 			title = stringResource(R.string.feature_timetable_mega_lateness_title),

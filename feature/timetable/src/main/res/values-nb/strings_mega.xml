@@ -203,4 +203,10 @@
 	<string name="feature_timetable_mega_sample_teacher_note">Arbeidsarket ligger i Teams.</string>
 	<string name="feature_timetable_mega_sample_homework">Bok s. 42, oppgave 3</string>
 	<string name="feature_timetable_mega_sample_my_note">Ta med kalkulator</string>
+	<string name="feature_timetable_mega_layout_reset">Tilbakestill</string>
+	<string name="feature_timetable_mega_layout_hint">Trykk for å velge · hold og dra for å flytte · dra håndtaket til høyre for å endre bredden</string>
+	<string name="feature_timetable_mega_layout_width">Bredde</string>
+	<string name="feature_timetable_mega_layout_width_full">Hel</string>
+	<string name="feature_timetable_mega_layout_empty">tom akkurat nå</string>
+	<string name="feature_timetable_mega_layout_resize">Endre bredde</string>
 </resources>

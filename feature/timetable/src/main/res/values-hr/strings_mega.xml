@@ -205,4 +205,10 @@
 	<string name="feature_timetable_mega_sample_teacher_note">Radni list nalazi se u Teamsu.</string>
 	<string name="feature_timetable_mega_sample_homework">Udžbenik str. 42, zadatak 3</string>
 	<string name="feature_timetable_mega_sample_my_note">Ponijeti kalkulator</string>
+	<string name="feature_timetable_mega_layout_reset">Vrati zadano</string>
+	<string name="feature_timetable_mega_layout_hint">Dodirni za odabir · drži i povuci za premještanje · povuci ručku desno za promjenu širine</string>
+	<string name="feature_timetable_mega_layout_width">Širina</string>
+	<string name="feature_timetable_mega_layout_width_full">Cijela</string>
+	<string name="feature_timetable_mega_layout_empty">trenutačno prazno</string>
+	<string name="feature_timetable_mega_layout_resize">Promijeni širinu</string>
 </resources>

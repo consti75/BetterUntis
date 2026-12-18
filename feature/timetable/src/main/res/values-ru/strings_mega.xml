@@ -215,4 +215,10 @@
 	<string name="feature_timetable_mega_sample_teacher_note">Рабочий лист находится в Teams.</string>
 	<string name="feature_timetable_mega_sample_homework">Учебник, с. 42, упр. 3</string>
 	<string name="feature_timetable_mega_sample_my_note">Взять калькулятор</string>
+	<string name="feature_timetable_mega_layout_reset">Сбросить</string>
+	<string name="feature_timetable_mega_layout_hint">Нажмите, чтобы выбрать · удерживайте и перетаскивайте, чтобы переместить · тяните ручку справа, чтобы изменить ширину</string>
+	<string name="feature_timetable_mega_layout_width">Ширина</string>
+	<string name="feature_timetable_mega_layout_width_full">Вся</string>
+	<string name="feature_timetable_mega_layout_empty">сейчас пусто</string>
+	<string name="feature_timetable_mega_layout_resize">Изменить ширину</string>
 </resources>

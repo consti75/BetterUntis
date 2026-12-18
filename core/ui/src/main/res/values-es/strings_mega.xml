@@ -185,7 +185,6 @@
 	<string name="core_ui_ai_hint_later">Puedes cambiarlo cuando quieras en Ajustes → IA.</string>
 	<string name="core_ui_ai_hint_enable">Activar</string>
 	<string name="core_ui_ai_hint_decline">No, gracias</string>
-	<string name="core_ui_mega_details_block_people">Profesor, clase y aula</string>
 	<string name="core_ui_mega_details_block_info">Avisos</string>
 	<string name="core_ui_mega_details_block_teams">Botón de Teams</string>
 	<string name="core_ui_mega_details_block_topic">Contenido de la clase</string>
@@ -198,7 +197,9 @@
 	<string name="core_ui_mega_details_layout_down">Bajar</string>
 	<string name="core_ui_mega_details_layout_hide_empty">Ocultar tarjetas vacías</string>
 	<string name="core_ui_mega_details_layout_hide_empty_desc">p. ej. «No hay contenido registrado»</string>
-	<string name="core_ui_mega_details_layout_reset">Restablecer</string>
 	<string name="core_ui_mega_details_layout_save">Guardar</string>
 	<string name="core_ui_mega_details_layout_cancel">Cancelar</string>
+	<string name="core_ui_mega_details_block_teacher">Profesor</string>
+	<string name="core_ui_mega_details_block_class">Clase</string>
+	<string name="core_ui_mega_details_block_room">Aula</string>
 </resources>

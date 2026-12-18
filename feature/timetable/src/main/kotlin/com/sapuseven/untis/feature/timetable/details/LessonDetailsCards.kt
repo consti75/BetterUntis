@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -116,7 +117,14 @@ internal fun shownTeamsKeys(period: Period, state: LessonDetailsState?, blocks: 
 	return keys
 }
 
-private val BlockPadding = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+private val BlockPadding = Modifier
+
+/** MEGA Untis: Block steht neben anderen in einer Zeile → Karte so hoch wie die höchste der Zeile */
+internal val LocalFillBlockHeight = androidx.compose.runtime.staticCompositionLocalOf { false }
+
+@Composable
+internal fun Modifier.fillBlockHeight(): Modifier =
+	if (LocalFillBlockHeight.current) this.then(Modifier.fillMaxHeight()) else this
 
 /** Hinweise (z. B. Vertretungstext) */
 @Composable
@@ -422,7 +430,9 @@ internal fun SectionCard(
 		shape = RoundedCornerShape(20.dp),
 		colors = megaCardColors(CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)),
 		border = megaCardBorder(),
-		modifier = Modifier.fillMaxWidth()
+		modifier = Modifier
+			.fillMaxWidth()
+			.fillBlockHeight()
 	) {
 		Column(Modifier.padding(16.dp)) {
 			Row(verticalAlignment = Alignment.CenterVertically) {

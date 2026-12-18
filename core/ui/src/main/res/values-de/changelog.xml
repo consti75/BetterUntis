@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_12">
+        <item>Stunden-Details frei anordnen: in der Live-Vorschau eine Karte gedrückt halten und mit dem Finger verschieben – am Griff rechts ziehen macht sie ⅓, ½, ⅔ oder ganz breit. Schmale Karten stehen nebeneinander</item>
+        <item>Lehrkraft, Klasse und Raum sind jetzt drei einzelne Blöcke – jeder lässt sich für sich verschieben, in der Größe ändern und ausblenden</item>
+        <item>Blöcke, die bei dieser Stunde leer sind, erscheinen in der Vorschau als gestrichelte Platzhalter – so kannst du sie trotzdem platzieren</item>
+        <item>„Zurücksetzen“ steht jetzt oben im Editor und wird nicht mehr abgeschnitten</item>
+        <item>Glas-Optik: das extra Pop-up ist weg – alle Regler stehen wieder direkt auf der Einstellungsseite, und die Vorschau bleibt beim Scrollen oben stehen</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_11">
         <item>Stunden-Details mit Live-Vorschau anordnen: oben siehst du die echten Karten – eine antippen, dann verschieben, ausblenden oder größer und kleiner machen</item>
         <item>Leere Karten sind jetzt standardmäßig ausgeblendet – z. B. „Kein Lehrstoff eingetragen“. Ohne eigene Notiz gibt es nur noch einen kleinen Knopf</item>

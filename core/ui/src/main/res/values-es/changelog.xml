@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_12">
+        <item>Ordena los detalles de la clase con libertad: en la vista previa en vivo, mantén pulsada una tarjeta y arrástrala con el dedo; arrastra el tirador de la derecha para hacerla de ⅓, ½, ⅔ o de ancho completo. Las tarjetas estrechas quedan una al lado de otra</item>
+        <item>Profesor, clase y aula son ahora tres bloques separados: cada uno se puede mover, cambiar de tamaño y ocultar por sí solo</item>
+        <item>Los bloques vacíos en esta clase aparecen en la vista previa como marcadores discontinuos, para que puedas colocarlos igualmente</item>
+        <item>«Restablecer» está ahora arriba en el editor y ya no aparece cortado</item>
+        <item>Aspecto de cristal: la ventana emergente extra ha desaparecido; todos los controles vuelven a estar directamente en la página de ajustes y la vista previa se queda arriba al desplazarte</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_11">
         <item>Ordena los detalles de la clase con vista previa en vivo: arriba ves las tarjetas reales; toca una y luego muévela, ocúltala o hazla más grande o más pequeña</item>
         <item>Las tarjetas vacías ahora se ocultan por defecto, p. ej. «No hay contenido registrado». Sin nota propia solo queda un pequeño botón</item>

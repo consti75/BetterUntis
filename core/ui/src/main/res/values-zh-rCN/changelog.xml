@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_12">
+        <item>自由排列课程详情：在实时预览中长按卡片并用手指拖动——拖动右侧手柄可设为 ⅓、½、⅔ 或整行宽。窄卡片并排显示</item>
+        <item>教师、班级和教室现在是三个独立的块——每个都可以单独移动、调整大小和隐藏</item>
+        <item>本节课为空的块在预览中显示为虚线占位框，你仍然可以摆放它们</item>
+        <item>“重置”现在位于编辑器顶部，不再被截断</item>
+        <item>玻璃效果：多余的弹窗已移除——所有滑块重新直接位于设置页面上，滚动时预览固定在顶部</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_11">
         <item>带实时预览地排列课程详情：上方显示真实卡片——点按一张，即可移动、隐藏或放大缩小</item>
         <item>空卡片现在默认隐藏——例如“未填写授课内容”。没有自己的笔记时只显示一个小按钮</item>

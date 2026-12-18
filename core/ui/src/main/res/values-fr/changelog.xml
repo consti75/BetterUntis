@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_12">
+        <item>Organise librement les détails du cours : dans l’aperçu en direct, maintiens une carte et fais-la glisser avec le doigt – la poignée à droite la rend large d’⅓, ½, ⅔ ou pleine largeur. Les cartes étroites se placent côte à côte</item>
+        <item>Enseignant, classe et salle sont maintenant trois blocs séparés – chacun peut être déplacé, redimensionné et masqué séparément</item>
+        <item>Les blocs vides pour ce cours apparaissent dans l’aperçu en pointillés, pour que tu puisses quand même les placer</item>
+        <item>« Réinitialiser » se trouve maintenant en haut de l’éditeur et n’est plus coupé</item>
+        <item>Effet verre : la fenêtre supplémentaire a disparu – tous les curseurs sont de nouveau directement sur la page des réglages, et l’aperçu reste en haut pendant le défilement</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_11">
         <item>Organise les détails du cours avec un aperçu en direct : en haut tu vois les vraies cartes – touches-en une, puis déplace-la, masque-la ou agrandis-la ou réduis-la</item>
         <item>Les cartes vides sont maintenant masquées par défaut – p. ex. « Aucun contenu saisi ». Sans note perso, il ne reste qu’un petit bouton</item>

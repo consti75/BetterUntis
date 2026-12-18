@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_12">
+        <item>Swobodnie układaj szczegóły lekcji: w podglądzie na żywo przytrzymaj kartę i przeciągnij ją palcem – uchwyt po prawej zmienia szerokość na ⅓, ½, ⅔ lub całą. Wąskie karty stoją obok siebie</item>
+        <item>Nauczyciel, klasa i sala to teraz trzy osobne bloki – każdy można osobno przesuwać, zmieniać jego rozmiar i ukrywać</item>
+        <item>Bloki puste dla tej lekcji pojawiają się w podglądzie jako przerywane miejsca, więc i tak możesz je ustawić</item>
+        <item>„Resetuj” jest teraz u góry edytora i nie jest już ucięte</item>
+        <item>Efekt szkła: dodatkowe okienko zniknęło – wszystkie suwaki są znowu bezpośrednio na stronie ustawień, a podgląd zostaje u góry podczas przewijania</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_11">
         <item>Układaj szczegóły lekcji z podglądem na żywo: u góry widzisz prawdziwe karty – dotknij jednej, a potem przesuń ją, ukryj albo powiększ lub pomniejsz</item>
         <item>Puste karty są teraz domyślnie ukryte – np. „Nie wpisano tematu”. Bez własnej notatki zostaje tylko mały przycisk</item>

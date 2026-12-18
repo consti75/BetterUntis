@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_12">
+        <item>Slobodno rasporedi detalje sata: u pregledu uživo drži karticu i povuci je prstom – povlačenjem ručke desno postaje široka ⅓, ½, ⅔ ili cijela. Uske kartice stoje jedna uz drugu</item>
+        <item>Nastavnik, razred i učionica sada su tri zasebna bloka – svaki se može zasebno pomicati, mijenjati veličinu i skrivati</item>
+        <item>Blokovi koji su za ovaj sat prazni u pregledu se prikazuju kao isprekidani rezervirani prostori, pa ih ipak možeš smjestiti</item>
+        <item>„Vrati zadano” sada je gore u uređivaču i više nije odrezano</item>
+        <item>Stakleni izgled: dodatni skočni prozor je uklonjen – svi klizači opet su izravno na stranici postavki, a pregled ostaje gore dok se pomičeš</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_11">
         <item>Rasporedi detalje sata uz pregled uživo: gore vidiš prave kartice – dodirni jednu pa je pomakni, sakrij ili povećaj i smanji</item>
         <item>Prazne kartice sada su zadano skrivene – npr. „Nema unesene teme”. Bez vlastite bilješke ostaje samo mali gumb</item>

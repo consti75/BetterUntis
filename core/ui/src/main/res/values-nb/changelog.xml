@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_12">
+        <item>Ordne timedetaljene fritt: i forhåndsvisningen holder du inne et kort og drar det med fingeren – dra håndtaket til høyre for å gjøre det ⅓, ½, ⅔ eller helt bredt. Smale kort står ved siden av hverandre</item>
+        <item>Lærer, klasse og rom er nå tre separate blokker – hver kan flyttes, endre størrelse og skjules for seg</item>
+        <item>Blokker som er tomme for denne timen vises som stiplede plassholdere i forhåndsvisningen, så du likevel kan plassere dem</item>
+        <item>«Tilbakestill» står nå øverst i redigeringen og blir ikke lenger kuttet av</item>
+        <item>Glassutseende: det ekstra popup-vinduet er borte – alle glidebrytere er igjen direkte på innstillingssiden, og forhåndsvisningen blir stående øverst når du ruller</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_11">
         <item>Ordne timedetaljene med direkte forhåndsvisning: øverst ser du de ekte kortene – trykk på ett, og flytt det, skjul det eller gjør det større eller mindre</item>
         <item>Tomme kort er nå skjult som standard – f.eks. «Ingen lærestoff registrert». Uten eget notat er det bare en liten knapp</item>

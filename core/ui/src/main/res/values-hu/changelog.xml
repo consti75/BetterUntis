@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_12">
+        <item>Az óra részletei szabadon rendezhetők: az élő előnézetben tarts lenyomva egy kártyát, és húzd az ujjaddal – a jobb oldali fogantyúval ⅓, ½, ⅔ vagy teljes szélességű lesz. A keskeny kártyák egymás mellé kerülnek</item>
+        <item>A tanár, az osztály és a terem mostantól három külön blokk – mindegyik külön mozgatható, átméretezhető és elrejthető</item>
+        <item>Az ennél az óránál üres blokkok szaggatott helyőrzőként jelennek meg az előnézetben, így mégis elhelyezheted őket</item>
+        <item>A „Visszaállítás” most a szerkesztő tetején van, és már nem vágódik le</item>
+        <item>Üveghatás: a külön felugró ablak megszűnt – minden csúszka újra közvetlenül a beállítások oldalán van, az előnézet görgetéskor fent marad</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_11">
         <item>Az óra részleteinek elrendezése élő előnézettel: fent a valódi kártyákat látod – koppints egyre, majd mozgasd, rejtsd el, vagy tedd nagyobbá vagy kisebbé</item>
         <item>Az üres kártyák mostantól alapból rejtve vannak – pl. „Nincs tananyag megadva”. Saját jegyzet nélkül csak egy kis gomb marad</item>

@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_12">
+        <item>Lesdetails vrij indelen: houd in de livevoorbeeld een kaart vast en sleep hem met je vinger – met de greep rechts wordt hij ⅓, ½, ⅔ of volledig breed. Smalle kaarten staan naast elkaar</item>
+        <item>Docent, klas en lokaal zijn nu drie aparte blokken – elk kan apart worden verplaatst, van grootte veranderd en verborgen</item>
+        <item>Blokken die bij deze les leeg zijn, verschijnen in het voorbeeld als gestippelde plaatshouders, zodat je ze toch kunt plaatsen</item>
+        <item>‘Herstellen’ staat nu bovenaan in de editor en wordt niet meer afgekapt</item>
+        <item>Glaslook: de extra pop-up is weg – alle schuifregelaars staan weer direct op de instellingenpagina en het voorbeeld blijft bovenaan staan tijdens het scrollen</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_11">
         <item>Lesdetails ordenen met live voorbeeld: bovenaan zie je de echte kaarten – tik er een aan en verplaats, verberg of vergroot of verklein hem</item>
         <item>Lege kaarten worden nu standaard verborgen – bijv. ‘Geen lesstof ingevoerd’. Zonder eigen notitie is er alleen nog een kleine knop</item>

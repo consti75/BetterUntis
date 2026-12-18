@@ -60,7 +60,7 @@ everyday school life are mine.
 - Week view; substitutions, room changes, cancellations and exams are marked in colour
 - The current and next lesson at the top with the time left, plus a holiday countdown
 - Lesson details with topic, homework and links; your own notes for a lesson, with a reminder if you like
-- Arrange, hide and resize the cards in the lesson details with a live preview; empty cards stay hidden
+- Arrange the lesson details freely with a live preview: drag cards with your finger, make them ⅓, ½, ⅔ or full width and change their size – teacher, class and room are separate cards; empty cards stay hidden
 - Your own colours and pictures per subject, many colour palettes, hide subjects
 - Home screen widgets
 

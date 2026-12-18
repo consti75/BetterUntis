@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_12">
+        <item>Klasearen xehetasunak libreki antolatu: zuzeneko aurrebistan, eutsi txartel bati eta arrastatu hatzarekin – eskuineko heldulekua arrastatuz ⅓, ½, ⅔ edo zabalera osokoa bihurtzen da. Txartel estuak bata bestearen ondoan geratzen dira</item>
+        <item>Irakaslea, taldea eta gela orain hiru bloke bereizi dira – bakoitza bere aldetik mugitu, tamainaz aldatu eta ezkutatu daiteke</item>
+        <item>Klase honetan hutsik dauden blokeak marra etenezko leku-markatzaile gisa agertzen dira aurrebistan, hala ere kokatu ahal izateko</item>
+        <item>«Berrezarri» orain editorearen goialdean dago eta ez da gehiago mozten</item>
+        <item>Beira-itxura: leiho gehigarria kendu da – graduatzaile guztiak berriro ezarpenen orrian bertan daude, eta aurrebista goian geratzen da korritzean</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_11">
         <item>Klasearen xehetasunak zuzeneko aurrebistarekin antolatu: goian benetako txartelak ikusten dituzu – ukitu bat, eta mugitu, ezkutatu edo handiagoa edo txikiagoa egin</item>
         <item>Txartel hutsak orain lehenespenez ezkutatuta daude – adib. «Ez dago edukirik». Zure oharrik gabe botoi txiki bat baino ez dago</item>

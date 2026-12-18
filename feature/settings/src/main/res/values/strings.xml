@@ -943,10 +943,4 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_ai_category_search">Settings search</string>
     <string name="feature_settings_mega_ai_search">Smart settings search</string>
     <string name="feature_settings_mega_ai_search_desc">Also finds settings when you use other words – e.g. “phone should be quiet” finds muting during lessons. Shown as “Best matches”</string>
-    <string name="feature_settings_mega_glass_style">Glass style</string>
-    <string name="feature_settings_mega_glass_style_desc">Opacity, blur, light edge and colour strength with a live preview</string>
-    <string name="feature_settings_mega_glass_style_summary">Opacity %1$d %% · blur %2$d dp · light edge %3$d %% – tap for the live preview</string>
-    <string name="feature_settings_mega_glass_style_reset">Reset</string>
-    <string name="feature_settings_mega_glass_style_cancel">Cancel</string>
-    <string name="feature_settings_mega_glass_style_ok">OK</string>
 </resources>

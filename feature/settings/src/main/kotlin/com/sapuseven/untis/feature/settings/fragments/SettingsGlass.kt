@@ -19,8 +19,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -39,6 +37,7 @@ import com.sapuseven.compose.protostore.ui.preferences.ColorPreference
 import com.sapuseven.untis.feature.settings.preference.ListPreference
 import com.sapuseven.compose.protostore.ui.preferences.Preference
 import com.sapuseven.untis.feature.settings.preference.PreferenceGroup
+import com.sapuseven.compose.protostore.ui.preferences.SliderPreference
 import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
 import com.sapuseven.untis.core.datastore.model.GlassColorMode
 import com.sapuseven.untis.core.datastore.model.UserSettings
@@ -72,8 +71,6 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 	val context = LocalContext.current
 	val scope = rememberCoroutineScope()
 	val colorMode = settings?.megaGlassColorMode ?: GlassColorMode.GLASS_COLOR_THEME
-
-	GlassPreview(settings)
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_glass_group_general)) {
 		// Experimentell: Glas-Optik der Leiste in der ganzen App
@@ -165,6 +162,21 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 
 		}
 
+		if (colorMode != GlassColorMode.GLASS_COLOR_PLAIN) {
+			SliderPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_glass_color_strength)) },
+				summary = { Text(stringResource(R.string.feature_settings_mega_glass_color_strength_desc)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_color_strength),
+				valueRange = 0f..200f,
+				steps = 19,
+				showSeekBarValue = true,
+				settingsDataSource = data,
+				value = { it.megaGlassColorStrength.toFloat() },
+				onValueChange = { megaGlassColorStrength = it.roundToInt() }
+			)
+
+		}
+
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_glass_tint)) },
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_tint),
@@ -177,48 +189,45 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 	}
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_glass_group_glass)) {
-		// MEGA Untis: Glas-Stil mit Live-Vorschau (wie bei Morphe) – Deckkraft, Unschärfe, Lichtkante, Farbstärke
-		var styleDialog by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
-		Preference(
-			title = {
-				Text(stringResource(R.string.feature_settings_mega_glass_style), fontWeight = FontWeight.Bold)
-			},
-			modifier = Modifier
-				.searchTarget(R.string.feature_settings_mega_glass_style)
-				.searchTarget(R.string.feature_settings_mega_glass_opacity)
-				.searchTarget(R.string.feature_settings_mega_glass_blur_radius)
-				.searchTarget(R.string.feature_settings_mega_glass_rim)
-				.searchTarget(R.string.feature_settings_mega_glass_color_strength),
-			summary = {
-				settings?.let {
-					Text(
-						stringResource(
-							R.string.feature_settings_mega_glass_style_summary,
-							it.megaGlassOpacity, it.megaGlassBlurRadius, it.megaGlassRim
-						)
-					)
-				}
-			},
-			leadingContent = { Icon(painterResource(R.drawable.settings_timetable_format_paint), null) },
-			onClick = { styleDialog = true }
+		SliderPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_glass_opacity)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_glass_opacity_desc)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_opacity),
+			valueRange = 0f..100f,
+			steps = 19,
+			showSeekBarValue = true,
+			settingsDataSource = data,
+			value = { it.megaGlassOpacity.toFloat() },
+			onValueChange = { megaGlassOpacity = it.roundToInt() }
 		)
-		if (styleDialog) settings?.let { current ->
-			GlassStyleDialog(
-				settings = current,
-				onDismiss = { styleDialog = false },
-				onSave = { opacity, blurRadius, rim, strength ->
-					scope.launch {
-						data.updateSettings {
-							megaGlassOpacity = opacity
-							megaGlassBlurRadius = blurRadius
-							megaGlassRim = rim
-							megaGlassColorStrength = strength
-						}
-					}
-					styleDialog = false
-				}
+
+		// Stärke der Unschärfe nur, wenn die Unschärfe an ist
+		if (settings?.megaGlassBlur != false) {
+			SliderPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_glass_blur_radius)) },
+				summary = { Text(stringResource(R.string.feature_settings_mega_glass_blur_radius_desc)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_blur_radius),
+				valueRange = 0f..40f,
+				steps = 19,
+				showSeekBarValue = true,
+				settingsDataSource = data,
+				value = { it.megaGlassBlurRadius.toFloat() },
+				onValueChange = { megaGlassBlurRadius = it.roundToInt() }
 			)
+
 		}
+
+		SliderPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_glass_rim)) },
+			summary = { Text(stringResource(R.string.feature_settings_mega_glass_rim_desc)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_rim),
+			valueRange = 0f..100f,
+			steps = 19,
+			showSeekBarValue = true,
+			settingsDataSource = data,
+			value = { it.megaGlassRim.toFloat() },
+			onValueChange = { megaGlassRim = it.roundToInt() }
+		)
 
 		Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_glass_reset)) },
@@ -244,6 +253,16 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 	}
 }
 
+/**
+ * Vorschau oben auf der Glas-Seite – bleibt beim Scrollen stehen, damit man beim Verschieben der
+ * Regler sofort sieht, wie es aussieht.
+ */
+@Composable
+fun SettingsGlassPreview(viewModel: SettingsViewModel) {
+	val settings by viewModel.userSettingsDataSource.getSettings().collectAsState(initial = null)
+	GlassPreview(settings)
+}
+
 private fun Int.withDefault(has: Boolean, default: Int) = if (has) this else default
 
 /**
@@ -251,14 +270,15 @@ private fun Int.withDefault(has: Boolean, default: Int) = if (has) this else def
  * den eingestellten Farben, der Deckkraft, Unschärfe und Lichtkante.
  */
 @Composable
-private fun GlassPreview(settings: UserSettings?, modifier: Modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
+private fun GlassPreview(settings: UserSettings?) {
 	val design = remember(settings) { megaDesignOf(settings).copy(glassEverywhere = true) }
 	val haze = rememberHazeState()
 	CompositionLocalProvider(LocalMegaDesign provides design) {
 		Box(
-			modifier = modifier
+			modifier = Modifier
+				.padding(horizontal = 16.dp, vertical = 8.dp)
 				.fillMaxWidth()
-				.height(200.dp)
+				.height(170.dp)
 				.clip(RoundedCornerShape(24.dp))
 		) {
 			// Inhalt, der hinter dem Glas liegt (verschwimmt unter der Leiste)
@@ -341,82 +361,5 @@ private fun GlassPreview(settings: UserSettings?, modifier: Modifier = Modifier.
 				}
 			}
 		}
-	}
-}
-
-/**
- * „Glas-Stil“ (nach dem Vorbild von Morphe): oben die Vorschau, darunter die Regler. Die Vorschau
- * ändert sich sofort mit, gespeichert wird erst mit OK.
- */
-@Composable
-private fun GlassStyleDialog(
-	settings: UserSettings,
-	onDismiss: () -> Unit,
-	onSave: (opacity: Int, blurRadius: Int, rim: Int, colorStrength: Int) -> Unit,
-) {
-	var opacity by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(settings.megaGlassOpacity) }
-	var blurRadius by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(settings.megaGlassBlurRadius) }
-	var rim by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(settings.megaGlassRim) }
-	var strength by androidx.compose.runtime.remember { androidx.compose.runtime.mutableIntStateOf(settings.megaGlassColorStrength) }
-	val draft = settings.toBuilder()
-		.setMegaGlassOpacity(opacity)
-		.setMegaGlassBlurRadius(blurRadius)
-		.setMegaGlassRim(rim)
-		.setMegaGlassColorStrength(strength)
-		.build()
-	val defaults = UserSettings.getDefaultInstance()
-
-	com.sapuseven.untis.core.ui.mega.MegaAlertDialog(
-		onDismissRequest = onDismiss,
-		title = {
-			Text(
-				stringResource(R.string.feature_settings_mega_glass_style),
-				textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-				modifier = Modifier.fillMaxWidth()
-			)
-		},
-		text = {
-			Column(Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState())) {
-				GlassPreview(draft, Modifier.padding(bottom = 12.dp))
-				GlassSlider(R.string.feature_settings_mega_glass_opacity, opacity, 0..100, "%") { opacity = it }
-				if (settings.megaGlassBlur) GlassSlider(R.string.feature_settings_mega_glass_blur_radius, blurRadius, 0..40, "dp") { blurRadius = it }
-				GlassSlider(R.string.feature_settings_mega_glass_rim, rim, 0..100, "%") { rim = it }
-				if (settings.megaGlassColorMode != GlassColorMode.GLASS_COLOR_PLAIN)
-					GlassSlider(R.string.feature_settings_mega_glass_color_strength, strength, 0..200, "%") { strength = it }
-			}
-		},
-		dismissButton = {
-			Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-				androidx.compose.material3.OutlinedButton(onClick = {
-					opacity = defaults.megaGlassOpacity
-					blurRadius = defaults.megaGlassBlurRadius
-					rim = defaults.megaGlassRim
-					strength = defaults.megaGlassColorStrength
-				}) { Text(stringResource(R.string.feature_settings_mega_glass_style_reset)) }
-				androidx.compose.material3.OutlinedButton(onClick = onDismiss) {
-					Text(stringResource(R.string.feature_settings_mega_glass_style_cancel))
-				}
-			}
-		},
-		confirmButton = {
-			androidx.compose.material3.Button(onClick = { onSave(opacity, blurRadius, rim, strength) }) {
-				Text(stringResource(R.string.feature_settings_mega_glass_style_ok))
-			}
-		}
-	)
-}
-
-@Composable
-private fun GlassSlider(title: Int, value: Int, range: IntRange, unit: String, onChange: (Int) -> Unit) {
-	Column(Modifier.padding(vertical = 2.dp)) {
-		Row(verticalAlignment = Alignment.CenterVertically) {
-			Text(stringResource(title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
-			Text("$value$unit", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-		}
-		androidx.compose.material3.Slider(
-			value = value.toFloat(),
-			onValueChange = { onChange(it.roundToInt()) },
-			valueRange = range.first.toFloat()..range.last.toFloat(),
-		)
 	}
 }

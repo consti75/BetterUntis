@@ -511,10 +511,4 @@
 	<string name="feature_settings_mega_ai_category_search">Søk i innstillinger</string>
 	<string name="feature_settings_mega_ai_search">Smart søk i innstillinger</string>
 	<string name="feature_settings_mega_ai_search_desc">Finner innstillinger også med andre ord – f.eks. finner «telefonen skal være stille» lydløs i timene. Vises som «Beste treff»</string>
-	<string name="feature_settings_mega_glass_style">Glassstil</string>
-	<string name="feature_settings_mega_glass_style_desc">Dekkevne, uskarphet, lyskant og fargestyrke med direkte forhåndsvisning</string>
-	<string name="feature_settings_mega_glass_style_summary">Dekkevne %1$d %% · uskarphet %2$d dp · lyskant %3$d %% – trykk for forhåndsvisning</string>
-	<string name="feature_settings_mega_glass_style_reset">Tilbakestill</string>
-	<string name="feature_settings_mega_glass_style_cancel">Avbryt</string>
-	<string name="feature_settings_mega_glass_style_ok">OK</string>
 </resources>

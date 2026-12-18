@@ -40,6 +40,8 @@ fun SettingsCategoryScreen(
 	viewModel: SettingsViewModel = hiltViewModel<SettingsViewModel, SettingsViewModel.Factory>(
 		creationCallback = { factory -> factory.create(colorScheme) }
 	),
+	/** MEGA Untis: bleibt oben stehen, während der Rest scrollt (z. B. Glas-Vorschau) */
+	header: (@Composable (SettingsViewModel) -> Unit)? = null,
 	content: @Composable (SettingsViewModel) -> Unit
 ) {
 	val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
@@ -76,10 +78,16 @@ fun SettingsCategoryScreen(
 			modifier = Modifier
 				.padding(innerPadding)
 				.fillMaxSize()
-				.verticalScroll(rememberScrollState())
-				.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
 		) {
-			content(viewModel)
+			header?.invoke(viewModel)
+			Column(
+				modifier = Modifier
+					.weight(1f)
+					.verticalScroll(rememberScrollState())
+					.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
+			) {
+				content(viewModel)
+			}
 		}
 	}
 	}

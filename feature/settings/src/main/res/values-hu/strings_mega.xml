@@ -553,10 +553,4 @@
 	<string name="feature_settings_mega_ai_category_search">Beállítások keresése</string>
 	<string name="feature_settings_mega_ai_search">Okos beállításkeresés</string>
 	<string name="feature_settings_mega_ai_search_desc">Más szavakkal is megtalálja a beállításokat – pl. a „legyen csendben a telefon” megtalálja az órai némítást. „Legjobb találatok” néven jelennek meg</string>
-	<string name="feature_settings_mega_glass_style">Üveg stílusa</string>
-	<string name="feature_settings_mega_glass_style_desc">Átlátszatlanság, elmosás, fényperem és színerősség élő előnézettel</string>
-	<string name="feature_settings_mega_glass_style_summary">Átlátszatlanság %1$d %% · elmosás %2$d dp · fényperem %3$d %% – koppints az előnézetért</string>
-	<string name="feature_settings_mega_glass_style_reset">Visszaállítás</string>
-	<string name="feature_settings_mega_glass_style_cancel">Mégse</string>
-	<string name="feature_settings_mega_glass_style_ok">OK</string>
 </resources>

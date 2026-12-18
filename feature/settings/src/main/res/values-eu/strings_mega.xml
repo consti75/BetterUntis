@@ -511,10 +511,4 @@
 	<string name="feature_settings_mega_ai_category_search">Ezarpenen bilaketa</string>
 	<string name="feature_settings_mega_ai_search">Ezarpenen bilaketa adimenduna</string>
 	<string name="feature_settings_mega_ai_search_desc">Ezarpenak beste hitz batzuekin ere aurkitzen ditu – adib. «mugikorrak isilik egon behar du» bilaketak klaseetako isilaraztea aurkitzen du. «Emaitza onenak» gisa agertzen dira</string>
-	<string name="feature_settings_mega_glass_style">Beira-estiloa</string>
-	<string name="feature_settings_mega_glass_style_desc">Opakotasuna, lausotzea, argi-ertza eta kolore-indarra zuzeneko aurrebistarekin</string>
-	<string name="feature_settings_mega_glass_style_summary">Opakotasuna %1$d %% · lausotzea %2$d dp · argi-ertza %3$d %% – ukitu aurrebistarako</string>
-	<string name="feature_settings_mega_glass_style_reset">Berrezarri</string>
-	<string name="feature_settings_mega_glass_style_cancel">Utzi</string>
-	<string name="feature_settings_mega_glass_style_ok">Ados</string>
 </resources>

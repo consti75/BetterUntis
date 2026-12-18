@@ -499,10 +499,4 @@
 	<string name="feature_settings_mega_ai_category_search">Ayarlarda arama</string>
 	<string name="feature_settings_mega_ai_search">Akıllı ayar araması</string>
 	<string name="feature_settings_mega_ai_search_desc">Başka kelimelerle de ayarları bulur – ör. “telefon sessiz olsun” derste sessize almayı bulur. “En iyi sonuçlar” olarak görünür</string>
-	<string name="feature_settings_mega_glass_style">Cam stili</string>
-	<string name="feature_settings_mega_glass_style_desc">Opaklık, bulanıklık, ışık kenarı ve renk gücü canlı önizlemeyle</string>
-	<string name="feature_settings_mega_glass_style_summary">Opaklık %%%1$d · bulanıklık %2$d dp · ışık kenarı %%%3$d – önizleme için dokun</string>
-	<string name="feature_settings_mega_glass_style_reset">Sıfırla</string>
-	<string name="feature_settings_mega_glass_style_cancel">İptal</string>
-	<string name="feature_settings_mega_glass_style_ok">Tamam</string>
 </resources>

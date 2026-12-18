@@ -556,10 +556,4 @@
 	<string name="feature_settings_mega_ai_category_search">Instellingen zoeken</string>
 	<string name="feature_settings_mega_ai_search">Slim instellingen zoeken</string>
 	<string name="feature_settings_mega_ai_search_desc">Vindt instellingen ook met andere woorden – bijv. ‘telefoon moet stil zijn’ vindt het dempen tijdens de les. Ze verschijnen als ‘Beste resultaten’</string>
-	<string name="feature_settings_mega_glass_style">Glasstijl</string>
-	<string name="feature_settings_mega_glass_style_desc">Dekking, vervaging, lichtrand en kleursterkte met live voorbeeld</string>
-	<string name="feature_settings_mega_glass_style_summary">Dekking %1$d %% · vervaging %2$d dp · lichtrand %3$d %% – tik voor het voorbeeld</string>
-	<string name="feature_settings_mega_glass_style_reset">Herstellen</string>
-	<string name="feature_settings_mega_glass_style_cancel">Annuleren</string>
-	<string name="feature_settings_mega_glass_style_ok">OK</string>
 </resources>

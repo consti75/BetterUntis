@@ -136,7 +136,8 @@ fun NavGraphBuilder.settingsScreen(
 		composable<SettingsRoute.Glass> {
 			SettingsCategoryScreen(
 				navController = navController,
-				title = stringResource(id = R.string.feature_settings_mega_category_glass)
+				title = stringResource(id = R.string.feature_settings_mega_category_glass),
+				header = { viewModel -> com.sapuseven.untis.feature.settings.fragments.SettingsGlassPreview(viewModel) },
 			) { viewModel ->
 				SettingsGlass(viewModel)
 			}

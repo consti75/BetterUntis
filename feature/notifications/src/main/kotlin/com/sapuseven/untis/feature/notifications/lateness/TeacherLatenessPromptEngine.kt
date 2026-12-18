@@ -151,8 +151,9 @@ class TeacherLatenessPromptEngine @Inject constructor(
 		val askAll = settings.teacherLatenessAskAll
 		val element = user.element
 		val stored = read(user.id)
-		if ((!askAll && data.askTeachers.isEmpty()) || user.isAnonymous || element == null) {
+		if (!settings.teacherLatenessEnabled || (!askAll && data.askTeachers.isEmpty()) || user.isAnonymous || element == null) {
 			cancelAlarm(user.id)
+			if (!settings.teacherLatenessEnabled) cancelNotification(user.id)
 			write(user.id, stored.copy(next = null))
 			return@withLock
 		}

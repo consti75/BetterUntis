@@ -539,4 +539,14 @@
 	<string name="feature_settings_mega_ai_storage">Opslag van de AI-modellen: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Alle AI-modellen verwijderen</string>
 	<string name="feature_settings_mega_ai_channels_empty">Nog geen vakken gevonden. Open één keer het rooster.</string>
+	<string name="feature_settings_mega_ai_mode_title">Teams-knop tonen</string>
+	<string name="feature_settings_mega_ai_mode_always">Altijd</string>
+	<string name="feature_settings_mega_ai_mode_detected">Alleen als er een verwijzing naar Teams wordt herkend</string>
+	<string name="feature_settings_mega_ai_mode_off">Nooit</string>
+	<string name="feature_settings_mega_ai_mode_always_short">Knop altijd</string>
+	<string name="feature_settings_mega_ai_mode_detected_short">Knop bij herkenning</string>
+	<string name="feature_settings_mega_ai_mode_off_short">Geen knop</string>
+	<string name="feature_settings_mega_ai_channels_mode_hint">Tik op een vak om te kiezen wanneer de Teams-knop verschijnt: altijd, alleen bij een herkende verwijzing of nooit.</string>
+	<string name="feature_settings_mega_lateness_enable">Te laat komen van docenten gebruiken</string>
+	<string name="feature_settings_mega_lateness_enable_desc">Uit: geen kaart in de lesdetails, geen tegel onder ‘Meer’ en geen vraag aan het begin van de les. Al opgeslagen tijden blijven bewaard.</string>
 </resources>

@@ -85,6 +85,7 @@ internal fun MoreScreen(
 	val user by viewModel.activeUser.collectAsStateWithLifecycle()
 	val bookmarks by viewModel.bookmarks.collectAsStateWithLifecycle()
 	val elements by viewModel.elements.collectAsStateWithLifecycle()
+	val latenessEnabled by viewModel.latenessEnabled.collectAsStateWithLifecycle()
 
 	var elementPicker by remember { mutableStateOf<ElementType?>(null) }
 	var bookmarkPicker by remember { mutableStateOf(false) }
@@ -198,7 +199,7 @@ internal fun MoreScreen(
 					add(Tile(painterResource(route.icon), stringResource(route.label)) { onNavigate(route.route) })
 				}
 				// MEGA Untis: Wie spät kommen die Lehrkräfte im Schnitt?
-				add(Tile(painterResource(R.drawable.feature_timetable_mega_lateness), stringResource(R.string.feature_timetable_mega_lateness_tile)) { latenessOverview = true })
+				if (latenessEnabled) add(Tile(painterResource(R.drawable.feature_timetable_mega_lateness), stringResource(R.string.feature_timetable_mega_lateness_tile)) { latenessOverview = true })
 				// MEGA Untis: Statistik – wer war wie oft nicht da?
 				add(Tile(painterResource(R.drawable.feature_timetable_mega_statistics), stringResource(R.string.feature_timetable_mega_stats_tile)) { statistics = true })
 			}

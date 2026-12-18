@@ -256,6 +256,12 @@ class SettingsViewModel @AssistedInject constructor(
 	}
 
 	/** „Bei jeder Stunde nachfragen“ ein-/ausschalten und die Nachfragen neu planen */
+	/** Lehrer-Verspätung ganz ein- oder ausschalten */
+	suspend fun setLatenessEnabled(enabled: Boolean) {
+		userSettingsDataSource.updateSettings { teacherLatenessEnabled = enabled }
+		latenessPrompts.refresh()
+	}
+
 	suspend fun setLatenessAskAll(enabled: Boolean) {
 		userSettingsDataSource.updateSettings { teacherLatenessAskAll = enabled }
 		latenessPrompts.refresh()
@@ -276,6 +282,15 @@ class SettingsViewModel @AssistedInject constructor(
 			val map = com.sapuseven.untis.core.ai.TeamsChannels.parse(teamsChannels).toMutableMap()
 			if (link == null) map.remove(subject) else map[subject] = link
 			teamsChannels = com.sapuseven.untis.core.ai.TeamsChannels.serialize(map)
+		}
+	}
+
+	/** MEGA Untis: wann der Teams-Knopf bei einem Fach erscheint */
+	suspend fun setTeamsMode(subject: String, mode: com.sapuseven.untis.core.ai.TeamsMode) {
+		userSettingsDataSource.updateSettings {
+			val map = com.sapuseven.untis.core.ai.TeamsChannels.parseModes(teamsModes).toMutableMap()
+			map[subject] = mode
+			teamsModes = com.sapuseven.untis.core.ai.TeamsChannels.serializeModes(map)
 		}
 	}
 

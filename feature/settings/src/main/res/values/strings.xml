@@ -926,4 +926,14 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_ai_storage">Storage used by AI models: %1$s</string>
     <string name="feature_settings_mega_ai_delete_all">Delete all AI models</string>
     <string name="feature_settings_mega_ai_channels_empty">No subjects found yet. Open the timetable once.</string>
+    <string name="feature_settings_mega_ai_mode_title">Show Teams button</string>
+    <string name="feature_settings_mega_ai_mode_always">Always</string>
+    <string name="feature_settings_mega_ai_mode_detected">Only when a hint to Teams is detected</string>
+    <string name="feature_settings_mega_ai_mode_off">Never</string>
+    <string name="feature_settings_mega_ai_mode_always_short">Button always</string>
+    <string name="feature_settings_mega_ai_mode_detected_short">Button when detected</string>
+    <string name="feature_settings_mega_ai_mode_off_short">No button</string>
+    <string name="feature_settings_mega_ai_channels_mode_hint">Tap a subject to choose when the Teams button appears: always, only when a hint is detected, or never.</string>
+    <string name="feature_settings_mega_lateness_enable">Use teacher lateness</string>
+    <string name="feature_settings_mega_lateness_enable_desc">Off: no card in the lesson details, no tile under “More” and no question at the start of a lesson. Times you already saved are kept.</string>
 </resources>

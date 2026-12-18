@@ -214,6 +214,8 @@ message UserSettings {
   string teamsChannels = 119;
   // MEGA Untis: wann der Teams-Knopf je Fach erscheint (JSON {"Fach": "OFF"|"ALWAYS"}, fehlt = nur wenn erkannt)
   string teamsModes = 120;
+  // MEGA Untis: Lehrer-Verspätung überhaupt nutzen (aus = keine Karte, keine Kachel, keine Nachfrage)
+  bool teacherLatenessEnabled = 121 [default = true];
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

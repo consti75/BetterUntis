@@ -16,6 +16,7 @@ import com.sapuseven.untis.core.model.timetable.ElementType
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -27,7 +28,13 @@ class TimetableDrawerViewModel @Inject constructor(
 	elementRepository: ElementRepository,
 	getBookmarks: GetBookmarksUseCase,
 	userRepository: UserRepository,
+	userSettingsDataSource: com.sapuseven.untis.core.datastore.UserSettingsDataSource,
 ) : ViewModel() {
+	/** MEGA Untis: Lehrer-Verspätung eingeschaltet? (sonst keine Kachel unter „Mehr“) */
+	val latenessEnabled: StateFlow<Boolean> = userSettingsDataSource.getSettings()
+		.map { it.teacherLatenessEnabled }
+		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
 	/** Angemeldetes Profil (für die „Mehr“-Seite im neuen Design) */
 	val activeUser: StateFlow<User?> = userRepository.observeActiveUser().stateIn(
 		scope = viewModelScope,

@@ -488,4 +488,14 @@
 	<string name="feature_settings_mega_ai_storage">Место, занятое моделями ИИ: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Удалить все модели ИИ</string>
 	<string name="feature_settings_mega_ai_channels_empty">Предметы пока не найдены. Открой один раз расписание.</string>
+	<string name="feature_settings_mega_ai_mode_title">Показывать кнопку Teams</string>
+	<string name="feature_settings_mega_ai_mode_always">Всегда</string>
+	<string name="feature_settings_mega_ai_mode_detected">Только если найдено упоминание Teams</string>
+	<string name="feature_settings_mega_ai_mode_off">Никогда</string>
+	<string name="feature_settings_mega_ai_mode_always_short">Кнопка всегда</string>
+	<string name="feature_settings_mega_ai_mode_detected_short">Кнопка при находке</string>
+	<string name="feature_settings_mega_ai_mode_off_short">Без кнопки</string>
+	<string name="feature_settings_mega_ai_channels_mode_hint">Нажми на предмет, чтобы выбрать, когда показывать кнопку Teams: всегда, только при найденном упоминании или никогда.</string>
+	<string name="feature_settings_mega_lateness_enable">Использовать опоздания учителей</string>
+	<string name="feature_settings_mega_lateness_enable_desc">Выкл.: нет карточки в подробностях урока, нет плитки в «Ещё» и нет вопроса в начале урока. Уже сохранённое время остаётся.</string>
 </resources>

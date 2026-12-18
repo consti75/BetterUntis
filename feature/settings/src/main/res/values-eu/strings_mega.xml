@@ -494,4 +494,14 @@
 	<string name="feature_settings_mega_ai_storage">AA ereduek erabilitako lekua: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Ezabatu AA eredu guztiak</string>
 	<string name="feature_settings_mega_ai_channels_empty">Oraindik ez da ikasgairik aurkitu. Ireki ordutegia behin.</string>
+	<string name="feature_settings_mega_ai_mode_title">Erakutsi Teams botoia</string>
+	<string name="feature_settings_mega_ai_mode_always">Beti</string>
+	<string name="feature_settings_mega_ai_mode_detected">Teams-eko aipamen bat detektatzen denean bakarrik</string>
+	<string name="feature_settings_mega_ai_mode_off">Inoiz ez</string>
+	<string name="feature_settings_mega_ai_mode_always_short">Botoia beti</string>
+	<string name="feature_settings_mega_ai_mode_detected_short">Botoia detektatzean</string>
+	<string name="feature_settings_mega_ai_mode_off_short">Botoirik ez</string>
+	<string name="feature_settings_mega_ai_channels_mode_hint">Ukitu irakasgai bat Teams botoia noiz agertuko den aukeratzeko: beti, aipamen bat detektatzean bakarrik edo inoiz ez.</string>
+	<string name="feature_settings_mega_lateness_enable">Irakasleen berandutzeak erabili</string>
+	<string name="feature_settings_mega_lateness_enable_desc">Desaktibatuta: txartelik ez eskolaren xehetasunetan, lauzarik ez «Gehiago» atalean eta galderarik ez eskola hastean. Gordetako denborak mantentzen dira.</string>
 </resources>

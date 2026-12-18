@@ -150,6 +150,11 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 		emitAll(latenessRepository.observe(userRepository.getActiveUser().id))
 	}.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
+	/** Lehrer-Verspätung überhaupt eingeschaltet? */
+	val latenessEnabled: StateFlow<Boolean> = userSettingsDataSource.getSettings()
+		.map { it.teacherLatenessEnabled }
+		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
 	/** Einstellung „Bei jeder Stunde nachfragen“ */
 	val latenessAskAll: StateFlow<Boolean> = userSettingsDataSource.getSettings()
 		.map { it.teacherLatenessAskAll }

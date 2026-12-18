@@ -503,4 +503,14 @@
 	<string name="feature_settings_mega_ai_storage">Espacio usado por los modelos de IA: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Borrar todos los modelos de IA</string>
 	<string name="feature_settings_mega_ai_channels_empty">Aún no se han encontrado asignaturas. Abre el horario una vez.</string>
+	<string name="feature_settings_mega_ai_mode_title">Mostrar botón de Teams</string>
+	<string name="feature_settings_mega_ai_mode_always">Siempre</string>
+	<string name="feature_settings_mega_ai_mode_detected">Solo si se detecta una referencia a Teams</string>
+	<string name="feature_settings_mega_ai_mode_off">Nunca</string>
+	<string name="feature_settings_mega_ai_mode_always_short">Botón siempre</string>
+	<string name="feature_settings_mega_ai_mode_detected_short">Botón si se detecta</string>
+	<string name="feature_settings_mega_ai_mode_off_short">Sin botón</string>
+	<string name="feature_settings_mega_ai_channels_mode_hint">Toca una asignatura para elegir cuándo aparece el botón de Teams: siempre, solo si se detecta una referencia o nunca.</string>
+	<string name="feature_settings_mega_lateness_enable">Usar retrasos del profesorado</string>
+	<string name="feature_settings_mega_lateness_enable_desc">Desactivado: sin tarjeta en los detalles de la clase, sin mosaico en «Más» y sin pregunta al empezar la clase. Los tiempos ya guardados se conservan.</string>
 </resources>

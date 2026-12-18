@@ -536,4 +536,14 @@
 	<string name="feature_settings_mega_ai_storage">MI-modellek által használt tárhely: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Összes MI-modell törlése</string>
 	<string name="feature_settings_mega_ai_channels_empty">Még nincsenek tantárgyak. Nyisd meg egyszer az órarendet.</string>
+	<string name="feature_settings_mega_ai_mode_title">Teams gomb megjelenítése</string>
+	<string name="feature_settings_mega_ai_mode_always">Mindig</string>
+	<string name="feature_settings_mega_ai_mode_detected">Csak ha Teams-re utaló jelet talál</string>
+	<string name="feature_settings_mega_ai_mode_off">Soha</string>
+	<string name="feature_settings_mega_ai_mode_always_short">Gomb mindig</string>
+	<string name="feature_settings_mega_ai_mode_detected_short">Gomb felismeréskor</string>
+	<string name="feature_settings_mega_ai_mode_off_short">Nincs gomb</string>
+	<string name="feature_settings_mega_ai_channels_mode_hint">Koppints egy tantárgyra, és válaszd ki, mikor jelenjen meg a Teams gomb: mindig, csak ha utaló jelet talál, vagy soha.</string>
+	<string name="feature_settings_mega_lateness_enable">Tanári késések használata</string>
+	<string name="feature_settings_mega_lateness_enable_desc">Ki: nincs kártya az óra részleteinél, nincs csempe a „Továbbiak” alatt, és nincs kérdés az óra elején. A már mentett idők megmaradnak.</string>
 </resources>

@@ -483,4 +483,14 @@
 	<string name="feature_settings_mega_ai_storage">Espace utilisé par les modèles d’IA : %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Supprimer tous les modèles d’IA</string>
 	<string name="feature_settings_mega_ai_channels_empty">Aucune matière trouvée pour l’instant. Ouvre l’emploi du temps une fois.</string>
+	<string name="feature_settings_mega_ai_mode_title">Afficher le bouton Teams</string>
+	<string name="feature_settings_mega_ai_mode_always">Toujours</string>
+	<string name="feature_settings_mega_ai_mode_detected">Seulement si une mention de Teams est détectée</string>
+	<string name="feature_settings_mega_ai_mode_off">Jamais</string>
+	<string name="feature_settings_mega_ai_mode_always_short">Bouton toujours</string>
+	<string name="feature_settings_mega_ai_mode_detected_short">Bouton si détecté</string>
+	<string name="feature_settings_mega_ai_mode_off_short">Pas de bouton</string>
+	<string name="feature_settings_mega_ai_channels_mode_hint">Touche une matière pour choisir quand le bouton Teams apparaît : toujours, seulement si une mention est détectée, ou jamais.</string>
+	<string name="feature_settings_mega_lateness_enable">Utiliser les retards des enseignants</string>
+	<string name="feature_settings_mega_lateness_enable_desc">Désactivé : pas de carte dans les détails du cours, pas de tuile dans « Plus » et pas de question au début du cours. Les temps déjà enregistrés sont conservés.</string>
 </resources>

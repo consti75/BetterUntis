@@ -482,4 +482,14 @@
 	<string name="feature_settings_mega_ai_storage">Yapay zekâ modellerinin kullandığı alan: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Tüm yapay zekâ modellerini sil</string>
 	<string name="feature_settings_mega_ai_channels_empty">Henüz ders bulunamadı. Ders programını bir kez aç.</string>
+	<string name="feature_settings_mega_ai_mode_title">Teams düğmesini göster</string>
+	<string name="feature_settings_mega_ai_mode_always">Her zaman</string>
+	<string name="feature_settings_mega_ai_mode_detected">Yalnızca Teams\'e dair bir ipucu algılanırsa</string>
+	<string name="feature_settings_mega_ai_mode_off">Asla</string>
+	<string name="feature_settings_mega_ai_mode_always_short">Düğme her zaman</string>
+	<string name="feature_settings_mega_ai_mode_detected_short">Algılanınca düğme</string>
+	<string name="feature_settings_mega_ai_mode_off_short">Düğme yok</string>
+	<string name="feature_settings_mega_ai_channels_mode_hint">Teams düğmesinin ne zaman görüneceğini seçmek için bir derse dokun: her zaman, yalnızca ipucu algılanınca ya da asla.</string>
+	<string name="feature_settings_mega_lateness_enable">Öğretmen gecikmesini kullan</string>
+	<string name="feature_settings_mega_lateness_enable_desc">Kapalı: ders ayrıntılarında kart yok, “Daha fazla” altında kutucuk yok ve ders başında soru yok. Kaydedilmiş süreler korunur.</string>
 </resources>

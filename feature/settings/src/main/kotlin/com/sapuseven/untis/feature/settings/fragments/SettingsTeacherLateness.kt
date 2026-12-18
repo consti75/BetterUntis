@@ -58,6 +58,7 @@ fun SettingsTeacherLateness(viewModel: SettingsViewModel) {
 	val scope = rememberCoroutineScope()
 	val settings by viewModel.userSettingsDataSource.getSettings().collectAsState(initial = UserSettings.getDefaultInstance())
 	val data by viewModel.latenessData.collectAsState()
+	val enabled = settings.teacherLatenessEnabled
 	val askAll = settings.teacherLatenessAskAll
 	val selected = data?.askTeachers.orEmpty()
 	var showDialog by remember { mutableStateOf(false) }
@@ -77,6 +78,16 @@ fun SettingsTeacherLateness(viewModel: SettingsViewModel) {
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_lateness_category)) {
 		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_lateness_enable)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_lateness_enable),
+			summary = { Text(stringResource(R.string.feature_settings_mega_lateness_enable_desc)) },
+			leadingContent = { Icon(painterResource(R.drawable.settings_teacher_lateness), contentDescription = null) },
+			settingsDataSource = viewModel.userSettingsDataSource,
+			value = { it.teacherLatenessEnabled },
+			onValueChange = { enable -> scope.launch { viewModel.setLatenessEnabled(enable) } }
+		)
+
+		if (enabled) SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_lateness_ask_all)) },
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_lateness_ask_all),
 			summary = { Text(stringResource(R.string.feature_settings_mega_lateness_ask_all_desc)) },
@@ -91,7 +102,7 @@ fun SettingsTeacherLateness(viewModel: SettingsViewModel) {
 			}
 		)
 
-		Preference(
+		if (enabled) Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_lateness_teachers)) },
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_lateness_teachers),
 			summary = {
@@ -111,7 +122,7 @@ fun SettingsTeacherLateness(viewModel: SettingsViewModel) {
 			}
 		)
 
-		Preference(
+		if (enabled) Preference(
 			title = { Text(stringResource(R.string.feature_settings_mega_lateness_how)) },
 			summary = { Text(stringResource(R.string.feature_settings_mega_lateness_how_desc)) },
 			onClick = {}

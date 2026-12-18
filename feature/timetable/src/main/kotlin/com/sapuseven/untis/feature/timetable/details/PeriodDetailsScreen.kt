@@ -97,6 +97,7 @@ internal fun PeriodDetailsScreen(
 	val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 	val lateness by viewModel.lateness.collectAsStateWithLifecycle()
 	val latenessAskAll by viewModel.latenessAskAll.collectAsStateWithLifecycle()
+	val latenessEnabled by viewModel.latenessEnabled.collectAsStateWithLifecycle()
 	val notes by viewModel.notes.collectAsStateWithLifecycle()
 	val pagerState = rememberPagerState(uiState.initialPeriod) { uiState.periods.size }
 
@@ -167,6 +168,7 @@ internal fun PeriodDetailsScreen(
 							onToggleHomework = viewModel::toggleHomework,
 							lateness = lateness,
 							latenessAskAll = latenessAskAll,
+							latenessEnabled = latenessEnabled,
 							onSaveLateness = { viewModel.saveLateness(period, it) },
 							onRemoveLateness = { viewModel.removeLateness(period) },
 							onLatenessAsk = { viewModel.setLatenessAsk(period, it) },
@@ -208,6 +210,7 @@ private fun TimetableItemDetailsDialogPage(
 	onToggleHomework: (com.sapuseven.untis.core.model.timetable.LessonHomework) -> Unit = {},
 	lateness: com.sapuseven.untis.core.domain.lateness.TeacherLatenessData? = null,
 	latenessAskAll: Boolean = false,
+	latenessEnabled: Boolean = true,
 	onSaveLateness: (Int) -> Unit = {},
 	onRemoveLateness: () -> Unit = {},
 	onLatenessAsk: (Boolean) -> Unit = {},
@@ -319,8 +322,8 @@ private fun TimetableItemDetailsDialogPage(
 			onDelete = onDeleteNote,
 		)
 
-		// MEGA Untis: Wie spät kommt die Lehrkraft?
-		com.sapuseven.untis.feature.timetable.lateness.TeacherLatenessCard(
+		// MEGA Untis: Wie spät kommt die Lehrkraft? (lässt sich in den Einstellungen ganz ausschalten)
+		if (latenessEnabled) com.sapuseven.untis.feature.timetable.lateness.TeacherLatenessCard(
 			period = period,
 			data = lateness,
 			askAll = latenessAskAll,

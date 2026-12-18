@@ -546,4 +546,14 @@
 	<string name="feature_settings_mega_ai_storage">Miejsce zajmowane przez modele AI: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Usuń wszystkie modele AI</string>
 	<string name="feature_settings_mega_ai_channels_empty">Nie znaleziono jeszcze przedmiotów. Otwórz raz plan lekcji.</string>
+	<string name="feature_settings_mega_ai_mode_title">Pokaż przycisk Teams</string>
+	<string name="feature_settings_mega_ai_mode_always">Zawsze</string>
+	<string name="feature_settings_mega_ai_mode_detected">Tylko gdy wykryto wskazówkę o Teams</string>
+	<string name="feature_settings_mega_ai_mode_off">Nigdy</string>
+	<string name="feature_settings_mega_ai_mode_always_short">Przycisk zawsze</string>
+	<string name="feature_settings_mega_ai_mode_detected_short">Przycisk po wykryciu</string>
+	<string name="feature_settings_mega_ai_mode_off_short">Bez przycisku</string>
+	<string name="feature_settings_mega_ai_channels_mode_hint">Dotknij przedmiotu, aby wybrać, kiedy pojawia się przycisk Teams: zawsze, tylko po wykryciu wskazówki lub nigdy.</string>
+	<string name="feature_settings_mega_lateness_enable">Używaj spóźnień nauczycieli</string>
+	<string name="feature_settings_mega_lateness_enable_desc">Wyłączone: brak karty w szczegółach lekcji, brak kafelka w „Więcej” i brak pytania na początku lekcji. Zapisane już czasy zostają.</string>
 </resources>

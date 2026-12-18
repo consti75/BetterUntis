@@ -490,4 +490,14 @@
 	<string name="feature_settings_mega_ai_storage">AI 模型占用空间：%1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">删除所有 AI 模型</string>
 	<string name="feature_settings_mega_ai_channels_empty">还没有找到科目。请先打开一次课表。</string>
+	<string name="feature_settings_mega_ai_mode_title">显示 Teams 按钮</string>
+	<string name="feature_settings_mega_ai_mode_always">始终</string>
+	<string name="feature_settings_mega_ai_mode_detected">仅在识别到 Teams 提示时</string>
+	<string name="feature_settings_mega_ai_mode_off">从不</string>
+	<string name="feature_settings_mega_ai_mode_always_short">始终显示按钮</string>
+	<string name="feature_settings_mega_ai_mode_detected_short">识别到时显示按钮</string>
+	<string name="feature_settings_mega_ai_mode_off_short">不显示按钮</string>
+	<string name="feature_settings_mega_ai_channels_mode_hint">点按某个科目，选择何时显示 Teams 按钮：始终、仅在识别到提示时或从不。</string>
+	<string name="feature_settings_mega_lateness_enable">使用教师迟到记录</string>
+	<string name="feature_settings_mega_lateness_enable_desc">关闭：课程详情中不显示卡片，“更多”中没有磁贴，上课开始时也不再询问。已记录的时间会保留。</string>
 </resources>

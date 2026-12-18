@@ -473,4 +473,14 @@
 	<string name="feature_settings_mega_ai_storage">Prostor AI modela: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Izbriši sve AI modele</string>
 	<string name="feature_settings_mega_ai_channels_empty">Još nisu pronađeni predmeti. Jednom otvori raspored.</string>
+	<string name="feature_settings_mega_ai_mode_title">Prikaži gumb za Teams</string>
+	<string name="feature_settings_mega_ai_mode_always">Uvijek</string>
+	<string name="feature_settings_mega_ai_mode_detected">Samo kad se prepozna uputa na Teams</string>
+	<string name="feature_settings_mega_ai_mode_off">Nikad</string>
+	<string name="feature_settings_mega_ai_mode_always_short">Gumb uvijek</string>
+	<string name="feature_settings_mega_ai_mode_detected_short">Gumb kad se prepozna</string>
+	<string name="feature_settings_mega_ai_mode_off_short">Bez gumba</string>
+	<string name="feature_settings_mega_ai_channels_mode_hint">Dodirni predmet i odaberi kad se pojavljuje gumb za Teams: uvijek, samo kad se prepozna uputa ili nikad.</string>
+	<string name="feature_settings_mega_lateness_enable">Koristi kašnjenja nastavnika</string>
+	<string name="feature_settings_mega_lateness_enable_desc">Isključeno: nema kartice u pojedinostima sata, nema pločice pod „Više” i nema pitanja na početku sata. Već spremljena vremena ostaju.</string>
 </resources>

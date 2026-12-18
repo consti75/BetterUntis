@@ -494,4 +494,14 @@
 	<string name="feature_settings_mega_ai_storage">Lagring brukt av KI-modeller: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Slett alle KI-modeller</string>
 	<string name="feature_settings_mega_ai_channels_empty">Fant ingen fag ennå. Åpne timeplanen én gang.</string>
+	<string name="feature_settings_mega_ai_mode_title">Vis Teams-knapp</string>
+	<string name="feature_settings_mega_ai_mode_always">Alltid</string>
+	<string name="feature_settings_mega_ai_mode_detected">Bare når et hint om Teams blir oppdaget</string>
+	<string name="feature_settings_mega_ai_mode_off">Aldri</string>
+	<string name="feature_settings_mega_ai_mode_always_short">Knapp alltid</string>
+	<string name="feature_settings_mega_ai_mode_detected_short">Knapp ved treff</string>
+	<string name="feature_settings_mega_ai_mode_off_short">Ingen knapp</string>
+	<string name="feature_settings_mega_ai_channels_mode_hint">Trykk på et fag for å velge når Teams-knappen vises: alltid, bare når et hint blir oppdaget, eller aldri.</string>
+	<string name="feature_settings_mega_lateness_enable">Bruk lærerforsinkelse</string>
+	<string name="feature_settings_mega_lateness_enable_desc">Av: ikke noe kort i timedetaljene, ingen flis under «Mer» og ikke noe spørsmål når timen starter. Tider du allerede har lagret, beholdes.</string>
 </resources>

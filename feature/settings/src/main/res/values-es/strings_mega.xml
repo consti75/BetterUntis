@@ -520,4 +520,10 @@
 	<string name="feature_settings_mega_ai_category_search">Búsqueda de ajustes</string>
 	<string name="feature_settings_mega_ai_search">Búsqueda inteligente de ajustes</string>
 	<string name="feature_settings_mega_ai_search_desc">Encuentra ajustes aunque uses otras palabras: p. ej. «el móvil debe estar en silencio» encuentra el silencio durante las clases. Aparecen como «Mejores resultados»</string>
+	<string name="feature_settings_mega_glass_style">Estilo de cristal</string>
+	<string name="feature_settings_mega_glass_style_desc">Opacidad, desenfoque, borde de luz e intensidad del color con vista previa en vivo</string>
+	<string name="feature_settings_mega_glass_style_summary">Opacidad %1$d %% · desenfoque %2$d dp · borde de luz %3$d %% – toca para la vista previa</string>
+	<string name="feature_settings_mega_glass_style_reset">Restablecer</string>
+	<string name="feature_settings_mega_glass_style_cancel">Cancelar</string>
+	<string name="feature_settings_mega_glass_style_ok">Aceptar</string>
 </resources>

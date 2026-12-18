@@ -563,4 +563,10 @@
 	<string name="feature_settings_mega_ai_category_search">Wyszukiwanie ustawień</string>
 	<string name="feature_settings_mega_ai_search">Inteligentne wyszukiwanie ustawień</string>
 	<string name="feature_settings_mega_ai_search_desc">Znajduje ustawienia także przy innych słowach – np. „telefon ma być cicho” znajdzie wyciszanie na lekcjach. Pojawiają się jako „Najlepsze wyniki”</string>
+	<string name="feature_settings_mega_glass_style">Styl szkła</string>
+	<string name="feature_settings_mega_glass_style_desc">Krycie, rozmycie, jasna krawędź i nasycenie kolorów z podglądem na żywo</string>
+	<string name="feature_settings_mega_glass_style_summary">Krycie %1$d %% · rozmycie %2$d dp · jasna krawędź %3$d %% – dotknij, aby zobaczyć podgląd</string>
+	<string name="feature_settings_mega_glass_style_reset">Resetuj</string>
+	<string name="feature_settings_mega_glass_style_cancel">Anuluj</string>
+	<string name="feature_settings_mega_glass_style_ok">OK</string>
 </resources>

@@ -500,4 +500,10 @@
 	<string name="feature_settings_mega_ai_category_search">Recherche dans les réglages</string>
 	<string name="feature_settings_mega_ai_search">Recherche intelligente des réglages</string>
 	<string name="feature_settings_mega_ai_search_desc">Trouve les réglages même avec d’autres mots – p. ex. « le téléphone doit être silencieux » trouve le mode silencieux pendant les cours. Ils apparaissent comme « Meilleurs résultats »</string>
+	<string name="feature_settings_mega_glass_style">Style du verre</string>
+	<string name="feature_settings_mega_glass_style_desc">Opacité, flou, bord lumineux et intensité des couleurs avec aperçu en direct</string>
+	<string name="feature_settings_mega_glass_style_summary">Opacité %1$d %% · flou %2$d dp · bord lumineux %3$d %% – touche pour l’aperçu</string>
+	<string name="feature_settings_mega_glass_style_reset">Réinitialiser</string>
+	<string name="feature_settings_mega_glass_style_cancel">Annuler</string>
+	<string name="feature_settings_mega_glass_style_ok">OK</string>
 </resources>

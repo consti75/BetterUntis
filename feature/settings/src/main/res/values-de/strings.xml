@@ -926,4 +926,10 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_ai_category_search">Einstellungssuche</string>
     <string name="feature_settings_mega_ai_search">Schlaue Einstellungssuche</string>
     <string name="feature_settings_mega_ai_search_desc">Findet Einstellungen auch mit anderen Worten – z. B. findet „Handy soll leise sein“ das Stummschalten im Unterricht. Erscheinen als „Beste Treffer“</string>
+    <string name="feature_settings_mega_glass_style">Glas-Stil</string>
+    <string name="feature_settings_mega_glass_style_desc">Deckkraft, Unschärfe, Lichtkante und Farbstärke mit Live-Vorschau</string>
+    <string name="feature_settings_mega_glass_style_summary">Deckkraft %1$d %% · Unschärfe %2$d dp · Lichtkante %3$d %% – antippen für die Live-Vorschau</string>
+    <string name="feature_settings_mega_glass_style_reset">Zurücksetzen</string>
+    <string name="feature_settings_mega_glass_style_cancel">Abbrechen</string>
+    <string name="feature_settings_mega_glass_style_ok">OK</string>
 </resources>

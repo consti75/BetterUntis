@@ -507,4 +507,10 @@
 	<string name="feature_settings_mega_ai_category_search">设置搜索</string>
 	<string name="feature_settings_mega_ai_search">智能设置搜索</string>
 	<string name="feature_settings_mega_ai_search_desc">换种说法也能找到设置——例如“手机要静音”会找到上课时自动静音。以“最佳匹配”显示</string>
+	<string name="feature_settings_mega_glass_style">玻璃样式</string>
+	<string name="feature_settings_mega_glass_style_desc">不透明度、模糊、光边和颜色强度，带实时预览</string>
+	<string name="feature_settings_mega_glass_style_summary">不透明度 %1$d%% · 模糊 %2$d dp · 光边 %3$d%% – 点按查看实时预览</string>
+	<string name="feature_settings_mega_glass_style_reset">重置</string>
+	<string name="feature_settings_mega_glass_style_cancel">取消</string>
+	<string name="feature_settings_mega_glass_style_ok">确定</string>
 </resources>

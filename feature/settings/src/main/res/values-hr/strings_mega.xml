@@ -490,4 +490,10 @@
 	<string name="feature_settings_mega_ai_category_search">Pretraživanje postavki</string>
 	<string name="feature_settings_mega_ai_search">Pametno pretraživanje postavki</string>
 	<string name="feature_settings_mega_ai_search_desc">Pronalazi postavke i kad koristiš druge riječi – npr. „mobitel treba biti tih” pronalazi utišavanje tijekom nastave. Prikazuju se kao „Najbolji rezultati”</string>
+	<string name="feature_settings_mega_glass_style">Stil stakla</string>
+	<string name="feature_settings_mega_glass_style_desc">Neprozirnost, zamućenje, svjetlosni rub i jačina boje uz pregled uživo</string>
+	<string name="feature_settings_mega_glass_style_summary">Neprozirnost %1$d %% · zamućenje %2$d dp · svjetlosni rub %3$d %% – dodirni za pregled</string>
+	<string name="feature_settings_mega_glass_style_reset">Vrati</string>
+	<string name="feature_settings_mega_glass_style_cancel">Odustani</string>
+	<string name="feature_settings_mega_glass_style_ok">U redu</string>
 </resources>

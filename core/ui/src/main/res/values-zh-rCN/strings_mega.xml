@@ -202,7 +202,6 @@
 	<string name="core_ui_mega_details_block_my_note">我的笔记</string>
 	<string name="core_ui_mega_details_block_lateness">教师迟到</string>
 	<string name="core_ui_mega_details_layout_title">排列课程详情</string>
-	<string name="core_ui_mega_details_layout_hint">用箭头移动模块，取消勾选即可隐藏。</string>
 	<string name="core_ui_mega_details_layout_up">上移</string>
 	<string name="core_ui_mega_details_layout_down">下移</string>
 	<string name="core_ui_mega_details_layout_hide_empty">隐藏空卡片</string>

@@ -141,7 +141,8 @@ internal fun InfoBlock(period: Period, state: LessonDetailsState?, teams: TeamsP
 /** Lehrstoff (mit Lade- und Fehleranzeige) */
 @Composable
 internal fun TopicBlock(state: LessonDetailsState?, teams: TeamsPlacement?, hideEmpty: Boolean = false) {
-	val hidden = hideEmpty && state is LessonDetailsState.Loaded && state.details.topic == null
+	// „leere Karten ausblenden“: erst zeigen, wenn wirklich Lehrstoff eingetragen ist
+	val hidden = hideEmpty && (state !is LessonDetailsState.Loaded || state.details.topic == null)
 	AnimatedVisibility(visible = !hidden, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
 		Box(BlockPadding) {
 			SectionCard(

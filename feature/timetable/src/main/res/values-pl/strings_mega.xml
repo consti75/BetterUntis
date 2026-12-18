@@ -235,4 +235,12 @@
 	<string name="feature_timetable_mega_teams_open">Otwórz Teams</string>
 	<string name="feature_timetable_mega_teams_open_channel">Otwórz kanał w Teams</string>
 	<string name="feature_timetable_mega_teams_missing">Nie udało się otworzyć Teams.</string>
+	<string name="feature_timetable_mega_layout_preview">Podgląd – dotknij bloku, aby go zmienić</string>
+	<string name="feature_timetable_mega_layout_size">Rozmiar</string>
+	<string name="feature_timetable_mega_sample_subject">Biologia</string>
+	<string name="feature_timetable_mega_sample_info">Zastępstwo: proszę zrobić kartę pracy</string>
+	<string name="feature_timetable_mega_sample_topic">Komórka – budowa i funkcje</string>
+	<string name="feature_timetable_mega_sample_teacher_note">Karta pracy jest w Teams.</string>
+	<string name="feature_timetable_mega_sample_homework">Podręcznik s. 42, zad. 3</string>
+	<string name="feature_timetable_mega_sample_my_note">Zabrać kalkulator</string>
 </resources>

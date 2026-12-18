@@ -610,4 +610,12 @@
     <string name="feature_timetable_mega_teams_open">Teams öffnen</string>
     <string name="feature_timetable_mega_teams_open_channel">Kanal in Teams öffnen</string>
     <string name="feature_timetable_mega_teams_missing">Teams konnte nicht geöffnet werden.</string>
+    <string name="feature_timetable_mega_layout_preview">Vorschau – tippe einen Block an, um ihn zu ändern</string>
+    <string name="feature_timetable_mega_layout_size">Größe</string>
+    <string name="feature_timetable_mega_sample_subject">Biologie</string>
+    <string name="feature_timetable_mega_sample_info">Vertretung: bitte das Arbeitsblatt bearbeiten</string>
+    <string name="feature_timetable_mega_sample_topic">Die Zelle – Aufbau und Funktionen</string>
+    <string name="feature_timetable_mega_sample_teacher_note">Das Arbeitsblatt liegt in Teams.</string>
+    <string name="feature_timetable_mega_sample_homework">Buch S. 42, Aufgabe 3</string>
+    <string name="feature_timetable_mega_sample_my_note">Taschenrechner mitbringen</string>
 </resources>

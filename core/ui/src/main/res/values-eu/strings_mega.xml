@@ -202,7 +202,6 @@
 	<string name="core_ui_mega_details_block_my_note">Nire oharra</string>
 	<string name="core_ui_mega_details_block_lateness">Irakaslearen berandutzea</string>
 	<string name="core_ui_mega_details_layout_title">Klasearen xehetasunak antolatu</string>
-	<string name="core_ui_mega_details_layout_hint">Mugitu blokeak geziekin; kendu marka ezkutatzeko.</string>
 	<string name="core_ui_mega_details_layout_up">Gora</string>
 	<string name="core_ui_mega_details_layout_down">Behera</string>
 	<string name="core_ui_mega_details_layout_hide_empty">Txartel hutsak ezkutatu</string>

@@ -197,4 +197,12 @@
 	<string name="feature_timetable_mega_teams_open">打开 Teams</string>
 	<string name="feature_timetable_mega_teams_open_channel">在 Teams 中打开频道</string>
 	<string name="feature_timetable_mega_teams_missing">无法打开 Teams。</string>
+	<string name="feature_timetable_mega_layout_preview">预览 – 点按模块即可修改</string>
+	<string name="feature_timetable_mega_layout_size">大小</string>
+	<string name="feature_timetable_mega_sample_subject">生物</string>
+	<string name="feature_timetable_mega_sample_info">代课：请完成练习单</string>
+	<string name="feature_timetable_mega_sample_topic">细胞——结构与功能</string>
+	<string name="feature_timetable_mega_sample_teacher_note">练习单在 Teams 里。</string>
+	<string name="feature_timetable_mega_sample_homework">课本第 42 页，第 3 题</string>
+	<string name="feature_timetable_mega_sample_my_note">带计算器</string>
 </resources>

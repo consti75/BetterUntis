@@ -195,4 +195,12 @@
 	<string name="feature_timetable_mega_teams_open">Åpne Teams</string>
 	<string name="feature_timetable_mega_teams_open_channel">Åpne kanalen i Teams</string>
 	<string name="feature_timetable_mega_teams_missing">Kunne ikke åpne Teams.</string>
+	<string name="feature_timetable_mega_layout_preview">Forhåndsvisning – trykk på en blokk for å endre den</string>
+	<string name="feature_timetable_mega_layout_size">Størrelse</string>
+	<string name="feature_timetable_mega_sample_subject">Biologi</string>
+	<string name="feature_timetable_mega_sample_info">Vikartime: gjør arbeidsarket</string>
+	<string name="feature_timetable_mega_sample_topic">Cellen – oppbygning og funksjoner</string>
+	<string name="feature_timetable_mega_sample_teacher_note">Arbeidsarket ligger i Teams.</string>
+	<string name="feature_timetable_mega_sample_homework">Bok s. 42, oppgave 3</string>
+	<string name="feature_timetable_mega_sample_my_note">Ta med kalkulator</string>
 </resources>

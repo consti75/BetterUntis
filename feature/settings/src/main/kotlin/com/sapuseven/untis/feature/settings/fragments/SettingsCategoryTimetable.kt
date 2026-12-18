@@ -7,10 +7,23 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import com.sapuseven.untis.core.ui.mega.DetailsLayout
-import com.sapuseven.untis.core.ui.mega.DetailsLayoutDialog
-import kotlinx.coroutines.launch
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -31,8 +44,12 @@ import com.sapuseven.untis.feature.settings.preference.ElementPickerPreference
 fun SettingsCategoryTimetable(
 	viewModel: SettingsViewModel,
 	@StringRes highlightTitle: Int? = null,
+	onOpenDetailsLayout: () -> Unit = {},
 ) {
 	val elements by viewModel.elements.collectAsStateWithLifecycle()
+
+	// MEGA Untis: Stunden-Details anordnen (Editor mit Live-Vorschau) – gut sichtbar ganz oben
+	DetailsLayoutEntry(viewModel, onOpenDetailsLayout)
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_my_timetable)) {
 		ElementPickerPreference(
@@ -114,9 +131,6 @@ fun SettingsCategoryTimetable(
 			value = { it.timetableRangeIndexReset },
 			onValueChange = { timetableRangeIndexReset = it }
 		)
-
-		// MEGA Untis: Blöcke der Stunden-Details anordnen und ausblenden
-		DetailsLayoutPreference(viewModel)
 	}
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_size)) {
@@ -213,39 +227,60 @@ fun SettingsCategoryTimetable(
 /** Auswahl für die Größe des Stundenplans (1 = genau Bildschirmhöhe) */
 private val ZOOM_STEPS = listOf(0.75f, 0.9f, 1f, 1.15f, 1.3f, 1.5f, 1.75f, 2f)
 
+/**
+ * MEGA Untis: auffälliger Eintrag „Stunden-Details anordnen“ – öffnet den Editor mit Live-Vorschau.
+ */
 @Composable
-private fun DetailsLayoutPreference(viewModel: SettingsViewModel) {
+private fun DetailsLayoutEntry(viewModel: SettingsViewModel, onOpen: () -> Unit) {
 	val settings by viewModel.userSettingsDataSource.getSettings()
 		.collectAsStateWithLifecycle(initialValue = com.sapuseven.untis.core.datastore.model.UserSettings.getDefaultInstance())
-	val scope = androidx.compose.runtime.rememberCoroutineScope()
-	var showDialog by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
 	val layout = DetailsLayout.parse(settings.detailsLayout)
 	val context = LocalContext.current
 
-	Preference(
-		title = { Text(stringResource(R.string.feature_settings_mega_details_layout)) },
-		modifier = Modifier.searchTarget(R.string.feature_settings_mega_details_layout),
-		summary = {
-			Text(
-				if (layout.isDefault() && !settings.detailsHideEmpty) stringResource(R.string.feature_settings_mega_details_layout_desc)
-				else layout.visible.joinToString(" · ") { context.getString(it.label) }
-			)
-		},
-		leadingContent = { Icon(painterResource(R.drawable.settings_timetable_range), null) },
-		onClick = { showDialog = true }
-	)
-
-	if (showDialog) DetailsLayoutDialog(
-		initial = layout,
-		initialHideEmpty = settings.detailsHideEmpty,
-		onDismiss = { showDialog = false },
-		onSave = { newLayout, hideEmpty ->
-			scope.launch {
-				viewModel.userSettingsDataSource.updateSettings {
-					detailsLayout = newLayout.serialize()
-					detailsHideEmpty = hideEmpty
-				}
+	androidx.compose.material3.Card(
+		onClick = onOpen,
+		shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp),
+		colors = androidx.compose.material3.CardDefaults.cardColors(
+			containerColor = androidx.compose.material3.MaterialTheme.colorScheme.primaryContainer,
+			contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onPrimaryContainer,
+		),
+		modifier = Modifier
+			.searchTarget(R.string.feature_settings_mega_details_layout)
+			.fillMaxWidth()
+			.padding(horizontal = 16.dp, vertical = 8.dp)
+	) {
+		Row(
+			verticalAlignment = Alignment.CenterVertically,
+			modifier = Modifier.padding(16.dp)
+		) {
+			Box(
+				contentAlignment = Alignment.Center,
+				modifier = Modifier
+					.size(48.dp)
+					.background(androidx.compose.material3.MaterialTheme.colorScheme.primary, CircleShape)
+			) {
+				Icon(
+					painterResource(R.drawable.settings_timetable),
+					contentDescription = null,
+					tint = androidx.compose.material3.MaterialTheme.colorScheme.onPrimary
+				)
 			}
+			Spacer(Modifier.width(16.dp))
+			Column(Modifier.weight(1f)) {
+				Text(
+					stringResource(R.string.feature_settings_mega_details_layout),
+					style = androidx.compose.material3.MaterialTheme.typography.titleMedium,
+					fontWeight = FontWeight.Bold
+				)
+				Text(
+					if (layout.isDefault()) stringResource(R.string.feature_settings_mega_details_layout_desc)
+					else layout.visible.joinToString(" · ") { context.getString(it.label) },
+					style = androidx.compose.material3.MaterialTheme.typography.bodyMedium,
+					maxLines = 2,
+					overflow = TextOverflow.Ellipsis
+				)
+			}
+			Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
 		}
-	)
+	}
 }

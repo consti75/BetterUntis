@@ -193,7 +193,6 @@
 	<string name="core_ui_mega_details_block_my_note">Notum</string>
 	<string name="core_ui_mega_details_block_lateness">Öğretmenin gecikmesi</string>
 	<string name="core_ui_mega_details_layout_title">Ders ayrıntılarını düzenle</string>
-	<string name="core_ui_mega_details_layout_hint">Blokları oklarla taşı, gizlemek için işareti kaldır.</string>
 	<string name="core_ui_mega_details_layout_up">Yukarı taşı</string>
 	<string name="core_ui_mega_details_layout_down">Aşağı taşı</string>
 	<string name="core_ui_mega_details_layout_hide_empty">Boş kartları gizle</string>

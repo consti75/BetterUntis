@@ -194,7 +194,6 @@
 	<string name="core_ui_mega_details_block_my_note">Mi nota</string>
 	<string name="core_ui_mega_details_block_lateness">Retraso del profesor</string>
 	<string name="core_ui_mega_details_layout_title">Ordenar detalles de la clase</string>
-	<string name="core_ui_mega_details_layout_hint">Mueve los bloques con las flechas; desmárcalos para ocultarlos.</string>
 	<string name="core_ui_mega_details_layout_up">Subir</string>
 	<string name="core_ui_mega_details_layout_down">Bajar</string>
 	<string name="core_ui_mega_details_layout_hide_empty">Ocultar tarjetas vacías</string>

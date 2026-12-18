@@ -202,7 +202,6 @@
 	<string name="core_ui_mega_details_block_my_note">Saját jegyzet</string>
 	<string name="core_ui_mega_details_block_lateness">Tanár késése</string>
 	<string name="core_ui_mega_details_layout_title">Óra részleteinek elrendezése</string>
-	<string name="core_ui_mega_details_layout_hint">A nyilakkal mozgathatod a blokkokat, a pipa kivételével elrejtheted őket.</string>
 	<string name="core_ui_mega_details_layout_up">Fel</string>
 	<string name="core_ui_mega_details_layout_down">Le</string>
 	<string name="core_ui_mega_details_layout_hide_empty">Üres kártyák elrejtése</string>

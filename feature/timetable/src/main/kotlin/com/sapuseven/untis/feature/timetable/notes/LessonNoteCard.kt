@@ -53,10 +53,20 @@ internal fun LessonNoteCard(
 	note: LessonNote?,
 	onSave: (text: String, reminder: NoteReminder) -> Unit,
 	onDelete: () -> Unit,
+	compactWhenEmpty: Boolean = false,
 ) {
 	var editing by rememberSaveable { mutableStateOf(false) }
 
-	Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { SectionCard(
+	// MEGA Untis: „leere Karten ausblenden“ – ohne Notiz nur ein kleiner Knopf statt einer ganzen Karte
+	if (note == null && compactWhenEmpty) {
+		androidx.compose.material3.FilledTonalButton(
+			onClick = { editing = true },
+			modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+		) {
+			Icon(Icons.Outlined.Add, null, Modifier.size(18.dp))
+			Text(stringResource(R.string.feature_timetable_mega_note_add), Modifier.padding(start = 6.dp))
+		}
+	} else Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) { SectionCard(
 		icon = painterResource(R.drawable.feature_timetable_mega_note),
 		title = stringResource(R.string.feature_timetable_mega_note_title),
 	) {

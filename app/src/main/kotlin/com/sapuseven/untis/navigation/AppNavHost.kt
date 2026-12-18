@@ -87,6 +87,7 @@ import com.sapuseven.untis.feature.timetable.navigation.TAB_FADE_OUT_MILLIS
 import com.sapuseven.untis.feature.timetable.navigation.TimetableBaseRoute
 import com.sapuseven.untis.feature.timetable.navigation.TimetableRoute
 import com.sapuseven.untis.feature.timetable.navigation.moreScreen
+import com.sapuseven.untis.feature.timetable.details.detailsLayoutEditorScreen
 import com.sapuseven.untis.feature.timetable.navigation.navigateToPeriodDetails
 import com.sapuseven.untis.feature.timetable.navigation.navigateToTimetable
 import com.sapuseven.untis.feature.timetable.navigation.navigateToUserDelete
@@ -254,8 +255,12 @@ fun AppNavHost(
 					)
 
 					settingsScreen(
-						navController = navController
+						navController = navController,
+						onOpenDetailsLayout = { navController.navigate(com.sapuseven.untis.feature.timetable.details.DetailsLayoutEditorRoute) },
 					)
+
+					// MEGA Untis: Stunden-Details anordnen (Live-Vorschau)
+					detailsLayoutEditorScreen(navController)
 				}
 			}
 		}

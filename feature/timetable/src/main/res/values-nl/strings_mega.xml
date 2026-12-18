@@ -214,4 +214,12 @@
 	<string name="feature_timetable_mega_teams_open">Teams openen</string>
 	<string name="feature_timetable_mega_teams_open_channel">Kanaal openen in Teams</string>
 	<string name="feature_timetable_mega_teams_missing">Teams kon niet worden geopend.</string>
+	<string name="feature_timetable_mega_layout_preview">Voorbeeld – tik op een blok om het te wijzigen</string>
+	<string name="feature_timetable_mega_layout_size">Grootte</string>
+	<string name="feature_timetable_mega_sample_subject">Biologie</string>
+	<string name="feature_timetable_mega_sample_info">Vervanging: maak het werkblad</string>
+	<string name="feature_timetable_mega_sample_topic">De cel – bouw en functies</string>
+	<string name="feature_timetable_mega_sample_teacher_note">Het werkblad staat in Teams.</string>
+	<string name="feature_timetable_mega_sample_homework">Boek blz. 42, opdracht 3</string>
+	<string name="feature_timetable_mega_sample_my_note">Rekenmachine meenemen</string>
 </resources>

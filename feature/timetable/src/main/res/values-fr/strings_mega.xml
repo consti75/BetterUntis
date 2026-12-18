@@ -189,4 +189,12 @@
 	<string name="feature_timetable_mega_teams_open">Ouvrir Teams</string>
 	<string name="feature_timetable_mega_teams_open_channel">Ouvrir le canal dans Teams</string>
 	<string name="feature_timetable_mega_teams_missing">Impossible d’ouvrir Teams.</string>
+	<string name="feature_timetable_mega_layout_preview">Aperçu – touche un bloc pour le modifier</string>
+	<string name="feature_timetable_mega_layout_size">Taille</string>
+	<string name="feature_timetable_mega_sample_subject">Biologie</string>
+	<string name="feature_timetable_mega_sample_info">Remplacement : faites la fiche d’exercices</string>
+	<string name="feature_timetable_mega_sample_topic">La cellule – structure et fonctions</string>
+	<string name="feature_timetable_mega_sample_teacher_note">La fiche d’exercices est dans Teams.</string>
+	<string name="feature_timetable_mega_sample_homework">Livre p. 42, exercice 3</string>
+	<string name="feature_timetable_mega_sample_my_note">Apporter une calculatrice</string>
 </resources>

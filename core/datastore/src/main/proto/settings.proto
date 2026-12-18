@@ -216,10 +216,12 @@ message UserSettings {
   string teamsModes = 120;
   // MEGA Untis: Lehrer-Verspätung überhaupt nutzen (aus = keine Karte, keine Kachel, keine Nachfrage)
   bool teacherLatenessEnabled = 121 [default = true];
-  // MEGA Untis: Reihenfolge der Blöcke in den Stunden-Details ("PEOPLE,-INFO,…", "-" = ausgeblendet, "" = Standard)
+  // MEGA Untis: Reihenfolge der Blöcke in den Stunden-Details ("PEOPLE,-INFO,TOPIC@90,…", "-" = ausgeblendet, "@90" = Größe in %, "" = Standard)
   string detailsLayout = 122;
-  // MEGA Untis: leere Karten in den Stunden-Details ausblenden (z. B. „Kein Lehrstoff eingetragen“)
+  // nicht mehr genutzt (war: leere Karten ausblenden, Standard aus) – ersetzt durch detailsShowEmpty
   bool detailsHideEmpty = 123;
+  // MEGA Untis: leere Karten in den Stunden-Details trotzdem zeigen (Standard: ausgeblendet)
+  bool detailsShowEmpty = 124;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

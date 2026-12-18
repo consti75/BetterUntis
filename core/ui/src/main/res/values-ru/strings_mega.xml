@@ -190,7 +190,6 @@
 	<string name="core_ui_mega_details_block_my_note">Моя заметка</string>
 	<string name="core_ui_mega_details_block_lateness">Опоздание учителя</string>
 	<string name="core_ui_mega_details_layout_title">Порядок блоков урока</string>
-	<string name="core_ui_mega_details_layout_hint">Перемещайте блоки стрелками, снимите галочку, чтобы скрыть.</string>
 	<string name="core_ui_mega_details_layout_up">Вверх</string>
 	<string name="core_ui_mega_details_layout_down">Вниз</string>
 	<string name="core_ui_mega_details_layout_hide_empty">Скрывать пустые карточки</string>

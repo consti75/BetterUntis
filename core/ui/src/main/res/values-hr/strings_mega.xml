@@ -188,7 +188,6 @@
 	<string name="core_ui_mega_details_block_my_note">Moja bilješka</string>
 	<string name="core_ui_mega_details_block_lateness">Kašnjenje nastavnika</string>
 	<string name="core_ui_mega_details_layout_title">Rasporedi detalje sata</string>
-	<string name="core_ui_mega_details_layout_hint">Pomakni blokove strelicama, ukloni kvačicu za skrivanje.</string>
 	<string name="core_ui_mega_details_layout_up">Pomakni gore</string>
 	<string name="core_ui_mega_details_layout_down">Pomakni dolje</string>
 	<string name="core_ui_mega_details_layout_hide_empty">Sakrij prazne kartice</string>

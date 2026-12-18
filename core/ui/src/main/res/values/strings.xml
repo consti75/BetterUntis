@@ -619,7 +619,6 @@
     <string name="core_ui_mega_details_block_my_note">My note</string>
     <string name="core_ui_mega_details_block_lateness">Teacher lateness</string>
     <string name="core_ui_mega_details_layout_title">Arrange lesson details</string>
-    <string name="core_ui_mega_details_layout_hint">Move blocks with the arrows, untick to hide them.</string>
     <string name="core_ui_mega_details_layout_up">Move up</string>
     <string name="core_ui_mega_details_layout_down">Move down</string>
     <string name="core_ui_mega_details_layout_hide_empty">Hide empty cards</string>

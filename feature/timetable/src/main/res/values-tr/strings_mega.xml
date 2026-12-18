@@ -191,4 +191,12 @@
 	<string name="feature_timetable_mega_teams_open">Teams\'i aç</string>
 	<string name="feature_timetable_mega_teams_open_channel">Kanalı Teams\'te aç</string>
 	<string name="feature_timetable_mega_teams_missing">Teams açılamadı.</string>
+	<string name="feature_timetable_mega_layout_preview">Önizleme – değiştirmek için bir bloğa dokun</string>
+	<string name="feature_timetable_mega_layout_size">Boyut</string>
+	<string name="feature_timetable_mega_sample_subject">Biyoloji</string>
+	<string name="feature_timetable_mega_sample_info">Vekâlet: lütfen çalışma kâğıdını yapın</string>
+	<string name="feature_timetable_mega_sample_topic">Hücre – yapısı ve görevleri</string>
+	<string name="feature_timetable_mega_sample_teacher_note">Çalışma kâğıdı Teams’te.</string>
+	<string name="feature_timetable_mega_sample_homework">Kitap s. 42, alıştırma 3</string>
+	<string name="feature_timetable_mega_sample_my_note">Hesap makinesi getir</string>
 </resources>

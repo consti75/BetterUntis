@@ -92,6 +92,7 @@ fun NavController.navigateToSettings() {
 
 fun NavGraphBuilder.settingsScreen(
 	navController: NavHostController,
+	onOpenDetailsLayout: () -> Unit = {},
 ) {
 	navigation<SettingsRoute>(startDestination = SettingsRoute.Categories) {
 		composable<SettingsRoute.Categories> { entry ->
@@ -187,7 +188,7 @@ fun NavGraphBuilder.settingsScreen(
 				navController = navController,
 				title = stringResource(id = R.string.feature_settings_preferences_timetable)
 			) { viewModel ->
-				SettingsCategoryTimetable(viewModel, highlightTitle = args.highlightTitle)
+				SettingsCategoryTimetable(viewModel, highlightTitle = args.highlightTitle, onOpenDetailsLayout = onOpenDetailsLayout)
 			}
 		}
 

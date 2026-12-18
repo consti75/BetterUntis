@@ -189,7 +189,6 @@
     <string name="core_ui_mega_details_block_my_note">Meine Notiz</string>
     <string name="core_ui_mega_details_block_lateness">Verspätung der Lehrkraft</string>
     <string name="core_ui_mega_details_layout_title">Stunden-Details anordnen</string>
-    <string name="core_ui_mega_details_layout_hint">Blöcke mit den Pfeilen verschieben, Häkchen weg zum Ausblenden.</string>
     <string name="core_ui_mega_details_layout_up">Nach oben</string>
     <string name="core_ui_mega_details_layout_down">Nach unten</string>
     <string name="core_ui_mega_details_layout_hide_empty">Leere Karten ausblenden</string>

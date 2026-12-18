@@ -203,4 +203,12 @@
 	<string name="feature_timetable_mega_teams_open">Teams megnyitása</string>
 	<string name="feature_timetable_mega_teams_open_channel">Csatorna megnyitása a Teamsben</string>
 	<string name="feature_timetable_mega_teams_missing">A Teams nem nyitható meg.</string>
+	<string name="feature_timetable_mega_layout_preview">Előnézet – koppints egy blokkra a módosításhoz</string>
+	<string name="feature_timetable_mega_layout_size">Méret</string>
+	<string name="feature_timetable_mega_sample_subject">Biológia</string>
+	<string name="feature_timetable_mega_sample_info">Helyettesítés: oldjátok meg a feladatlapot</string>
+	<string name="feature_timetable_mega_sample_topic">A sejt – felépítés és működés</string>
+	<string name="feature_timetable_mega_sample_teacher_note">A feladatlap a Teamsben van.</string>
+	<string name="feature_timetable_mega_sample_homework">Könyv 42. o., 3. feladat</string>
+	<string name="feature_timetable_mega_sample_my_note">Számológépet hozni</string>
 </resources>

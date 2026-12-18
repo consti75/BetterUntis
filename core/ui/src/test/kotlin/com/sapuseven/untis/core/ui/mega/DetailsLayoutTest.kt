@@ -28,4 +28,14 @@ class DetailsLayoutTest {
 		assertEquals(DetailsBlock.entries.size, parsed.order.size)
 		assertEquals(setOf(DetailsBlock.PEOPLE), parsed.hidden)
 	}
+
+	@Test
+	fun sizesRoundTripAndClamp() {
+		val layout = DetailsLayout().withSize(DetailsBlock.TOPIC, 90).withSize(DetailsBlock.INFO, 500)
+		val parsed = DetailsLayout.parse(layout.serialize())
+		assertEquals(90, parsed.sizeOf(DetailsBlock.TOPIC))
+		assertEquals(DetailsLayout.MAX_SIZE, parsed.sizeOf(DetailsBlock.INFO))
+		assertEquals(100, parsed.sizeOf(DetailsBlock.PEOPLE))
+		assertTrue(DetailsLayout().withSize(DetailsBlock.TOPIC, 100).isDefault())
+	}
 }

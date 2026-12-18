@@ -197,4 +197,12 @@
 	<string name="feature_timetable_mega_teams_open">Otvori Teams</string>
 	<string name="feature_timetable_mega_teams_open_channel">Otvori kanal u Teamsu</string>
 	<string name="feature_timetable_mega_teams_missing">Teams se nije mogao otvoriti.</string>
+	<string name="feature_timetable_mega_layout_preview">Pregled – dodirni blok da ga promijeniš</string>
+	<string name="feature_timetable_mega_layout_size">Veličina</string>
+	<string name="feature_timetable_mega_sample_subject">Biologija</string>
+	<string name="feature_timetable_mega_sample_info">Zamjena: riješite radni list</string>
+	<string name="feature_timetable_mega_sample_topic">Stanica – građa i funkcije</string>
+	<string name="feature_timetable_mega_sample_teacher_note">Radni list nalazi se u Teamsu.</string>
+	<string name="feature_timetable_mega_sample_homework">Udžbenik str. 42, zadatak 3</string>
+	<string name="feature_timetable_mega_sample_my_note">Ponijeti kalkulator</string>
 </resources>

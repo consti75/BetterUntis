@@ -201,7 +201,6 @@
 	<string name="core_ui_mega_details_block_my_note">Mitt notat</string>
 	<string name="core_ui_mega_details_block_lateness">Lærerens forsinkelse</string>
 	<string name="core_ui_mega_details_layout_title">Ordne timedetaljer</string>
-	<string name="core_ui_mega_details_layout_hint">Flytt blokkene med pilene, fjern haken for å skjule dem.</string>
 	<string name="core_ui_mega_details_layout_up">Flytt opp</string>
 	<string name="core_ui_mega_details_layout_down">Flytt ned</string>
 	<string name="core_ui_mega_details_layout_hide_empty">Skjul tomme kort</string>

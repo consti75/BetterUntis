@@ -631,4 +631,12 @@
     <string name="feature_timetable_mega_teams_open">Open Teams</string>
     <string name="feature_timetable_mega_teams_open_channel">Open channel in Teams</string>
     <string name="feature_timetable_mega_teams_missing">Teams could not be opened.</string>
+    <string name="feature_timetable_mega_layout_preview">Preview – tap a block to change it</string>
+    <string name="feature_timetable_mega_layout_size">Size</string>
+    <string name="feature_timetable_mega_sample_subject">Biology</string>
+    <string name="feature_timetable_mega_sample_info">Substitution: please work on the worksheet</string>
+    <string name="feature_timetable_mega_sample_topic">The cell – structure and functions</string>
+    <string name="feature_timetable_mega_sample_teacher_note">The worksheet is in Teams.</string>
+    <string name="feature_timetable_mega_sample_homework">Book p. 42, exercise 3</string>
+    <string name="feature_timetable_mega_sample_my_note">Bring a calculator</string>
 </resources>

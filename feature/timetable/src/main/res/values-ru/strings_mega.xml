@@ -207,4 +207,12 @@
 	<string name="feature_timetable_mega_teams_open">Открыть Teams</string>
 	<string name="feature_timetable_mega_teams_open_channel">Открыть канал в Teams</string>
 	<string name="feature_timetable_mega_teams_missing">Не удалось открыть Teams.</string>
+	<string name="feature_timetable_mega_layout_preview">Предпросмотр — нажмите на блок, чтобы изменить его</string>
+	<string name="feature_timetable_mega_layout_size">Размер</string>
+	<string name="feature_timetable_mega_sample_subject">Биология</string>
+	<string name="feature_timetable_mega_sample_info">Замена: выполните, пожалуйста, рабочий лист</string>
+	<string name="feature_timetable_mega_sample_topic">Клетка — строение и функции</string>
+	<string name="feature_timetable_mega_sample_teacher_note">Рабочий лист находится в Teams.</string>
+	<string name="feature_timetable_mega_sample_homework">Учебник, с. 42, упр. 3</string>
+	<string name="feature_timetable_mega_sample_my_note">Взять калькулятор</string>
 </resources>

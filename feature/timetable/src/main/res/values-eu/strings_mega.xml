@@ -198,4 +198,12 @@
 	<string name="feature_timetable_mega_teams_open">Ireki Teams</string>
 	<string name="feature_timetable_mega_teams_open_channel">Ireki kanala Teamsen</string>
 	<string name="feature_timetable_mega_teams_missing">Ezin izan da Teams ireki.</string>
+	<string name="feature_timetable_mega_layout_preview">Aurrebista – ukitu bloke bat aldatzeko</string>
+	<string name="feature_timetable_mega_layout_size">Tamaina</string>
+	<string name="feature_timetable_mega_sample_subject">Biologia</string>
+	<string name="feature_timetable_mega_sample_info">Ordezkapena: egin ariketa-orria, mesedez</string>
+	<string name="feature_timetable_mega_sample_topic">Zelula – egitura eta funtzioak</string>
+	<string name="feature_timetable_mega_sample_teacher_note">Ariketa-orria Teams-en dago.</string>
+	<string name="feature_timetable_mega_sample_homework">Liburua 42. or., 3. ariketa</string>
+	<string name="feature_timetable_mega_sample_my_note">Kalkulagailua ekarri</string>
 </resources>

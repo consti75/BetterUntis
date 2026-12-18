@@ -3,6 +3,11 @@ package com.sapuseven.untis.feature.timetable.details
 import com.sapuseven.untis.core.ui.mega.megaCardBorder
 import com.sapuseven.untis.core.ui.mega.megaCardColors
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
+import com.sapuseven.untis.core.ai.TeamsPlacement
+import com.sapuseven.untis.core.ui.mega.DetailsBlock
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -65,150 +70,225 @@ import kotlinx.datetime.toJavaLocalDate
 import java.time.format.DateTimeFormatter
 
 /**
- * Lehrstoff, Notiz und Hausaufgaben einer Stunde als Karten (MEGA Untis).
+ * MEGA Untis: Texte einer Stunde, in denen Teams erwähnt sein könnte (Schlüssel → Text).
+ * Schlüssel: "info:<n>", "topic", "notes", "hw:<id>".
  */
+internal fun teamsTexts(period: Period, state: LessonDetailsState?): Map<String, String> {
+	val map = LinkedHashMap<String, String>()
+	period.infoTexts.forEachIndexed { index, info -> if (info.text.isNotBlank()) map["info:$index"] = info.text }
+	(state as? LessonDetailsState.Loaded)?.details?.let { details ->
+		details.topic?.let { map["topic"] = it }
+		details.notes?.let { map["notes"] = it }
+		details.homeworks.forEach { map["hw:${it.id}"] = it.text }
+	}
+	return map
+}
+
+/** Kurzname des Fachs (für Teams-Kanal und -Einstellung) */
+internal fun Period.teamsSubject(): String? =
+	elements.filter { it.type == com.sapuseven.untis.core.model.timetable.ElementType.SUBJECT }
+		.let { all -> all.firstOrNull { !it.replaced } ?: all.firstOrNull() }?.shortName
+
+/**
+ * Hinweise (z. B. Vertretungstext) mit ihrem Teams-Schlüssel – ohne Text, der schon als Notiz der
+ * Lehrkraft erscheint. Während des Ladens allgemeine Stunden-Infos zurückhalten (meist die spätere Notiz).
+ */
+internal fun visibleInfos(period: Period, state: LessonDetailsState?): List<Pair<String, String>> {
+	val all = period.infoTexts.mapIndexedNotNull { index, info ->
+		info.takeIf { it.text.isNotBlank() }?.let { Triple("info:$index", it.text, it.type) }
+	}
+	return when (state) {
+		is LessonDetailsState.Loaded -> all.filterNot { isSameText(it.second, state.details.notes) }
+		LessonDetailsState.Error -> all
+		else -> all.filter { it.third != InfoTextType.PERIOD_INFO }
+	}.map { it.first to it.second }
+}
+
+/** Schlüssel der Texte, die gerade wirklich in einer Karte zu sehen sind */
+internal fun shownTeamsKeys(period: Period, state: LessonDetailsState?, blocks: Collection<DetailsBlock>): Set<String> {
+	val keys = HashSet<String>()
+	if (DetailsBlock.INFO in blocks) visibleInfos(period, state).forEach { keys += it.first }
+	(state as? LessonDetailsState.Loaded)?.details?.let { details ->
+		if (DetailsBlock.TOPIC in blocks && details.topic != null) keys += "topic"
+		if (DetailsBlock.TEACHER_NOTE in blocks && details.notes != null) keys += "notes"
+		if (DetailsBlock.HOMEWORK in blocks) details.homeworks.forEach { keys += "hw:${it.id}" }
+	}
+	return keys
+}
+
+private val BlockPadding = Modifier.padding(horizontal = 16.dp, vertical = 6.dp)
+
+/** Hinweise (z. B. Vertretungstext) */
 @Composable
-internal fun LessonExtras(
+internal fun InfoBlock(period: Period, state: LessonDetailsState?, teams: TeamsPlacement?) {
+	val infos = visibleInfos(period, state)
+	AnimatedVisibility(visible = infos.isNotEmpty(), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+		Box(BlockPadding) {
+			SectionCard(
+				icon = painterResource(R.drawable.feature_timetable_info),
+				title = stringResource(R.string.feature_timetable_mega_info),
+			) {
+				infos.forEachIndexed { index, (key, text) ->
+					if (index > 0) HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
+					LinkifiedText(text, style = bodyStyle())
+					TeamsPillIfHit(teams, key)
+				}
+			}
+		}
+	}
+}
+
+/** Lehrstoff (mit Lade- und Fehleranzeige) */
+@Composable
+internal fun TopicBlock(state: LessonDetailsState?, teams: TeamsPlacement?, hideEmpty: Boolean = false) {
+	val hidden = hideEmpty && state is LessonDetailsState.Loaded && state.details.topic == null
+	AnimatedVisibility(visible = !hidden, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+		Box(BlockPadding) {
+			SectionCard(
+				icon = painterResource(R.drawable.feature_timetable_mega_topic),
+				title = stringResource(R.string.feature_timetable_mega_topic),
+			) {
+				AnimatedContent(
+					targetState = state,
+					transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(150)) },
+					contentKey = { it?.javaClass },
+					label = "topic",
+				) { current ->
+					Column {
+						when (current) {
+							null, LessonDetailsState.Loading -> {
+								Text(
+									stringResource(R.string.feature_timetable_mega_topic_loading),
+									style = MaterialTheme.typography.bodyMedium,
+									color = MaterialTheme.colorScheme.onSurfaceVariant
+								)
+								Spacer(Modifier.height(10.dp))
+								LinearProgressIndicator(Modifier.fillMaxWidth())
+							}
+
+							LessonDetailsState.Error -> Text(
+								stringResource(R.string.feature_timetable_mega_topic_error),
+								style = MaterialTheme.typography.bodyMedium,
+								color = MaterialTheme.colorScheme.onSurfaceVariant
+							)
+
+							is LessonDetailsState.Loaded -> {
+								val topic = current.details.topic
+								if (topic != null) {
+									LinkifiedText(topic, style = bodyStyle())
+									TeamsPillIfHit(teams, "topic")
+								} else {
+									Text(
+										stringResource(R.string.feature_timetable_mega_topic_none),
+										style = MaterialTheme.typography.bodyMedium,
+										fontStyle = FontStyle.Italic,
+										color = MaterialTheme.colorScheme.onSurfaceVariant
+									)
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+/** Notiz der Lehrkraft */
+@Composable
+internal fun TeacherNoteBlock(state: LessonDetailsState?, teams: TeamsPlacement?) {
+	val notes = (state as? LessonDetailsState.Loaded)?.details?.notes
+	AnimatedVisibility(visible = notes != null, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+		val text = notes ?: return@AnimatedVisibility
+		Box(BlockPadding) {
+			SectionCard(
+				icon = painterResource(R.drawable.feature_timetable_info),
+				title = stringResource(R.string.feature_timetable_mega_notes),
+			) {
+				LinkifiedText(text, style = bodyStyle())
+				TeamsPillIfHit(teams, "notes")
+			}
+		}
+	}
+}
+
+/** Hausaufgaben dieser Stunde (fällig / aufgegeben / weitere) */
+@Composable
+internal fun HomeworkBlock(
 	state: LessonDetailsState?,
 	period: Period,
-	modifier: Modifier = Modifier,
-	onToggleHomework: (LessonHomework) -> Unit = {},
+	teams: TeamsPlacement?,
+	onToggleHomework: (LessonHomework) -> Unit,
 ) {
-	val infoTexts = period.infoTexts.filter { it.text.isNotBlank() }
-	AnimatedContent(
-		targetState = state,
-		transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(150)) },
-		contentKey = { it?.javaClass },
-		label = "lessonExtras",
-		modifier = modifier.fillMaxWidth()
-	) { current ->
-		Column(
-			verticalArrangement = Arrangement.spacedBy(12.dp),
-			modifier = Modifier
-				.fillMaxWidth()
-				.padding(horizontal = 16.dp, vertical = 8.dp)
-		) {
-			// Hinweise (z. B. Vertretungstext) – ohne Text, der schon als Notiz der Lehrkraft erscheint
-			// Während des Ladens allgemeine Stunden-Infos zurückhalten (meist die spätere Notiz).
-			val visibleInfos = when (current) {
-				is LessonDetailsState.Loaded -> infoTexts.filterNot { isSameText(it.text, current.details.notes) }
-				LessonDetailsState.Error -> infoTexts
-				else -> infoTexts.filter { it.type != InfoTextType.PERIOD_INFO }
-			}
-			InfoTextsCard(visibleInfos.map { it.text })
-
-			// MEGA Untis: Teams-Knopf (Hinweis im Text erkannt oder Kanal des Fachs hinterlegt)
-			val loaded = current as? LessonDetailsState.Loaded
-			val teamsTexts = remember(infoTexts, loaded) {
-				infoTexts.map { it.text } + listOfNotNull(loaded?.details?.notes, loaded?.details?.topic) +
-					loaded?.details?.homeworks.orEmpty().map { it.text }
-			}
-			val subject = remember(period) {
-				period.elements.filter { it.type == com.sapuseven.untis.core.model.timetable.ElementType.SUBJECT }
-					.let { all -> all.firstOrNull { !it.replaced } ?: all.firstOrNull() }?.shortName
-			}
-			TeamsCard(subject, teamsTexts)
-
-			when (current) {
-				null, LessonDetailsState.Loading -> SectionCard(
-					icon = painterResource(R.drawable.feature_timetable_mega_topic),
-					title = stringResource(R.string.feature_timetable_mega_topic),
-				) {
-					Text(
-						stringResource(R.string.feature_timetable_mega_topic_loading),
-						style = MaterialTheme.typography.bodyMedium,
-						color = MaterialTheme.colorScheme.onSurfaceVariant
-					)
-					Spacer(Modifier.height(10.dp))
-					LinearProgressIndicator(Modifier.fillMaxWidth())
-				}
-
-				LessonDetailsState.Error -> SectionCard(
-					icon = painterResource(R.drawable.feature_timetable_mega_topic),
-					title = stringResource(R.string.feature_timetable_mega_topic),
-				) {
-					Text(
-						stringResource(R.string.feature_timetable_mega_topic_error),
-						style = MaterialTheme.typography.bodyMedium,
-						color = MaterialTheme.colorScheme.onSurfaceVariant
-					)
-				}
-
-				is LessonDetailsState.Loaded -> LoadedExtras(current, period, onToggleHomework)
-			}
-		}
-	}
-}
-
-@Composable
-private fun LoadedExtras(state: LessonDetailsState.Loaded, period: Period, onToggleHomework: (LessonHomework) -> Unit) {
-	val details = state.details
-
-	SectionCard(
-		icon = painterResource(R.drawable.feature_timetable_mega_topic),
-		title = stringResource(R.string.feature_timetable_mega_topic),
-	) {
-		val topic = details.topic
-		if (topic != null) {
-			LinkifiedText(topic, style = bodyStyle())
-		} else {
-			Text(
-				stringResource(R.string.feature_timetable_mega_topic_none),
-				style = MaterialTheme.typography.bodyMedium,
-				fontStyle = FontStyle.Italic,
-				color = MaterialTheme.colorScheme.onSurfaceVariant
-			)
-		}
-	}
-
-	details.notes?.let { notes ->
-		SectionCard(
-			icon = painterResource(R.drawable.feature_timetable_info),
-			title = stringResource(R.string.feature_timetable_mega_notes),
-		) {
-			LinkifiedText(notes, style = bodyStyle())
-		}
-	}
-
-	if (details.homeworks.isNotEmpty()) {
+	val homeworks = (state as? LessonDetailsState.Loaded)?.details?.homeworks.orEmpty()
+	AnimatedVisibility(visible = homeworks.isNotEmpty(), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
 		val date = period.startDateTime.date
-		val due = details.homeworks.filter { it.due == date }
-		val given = details.homeworks.filter { it.due != date && it.assigned == date }
-		val other = details.homeworks - due.toSet() - given.toSet()
+		val due = homeworks.filter { it.due == date }
+		val given = homeworks.filter { it.due != date && it.assigned == date }
+		val other = homeworks - due.toSet() - given.toSet()
 
-		SectionCard(
-			icon = painterResource(R.drawable.infocenter_homework),
-			title = stringResource(R.string.feature_timetable_mega_homework),
-			count = details.homeworks.size,
-		) {
-			var first = true
-			listOf(
-				R.string.feature_timetable_mega_homework_due_here to due,
-				R.string.feature_timetable_mega_homework_given_here to given,
-				R.string.feature_timetable_mega_homework_other to other,
-			).forEach { (label, items) ->
-				if (items.isEmpty()) return@forEach
-				if (!first) HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
-				first = false
-				if (label != R.string.feature_timetable_mega_homework_other || due.isNotEmpty() || given.isNotEmpty()) {
-					Text(
-						stringResource(label),
-						style = MaterialTheme.typography.labelLarge,
-						color = MaterialTheme.colorScheme.primary,
-						modifier = Modifier.padding(bottom = 6.dp)
-					)
-				}
-				items.forEachIndexed { index, hw ->
-					if (index > 0) Spacer(Modifier.height(10.dp))
-					HomeworkItem(hw, lessonDate = date, onToggle = { onToggleHomework(hw) })
+		Box(BlockPadding) {
+			SectionCard(
+				icon = painterResource(R.drawable.infocenter_homework),
+				title = stringResource(R.string.feature_timetable_mega_homework),
+				count = homeworks.size,
+			) {
+				var first = true
+				listOf(
+					R.string.feature_timetable_mega_homework_due_here to due,
+					R.string.feature_timetable_mega_homework_given_here to given,
+					R.string.feature_timetable_mega_homework_other to other,
+				).forEach { (label, items) ->
+					if (items.isEmpty()) return@forEach
+					if (!first) HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
+					first = false
+					if (label != R.string.feature_timetable_mega_homework_other || due.isNotEmpty() || given.isNotEmpty()) {
+						Text(
+							stringResource(label),
+							style = MaterialTheme.typography.labelLarge,
+							color = MaterialTheme.colorScheme.primary,
+							modifier = Modifier.padding(bottom = 6.dp)
+						)
+					}
+					items.forEachIndexed { index, hw ->
+						if (index > 0) Spacer(Modifier.height(10.dp))
+						HomeworkItem(
+							hw,
+							lessonDate = date,
+							teamsChannel = teams?.takeIf { "hw:${hw.id}" in it.hits }?.let { TeamsTarget(it.channel) },
+							onToggle = { onToggleHomework(hw) }
+						)
+					}
 				}
 			}
 		}
 	}
 }
 
+/**
+ * Einzelner Teams-Knopf – nur, wenn Teams für das Fach „immer“ eingestellt ist oder der erkannte
+ * Hinweis in einer gerade nicht sichtbaren Karte steckt.
+ */
 @Composable
-private fun HomeworkItem(hw: LessonHomework, lessonDate: LocalDate, onToggle: () -> Unit) {
+internal fun TeamsStandaloneBlock(teams: TeamsPlacement?, shownKeys: Set<String>) {
+	val show = teams != null && teams.hits.none { it in shownKeys }
+	AnimatedVisibility(visible = show, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+		Box(BlockPadding.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
+			TeamsPill(teams?.channel)
+		}
+	}
+}
+
+/** Teams-Kanal (null = nur die App öffnen) */
+private class TeamsTarget(val channel: String?)
+
+@Composable
+private fun TeamsPillIfHit(teams: TeamsPlacement?, key: String) {
+	if (teams != null && key in teams.hits) TeamsPill(teams.channel, Modifier.padding(top = 10.dp))
+}
+
+@Composable
+private fun HomeworkItem(hw: LessonHomework, lessonDate: LocalDate, teamsChannel: TeamsTarget?, onToggle: () -> Unit) {
 	val doneAlpha by animateFloatAsState(if (hw.completed) 0.55f else 1f, tween(250), label = "hwAlpha")
 	Row(verticalAlignment = Alignment.Top) {
 		DoneButton(done = hw.completed, onClick = onToggle)
@@ -250,6 +330,7 @@ private fun HomeworkItem(hw: LessonHomework, lessonDate: LocalDate, onToggle: ()
 					)
 				}
 			}
+			teamsChannel?.let { TeamsPill(it.channel, Modifier.padding(top = 8.dp)) }
 		}
 	}
 }
@@ -306,20 +387,6 @@ private fun InfoChip(
 				Spacer(Modifier.width(4.dp))
 			}
 			Text(text, style = MaterialTheme.typography.labelMedium, color = content)
-		}
-	}
-}
-
-@Composable
-private fun InfoTextsCard(texts: List<String>) {
-	if (texts.isEmpty()) return
-	SectionCard(
-		icon = painterResource(R.drawable.feature_timetable_info),
-		title = stringResource(R.string.feature_timetable_mega_info),
-	) {
-		texts.forEachIndexed { index, text ->
-			if (index > 0) HorizontalDivider(Modifier.padding(vertical = 10.dp), color = MaterialTheme.colorScheme.outlineVariant)
-			LinkifiedText(text, style = bodyStyle())
 		}
 	}
 }

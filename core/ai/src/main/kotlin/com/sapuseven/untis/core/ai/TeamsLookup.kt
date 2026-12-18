@@ -14,6 +14,13 @@ import javax.inject.Singleton
  */
 data class TeamsInfo(val hint: TeamsHint?, val channel: String?)
 
+/**
+ * Wo der Teams-Knopf in den Stunden-Details erscheint: [hits] sind die Schlüssel der Texte, in denen
+ * Teams erwähnt wird (dort sitzt der Knopf direkt in der Karte). Ohne Treffer, aber mit „immer“
+ * zeigen die Details einen einzelnen Knopf.
+ */
+data class TeamsPlacement(val channel: String?, val hits: Set<String>)
+
 /** Verbindet Teams-Erkennung und Teams-Kanäle je Fach für die Oberfläche */
 @Singleton
 class TeamsLookup @Inject constructor(
@@ -43,6 +50,27 @@ class TeamsLookup @Inject constructor(
 			.maxByOrNull { it.score }
 			?: return null
 		return TeamsInfo(hint, channel)
+	}
+
+	/**
+	 * Wie [lookup], prüft aber jeden Text einzeln, damit der Knopf genau dort erscheinen kann, wo Teams
+	 * erwähnt wird.
+	 * @param texts Schlüssel → Text (Schlüssel frei wählbar, z. B. "notes", "topic", "hw:12")
+	 * @return null, wenn der Knopf nirgends erscheinen soll
+	 */
+	suspend fun place(subject: String?, texts: Map<String, String>): TeamsPlacement? {
+		if (!detector.isEnabled()) return null
+		val settings = runCatching { userSettings.getSettings().first() }.getOrNull()
+		val channel = subject?.let { TeamsChannels.parse(settings?.teamsChannels)[it] }
+		val mode = subject?.let { TeamsChannels.parseModes(settings?.teamsModes)[it] } ?: TeamsMode.DETECTED
+		if (mode == TeamsMode.OFF) return null
+		val checked = HashMap<String, Boolean>()
+		val hits = texts.filter { (_, text) ->
+			val plain = stripHtml(text)
+			plain.isNotBlank() && checked.getOrPut(plain) { runCatching { detector.check(plain) }.getOrNull() != null }
+		}.keys
+		if (mode == TeamsMode.DETECTED && hits.isEmpty()) return null
+		return TeamsPlacement(channel, hits)
 	}
 
 	private fun stripHtml(text: String): String =

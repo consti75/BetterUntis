@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_11">
+        <item>带实时预览地排列课程详情：上方显示真实卡片——点按一张，即可移动、隐藏或放大缩小</item>
+        <item>空卡片现在默认隐藏——例如“未填写授课内容”。没有自己的笔记时只显示一个小按钮</item>
+        <item>“排列课程详情”现在是设置 → 课表最上方的醒目卡片</item>
+        <item>新功能：使用手机上的 AI 智能搜索设置——换种说法也能找到设置，并以“最佳匹配”显示（设置 → AI）</item>
+        <item>玻璃效果：新增带实时预览的“玻璃样式”——不透明度、模糊、光边和颜色强度会立即改变预览，点“确定”后才保存</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_10">
         <item>Teams 按钮现在直接位于提到 Teams 的卡片中——例如教师备注下方或作业旁</item>
         <item>新功能：随心排列课程详情——上下移动卡片、隐藏卡片以及隐藏空卡片（设置 → 课表，或课程详情底部的按钮）</item>

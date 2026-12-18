@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_11">
+        <item>Układaj szczegóły lekcji z podglądem na żywo: u góry widzisz prawdziwe karty – dotknij jednej, a potem przesuń ją, ukryj albo powiększ lub pomniejsz</item>
+        <item>Puste karty są teraz domyślnie ukryte – np. „Nie wpisano tematu”. Bez własnej notatki zostaje tylko mały przycisk</item>
+        <item>„Układ szczegółów lekcji” to teraz wyraźna karta na samej górze w Ustawienia → Plan lekcji</item>
+        <item>Nowość: inteligentne wyszukiwanie ustawień z AI na telefonie – znajduje ustawienia także przy innych słowach i pokazuje je jako „Najlepsze wyniki” (Ustawienia → AI)</item>
+        <item>Efekt szkła: nowy „Styl szkła” z podglądem na żywo – krycie, rozmycie, jasna krawędź i nasycenie kolorów od razu zmieniają podgląd i zapisują się dopiero po OK</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_10">
         <item>Przycisk Teams jest teraz bezpośrednio w karcie, w której wspomniano Teams – np. pod notatką nauczyciela lub przy zadaniu domowym</item>
         <item>Nowość: układaj szczegóły lekcji według uznania – przesuwaj karty w górę lub w dół, ukrywaj je i ukrywaj puste karty (Ustawienia → Plan lekcji lub przycisk na dole szczegółów lekcji)</item>

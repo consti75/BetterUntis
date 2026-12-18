@@ -60,7 +60,7 @@ everyday school life are mine.
 - Week view; substitutions, room changes, cancellations and exams are marked in colour
 - The current and next lesson at the top with the time left, plus a holiday countdown
 - Lesson details with topic, homework and links; your own notes for a lesson, with a reminder if you like
-- Arrange and hide the cards in the lesson details as you like
+- Arrange, hide and resize the cards in the lesson details with a live preview; empty cards stay hidden
 - Your own colours and pictures per subject, many colour palettes, hide subjects
 - Home screen widgets
 
@@ -85,6 +85,7 @@ the school. They stay on your phone and are included in the backup.
 
 **AI on your phone (optional)**
 - Spots hints to Teams in lesson, homework and substitution texts and shows a small Teams button right there that opens the subject's channel – per subject: always, only on a hint, or never
+- Smart settings search: finds settings even when you use other words (“Best matches”)
 - Runs entirely on the device, nothing is sent anywhere; off at first, the models are only downloaded when you switch it on
 
 **Watch app (Wear OS)**

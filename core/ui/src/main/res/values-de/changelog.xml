@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_11">
+        <item>Stunden-Details mit Live-Vorschau anordnen: oben siehst du die echten Karten – eine antippen, dann verschieben, ausblenden oder größer und kleiner machen</item>
+        <item>Leere Karten sind jetzt standardmäßig ausgeblendet – z. B. „Kein Lehrstoff eingetragen“. Ohne eigene Notiz gibt es nur noch einen kleinen Knopf</item>
+        <item>„Stunden-Details anordnen“ ist jetzt eine auffällige Karte ganz oben unter Einstellungen → Stundenplan</item>
+        <item>Neu: schlaue Einstellungssuche mit der KI auf dem Handy – findet Einstellungen auch mit anderen Worten und zeigt sie als „Beste Treffer“ (Einstellungen → KI)</item>
+        <item>Glas-Optik: neuer „Glas-Stil“ mit Live-Vorschau – Deckkraft, Unschärfe, Lichtkante und Farbstärke ändern die Vorschau sofort und werden erst mit OK gespeichert</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_10">
         <item>Der Teams-Knopf sitzt jetzt direkt in der Karte, in der Teams erwähnt wird – z. B. unter der Notiz der Lehrkraft oder bei der Hausaufgabe</item>
         <item>Neu: Stunden-Details nach Belieben anordnen – Karten nach oben oder unten schieben, ausblenden und leere Karten verstecken (Einstellungen → Stundenplan oder Knopf ganz unten in den Stunden-Details)</item>

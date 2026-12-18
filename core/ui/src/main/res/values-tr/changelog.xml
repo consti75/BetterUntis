@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_11">
+        <item>Ders ayrıntılarını canlı önizlemeyle düzenle: üstte gerçek kartları görürsün – birine dokun, sonra taşı, gizle ya da büyüt veya küçült</item>
+        <item>Boş kartlar artık varsayılan olarak gizli – ör. “Ders konusu girilmedi”. Kendi notun yoksa yalnızca küçük bir düğme kalır</item>
+        <item>“Ders ayrıntılarını düzenle” artık Ayarlar → Ders programı bölümünün en üstünde dikkat çeken bir kart</item>
+        <item>Yeni: telefondaki yapay zekâyla akıllı ayar araması – başka kelimelerle de ayarları bulur ve “En iyi sonuçlar” olarak gösterir (Ayarlar → Yapay zekâ)</item>
+        <item>Cam görünümü: canlı önizlemeli yeni “Cam stili” – opaklık, bulanıklık, ışık kenarı ve renk gücü önizlemeyi anında değiştirir ve yalnızca Tamam ile kaydedilir</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_10">
         <item>Teams düğmesi artık Teams’in geçtiği kartın içinde – ör. öğretmenin notunun altında veya ödevde</item>
         <item>Yeni: ders ayrıntılarını istediğin gibi düzenle – kartları yukarı veya aşağı taşı, gizle ve boş kartları gizle (Ayarlar → Ders programı veya ders ayrıntılarının en altındaki düğme)</item>

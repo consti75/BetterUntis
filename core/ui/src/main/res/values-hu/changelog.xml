@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_11">
+        <item>Az óra részleteinek elrendezése élő előnézettel: fent a valódi kártyákat látod – koppints egyre, majd mozgasd, rejtsd el, vagy tedd nagyobbá vagy kisebbé</item>
+        <item>Az üres kártyák mostantól alapból rejtve vannak – pl. „Nincs tananyag megadva”. Saját jegyzet nélkül csak egy kis gomb marad</item>
+        <item>Az „Óra részleteinek elrendezése” most feltűnő kártya a Beállítások → Órarend legtetején</item>
+        <item>Új: okos beállításkeresés a telefonon futó MI-vel – más szavakkal is megtalálja a beállításokat, és „Legjobb találatok” néven mutatja őket (Beállítások → MI)</item>
+        <item>Üveghatás: új „Üveg stílusa” élő előnézettel – az átlátszatlanság, az elmosás, a fényperem és a színerősség azonnal változtatja az előnézetet, és csak az OK gombbal mentődik</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_10">
         <item>A Teams gomb most közvetlenül abban a kártyában van, ahol a Teams szóba kerül – pl. a tanár megjegyzése alatt vagy a házi feladatnál</item>
         <item>Új: rendezd az óra részleteit tetszés szerint – mozgasd a kártyákat fel vagy le, rejtsd el őket, és rejtsd el az üres kártyákat (Beállítások → Órarend, vagy a gomb az óra részleteinek alján)</item>

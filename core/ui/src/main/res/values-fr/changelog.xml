@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_11">
+        <item>Organise les détails du cours avec un aperçu en direct : en haut tu vois les vraies cartes – touches-en une, puis déplace-la, masque-la ou agrandis-la ou réduis-la</item>
+        <item>Les cartes vides sont maintenant masquées par défaut – p. ex. « Aucun contenu saisi ». Sans note perso, il ne reste qu’un petit bouton</item>
+        <item>« Organiser les détails du cours » est maintenant une carte bien visible tout en haut de Réglages → Emploi du temps</item>
+        <item>Nouveau : recherche intelligente des réglages avec l’IA du téléphone – trouve les réglages même avec d’autres mots et les affiche comme « Meilleurs résultats » (Réglages → IA)</item>
+        <item>Effet verre : nouveau « Style du verre » avec aperçu en direct – opacité, flou, bord lumineux et intensité des couleurs modifient l’aperçu immédiatement et ne sont enregistrés qu’avec OK</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_10">
         <item>Le bouton Teams se trouve maintenant directement dans la carte où Teams est mentionné – p. ex. sous la note de l’enseignant ou dans les devoirs</item>
         <item>Nouveau : organise les détails du cours comme tu veux – monte ou descends les cartes, masque-les et masque les cartes vides (Réglages → Emploi du temps, ou le bouton en bas des détails du cours)</item>

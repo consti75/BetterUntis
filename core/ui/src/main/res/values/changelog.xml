@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_11">
+        <item>Arrange lesson details with a live preview: the real cards are shown above – tap one, then move it, hide it or make it bigger or smaller</item>
+        <item>Empty cards are now hidden by default – e.g. “No lesson topic entered”. Without a note of your own there is only a small button</item>
+        <item>“Arrange lesson details” is now a prominent card at the top of Settings → Timetable</item>
+        <item>New: smart settings search with the on-device AI – finds settings even with other words and shows them as “Best matches” (Settings → AI)</item>
+        <item>Glass look: new “Glass style” with a live preview – opacity, blur, light edge and colour strength change the preview instantly and are only saved with OK</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_10">
         <item>The Teams button now sits right in the card where Teams is mentioned – e.g. under the teacher\'s note or the homework</item>
         <item>New: arrange the lesson details as you like – move cards up or down, hide them, and hide empty cards (Settings → Timetable, or the button at the bottom of the lesson details)</item>

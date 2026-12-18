@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_11">
+        <item>Rasporedi detalje sata uz pregled uživo: gore vidiš prave kartice – dodirni jednu pa je pomakni, sakrij ili povećaj i smanji</item>
+        <item>Prazne kartice sada su zadano skrivene – npr. „Nema unesene teme”. Bez vlastite bilješke ostaje samo mali gumb</item>
+        <item>„Rasporedi detalje sata” sada je istaknuta kartica na vrhu Postavke → Raspored</item>
+        <item>Novo: pametno pretraživanje postavki s AI-jem na mobitelu – pronalazi postavke i s drugim riječima i prikazuje ih kao „Najbolji rezultati” (Postavke → AI)</item>
+        <item>Izgled stakla: novi „Stil stakla” s pregledom uživo – neprozirnost, zamućenje, svjetlosni rub i jačina boje odmah mijenjaju pregled i spremaju se tek s U redu</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_10">
         <item>Gumb za Teams sada je izravno u kartici u kojoj se spominje Teams – npr. ispod bilješke nastavnika ili kod domaće zadaće</item>
         <item>Novo: rasporedi detalje sata po želji – pomakni kartice gore ili dolje, sakrij ih i sakrij prazne kartice (Postavke → Raspored ili gumb na dnu detalja sata)</item>

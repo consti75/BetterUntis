@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_11">
+        <item>Klasearen xehetasunak zuzeneko aurrebistarekin antolatu: goian benetako txartelak ikusten dituzu – ukitu bat, eta mugitu, ezkutatu edo handiagoa edo txikiagoa egin</item>
+        <item>Txartel hutsak orain lehenespenez ezkutatuta daude – adib. «Ez dago edukirik». Zure oharrik gabe botoi txiki bat baino ez dago</item>
+        <item>«Klasearen xehetasunak antolatu» orain txartel nabarmena da Ezarpenak → Ordutegia atalaren goialdean</item>
+        <item>Berria: ezarpenen bilaketa adimenduna mugikorreko AArekin – beste hitz batzuekin ere aurkitzen ditu ezarpenak eta «Emaitza onenak» gisa erakusten ditu (Ezarpenak → AA)</item>
+        <item>Beira-itxura: «Beira-estiloa» berria zuzeneko aurrebistarekin – opakotasunak, lausotzeak, argi-ertzak eta kolore-indarrak aurrebista berehala aldatzen dute eta Ados sakatzean bakarrik gordetzen dira</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_10">
         <item>Teams botoia orain Teams aipatzen den txartelean bertan dago – adib. irakaslearen oharraren azpian edo etxeko lanean</item>
         <item>Berria: klasearen xehetasunak nahi bezala antolatu – txartelak gora edo behera mugitu, ezkutatu eta txartel hutsak ezkutatu (Ezarpenak → Ordutegia, edo klasearen xehetasunen beheko botoia)</item>

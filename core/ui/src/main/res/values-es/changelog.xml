@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_11">
+        <item>Ordena los detalles de la clase con vista previa en vivo: arriba ves las tarjetas reales; toca una y luego muévela, ocúltala o hazla más grande o más pequeña</item>
+        <item>Las tarjetas vacías ahora se ocultan por defecto, p. ej. «No hay contenido registrado». Sin nota propia solo queda un pequeño botón</item>
+        <item>«Ordenar detalles de la clase» es ahora una tarjeta destacada arriba del todo en Ajustes → Horario</item>
+        <item>Nuevo: búsqueda inteligente de ajustes con la IA del móvil: encuentra ajustes aunque uses otras palabras y los muestra como «Mejores resultados» (Ajustes → IA)</item>
+        <item>Aspecto de cristal: nuevo «Estilo de cristal» con vista previa en vivo; opacidad, desenfoque, borde de luz e intensidad del color cambian la vista previa al instante y solo se guardan con Aceptar</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_10">
         <item>El botón de Teams ahora está directamente en la tarjeta donde se menciona Teams, p. ej. debajo de la nota del profesor o en los deberes</item>
         <item>Nuevo: ordena los detalles de la clase como quieras: sube o baja tarjetas, ocúltalas y oculta las tarjetas vacías (Ajustes → Horario, o el botón al final de los detalles de la clase)</item>

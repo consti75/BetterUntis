@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_11">
+        <item>Lesdetails ordenen met live voorbeeld: bovenaan zie je de echte kaarten – tik er een aan en verplaats, verberg of vergroot of verklein hem</item>
+        <item>Lege kaarten worden nu standaard verborgen – bijv. ‘Geen lesstof ingevoerd’. Zonder eigen notitie is er alleen nog een kleine knop</item>
+        <item>‘Lesdetails ordenen’ is nu een opvallende kaart bovenaan in Instellingen → Rooster</item>
+        <item>Nieuw: slim instellingen zoeken met de AI op je telefoon – vindt instellingen ook met andere woorden en toont ze als ‘Beste resultaten’ (Instellingen → AI)</item>
+        <item>Glaslook: nieuwe ‘Glasstijl’ met live voorbeeld – dekking, vervaging, lichtrand en kleursterkte veranderen het voorbeeld direct en worden pas met OK opgeslagen</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_10">
         <item>De Teams-knop staat nu direct in de kaart waarin Teams wordt genoemd – bijv. onder de notitie van de docent of bij het huiswerk</item>
         <item>Nieuw: orden de lesdetails zoals je wilt – kaarten omhoog of omlaag schuiven, verbergen en lege kaarten verbergen (Instellingen → Rooster, of de knop onderaan de lesdetails)</item>

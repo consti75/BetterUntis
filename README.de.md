@@ -62,7 +62,7 @@ im Schulalltag kommen von mir.
 - Wochenansicht; Vertretungen, Raumänderungen, Ausfälle und Prüfungen sind farbig markiert
 - Oben die aktuelle und die nächste Stunde mit Restzeit, dazu ein Ferien-Countdown
 - Stunden-Details mit Lehrstoff, Hausaufgaben und Links; eigene Notizen zu einer Stunde, auf Wunsch mit Erinnerung
-- Karten der Stunden-Details frei anordnen und ausblenden
+- Karten der Stunden-Details mit Live-Vorschau frei anordnen, ausblenden und in der Größe ändern; leere Karten bleiben weg
 - Eigene Farben und Bilder pro Fach, viele Farbpaletten, Fächer ausblenden
 - Widgets für den Startbildschirm
 
@@ -87,6 +87,7 @@ werden nicht an die Schule geschickt. Sie bleiben auf deinem Handy und sind in d
 
 **KI auf dem Handy (freiwillig)**
 - Erkennt in Texten zu Stunden, Hausaufgaben und Vertretungen Hinweise auf Teams und zeigt direkt dort einen kleinen Teams-Knopf, der den Kanal des Fachs öffnet – pro Fach einstellbar: immer, nur bei Hinweis oder nie
+- Schlaue Einstellungssuche: findet Einstellungen auch mit anderen Worten („Beste Treffer“)
 - Läuft komplett auf dem Gerät, nichts wird verschickt; anfangs aus, die Modelle werden erst beim Einschalten geladen
 
 **Uhr-App (Wear OS)**

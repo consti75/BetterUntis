@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_11">
+        <item>Ordne timedetaljene med direkte forhåndsvisning: øverst ser du de ekte kortene – trykk på ett, og flytt det, skjul det eller gjør det større eller mindre</item>
+        <item>Tomme kort er nå skjult som standard – f.eks. «Ingen lærestoff registrert». Uten eget notat er det bare en liten knapp</item>
+        <item>«Ordne timedetaljer» er nå et tydelig kort helt øverst i Innstillinger → Timeplan</item>
+        <item>Nytt: smart søk i innstillinger med KI på telefonen – finner innstillinger også med andre ord og viser dem som «Beste treff» (Innstillinger → KI)</item>
+        <item>Glassutseende: ny «Glassstil» med direkte forhåndsvisning – dekkevne, uskarphet, lyskant og fargestyrke endrer forhåndsvisningen straks og lagres først med OK</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_10">
         <item>Teams-knappen sitter nå rett i kortet der Teams nevnes – f.eks. under lærerens notat eller ved leksen</item>
         <item>Nytt: ordne timedetaljene som du vil – flytt kort opp eller ned, skjul dem og skjul tomme kort (Innstillinger → Timeplan, eller knappen nederst i timedetaljene)</item>

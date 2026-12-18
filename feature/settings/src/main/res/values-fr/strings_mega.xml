@@ -435,7 +435,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">Affiche l’ambiance tout de suite dans toute l’appli – jusqu’à ce que tu arrêtes l’aperçu ou fermes l’appli</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">Arrêter l’aperçu</string>
 	<string name="feature_settings_mega_ai">IA</string>
-	<string name="feature_settings_mega_ai_summary">Indices Teams et plus – uniquement sur ton téléphone</string>
+	<string name="feature_settings_mega_ai_summary">Indices Teams – uniquement sur ton téléphone</string>
 	<string name="feature_settings_mega_ai_intro">Les fonctions d’IA fonctionnent entièrement sur ton téléphone. Rien n’est envoyé à un serveur. Les modèles ne sont téléchargés que lorsque tu actives une fonction.</string>
 	<string name="feature_settings_mega_ai_enable">Utiliser les fonctions d’IA</string>
 	<string name="feature_settings_mega_ai_enable_desc">Interrupteur principal de toutes les fonctions d’IA</string>

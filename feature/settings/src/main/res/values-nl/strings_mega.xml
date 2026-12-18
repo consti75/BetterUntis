@@ -491,7 +491,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">Toont de look meteen in de hele app – tot je het voorbeeld beëindigt of de app sluit</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">Voorbeeld beëindigen</string>
 	<string name="feature_settings_mega_ai">AI</string>
-	<string name="feature_settings_mega_ai_summary">Teams-hints en meer – alleen op je telefoon</string>
+	<string name="feature_settings_mega_ai_summary">Teams-hints – alleen op je telefoon</string>
 	<string name="feature_settings_mega_ai_intro">De AI-functies draaien volledig op je telefoon. Er wordt niets naar een server gestuurd. De modellen worden pas gedownload als je een functie inschakelt.</string>
 	<string name="feature_settings_mega_ai_enable">AI-functies gebruiken</string>
 	<string name="feature_settings_mega_ai_enable_desc">Hoofdschakelaar voor alle AI-functies</string>

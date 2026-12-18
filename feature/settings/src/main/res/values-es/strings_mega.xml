@@ -455,7 +455,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">Muestra el aspecto en toda la app al instante – hasta que termines la vista previa o cierres la app</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">Terminar vista previa</string>
 	<string name="feature_settings_mega_ai">IA</string>
-	<string name="feature_settings_mega_ai_summary">Avisos de Teams y más – solo en tu móvil</string>
+	<string name="feature_settings_mega_ai_summary">Avisos de Teams – solo en tu móvil</string>
 	<string name="feature_settings_mega_ai_intro">Las funciones de IA funcionan por completo en tu móvil. No se envía nada a ningún servidor. Los modelos solo se descargan cuando activas una función.</string>
 	<string name="feature_settings_mega_ai_enable">Usar funciones de IA</string>
 	<string name="feature_settings_mega_ai_enable_desc">Interruptor principal de todas las funciones de IA</string>

@@ -442,7 +442,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">立即在整个应用中显示该外观——直到你结束预览或关闭应用</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">结束预览</string>
 	<string name="feature_settings_mega_ai">AI</string>
-	<string name="feature_settings_mega_ai_summary">Teams 提示等 – 仅在手机上运行</string>
+	<string name="feature_settings_mega_ai_summary">Teams 提示 – 仅在手机上运行</string>
 	<string name="feature_settings_mega_ai_intro">AI 功能完全在你的手机上运行，不会向任何服务器发送内容。只有在你开启某项功能时才会下载模型。</string>
 	<string name="feature_settings_mega_ai_enable">使用 AI 功能</string>
 	<string name="feature_settings_mega_ai_enable_desc">所有 AI 功能的总开关</string>

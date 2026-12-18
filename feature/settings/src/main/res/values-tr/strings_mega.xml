@@ -434,7 +434,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">Görünümü hemen tüm uygulamada gösterir – önizlemeyi bitirene veya uygulamayı kapatana kadar</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">Önizlemeyi bitir</string>
 	<string name="feature_settings_mega_ai">Yapay zekâ</string>
-	<string name="feature_settings_mega_ai_summary">Teams ipuçları ve fazlası – yalnızca telefonunda</string>
+	<string name="feature_settings_mega_ai_summary">Teams ipuçları – yalnızca telefonunda</string>
 	<string name="feature_settings_mega_ai_intro">Yapay zekâ özellikleri tamamen telefonunda çalışır. Hiçbir şey bir sunucuya gönderilmez. Modeller yalnızca bir özelliği açtığında indirilir.</string>
 	<string name="feature_settings_mega_ai_enable">Yapay zekâ özelliklerini kullan</string>
 	<string name="feature_settings_mega_ai_enable_desc">Tüm yapay zekâ özelliklerinin ana anahtarı</string>

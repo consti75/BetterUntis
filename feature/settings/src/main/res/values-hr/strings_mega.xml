@@ -425,7 +425,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">Odmah prikazuje izgled u cijeloj aplikaciji – dok ne završiš pregled ili zatvoriš aplikaciju</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">Završi pregled</string>
 	<string name="feature_settings_mega_ai">AI</string>
-	<string name="feature_settings_mega_ai_summary">Teams upute i više – samo na mobitelu</string>
+	<string name="feature_settings_mega_ai_summary">Teams upute – samo na mobitelu</string>
 	<string name="feature_settings_mega_ai_intro">AI funkcije rade u potpunosti na tvom mobitelu. Ništa se ne šalje na poslužitelj. Modeli se preuzimaju tek kad uključiš neku funkciju.</string>
 	<string name="feature_settings_mega_ai_enable">Koristi AI funkcije</string>
 	<string name="feature_settings_mega_ai_enable_desc">Glavni prekidač za sve AI funkcije</string>

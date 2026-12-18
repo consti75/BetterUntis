@@ -440,7 +440,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">Сразу показывает оформление во всём приложении – пока ты не завершишь предпросмотр или не закроешь приложение</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">Завершить предпросмотр</string>
 	<string name="feature_settings_mega_ai">ИИ</string>
-	<string name="feature_settings_mega_ai_summary">Подсказки Teams и другое – только на телефоне</string>
+	<string name="feature_settings_mega_ai_summary">Подсказки Teams – только на телефоне</string>
 	<string name="feature_settings_mega_ai_intro">Функции ИИ полностью работают на твоём телефоне. Ничего не отправляется на сервер. Модели скачиваются только тогда, когда ты включаешь функцию.</string>
 	<string name="feature_settings_mega_ai_enable">Использовать функции ИИ</string>
 	<string name="feature_settings_mega_ai_enable_desc">Главный переключатель всех функций ИИ</string>

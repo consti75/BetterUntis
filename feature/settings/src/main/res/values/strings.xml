@@ -878,7 +878,7 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_seasonal_preview_desc">Shows the look in the whole app right away – until you end the preview or close the app</string>
     <string name="feature_settings_mega_seasonal_preview_stop">End preview</string>
     <string name="feature_settings_mega_ai">AI</string>
-    <string name="feature_settings_mega_ai_summary">Teams hints and more – runs only on your phone</string>
+    <string name="feature_settings_mega_ai_summary">Teams hints – runs only on your phone</string>
     <string name="feature_settings_mega_ai_intro">The AI features run completely on your phone. Nothing is sent to a server. The models are only downloaded when you switch a feature on.</string>
     <string name="feature_settings_mega_ai_enable">Use AI features</string>
     <string name="feature_settings_mega_ai_enable_desc">Main switch for all AI features</string>

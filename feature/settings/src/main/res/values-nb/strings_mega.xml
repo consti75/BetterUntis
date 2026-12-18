@@ -446,7 +446,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">Viser preget i hele appen med en gang – til du avslutter forhåndsvisningen eller lukker appen</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">Avslutt forhåndsvisning</string>
 	<string name="feature_settings_mega_ai">KI</string>
-	<string name="feature_settings_mega_ai_summary">Teams-hint og mer – bare på telefonen</string>
+	<string name="feature_settings_mega_ai_summary">Teams-hint – bare på telefonen</string>
 	<string name="feature_settings_mega_ai_intro">KI-funksjonene kjører helt på telefonen din. Ingenting sendes til en server. Modellene lastes bare ned når du slår på en funksjon.</string>
 	<string name="feature_settings_mega_ai_enable">Bruk KI-funksjoner</string>
 	<string name="feature_settings_mega_ai_enable_desc">Hovedbryter for alle KI-funksjoner</string>

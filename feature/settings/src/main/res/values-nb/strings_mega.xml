@@ -494,13 +494,4 @@
 	<string name="feature_settings_mega_ai_storage">Lagring brukt av KI-modeller: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Slett alle KI-modeller</string>
 	<string name="feature_settings_mega_ai_channels_empty">Fant ingen fag ennå. Åpne timeplanen én gang.</string>
-	<string name="feature_settings_mega_ai_category_assistant">Assistent</string>
-	<string name="feature_settings_mega_ai_assistant">KI-knapp i linjen</string>
-	<string name="feature_settings_mega_ai_assistant_desc">En chat for å føre inn notater, lekser, karakterer og prøver og slå dem opp – med tekst eller tale. Den spør alltid før noe lagres.</string>
-	<string name="feature_settings_mega_ai_assistant_model">Språkmodell</string>
-	<string name="feature_settings_mega_ai_assistant_megauntis">MEGA Untis-modell (trent for denne appen)</string>
-	<string name="feature_settings_mega_ai_assistant_qwen">Qwen3 0.6B (reserve)</string>
-	<string name="feature_settings_mega_ai_assistant_unpublished">Ikke publisert ennå</string>
-	<string name="feature_settings_mega_ai_model_assistant">Assistentmodell · Lisens: %1$s</string>
-	<string name="feature_settings_mega_ai_gemma_terms">Gemma-bruksvilkår</string>
 </resources>

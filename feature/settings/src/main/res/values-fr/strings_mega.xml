@@ -483,13 +483,4 @@
 	<string name="feature_settings_mega_ai_storage">Espace utilisé par les modèles d’IA : %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Supprimer tous les modèles d’IA</string>
 	<string name="feature_settings_mega_ai_channels_empty">Aucune matière trouvée pour l’instant. Ouvre l’emploi du temps une fois.</string>
-	<string name="feature_settings_mega_ai_category_assistant">Assistant</string>
-	<string name="feature_settings_mega_ai_assistant">Bouton IA dans la barre</string>
-	<string name="feature_settings_mega_ai_assistant_desc">Un chat pour noter remarques, devoirs, notes et contrôles et pour les consulter, à l’écrit ou à la voix. Il demande toujours avant d’enregistrer.</string>
-	<string name="feature_settings_mega_ai_assistant_model">Modèle de langage</string>
-	<string name="feature_settings_mega_ai_assistant_megauntis">Modèle MEGA Untis (entraîné pour cette appli)</string>
-	<string name="feature_settings_mega_ai_assistant_qwen">Qwen3 0.6B (secours)</string>
-	<string name="feature_settings_mega_ai_assistant_unpublished">Pas encore publié</string>
-	<string name="feature_settings_mega_ai_model_assistant">Modèle de l’assistant · Licence : %1$s</string>
-	<string name="feature_settings_mega_ai_gemma_terms">Conditions d’utilisation de Gemma</string>
 </resources>

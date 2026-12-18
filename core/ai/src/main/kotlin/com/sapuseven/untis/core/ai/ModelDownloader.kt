@@ -65,6 +65,14 @@ class ModelDownloader @Inject constructor(
 	private val _states = MutableStateFlow(AiModel.entries.associateWith { initialState(it) })
 	val states: StateFlow<Map<AiModel, ModelState>> = _states.asStateFlow()
 
+	init {
+		// Dateien von Modellen, die es nicht mehr gibt (z. B. der frühere KI-Assistent), wegräumen
+		scope.launch {
+			val known = AiModel.entries.flatMap { listOf(it.fileName, it.fileName + ".part") }.toSet()
+			dir.listFiles()?.filter { it.name !in known }?.forEach { it.deleteRecursively() }
+		}
+	}
+
 	fun state(model: AiModel): ModelState = _states.value[model] ?: ModelState.Missing()
 
 	fun isReady(model: AiModel): Boolean = state(model) is ModelState.Ready

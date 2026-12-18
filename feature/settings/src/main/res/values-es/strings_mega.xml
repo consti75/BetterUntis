@@ -503,13 +503,4 @@
 	<string name="feature_settings_mega_ai_storage">Espacio usado por los modelos de IA: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Borrar todos los modelos de IA</string>
 	<string name="feature_settings_mega_ai_channels_empty">Aún no se han encontrado asignaturas. Abre el horario una vez.</string>
-	<string name="feature_settings_mega_ai_category_assistant">Asistente</string>
-	<string name="feature_settings_mega_ai_assistant">Botón de IA en la barra</string>
-	<string name="feature_settings_mega_ai_assistant_desc">Un chat para apuntar notas, deberes, notas y exámenes y para consultarlos, por texto o por voz. Siempre pregunta antes de guardar.</string>
-	<string name="feature_settings_mega_ai_assistant_model">Modelo de lenguaje</string>
-	<string name="feature_settings_mega_ai_assistant_megauntis">Modelo de MEGA Untis (entrenado para esta app)</string>
-	<string name="feature_settings_mega_ai_assistant_qwen">Qwen3 0.6B (alternativa)</string>
-	<string name="feature_settings_mega_ai_assistant_unpublished">Aún no publicado</string>
-	<string name="feature_settings_mega_ai_model_assistant">Modelo del asistente · Licencia: %1$s</string>
-	<string name="feature_settings_mega_ai_gemma_terms">Condiciones de uso de Gemma</string>
 </resources>

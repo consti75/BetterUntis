@@ -84,7 +84,6 @@ the school. They stay on your phone and are included in the backup.
 
 **AI on your phone (optional)**
 - Spots hints to Teams in lesson, homework and substitution texts and shows a Teams button that opens the subject's channel
-- AI assistant via the sparkle button in the bar: add notes, homework, grades and your own exams by text or voice – nothing is saved until you confirm; also answers questions like "What do I have to finish for tomorrow?"
 - Runs entirely on the device, nothing is sent anywhere; off at first, the models are only downloaded when you switch it on
 
 **Watch app (Wear OS)**

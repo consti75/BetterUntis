@@ -6,11 +6,5 @@ MEGA Untis – KI-Modelle (unverändert gespiegelt)
    Lizenz: Apache License 2.0 – https://www.apache.org/licenses/LICENSE-2.0
    SHA-256: 2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb
 
-2) Qwen3-0.6B_dynamic_wi4b32_afp32.litertlm
-   Quelle: https://huggingface.co/litert-community/Qwen3-0.6B
-   Stand (Revision): 8d42ab5f1db14cad987fac57aeb17d070f9e180d
-   Lizenz: Apache License 2.0 – https://www.apache.org/licenses/LICENSE-2.0
-   SHA-256: bf1aba9ce8d963124407353c6aa4cbf72eba78db21ae133de983eac672ce83e0
-
-Die Dateien sind unverändert. Sie werden nur heruntergeladen, wenn die KI-Funktionen in
-MEGA Untis eingeschaltet werden, und laufen danach komplett auf dem Gerät.
+Die Datei ist unverändert. Sie wird nur heruntergeladen, wenn die KI-Funktionen in
+MEGA Untis eingeschaltet werden, und läuft danach komplett auf dem Gerät.

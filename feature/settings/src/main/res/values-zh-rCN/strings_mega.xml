@@ -490,13 +490,4 @@
 	<string name="feature_settings_mega_ai_storage">AI 模型占用空间：%1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">删除所有 AI 模型</string>
 	<string name="feature_settings_mega_ai_channels_empty">还没有找到科目。请先打开一次课表。</string>
-	<string name="feature_settings_mega_ai_category_assistant">助手</string>
-	<string name="feature_settings_mega_ai_assistant">导航栏中的 AI 按钮</string>
-	<string name="feature_settings_mega_ai_assistant_desc">用于记录笔记、作业、成绩和考试并进行查询的聊天，可用文字或语音。保存前总会先确认。</string>
-	<string name="feature_settings_mega_ai_assistant_model">语言模型</string>
-	<string name="feature_settings_mega_ai_assistant_megauntis">MEGA Untis 模型（为本应用训练）</string>
-	<string name="feature_settings_mega_ai_assistant_qwen">Qwen3 0.6B（备用）</string>
-	<string name="feature_settings_mega_ai_assistant_unpublished">尚未发布</string>
-	<string name="feature_settings_mega_ai_model_assistant">助手模型 · 许可：%1$s</string>
-	<string name="feature_settings_mega_ai_gemma_terms">Gemma 使用条款</string>
 </resources>

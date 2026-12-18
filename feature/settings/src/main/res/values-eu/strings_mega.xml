@@ -494,13 +494,4 @@
 	<string name="feature_settings_mega_ai_storage">AA ereduek erabilitako lekua: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Ezabatu AA eredu guztiak</string>
 	<string name="feature_settings_mega_ai_channels_empty">Oraindik ez da ikasgairik aurkitu. Ireki ordutegia behin.</string>
-	<string name="feature_settings_mega_ai_category_assistant">Laguntzailea</string>
-	<string name="feature_settings_mega_ai_assistant">AA botoia barran</string>
-	<string name="feature_settings_mega_ai_assistant_desc">Oharrak, etxeko lanak, kalifikazioak eta azterketak idazteko eta kontsultatzeko txata, testuz edo ahotsez. Gorde aurretik beti galdetzen du.</string>
-	<string name="feature_settings_mega_ai_assistant_model">Hizkuntza-eredua</string>
-	<string name="feature_settings_mega_ai_assistant_megauntis">MEGA Untis eredua (aplikazio honetarako entrenatua)</string>
-	<string name="feature_settings_mega_ai_assistant_qwen">Qwen3 0.6B (ordezkoa)</string>
-	<string name="feature_settings_mega_ai_assistant_unpublished">Oraindik argitaratu gabe</string>
-	<string name="feature_settings_mega_ai_model_assistant">Laguntzailearen eredua · Lizentzia: %1$s</string>
-	<string name="feature_settings_mega_ai_gemma_terms">Gemmaren erabilera-baldintzak</string>
 </resources>

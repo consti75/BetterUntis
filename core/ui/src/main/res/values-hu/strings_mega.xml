@@ -189,7 +189,7 @@
 	<string name="core_ui_report_attach_remove">Eltávolítás</string>
 	<string name="core_ui_report_entry">Hiba vagy ötlet jelentése</string>
 	<string name="core_ui_ai_hint_title">Új: MI-funkciók</string>
-	<string name="core_ui_ai_hint_text">A MEGA Untis mostantól felismeri az órák, házi feladatok és helyettesítések szövegében a Microsoft Teamsre utaló részeket, és Teams gombot mutat. A MI csak a telefonodon fut – semmit nem küld el. Ehhez egyszer letölt egy kb. 165 MB-os modellt. A MI-beállításokban egy asszisztenst is bekapcsolhatsz, amely jegyzeteket, házi feladatokat, jegyeket és dolgozatokat vesz fel helyetted.</string>
+	<string name="core_ui_ai_hint_text">A MEGA Untis mostantól felismeri az órák, házi feladatok és helyettesítések szövegében a Microsoft Teamsre utaló részeket, és Teams gombot mutat. A MI csak a telefonodon fut – semmit nem küld el. Ehhez egyszer letölt egy kb. 165 MB-os modellt.</string>
 	<string name="core_ui_ai_hint_later">Ezt bármikor módosíthatod a Beállítások → MI menüben.</string>
 	<string name="core_ui_ai_hint_enable">Bekapcsolás</string>
 	<string name="core_ui_ai_hint_decline">Nem, köszönöm</string>

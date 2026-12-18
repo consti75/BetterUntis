@@ -188,7 +188,7 @@
 	<string name="core_ui_report_attach_remove">Fjern</string>
 	<string name="core_ui_report_entry">Meld en feil eller idé</string>
 	<string name="core_ui_ai_hint_title">Nytt: KI-funksjoner</string>
-	<string name="core_ui_ai_hint_text">MEGA Untis kan nå gjenkjenne henvisninger til Microsoft Teams i tekster til timer, lekser og vikartimer og vise en Teams-knapp. KI-en kjører bare på telefonen din – ingenting sendes. Til dette lastes en modell på ca. 165 MB ned én gang. I KI-innstillingene kan du også slå på en assistent som fører inn notater, lekser, karakterer og prøver for deg.</string>
+	<string name="core_ui_ai_hint_text">MEGA Untis kan nå gjenkjenne henvisninger til Microsoft Teams i tekster til timer, lekser og vikartimer og vise en Teams-knapp. KI-en kjører bare på telefonen din – ingenting sendes. Til dette lastes en modell på ca. 165 MB ned én gang.</string>
 	<string name="core_ui_ai_hint_later">Du kan endre dette når som helst under Innstillinger → KI.</string>
 	<string name="core_ui_ai_hint_enable">Slå på</string>
 	<string name="core_ui_ai_hint_decline">Nei takk</string>

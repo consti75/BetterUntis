@@ -214,7 +214,7 @@
 	<string name="core_ui_report_attach_remove">Verwijderen</string>
 	<string name="core_ui_report_entry">Een probleem of idee melden</string>
 	<string name="core_ui_ai_hint_title">Nieuw: AI-functies</string>
-	<string name="core_ui_ai_hint_text">MEGA Untis kan nu in teksten bij lessen, huiswerk en vervangingen verwijzingen naar Microsoft Teams herkennen en een Teams-knop tonen. De AI draait alleen op je telefoon – er wordt niets verstuurd. Daarvoor wordt eenmalig een model van ongeveer 165 MB gedownload. In de AI-instellingen kun je ook een assistent inschakelen die notities, huiswerk, cijfers en toetsen voor je invoert.</string>
+	<string name="core_ui_ai_hint_text">MEGA Untis kan nu in teksten bij lessen, huiswerk en vervangingen verwijzingen naar Microsoft Teams herkennen en een Teams-knop tonen. De AI draait alleen op je telefoon – er wordt niets verstuurd. Daarvoor wordt eenmalig een model van ongeveer 165 MB gedownload.</string>
 	<string name="core_ui_ai_hint_later">Je kunt dit altijd wijzigen onder Instellingen → AI.</string>
 	<string name="core_ui_ai_hint_enable">Inschakelen</string>
 	<string name="core_ui_ai_hint_decline">Nee, bedankt</string>

@@ -66,8 +66,6 @@ import com.sapuseven.untis.core.ui.mega.MegaBarState
 import com.sapuseven.untis.core.ui.mega.MegaDesign
 import com.sapuseven.untis.core.ui.mega.MegaPillBar
 import com.sapuseven.untis.core.ui.mega.MegaPillItem
-import com.sapuseven.untis.feature.assistant.AssistantSheet
-import com.sapuseven.untis.feature.assistant.rememberAssistantEnabled
 import com.sapuseven.untis.feature.infocenter.navigation.AbsencesRoute
 import com.sapuseven.untis.feature.infocenter.navigation.ExamsRoute
 import com.sapuseven.untis.feature.infocenter.navigation.HomeworkRoute
@@ -143,10 +141,6 @@ fun AppNavHost(
 	val overlayTabState = rememberSaveable { mutableStateOf<MegaTab?>(null) }
 	val overlayTab = overlayTabState.value
 	LaunchedEffect(overlayTab) { megaBarState.pageOverlay = overlayTab != null }
-
-	// KI-Assistent: Knopf in der Leiste (nur wenn eingeschaltet) und Chat als Blatt von unten
-	val assistantEnabled = rememberAssistantEnabled()
-	var assistantOpen by rememberSaveable { mutableStateOf(false) }
 
 	Box(modifier.fillMaxSize()) {
 		CompositionLocalProvider(LocalMegaDesign provides megaDesign, LocalMegaBarState provides megaBarState) {
@@ -285,7 +279,6 @@ fun AppNavHost(
 					MegaBottomBar(
 						showLabels = megaDesign.barLabels,
 						currentTab = currentTab,
-						onAssistantClick = if (assistantEnabled) ({ assistantOpen = true }) else null,
 						onTabClick = { tab ->
 							// „Mehr“ erneut angetippt, während „Mehr“ offen ist → zurück zur Hauptseite von „Mehr“
 							if (tab == MegaTab.MORE && currentTab == MegaTab.MORE) megaBarState.moreReselected++
@@ -295,7 +288,6 @@ fun AppNavHost(
 				}
 			}
 		}
-		if (assistantOpen && assistantEnabled) AssistantSheet(onDismiss = { assistantOpen = false })
 	}
 }
 
@@ -304,7 +296,6 @@ private fun MegaBottomBar(
 	currentTab: MegaTab?,
 	showLabels: Boolean,
 	onTabClick: (MegaTab) -> Unit,
-	onAssistantClick: (() -> Unit)? = null,
 ) {
 	val homework = FeatureRoute.homeworkRoute()
 	val exams = FeatureRoute.examsRoute()
@@ -342,15 +333,6 @@ private fun MegaBottomBar(
 				selected = currentTab == MegaTab.MORE,
 				onClick = { onTabClick(MegaTab.MORE) }
 			),
-		) + listOfNotNull(
-			onAssistantClick?.let {
-				MegaPillItem(
-					icon = rememberVectorPainter(com.sapuseven.untis.core.ui.mega.MegaIcons.AiSparkle),
-					label = stringResource(com.sapuseven.untis.feature.assistant.R.string.feature_assistant_nav),
-					selected = false,
-					onClick = it
-				)
-			}
 		),
 		showLabels = showLabels
 	)

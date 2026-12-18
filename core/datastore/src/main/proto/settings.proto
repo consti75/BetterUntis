@@ -239,8 +239,8 @@ message GlobalSettings {
   int32 aiHint = 13;                            // einmaliger Hinweis: 0 = noch nicht gezeigt, 1 = „Nein danke“, 2 = angenommen
   bool aiTeams = 14;                            // Teams-Hinweise in Infotexten erkennen
   float aiTeamsThreshold = 15 [default = 0.6];  // ab welcher Ähnlichkeit ein Text als Teams-Hinweis gilt
-  bool aiAssistant = 16;                        // KI-Knopf in der Leiste
-  string aiAssistantModel = 17;                 // „megauntis“ (Standard) oder „qwen3“ (Ersatz)
+  bool aiAssistant = 16;                        // nicht mehr genutzt (früherer KI-Assistent)
+  string aiAssistantModel = 17;                 // nicht mehr genutzt (früherer KI-Assistent)
 }
 
 message Settings {

@@ -175,7 +175,7 @@
 	<string name="core_ui_report_attach_remove">Ukloni</string>
 	<string name="core_ui_report_entry">Prijavi problem ili ideju</string>
 	<string name="core_ui_ai_hint_title">Novo: AI funkcije</string>
-	<string name="core_ui_ai_hint_text">MEGA Untis sada može prepoznati upute na Microsoft Teams u tekstovima sati, zadaća i zamjena te prikazati gumb za Teams. AI radi samo na tvom mobitelu – ništa se ne šalje. Za to se jednom preuzima model od oko 165 MB. U AI postavkama možeš uključiti i asistenta koji umjesto tebe upisuje bilješke, zadaće, ocjene i ispite.</string>
+	<string name="core_ui_ai_hint_text">MEGA Untis sada može prepoznati upute na Microsoft Teams u tekstovima sati, zadaća i zamjena te prikazati gumb za Teams. AI radi samo na tvom mobitelu – ništa se ne šalje. Za to se jednom preuzima model od oko 165 MB.</string>
 	<string name="core_ui_ai_hint_later">To možeš bilo kada promijeniti u Postavke → AI.</string>
 	<string name="core_ui_ai_hint_enable">Uključi</string>
 	<string name="core_ui_ai_hint_decline">Ne, hvala</string>

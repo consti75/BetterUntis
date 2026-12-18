@@ -40,7 +40,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
 import com.sapuseven.untis.core.ai.AiLicense
-import com.sapuseven.untis.core.ai.assistant.AssistantEngine
 import com.sapuseven.untis.core.ai.AiModel
 import com.sapuseven.untis.core.ai.AiSupport
 import com.sapuseven.untis.core.ai.DownloadError
@@ -156,8 +155,6 @@ fun SettingsCategoryAi(viewModel: SettingsViewModel) {
 		TeamsChannelsGroup(viewModel, TeamsChannels.parse(user?.teamsChannels))
 	}
 
-	AssistantGroup(viewModel, global, aiOn, states)
-
 	// Speicher aller Modelle
 	val total = remember(states) { viewModel.modelDownloader.totalBytes() }
 	if (total > 0) {
@@ -170,7 +167,6 @@ fun SettingsCategoryAi(viewModel: SettingsViewModel) {
 				modifier = Modifier
 					.searchTarget(R.string.feature_settings_mega_ai_delete_all)
 					.clickable {
-						viewModel.assistantEngine.close()
 						AiModel.entries.forEach { viewModel.modelDownloader.delete(it) }
 						viewModel.teamsDetector.clearCache()
 					}
@@ -178,102 +174,6 @@ fun SettingsCategoryAi(viewModel: SettingsViewModel) {
 		}
 	}
 	Spacer(Modifier.padding(bottom = 24.dp))
-}
-
-/** KI-Assistent: Knopf in der Leiste, Wahl des Sprachmodells und Download (mit Gemma-Hinweis) */
-@Composable
-private fun AssistantGroup(
-	viewModel: SettingsViewModel,
-	global: GlobalSettings,
-	aiOn: Boolean,
-	states: Map<AiModel, ModelState>,
-) {
-	val scope = rememberCoroutineScope()
-	val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-	val selected = AiModel.byId(global.aiAssistantModel)
-		?.takeIf { it.available && (it == AiModel.ASSISTANT_MEGA_UNTIS || it == AiModel.ASSISTANT_QWEN3) }
-		?: AssistantEngine.defaultModel()
-
-	PreferenceGroup(stringResource(R.string.feature_settings_mega_ai_category_assistant)) {
-		SwitchPreference(
-			title = { Text(stringResource(R.string.feature_settings_mega_ai_assistant)) },
-			modifier = Modifier.searchTarget(R.string.feature_settings_mega_ai_assistant),
-			summary = { Text(stringResource(R.string.feature_settings_mega_ai_assistant_desc)) },
-			leadingContent = { Icon(MegaIcons.AiSparkle, contentDescription = null) },
-			enabledCondition = { it.aiEnabled && AiSupport.isSupported },
-			settingsDataSource = viewModel.globalSettingsDataSource,
-			value = { it.aiAssistant },
-			onValueChange = {
-				aiAssistant = it
-				// Gemma-Modelle erst nach dem sichtbaren Hinweis laden (Knopf unten), andere sofort
-				if (it && selected.license != AiLicense.GEMMA) viewModel.modelDownloader.download(selected)
-			}
-		)
-
-		if (aiOn && global.aiAssistant) {
-			Text(
-				stringResource(R.string.feature_settings_mega_ai_assistant_model),
-				style = MaterialTheme.typography.titleSmall,
-				modifier = Modifier
-					.padding(start = 16.dp, end = 16.dp, top = 8.dp)
-					.searchTarget(R.string.feature_settings_mega_ai_assistant_model)
-			)
-			listOf(AiModel.ASSISTANT_MEGA_UNTIS, AiModel.ASSISTANT_QWEN3).forEach { model ->
-				ListItem(
-					headlineContent = {
-						Text(
-							stringResource(
-								if (model == AiModel.ASSISTANT_MEGA_UNTIS) R.string.feature_settings_mega_ai_assistant_megauntis
-								else R.string.feature_settings_mega_ai_assistant_qwen
-							)
-						)
-					},
-					supportingContent = {
-						Text(
-							if (model.available) Formatter.formatShortFileSize(LocalContext.current, model.sizeBytes)
-							else stringResource(R.string.feature_settings_mega_ai_assistant_unpublished)
-						)
-					},
-					leadingContent = {
-						androidx.compose.material3.RadioButton(selected = model == selected, onClick = null, enabled = model.available)
-					},
-					colors = ListItemDefaults.colors(containerColor = Color.Transparent),
-					modifier = Modifier.clickable(enabled = model.available) {
-						scope.launch { viewModel.globalSettingsDataSource.updateSettings { aiAssistantModel = model.id } }
-						viewModel.assistantEngine.close()
-					}
-				)
-			}
-
-			if (selected.license == AiLicense.GEMMA) {
-				Text(
-					stringResource(R.string.feature_settings_mega_ai_gemma_notice),
-					style = MaterialTheme.typography.bodySmall,
-					color = MaterialTheme.colorScheme.onSurfaceVariant,
-					modifier = Modifier.padding(horizontal = 16.dp)
-				)
-				TextButton(
-					onClick = { uriHandler.openUri(AiLicense.GEMMA.url) },
-					modifier = Modifier.padding(horizontal = 4.dp)
-				) { Text(stringResource(R.string.feature_settings_mega_ai_gemma_terms)) }
-			}
-
-			ModelCard(
-				title = stringResource(
-					R.string.feature_settings_mega_ai_model_assistant,
-					if (selected.license == AiLicense.GEMMA) "Gemma" else "Apache 2.0"
-				),
-				model = selected,
-				state = states[selected] ?: ModelState.Missing(),
-				onDownload = { viewModel.modelDownloader.download(selected) },
-				onCancel = { viewModel.modelDownloader.cancel(selected) },
-				onDelete = {
-					viewModel.assistantEngine.close()
-					viewModel.modelDownloader.delete(selected)
-				}
-			)
-		}
-	}
 }
 
 /** Ein Modell: Größe, Lizenz, Fortschritt und Knöpfe zum Laden/Anhalten/Löschen */

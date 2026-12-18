@@ -536,13 +536,4 @@
 	<string name="feature_settings_mega_ai_storage">MI-modellek által használt tárhely: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Összes MI-modell törlése</string>
 	<string name="feature_settings_mega_ai_channels_empty">Még nincsenek tantárgyak. Nyisd meg egyszer az órarendet.</string>
-	<string name="feature_settings_mega_ai_category_assistant">Asszisztens</string>
-	<string name="feature_settings_mega_ai_assistant">MI-gomb a sávban</string>
-	<string name="feature_settings_mega_ai_assistant_desc">Csevegés jegyzetek, házi feladatok, jegyek és dolgozatok felvételéhez és megtekintéséhez – szöveggel vagy hanggal. Mentés előtt mindig rákérdez.</string>
-	<string name="feature_settings_mega_ai_assistant_model">Nyelvi modell</string>
-	<string name="feature_settings_mega_ai_assistant_megauntis">MEGA Untis modell (ehhez az apphoz tanítva)</string>
-	<string name="feature_settings_mega_ai_assistant_qwen">Qwen3 0.6B (tartalék)</string>
-	<string name="feature_settings_mega_ai_assistant_unpublished">Még nincs közzétéve</string>
-	<string name="feature_settings_mega_ai_model_assistant">Asszisztensmodell · Licenc: %1$s</string>
-	<string name="feature_settings_mega_ai_gemma_terms">Gemma felhasználási feltételek</string>
 </resources>

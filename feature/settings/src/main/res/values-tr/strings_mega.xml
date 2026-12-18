@@ -482,13 +482,4 @@
 	<string name="feature_settings_mega_ai_storage">Yapay zekâ modellerinin kullandığı alan: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Tüm yapay zekâ modellerini sil</string>
 	<string name="feature_settings_mega_ai_channels_empty">Henüz ders bulunamadı. Ders programını bir kez aç.</string>
-	<string name="feature_settings_mega_ai_category_assistant">Asistan</string>
-	<string name="feature_settings_mega_ai_assistant">Çubukta YZ düğmesi</string>
-	<string name="feature_settings_mega_ai_assistant_desc">Not, ödev, not ve sınav eklemek ve bakmak için bir sohbet – yazıyla ya da sesle. Kaydetmeden önce her zaman sorar.</string>
-	<string name="feature_settings_mega_ai_assistant_model">Dil modeli</string>
-	<string name="feature_settings_mega_ai_assistant_megauntis">MEGA Untis modeli (bu uygulama için eğitildi)</string>
-	<string name="feature_settings_mega_ai_assistant_qwen">Qwen3 0.6B (yedek)</string>
-	<string name="feature_settings_mega_ai_assistant_unpublished">Henüz yayımlanmadı</string>
-	<string name="feature_settings_mega_ai_model_assistant">Asistan modeli · Lisans: %1$s</string>
-	<string name="feature_settings_mega_ai_gemma_terms">Gemma Kullanım Koşulları</string>
 </resources>

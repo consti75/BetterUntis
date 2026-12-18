@@ -539,13 +539,4 @@
 	<string name="feature_settings_mega_ai_storage">Opslag van de AI-modellen: %1$s</string>
 	<string name="feature_settings_mega_ai_delete_all">Alle AI-modellen verwijderen</string>
 	<string name="feature_settings_mega_ai_channels_empty">Nog geen vakken gevonden. Open één keer het rooster.</string>
-	<string name="feature_settings_mega_ai_category_assistant">Assistent</string>
-	<string name="feature_settings_mega_ai_assistant">AI-knop in de balk</string>
-	<string name="feature_settings_mega_ai_assistant_desc">Een chat om notities, huiswerk, cijfers en toetsen in te voeren en op te zoeken – met tekst of spraak. Vraagt altijd eerst voordat er iets wordt opgeslagen.</string>
-	<string name="feature_settings_mega_ai_assistant_model">Taalmodel</string>
-	<string name="feature_settings_mega_ai_assistant_megauntis">MEGA Untis-model (getraind voor deze app)</string>
-	<string name="feature_settings_mega_ai_assistant_qwen">Qwen3 0.6B (reserve)</string>
-	<string name="feature_settings_mega_ai_assistant_unpublished">Nog niet gepubliceerd</string>
-	<string name="feature_settings_mega_ai_model_assistant">Assistentmodel · Licentie: %1$s</string>
-	<string name="feature_settings_mega_ai_gemma_terms">Gemma-gebruiksvoorwaarden</string>
 </resources>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_10">
+        <item>Teams 按钮现在直接位于提到 Teams 的卡片中——例如教师备注下方或作业旁</item>
+        <item>新功能：随心排列课程详情——上下移动卡片、隐藏卡片以及隐藏空卡片（设置 → 课表，或课程详情底部的按钮）</item>
+        <item>新功能：添加自己的作业（作业 → 加号按钮）——可勾选完成、删除并接收提醒。仅保存在你的手机上</item>
+        <item>考试与成绩、缺勤和作业在加载时不再在顶部显示横条——改为显示安静的占位卡片</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_9">
         <item>AI 助手已再次移除——它的回答太慢。Teams 识别保留</item>
         <item>Teams：可按科目选择何时显示按钮——始终、仅在识别到提示时或从不（设置 → AI → 点按科目）</item>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_10">
+        <item>The Teams button now sits right in the card where Teams is mentioned – e.g. under the teacher\'s note or the homework</item>
+        <item>New: arrange the lesson details as you like – move cards up or down, hide them, and hide empty cards (Settings → Timetable, or the button at the bottom of the lesson details)</item>
+        <item>New: add your own homework (Homework → plus button) – tick it off, delete it and get a reminder. Stays on your phone only</item>
+        <item>Grades &amp; exams, absences and homework no longer show a bar at the top while loading – instead there are calm placeholder cards</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_9">
         <item>AI assistant removed again – it answered too slowly. The Teams detection stays</item>
         <item>Teams: choose per subject when the button appears – always, only when a hint is detected, or never (Settings → AI → tap a subject)</item>

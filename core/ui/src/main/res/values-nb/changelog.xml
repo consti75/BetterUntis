@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_10">
+        <item>Teams-knappen sitter nå rett i kortet der Teams nevnes – f.eks. under lærerens notat eller ved leksen</item>
+        <item>Nytt: ordne timedetaljene som du vil – flytt kort opp eller ned, skjul dem og skjul tomme kort (Innstillinger → Timeplan, eller knappen nederst i timedetaljene)</item>
+        <item>Nytt: legg inn egne lekser (Lekser → plussknapp) – kryss av, slett og få påminnelse. Blir bare på telefonen din</item>
+        <item>Prøver og karakterer, fravær og lekser viser ikke lenger en stripe øverst under lasting – i stedet rolige plassholderkort</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_9">
         <item>KI-assistenten er fjernet igjen – den svarte for tregt. Teams-gjenkjenningen blir</item>
         <item>Teams: velg for hvert fag når knappen vises – alltid, bare når et hint blir oppdaget, eller aldri (Innstillinger → KI → trykk på et fag)</item>

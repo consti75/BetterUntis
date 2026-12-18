@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_10">
+        <item>El botón de Teams ahora está directamente en la tarjeta donde se menciona Teams, p. ej. debajo de la nota del profesor o en los deberes</item>
+        <item>Nuevo: ordena los detalles de la clase como quieras: sube o baja tarjetas, ocúltalas y oculta las tarjetas vacías (Ajustes → Horario, o el botón al final de los detalles de la clase)</item>
+        <item>Nuevo: añade tus propios deberes (Deberes → botón más): márcalos como hechos, bórralos y recibe un recordatorio. Se quedan solo en tu móvil</item>
+        <item>Exámenes y notas, ausencias y deberes ya no muestran una barra arriba al cargar; en su lugar aparecen tarjetas de marcador discretas</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_9">
         <item>Se ha quitado de nuevo el asistente de IA: respondía demasiado despacio. La detección de Teams se mantiene</item>
         <item>Teams: elige por asignatura cuándo aparece el botón: siempre, solo si se detecta una referencia o nunca (Ajustes → IA → tocar una asignatura)</item>

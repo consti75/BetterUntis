@@ -62,6 +62,7 @@ im Schulalltag kommen von mir.
 - Wochenansicht; Vertretungen, Raumänderungen, Ausfälle und Prüfungen sind farbig markiert
 - Oben die aktuelle und die nächste Stunde mit Restzeit, dazu ein Ferien-Countdown
 - Stunden-Details mit Lehrstoff, Hausaufgaben und Links; eigene Notizen zu einer Stunde, auf Wunsch mit Erinnerung
+- Karten der Stunden-Details frei anordnen und ausblenden
 - Eigene Farben und Bilder pro Fach, viele Farbpaletten, Fächer ausblenden
 - Widgets für den Startbildschirm
 
@@ -72,7 +73,7 @@ im Schulalltag kommen von mir.
 - Wecker vor der ersten Stunde, die wirklich stattfindet
 
 **Schule**
-- Hausaufgaben nach Fälligkeit, zum Abhaken
+- Hausaufgaben nach Fälligkeit, zum Abhaken – auch eigene Hausaufgaben eintragen
 - Prüfungen mit Countdown, auch selbst eingetragene
 - Noten pro Fach mit Schnitt, voraussichtlicher Zeugnisnote und Notenrechner („Was brauche ich?“)
 - Noten nach Halbjahren getrennt; frühere Halbjahre und Schuljahre bleiben abrufbar
@@ -81,11 +82,11 @@ im Schulalltag kommen von mir.
 - Verspätungen von Lehrkräften erfassen und Statistik zu Ausfällen
 - Nachrichten lesen und schreiben (mit Anhängen), freie Räume finden
 
-Noten, abgehakte Hausaufgaben, eigene Prüfungen, Notizen und Lehrkraft-Verspätungen
+Noten, abgehakte und eigene Hausaufgaben, eigene Prüfungen, Notizen und Lehrkraft-Verspätungen
 werden nicht an die Schule geschickt. Sie bleiben auf deinem Handy und sind in der Sicherung enthalten.
 
 **KI auf dem Handy (freiwillig)**
-- Erkennt in Texten zu Stunden, Hausaufgaben und Vertretungen Hinweise auf Teams und zeigt einen kleinen Teams-Knopf, der den Kanal des Fachs öffnet – pro Fach einstellbar: immer, nur bei Hinweis oder nie
+- Erkennt in Texten zu Stunden, Hausaufgaben und Vertretungen Hinweise auf Teams und zeigt direkt dort einen kleinen Teams-Knopf, der den Kanal des Fachs öffnet – pro Fach einstellbar: immer, nur bei Hinweis oder nie
 - Läuft komplett auf dem Gerät, nichts wird verschickt; anfangs aus, die Modelle werden erst beim Einschalten geladen
 
 **Uhr-App (Wear OS)**

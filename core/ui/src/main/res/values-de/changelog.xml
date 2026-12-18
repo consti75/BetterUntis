@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_10">
+        <item>Der Teams-Knopf sitzt jetzt direkt in der Karte, in der Teams erwähnt wird – z. B. unter der Notiz der Lehrkraft oder bei der Hausaufgabe</item>
+        <item>Neu: Stunden-Details nach Belieben anordnen – Karten nach oben oder unten schieben, ausblenden und leere Karten verstecken (Einstellungen → Stundenplan oder Knopf ganz unten in den Stunden-Details)</item>
+        <item>Neu: eigene Hausaufgaben eintragen (Hausaufgaben → Plus-Knopf) – abhaken, löschen und erinnern lassen. Bleibt nur auf deinem Handy</item>
+        <item>Prüfungen &amp; Noten, Fehlzeiten und Hausaufgaben zeigen beim Laden keinen Balken mehr oben – stattdessen ruhige Platzhalter-Karten</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_9">
         <item>KI-Assistent wieder entfernt – er hat zu langsam geantwortet. Die Teams-Erkennung bleibt</item>
         <item>Teams: pro Fach wählen, wann der Knopf erscheint – immer, nur bei erkanntem Hinweis oder nie (Einstellungen → KI → Fach antippen)</item>

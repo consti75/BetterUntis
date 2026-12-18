@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_10">
+        <item>Teams botoia orain Teams aipatzen den txartelean bertan dago – adib. irakaslearen oharraren azpian edo etxeko lanean</item>
+        <item>Berria: klasearen xehetasunak nahi bezala antolatu – txartelak gora edo behera mugitu, ezkutatu eta txartel hutsak ezkutatu (Ezarpenak → Ordutegia, edo klasearen xehetasunen beheko botoia)</item>
+        <item>Berria: zure etxeko lanak gehitu (Etxeko lanak → plus botoia) – egindakotzat markatu, ezabatu eta oroigarria jaso. Zure mugikorrean bakarrik geratzen dira</item>
+        <item>Azterketak eta notak, hutsegiteak eta etxeko lanak ez dute barrarik erakusten goian kargatzean – horren ordez txartel lasaiak agertzen dira</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_9">
         <item>AA laguntzailea berriro kendu da: motelegi erantzuten zuen. Teams detekzioa mantentzen da</item>
         <item>Teams: aukeratu irakasgai bakoitzeko botoia noiz agertzen den – beti, aipamen bat detektatzean bakarrik edo inoiz ez (Ezarpenak → AA → ukitu irakasgai bat)</item>

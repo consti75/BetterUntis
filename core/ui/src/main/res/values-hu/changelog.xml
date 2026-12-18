@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_10">
+        <item>A Teams gomb most közvetlenül abban a kártyában van, ahol a Teams szóba kerül – pl. a tanár megjegyzése alatt vagy a házi feladatnál</item>
+        <item>Új: rendezd az óra részleteit tetszés szerint – mozgasd a kártyákat fel vagy le, rejtsd el őket, és rejtsd el az üres kártyákat (Beállítások → Órarend, vagy a gomb az óra részleteinek alján)</item>
+        <item>Új: saját házi feladat felvétele (Házi feladat → plusz gomb) – kipipálhatod, törölheted és emlékeztetőt kaphatsz. Csak a telefonodon marad</item>
+        <item>A Dolgozatok és jegyek, a Hiányzások és a Házi feladat betöltéskor már nem mutat sávot felül – helyette nyugodt helykitöltő kártyák jelennek meg</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_9">
         <item>Az MI-asszisztenst újra eltávolítottuk – túl lassan válaszolt. A Teams-felismerés megmarad</item>
         <item>Teams: tantárgyanként választhatod, mikor jelenjen meg a gomb – mindig, csak ha utaló jelet talál, vagy soha (Beállítások → MI → koppints egy tantárgyra)</item>

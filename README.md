@@ -60,6 +60,7 @@ everyday school life are mine.
 - Week view; substitutions, room changes, cancellations and exams are marked in colour
 - The current and next lesson at the top with the time left, plus a holiday countdown
 - Lesson details with topic, homework and links; your own notes for a lesson, with a reminder if you like
+- Arrange and hide the cards in the lesson details as you like
 - Your own colours and pictures per subject, many colour palettes, hide subjects
 - Home screen widgets
 
@@ -70,7 +71,7 @@ everyday school life are mine.
 - An alarm before the first lesson that actually takes place
 
 **School**
-- Homework sorted by due date, to tick off
+- Homework sorted by due date, to tick off – you can add your own homework too
 - Exams with a countdown, including ones you add yourself
 - Grades per subject with average, expected report grade and a grade calculator ("What do I need?")
 - Grades split into half-years; earlier half-years and school years stay available
@@ -79,11 +80,11 @@ everyday school life are mine.
 - Record teachers' lateness and see statistics on cancelled lessons
 - Read and write messages (with attachments), find free rooms
 
-Grades, ticked-off homework, your own exams, notes and teacher lateness are not sent to
+Grades, ticked-off and your own homework, your own exams, notes and teacher lateness are not sent to
 the school. They stay on your phone and are included in the backup.
 
 **AI on your phone (optional)**
-- Spots hints to Teams in lesson, homework and substitution texts and shows a small Teams button that opens the subject's channel – per subject: always, only on a hint, or never
+- Spots hints to Teams in lesson, homework and substitution texts and shows a small Teams button right there that opens the subject's channel – per subject: always, only on a hint, or never
 - Runs entirely on the device, nothing is sent anywhere; off at first, the models are only downloaded when you switch it on
 
 **Watch app (Wear OS)**

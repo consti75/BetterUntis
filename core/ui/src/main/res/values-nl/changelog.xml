@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_10">
+        <item>De Teams-knop staat nu direct in de kaart waarin Teams wordt genoemd – bijv. onder de notitie van de docent of bij het huiswerk</item>
+        <item>Nieuw: orden de lesdetails zoals je wilt – kaarten omhoog of omlaag schuiven, verbergen en lege kaarten verbergen (Instellingen → Rooster, of de knop onderaan de lesdetails)</item>
+        <item>Nieuw: eigen huiswerk toevoegen (Huiswerk → plusknop) – afvinken, verwijderen en een herinnering krijgen. Blijft alleen op je telefoon</item>
+        <item>Toetsen en cijfers, afwezigheid en huiswerk tonen bij het laden geen balk bovenaan meer – in plaats daarvan rustige plaatshouderkaarten</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_9">
         <item>AI-assistent weer verwijderd – hij antwoordde te traag. De Teams-herkenning blijft</item>
         <item>Teams: kies per vak wanneer de knop verschijnt – altijd, alleen bij een herkende verwijzing of nooit (Instellingen → AI → tik op een vak)</item>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_10">
+        <item>Teams düğmesi artık Teams’in geçtiği kartın içinde – ör. öğretmenin notunun altında veya ödevde</item>
+        <item>Yeni: ders ayrıntılarını istediğin gibi düzenle – kartları yukarı veya aşağı taşı, gizle ve boş kartları gizle (Ayarlar → Ders programı veya ders ayrıntılarının en altındaki düğme)</item>
+        <item>Yeni: kendi ödevlerini ekle (Ödevler → artı düğmesi) – tamamlandı olarak işaretle, sil ve hatırlatma al. Yalnızca telefonunda kalır</item>
+        <item>Sınavlar ve notlar, devamsızlıklar ve ödevler yüklenirken artık üstte bir çubuk göstermiyor – onun yerine sade yer tutucu kartlar</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_9">
         <item>Yapay zekâ asistanı yeniden kaldırıldı – çok yavaş yanıt veriyordu. Teams algılama kalıyor</item>
         <item>Teams: her ders için düğmenin ne zaman görüneceğini seç – her zaman, yalnızca ipucu algılanınca ya da asla (Ayarlar → Yapay zekâ → bir derse dokun)</item>

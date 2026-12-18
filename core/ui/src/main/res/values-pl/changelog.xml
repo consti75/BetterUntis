@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_10">
+        <item>Przycisk Teams jest teraz bezpośrednio w karcie, w której wspomniano Teams – np. pod notatką nauczyciela lub przy zadaniu domowym</item>
+        <item>Nowość: układaj szczegóły lekcji według uznania – przesuwaj karty w górę lub w dół, ukrywaj je i ukrywaj puste karty (Ustawienia → Plan lekcji lub przycisk na dole szczegółów lekcji)</item>
+        <item>Nowość: dodawaj własne zadania domowe (Zadania domowe → przycisk plus) – odhaczaj, usuwaj i otrzymuj przypomnienie. Zostają tylko na Twoim telefonie</item>
+        <item>Sprawdziany i oceny, nieobecności oraz zadania domowe nie pokazują już paska u góry podczas ładowania – zamiast tego spokojne karty zastępcze</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_9">
         <item>Asystent AI został znowu usunięty – odpowiadał zbyt wolno. Wykrywanie Teams zostaje</item>
         <item>Teams: dla każdego przedmiotu wybierz, kiedy pojawia się przycisk – zawsze, tylko po wykryciu wskazówki lub nigdy (Ustawienia → AI → dotknij przedmiotu)</item>

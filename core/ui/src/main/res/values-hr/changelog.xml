@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_10">
+        <item>Gumb za Teams sada je izravno u kartici u kojoj se spominje Teams – npr. ispod bilješke nastavnika ili kod domaće zadaće</item>
+        <item>Novo: rasporedi detalje sata po želji – pomakni kartice gore ili dolje, sakrij ih i sakrij prazne kartice (Postavke → Raspored ili gumb na dnu detalja sata)</item>
+        <item>Novo: unesi vlastite domaće zadaće (Domaća zadaća → gumb plus) – označi kao gotovo, izbriši i dobij podsjetnik. Ostaju samo na tvom mobitelu</item>
+        <item>Ispiti i ocjene, izostanci i domaća zadaća više ne prikazuju traku na vrhu tijekom učitavanja – umjesto toga mirne kartice za učitavanje</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_9">
         <item>AI asistent ponovno je uklonjen – odgovarao je presporo. Prepoznavanje Teamsa ostaje</item>
         <item>Teams: za svaki predmet odaberi kad se gumb pojavljuje – uvijek, samo kad se prepozna uputa ili nikad (Postavke → AI → dodirni predmet)</item>

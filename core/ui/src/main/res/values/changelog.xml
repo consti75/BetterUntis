@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_9">
+        <item>AI assistant removed again – it answered too slowly. The Teams detection stays</item>
+        <item>Teams: choose per subject when the button appears – always, only when a hint is detected, or never (Settings → AI → tap a subject)</item>
+        <item>The Teams button is smaller now, and the detection starts at the highest sensitivity</item>
+        <item>Teacher lateness can be switched off completely (Settings → Notifications)</item>
+        <item>Absences: removed the extra box with the minutes late – they are already in the sums by reason</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_8">
         <item>New: AI assistant – switch on “AI button in the bar” in Settings → AI. A chat opens where you can type or speak, e.g. “note for Sport next Thursday, 5th/6th lesson: bring badminton racket”</item>
         <item>The assistant adds notes, homework, grades and your own exams – but only after you confirm a card with Save, Edit or Cancel. Several commands in one sentence give several cards</item>

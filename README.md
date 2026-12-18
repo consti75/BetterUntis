@@ -83,7 +83,7 @@ Grades, ticked-off homework, your own exams, notes and teacher lateness are not 
 the school. They stay on your phone and are included in the backup.
 
 **AI on your phone (optional)**
-- Spots hints to Teams in lesson, homework and substitution texts and shows a Teams button that opens the subject's channel
+- Spots hints to Teams in lesson, homework and substitution texts and shows a small Teams button that opens the subject's channel – per subject: always, only on a hint, or never
 - Runs entirely on the device, nothing is sent anywhere; off at first, the models are only downloaded when you switch it on
 
 **Watch app (Wear OS)**

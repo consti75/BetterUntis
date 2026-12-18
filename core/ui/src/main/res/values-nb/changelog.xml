@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_9">
+        <item>KI-assistenten er fjernet igjen – den svarte for tregt. Teams-gjenkjenningen blir</item>
+        <item>Teams: velg for hvert fag når knappen vises – alltid, bare når et hint blir oppdaget, eller aldri (Innstillinger → KI → trykk på et fag)</item>
+        <item>Teams-knappen er nå mindre, og gjenkjenningen starter med høyeste følsomhet</item>
+        <item>Lærerforsinkelse kan slås helt av (Innstillinger → Varsler)</item>
+        <item>Fravær: det ekstra feltet med minutter for sent er fjernet – de står allerede i summene etter grunn</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_8">
         <item>Nytt: KI-assistent – slå på «KI-knapp i linjen» under Innstillinger → KI. Det åpnes en chat der du kan skrive eller snakke, f.eks. «Notiz für nächste Woche Donnerstag Sport 5./6. Stunde: Badmintonschläger mitnehmen»</item>
         <item>Assistenten fører inn notater, lekser, karakterer og egne prøver – men først når du bekrefter kortet med Lagre, Rediger eller Avbryt. Flere kommandoer i én setning gir flere kort</item>

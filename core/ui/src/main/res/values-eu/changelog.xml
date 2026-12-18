@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_9">
+        <item>AA laguntzailea berriro kendu da: motelegi erantzuten zuen. Teams detekzioa mantentzen da</item>
+        <item>Teams: aukeratu irakasgai bakoitzeko botoia noiz agertzen den – beti, aipamen bat detektatzean bakarrik edo inoiz ez (Ezarpenak → AA → ukitu irakasgai bat)</item>
+        <item>Teams botoia txikiagoa da orain, eta detekzioa sentikortasun handienarekin hasten da</item>
+        <item>Irakasleen berandutzeak guztiz desaktiba daitezke (Ezarpenak → Jakinarazpenak)</item>
+        <item>Hutsegiteak: berandutze-minutuen laukia kendu da – arrazoien araberako batuketetan daude jada</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_8">
         <item>Berria: AA laguntzailea – aktibatu «AA botoia barran» Ezarpenak → AA atalean. Txat bat irekitzen da, idatzi edo hitz egin dezakezuna, adib. «Notiz für nächste Woche Donnerstag Sport 5./6. Stunde: Badmintonschläger mitnehmen»</item>
         <item>Laguntzaileak oharrak, etxeko lanak, kalifikazioak eta azterketak idazten ditu – baina txartela Gorde, Editatu edo Utzi botoiekin berresten duzunean bakarrik. Esaldi bateko hainbat aginduk hainbat txartel ematen dituzte</item>

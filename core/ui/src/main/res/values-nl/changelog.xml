@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_9">
+        <item>AI-assistent weer verwijderd – hij antwoordde te traag. De Teams-herkenning blijft</item>
+        <item>Teams: kies per vak wanneer de knop verschijnt – altijd, alleen bij een herkende verwijzing of nooit (Instellingen → AI → tik op een vak)</item>
+        <item>De Teams-knop is nu kleiner en de herkenning start met de hoogste gevoeligheid</item>
+        <item>Te laat komen van docenten kan helemaal worden uitgeschakeld (Instellingen → Meldingen)</item>
+        <item>Absenties: het extra vak met de minuten te laat is weg – ze staan al bij de totalen per reden</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_8">
         <item>Nieuw: AI-assistent – zet ‘AI-knop in de balk’ aan via Instellingen → AI. Er opent een chat waarin je kunt typen of spreken, bijv. ‘Notiz für nächste Woche Donnerstag Sport 5./6. Stunde: Badmintonschläger mitnehmen’</item>
         <item>De assistent voert notities, huiswerk, cijfers en eigen toetsen in – maar pas als je de kaart bevestigt met Opslaan, Bewerken of Annuleren. Meerdere opdrachten in één zin geven meerdere kaarten</item>

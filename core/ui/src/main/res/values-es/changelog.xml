@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_9">
+        <item>Se ha quitado de nuevo el asistente de IA: respondía demasiado despacio. La detección de Teams se mantiene</item>
+        <item>Teams: elige por asignatura cuándo aparece el botón: siempre, solo si se detecta una referencia o nunca (Ajustes → IA → tocar una asignatura)</item>
+        <item>El botón de Teams ahora es más pequeño y la detección empieza con la sensibilidad más alta</item>
+        <item>Los retrasos del profesorado se pueden desactivar por completo (Ajustes → Notificaciones)</item>
+        <item>Ausencias: se ha quitado el recuadro extra con los minutos de retraso; ya aparecen en las sumas por motivo</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_8">
         <item>Novedad: asistente de IA – activa «Botón de IA en la barra» en Ajustes → IA. Se abre un chat en el que puedes escribir o hablar, p. ej. «Notiz für nächste Woche Donnerstag Sport 5./6. Stunde: Badmintonschläger mitnehmen»</item>
         <item>El asistente apunta notas propias, deberes, notas y exámenes propios, pero solo cuando confirmas la tarjeta con Guardar, Editar o Cancelar. Varias órdenes en una frase dan varias tarjetas</item>

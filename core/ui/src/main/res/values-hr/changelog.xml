@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_9">
+        <item>AI asistent ponovno je uklonjen – odgovarao je presporo. Prepoznavanje Teamsa ostaje</item>
+        <item>Teams: za svaki predmet odaberi kad se gumb pojavljuje – uvijek, samo kad se prepozna uputa ili nikad (Postavke → AI → dodirni predmet)</item>
+        <item>Gumb za Teams sada je manji, a prepoznavanje počinje s najvišom osjetljivošću</item>
+        <item>Kašnjenja nastavnika mogu se potpuno isključiti (Postavke → Obavijesti)</item>
+        <item>Izostanci: uklonjen je dodatni okvir s minutama kašnjenja – već su u zbrojevima po razlogu</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_8">
         <item>Novo: AI asistent – uključi „AI gumb na traci” u Postavke → AI. Otvara se chat u koji možeš pisati ili govoriti, npr. „Notiz für nächste Woche Donnerstag Sport 5./6. Stunde: Badmintonschläger mitnehmen”</item>
         <item>Asistent upisuje bilješke, zadaće, ocjene i vlastite ispite – ali tek kad potvrdiš karticu s Spremi, Uredi ili Odustani. Više naredbi u jednoj rečenici daje više kartica</item>

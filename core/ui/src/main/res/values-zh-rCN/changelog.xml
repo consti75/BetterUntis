@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_9">
+        <item>AI 助手已再次移除——它的回答太慢。Teams 识别保留</item>
+        <item>Teams：可按科目选择何时显示按钮——始终、仅在识别到提示时或从不（设置 → AI → 点按科目）</item>
+        <item>Teams 按钮现在更小，识别默认使用最高灵敏度</item>
+        <item>教师迟到功能可以完全关闭（设置 → 通知）</item>
+        <item>缺勤：移除了显示迟到分钟数的额外方框——这些已包含在按原因汇总中</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_8">
         <item>新功能：AI 助手——在“设置 → AI”中开启“导航栏中的 AI 按钮”。会打开一个聊天窗口，你可以输入或说话，例如“Notiz für nächste Woche Donnerstag Sport 5./6. Stunde: Badmintonschläger mitnehmen”</item>
         <item>助手会记录笔记、作业、成绩和自己的考试——但只有在你用“保存”“编辑”或“取消”确认卡片后才会保存。一句话里有多个指令就会出现多张卡片</item>

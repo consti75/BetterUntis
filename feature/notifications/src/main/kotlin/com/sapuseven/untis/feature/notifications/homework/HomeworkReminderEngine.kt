@@ -75,6 +75,7 @@ class HomeworkReminderEngine @Inject constructor(
 		const val KIND_HOMEWORK = "homework"
 		const val KIND_EXAM = "exam"
 		const val KIND_OWN_EXAM = "own_exam"
+		const val KIND_OWN_HOMEWORK = "own_homework"
 		private const val EXAM_NOTIFICATION_BASE = 7_300_000
 		const val ACTION_ALARM = "com.sapuseven.untis.HOMEWORK_REMINDER"
 		private const val REQUEST_CODE = 7_100_001
@@ -102,7 +103,7 @@ class HomeworkReminderEngine @Inject constructor(
 		/** Bei selbst eingetragenen Prüfungen: Art (GradeType-Name), Text kommt erst beim Anzeigen in der App-Sprache */
 		val ownType: String? = null,
 	) {
-		val isExam get() = kind != KIND_HOMEWORK
+		val isExam get() = kind == KIND_EXAM || kind == KIND_OWN_EXAM
 	}
 
 	/** Erinnerungszeiten eines Nutzers; leer = ausgeschaltet */
@@ -197,11 +198,11 @@ class HomeworkReminderEngine @Inject constructor(
 				} ?: keep(KIND_EXAM)
 			}
 		}
-		result += old.filter { it.kind == KIND_OWN_EXAM }
+		result += old.filter { it.kind == KIND_OWN_EXAM || it.kind == KIND_OWN_HOMEWORK }
 		runCatching { snapshotFile.writeText(json.encodeToString(ListSerializer(Entry.serializer()), result)) }
 	}
 
-	/** Selbst eingetragene Prüfungen kommen vom Handy und sind immer aktuell */
+	/** Selbst eingetragene Prüfungen und Hausaufgaben kommen vom Handy und sind immer aktuell */
 	private suspend fun applyOwnExams(users: List<UserTimes>) {
 		val own = users.filter { it.exams.isNotEmpty() }.flatMap { times ->
 			gradeBook.observe(times.user.id).first().ownExams.map { exam ->
@@ -218,7 +219,21 @@ class HomeworkReminderEngine @Inject constructor(
 				)
 			}
 		}
-		val entries = snapshot().filter { it.kind != KIND_OWN_EXAM } + own
+		val ownHomework = users.filter { it.homework.isNotEmpty() }.flatMap { times ->
+			gradeBook.observe(times.user.id).first().ownHomework.map { hw ->
+				Entry(
+					userId = times.user.id,
+					id = hw.id,
+					subjectShort = hw.subject,
+					subjectLong = hw.subjectLong.ifBlank { null },
+					text = hw.text,
+					due = hw.due.toString(),
+					completed = hw.done,
+					kind = KIND_OWN_HOMEWORK
+				)
+			}
+		}
+		val entries = snapshot().filter { it.kind != KIND_OWN_EXAM && it.kind != KIND_OWN_HOMEWORK } + own + ownHomework
 		runCatching { snapshotFile.writeText(json.encodeToString(ListSerializer(Entry.serializer()), entries)) }
 	}
 
@@ -250,6 +265,7 @@ class HomeworkReminderEngine @Inject constructor(
 		val id = when (entry.kind) {
 			KIND_EXAM -> "e${entry.id}"
 			KIND_OWN_EXAM -> "o${entry.id}"
+			KIND_OWN_HOMEWORK -> "h${entry.id}"
 			else -> entry.id.toString()
 		}
 		return "${entry.userId}|$id|${entry.due}|${time.daysBefore}|${time.minuteOfDay}"
@@ -281,7 +297,7 @@ class HomeworkReminderEngine @Inject constructor(
 		val entries = snapshot()
 		if (entries.isEmpty()) return
 		val own = entries.map { it.userId }.distinct().associateWith { completion.observe(it).first() }
-		val patched = entries.map { e -> if (e.isExam) e else own[e.userId]?.get(e.id)?.let { e.copy(completed = it) } ?: e }
+		val patched = entries.map { e -> if (e.kind != KIND_HOMEWORK) e else own[e.userId]?.get(e.id)?.let { e.copy(completed = it) } ?: e }
 		if (patched != entries) runCatching {
 			snapshotFile.writeText(json.encodeToString(ListSerializer(Entry.serializer()), patched))
 		}

@@ -193,4 +193,11 @@
 	<string name="feature_infocenter_mega_teams_open">Teams\'i aç</string>
 	<string name="feature_infocenter_mega_teams_open_channel">Kanalı Teams\'te aç</string>
 	<string name="feature_infocenter_mega_teams_missing">Teams açılamadı.</string>
+	<string name="feature_infocenter_mega_homework_add_title">Ödev ekle</string>
+	<string name="feature_infocenter_mega_homework_add_hint">WebUntis\'te olmayan görevler için. Yalnızca bu telefonda kaydedilir.</string>
+	<string name="feature_infocenter_mega_homework_due">Teslim tarihi</string>
+	<string name="feature_infocenter_mega_homework_text">Ne yapman gerekiyor?</string>
+	<string name="feature_infocenter_mega_homework_delete">Ödevi sil</string>
+	<string name="feature_infocenter_mega_homework_delete_text">Kendi eklediğin bu ödev silinsin mi?</string>
+	<string name="feature_infocenter_mega_homework_empty_own">Ödev yok. Kendi ödevini eklemek için + simgesine dokun.</string>
 </resources>

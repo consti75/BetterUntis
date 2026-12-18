@@ -600,4 +600,11 @@
     <string name="feature_infocenter_mega_teams_open">Teams öffnen</string>
     <string name="feature_infocenter_mega_teams_open_channel">Kanal in Teams öffnen</string>
     <string name="feature_infocenter_mega_teams_missing">Teams konnte nicht geöffnet werden.</string>
+    <string name="feature_infocenter_mega_homework_add_title">Hausaufgabe eintragen</string>
+    <string name="feature_infocenter_mega_homework_add_hint">Für Aufgaben, die nicht in WebUntis stehen. Sie werden nur auf diesem Handy gespeichert.</string>
+    <string name="feature_infocenter_mega_homework_due">Fällig am</string>
+    <string name="feature_infocenter_mega_homework_text">Was ist zu tun?</string>
+    <string name="feature_infocenter_mega_homework_delete">Hausaufgabe löschen</string>
+    <string name="feature_infocenter_mega_homework_delete_text">Diese selbst eingetragene Hausaufgabe löschen?</string>
+    <string name="feature_infocenter_mega_homework_empty_own">Keine Hausaufgaben. Mit + kannst du selbst welche eintragen.</string>
 </resources>

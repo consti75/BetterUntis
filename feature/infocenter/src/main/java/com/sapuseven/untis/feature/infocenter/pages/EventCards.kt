@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import com.sapuseven.untis.core.model.grades.OwnExam
+import com.sapuseven.untis.core.model.grades.OwnHomework
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -72,6 +73,7 @@ import kotlinx.datetime.Clock
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.daysUntil
+import kotlinx.datetime.minus
 import kotlinx.datetime.toJavaLocalDate
 import kotlinx.datetime.toJavaLocalDateTime
 import kotlinx.datetime.todayIn
@@ -79,14 +81,168 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 /** Hausaufgaben, nach Fälligkeit gruppiert (MEGA Untis) */
+/**
+ * Hausaufgaben der Schule und selbst eingetragene (MEGA Untis), nach Fälligkeit gruppiert.
+ * Eigene Hausaufgaben erscheinen wie bei den Prüfungen erst, wenn die Schul-Liste geladen ist
+ * (oder das Laden länger dauert), damit die Liste nicht springt.
+ */
 @Composable
-fun HomeworkList(state: EventsUiState, colors: TimetableColors, onToggleDone: ((Homework) -> Unit)? = null) {
-	EventList(state, empty = R.string.feature_infocenter_homework_empty, result = { it.homework }) { homework ->
-		val today = today()
+fun HomeworkList(
+	state: EventsUiState,
+	colors: TimetableColors,
+	onToggleDone: ((Homework) -> Unit)? = null,
+	ownHomework: List<OwnHomework> = emptyList(),
+	onToggleOwn: ((OwnHomework) -> Unit)? = null,
+	onDeleteOwn: ((OwnHomework) -> Unit)? = null,
+) {
+	var waitedLong by remember { mutableStateOf(false) }
+	androidx.compose.runtime.LaunchedEffect(Unit) {
+		kotlinx.coroutines.delay(1_500)
+		waitedLong = true
+	}
+	if (state is EventsUiState.Loading && (ownHomework.isEmpty() || !waitedLong)) {
+		Box(Modifier.fillMaxSize()) { InfoCenterLoading() }
+		return
+	}
+	val today = today()
+	val result = (state as? EventsUiState.Success)?.homework
+	val school = result?.getOrNull().orEmpty()
+	val error = result?.exceptionOrNull()
+	val weekAgo = today.minus(kotlinx.datetime.DatePeriod(days = 7))
+	val own = ownHomework.filter { it.due >= today || (!it.done && it.due >= weekAgo) }
+	val entries = school.map { HomeworkEntry.School(it) } + own.map { HomeworkEntry.Own(it) }
+	val bottom = 8.dp + com.sapuseven.untis.core.ui.mega.LocalMegaDesign.current.bottomBarSpace +
+		(if (onDeleteOwn != null) 80.dp else 0.dp)
+
+	if (entries.isEmpty()) {
+		if (error != null) Box(Modifier.fillMaxSize()) { InfoCenterError(error) }
+		else Box(
+			Modifier
+				.fillMaxSize()
+				.padding(start = 32.dp, end = 32.dp, bottom = bottom),
+			contentAlignment = Alignment.Center
+		) {
+			Text(
+				stringResource(if (onDeleteOwn != null) R.string.feature_infocenter_mega_homework_empty_own else R.string.feature_infocenter_homework_empty),
+				textAlign = TextAlign.Center,
+				style = MaterialTheme.typography.bodyLarge
+			)
+		}
+		return
+	}
+
+	var deleting by remember { mutableStateOf<OwnHomework?>(null) }
+	LazyColumn(
+		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = bottom),
+		verticalArrangement = Arrangement.spacedBy(10.dp),
+		modifier = Modifier.fillMaxSize()
+	) {
+		if (error != null) item(key = "error") { InfoCenterError(error) }
 		// Erledigte rutschen innerhalb ihres Tages nach unten
-		homework.sortedWith(compareBy({ it.endDate }, { it.completed })).groupBy { it.endDate }.forEach { (due, list) ->
+		entries.sortedWith(compareBy({ it.due }, { it.done })).groupBy { it.due }.forEach { (due, list) ->
 			item(key = "due-$due") { DueHeader(due, today, Modifier.animateItem()) }
-			items(list, key = { "hw-${it.id}" }) { HomeworkCard(it, colors, onToggleDone, Modifier.animateItem()) }
+			items(list, key = { it.key }) { entry ->
+				when (entry) {
+					is HomeworkEntry.School -> HomeworkCard(entry.homework, colors, onToggleDone, Modifier.animateItem())
+					is HomeworkEntry.Own -> OwnHomeworkCard(
+						entry.homework, colors,
+						onToggle = { onToggleOwn?.invoke(entry.homework) },
+						onDelete = { deleting = entry.homework },
+						modifier = Modifier.animateItem()
+					)
+				}
+			}
+		}
+	}
+
+	deleting?.let { hw ->
+		MegaAlertDialog(
+			onDismissRequest = { deleting = null },
+			title = { Text(stringResource(R.string.feature_infocenter_mega_homework_delete)) },
+			text = { Text(stringResource(R.string.feature_infocenter_mega_homework_delete_text)) },
+			confirmButton = {
+				androidx.compose.material3.TextButton(onClick = {
+					onDeleteOwn?.invoke(hw)
+					deleting = null
+				}) { Text(stringResource(R.string.feature_infocenter_mega_delete)) }
+			},
+			dismissButton = {
+				androidx.compose.material3.TextButton(onClick = { deleting = null }) {
+					Text(stringResource(R.string.feature_infocenter_mega_cancel))
+				}
+			}
+		)
+	}
+}
+
+private sealed interface HomeworkEntry {
+	val due: LocalDate
+	val done: Boolean
+	val key: String
+
+	data class School(val homework: Homework) : HomeworkEntry {
+		override val due get() = homework.endDate
+		override val done get() = homework.completed
+		override val key get() = "hw-${homework.id}"
+	}
+
+	data class Own(val homework: OwnHomework) : HomeworkEntry {
+		override val due get() = homework.due
+		override val done get() = homework.done
+		override val key get() = "own-hw-${homework.id}"
+	}
+}
+
+/** Selbst eingetragene Hausaufgabe: abhaken und löschen */
+@Composable
+private fun OwnHomeworkCard(
+	item: OwnHomework,
+	colors: TimetableColors,
+	onToggle: () -> Unit,
+	onDelete: () -> Unit,
+	modifier: Modifier = Modifier,
+) {
+	val alpha by animateFloatAsState(if (item.done) 0.55f else 1f, label = "ownHomeworkDone")
+	Card(
+		colors = megaCardColors(CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)),
+		border = megaCardBorder(),
+		modifier = modifier
+			.fillMaxWidth()
+			.graphicsLayer { this.alpha = alpha }
+	) {
+		Row(Modifier.padding(start = 14.dp, top = 14.dp, bottom = 14.dp, end = 14.dp)) {
+			SubjectBadge(item.subject, colors)
+			Spacer(Modifier.width(14.dp))
+			Column(Modifier.weight(1f)) {
+				Row(verticalAlignment = Alignment.CenterVertically) {
+					Text(
+						item.subjectLong.ifBlank { item.subject },
+						style = MaterialTheme.typography.titleMedium,
+						fontWeight = FontWeight.Bold,
+						maxLines = 1,
+						overflow = TextOverflow.Ellipsis,
+						modifier = Modifier.weight(1f)
+					)
+					DoneCheck(item.done, onToggle)
+				}
+				if (item.text.isNotBlank()) LinkifiedText(
+					item.text.trim(),
+					style = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+					maxPreviews = 1,
+					modifier = Modifier.padding(top = 6.dp)
+				)
+				Row(verticalAlignment = Alignment.CenterVertically) {
+					Box(Modifier.weight(1f)) { SourceLabel(stringResource(R.string.feature_infocenter_mega_exam_by_me), own = true) }
+					androidx.compose.material3.IconButton(onClick = onDelete, modifier = Modifier.size(36.dp)) {
+						Icon(
+							androidx.compose.material.icons.Icons.Outlined.Delete,
+							contentDescription = stringResource(R.string.feature_infocenter_mega_homework_delete),
+							tint = MaterialTheme.colorScheme.onSurfaceVariant,
+							modifier = Modifier.size(20.dp)
+						)
+					}
+				}
+			}
 		}
 	}
 }

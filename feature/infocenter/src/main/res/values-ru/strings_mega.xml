@@ -207,4 +207,11 @@
 	<string name="feature_infocenter_mega_teams_open">Открыть Teams</string>
 	<string name="feature_infocenter_mega_teams_open_channel">Открыть канал в Teams</string>
 	<string name="feature_infocenter_mega_teams_missing">Не удалось открыть Teams.</string>
+	<string name="feature_infocenter_mega_homework_add_title">Добавить домашнее задание</string>
+	<string name="feature_infocenter_mega_homework_add_hint">Для заданий, которых нет в WebUntis. Сохраняются только на этом телефоне.</string>
+	<string name="feature_infocenter_mega_homework_due">Сдать до</string>
+	<string name="feature_infocenter_mega_homework_text">Что нужно сделать?</string>
+	<string name="feature_infocenter_mega_homework_delete">Удалить задание</string>
+	<string name="feature_infocenter_mega_homework_delete_text">Удалить это задание, добавленное тобой?</string>
+	<string name="feature_infocenter_mega_homework_empty_own">Домашних заданий нет. Нажми +, чтобы добавить своё.</string>
 </resources>

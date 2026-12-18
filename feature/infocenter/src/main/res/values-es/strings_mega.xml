@@ -201,4 +201,11 @@
 	<string name="feature_infocenter_mega_teams_open">Abrir Teams</string>
 	<string name="feature_infocenter_mega_teams_open_channel">Abrir canal en Teams</string>
 	<string name="feature_infocenter_mega_teams_missing">No se pudo abrir Teams.</string>
+	<string name="feature_infocenter_mega_homework_add_title">Añadir deberes</string>
+	<string name="feature_infocenter_mega_homework_add_hint">Para tareas que no están en WebUntis. Solo se guardan en este móvil.</string>
+	<string name="feature_infocenter_mega_homework_due">Para el</string>
+	<string name="feature_infocenter_mega_homework_text">¿Qué tienes que hacer?</string>
+	<string name="feature_infocenter_mega_homework_delete">Eliminar deberes</string>
+	<string name="feature_infocenter_mega_homework_delete_text">¿Eliminar estos deberes que añadiste tú?</string>
+	<string name="feature_infocenter_mega_homework_empty_own">No hay deberes. Toca + para añadir los tuyos.</string>
 </resources>

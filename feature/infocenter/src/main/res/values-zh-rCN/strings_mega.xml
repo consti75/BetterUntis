@@ -197,4 +197,11 @@
 	<string name="feature_infocenter_mega_teams_open">打开 Teams</string>
 	<string name="feature_infocenter_mega_teams_open_channel">在 Teams 中打开频道</string>
 	<string name="feature_infocenter_mega_teams_missing">无法打开 Teams。</string>
+	<string name="feature_infocenter_mega_homework_add_title">添加作业</string>
+	<string name="feature_infocenter_mega_homework_add_hint">用于 WebUntis 中没有的任务。仅保存在此手机上。</string>
+	<string name="feature_infocenter_mega_homework_due">截止日期</string>
+	<string name="feature_infocenter_mega_homework_text">需要做什么？</string>
+	<string name="feature_infocenter_mega_homework_delete">删除作业</string>
+	<string name="feature_infocenter_mega_homework_delete_text">删除这项你自己添加的作业？</string>
+	<string name="feature_infocenter_mega_homework_empty_own">没有作业。点按 + 添加你自己的作业。</string>
 </resources>

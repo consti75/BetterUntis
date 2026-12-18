@@ -102,6 +102,18 @@ class GradesViewModel @Inject constructor(
 		book.copy(ownExams = book.ownExams + OwnExam(newId(), subject.short, subject.long, type, date, note.trim()))
 	}, after = reminders::refresh)
 
+	fun addHomework(subject: SubjectChoice, due: LocalDate, text: String) = edit({ book ->
+		book.copy(ownHomework = book.ownHomework + com.sapuseven.untis.core.model.grades.OwnHomework(newId(), subject.short, subject.long, due, text.trim()))
+	}, after = reminders::refresh)
+
+	fun setHomeworkDone(id: Long, done: Boolean) = edit({ book ->
+		book.copy(ownHomework = book.ownHomework.map { if (it.id == id) it.copy(done = done) else it })
+	}, after = reminders::refresh)
+
+	fun deleteHomework(id: Long) = edit({ book ->
+		book.copy(ownHomework = book.ownHomework.filterNot { it.id == id })
+	}, after = reminders::refresh)
+
 	fun deleteExam(id: Long) = edit({ book ->
 		book.copy(ownExams = book.ownExams.filterNot { it.id == id })
 	}, after = reminders::refresh)

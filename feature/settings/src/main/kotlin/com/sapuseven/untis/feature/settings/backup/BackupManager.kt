@@ -243,7 +243,8 @@ class BackupManager @Inject constructor(
 
 	private fun mergeGrades(current: GradeBook, backup: GradeBook): GradeBook {
 		var nextId = (current.grades.maxOfOrNull { it.id } ?: 0L)
-			.coerceAtLeast(current.ownExams.maxOfOrNull { it.id } ?: 0L) + 1
+			.coerceAtLeast(current.ownExams.maxOfOrNull { it.id } ?: 0L)
+			.coerceAtLeast(current.ownHomework.maxOfOrNull { it.id } ?: 0L) + 1
 		val gradeKeys = current.grades.map { listOf(it.subject, it.type, it.value, it.date, it.note) }.toSet()
 		val examKeys = current.ownExams.map { listOf(it.subject, it.type, it.date, it.note) }.toSet()
 		val newGrades = backup.grades
@@ -252,9 +253,14 @@ class BackupManager @Inject constructor(
 		val newExams = backup.ownExams
 			.filter { listOf(it.subject, it.type, it.date, it.note) !in examKeys }
 			.map { it.copy(id = nextId++) }
+		val homeworkKeys = current.ownHomework.map { listOf(it.subject, it.due, it.text) }.toSet()
+		val newHomework = backup.ownHomework
+			.filter { listOf(it.subject, it.due, it.text) !in homeworkKeys }
+			.map { it.copy(id = nextId++) }
 		return current.copy(
 			grades = current.grades + newGrades,
 			ownExams = current.ownExams + newExams,
+			ownHomework = current.ownHomework + newHomework,
 			mainSubjects = backup.mainSubjects + current.mainSubjects,
 		)
 	}

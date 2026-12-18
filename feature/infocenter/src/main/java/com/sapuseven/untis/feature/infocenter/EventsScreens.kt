@@ -49,6 +49,7 @@ import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
 import com.sapuseven.untis.core.ui.mega.glassCard
 import com.sapuseven.untis.core.ui.mega.pressScale
 import com.sapuseven.untis.feature.infocenter.pages.AddExamSheet
+import com.sapuseven.untis.feature.infocenter.pages.AddHomeworkSheet
 import com.sapuseven.untis.feature.infocenter.pages.AddGradeSheet
 import com.sapuseven.untis.feature.infocenter.pages.GradesPage
 import androidx.compose.foundation.layout.padding
@@ -216,14 +217,41 @@ private fun AddButton(contentDescription: String, onClick: () -> Unit, modifier:
 	}
 }
 
-/** Eigener Bildschirm "Hausaufgaben" (aus der Seitenleiste) */
+/** Eigener Bildschirm "Hausaufgaben" mit Plus-Knopf für eigene Hausaufgaben (MEGA Untis) */
 @Composable
-fun HomeworkScreen(viewModel: InfoCenterViewModel = hiltViewModel(), onBackClick: () -> Unit) {
+fun HomeworkScreen(
+	viewModel: InfoCenterViewModel = hiltViewModel(),
+	gradesViewModel: GradesViewModel = hiltViewModel(),
+	onBackClick: () -> Unit,
+) {
 	val state by viewModel.eventsState.collectAsStateWithLifecycle()
 	val colors by viewModel.timetableColors.collectAsStateWithLifecycle()
+	val book by gradesViewModel.book.collectAsStateWithLifecycle()
+	val subjects by gradesViewModel.subjects.collectAsStateWithLifecycle()
+	var addHomework by rememberSaveable { mutableStateOf(false) }
 	EventsScaffold(stringResource(R.string.feature_infocenter_homework), onBackClick) {
-		HomeworkList(state, colors, onToggleDone = { viewModel.setHomeworkCompleted(it.id, !it.completed) })
+		HomeworkList(
+			state, colors,
+			onToggleDone = { viewModel.setHomeworkCompleted(it.id, !it.completed) },
+			ownHomework = book?.ownHomework.orEmpty(),
+			onToggleOwn = { gradesViewModel.setHomeworkDone(it.id, !it.done) },
+			onDeleteOwn = { gradesViewModel.deleteHomework(it.id) }
+		)
+		AddButton(
+			contentDescription = stringResource(R.string.feature_infocenter_mega_homework_add_title),
+			onClick = { addHomework = true },
+			modifier = Modifier
+				.align(Alignment.BottomEnd)
+				.padding(end = 20.dp, bottom = 20.dp + LocalMegaDesign.current.bottomBarSpace)
+		)
 	}
+	if (addHomework) AddHomeworkSheet(
+		subjects = subjects,
+		known = book?.ownHomework.orEmpty().map { SubjectChoice(it.subject, it.subjectLong) } +
+			book?.grades.orEmpty().map { SubjectChoice(it.subject, it.subjectLong) },
+		onDismiss = { addHomework = false },
+		onSave = gradesViewModel::addHomework
+	)
 }
 
 /** Eigener Bildschirm "Fehlzeiten" (aus der Seitenleiste, MEGA Untis) */

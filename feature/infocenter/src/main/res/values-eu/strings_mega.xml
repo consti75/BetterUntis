@@ -204,4 +204,11 @@
 	<string name="feature_infocenter_mega_teams_open">Ireki Teams</string>
 	<string name="feature_infocenter_mega_teams_open_channel">Ireki kanala Teamsen</string>
 	<string name="feature_infocenter_mega_teams_missing">Ezin izan da Teams ireki.</string>
+	<string name="feature_infocenter_mega_homework_add_title">Etxeko lana gehitu</string>
+	<string name="feature_infocenter_mega_homework_add_hint">WebUntis-en ez dauden lanetarako. Telefono honetan bakarrik gordetzen dira.</string>
+	<string name="feature_infocenter_mega_homework_due">Noizko</string>
+	<string name="feature_infocenter_mega_homework_text">Zer egin behar duzu?</string>
+	<string name="feature_infocenter_mega_homework_delete">Etxeko lana ezabatu</string>
+	<string name="feature_infocenter_mega_homework_delete_text">Zuk gehitutako etxeko lan hau ezabatu?</string>
+	<string name="feature_infocenter_mega_homework_empty_own">Ez dago etxeko lanik. Ukitu + zureak gehitzeko.</string>
 </resources>

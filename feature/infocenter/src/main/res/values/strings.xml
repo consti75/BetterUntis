@@ -621,4 +621,11 @@
     <string name="feature_infocenter_mega_teams_open">Open Teams</string>
     <string name="feature_infocenter_mega_teams_open_channel">Open channel in Teams</string>
     <string name="feature_infocenter_mega_teams_missing">Teams could not be opened.</string>
+    <string name="feature_infocenter_mega_homework_add_title">Add homework</string>
+    <string name="feature_infocenter_mega_homework_add_hint">For tasks that are not in WebUntis. They are only saved on this phone.</string>
+    <string name="feature_infocenter_mega_homework_due">Due on</string>
+    <string name="feature_infocenter_mega_homework_text">What do you have to do?</string>
+    <string name="feature_infocenter_mega_homework_delete">Delete homework</string>
+    <string name="feature_infocenter_mega_homework_delete_text">Delete this homework you added yourself?</string>
+    <string name="feature_infocenter_mega_homework_empty_own">No homework. Tap + to add your own.</string>
 </resources>

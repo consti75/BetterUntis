@@ -225,4 +225,11 @@
 	<string name="feature_infocenter_mega_teams_open">Otwórz Teams</string>
 	<string name="feature_infocenter_mega_teams_open_channel">Otwórz kanał w Teams</string>
 	<string name="feature_infocenter_mega_teams_missing">Nie udało się otworzyć Teams.</string>
+	<string name="feature_infocenter_mega_homework_add_title">Dodaj zadanie domowe</string>
+	<string name="feature_infocenter_mega_homework_add_hint">Dla zadań, których nie ma w WebUntis. Zapisywane są tylko na tym telefonie.</string>
+	<string name="feature_infocenter_mega_homework_due">Termin</string>
+	<string name="feature_infocenter_mega_homework_text">Co masz zrobić?</string>
+	<string name="feature_infocenter_mega_homework_delete">Usuń zadanie domowe</string>
+	<string name="feature_infocenter_mega_homework_delete_text">Usunąć to samodzielnie dodane zadanie domowe?</string>
+	<string name="feature_infocenter_mega_homework_empty_own">Brak zadań domowych. Dotknij +, aby dodać własne.</string>
 </resources>

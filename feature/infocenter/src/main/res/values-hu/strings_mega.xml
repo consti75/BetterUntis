@@ -193,4 +193,11 @@
 	<string name="feature_infocenter_mega_teams_open">Teams megnyitása</string>
 	<string name="feature_infocenter_mega_teams_open_channel">Csatorna megnyitása a Teamsben</string>
 	<string name="feature_infocenter_mega_teams_missing">A Teams nem nyitható meg.</string>
+	<string name="feature_infocenter_mega_homework_add_title">Házi feladat hozzáadása</string>
+	<string name="feature_infocenter_mega_homework_add_hint">Olyan feladatokhoz, amelyek nincsenek a WebUntisban. Csak ezen a telefonon tárolódnak.</string>
+	<string name="feature_infocenter_mega_homework_due">Határidő</string>
+	<string name="feature_infocenter_mega_homework_text">Mit kell csinálnod?</string>
+	<string name="feature_infocenter_mega_homework_delete">Házi feladat törlése</string>
+	<string name="feature_infocenter_mega_homework_delete_text">Törlöd ezt a saját magad által felvett házi feladatot?</string>
+	<string name="feature_infocenter_mega_homework_empty_own">Nincs házi feladat. Koppints a + gombra, hogy saját feladatot adj hozzá.</string>
 </resources>

@@ -199,4 +199,11 @@
 	<string name="feature_infocenter_mega_teams_open">Otvori Teams</string>
 	<string name="feature_infocenter_mega_teams_open_channel">Otvori kanal u Teamsu</string>
 	<string name="feature_infocenter_mega_teams_missing">Teams se nije mogao otvoriti.</string>
+	<string name="feature_infocenter_mega_homework_add_title">Dodaj zadaću</string>
+	<string name="feature_infocenter_mega_homework_add_hint">Za zadatke kojih nema u WebUntisu. Spremaju se samo na ovom mobitelu.</string>
+	<string name="feature_infocenter_mega_homework_due">Rok</string>
+	<string name="feature_infocenter_mega_homework_text">Što trebaš napraviti?</string>
+	<string name="feature_infocenter_mega_homework_delete">Izbriši zadaću</string>
+	<string name="feature_infocenter_mega_homework_delete_text">Izbrisati ovu zadaću koju si sam/a dodao/la?</string>
+	<string name="feature_infocenter_mega_homework_empty_own">Nema zadaća. Dodirni + za dodavanje vlastitih.</string>
 </resources>

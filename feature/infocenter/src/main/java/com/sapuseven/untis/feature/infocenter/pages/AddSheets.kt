@@ -272,6 +272,54 @@ fun AddExamSheet(
 	}
 }
 
+/** Eigene Hausaufgabe eintragen: Fach, bis wann, was zu tun ist (nur auf dem Handy) */
+@Composable
+fun AddHomeworkSheet(
+	subjects: List<SubjectChoice>?,
+	known: List<SubjectChoice>,
+	onDismiss: () -> Unit,
+	onSave: (subject: SubjectChoice, due: LocalDate, text: String) -> Unit,
+) {
+	var subject by remember { mutableStateOf<SubjectChoice?>(null) }
+	var due by remember { mutableStateOf(today().plus(DatePeriod(days = 1))) }
+	var text by rememberSaveable { mutableStateOf("") }
+
+	SheetFrame(stringResource(R.string.feature_infocenter_mega_homework_add_title), onDismiss) { close ->
+		Text(
+			stringResource(R.string.feature_infocenter_mega_homework_add_hint),
+			style = MaterialTheme.typography.bodySmall,
+			color = MaterialTheme.colorScheme.onSurfaceVariant,
+		)
+		SubjectPicker(subjects, known, subject) { subject = it }
+
+		SectionTitle(stringResource(R.string.feature_infocenter_mega_homework_due))
+		DateButton(due) { due = it }
+
+		OutlinedTextField(
+			value = text,
+			onValueChange = { text = it },
+			label = { Text(stringResource(R.string.feature_infocenter_mega_homework_text)) },
+			minLines = 2,
+			modifier = Modifier
+				.fillMaxWidth()
+				.padding(top = 12.dp)
+		)
+
+		Button(
+			enabled = subject != null && text.isNotBlank(),
+			onClick = {
+				val s = subject ?: return@Button
+				onSave(s, due, text)
+				close()
+			},
+			modifier = Modifier
+				.fillMaxWidth()
+				.padding(top = 16.dp)
+				.height(52.dp)
+		) { Text(stringResource(R.string.feature_infocenter_mega_save)) }
+	}
+}
+
 /**
  * Inhalt des Fensters behält seine Wischbewegungen für sich: Am oberen oder unteren Ende wird das
  * Fenster nicht mehr mitgezogen (kein Springen, kein versehentliches Schließen). Schließen geht

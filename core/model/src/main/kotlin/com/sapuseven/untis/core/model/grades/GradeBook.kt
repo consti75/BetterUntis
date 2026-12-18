@@ -61,7 +61,20 @@ data class OwnExam(
 )
 
 /**
- * Alles, was der Nutzer zu Noten und eigenen Prüfungen gespeichert hat.
+ * Eine selbst eingetragene Hausaufgabe. Wird nur auf dem Handy gespeichert.
+ */
+@Serializable
+data class OwnHomework(
+	val id: Long,
+	val subject: String,
+	val subjectLong: String = "",
+	val due: LocalDate,
+	val text: String,
+	val done: Boolean = false,
+)
+
+/**
+ * Alles, was der Nutzer zu Noten, eigenen Prüfungen und eigenen Hausaufgaben gespeichert hat.
  *
  * @property mainSubjects Selbst festgelegt: Fach (Kurzname) → Hauptfach ja/nein.
  * Fehlt ein Fach, wird automatisch geschätzt.
@@ -71,4 +84,5 @@ data class GradeBook(
 	val grades: List<Grade> = emptyList(),
 	val mainSubjects: Map<String, Boolean> = emptyMap(),
 	val ownExams: List<OwnExam> = emptyList(),
+	val ownHomework: List<OwnHomework> = emptyList(),
 )

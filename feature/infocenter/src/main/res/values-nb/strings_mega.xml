@@ -202,4 +202,11 @@
 	<string name="feature_infocenter_mega_teams_open">Åpne Teams</string>
 	<string name="feature_infocenter_mega_teams_open_channel">Åpne kanalen i Teams</string>
 	<string name="feature_infocenter_mega_teams_missing">Kunne ikke åpne Teams.</string>
+	<string name="feature_infocenter_mega_homework_add_title">Legg til lekse</string>
+	<string name="feature_infocenter_mega_homework_add_hint">For oppgaver som ikke står i WebUntis. De lagres bare på denne telefonen.</string>
+	<string name="feature_infocenter_mega_homework_due">Frist</string>
+	<string name="feature_infocenter_mega_homework_text">Hva må du gjøre?</string>
+	<string name="feature_infocenter_mega_homework_delete">Slett lekse</string>
+	<string name="feature_infocenter_mega_homework_delete_text">Slette denne leksen du la inn selv?</string>
+	<string name="feature_infocenter_mega_homework_empty_own">Ingen lekser. Trykk på + for å legge inn egne.</string>
 </resources>

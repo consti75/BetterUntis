@@ -251,6 +251,7 @@ message GlobalSettings {
   float aiTeamsThreshold = 15 [default = 0.4];  // ab welcher Ähnlichkeit ein Text als Teams-Hinweis gilt
   bool aiAssistant = 16;                        // nicht mehr genutzt (früherer KI-Assistent)
   string aiAssistantModel = 17;                 // nicht mehr genutzt (früherer KI-Assistent)
+  bool aiSettingsSearch = 18 [default = true];  // KI-Einstellungssuche („Beste Treffer“)
 }
 
 message Settings {

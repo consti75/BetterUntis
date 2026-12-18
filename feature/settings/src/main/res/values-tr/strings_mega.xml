@@ -434,7 +434,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">Görünümü hemen tüm uygulamada gösterir – önizlemeyi bitirene veya uygulamayı kapatana kadar</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">Önizlemeyi bitir</string>
 	<string name="feature_settings_mega_ai">Yapay zekâ</string>
-	<string name="feature_settings_mega_ai_summary">Teams ipuçları – yalnızca telefonunda</string>
+	<string name="feature_settings_mega_ai_summary">Teams ipuçları ve ayar araması – yalnızca telefonunda</string>
 	<string name="feature_settings_mega_ai_intro">Yapay zekâ özellikleri tamamen telefonunda çalışır. Hiçbir şey bir sunucuya gönderilmez. Modeller yalnızca bir özelliği açtığında indirilir.</string>
 	<string name="feature_settings_mega_ai_enable">Yapay zekâ özelliklerini kullan</string>
 	<string name="feature_settings_mega_ai_enable_desc">Tüm yapay zekâ özelliklerinin ana anahtarı</string>
@@ -494,4 +494,9 @@
 	<string name="feature_settings_mega_lateness_enable_desc">Kapalı: ders ayrıntılarında kart yok, “Daha fazla” altında kutucuk yok ve ders başında soru yok. Kaydedilmiş süreler korunur.</string>
 	<string name="feature_settings_mega_details_layout">Ders ayrıntılarını düzenle</string>
 	<string name="feature_settings_mega_details_layout_desc">Kartların sırası ve hangilerinin gösterileceği</string>
+	<string name="feature_settings_mega_search_ai_best">En iyi sonuçlar</string>
+	<string name="feature_settings_mega_search_ai_preparing">Yapay zekâ araması hazırlanıyor …</string>
+	<string name="feature_settings_mega_ai_category_search">Ayarlarda arama</string>
+	<string name="feature_settings_mega_ai_search">Akıllı ayar araması</string>
+	<string name="feature_settings_mega_ai_search_desc">Başka kelimelerle de ayarları bulur – ör. “telefon sessiz olsun” derste sessize almayı bulur. “En iyi sonuçlar” olarak görünür</string>
 </resources>

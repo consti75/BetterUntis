@@ -39,14 +39,14 @@ class TeamsDetector @Inject constructor(
 	@ApplicationContext private val context: Context,
 	private val downloader: ModelDownloader,
 	private val globalSettings: GlobalSettingsDataSource,
+	private val embeddings: EmbeddingService,
 ) {
 	@OptIn(ExperimentalCoroutinesApi::class)
 	private val worker = Dispatchers.IO.limitedParallelism(1)
 	private val scope = CoroutineScope(SupervisorJob() + worker)
 
-	private var runner: EmbeddingRunner? = null
+	@Volatile
 	private var examples: List<FloatArray>? = null
-	private var releaseJob: Job? = null
 
 	private val memoryCache = LruCache<String, Float>(400)
 	private val cacheFile: File get() = File(context.noBackupFilesDir, "ki-cache/teams-${CACHE_VERSION}.json")
@@ -72,11 +72,11 @@ class TeamsDetector @Inject constructor(
 	}
 
 	/** Für die Testansicht: Ähnlichkeit jedes Satzes (ohne Schwelle, ohne Schlüsselwort) */
-	suspend fun debugScores(text: String): List<Pair<String, Float>>? = withContext(worker) {
-		if (!AiSupport.isSupported || !downloader.isReady(AiModel.TEAMS_EMBEDDING)) return@withContext null
-		val ex = ensureLoaded()
-		splitSentences(text).map { it to similarity(ex, it) }.also { scheduleRelease() }
-	}
+	suspend fun debugScores(text: String): List<Pair<String, Float>>? =
+		embeddings.use { embed ->
+			val ex = examplesWith(embed)
+			splitSentences(text).map { it to similarity(ex, embed, it) }
+		}
 
 	private fun keywordHint(text: String): TeamsHint? {
 		val match = KEYWORD.find(text) ?: return null
@@ -90,32 +90,27 @@ class TeamsDetector @Inject constructor(
 		val cached = sentences.map { it to cachedScore(it) }
 		val missing = cached.filter { it.second == null }.map { it.first }
 		val scores = if (missing.isEmpty()) cached.associate { it.first to it.second!! } else {
-			val ex = runCatching { ensureLoaded() }.getOrNull() ?: return@withContext null
-			val computed = missing.associateWith { runCatching { similarity(ex, it) }.getOrDefault(0f) }
+			val computed = embeddings.use { embed ->
+				val ex = examplesWith(embed)
+				missing.associateWith { runCatching { similarity(ex, embed, it) }.getOrDefault(0f) }
+			} ?: return@withContext null
 			computed.forEach { (s, v) -> storeScore(s, v) }
 			saveDiskCache()
-			scheduleRelease()
 			cached.associate { (s, v) -> s to (v ?: computed[s] ?: 0f) }
 		}
 		scores.maxByOrNull { it.value }?.let { TeamsHint(it.value, it.key, byKeyword = false) }
 	}
 
-	private fun similarity(examples: List<FloatArray>, sentence: String): Float {
-		val v = runner!!.embed(QUERY_PREFIX + sentence)
+	private fun similarity(examples: List<FloatArray>, embed: (String) -> FloatArray, sentence: String): Float {
+		val v = embed(QUERY_PREFIX + sentence)
 		return examples.maxOf { dot(it, v) }
 	}
 
-	private fun ensureLoaded(): List<FloatArray> {
-		releaseJob?.cancel()
-		val r = runner ?: EmbeddingRunner(
-			downloader.fileOf(AiModel.TEAMS_EMBEDDING).absolutePath,
-			File(context.cacheDir, "litertlm").apply { mkdirs() }.absolutePath
-		).also { runner = it }
-		return examples ?: loadExamples(r).also { examples = it }
-	}
+	private fun examplesWith(embed: (String) -> FloatArray): List<FloatArray> =
+		examples ?: loadExamples(embed).also { examples = it }
 
 	/** Vektoren der Beispielsätze: einmal berechnen, danach aus einer Datei lesen */
-	private fun loadExamples(r: EmbeddingRunner): List<FloatArray> {
+	private fun loadExamples(embed: (String) -> FloatArray): List<FloatArray> {
 		val file = File(context.noBackupFilesDir, "ki-cache/teams-beispiele-${CACHE_VERSION}.bin")
 		runCatching {
 			DataInputStream(file.inputStream().buffered()).use { input ->
@@ -124,7 +119,7 @@ class TeamsDetector @Inject constructor(
 				if (count == TEAMS_EXAMPLES.size) return List(count) { FloatArray(dim) { input.readFloat() } }
 			}
 		}
-		val vectors = TEAMS_EXAMPLES.map { r.embed(DOCUMENT_PREFIX + it) }
+		val vectors = TEAMS_EXAMPLES.map { embed(DOCUMENT_PREFIX + it) }
 		runCatching {
 			file.parentFile?.mkdirs()
 			DataOutputStream(file.outputStream().buffered()).use { out ->
@@ -134,15 +129,6 @@ class TeamsDetector @Inject constructor(
 			}
 		}
 		return vectors
-	}
-
-	private fun scheduleRelease() {
-		releaseJob?.cancel()
-		releaseJob = scope.launch {
-			delay(60_000)
-			runner?.close()
-			runner = null
-		}
 	}
 
 	private fun cachedScore(sentence: String): Float? {
@@ -177,8 +163,7 @@ class TeamsDetector @Inject constructor(
 			memoryCache.evictAll()
 			diskCache = null
 			examples = null
-			runner?.close()
-			runner = null
+			embeddings.release()
 			File(context.noBackupFilesDir, "ki-cache").deleteRecursively()
 		}
 	}

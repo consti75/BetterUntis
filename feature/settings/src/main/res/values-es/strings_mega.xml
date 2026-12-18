@@ -455,7 +455,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">Muestra el aspecto en toda la app al instante – hasta que termines la vista previa o cierres la app</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">Terminar vista previa</string>
 	<string name="feature_settings_mega_ai">IA</string>
-	<string name="feature_settings_mega_ai_summary">Avisos de Teams – solo en tu móvil</string>
+	<string name="feature_settings_mega_ai_summary">Avisos de Teams y búsqueda de ajustes – solo en tu móvil</string>
 	<string name="feature_settings_mega_ai_intro">Las funciones de IA funcionan por completo en tu móvil. No se envía nada a ningún servidor. Los modelos solo se descargan cuando activas una función.</string>
 	<string name="feature_settings_mega_ai_enable">Usar funciones de IA</string>
 	<string name="feature_settings_mega_ai_enable_desc">Interruptor principal de todas las funciones de IA</string>
@@ -515,4 +515,9 @@
 	<string name="feature_settings_mega_lateness_enable_desc">Desactivado: sin tarjeta en los detalles de la clase, sin mosaico en «Más» y sin pregunta al empezar la clase. Los tiempos ya guardados se conservan.</string>
 	<string name="feature_settings_mega_details_layout">Ordenar detalles de la clase</string>
 	<string name="feature_settings_mega_details_layout_desc">Orden de las tarjetas y cuáles se muestran</string>
+	<string name="feature_settings_mega_search_ai_best">Mejores resultados</string>
+	<string name="feature_settings_mega_search_ai_preparing">Preparando la búsqueda con IA …</string>
+	<string name="feature_settings_mega_ai_category_search">Búsqueda de ajustes</string>
+	<string name="feature_settings_mega_ai_search">Búsqueda inteligente de ajustes</string>
+	<string name="feature_settings_mega_ai_search_desc">Encuentra ajustes aunque uses otras palabras: p. ej. «el móvil debe estar en silencio» encuentra el silencio durante las clases. Aparecen como «Mejores resultados»</string>
 </resources>

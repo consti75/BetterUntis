@@ -11,6 +11,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ListItem
@@ -74,6 +77,7 @@ fun SettingsScreen(
 		var query by rememberSaveable { mutableStateOf("") }
 		val context = LocalContext.current
 		val results = remember(query) { searchSettings(query) { context.getString(it) } }
+		val aiBest = rememberAiBestMatches(query)
 
 		Column(
 			modifier = Modifier
@@ -101,7 +105,11 @@ fun SettingsScreen(
 			)
 
 			if (query.isNotBlank()) {
-				SearchResults(results) { entry ->
+				AiBestMatches(aiBest) { entry ->
+					SettingsHighlight.request(entry.title)
+					onNavigate(entry.route())
+				}
+				SearchResults(results, hideEmptyText = aiBest.entries.isNotEmpty()) { entry ->
 					SettingsHighlight.request(entry.title)
 					onNavigate(entry.route())
 				}
@@ -209,8 +217,9 @@ fun SettingsScreen(
 
 /** Treffer der Suche: Name der Einstellung und wo sie zu finden ist */
 @Composable
-private fun SearchResults(results: List<SettingsSearchEntry>, onClick: (SettingsSearchEntry) -> Unit) {
+private fun SearchResults(results: List<SettingsSearchEntry>, hideEmptyText: Boolean = false, onClick: (SettingsSearchEntry) -> Unit) {
 	if (results.isEmpty()) {
+		if (hideEmptyText) return
 		Text(
 			stringResource(R.string.feature_settings_mega_search_empty),
 			style = MaterialTheme.typography.bodyLarge,
@@ -234,3 +243,93 @@ private fun SearchResults(results: List<SettingsSearchEntry>, onClick: (Settings
 	}
 }
 
+
+/** Ergebnis der KI-Suche: beste Treffer und ob die KI gerade noch vorbereitet */
+private class AiMatches(val entries: List<SettingsSearchEntry>, val preparing: Boolean)
+
+/**
+ * MEGA Untis: „Beste Treffer“ mit der lokalen KI (EmbeddingGemma) – nur, wenn KI und
+ * Einstellungssuche eingeschaltet sind und das Modell auf dem Handy ist.
+ */
+@Composable
+private fun rememberAiBestMatches(query: String): AiMatches {
+	val context = LocalContext.current
+	val search = remember {
+		dagger.hilt.android.EntryPointAccessors.fromApplication(
+			context.applicationContext, com.sapuseven.untis.core.ai.AiEntryPoint::class.java
+		).semanticSearch()
+	}
+	val index = com.sapuseven.untis.feature.settings.search.SETTINGS_SEARCH_INDEX
+	val documents = remember {
+		index.map { entry ->
+			listOfNotNull(entry.title, entry.summary, entry.group, entry.category)
+				.joinToString(". ") { context.getString(it) }
+		}
+	}
+	var ready by remember { mutableStateOf<Boolean?>(null) }
+	var matches by remember { mutableStateOf(emptyList<SettingsSearchEntry>()) }
+
+	// sobald gesucht wird: Vektoren vorbereiten (beim ersten Mal je Sprache einige Sekunden)
+	val searching = query.isNotBlank()
+	LaunchedEffect(searching) {
+		if (searching && ready == null) {
+			ready = if (search.isEnabled()) false else return@LaunchedEffect
+			ready = search.prepare(documents)
+		}
+	}
+	LaunchedEffect(query, ready) {
+		matches = emptyList()
+		if (ready != true || query.trim().length < 3) return@LaunchedEffect
+		kotlinx.coroutines.delay(350)
+		val scores = search.rank(query, documents) ?: return@LaunchedEffect
+		matches = com.sapuseven.untis.core.ai.SemanticSearch.bestMatches(scores).map { index[it] }
+	}
+	return AiMatches(matches, preparing = searching && ready == false)
+}
+
+@Composable
+private fun AiBestMatches(matches: AiMatches, onClick: (SettingsSearchEntry) -> Unit) {
+	if (!matches.preparing && matches.entries.isEmpty()) return
+	androidx.compose.foundation.layout.Row(
+		verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+		modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 4.dp)
+	) {
+		Icon(
+			com.sapuseven.untis.core.ui.mega.MegaIcons.AiSparkle,
+			contentDescription = null,
+			tint = MaterialTheme.colorScheme.primary,
+			modifier = Modifier.size(18.dp)
+		)
+		Spacer(Modifier.width(8.dp))
+		Text(
+			stringResource(if (matches.preparing) R.string.feature_settings_mega_search_ai_preparing else R.string.feature_settings_mega_search_ai_best),
+			style = MaterialTheme.typography.titleSmall,
+			color = MaterialTheme.colorScheme.primary
+		)
+	}
+	androidx.compose.material3.Card(
+		shape = RoundedCornerShape(24.dp),
+		colors = androidx.compose.material3.CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)),
+		modifier = Modifier
+			.fillMaxWidth()
+			.padding(horizontal = 16.dp, vertical = 4.dp)
+	) {
+		if (matches.preparing) {
+			androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth().padding(16.dp))
+		}
+		matches.entries.forEach { entry ->
+			ListItem(
+				headlineContent = { Text(stringResource(entry.title)) },
+				supportingContent = {
+					Text(
+						listOfNotNull(stringResource(entry.category), entry.group?.let { stringResource(it) })
+							.joinToString(" › ")
+					)
+				},
+				colors = androidx.compose.material3.ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
+				modifier = Modifier.clickable { onClick(entry) }
+			)
+		}
+	}
+	Spacer(Modifier.height(8.dp))
+}

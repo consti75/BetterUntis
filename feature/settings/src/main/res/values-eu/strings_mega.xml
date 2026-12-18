@@ -446,7 +446,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">Itxura berehala erakusten du aplikazio osoan – aurrebista amaitu edo aplikazioa itxi arte</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">Amaitu aurrebista</string>
 	<string name="feature_settings_mega_ai">AA</string>
-	<string name="feature_settings_mega_ai_summary">Teams oharrak – telefonoan bakarrik</string>
+	<string name="feature_settings_mega_ai_summary">Teams oharrak eta ezarpenen bilaketa – telefonoan bakarrik</string>
 	<string name="feature_settings_mega_ai_intro">AA funtzioak osorik zure telefonoan dabiltza. Ez da ezer zerbitzari batera bidaltzen. Ereduak funtzio bat aktibatzean bakarrik deskargatzen dira.</string>
 	<string name="feature_settings_mega_ai_enable">Erabili AA funtzioak</string>
 	<string name="feature_settings_mega_ai_enable_desc">AA funtzio guztien etengailu nagusia</string>
@@ -506,4 +506,9 @@
 	<string name="feature_settings_mega_lateness_enable_desc">Desaktibatuta: txartelik ez eskolaren xehetasunetan, lauzarik ez «Gehiago» atalean eta galderarik ez eskola hastean. Gordetako denborak mantentzen dira.</string>
 	<string name="feature_settings_mega_details_layout">Klasearen xehetasunak antolatu</string>
 	<string name="feature_settings_mega_details_layout_desc">Txartelen ordena eta zein erakusten diren</string>
+	<string name="feature_settings_mega_search_ai_best">Emaitza onenak</string>
+	<string name="feature_settings_mega_search_ai_preparing">AA bilaketa prestatzen …</string>
+	<string name="feature_settings_mega_ai_category_search">Ezarpenen bilaketa</string>
+	<string name="feature_settings_mega_ai_search">Ezarpenen bilaketa adimenduna</string>
+	<string name="feature_settings_mega_ai_search_desc">Ezarpenak beste hitz batzuekin ere aurkitzen ditu – adib. «mugikorrak isilik egon behar du» bilaketak klaseetako isilaraztea aurkitzen du. «Emaitza onenak» gisa agertzen dira</string>
 </resources>

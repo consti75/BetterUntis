@@ -488,7 +488,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">Azonnal megmutatja a megjelenést az egész alkalmazásban – amíg be nem fejezed az előnézetet vagy be nem zárod az alkalmazást</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">Előnézet befejezése</string>
 	<string name="feature_settings_mega_ai">MI</string>
-	<string name="feature_settings_mega_ai_summary">Teams-utalások – csak a telefonon</string>
+	<string name="feature_settings_mega_ai_summary">Teams-utalások és beállításkeresés – csak a telefonon</string>
 	<string name="feature_settings_mega_ai_intro">A MI-funkciók teljesen a telefonodon futnak. Semmi sem kerül szerverre. A modellek csak akkor töltődnek le, ha bekapcsolsz egy funkciót.</string>
 	<string name="feature_settings_mega_ai_enable">MI-funkciók használata</string>
 	<string name="feature_settings_mega_ai_enable_desc">Az összes MI-funkció főkapcsolója</string>
@@ -548,4 +548,9 @@
 	<string name="feature_settings_mega_lateness_enable_desc">Ki: nincs kártya az óra részleteinél, nincs csempe a „Továbbiak” alatt, és nincs kérdés az óra elején. A már mentett idők megmaradnak.</string>
 	<string name="feature_settings_mega_details_layout">Óra részleteinek elrendezése</string>
 	<string name="feature_settings_mega_details_layout_desc">A kártyák sorrendje és hogy melyek látszanak</string>
+	<string name="feature_settings_mega_search_ai_best">Legjobb találatok</string>
+	<string name="feature_settings_mega_search_ai_preparing">Az MI-keresés előkészítése …</string>
+	<string name="feature_settings_mega_ai_category_search">Beállítások keresése</string>
+	<string name="feature_settings_mega_ai_search">Okos beállításkeresés</string>
+	<string name="feature_settings_mega_ai_search_desc">Más szavakkal is megtalálja a beállításokat – pl. a „legyen csendben a telefon” megtalálja az órai némítást. „Legjobb találatok” néven jelennek meg</string>
 </resources>

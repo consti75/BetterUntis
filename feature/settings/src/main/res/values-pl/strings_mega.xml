@@ -498,7 +498,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">Od razu pokazuje wygląd w całej aplikacji – dopóki nie zakończysz podglądu lub nie zamkniesz aplikacji</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">Zakończ podgląd</string>
 	<string name="feature_settings_mega_ai">AI</string>
-	<string name="feature_settings_mega_ai_summary">Wskazówki Teams – tylko na telefonie</string>
+	<string name="feature_settings_mega_ai_summary">Wskazówki Teams i wyszukiwanie ustawień – tylko na telefonie</string>
 	<string name="feature_settings_mega_ai_intro">Funkcje AI działają w całości na Twoim telefonie. Nic nie jest wysyłane na serwer. Modele są pobierane dopiero po włączeniu danej funkcji.</string>
 	<string name="feature_settings_mega_ai_enable">Używaj funkcji AI</string>
 	<string name="feature_settings_mega_ai_enable_desc">Główny przełącznik wszystkich funkcji AI</string>
@@ -558,4 +558,9 @@
 	<string name="feature_settings_mega_lateness_enable_desc">Wyłączone: brak karty w szczegółach lekcji, brak kafelka w „Więcej” i brak pytania na początku lekcji. Zapisane już czasy zostają.</string>
 	<string name="feature_settings_mega_details_layout">Układ szczegółów lekcji</string>
 	<string name="feature_settings_mega_details_layout_desc">Kolejność kart i które są widoczne</string>
+	<string name="feature_settings_mega_search_ai_best">Najlepsze wyniki</string>
+	<string name="feature_settings_mega_search_ai_preparing">Przygotowywanie wyszukiwania AI …</string>
+	<string name="feature_settings_mega_ai_category_search">Wyszukiwanie ustawień</string>
+	<string name="feature_settings_mega_ai_search">Inteligentne wyszukiwanie ustawień</string>
+	<string name="feature_settings_mega_ai_search_desc">Znajduje ustawienia także przy innych słowach – np. „telefon ma być cicho” znajdzie wyciszanie na lekcjach. Pojawiają się jako „Najlepsze wyniki”</string>
 </resources>

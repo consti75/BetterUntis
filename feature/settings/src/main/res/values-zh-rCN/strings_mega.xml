@@ -442,7 +442,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">立即在整个应用中显示该外观——直到你结束预览或关闭应用</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">结束预览</string>
 	<string name="feature_settings_mega_ai">AI</string>
-	<string name="feature_settings_mega_ai_summary">Teams 提示 – 仅在手机上运行</string>
+	<string name="feature_settings_mega_ai_summary">Teams 提示和设置搜索 – 仅在手机上运行</string>
 	<string name="feature_settings_mega_ai_intro">AI 功能完全在你的手机上运行，不会向任何服务器发送内容。只有在你开启某项功能时才会下载模型。</string>
 	<string name="feature_settings_mega_ai_enable">使用 AI 功能</string>
 	<string name="feature_settings_mega_ai_enable_desc">所有 AI 功能的总开关</string>
@@ -502,4 +502,9 @@
 	<string name="feature_settings_mega_lateness_enable_desc">关闭：课程详情中不显示卡片，“更多”中没有磁贴，上课开始时也不再询问。已记录的时间会保留。</string>
 	<string name="feature_settings_mega_details_layout">排列课程详情</string>
 	<string name="feature_settings_mega_details_layout_desc">卡片的顺序以及显示哪些卡片</string>
+	<string name="feature_settings_mega_search_ai_best">最佳匹配</string>
+	<string name="feature_settings_mega_search_ai_preparing">正在准备 AI 搜索 …</string>
+	<string name="feature_settings_mega_ai_category_search">设置搜索</string>
+	<string name="feature_settings_mega_ai_search">智能设置搜索</string>
+	<string name="feature_settings_mega_ai_search_desc">换种说法也能找到设置——例如“手机要静音”会找到上课时自动静音。以“最佳匹配”显示</string>
 </resources>

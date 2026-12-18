@@ -116,6 +116,7 @@ val SETTINGS_SEARCH_INDEX: List<SettingsSearchEntry> = listOf(
 	SettingsSearchEntry(R.string.feature_settings_mega_ai_test, R.string.feature_settings_mega_ai_test_desc, R.string.feature_settings_mega_ai_category_teams, R.string.feature_settings_mega_ai) { SettingsRoute.Ai },
 	SettingsSearchEntry(R.string.feature_settings_mega_ai_category_channels, R.string.feature_settings_mega_ai_channels_hint, null, R.string.feature_settings_mega_ai) { SettingsRoute.Ai },
 	SettingsSearchEntry(R.string.feature_settings_mega_ai_mode_title, R.string.feature_settings_mega_ai_channels_mode_hint, R.string.feature_settings_mega_ai_category_channels, R.string.feature_settings_mega_ai) { SettingsRoute.Ai },
+	SettingsSearchEntry(R.string.feature_settings_mega_ai_search, R.string.feature_settings_mega_ai_search_desc, R.string.feature_settings_mega_ai_category_search, R.string.feature_settings_mega_ai) { SettingsRoute.Ai },
 	SettingsSearchEntry(R.string.feature_settings_mega_ai_delete_all, null, null, R.string.feature_settings_mega_ai) { SettingsRoute.Ai },
 	SettingsSearchEntry(R.string.feature_settings_mega_presets, R.string.feature_settings_mega_presets_desc_subject, null, R.string.feature_settings_preferences_styling) { SettingsRoute.Styling },
 	SettingsSearchEntry(R.string.feature_settings_mega_subject_colors_title, R.string.feature_settings_mega_subject_colors_hint, null, R.string.feature_settings_preferences_styling) { SettingsRoute.SubjectColors },

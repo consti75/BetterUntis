@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import androidx.compose.material.icons.outlined.Search
 import android.text.format.Formatter
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -150,6 +151,38 @@ fun SettingsCategoryAi(viewModel: SettingsViewModel) {
 					.clickable { testing = true }
 			)
 			if (testing) TeamsTestDialog(viewModel, global.aiTeamsThreshold) { testing = false }
+		}
+	}
+
+	// MEGA Untis: KI-Einstellungssuche („Beste Treffer“ in der Suche der Einstellungen)
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_ai_category_search)) {
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_ai_search)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_ai_search),
+			summary = { Text(stringResource(R.string.feature_settings_mega_ai_search_desc)) },
+			leadingContent = { Icon(androidx.compose.material.icons.Icons.Outlined.Search, contentDescription = null) },
+			enabledCondition = { it.aiEnabled && supported },
+			settingsDataSource = viewModel.globalSettingsDataSource,
+			value = { it.aiSettingsSearch },
+			onValueChange = {
+				aiSettingsSearch = it
+				if (it) viewModel.modelDownloader.download(AiModel.TEAMS_EMBEDDING)
+			}
+		)
+
+		// Das Modell teilt sich die Suche mit der Teams-Erkennung – Karte nur zeigen, wenn sie dort fehlt
+		if (aiOn && global.aiSettingsSearch && !global.aiTeams) {
+			ModelCard(
+				title = stringResource(R.string.feature_settings_mega_ai_model_teams, "Apache 2.0"),
+				model = AiModel.TEAMS_EMBEDDING,
+				state = states[AiModel.TEAMS_EMBEDDING] ?: ModelState.Missing(),
+				onDownload = { viewModel.modelDownloader.download(AiModel.TEAMS_EMBEDDING) },
+				onCancel = { viewModel.modelDownloader.cancel(AiModel.TEAMS_EMBEDDING) },
+				onDelete = {
+					viewModel.modelDownloader.delete(AiModel.TEAMS_EMBEDDING)
+					viewModel.teamsDetector.clearCache()
+				}
+			)
 		}
 	}
 

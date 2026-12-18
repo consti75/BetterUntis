@@ -861,7 +861,7 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_seasonal_preview_desc">Zeigt die Optik sofort in der ganzen App – bis du die Vorschau beendest oder die App schließt</string>
     <string name="feature_settings_mega_seasonal_preview_stop">Vorschau beenden</string>
     <string name="feature_settings_mega_ai">KI</string>
-    <string name="feature_settings_mega_ai_summary">Teams-Hinweise – läuft nur auf dem Handy</string>
+    <string name="feature_settings_mega_ai_summary">Teams-Hinweise und Einstellungssuche – läuft nur auf dem Handy</string>
     <string name="feature_settings_mega_ai_intro">Die KI-Funktionen laufen komplett auf deinem Handy. Nichts wird an einen Server geschickt. Die Modelle werden erst heruntergeladen, wenn du eine Funktion einschaltest.</string>
     <string name="feature_settings_mega_ai_enable">KI-Funktionen verwenden</string>
     <string name="feature_settings_mega_ai_enable_desc">Hauptschalter für alle KI-Funktionen</string>
@@ -921,4 +921,9 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_lateness_enable_desc">Aus: keine Karte in den Stunden-Details, keine Kachel unter „Mehr“ und keine Nachfrage zu Stundenbeginn. Schon erfasste Zeiten bleiben gespeichert.</string>
     <string name="feature_settings_mega_details_layout">Stunden-Details anordnen</string>
     <string name="feature_settings_mega_details_layout_desc">Reihenfolge der Karten und welche angezeigt werden</string>
+    <string name="feature_settings_mega_search_ai_best">Beste Treffer</string>
+    <string name="feature_settings_mega_search_ai_preparing">KI-Suche wird vorbereitet …</string>
+    <string name="feature_settings_mega_ai_category_search">Einstellungssuche</string>
+    <string name="feature_settings_mega_ai_search">Schlaue Einstellungssuche</string>
+    <string name="feature_settings_mega_ai_search_desc">Findet Einstellungen auch mit anderen Worten – z. B. findet „Handy soll leise sein“ das Stummschalten im Unterricht. Erscheinen als „Beste Treffer“</string>
 </resources>

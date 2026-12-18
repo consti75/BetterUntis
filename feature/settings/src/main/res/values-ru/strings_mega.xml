@@ -440,7 +440,7 @@
 	<string name="feature_settings_mega_seasonal_preview_desc">Сразу показывает оформление во всём приложении – пока ты не завершишь предпросмотр или не закроешь приложение</string>
 	<string name="feature_settings_mega_seasonal_preview_stop">Завершить предпросмотр</string>
 	<string name="feature_settings_mega_ai">ИИ</string>
-	<string name="feature_settings_mega_ai_summary">Подсказки Teams – только на телефоне</string>
+	<string name="feature_settings_mega_ai_summary">Подсказки Teams и поиск настроек – только на телефоне</string>
 	<string name="feature_settings_mega_ai_intro">Функции ИИ полностью работают на твоём телефоне. Ничего не отправляется на сервер. Модели скачиваются только тогда, когда ты включаешь функцию.</string>
 	<string name="feature_settings_mega_ai_enable">Использовать функции ИИ</string>
 	<string name="feature_settings_mega_ai_enable_desc">Главный переключатель всех функций ИИ</string>
@@ -500,4 +500,9 @@
 	<string name="feature_settings_mega_lateness_enable_desc">Выкл.: нет карточки в подробностях урока, нет плитки в «Ещё» и нет вопроса в начале урока. Уже сохранённое время остаётся.</string>
 	<string name="feature_settings_mega_details_layout">Порядок блоков урока</string>
 	<string name="feature_settings_mega_details_layout_desc">Порядок карточек и какие из них показывать</string>
+	<string name="feature_settings_mega_search_ai_best">Лучшие совпадения</string>
+	<string name="feature_settings_mega_search_ai_preparing">Подготовка ИИ-поиска …</string>
+	<string name="feature_settings_mega_ai_category_search">Поиск настроек</string>
+	<string name="feature_settings_mega_ai_search">Умный поиск настроек</string>
+	<string name="feature_settings_mega_ai_search_desc">Находит настройки и по другим словам — например, «телефон должен молчать» найдёт беззвучный режим на уроках. Показываются как «Лучшие совпадения»</string>
 </resources>

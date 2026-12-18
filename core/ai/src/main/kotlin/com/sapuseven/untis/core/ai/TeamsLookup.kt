@@ -85,4 +85,5 @@ class TeamsLookup @Inject constructor(
 @InstallIn(SingletonComponent::class)
 interface AiEntryPoint {
 	fun teamsLookup(): TeamsLookup
+	fun semanticSearch(): SemanticSearch
 }

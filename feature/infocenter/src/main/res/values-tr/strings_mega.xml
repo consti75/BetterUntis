@@ -129,18 +129,6 @@
 	<string name="feature_infocenter_mega_group_teachers">Öğretmenlerim</string>
 	<string name="feature_infocenter_mega_in_days">%1$d gün içinde</string>
 	<string name="feature_infocenter_mega_inbox">Gelen kutusu</string>
-	<plurals name="feature_infocenter_mega_late_lessons">
-		<item quantity="one">= %1$d ders saati (45 dk)</item>
-		<item quantity="other">= %1$d ders saati (45 dk)</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_minutes">
-		<item quantity="one">Toplam %1$d dakika geç</item>
-		<item quantity="other">Toplam %1$d dakika geç</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_rest">
-		<item quantity="one">Bir sonrakine %1$d dakika daha</item>
-		<item quantity="other">Bir sonrakine %1$d dakika daha</item>
-	</plurals>
 	<string name="feature_infocenter_mega_main_subject">Ana ders</string>
 	<string name="feature_infocenter_mega_main_subject_desc">%50 sözlü · %50 yazılı</string>
 	<string name="feature_infocenter_mega_mark_done">Yapıldı olarak işaretle</string>

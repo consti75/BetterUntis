@@ -154,24 +154,6 @@
 	<string name="feature_infocenter_mega_group_teachers">Moi nauczyciele</string>
 	<string name="feature_infocenter_mega_in_days">za %1$d dni</string>
 	<string name="feature_infocenter_mega_inbox">Odebrane</string>
-	<plurals name="feature_infocenter_mega_late_lessons">
-		<item quantity="one">= %1$d godzina lekcyjna (45 min)</item>
-		<item quantity="few">= %1$d godziny lekcyjne (45 min)</item>
-		<item quantity="many">= %1$d godzin lekcyjnych (45 min)</item>
-		<item quantity="other">= %1$d godziny lekcyjnej (45 min)</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_minutes">
-		<item quantity="one">Łącznie %1$d minuta spóźnienia</item>
-		<item quantity="few">Łącznie %1$d minuty spóźnienia</item>
-		<item quantity="many">Łącznie %1$d minut spóźnienia</item>
-		<item quantity="other">Łącznie %1$d minuty spóźnienia</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_rest">
-		<item quantity="one">Jeszcze %1$d minuta do następnej</item>
-		<item quantity="few">Jeszcze %1$d minuty do następnej</item>
-		<item quantity="many">Jeszcze %1$d minut do następnej</item>
-		<item quantity="other">Jeszcze %1$d minuty do następnej</item>
-	</plurals>
 	<string name="feature_infocenter_mega_main_subject">Przedmiot główny</string>
 	<string name="feature_infocenter_mega_main_subject_desc">50% ustne · 50% pisemne</string>
 	<string name="feature_infocenter_mega_mark_done">Oznacz jako zrobione</string>

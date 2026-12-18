@@ -140,18 +140,6 @@
 	<string name="feature_infocenter_mega_group_teachers">Nire irakasleak</string>
 	<string name="feature_infocenter_mega_in_days">%1$d egun barru</string>
 	<string name="feature_infocenter_mega_inbox">Sarrera-ontzia</string>
-	<plurals name="feature_infocenter_mega_late_lessons">
-		<item quantity="one">= Eskola-ordu %1$d (45 min)</item>
-		<item quantity="other">= %1$d eskola-ordu (45 min)</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_minutes">
-		<item quantity="one">Guztira minutu %1$d berandu</item>
-		<item quantity="other">Guztira %1$d minutu berandu</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_rest">
-		<item quantity="one">Minutu %1$d falta da hurrengorako</item>
-		<item quantity="other">%1$d minutu falta dira hurrengorako</item>
-	</plurals>
 	<string name="feature_infocenter_mega_main_subject">Irakasgai nagusia</string>
 	<string name="feature_infocenter_mega_main_subject_desc">% 50 ahozkoa · % 50 idatzizkoa</string>
 	<string name="feature_infocenter_mega_mark_done">Markatu eginda gisa</string>

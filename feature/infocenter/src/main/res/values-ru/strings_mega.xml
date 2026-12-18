@@ -143,24 +143,6 @@
 	<string name="feature_infocenter_mega_group_teachers">Мои учителя</string>
 	<string name="feature_infocenter_mega_in_days">через %1$d дн.</string>
 	<string name="feature_infocenter_mega_inbox">Входящие</string>
-	<plurals name="feature_infocenter_mega_late_lessons">
-		<item quantity="one">= %1$d академический час (45 мин)</item>
-		<item quantity="few">= %1$d академических часа (45 мин)</item>
-		<item quantity="many">= %1$d академических часов (45 мин)</item>
-		<item quantity="other">= %1$d академического часа (45 мин)</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_minutes">
-		<item quantity="one">Всего опозданий на %1$d минуту</item>
-		<item quantity="few">Всего опозданий на %1$d минуты</item>
-		<item quantity="many">Всего опозданий на %1$d минут</item>
-		<item quantity="other">Всего опозданий на %1$d минуты</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_rest">
-		<item quantity="one">Ещё %1$d минута до следующего</item>
-		<item quantity="few">Ещё %1$d минуты до следующего</item>
-		<item quantity="many">Ещё %1$d минут до следующего</item>
-		<item quantity="other">Ещё %1$d минуты до следующего</item>
-	</plurals>
 	<string name="feature_infocenter_mega_main_subject">Основной предмет</string>
 	<string name="feature_infocenter_mega_main_subject_desc">50 % устно · 50 % письменно</string>
 	<string name="feature_infocenter_mega_mark_done">Отметить как выполненное</string>

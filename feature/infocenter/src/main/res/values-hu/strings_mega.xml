@@ -129,18 +129,6 @@
 	<string name="feature_infocenter_mega_group_teachers">Tanáraim</string>
 	<string name="feature_infocenter_mega_in_days">%1$d nap múlva</string>
 	<string name="feature_infocenter_mega_inbox">Beérkezett üzenetek</string>
-	<plurals name="feature_infocenter_mega_late_lessons">
-		<item quantity="one">= %1$d tanóra (45 perc)</item>
-		<item quantity="other">= %1$d tanóra (45 perc)</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_minutes">
-		<item quantity="one">Összesen %1$d perc késés</item>
-		<item quantity="other">Összesen %1$d perc késés</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_rest">
-		<item quantity="one">Még %1$d perc a következőig</item>
-		<item quantity="other">Még %1$d perc a következőig</item>
-	</plurals>
 	<string name="feature_infocenter_mega_main_subject">Főtantárgy</string>
 	<string name="feature_infocenter_mega_main_subject_desc">50% szóbeli · 50% írásbeli</string>
 	<string name="feature_infocenter_mega_mark_done">Megjelölés késznek</string>

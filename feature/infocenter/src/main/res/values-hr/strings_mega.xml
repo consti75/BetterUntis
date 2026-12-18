@@ -136,21 +136,6 @@
 	<string name="feature_infocenter_mega_group_teachers">Moji nastavnici</string>
 	<string name="feature_infocenter_mega_in_days">za %1$d dana</string>
 	<string name="feature_infocenter_mega_inbox">Ulazna pošta</string>
-	<plurals name="feature_infocenter_mega_late_lessons">
-		<item quantity="one">= %1$d školski sat (45 min)</item>
-		<item quantity="few">= %1$d školska sata (45 min)</item>
-		<item quantity="other">= %1$d školskih sati (45 min)</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_minutes">
-		<item quantity="one">Ukupno %1$d minuta kašnjenja</item>
-		<item quantity="few">Ukupno %1$d minute kašnjenja</item>
-		<item quantity="other">Ukupno %1$d minuta kašnjenja</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_rest">
-		<item quantity="one">Još %1$d minuta do sljedećeg</item>
-		<item quantity="few">Još %1$d minute do sljedećeg</item>
-		<item quantity="other">Još %1$d minuta do sljedećeg</item>
-	</plurals>
 	<string name="feature_infocenter_mega_main_subject">Glavni predmet</string>
 	<string name="feature_infocenter_mega_main_subject_desc">50 % usmeno · 50 % pismeno</string>
 	<string name="feature_infocenter_mega_mark_done">Označi kao gotovo</string>

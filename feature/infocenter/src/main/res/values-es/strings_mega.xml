@@ -135,18 +135,6 @@
 	<string name="feature_infocenter_mega_group_teachers">Mis profesores</string>
 	<string name="feature_infocenter_mega_in_days">en %1$d días</string>
 	<string name="feature_infocenter_mega_inbox">Bandeja de entrada</string>
-	<plurals name="feature_infocenter_mega_late_lessons">
-		<item quantity="one">= %1$d clase lectiva (45 min)</item>
-		<item quantity="other">= %1$d clases lectivas (45 min)</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_minutes">
-		<item quantity="one">En total %1$d minuto de retraso</item>
-		<item quantity="other">En total %1$d minutos de retraso</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_rest">
-		<item quantity="one">Falta %1$d minuto para la siguiente</item>
-		<item quantity="other">Faltan %1$d minutos para la siguiente</item>
-	</plurals>
 	<string name="feature_infocenter_mega_main_subject">Asignatura principal</string>
 	<string name="feature_infocenter_mega_main_subject_desc">50 % oral · 50 % escrito</string>
 	<string name="feature_infocenter_mega_mark_done">Marcar como hecho</string>

@@ -133,15 +133,6 @@
 	<string name="feature_infocenter_mega_group_teachers">我的老师</string>
 	<string name="feature_infocenter_mega_in_days">%1$d 天后</string>
 	<string name="feature_infocenter_mega_inbox">收件箱</string>
-	<plurals name="feature_infocenter_mega_late_lessons">
-		<item quantity="other">= %1$d 节课（45 分钟）</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_minutes">
-		<item quantity="other">累计迟到 %1$d 分钟</item>
-	</plurals>
-	<plurals name="feature_infocenter_mega_late_rest">
-		<item quantity="other">距下一次还有 %1$d 分钟</item>
-	</plurals>
 	<string name="feature_infocenter_mega_main_subject">主科</string>
 	<string name="feature_infocenter_mega_main_subject_desc">口头 50% · 笔试 50%</string>
 	<string name="feature_infocenter_mega_mark_done">标记为完成</string>

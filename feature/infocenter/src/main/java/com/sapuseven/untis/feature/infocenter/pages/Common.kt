@@ -3,6 +3,8 @@ package com.sapuseven.untis.feature.infocenter.pages
 //import com.sapuseven.untis.feature.infocenter.ErrorPreviewParameterProvider
 import com.sapuseven.untis.core.ui.mega.megaCardBorder
 import com.sapuseven.untis.core.ui.mega.megaCardColors
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -10,7 +12,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -45,36 +47,43 @@ internal fun CardLoading() {
 	) {}
 }
 
+/**
+ * Platzhalter beim Laden: Karten im Stil der echten Karten (mit Glas-Optik durchsichtig)
+ * statt eines deckenden Streifens über die ganze Breite.
+ */
 @Composable
 internal fun InfoCenterLoading() {
-	ListItem(
-		headlineContent = {
-			Text(
-				text = "",
+	Column(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+		repeat(3) {
+			Card(
+				colors = megaCardColors(),
+				border = megaCardBorder(),
 				modifier = Modifier
 					.fillMaxWidth()
-					.placeholder(
-						visible = true,
-						color = PlaceholderDefaults.color(),
-						shape = RoundedCornerShape(4.dp),
-						highlight = PlaceholderHighlight.shimmer(PlaceholderDefaults.shimmerHighlightColor())
-					)
-			)
-		},
-		supportingContent = {
-			Text(
-				text = "",
-				modifier = Modifier
-					.fillMaxWidth()
-					.padding(top = 8.dp)
-					.placeholder(
-						visible = true,
-						color = PlaceholderDefaults.color(),
-						shape = RoundedCornerShape(4.dp),
-						highlight = PlaceholderHighlight.shimmer(PlaceholderDefaults.shimmerHighlightColor())
-					)
-			)
+					.padding(horizontal = 16.dp, vertical = 6.dp)
+			) {
+				Column(Modifier.padding(16.dp)) {
+					SkeletonLine(0.55f, 18.dp)
+					SkeletonLine(0.9f, 12.dp, Modifier.padding(top = 10.dp))
+					SkeletonLine(0.7f, 12.dp, Modifier.padding(top = 6.dp))
+				}
+			}
 		}
+	}
+}
+
+@Composable
+private fun SkeletonLine(fraction: Float, height: androidx.compose.ui.unit.Dp, modifier: Modifier = Modifier) {
+	Box(
+		modifier
+			.fillMaxWidth(fraction)
+			.height(height)
+			.placeholder(
+				visible = true,
+				color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
+				shape = RoundedCornerShape(6.dp),
+				highlight = PlaceholderHighlight.shimmer(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f))
+			)
 	)
 }
 

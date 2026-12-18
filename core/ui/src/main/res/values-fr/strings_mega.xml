@@ -181,4 +181,21 @@
 	<string name="core_ui_ai_hint_later">Tu peux modifier cela à tout moment dans Paramètres → IA.</string>
 	<string name="core_ui_ai_hint_enable">Activer</string>
 	<string name="core_ui_ai_hint_decline">Non merci</string>
+	<string name="core_ui_mega_details_block_people">Enseignant, classe et salle</string>
+	<string name="core_ui_mega_details_block_info">Remarques</string>
+	<string name="core_ui_mega_details_block_teams">Bouton Teams</string>
+	<string name="core_ui_mega_details_block_topic">Contenu du cours</string>
+	<string name="core_ui_mega_details_block_teacher_note">Note de l’enseignant</string>
+	<string name="core_ui_mega_details_block_homework">Devoirs</string>
+	<string name="core_ui_mega_details_block_my_note">Ma note</string>
+	<string name="core_ui_mega_details_block_lateness">Retard de l’enseignant</string>
+	<string name="core_ui_mega_details_layout_title">Organiser les détails du cours</string>
+	<string name="core_ui_mega_details_layout_hint">Déplace les blocs avec les flèches, décoche-les pour les masquer.</string>
+	<string name="core_ui_mega_details_layout_up">Monter</string>
+	<string name="core_ui_mega_details_layout_down">Descendre</string>
+	<string name="core_ui_mega_details_layout_hide_empty">Masquer les cartes vides</string>
+	<string name="core_ui_mega_details_layout_hide_empty_desc">p. ex. « Aucun contenu saisi »</string>
+	<string name="core_ui_mega_details_layout_reset">Rétablir par défaut</string>
+	<string name="core_ui_mega_details_layout_save">Enregistrer</string>
+	<string name="core_ui_mega_details_layout_cancel">Annuler</string>
 </resources>

@@ -155,6 +155,25 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 		.map { it.teacherLatenessEnabled }
 		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
 
+	/** MEGA Untis: Reihenfolge/Sichtbarkeit der Blöcke (null = Einstellungen noch nicht geladen) */
+	val detailsLayout: StateFlow<com.sapuseven.untis.core.ui.mega.DetailsLayout?> = userSettingsDataSource.getSettings()
+		.map { com.sapuseven.untis.core.ui.mega.DetailsLayout.parse(it.detailsLayout) }
+		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+	/** MEGA Untis: leere Karten ausblenden */
+	val detailsHideEmpty: StateFlow<Boolean> = userSettingsDataSource.getSettings()
+		.map { it.detailsHideEmpty }
+		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+	fun saveDetailsLayout(layout: com.sapuseven.untis.core.ui.mega.DetailsLayout, hideEmpty: Boolean) {
+		viewModelScope.launch {
+			userSettingsDataSource.updateSettings {
+				detailsLayout = layout.serialize()
+				detailsHideEmpty = hideEmpty
+			}
+		}
+	}
+
 	/** Einstellung „Bei jeder Stunde nachfragen“ */
 	val latenessAskAll: StateFlow<Boolean> = userSettingsDataSource.getSettings()
 		.map { it.teacherLatenessAskAll }

@@ -500,4 +500,6 @@
 	<string name="feature_settings_mega_ai_channels_mode_hint">点按某个科目，选择何时显示 Teams 按钮：始终、仅在识别到提示时或从不。</string>
 	<string name="feature_settings_mega_lateness_enable">使用教师迟到记录</string>
 	<string name="feature_settings_mega_lateness_enable_desc">关闭：课程详情中不显示卡片，“更多”中没有磁贴，上课开始时也不再询问。已记录的时间会保留。</string>
+	<string name="feature_settings_mega_details_layout">排列课程详情</string>
+	<string name="feature_settings_mega_details_layout_desc">卡片的顺序以及显示哪些卡片</string>
 </resources>

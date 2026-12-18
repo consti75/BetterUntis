@@ -610,4 +610,21 @@
     <string name="core_ui_ai_hint_later">You can change this at any time under Settings → AI.</string>
     <string name="core_ui_ai_hint_enable">Switch on</string>
     <string name="core_ui_ai_hint_decline">No thanks</string>
+    <string name="core_ui_mega_details_block_people">Teacher, class &amp; room</string>
+    <string name="core_ui_mega_details_block_info">Notices</string>
+    <string name="core_ui_mega_details_block_teams">Teams button</string>
+    <string name="core_ui_mega_details_block_topic">Lesson topic</string>
+    <string name="core_ui_mega_details_block_teacher_note">Teacher\'s note</string>
+    <string name="core_ui_mega_details_block_homework">Homework</string>
+    <string name="core_ui_mega_details_block_my_note">My note</string>
+    <string name="core_ui_mega_details_block_lateness">Teacher lateness</string>
+    <string name="core_ui_mega_details_layout_title">Arrange lesson details</string>
+    <string name="core_ui_mega_details_layout_hint">Move blocks with the arrows, untick to hide them.</string>
+    <string name="core_ui_mega_details_layout_up">Move up</string>
+    <string name="core_ui_mega_details_layout_down">Move down</string>
+    <string name="core_ui_mega_details_layout_hide_empty">Hide empty cards</string>
+    <string name="core_ui_mega_details_layout_hide_empty_desc">e.g. “No lesson topic entered”</string>
+    <string name="core_ui_mega_details_layout_reset">Restore default</string>
+    <string name="core_ui_mega_details_layout_save">Save</string>
+    <string name="core_ui_mega_details_layout_cancel">Cancel</string>
 </resources>

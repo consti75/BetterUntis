@@ -1,5 +1,11 @@
 package com.sapuseven.untis.feature.timetable.details
 
+import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
+import com.sapuseven.untis.core.ui.mega.DetailsBlock
+import com.sapuseven.untis.core.ui.mega.DetailsLayout
+import com.sapuseven.untis.core.ui.mega.DetailsLayoutDialog
+
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import com.sapuseven.untis.core.ui.mega.megaTopBarColors
@@ -99,6 +105,15 @@ internal fun PeriodDetailsScreen(
 	val latenessAskAll by viewModel.latenessAskAll.collectAsStateWithLifecycle()
 	val latenessEnabled by viewModel.latenessEnabled.collectAsStateWithLifecycle()
 	val notes by viewModel.notes.collectAsStateWithLifecycle()
+	val detailsLayout by viewModel.detailsLayout.collectAsStateWithLifecycle()
+	val detailsHideEmpty by viewModel.detailsHideEmpty.collectAsStateWithLifecycle()
+	var showLayoutDialog by rememberSaveable { mutableStateOf(false) }
+	if (showLayoutDialog) DetailsLayoutDialog(
+		initial = detailsLayout ?: DetailsLayout(),
+		initialHideEmpty = detailsHideEmpty,
+		onDismiss = { showLayoutDialog = false },
+		onSave = viewModel::saveDetailsLayout,
+	)
 	val pagerState = rememberPagerState(uiState.initialPeriod) { uiState.periods.size }
 
 	// MEGA Untis: mit „Glas-Optik überall“ liegen die Listeneinträge durchsichtig auf dem Farbverlauf
@@ -175,6 +190,9 @@ internal fun PeriodDetailsScreen(
 							note = notes[com.sapuseven.untis.core.domain.notes.LessonNotes.keyFor(period)],
 							onSaveNote = { text, reminder -> viewModel.saveNote(period, text, reminder) },
 							onDeleteNote = { viewModel.deleteNote(period) },
+							layout = detailsLayout,
+							hideEmpty = detailsHideEmpty,
+							onEditLayout = { showLayoutDialog = true },
 							//error = error,
 							//viewModel = viewModel,
 							onElementClick = { onElementClick(it.id, it.type) },
@@ -217,6 +235,9 @@ private fun TimetableItemDetailsDialogPage(
 	note: com.sapuseven.untis.core.model.notes.LessonNote? = null,
 	onSaveNote: (String, com.sapuseven.untis.core.model.notes.NoteReminder) -> Unit = { _, _ -> },
 	onDeleteNote: () -> Unit = {},
+	layout: DetailsLayout? = DetailsLayout(),
+	hideEmpty: Boolean = false,
+	onEditLayout: () -> Unit = {},
 	error: Throwable? = null,
 	onElementClick: (element: Element) -> Unit,
 	//onAbsenceCheck: (periodData: PeriodData) -> Unit,
@@ -303,34 +324,52 @@ private fun TimetableItemDetailsDialogPage(
 
 		Spacer(Modifier.height(16.dp))
 
-		// MEGA Untis: Lehrkraft, Klasse und Raum als Kacheln
-		LessonPeopleTiles(
-			teachers = period.teachers,
-			classes = period.classes,
-			rooms = period.rooms,
-			onElementClick = { onElementClick(it) },
-		)
+		// MEGA Untis: Blöcke in der eingestellten Reihenfolge (Einstellungen → Stundenplan)
+		if (layout != null) {
+			val blocks = layout.visible
+			val teamsOn = DetailsBlock.TEAMS in blocks
+			val teamsTexts = remember(period, details, teamsOn) { if (teamsOn) teamsTexts(period, details) else emptyMap() }
+			val subject = remember(period) { period.teamsSubject() }
+			val teams = rememberTeamsPlacement(subject, teamsTexts).takeIf { teamsOn }
+			val shownKeys = shownTeamsKeys(period, details, blocks)
 
-		// MEGA Untis: Lehrstoff, Notiz und Hausaufgaben
-		LessonExtras(details, period, Modifier.padding(top = 4.dp), onToggleHomework)
+			blocks.forEach { block ->
+				key(block) {
+					when (block) {
+						DetailsBlock.PEOPLE -> LessonPeopleTiles(
+							teachers = period.teachers,
+							classes = period.classes,
+							rooms = period.rooms,
+							onElementClick = { onElementClick(it) },
+						)
 
-		// MEGA Untis: eigene Notiz zu dieser Stunde (mit Erinnerung)
-		com.sapuseven.untis.feature.timetable.notes.LessonNoteCard(
-			period = period,
-			note = note,
-			onSave = onSaveNote,
-			onDelete = onDeleteNote,
-		)
+						DetailsBlock.INFO -> InfoBlock(period, details, teams)
+						DetailsBlock.TEAMS -> TeamsStandaloneBlock(teams, shownKeys)
+						DetailsBlock.TOPIC -> TopicBlock(details, teams, hideEmpty)
+						DetailsBlock.TEACHER_NOTE -> TeacherNoteBlock(details, teams)
+						DetailsBlock.HOMEWORK -> HomeworkBlock(details, period, teams, onToggleHomework)
 
-		// MEGA Untis: Wie spät kommt die Lehrkraft? (lässt sich in den Einstellungen ganz ausschalten)
-		if (latenessEnabled) com.sapuseven.untis.feature.timetable.lateness.TeacherLatenessCard(
-			period = period,
-			data = lateness,
-			askAll = latenessAskAll,
-			onSave = onSaveLateness,
-			onRemove = onRemoveLateness,
-			onAsk = onLatenessAsk,
-		)
+						// eigene Notiz zu dieser Stunde (mit Erinnerung)
+						DetailsBlock.MY_NOTE -> com.sapuseven.untis.feature.timetable.notes.LessonNoteCard(
+							period = period,
+							note = note,
+							onSave = onSaveNote,
+							onDelete = onDeleteNote,
+						)
+
+						// Wie spät kommt die Lehrkraft? (lässt sich in den Einstellungen ganz ausschalten)
+						DetailsBlock.LATENESS -> if (latenessEnabled) com.sapuseven.untis.feature.timetable.lateness.TeacherLatenessCard(
+							period = period,
+							data = lateness,
+							askAll = latenessAskAll,
+							onSave = onSaveLateness,
+							onRemove = onRemoveLateness,
+							onAsk = onLatenessAsk,
+						)
+					}
+				}
+			}
+		}
 
 		// Lesson homeworks
 		period.homeworks.forEach { homeWork ->
@@ -538,6 +577,14 @@ private fun TimetableItemDetailsDialogPage(
 				}
 			)
 		}*/
+
+		// MEGA Untis: Blöcke direkt von hier aus anordnen / ausblenden
+		androidx.compose.material3.TextButton(
+			onClick = onEditLayout,
+			modifier = Modifier.padding(top = 8.dp, bottom = 16.dp)
+		) {
+			Text(stringResource(com.sapuseven.untis.core.ui.R.string.core_ui_mega_details_layout_title))
+		}
 	}
 }
 

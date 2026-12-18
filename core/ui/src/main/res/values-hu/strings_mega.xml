@@ -193,4 +193,21 @@
 	<string name="core_ui_ai_hint_later">Ezt bármikor módosíthatod a Beállítások → MI menüben.</string>
 	<string name="core_ui_ai_hint_enable">Bekapcsolás</string>
 	<string name="core_ui_ai_hint_decline">Nem, köszönöm</string>
+	<string name="core_ui_mega_details_block_people">Tanár, osztály és terem</string>
+	<string name="core_ui_mega_details_block_info">Megjegyzések</string>
+	<string name="core_ui_mega_details_block_teams">Teams gomb</string>
+	<string name="core_ui_mega_details_block_topic">Tananyag</string>
+	<string name="core_ui_mega_details_block_teacher_note">A tanár megjegyzése</string>
+	<string name="core_ui_mega_details_block_homework">Házi feladat</string>
+	<string name="core_ui_mega_details_block_my_note">Saját jegyzet</string>
+	<string name="core_ui_mega_details_block_lateness">Tanár késése</string>
+	<string name="core_ui_mega_details_layout_title">Óra részleteinek elrendezése</string>
+	<string name="core_ui_mega_details_layout_hint">A nyilakkal mozgathatod a blokkokat, a pipa kivételével elrejtheted őket.</string>
+	<string name="core_ui_mega_details_layout_up">Fel</string>
+	<string name="core_ui_mega_details_layout_down">Le</string>
+	<string name="core_ui_mega_details_layout_hide_empty">Üres kártyák elrejtése</string>
+	<string name="core_ui_mega_details_layout_hide_empty_desc">pl. „Nincs tananyag megadva”</string>
+	<string name="core_ui_mega_details_layout_reset">Alapértelmezés visszaállítása</string>
+	<string name="core_ui_mega_details_layout_save">Mentés</string>
+	<string name="core_ui_mega_details_layout_cancel">Mégse</string>
 </resources>

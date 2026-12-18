@@ -504,4 +504,6 @@
 	<string name="feature_settings_mega_ai_channels_mode_hint">Trykk på et fag for å velge når Teams-knappen vises: alltid, bare når et hint blir oppdaget, eller aldri.</string>
 	<string name="feature_settings_mega_lateness_enable">Bruk lærerforsinkelse</string>
 	<string name="feature_settings_mega_lateness_enable_desc">Av: ikke noe kort i timedetaljene, ingen flis under «Mer» og ikke noe spørsmål når timen starter. Tider du allerede har lagret, beholdes.</string>
+	<string name="feature_settings_mega_details_layout">Ordne timedetaljer</string>
+	<string name="feature_settings_mega_details_layout_desc">Rekkefølgen på kortene og hvilke som vises</string>
 </resources>

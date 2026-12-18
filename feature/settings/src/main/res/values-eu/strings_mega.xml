@@ -504,4 +504,6 @@
 	<string name="feature_settings_mega_ai_channels_mode_hint">Ukitu irakasgai bat Teams botoia noiz agertuko den aukeratzeko: beti, aipamen bat detektatzean bakarrik edo inoiz ez.</string>
 	<string name="feature_settings_mega_lateness_enable">Irakasleen berandutzeak erabili</string>
 	<string name="feature_settings_mega_lateness_enable_desc">Desaktibatuta: txartelik ez eskolaren xehetasunetan, lauzarik ez «Gehiago» atalean eta galderarik ez eskola hastean. Gordetako denborak mantentzen dira.</string>
+	<string name="feature_settings_mega_details_layout">Klasearen xehetasunak antolatu</string>
+	<string name="feature_settings_mega_details_layout_desc">Txartelen ordena eta zein erakusten diren</string>
 </resources>

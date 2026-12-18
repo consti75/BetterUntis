@@ -919,4 +919,6 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_ai_channels_mode_hint">Tippe auf ein Fach, um festzulegen, wann der Teams-Knopf erscheint: immer, nur bei einem erkannten Hinweis oder nie.</string>
     <string name="feature_settings_mega_lateness_enable">Lehrer-Verspätung nutzen</string>
     <string name="feature_settings_mega_lateness_enable_desc">Aus: keine Karte in den Stunden-Details, keine Kachel unter „Mehr“ und keine Nachfrage zu Stundenbeginn. Schon erfasste Zeiten bleiben gespeichert.</string>
+    <string name="feature_settings_mega_details_layout">Stunden-Details anordnen</string>
+    <string name="feature_settings_mega_details_layout_desc">Reihenfolge der Karten und welche angezeigt werden</string>
 </resources>

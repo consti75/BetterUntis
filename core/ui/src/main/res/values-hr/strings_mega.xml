@@ -179,4 +179,21 @@
 	<string name="core_ui_ai_hint_later">To možeš bilo kada promijeniti u Postavke → AI.</string>
 	<string name="core_ui_ai_hint_enable">Uključi</string>
 	<string name="core_ui_ai_hint_decline">Ne, hvala</string>
+	<string name="core_ui_mega_details_block_people">Nastavnik, razred i učionica</string>
+	<string name="core_ui_mega_details_block_info">Napomene</string>
+	<string name="core_ui_mega_details_block_teams">Gumb za Teams</string>
+	<string name="core_ui_mega_details_block_topic">Nastavna tema</string>
+	<string name="core_ui_mega_details_block_teacher_note">Bilješka nastavnika</string>
+	<string name="core_ui_mega_details_block_homework">Domaća zadaća</string>
+	<string name="core_ui_mega_details_block_my_note">Moja bilješka</string>
+	<string name="core_ui_mega_details_block_lateness">Kašnjenje nastavnika</string>
+	<string name="core_ui_mega_details_layout_title">Rasporedi detalje sata</string>
+	<string name="core_ui_mega_details_layout_hint">Pomakni blokove strelicama, ukloni kvačicu za skrivanje.</string>
+	<string name="core_ui_mega_details_layout_up">Pomakni gore</string>
+	<string name="core_ui_mega_details_layout_down">Pomakni dolje</string>
+	<string name="core_ui_mega_details_layout_hide_empty">Sakrij prazne kartice</string>
+	<string name="core_ui_mega_details_layout_hide_empty_desc">npr. „Nema unesene teme”</string>
+	<string name="core_ui_mega_details_layout_reset">Vrati zadano</string>
+	<string name="core_ui_mega_details_layout_save">Spremi</string>
+	<string name="core_ui_mega_details_layout_cancel">Odustani</string>
 </resources>

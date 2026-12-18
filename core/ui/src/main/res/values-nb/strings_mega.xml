@@ -192,4 +192,21 @@
 	<string name="core_ui_ai_hint_later">Du kan endre dette når som helst under Innstillinger → KI.</string>
 	<string name="core_ui_ai_hint_enable">Slå på</string>
 	<string name="core_ui_ai_hint_decline">Nei takk</string>
+	<string name="core_ui_mega_details_block_people">Lærer, klasse og rom</string>
+	<string name="core_ui_mega_details_block_info">Merknader</string>
+	<string name="core_ui_mega_details_block_teams">Teams-knapp</string>
+	<string name="core_ui_mega_details_block_topic">Lærestoff</string>
+	<string name="core_ui_mega_details_block_teacher_note">Lærerens notat</string>
+	<string name="core_ui_mega_details_block_homework">Lekser</string>
+	<string name="core_ui_mega_details_block_my_note">Mitt notat</string>
+	<string name="core_ui_mega_details_block_lateness">Lærerens forsinkelse</string>
+	<string name="core_ui_mega_details_layout_title">Ordne timedetaljer</string>
+	<string name="core_ui_mega_details_layout_hint">Flytt blokkene med pilene, fjern haken for å skjule dem.</string>
+	<string name="core_ui_mega_details_layout_up">Flytt opp</string>
+	<string name="core_ui_mega_details_layout_down">Flytt ned</string>
+	<string name="core_ui_mega_details_layout_hide_empty">Skjul tomme kort</string>
+	<string name="core_ui_mega_details_layout_hide_empty_desc">f.eks. «Ingen lærestoff registrert»</string>
+	<string name="core_ui_mega_details_layout_reset">Gjenopprett standard</string>
+	<string name="core_ui_mega_details_layout_save">Lagre</string>
+	<string name="core_ui_mega_details_layout_cancel">Avbryt</string>
 </resources>

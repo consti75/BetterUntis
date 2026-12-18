@@ -7,6 +7,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.sapuseven.untis.core.ui.mega.DetailsLayout
+import com.sapuseven.untis.core.ui.mega.DetailsLayoutDialog
+import kotlinx.coroutines.launch
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -110,6 +114,9 @@ fun SettingsCategoryTimetable(
 			value = { it.timetableRangeIndexReset },
 			onValueChange = { timetableRangeIndexReset = it }
 		)
+
+		// MEGA Untis: Blöcke der Stunden-Details anordnen und ausblenden
+		DetailsLayoutPreference(viewModel)
 	}
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_category_size)) {
@@ -205,3 +212,40 @@ fun SettingsCategoryTimetable(
 
 /** Auswahl für die Größe des Stundenplans (1 = genau Bildschirmhöhe) */
 private val ZOOM_STEPS = listOf(0.75f, 0.9f, 1f, 1.15f, 1.3f, 1.5f, 1.75f, 2f)
+
+@Composable
+private fun DetailsLayoutPreference(viewModel: SettingsViewModel) {
+	val settings by viewModel.userSettingsDataSource.getSettings()
+		.collectAsStateWithLifecycle(initialValue = com.sapuseven.untis.core.datastore.model.UserSettings.getDefaultInstance())
+	val scope = androidx.compose.runtime.rememberCoroutineScope()
+	var showDialog by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+	val layout = DetailsLayout.parse(settings.detailsLayout)
+	val context = LocalContext.current
+
+	Preference(
+		title = { Text(stringResource(R.string.feature_settings_mega_details_layout)) },
+		modifier = Modifier.searchTarget(R.string.feature_settings_mega_details_layout),
+		summary = {
+			Text(
+				if (layout.isDefault() && !settings.detailsHideEmpty) stringResource(R.string.feature_settings_mega_details_layout_desc)
+				else layout.visible.joinToString(" · ") { context.getString(it.label) }
+			)
+		},
+		leadingContent = { Icon(painterResource(R.drawable.settings_timetable_range), null) },
+		onClick = { showDialog = true }
+	)
+
+	if (showDialog) DetailsLayoutDialog(
+		initial = layout,
+		initialHideEmpty = settings.detailsHideEmpty,
+		onDismiss = { showDialog = false },
+		onSave = { newLayout, hideEmpty ->
+			scope.launch {
+				viewModel.userSettingsDataSource.updateSettings {
+					detailsLayout = newLayout.serialize()
+					detailsHideEmpty = hideEmpty
+				}
+			}
+		}
+	)
+}

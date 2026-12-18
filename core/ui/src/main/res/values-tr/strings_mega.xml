@@ -184,4 +184,21 @@
 	<string name="core_ui_ai_hint_later">Bunu istediğin zaman Ayarlar → Yapay zekâ bölümünden değiştirebilirsin.</string>
 	<string name="core_ui_ai_hint_enable">Aç</string>
 	<string name="core_ui_ai_hint_decline">Hayır, teşekkürler</string>
+	<string name="core_ui_mega_details_block_people">Öğretmen, sınıf ve derslik</string>
+	<string name="core_ui_mega_details_block_info">Notlar</string>
+	<string name="core_ui_mega_details_block_teams">Teams düğmesi</string>
+	<string name="core_ui_mega_details_block_topic">Ders konusu</string>
+	<string name="core_ui_mega_details_block_teacher_note">Öğretmenin notu</string>
+	<string name="core_ui_mega_details_block_homework">Ödevler</string>
+	<string name="core_ui_mega_details_block_my_note">Notum</string>
+	<string name="core_ui_mega_details_block_lateness">Öğretmenin gecikmesi</string>
+	<string name="core_ui_mega_details_layout_title">Ders ayrıntılarını düzenle</string>
+	<string name="core_ui_mega_details_layout_hint">Blokları oklarla taşı, gizlemek için işareti kaldır.</string>
+	<string name="core_ui_mega_details_layout_up">Yukarı taşı</string>
+	<string name="core_ui_mega_details_layout_down">Aşağı taşı</string>
+	<string name="core_ui_mega_details_layout_hide_empty">Boş kartları gizle</string>
+	<string name="core_ui_mega_details_layout_hide_empty_desc">ör. “Ders konusu girilmedi”</string>
+	<string name="core_ui_mega_details_layout_reset">Varsayılana döndür</string>
+	<string name="core_ui_mega_details_layout_save">Kaydet</string>
+	<string name="core_ui_mega_details_layout_cancel">İptal</string>
 </resources>

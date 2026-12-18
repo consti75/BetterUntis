@@ -218,4 +218,21 @@
 	<string name="core_ui_ai_hint_later">Je kunt dit altijd wijzigen onder Instellingen → AI.</string>
 	<string name="core_ui_ai_hint_enable">Inschakelen</string>
 	<string name="core_ui_ai_hint_decline">Nee, bedankt</string>
+	<string name="core_ui_mega_details_block_people">Docent, klas en lokaal</string>
+	<string name="core_ui_mega_details_block_info">Mededelingen</string>
+	<string name="core_ui_mega_details_block_teams">Teams-knop</string>
+	<string name="core_ui_mega_details_block_topic">Lesstof</string>
+	<string name="core_ui_mega_details_block_teacher_note">Notitie van de docent</string>
+	<string name="core_ui_mega_details_block_homework">Huiswerk</string>
+	<string name="core_ui_mega_details_block_my_note">Mijn notitie</string>
+	<string name="core_ui_mega_details_block_lateness">Te laat van de docent</string>
+	<string name="core_ui_mega_details_layout_title">Lesdetails ordenen</string>
+	<string name="core_ui_mega_details_layout_hint">Verplaats blokken met de pijlen, vink uit om ze te verbergen.</string>
+	<string name="core_ui_mega_details_layout_up">Omhoog</string>
+	<string name="core_ui_mega_details_layout_down">Omlaag</string>
+	<string name="core_ui_mega_details_layout_hide_empty">Lege kaarten verbergen</string>
+	<string name="core_ui_mega_details_layout_hide_empty_desc">bijv. ‘Geen lesstof ingevoerd’</string>
+	<string name="core_ui_mega_details_layout_reset">Standaard herstellen</string>
+	<string name="core_ui_mega_details_layout_save">Opslaan</string>
+	<string name="core_ui_mega_details_layout_cancel">Annuleren</string>
 </resources>

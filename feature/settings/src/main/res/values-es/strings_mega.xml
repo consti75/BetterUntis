@@ -513,4 +513,6 @@
 	<string name="feature_settings_mega_ai_channels_mode_hint">Toca una asignatura para elegir cuándo aparece el botón de Teams: siempre, solo si se detecta una referencia o nunca.</string>
 	<string name="feature_settings_mega_lateness_enable">Usar retrasos del profesorado</string>
 	<string name="feature_settings_mega_lateness_enable_desc">Desactivado: sin tarjeta en los detalles de la clase, sin mosaico en «Más» y sin pregunta al empezar la clase. Los tiempos ya guardados se conservan.</string>
+	<string name="feature_settings_mega_details_layout">Ordenar detalles de la clase</string>
+	<string name="feature_settings_mega_details_layout_desc">Orden de las tarjetas y cuáles se muestran</string>
 </resources>

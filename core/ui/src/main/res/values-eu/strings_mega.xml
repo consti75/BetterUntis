@@ -193,4 +193,21 @@
 	<string name="core_ui_ai_hint_later">Edozein unetan alda dezakezu Ezarpenak → AA atalean.</string>
 	<string name="core_ui_ai_hint_enable">Aktibatu</string>
 	<string name="core_ui_ai_hint_decline">Ez, eskerrik asko</string>
+	<string name="core_ui_mega_details_block_people">Irakaslea, taldea eta gela</string>
+	<string name="core_ui_mega_details_block_info">Oharrak</string>
+	<string name="core_ui_mega_details_block_teams">Teams botoia</string>
+	<string name="core_ui_mega_details_block_topic">Klaseko edukia</string>
+	<string name="core_ui_mega_details_block_teacher_note">Irakaslearen oharra</string>
+	<string name="core_ui_mega_details_block_homework">Etxeko lanak</string>
+	<string name="core_ui_mega_details_block_my_note">Nire oharra</string>
+	<string name="core_ui_mega_details_block_lateness">Irakaslearen berandutzea</string>
+	<string name="core_ui_mega_details_layout_title">Klasearen xehetasunak antolatu</string>
+	<string name="core_ui_mega_details_layout_hint">Mugitu blokeak geziekin; kendu marka ezkutatzeko.</string>
+	<string name="core_ui_mega_details_layout_up">Gora</string>
+	<string name="core_ui_mega_details_layout_down">Behera</string>
+	<string name="core_ui_mega_details_layout_hide_empty">Txartel hutsak ezkutatu</string>
+	<string name="core_ui_mega_details_layout_hide_empty_desc">adib. «Ez dago edukirik»</string>
+	<string name="core_ui_mega_details_layout_reset">Lehenetsia berrezarri</string>
+	<string name="core_ui_mega_details_layout_save">Gorde</string>
+	<string name="core_ui_mega_details_layout_cancel">Utzi</string>
 </resources>

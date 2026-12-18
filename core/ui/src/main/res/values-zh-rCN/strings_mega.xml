@@ -193,4 +193,21 @@
 	<string name="core_ui_ai_hint_later">你可以随时在 设置 → AI 中更改。</string>
 	<string name="core_ui_ai_hint_enable">开启</string>
 	<string name="core_ui_ai_hint_decline">不用了，谢谢</string>
+	<string name="core_ui_mega_details_block_people">教师、班级和教室</string>
+	<string name="core_ui_mega_details_block_info">提示</string>
+	<string name="core_ui_mega_details_block_teams">Teams 按钮</string>
+	<string name="core_ui_mega_details_block_topic">授课内容</string>
+	<string name="core_ui_mega_details_block_teacher_note">教师备注</string>
+	<string name="core_ui_mega_details_block_homework">作业</string>
+	<string name="core_ui_mega_details_block_my_note">我的笔记</string>
+	<string name="core_ui_mega_details_block_lateness">教师迟到</string>
+	<string name="core_ui_mega_details_layout_title">排列课程详情</string>
+	<string name="core_ui_mega_details_layout_hint">用箭头移动模块，取消勾选即可隐藏。</string>
+	<string name="core_ui_mega_details_layout_up">上移</string>
+	<string name="core_ui_mega_details_layout_down">下移</string>
+	<string name="core_ui_mega_details_layout_hide_empty">隐藏空卡片</string>
+	<string name="core_ui_mega_details_layout_hide_empty_desc">例如“未填写授课内容”</string>
+	<string name="core_ui_mega_details_layout_reset">恢复默认</string>
+	<string name="core_ui_mega_details_layout_save">保存</string>
+	<string name="core_ui_mega_details_layout_cancel">取消</string>
 </resources>

@@ -209,4 +209,21 @@
 	<string name="core_ui_ai_hint_later">Możesz to zmienić w każdej chwili w Ustawienia → AI.</string>
 	<string name="core_ui_ai_hint_enable">Włącz</string>
 	<string name="core_ui_ai_hint_decline">Nie, dziękuję</string>
+	<string name="core_ui_mega_details_block_people">Nauczyciel, klasa i sala</string>
+	<string name="core_ui_mega_details_block_info">Uwagi</string>
+	<string name="core_ui_mega_details_block_teams">Przycisk Teams</string>
+	<string name="core_ui_mega_details_block_topic">Temat lekcji</string>
+	<string name="core_ui_mega_details_block_teacher_note">Notatka nauczyciela</string>
+	<string name="core_ui_mega_details_block_homework">Zadania domowe</string>
+	<string name="core_ui_mega_details_block_my_note">Moja notatka</string>
+	<string name="core_ui_mega_details_block_lateness">Spóźnienie nauczyciela</string>
+	<string name="core_ui_mega_details_layout_title">Układ szczegółów lekcji</string>
+	<string name="core_ui_mega_details_layout_hint">Przesuwaj bloki strzałkami, odznacz, aby ukryć.</string>
+	<string name="core_ui_mega_details_layout_up">W górę</string>
+	<string name="core_ui_mega_details_layout_down">W dół</string>
+	<string name="core_ui_mega_details_layout_hide_empty">Ukryj puste karty</string>
+	<string name="core_ui_mega_details_layout_hide_empty_desc">np. „Nie wpisano tematu”</string>
+	<string name="core_ui_mega_details_layout_reset">Przywróć domyślne</string>
+	<string name="core_ui_mega_details_layout_save">Zapisz</string>
+	<string name="core_ui_mega_details_layout_cancel">Anuluj</string>
 </resources>

@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_0">
+        <item>Büyük güncelleme: 2.9.1 ile 2.9.13 arasındaki test sürümlerindeki her şey tek bir kararlı sürümde</item>
+        <item>Ders ayrıntılarını canlı önizlemeyle serbestçe düzenle: kartları parmağınla sürükle, ⅓, ½, ⅔ veya tam genişlikte yap ve boyutlarını değiştir – tüm dersler için bir varsayılan, tek tek dersler için kendi düzenin</item>
+        <item>Öğretmen, sınıf ve derslik ayrı kutucuklarda, boş kartlar varsayılan olarak gizli ve kendi ödevlerini ekleyebilirsin</item>
+        <item>Yalnızca telefonda yapay zekâ (Ayarlar → YZ): Teams’in geçtiği kartın içinde Teams düğmesi, derse göre ayarlanabilir, ve akıllı ayar araması</item>
+        <item>Bildirimler ders saatlerini belirtir (“1.–2. ders”) ve bölünmüş veya birleştirilmiş çift dersleri doğru tanır</item>
+        <item>Not hesaplayıcı 1. dönemi yıl sonu notuna katar (eyalete göre ağırlık); devamsızlıklar renkli toplam kutucuklarıyla</item>
+        <item>Kar, süs ve havai fişeklerle bayram görünümü, kaydırıcılar ve canlı önizlemeli cam görünümü, yüklenirken sakin yer tutucular, ve öğretmen gecikmesi kapatılabilir</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_13">
         <item>Derse göre ders ayrıntıları: düzenin tüm dersler için varsayılandır – ve artık tek tek dersler için yalnızca orada geçerli olan kendi düzenini oluşturabilirsin</item>
         <item>Düzenleyicide “Uygulandığı yer” altında varsayılanı mı yoksa yalnızca bir dersi mi değiştirdiğini seçersin. Kendi düzeni olan dersler “özel” olarak işaretlenir</item>

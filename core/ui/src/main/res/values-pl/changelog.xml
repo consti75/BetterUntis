@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_0">
+        <item>Wielka aktualizacja: wszystko z wersji testowych od 2.9.1 do 2.9.13 w jednej stabilnej wersji</item>
+        <item>Swobodnie układaj szczegóły lekcji z podglądem na żywo: przeciągaj karty palcem, ustawiaj szerokość ⅓, ½, ⅔ lub całą i zmieniaj ich rozmiar – jeden układ domyślny dla wszystkich przedmiotów i własny układ dla pojedynczych przedmiotów</item>
+        <item>Nauczyciel, klasa i sala jako osobne kafelki, puste karty domyślnie ukryte i możliwość dodawania własnych zadań domowych</item>
+        <item>AI tylko na telefonie (Ustawienia → AI): przycisk Teams bezpośrednio w karcie, w której wspomniano Teams, ustawiany dla każdego przedmiotu, oraz inteligentne wyszukiwanie ustawień</item>
+        <item>Powiadomienia podają godziny lekcyjne („1.–2. lekcja”) i poprawnie rozpoznają podzielone lub połączone lekcje podwójne</item>
+        <item>Kalkulator ocen wlicza 1. półrocze do oceny rocznej (waga zależna od landu); nieobecności z kolorowymi kafelkami sum</item>
+        <item>Świąteczny wygląd ze śniegiem, ozdobami i fajerwerkami, efekt szkła z suwakami i podglądem na żywo, spokojne miejsca zastępcze podczas ładowania, a spóźnienia nauczycieli można wyłączyć</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_13">
         <item>Szczegóły lekcji według przedmiotu: twój układ jest domyślny dla wszystkich przedmiotów – a dla pojedynczych przedmiotów możesz teraz zrobić własny układ, który obowiązuje tylko tam</item>
         <item>W edytorze w „Dotyczy” wybierasz, czy zmieniasz układ domyślny, czy tylko jeden przedmiot. Przedmioty z własnym układem są oznaczone jako „własny”</item>

@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_0">
+        <item>The big update: everything from the test versions 2.9.1 to 2.9.13 in one stable version</item>
+        <item>Arrange lesson details freely with a live preview: drag cards with your finger, make them ⅓, ½, ⅔ or full width and change their size – one default for all subjects plus your own layout for single subjects</item>
+        <item>Teacher, class and room as separate tiles, empty cards hidden by default, and your own homework can be added</item>
+        <item>AI on your phone only (Settings → AI): Teams button right in the card where Teams is mentioned, set per subject, and a smart settings search</item>
+        <item>Notifications name the lessons (“1st–2nd lesson”) and recognise split or merged double lessons correctly</item>
+        <item>Grade calculator counts the 1st half-year towards the annual grade (weighting by federal state); absences with colourful sum tiles</item>
+        <item>Holiday look with snow, decorations and fireworks, glass look with sliders and live preview, calm placeholders while loading, and teacher lateness can be switched off</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_13">
         <item>Lesson details per subject: the layout you set is the default for all subjects – and for single subjects you can now make their own layout that only applies there</item>
         <item>In the editor, choose under “Applies to” whether you are changing the default or just one subject. Subjects with their own layout are marked “own”</item>

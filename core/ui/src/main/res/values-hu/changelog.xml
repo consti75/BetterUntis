@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_0">
+        <item>A nagy frissítés: minden a 2.9.1–2.9.13 tesztverziókból egy stabil verzióban</item>
+        <item>Az óra részletei szabadon rendezhetők élő előnézettel: húzd a kártyákat az ujjaddal, legyenek ⅓, ½, ⅔ vagy teljes szélességűek, és változtasd a méretüket – egy alapértelmezett minden tantárgyra, plusz saját elrendezés egyes tantárgyakhoz</item>
+        <item>Tanár, osztály és terem külön csempéken, az üres kártyák alapból rejtve, és saját házi feladatot is felvehetsz</item>
+        <item>MI csak a telefonon (Beállítások → MI): Teams gomb közvetlenül abban a kártyában, ahol a Teams szóba kerül, tantárgyanként állítható, és okos beállításkeresés</item>
+        <item>Az értesítések megnevezik az órákat („1–2. óra”), és helyesen ismerik fel a szétválasztott vagy összevont dupla órákat</item>
+        <item>A jegykalkulátor az 1. félévet is beszámítja az év végi jegybe (súlyozás tartomány szerint); hiányzások színes összesítő csempékkel</item>
+        <item>Ünnepi kinézet hóval, díszekkel és tűzijátékkal, üveghatás csúszkákkal és élő előnézettel, nyugodt helyőrzők betöltéskor, és a tanárok késése kikapcsolható</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_13">
         <item>Óra részletei tantárgyanként: az elrendezésed az alapértelmezett minden tantárgyra – egyes tantárgyakhoz pedig most saját elrendezést készíthetsz, amely csak ott érvényes</item>
         <item>A szerkesztőben az „Erre vonatkozik” résznél választod ki, hogy az alapértelmezettet vagy csak egy tantárgyat módosítasz. A saját elrendezésű tantárgyak „saját” jelölést kapnak</item>

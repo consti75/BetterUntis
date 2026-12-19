@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_0">
+        <item>Eguneratze handia: 2.9.1etik 2.9.13ra arteko proba-bertsioetako guztia bertsio egonkor batean</item>
+        <item>Klasearen xehetasunak libreki antolatu zuzeneko aurrebistarekin: arrastatu txartelak hatzarekin, egin ⅓, ½, ⅔ edo zabalera osokoak eta aldatu tamaina – lehenetsi bat ikasgai guztientzat eta antolaketa propioa ikasgai jakinetarako</item>
+        <item>Irakaslea, taldea eta gela lauza bereizietan, txartel hutsak lehenespenez ezkutatuta, eta etxeko lan propioak gehi daitezke</item>
+        <item>AA mugikorrean bakarrik (Ezarpenak → AA): Teams botoia Teams aipatzen den txartelean bertan, ikasgaika ezargarria, eta ezarpenen bilaketa adimenduna</item>
+        <item>Jakinarazpenek eskola-orduak aipatzen dituzte («1.–2. ordua») eta ondo ezagutzen dituzte zatitutako edo batutako ordu bikoitzak</item>
+        <item>Noten kalkulagailuak 1. seihilekoa urteko notan sartzen du (pisua estatu federalaren arabera); hutsegiteak koloretako batura-lauzekin</item>
+        <item>Jai-itxura elurrarekin, apaingarriekin eta su artifizialekin, beira-itxura graduatzaileekin eta zuzeneko aurrebistarekin, leku-markatzaile lasaiak kargatzean, eta irakasleen berandutzea desaktiba daiteke</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_13">
         <item>Klasearen xehetasunak ikasgaika: zure antolaketa ikasgai guztien lehenetsia da – eta orain ikasgai jakinetarako antolaketa propioa egin dezakezu, han bakarrik aplikatzen dena</item>
         <item>Editorean «Honi aplikatzen zaio» atalean aukeratzen duzu lehenetsia edo ikasgai bakar bat aldatzen duzun. Antolaketa propioa duten ikasgaiek «propioa» marka dute</item>

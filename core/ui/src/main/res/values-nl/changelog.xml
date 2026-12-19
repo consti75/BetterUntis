@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_0">
+        <item>De grote update: alles uit de testversies 2.9.1 tot en met 2.9.13 in één stabiele versie</item>
+        <item>Lesdetails vrij indelen met livevoorbeeld: sleep kaarten met je vinger, maak ze ⅓, ½, ⅔ of volledig breed en wijzig hun grootte – één standaard voor alle vakken plus een eigen indeling voor afzonderlijke vakken</item>
+        <item>Docent, klas en lokaal als eigen tegels, lege kaarten standaard verborgen, en je kunt eigen huiswerk toevoegen</item>
+        <item>AI alleen op je telefoon (Instellingen → AI): Teams-knop direct in de kaart waarin Teams wordt genoemd, per vak instelbaar, en een slimme zoekfunctie in de instellingen</item>
+        <item>Meldingen noemen de lesuren (‘1e–2e uur’) en herkennen gesplitste of samengevoegde dubbele lessen correct</item>
+        <item>De cijferrekenaar telt het 1e halfjaar mee voor het jaarcijfer (weging per deelstaat); afwezigheid met kleurrijke totaaltegels</item>
+        <item>Feestlook met sneeuw, versiering en vuurwerk, glaslook met schuifregelaars en livevoorbeeld, rustige plaatshouders tijdens het laden, en te laat komen van docenten kan worden uitgeschakeld</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_13">
         <item>Lesdetails per vak: jouw indeling is de standaard voor alle vakken – en voor afzonderlijke vakken kun je nu een eigen indeling maken die alleen daar geldt</item>
         <item>In de editor kies je bij ‘Geldt voor’ of je de standaard of maar één vak wijzigt. Vakken met een eigen indeling zijn gemarkeerd met ‘eigen’</item>

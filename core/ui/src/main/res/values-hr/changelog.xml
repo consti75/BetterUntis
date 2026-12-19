@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_0">
+        <item>Veliko ažuriranje: sve iz testnih verzija 2.9.1 do 2.9.13 u jednoj stabilnoj verziji</item>
+        <item>Slobodno rasporedi detalje sata uz pregled uživo: povlači kartice prstom, napravi ih širokima ⅓, ½, ⅔ ili cijelima i mijenjaj im veličinu – jedan zadani raspored za sve predmete i vlastiti raspored za pojedine predmete</item>
+        <item>Nastavnik, razred i učionica kao zasebne pločice, prazne kartice zadano skrivene, a možeš dodati i vlastite domaće zadaće</item>
+        <item>Umjetna inteligencija samo na mobitelu (Postavke → UI): gumb za Teams izravno u kartici gdje se Teams spominje, podesiv po predmetu, i pametno pretraživanje postavki</item>
+        <item>Obavijesti navode školske sate („1.–2. sat”) i ispravno prepoznaju podijeljene ili spojene dvosate</item>
+        <item>Kalkulator ocjena uračunava 1. polugodište u godišnju ocjenu (ponder prema saveznoj zemlji); izostanci sa šarenim pločicama zbrojeva</item>
+        <item>Blagdanski izgled sa snijegom, ukrasima i vatrometom, stakleni izgled s klizačima i pregledom uživo, mirni rezervirani prostori pri učitavanju, a kašnjenje nastavnika može se isključiti</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_13">
         <item>Detalji sata po predmetu: tvoj raspored je zadani za sve predmete – a za pojedine predmete sada možeš napraviti vlastiti raspored koji vrijedi samo za njih</item>
         <item>U uređivaču pod „Vrijedi za” biraš mijenjaš li zadani raspored ili samo jedan predmet. Predmeti s vlastitim rasporedom označeni su s „vlastiti”</item>

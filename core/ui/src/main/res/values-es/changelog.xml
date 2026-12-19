@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_0">
+        <item>La gran actualización: todo lo de las versiones de prueba 2.9.1 a 2.9.13 en una versión estable</item>
+        <item>Ordena libremente los detalles de la clase con vista previa en vivo: arrastra las tarjetas con el dedo, hazlas de ⅓, ½, ⅔ o de ancho completo y cambia su tamaño; una disposición predeterminada para todas las asignaturas y una propia para asignaturas concretas</item>
+        <item>Profesor, clase y aula como mosaicos propios, tarjetas vacías ocultas por defecto y deberes propios que puedes añadir</item>
+        <item>IA solo en el móvil (Ajustes → IA): botón de Teams directamente en la tarjeta donde se menciona Teams, ajustable por asignatura, y búsqueda inteligente de ajustes</item>
+        <item>Las notificaciones indican las horas («1.ª–2.ª hora») y reconocen correctamente las clases dobles divididas o unidas</item>
+        <item>La calculadora de notas incluye el 1.er semestre en la nota anual (ponderación según el estado federado); ausencias con mosaicos de totales en color</item>
+        <item>Aspecto festivo con nieve, decoración y fuegos artificiales, aspecto de cristal con controles y vista previa en vivo, marcadores tranquilos al cargar, y el retraso del profesorado se puede desactivar</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_13">
         <item>Detalles de la clase por asignatura: tu disposición es la predeterminada para todas las asignaturas, y ahora puedes crear para asignaturas concretas una disposición propia que solo se aplica allí</item>
         <item>En el editor eliges en «Se aplica a» si cambias la predeterminada o solo una asignatura. Las asignaturas con disposición propia están marcadas con «propia»</item>

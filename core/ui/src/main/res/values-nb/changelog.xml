@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_0">
+        <item>Den store oppdateringen: alt fra testversjonene 2.9.1 til 2.9.13 i én stabil versjon</item>
+        <item>Ordne timedetaljene fritt med forhåndsvisning: dra kort med fingeren, gjør dem ⅓, ½, ⅔ eller helt brede og endre størrelsen – én standard for alle fag pluss egen oppstilling for enkeltfag</item>
+        <item>Lærer, klasse og rom som egne fliser, tomme kort skjult som standard, og du kan legge inn egne lekser</item>
+        <item>KI bare på telefonen (Innstillinger → KI): Teams-knapp rett i kortet der Teams nevnes, kan stilles inn per fag, og et smart søk i innstillingene</item>
+        <item>Varsler nevner skoletimene («1.–2. time») og gjenkjenner delte eller sammenslåtte dobbelttimer riktig</item>
+        <item>Karakterkalkulatoren regner 1. halvår med i årskarakteren (vekting etter delstat); fravær med fargerike sumfliser</item>
+        <item>Høytidsutseende med snø, pynt og fyrverkeri, glassutseende med glidebrytere og forhåndsvisning, rolige plassholdere under lasting, og lærerens forsinkelse kan slås av</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_13">
         <item>Timedetaljer per fag: oppstillingen din er standard for alle fag – og for enkeltfag kan du nå lage en egen oppstilling som bare gjelder der</item>
         <item>I redigeringen velger du under «Gjelder for» om du endrer standarden eller bare ett fag. Fag med egen oppstilling er merket «egen»</item>

@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_0">
+        <item>Das große Update: alles aus den Test-Versionen 2.9.1 bis 2.9.13 in einer stabilen Version</item>
+        <item>Stunden-Details frei anordnen mit Live-Vorschau: Karten mit dem Finger verschieben, ⅓, ½, ⅔ oder ganz breit machen und in der Größe ändern – ein Standard für alle Fächer plus eigene Anordnung für einzelne Fächer</item>
+        <item>Lehrkraft, Klasse und Raum als eigene Kacheln, leere Karten standardmäßig ausgeblendet, und eigene Hausaufgaben lassen sich eintragen</item>
+        <item>KI nur auf dem Handy (Einstellungen → KI): Teams-Knopf direkt in der Karte, in der Teams erwähnt wird, pro Fach einstellbar, und eine schlaue Einstellungssuche</item>
+        <item>Meldungen nennen die Schulstunden („1.–2. Std“) und erkennen geteilte oder verbundene Doppelstunden richtig</item>
+        <item>Notenrechner rechnet das 1. Halbjahr in die Jahresnote ein (Gewichtung nach Bundesland); Fehlzeiten mit farbigen Summen-Kacheln</item>
+        <item>Festtags-Optik mit Schnee, Deko und Feuerwerk, Glas-Optik mit Reglern und Live-Vorschau, ruhige Platzhalter beim Laden, und die Lehrer-Verspätung lässt sich ausschalten</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_13">
         <item>Stunden-Details je Fach: deine Anordnung ist der Standard für alle Fächer – und für einzelne Fächer kannst du jetzt eine eigene Anordnung machen, die nur dort gilt</item>
         <item>Im Editor wählst du bei „Gilt für“, ob du den Standard oder nur ein Fach änderst. Fächer mit eigener Anordnung sind mit „eigene“ markiert</item>

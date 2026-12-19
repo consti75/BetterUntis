@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_0">
+        <item>La grande mise à jour : tout ce qui vient des versions de test 2.9.1 à 2.9.13 dans une version stable</item>
+        <item>Organise librement les détails du cours avec un aperçu en direct : fais glisser les cartes avec le doigt, rends-les larges d’⅓, ½, ⅔ ou pleine largeur et change leur taille – une disposition par défaut pour toutes les matières et une disposition propre pour certaines matières</item>
+        <item>Enseignant, classe et salle en tuiles séparées, cartes vides masquées par défaut, et tu peux ajouter tes propres devoirs</item>
+        <item>IA uniquement sur le téléphone (Réglages → IA) : bouton Teams directement dans la carte où Teams est mentionné, réglable par matière, et recherche intelligente des réglages</item>
+        <item>Les notifications indiquent les heures de cours (« 1re–2e heure ») et reconnaissent correctement les doubles heures séparées ou réunies</item>
+        <item>Le calculateur de notes compte le 1er semestre dans la note annuelle (pondération selon le Land) ; absences avec des tuiles de totaux en couleur</item>
+        <item>Décor de fêtes avec neige, décorations et feux d’artifice, effet verre avec curseurs et aperçu en direct, espaces réservés calmes pendant le chargement, et le retard des enseignants peut être désactivé</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_13">
         <item>Détails du cours par matière : ta disposition est celle par défaut pour toutes les matières – et pour certaines matières, tu peux maintenant créer une disposition propre qui ne s’applique qu’à elles</item>
         <item>Dans l’éditeur, choisis sous « S’applique à » si tu modifies la disposition par défaut ou une seule matière. Les matières avec une disposition propre sont marquées « propre »</item>

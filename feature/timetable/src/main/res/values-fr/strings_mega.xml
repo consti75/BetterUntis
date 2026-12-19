@@ -203,4 +203,11 @@
 	<string name="feature_timetable_mega_layout_width_full">Entier</string>
 	<string name="feature_timetable_mega_layout_empty">vide pour l’instant</string>
 	<string name="feature_timetable_mega_layout_resize">Modifier la largeur</string>
+	<string name="feature_timetable_mega_layout_scope">S’applique à</string>
+	<string name="feature_timetable_mega_layout_scope_all">Toutes les matières (par défaut)</string>
+	<string name="feature_timetable_mega_layout_scope_all_desc">Utilisé pour toutes les matières sans disposition propre</string>
+	<string name="feature_timetable_mega_layout_scope_own">Disposition propre – uniquement pour %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_new">Encore comme par défaut – les modifications ne s’appliquent qu’à %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_custom_mark">propre</string>
+	<string name="feature_timetable_mega_layout_use_default">Utiliser par défaut</string>
 </resources>

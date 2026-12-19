@@ -547,7 +547,7 @@
 	<string name="feature_settings_mega_lateness_enable">Tanári késések használata</string>
 	<string name="feature_settings_mega_lateness_enable_desc">Ki: nincs kártya az óra részleteinél, nincs csempe a „Továbbiak” alatt, és nincs kérdés az óra elején. A már mentett idők megmaradnak.</string>
 	<string name="feature_settings_mega_details_layout">Óra részleteinek elrendezése</string>
-	<string name="feature_settings_mega_details_layout_desc">A kártyák sorrendje és hogy melyek látszanak</string>
+	<string name="feature_settings_mega_details_layout_desc">A kártyák sorrendje, szélessége és mérete – minden tantárgyra vagy csak egyre</string>
 	<string name="feature_settings_mega_search_ai_best">Legjobb találatok</string>
 	<string name="feature_settings_mega_search_ai_preparing">Az MI-keresés előkészítése …</string>
 	<string name="feature_settings_mega_ai_category_search">Beállítások keresése</string>

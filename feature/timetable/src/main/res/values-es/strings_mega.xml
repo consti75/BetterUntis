@@ -217,4 +217,11 @@
 	<string name="feature_timetable_mega_layout_width_full">Completo</string>
 	<string name="feature_timetable_mega_layout_empty">vacío ahora</string>
 	<string name="feature_timetable_mega_layout_resize">Cambiar ancho</string>
+	<string name="feature_timetable_mega_layout_scope">Se aplica a</string>
+	<string name="feature_timetable_mega_layout_scope_all">Todas las asignaturas (predeterminado)</string>
+	<string name="feature_timetable_mega_layout_scope_all_desc">Se usa para todas las asignaturas sin disposición propia</string>
+	<string name="feature_timetable_mega_layout_scope_own">Disposición propia: solo para %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_new">Aún igual que la predeterminada: los cambios solo se aplican a %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_custom_mark">propia</string>
+	<string name="feature_timetable_mega_layout_use_default">Usar predeterminada</string>
 </resources>

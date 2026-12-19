@@ -493,7 +493,7 @@
 	<string name="feature_settings_mega_lateness_enable">Öğretmen gecikmesini kullan</string>
 	<string name="feature_settings_mega_lateness_enable_desc">Kapalı: ders ayrıntılarında kart yok, “Daha fazla” altında kutucuk yok ve ders başında soru yok. Kaydedilmiş süreler korunur.</string>
 	<string name="feature_settings_mega_details_layout">Ders ayrıntılarını düzenle</string>
-	<string name="feature_settings_mega_details_layout_desc">Kartların sırası ve hangilerinin gösterileceği</string>
+	<string name="feature_settings_mega_details_layout_desc">Kartların sırası, genişliği ve boyutu – tüm dersler veya yalnızca biri için</string>
 	<string name="feature_settings_mega_search_ai_best">En iyi sonuçlar</string>
 	<string name="feature_settings_mega_search_ai_preparing">Yapay zekâ araması hazırlanıyor …</string>
 	<string name="feature_settings_mega_ai_category_search">Ayarlarda arama</string>

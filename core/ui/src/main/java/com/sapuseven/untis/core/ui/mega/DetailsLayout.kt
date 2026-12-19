@@ -137,3 +137,37 @@ data class DetailsLayout(
 		}
 	}
 }
+
+/**
+ * MEGA Untis: Standard-Anordnung für alle Fächer plus eigene Anordnungen für einzelne Fächer
+ * (Schlüssel = Kurzname des Fachs). Fächer ohne eigene Anordnung nehmen den Standard.
+ */
+data class DetailsLayouts(
+	val standard: DetailsLayout = DetailsLayout(),
+	val subjects: Map<String, DetailsLayout> = emptyMap(),
+) {
+	fun forSubject(subject: String?): DetailsLayout = subject?.let { subjects[it] } ?: standard
+
+	fun hasOwn(subject: String?): Boolean = subject != null && subject in subjects
+
+	/** Anordnung setzen – `null` = Standard, sonst nur für dieses Fach */
+	fun with(subject: String?, layout: DetailsLayout): DetailsLayouts =
+		if (subject == null) copy(standard = layout) else copy(subjects = subjects + (subject to layout))
+
+	/** Fach nimmt wieder den Standard */
+	fun without(subject: String): DetailsLayouts = copy(subjects = subjects - subject)
+
+	fun serializeSubjects(): String = subjects.entries.sortedBy { it.key }.joinToString("\n") { (subject, layout) ->
+		subject.replace('\t', ' ').replace('\n', ' ') + "\t" + layout.serialize()
+	}
+
+	companion object {
+		fun parse(standard: String?, subjects: String?): DetailsLayouts = DetailsLayouts(
+			standard = DetailsLayout.parse(standard),
+			subjects = subjects.orEmpty().lines().mapNotNull { line ->
+				val subject = line.substringBefore('\t', "")
+				if (subject.isBlank()) null else subject to DetailsLayout.parse(line.substringAfter('\t'))
+			}.toMap()
+		)
+	}
+}

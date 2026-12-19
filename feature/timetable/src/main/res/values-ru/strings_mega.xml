@@ -221,4 +221,11 @@
 	<string name="feature_timetable_mega_layout_width_full">Вся</string>
 	<string name="feature_timetable_mega_layout_empty">сейчас пусто</string>
 	<string name="feature_timetable_mega_layout_resize">Изменить ширину</string>
+	<string name="feature_timetable_mega_layout_scope">Применяется к</string>
+	<string name="feature_timetable_mega_layout_scope_all">Все предметы (по умолчанию)</string>
+	<string name="feature_timetable_mega_layout_scope_all_desc">Используется для всех предметов без собственного расположения</string>
+	<string name="feature_timetable_mega_layout_scope_own">Собственное расположение – только для: %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_new">Пока как по умолчанию – изменения применяются только к: %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_custom_mark">своё</string>
+	<string name="feature_timetable_mega_layout_use_default">По умолчанию</string>
 </resources>

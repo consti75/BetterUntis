@@ -217,4 +217,11 @@
 	<string name="feature_timetable_mega_layout_width_full">Teljes</string>
 	<string name="feature_timetable_mega_layout_empty">most üres</string>
 	<string name="feature_timetable_mega_layout_resize">Szélesség módosítása</string>
+	<string name="feature_timetable_mega_layout_scope">Erre vonatkozik</string>
+	<string name="feature_timetable_mega_layout_scope_all">Minden tantárgy (alapértelmezett)</string>
+	<string name="feature_timetable_mega_layout_scope_all_desc">Minden saját elrendezés nélküli tantárgyra érvényes</string>
+	<string name="feature_timetable_mega_layout_scope_own">Saját elrendezés – csak erre: %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_new">Még az alapértelmezett – a módosítások csak erre vonatkoznak: %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_custom_mark">saját</string>
+	<string name="feature_timetable_mega_layout_use_default">Alapértelmezett</string>
 </resources>

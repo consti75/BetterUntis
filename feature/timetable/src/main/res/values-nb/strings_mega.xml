@@ -209,4 +209,11 @@
 	<string name="feature_timetable_mega_layout_width_full">Hel</string>
 	<string name="feature_timetable_mega_layout_empty">tom akkurat nå</string>
 	<string name="feature_timetable_mega_layout_resize">Endre bredde</string>
+	<string name="feature_timetable_mega_layout_scope">Gjelder for</string>
+	<string name="feature_timetable_mega_layout_scope_all">Alle fag (standard)</string>
+	<string name="feature_timetable_mega_layout_scope_all_desc">Gjelder alle fag uten egen oppstilling</string>
+	<string name="feature_timetable_mega_layout_scope_own">Egen oppstilling – bare for %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_new">Fortsatt som standard – endringer gjelder bare for %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_custom_mark">egen</string>
+	<string name="feature_timetable_mega_layout_use_default">Bruk standard</string>
 </resources>

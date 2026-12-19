@@ -211,4 +211,11 @@
 	<string name="feature_timetable_mega_layout_width_full">Cijela</string>
 	<string name="feature_timetable_mega_layout_empty">trenutačno prazno</string>
 	<string name="feature_timetable_mega_layout_resize">Promijeni širinu</string>
+	<string name="feature_timetable_mega_layout_scope">Vrijedi za</string>
+	<string name="feature_timetable_mega_layout_scope_all">Svi predmeti (zadano)</string>
+	<string name="feature_timetable_mega_layout_scope_all_desc">Vrijedi za sve predmete bez vlastitog rasporeda</string>
+	<string name="feature_timetable_mega_layout_scope_own">Vlastiti raspored – vrijedi samo za %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_new">Još kao zadano – promjene vrijede samo za %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_custom_mark">vlastiti</string>
+	<string name="feature_timetable_mega_layout_use_default">Koristi zadano</string>
 </resources>

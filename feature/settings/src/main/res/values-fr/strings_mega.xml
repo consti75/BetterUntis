@@ -494,7 +494,7 @@
 	<string name="feature_settings_mega_lateness_enable">Utiliser les retards des enseignants</string>
 	<string name="feature_settings_mega_lateness_enable_desc">Désactivé : pas de carte dans les détails du cours, pas de tuile dans « Plus » et pas de question au début du cours. Les temps déjà enregistrés sont conservés.</string>
 	<string name="feature_settings_mega_details_layout">Organiser les détails du cours</string>
-	<string name="feature_settings_mega_details_layout_desc">Ordre des cartes et lesquelles sont affichées</string>
+	<string name="feature_settings_mega_details_layout_desc">Ordre, largeur et taille des cartes – pour toutes les matières ou une seule</string>
 	<string name="feature_settings_mega_search_ai_best">Meilleurs résultats</string>
 	<string name="feature_settings_mega_search_ai_preparing">Préparation de la recherche IA …</string>
 	<string name="feature_settings_mega_ai_category_search">Recherche dans les réglages</string>

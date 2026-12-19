@@ -47,6 +47,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -104,15 +105,22 @@ internal fun PeriodDetailsScreen(
 	val latenessAskAll by viewModel.latenessAskAll.collectAsStateWithLifecycle()
 	val latenessEnabled by viewModel.latenessEnabled.collectAsStateWithLifecycle()
 	val notes by viewModel.notes.collectAsStateWithLifecycle()
-	val detailsLayout by viewModel.detailsLayout.collectAsStateWithLifecycle()
+	val detailsLayouts by viewModel.detailsLayouts.collectAsStateWithLifecycle()
+	val mySubjects by viewModel.mySubjects.collectAsStateWithLifecycle()
 	val detailsShowEmpty by viewModel.detailsShowEmpty.collectAsStateWithLifecycle()
 	var showLayoutDialog by rememberSaveable { mutableStateOf(false) }
 	val pagerState = rememberPagerState(uiState.initialPeriod) { uiState.periods.size }
 
 	// MEGA Untis: Stunden-Details anordnen – Vorschau mit der gerade offenen Stunde
 	if (showLayoutDialog) uiState.periods.getOrNull(pagerState.currentPage)?.let { current ->
+		LaunchedEffect(Unit) { viewModel.loadMySubjects() }
+		val layouts = detailsLayouts ?: com.sapuseven.untis.core.ui.mega.DetailsLayouts()
+		val subject = current.teamsSubject()
 		DetailsLayoutEditorDialog(
-			initial = detailsLayout ?: DetailsLayout(),
+			initial = layouts,
+			// gibt es für dieses Fach schon eine eigene Anordnung, gleich die öffnen
+			initialSubject = subject?.takeIf { layouts.hasOwn(it) },
+			subjects = subjectChoices(current, mySubjects),
 			initialShowEmpty = detailsShowEmpty,
 			period = current,
 			details = uiState.details[current.id],
@@ -198,7 +206,7 @@ internal fun PeriodDetailsScreen(
 							note = notes[com.sapuseven.untis.core.domain.notes.LessonNotes.keyFor(period)],
 							onSaveNote = { text, reminder -> viewModel.saveNote(period, text, reminder) },
 							onDeleteNote = { viewModel.deleteNote(period) },
-							layout = detailsLayout,
+							layout = detailsLayouts?.forSubject(period.teamsSubject()),
 							showEmpty = detailsShowEmpty,
 							onEditLayout = { showLayoutDialog = true },
 							//error = error,

@@ -228,4 +228,11 @@
 	<string name="feature_timetable_mega_layout_width_full">Volledig</string>
 	<string name="feature_timetable_mega_layout_empty">nu leeg</string>
 	<string name="feature_timetable_mega_layout_resize">Breedte wijzigen</string>
+	<string name="feature_timetable_mega_layout_scope">Geldt voor</string>
+	<string name="feature_timetable_mega_layout_scope_all">Alle vakken (standaard)</string>
+	<string name="feature_timetable_mega_layout_scope_all_desc">Geldt voor alle vakken zonder eigen indeling</string>
+	<string name="feature_timetable_mega_layout_scope_own">Eigen indeling – alleen voor %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_new">Nog zoals de standaard – wijzigingen gelden alleen voor %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_custom_mark">eigen</string>
+	<string name="feature_timetable_mega_layout_use_default">Standaard gebruiken</string>
 </resources>

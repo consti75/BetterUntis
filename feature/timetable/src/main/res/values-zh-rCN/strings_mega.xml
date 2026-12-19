@@ -211,4 +211,11 @@
 	<string name="feature_timetable_mega_layout_width_full">整行</string>
 	<string name="feature_timetable_mega_layout_empty">当前为空</string>
 	<string name="feature_timetable_mega_layout_resize">更改宽度</string>
+	<string name="feature_timetable_mega_layout_scope">适用于</string>
+	<string name="feature_timetable_mega_layout_scope_all">所有科目（默认）</string>
+	<string name="feature_timetable_mega_layout_scope_all_desc">用于所有没有单独排列的科目</string>
+	<string name="feature_timetable_mega_layout_scope_own">单独排列——仅适用于 %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_new">仍与默认相同——更改仅适用于 %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_custom_mark">单独</string>
+	<string name="feature_timetable_mega_layout_use_default">使用默认</string>
 </resources>

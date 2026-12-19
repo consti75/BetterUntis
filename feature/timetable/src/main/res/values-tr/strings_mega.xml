@@ -205,4 +205,11 @@
 	<string name="feature_timetable_mega_layout_width_full">Tam</string>
 	<string name="feature_timetable_mega_layout_empty">şu an boş</string>
 	<string name="feature_timetable_mega_layout_resize">Genişliği değiştir</string>
+	<string name="feature_timetable_mega_layout_scope">Uygulandığı yer</string>
+	<string name="feature_timetable_mega_layout_scope_all">Tüm dersler (varsayılan)</string>
+	<string name="feature_timetable_mega_layout_scope_all_desc">Kendi düzeni olmayan tüm dersler için geçerli</string>
+	<string name="feature_timetable_mega_layout_scope_own">Kendi düzeni – yalnızca %1$s için</string>
+	<string name="feature_timetable_mega_layout_scope_new">Henüz varsayılan gibi – değişiklikler yalnızca %1$s için geçerli</string>
+	<string name="feature_timetable_mega_layout_scope_custom_mark">özel</string>
+	<string name="feature_timetable_mega_layout_use_default">Varsayılanı kullan</string>
 </resources>

@@ -501,7 +501,7 @@
 	<string name="feature_settings_mega_lateness_enable">使用教师迟到记录</string>
 	<string name="feature_settings_mega_lateness_enable_desc">关闭：课程详情中不显示卡片，“更多”中没有磁贴，上课开始时也不再询问。已记录的时间会保留。</string>
 	<string name="feature_settings_mega_details_layout">排列课程详情</string>
-	<string name="feature_settings_mega_details_layout_desc">卡片的顺序以及显示哪些卡片</string>
+	<string name="feature_settings_mega_details_layout_desc">卡片的顺序、宽度和大小——适用于所有科目或单个科目</string>
 	<string name="feature_settings_mega_search_ai_best">最佳匹配</string>
 	<string name="feature_settings_mega_search_ai_preparing">正在准备 AI 搜索 …</string>
 	<string name="feature_settings_mega_ai_category_search">设置搜索</string>

@@ -624,4 +624,11 @@
     <string name="feature_timetable_mega_layout_width_full">Ganz</string>
     <string name="feature_timetable_mega_layout_empty">gerade leer</string>
     <string name="feature_timetable_mega_layout_resize">Breite ändern</string>
+    <string name="feature_timetable_mega_layout_scope">Gilt für</string>
+    <string name="feature_timetable_mega_layout_scope_all">Alle Fächer (Standard)</string>
+    <string name="feature_timetable_mega_layout_scope_all_desc">Gilt für alle Fächer ohne eigene Anordnung</string>
+    <string name="feature_timetable_mega_layout_scope_own">Eigene Anordnung – gilt nur für %1$s</string>
+    <string name="feature_timetable_mega_layout_scope_new">Noch wie der Standard – Änderungen gelten nur für %1$s</string>
+    <string name="feature_timetable_mega_layout_scope_custom_mark">eigene</string>
+    <string name="feature_timetable_mega_layout_use_default">Standard nehmen</string>
 </resources>

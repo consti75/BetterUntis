@@ -645,4 +645,11 @@
     <string name="feature_timetable_mega_layout_width_full">Full</string>
     <string name="feature_timetable_mega_layout_empty">empty right now</string>
     <string name="feature_timetable_mega_layout_resize">Change width</string>
+    <string name="feature_timetable_mega_layout_scope">Applies to</string>
+    <string name="feature_timetable_mega_layout_scope_all">All subjects (default)</string>
+    <string name="feature_timetable_mega_layout_scope_all_desc">Used for every subject without its own layout</string>
+    <string name="feature_timetable_mega_layout_scope_own">Own layout – only for %1$s</string>
+    <string name="feature_timetable_mega_layout_scope_new">Still like the default – changes only apply to %1$s</string>
+    <string name="feature_timetable_mega_layout_scope_custom_mark">own</string>
+    <string name="feature_timetable_mega_layout_use_default">Use default</string>
 </resources>

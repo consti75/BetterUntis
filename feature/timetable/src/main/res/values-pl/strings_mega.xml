@@ -249,4 +249,11 @@
 	<string name="feature_timetable_mega_layout_width_full">Cała</string>
 	<string name="feature_timetable_mega_layout_empty">teraz puste</string>
 	<string name="feature_timetable_mega_layout_resize">Zmień szerokość</string>
+	<string name="feature_timetable_mega_layout_scope">Dotyczy</string>
+	<string name="feature_timetable_mega_layout_scope_all">Wszystkie przedmioty (domyślnie)</string>
+	<string name="feature_timetable_mega_layout_scope_all_desc">Dotyczy wszystkich przedmiotów bez własnego układu</string>
+	<string name="feature_timetable_mega_layout_scope_own">Własny układ – tylko dla: %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_new">Na razie jak domyślnie – zmiany dotyczą tylko: %1$s</string>
+	<string name="feature_timetable_mega_layout_scope_custom_mark">własny</string>
+	<string name="feature_timetable_mega_layout_use_default">Użyj domyślnego</string>
 </resources>

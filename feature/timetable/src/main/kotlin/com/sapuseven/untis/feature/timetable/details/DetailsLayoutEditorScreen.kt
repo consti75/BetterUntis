@@ -23,7 +23,7 @@ import com.sapuseven.untis.core.model.timetable.LessonDetails
 import com.sapuseven.untis.core.model.timetable.LessonHomework
 import com.sapuseven.untis.core.model.timetable.Period
 import com.sapuseven.untis.core.model.timetable.PeriodInfoText
-import com.sapuseven.untis.core.ui.mega.DetailsLayout
+import com.sapuseven.untis.core.ui.mega.DetailsLayouts
 import com.sapuseven.untis.feature.timetable.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
@@ -56,16 +56,24 @@ fun NavGraphBuilder.detailsLayoutEditorScreen(navController: NavController) {
 @HiltViewModel
 class DetailsLayoutEditorViewModel @Inject constructor(
 	private val userSettings: UserSettingsDataSource,
+	private val userRepository: com.sapuseven.untis.core.domain.repository.UserRepository,
+	private val getOwnSubjects: com.sapuseven.untis.core.domain.timetable.GetOwnSubjectsUseCase,
 ) : ViewModel() {
-	/** Gespeicherte Anordnung + „leere Karten zeigen“ (null = noch nicht geladen) */
-	val saved: StateFlow<Triple<DetailsLayout, Boolean, Boolean>?> = userSettings.getSettings()
-		.map { Triple(DetailsLayout.parse(it.detailsLayout), it.detailsShowEmpty, it.teacherLatenessEnabled) }
+	/** Gespeicherte Anordnungen + „leere Karten zeigen“ (null = noch nicht geladen) */
+	val saved: StateFlow<Triple<DetailsLayouts, Boolean, Boolean>?> = userSettings.getSettings()
+		.map { Triple(DetailsLayouts.parse(it.detailsLayout, it.detailsLayoutSubjects), it.detailsShowEmpty, it.teacherLatenessEnabled) }
 		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-	fun save(layout: DetailsLayout, showEmpty: Boolean, then: () -> Unit) {
+	/** Fächer aus dem eigenen Stundenplan (für „Gilt für“); null = noch nicht geladen */
+	val mySubjects: StateFlow<List<Element>?> = kotlinx.coroutines.flow.flow {
+		emit(runCatching { getOwnSubjects(userRepository.getActiveUser()) }.getOrDefault(emptyList()))
+	}.stateIn(viewModelScope, SharingStarted.Lazily, null)
+
+	fun save(layouts: DetailsLayouts, showEmpty: Boolean, then: () -> Unit) {
 		viewModelScope.launch {
 			userSettings.updateSettings {
-				detailsLayout = layout.serialize()
+				detailsLayout = layouts.standard.serialize()
+				detailsLayoutSubjects = layouts.serializeSubjects()
 				detailsShowEmpty = showEmpty
 			}
 			then()
@@ -79,11 +87,14 @@ internal fun DetailsLayoutEditorScreen(
 	viewModel: DetailsLayoutEditorViewModel = hiltViewModel(),
 ) {
 	val saved by viewModel.saved.collectAsStateWithLifecycle()
-	val (layout, showEmpty, latenessEnabled) = saved ?: return
+	val mySubjects by viewModel.mySubjects.collectAsStateWithLifecycle()
+	val (layouts, showEmpty, latenessEnabled) = saved ?: return
 	val sample = sampleLesson()
 
 	DetailsLayoutEditor(
-		initial = layout,
+		initial = layouts,
+		initialSubject = null,
+		subjects = subjectChoices(null, mySubjects),
 		initialShowEmpty = showEmpty,
 		period = sample.period,
 		details = sample.details,

@@ -47,4 +47,20 @@ class DetailsLayoutTest {
 		assertEquals(6, DetailsLayout().withWidth(DetailsBlock.TOPIC, 5).widthOf(DetailsBlock.TOPIC))
 		assertEquals(2, DetailsLayout().withWidth(DetailsBlock.TOPIC, 1).widthOf(DetailsBlock.TOPIC))
 	}
+
+	@Test
+	fun subjectLayoutsOverrideOnlyTheirSubject() {
+		val bio = DetailsLayout().toggle(DetailsBlock.INFO).withWidth(DetailsBlock.TEACHER, 3)
+		val layouts = DetailsLayouts().with(null, DetailsLayout().move(DetailsBlock.TOPIC, -3)).with("BIO", bio)
+		val parsed = DetailsLayouts.parse(layouts.standard.serialize(), layouts.serializeSubjects())
+		assertEquals(layouts, parsed)
+		assertEquals(bio, parsed.forSubject("BIO"))
+		assertEquals(parsed.standard, parsed.forSubject("M"))
+		assertEquals(parsed.standard, parsed.forSubject(null))
+		// eigene Anordnung, die genau dem Werkszustand entspricht, bleibt trotzdem eigene
+		val plain = DetailsLayouts().with("D", DetailsLayout().move(DetailsBlock.TOPIC, -3)).with("E", DetailsLayout())
+		val again = DetailsLayouts.parse("", plain.serializeSubjects())
+		assertEquals(true, again.hasOwn("E"))
+		assertEquals(false, again.without("E").hasOwn("E"))
+	}
 }

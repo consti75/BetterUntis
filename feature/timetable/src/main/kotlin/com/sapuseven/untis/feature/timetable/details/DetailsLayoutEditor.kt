@@ -89,6 +89,13 @@ import com.sapuseven.untis.core.model.notes.LessonNote
 import com.sapuseven.untis.core.model.timetable.Period
 import com.sapuseven.untis.core.ui.mega.DetailsBlock
 import com.sapuseven.untis.core.ui.mega.DetailsLayout
+import com.sapuseven.untis.core.ui.mega.DetailsLayouts
+import com.sapuseven.untis.core.model.timetable.Element
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.ui.text.style.TextOverflow
+import kotlin.reflect.KProperty
 import com.sapuseven.untis.core.ui.mega.MegaGlassPage
 import com.sapuseven.untis.core.ui.mega.megaCardBorder
 import com.sapuseven.untis.core.ui.mega.megaCardColors
@@ -107,7 +114,11 @@ import com.sapuseven.untis.core.ui.R as CoreR
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun DetailsLayoutEditor(
-	initial: DetailsLayout,
+	initial: DetailsLayouts,
+	/** Fach, dessen Anordnung zuerst offen ist (null = Standard für alle Fächer) */
+	initialSubject: String?,
+	/** Fächer für „Gilt für“ */
+	subjects: List<SubjectChoice>,
 	initialShowEmpty: Boolean,
 	period: Period,
 	details: LessonDetailsState?,
@@ -115,11 +126,14 @@ internal fun DetailsLayoutEditor(
 	lateness: TeacherLatenessData?,
 	latenessEnabled: Boolean,
 	onCancel: () -> Unit,
-	onSave: (DetailsLayout, Boolean) -> Unit,
+	onSave: (DetailsLayouts, Boolean) -> Unit,
 ) {
-	var layout by remember { mutableStateOf(initial) }
+	// alle Anordnungen (Standard + je Fach); „layout“ ist die gerade bearbeitete
+	val scoped = remember { ScopedLayouts(initial, initialSubject) }
+	var layout by scoped
+	val scope = scoped.subject
 	var showEmpty by remember { mutableStateOf(initialShowEmpty) }
-	var selected by remember { mutableStateOf(initial.order.first()) }
+	var selected by remember { mutableStateOf(DetailsBlock.entries.first()) }
 
 	// Ziehen in der Vorschau: Lage der Blöcke (bezogen auf die Fläche der Blöcke) und Finger
 	var grid by remember { mutableStateOf<LayoutCoordinates?>(null) }
@@ -148,10 +162,14 @@ internal fun DetailsLayoutEditor(
 					actions = {
 						TextButton(
 							onClick = {
-								layout = DetailsLayout()
-								showEmpty = false
+								// Fach: wieder den Standard nehmen; Standard: Werkszustand
+								if (scope != null) scoped.layouts = scoped.layouts.without(scope)
+								else {
+									layout = DetailsLayout()
+									showEmpty = false
+								}
 							},
-							enabled = !layout.isDefault() || showEmpty,
+							enabled = if (scope != null) scoped.layouts.hasOwn(scope) else !layout.isDefault() || showEmpty,
 						) { Text(stringResource(R.string.feature_timetable_mega_layout_reset), maxLines = 1) }
 					},
 				)
@@ -192,7 +210,8 @@ internal fun DetailsLayoutEditor(
 							.padding(vertical = 12.dp)
 					) {
 						Text(
-							period.subjects.joinToString(", ") { it.longName.ifBlank { it.shortName } },
+							subjects.firstOrNull { it.short == scope }?.long
+								?: period.subjects.joinToString(", ") { it.longName.ifBlank { it.shortName } },
 							style = MaterialTheme.typography.titleLarge,
 							textAlign = TextAlign.Center,
 							modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
@@ -314,6 +333,13 @@ internal fun DetailsLayoutEditor(
 						.padding(12.dp)
 				) {
 					Column(Modifier.padding(vertical = 12.dp)) {
+						ScopeRow(
+							scope = scope,
+							layouts = scoped.layouts,
+							subjects = subjects,
+							onScope = { scoped.subject = it },
+							onUseDefault = { subject -> scoped.layouts = scoped.layouts.without(subject) },
+						)
 						val chipState = rememberLazyListState()
 						LaunchedEffect(selected) {
 							chipState.animateScrollToItem(layout.order.indexOf(selected).coerceAtLeast(0))
@@ -432,7 +458,7 @@ internal fun DetailsLayoutEditor(
 								.padding(start = 16.dp, end = 16.dp, top = 4.dp)
 						) {
 							OutlinedButton(onClick = onCancel) { Text(stringResource(CoreR.string.core_ui_mega_details_layout_cancel)) }
-							Button(onClick = { onSave(layout, showEmpty) }) { Text(stringResource(CoreR.string.core_ui_mega_details_layout_save)) }
+							Button(onClick = { onSave(scoped.layouts, showEmpty) }) { Text(stringResource(CoreR.string.core_ui_mega_details_layout_save)) }
 						}
 					}
 				}
@@ -522,10 +548,120 @@ private fun EmptyBlockPlaceholder(block: DetailsBlock) {
 	}
 }
 
+/** Ein Fach zur Auswahl bei „Gilt für“ */
+internal data class SubjectChoice(val short: String, val long: String)
+
+/** Fächer für „Gilt für“: das Fach der offenen Stunde zuerst, dann die eigenen Fächer nach Namen */
+internal fun subjectChoices(current: Period?, mine: List<Element>?): List<SubjectChoice> {
+	val list = LinkedHashMap<String, SubjectChoice>()
+	current?.subjects?.forEach { list[it.shortName] = SubjectChoice(it.shortName, it.longName.ifBlank { it.shortName }) }
+	mine.orEmpty().sortedBy { it.longName.ifBlank { it.shortName }.lowercase() }.forEach {
+		if (it.shortName !in list) list[it.shortName] = SubjectChoice(it.shortName, it.longName.ifBlank { it.shortName })
+	}
+	return list.values.toList()
+}
+
+/** Gerade bearbeitete Anordnung: Standard oder die eines Fachs (Änderungen landen nur dort) */
+private class ScopedLayouts(initial: DetailsLayouts, subject: String?) {
+	var layouts by mutableStateOf(initial)
+	var subject by mutableStateOf(subject)
+
+	operator fun getValue(thisRef: Any?, property: KProperty<*>): DetailsLayout = layouts.forSubject(subject)
+	operator fun setValue(thisRef: Any?, property: KProperty<*>, value: DetailsLayout) {
+		layouts = layouts.with(subject, value)
+	}
+}
+
+/** „Gilt für: Alle Fächer / nur Biologie“ – mit Hinweis, was gerade bearbeitet wird */
+@Composable
+private fun ScopeRow(
+	scope: String?,
+	layouts: DetailsLayouts,
+	subjects: List<SubjectChoice>,
+	onScope: (String?) -> Unit,
+	onUseDefault: (String) -> Unit,
+) {
+	var open by remember { mutableStateOf(false) }
+	// auch Fächer mit eigener Anordnung, die gerade nicht im Stundenplan stehen
+	val all = subjects + layouts.subjects.keys.filter { key -> subjects.none { it.short == key } }.map { SubjectChoice(it, it) }
+	val name = all.firstOrNull { it.short == scope }?.long ?: scope
+	val allLabel = stringResource(R.string.feature_timetable_mega_layout_scope_all)
+	Column(Modifier.padding(start = 20.dp, end = 16.dp, bottom = 10.dp)) {
+		Row(verticalAlignment = Alignment.CenterVertically) {
+			Text(
+				stringResource(R.string.feature_timetable_mega_layout_scope),
+				style = MaterialTheme.typography.bodyLarge,
+				modifier = Modifier.padding(end = 12.dp)
+			)
+			Box(Modifier.weight(1f)) {
+				OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) {
+					Text(
+						if (scope == null) allLabel else name.orEmpty(),
+						maxLines = 1,
+						overflow = TextOverflow.Ellipsis,
+						modifier = Modifier.weight(1f)
+					)
+					Icon(Icons.Filled.ArrowDropDown, null)
+				}
+				DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+					DropdownMenuItem(
+						text = { Text(allLabel, fontWeight = if (scope == null) FontWeight.Bold else null) },
+						onClick = {
+							onScope(null)
+							open = false
+						}
+					)
+					if (all.isNotEmpty()) HorizontalDivider()
+					all.forEach { choice ->
+						DropdownMenuItem(
+							text = { Text(choice.long, fontWeight = if (choice.short == scope) FontWeight.Bold else null) },
+							trailingIcon = if (layouts.hasOwn(choice.short)) {
+								{
+									Text(
+										stringResource(R.string.feature_timetable_mega_layout_scope_custom_mark),
+										style = MaterialTheme.typography.labelMedium,
+										color = MaterialTheme.colorScheme.primary
+									)
+								}
+							} else null,
+							onClick = {
+								onScope(choice.short)
+								open = false
+							}
+						)
+					}
+				}
+			}
+		}
+		Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+			Text(
+				when {
+					scope == null -> stringResource(R.string.feature_timetable_mega_layout_scope_all_desc)
+					layouts.hasOwn(scope) -> stringResource(R.string.feature_timetable_mega_layout_scope_own, name.orEmpty())
+					else -> stringResource(R.string.feature_timetable_mega_layout_scope_new, name.orEmpty())
+				},
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				modifier = Modifier.weight(1f)
+			)
+			if (scope != null && layouts.hasOwn(scope)) {
+				TextButton(onClick = { onUseDefault(scope) }) {
+					Text(stringResource(R.string.feature_timetable_mega_layout_use_default), maxLines = 1)
+				}
+			}
+		}
+		HorizontalDivider(Modifier.padding(top = 6.dp))
+	}
+}
+
 /** Editor als Vollbild über den Stunden-Details (mit der gerade offenen Stunde als Vorschau) */
 @Composable
 internal fun DetailsLayoutEditorDialog(
-	initial: DetailsLayout,
+	initial: DetailsLayouts,
+	/** Fach, dessen Anordnung zuerst offen ist (null = Standard für alle Fächer) */
+	initialSubject: String?,
+	/** Fächer für „Gilt für“ */
+	subjects: List<SubjectChoice>,
 	initialShowEmpty: Boolean,
 	period: Period,
 	details: LessonDetailsState?,
@@ -533,7 +669,7 @@ internal fun DetailsLayoutEditorDialog(
 	lateness: TeacherLatenessData?,
 	latenessEnabled: Boolean,
 	onDismiss: () -> Unit,
-	onSave: (DetailsLayout, Boolean) -> Unit,
+	onSave: (DetailsLayouts, Boolean) -> Unit,
 ) {
 	Dialog(
 		onDismissRequest = onDismiss,
@@ -541,6 +677,8 @@ internal fun DetailsLayoutEditorDialog(
 	) {
 		DetailsLayoutEditor(
 			initial = initial,
+			initialSubject = initialSubject,
+			subjects = subjects,
 			initialShowEmpty = initialShowEmpty,
 			period = period,
 			details = details,
@@ -548,8 +686,8 @@ internal fun DetailsLayoutEditorDialog(
 			lateness = lateness,
 			latenessEnabled = latenessEnabled,
 			onCancel = onDismiss,
-			onSave = { layout, showEmpty ->
-				onSave(layout, showEmpty)
+			onSave = { layouts, showEmpty ->
+				onSave(layouts, showEmpty)
 				onDismiss()
 			}
 		)

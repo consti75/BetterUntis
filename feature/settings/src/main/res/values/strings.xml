@@ -937,7 +937,7 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_lateness_enable">Use teacher lateness</string>
     <string name="feature_settings_mega_lateness_enable_desc">Off: no card in the lesson details, no tile under “More” and no question at the start of a lesson. Times you already saved are kept.</string>
     <string name="feature_settings_mega_details_layout">Arrange lesson details</string>
-    <string name="feature_settings_mega_details_layout_desc">Order of the cards and which ones are shown</string>
+    <string name="feature_settings_mega_details_layout_desc">Order, width and size of the cards – for all subjects or just one</string>
     <string name="feature_settings_mega_search_ai_best">Best matches</string>
     <string name="feature_settings_mega_search_ai_preparing">AI search is getting ready …</string>
     <string name="feature_settings_mega_ai_category_search">Settings search</string>

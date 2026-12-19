@@ -57,6 +57,7 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 	private val userSettingsDataSource: com.sapuseven.untis.core.datastore.UserSettingsDataSource,
 	private val noteRepository: com.sapuseven.untis.core.domain.notes.LessonNoteRepository,
 	private val noteReminders: com.sapuseven.untis.core.domain.notes.LessonNoteReminderController,
+	private val getOwnSubjects: com.sapuseven.untis.core.domain.timetable.GetOwnSubjectsUseCase,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -155,20 +156,32 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 		.map { it.teacherLatenessEnabled }
 		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
 
-	/** MEGA Untis: Reihenfolge/Sichtbarkeit der Blöcke (null = Einstellungen noch nicht geladen) */
-	val detailsLayout: StateFlow<com.sapuseven.untis.core.ui.mega.DetailsLayout?> = userSettingsDataSource.getSettings()
-		.map { com.sapuseven.untis.core.ui.mega.DetailsLayout.parse(it.detailsLayout) }
+	/** MEGA Untis: Anordnung der Blöcke – Standard und je Fach (null = Einstellungen noch nicht geladen) */
+	val detailsLayouts: StateFlow<com.sapuseven.untis.core.ui.mega.DetailsLayouts?> = userSettingsDataSource.getSettings()
+		.map { com.sapuseven.untis.core.ui.mega.DetailsLayouts.parse(it.detailsLayout, it.detailsLayoutSubjects) }
 		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+	/** Fächer aus dem eigenen Stundenplan (für „Gilt für“ im Editor); null = noch nicht geladen */
+	private val _mySubjects = MutableStateFlow<List<com.sapuseven.untis.core.model.timetable.Element>?>(null)
+	val mySubjects: StateFlow<List<com.sapuseven.untis.core.model.timetable.Element>?> = _mySubjects
+
+	fun loadMySubjects() {
+		if (_mySubjects.value != null) return
+		viewModelScope.launch {
+			_mySubjects.value = runCatching { getOwnSubjects(userRepository.getActiveUser()) }.getOrDefault(emptyList())
+		}
+	}
 
 	/** MEGA Untis: leere Karten trotzdem zeigen (Standard: ausgeblendet) */
 	val detailsShowEmpty: StateFlow<Boolean> = userSettingsDataSource.getSettings()
 		.map { it.detailsShowEmpty }
 		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
-	fun saveDetailsLayout(layout: com.sapuseven.untis.core.ui.mega.DetailsLayout, showEmpty: Boolean) {
+	fun saveDetailsLayout(layouts: com.sapuseven.untis.core.ui.mega.DetailsLayouts, showEmpty: Boolean) {
 		viewModelScope.launch {
 			userSettingsDataSource.updateSettings {
-				detailsLayout = layout.serialize()
+				detailsLayout = layouts.standard.serialize()
+				detailsLayoutSubjects = layouts.serializeSubjects()
 				detailsShowEmpty = showEmpty
 			}
 		}

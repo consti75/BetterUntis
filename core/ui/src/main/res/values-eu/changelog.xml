@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_13">
+        <item>Klasearen xehetasunak ikasgaika: zure antolaketa ikasgai guztien lehenetsia da – eta orain ikasgai jakinetarako antolaketa propioa egin dezakezu, han bakarrik aplikatzen dena</item>
+        <item>Editorean «Honi aplikatzen zaio» atalean aukeratzen duzu lehenetsia edo ikasgai bakar bat aldatzen duzun. Antolaketa propioa duten ikasgaiek «propioa» marka dute</item>
+        <item>«Erabili lehenetsia» botoiak ikasgai baten antolaketa propioa kentzen du berriro – ikasgaiak lehenetsiari jarraitzen dio orduan</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_12">
         <item>Klasearen xehetasunak libreki antolatu: zuzeneko aurrebistan, eutsi txartel bati eta arrastatu hatzarekin – eskuineko heldulekua arrastatuz ⅓, ½, ⅔ edo zabalera osokoa bihurtzen da. Txartel estuak bata bestearen ondoan geratzen dira</item>
         <item>Irakaslea, taldea eta gela orain hiru bloke bereizi dira – bakoitza bere aldetik mugitu, tamainaz aldatu eta ezkutatu daiteke</item>

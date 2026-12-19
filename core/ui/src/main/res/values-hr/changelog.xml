@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_13">
+        <item>Detalji sata po predmetu: tvoj raspored je zadani za sve predmete – a za pojedine predmete sada možeš napraviti vlastiti raspored koji vrijedi samo za njih</item>
+        <item>U uređivaču pod „Vrijedi za” biraš mijenjaš li zadani raspored ili samo jedan predmet. Predmeti s vlastitim rasporedom označeni su s „vlastiti”</item>
+        <item>„Koristi zadano” ponovno uklanja vlastiti raspored predmeta – predmet tada opet slijedi zadani</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_12">
         <item>Slobodno rasporedi detalje sata: u pregledu uživo drži karticu i povuci je prstom – povlačenjem ručke desno postaje široka ⅓, ½, ⅔ ili cijela. Uske kartice stoje jedna uz drugu</item>
         <item>Nastavnik, razred i učionica sada su tri zasebna bloka – svaki se može zasebno pomicati, mijenjati veličinu i skrivati</item>

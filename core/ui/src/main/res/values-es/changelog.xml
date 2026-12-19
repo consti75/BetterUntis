@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_13">
+        <item>Detalles de la clase por asignatura: tu disposición es la predeterminada para todas las asignaturas, y ahora puedes crear para asignaturas concretas una disposición propia que solo se aplica allí</item>
+        <item>En el editor eliges en «Se aplica a» si cambias la predeterminada o solo una asignatura. Las asignaturas con disposición propia están marcadas con «propia»</item>
+        <item>«Usar predeterminada» quita de nuevo la disposición propia de una asignatura: la asignatura vuelve a seguir la predeterminada</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_12">
         <item>Ordena los detalles de la clase con libertad: en la vista previa en vivo, mantén pulsada una tarjeta y arrástrala con el dedo; arrastra el tirador de la derecha para hacerla de ⅓, ½, ⅔ o de ancho completo. Las tarjetas estrechas quedan una al lado de otra</item>
         <item>Profesor, clase y aula son ahora tres bloques separados: cada uno se puede mover, cambiar de tamaño y ocultar por sí solo</item>

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_13">
+        <item>Détails du cours par matière : ta disposition est celle par défaut pour toutes les matières – et pour certaines matières, tu peux maintenant créer une disposition propre qui ne s’applique qu’à elles</item>
+        <item>Dans l’éditeur, choisis sous « S’applique à » si tu modifies la disposition par défaut ou une seule matière. Les matières avec une disposition propre sont marquées « propre »</item>
+        <item>« Utiliser par défaut » supprime la disposition propre d’une matière – elle suit alors de nouveau la disposition par défaut</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_12">
         <item>Organise librement les détails du cours : dans l’aperçu en direct, maintiens une carte et fais-la glisser avec le doigt – la poignée à droite la rend large d’⅓, ½, ⅔ ou pleine largeur. Les cartes étroites se placent côte à côte</item>
         <item>Enseignant, classe et salle sont maintenant trois blocs séparés – chacun peut être déplacé, redimensionné et masqué séparément</item>

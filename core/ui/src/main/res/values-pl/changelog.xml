@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_13">
+        <item>Szczegóły lekcji według przedmiotu: twój układ jest domyślny dla wszystkich przedmiotów – a dla pojedynczych przedmiotów możesz teraz zrobić własny układ, który obowiązuje tylko tam</item>
+        <item>W edytorze w „Dotyczy” wybierasz, czy zmieniasz układ domyślny, czy tylko jeden przedmiot. Przedmioty z własnym układem są oznaczone jako „własny”</item>
+        <item>„Użyj domyślnego” usuwa własny układ przedmiotu – przedmiot znów korzysta z układu domyślnego</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_12">
         <item>Swobodnie układaj szczegóły lekcji: w podglądzie na żywo przytrzymaj kartę i przeciągnij ją palcem – uchwyt po prawej zmienia szerokość na ⅓, ½, ⅔ lub całą. Wąskie karty stoją obok siebie</item>
         <item>Nauczyciel, klasa i sala to teraz trzy osobne bloki – każdy można osobno przesuwać, zmieniać jego rozmiar i ukrywać</item>

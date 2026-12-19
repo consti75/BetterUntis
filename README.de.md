@@ -62,7 +62,7 @@ im Schulalltag kommen von mir.
 - Wochenansicht; Vertretungen, Raumänderungen, Ausfälle und Prüfungen sind farbig markiert
 - Oben die aktuelle und die nächste Stunde mit Restzeit, dazu ein Ferien-Countdown
 - Stunden-Details mit Lehrstoff, Hausaufgaben und Links; eigene Notizen zu einer Stunde, auf Wunsch mit Erinnerung
-- Karten der Stunden-Details mit Live-Vorschau frei anordnen: mit dem Finger verschieben, ⅓, ½, ⅔ oder ganz breit machen und in der Größe ändern – Lehrkraft, Klasse und Raum sind eigene Karten; leere Karten bleiben weg
+- Karten der Stunden-Details mit Live-Vorschau frei anordnen: mit dem Finger verschieben, ⅓, ½, ⅔ oder ganz breit machen und in der Größe ändern – Lehrkraft, Klasse und Raum sind eigene Karten; ein Standard für alle Fächer plus eigene Anordnung für einzelne Fächer; leere Karten bleiben weg
 - Eigene Farben und Bilder pro Fach, viele Farbpaletten, Fächer ausblenden
 - Widgets für den Startbildschirm
 

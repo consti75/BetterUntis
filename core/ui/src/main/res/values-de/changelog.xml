@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_13">
+        <item>Stunden-Details je Fach: deine Anordnung ist der Standard für alle Fächer – und für einzelne Fächer kannst du jetzt eine eigene Anordnung machen, die nur dort gilt</item>
+        <item>Im Editor wählst du bei „Gilt für“, ob du den Standard oder nur ein Fach änderst. Fächer mit eigener Anordnung sind mit „eigene“ markiert</item>
+        <item>„Standard nehmen“ entfernt die eigene Anordnung eines Fachs wieder – das Fach richtet sich dann wieder nach dem Standard</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_12">
         <item>Stunden-Details frei anordnen: in der Live-Vorschau eine Karte gedrückt halten und mit dem Finger verschieben – am Griff rechts ziehen macht sie ⅓, ½, ⅔ oder ganz breit. Schmale Karten stehen nebeneinander</item>
         <item>Lehrkraft, Klasse und Raum sind jetzt drei einzelne Blöcke – jeder lässt sich für sich verschieben, in der Größe ändern und ausblenden</item>

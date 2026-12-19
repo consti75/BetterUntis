@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_13">
+        <item>Derse göre ders ayrıntıları: düzenin tüm dersler için varsayılandır – ve artık tek tek dersler için yalnızca orada geçerli olan kendi düzenini oluşturabilirsin</item>
+        <item>Düzenleyicide “Uygulandığı yer” altında varsayılanı mı yoksa yalnızca bir dersi mi değiştirdiğini seçersin. Kendi düzeni olan dersler “özel” olarak işaretlenir</item>
+        <item>“Varsayılanı kullan” bir dersin kendi düzenini yeniden kaldırır – ders sonra yine varsayılanı izler</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_12">
         <item>Ders ayrıntılarını serbestçe düzenle: canlı önizlemede bir kartı basılı tut ve parmağınla sürükle – sağdaki tutamaçla ⅓, ½, ⅔ veya tam genişlikte olur. Dar kartlar yan yana durur</item>
         <item>Öğretmen, sınıf ve derslik artık üç ayrı blok – her biri ayrı ayrı taşınabilir, boyutu değiştirilebilir ve gizlenebilir</item>

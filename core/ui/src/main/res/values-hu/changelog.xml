@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_13">
+        <item>Óra részletei tantárgyanként: az elrendezésed az alapértelmezett minden tantárgyra – egyes tantárgyakhoz pedig most saját elrendezést készíthetsz, amely csak ott érvényes</item>
+        <item>A szerkesztőben az „Erre vonatkozik” résznél választod ki, hogy az alapértelmezettet vagy csak egy tantárgyat módosítasz. A saját elrendezésű tantárgyak „saját” jelölést kapnak</item>
+        <item>Az „Alapértelmezett” gomb újra eltávolítja egy tantárgy saját elrendezését – a tantárgy ezután ismét az alapértelmezettet követi</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_12">
         <item>Az óra részletei szabadon rendezhetők: az élő előnézetben tarts lenyomva egy kártyát, és húzd az ujjaddal – a jobb oldali fogantyúval ⅓, ½, ⅔ vagy teljes szélességű lesz. A keskeny kártyák egymás mellé kerülnek</item>
         <item>A tanár, az osztály és a terem mostantól három külön blokk – mindegyik külön mozgatható, átméretezhető és elrejthető</item>

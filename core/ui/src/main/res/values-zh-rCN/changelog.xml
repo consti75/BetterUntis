@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_13">
+        <item>按科目设置课程详情：你的排列是所有科目的默认设置——现在还可以为单个科目设置仅在该科目生效的单独排列</item>
+        <item>在编辑器的“适用于”中选择修改默认设置还是只修改某个科目。有单独排列的科目标有“单独”</item>
+        <item>“使用默认”会再次删除某个科目的单独排列——该科目随后重新使用默认设置</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_12">
         <item>自由排列课程详情：在实时预览中长按卡片并用手指拖动——拖动右侧手柄可设为 ⅓、½、⅔ 或整行宽。窄卡片并排显示</item>
         <item>教师、班级和教室现在是三个独立的块——每个都可以单独移动、调整大小和隐藏</item>

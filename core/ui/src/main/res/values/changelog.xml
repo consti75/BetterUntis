@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_13">
+        <item>Lesson details per subject: the layout you set is the default for all subjects – and for single subjects you can now make their own layout that only applies there</item>
+        <item>In the editor, choose under “Applies to” whether you are changing the default or just one subject. Subjects with their own layout are marked “own”</item>
+        <item>“Use default” removes a subject\'s own layout again – the subject then follows the default</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_12">
         <item>Arrange lesson details freely: in the live preview, hold a card and drag it with your finger – drag the handle on the right to make it ⅓, ½, ⅔ or full width. Narrow cards sit side by side</item>
         <item>Teacher, class and room are now three separate blocks – each one can be moved, resized and hidden on its own</item>

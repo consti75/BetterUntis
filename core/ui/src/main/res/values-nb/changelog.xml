@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_2_9_13">
+        <item>Timedetaljer per fag: oppstillingen din er standard for alle fag – og for enkeltfag kan du nå lage en egen oppstilling som bare gjelder der</item>
+        <item>I redigeringen velger du under «Gjelder for» om du endrer standarden eller bare ett fag. Fag med egen oppstilling er merket «egen»</item>
+        <item>«Bruk standard» fjerner den egne oppstillingen for et fag igjen – faget følger da standarden igjen</item>
+    </string-array>
     <string-array name="core_ui_changelog_2_9_12">
         <item>Ordne timedetaljene fritt: i forhåndsvisningen holder du inne et kort og drar det med fingeren – dra håndtaket til høyre for å gjøre det ⅓, ½, ⅔ eller helt bredt. Smale kort står ved siden av hverandre</item>
         <item>Lærer, klasse og rom er nå tre separate blokker – hver kan flyttes, endre størrelse og skjules for seg</item>

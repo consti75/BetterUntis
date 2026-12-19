@@ -99,7 +99,10 @@ class DemoServerTest {
 		val response = rest.getTimetableEntries(monday.toString(), monday.plus(DatePeriod(days = 4)).toString(), DemoData.STUDENT_ID)
 		assertEquals(200, response.status)
 		val periods = RestTimetableMapper.toPeriods(TimetableEntriesResponse.parse(response.body), emptyList())
-		if (!data.isHoliday(monday)) {
+		// Ferien können mitten in der Woche beginnen (z. B. Weihnachten) – nur volle Schulwochen voll prüfen
+		val schoolDays = (0..4).count { !data.isHoliday(monday.plus(DatePeriod(days = it))) }
+		if (schoolDays in 1..4) assertTrue(periods.size >= schoolDays * 5, "Stunden: ${periods.size} an $schoolDays Schultagen")
+		if (schoolDays == 5) {
 			assertTrue(periods.size >= 25, "Stunden: ${periods.size}")
 			assertTrue(periods.any { PeriodState.CANCELLED in it.states })
 			assertTrue(periods.any { PeriodState.EXAM in it.states })

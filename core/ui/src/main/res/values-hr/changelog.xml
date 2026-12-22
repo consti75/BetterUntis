@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_1">
+        <item>Ocjene: ako nastavnik kaže samo „otprilike 2 do 3”, sada možeš upisati upravo to – odaberi ocjenu, a zatim „2–3” pored +, točno i −</item>
+        <item>Ocjena poput „2–3” u prosjeku se računa kao 2,5 i svugdje se prikazuje kao „2–3”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_0">
         <item>Veliko ažuriranje: sve iz testnih verzija 2.9.1 do 2.9.13 u jednoj stabilnoj verziji</item>
         <item>Slobodno rasporedi detalje sata uz pregled uživo: povlači kartice prstom, napravi ih širokima ⅓, ½, ⅔ ili cijelima i mijenjaj im veličinu – jedan zadani raspored za sve predmete i vlastiti raspored za pojedine predmete</item>

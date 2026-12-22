@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_1">
+        <item>Noten: Sagt die Lehrkraft nur „so 2 bis 3“, kannst du genau das jetzt eintragen – Note wählen und dann „2–3“ neben +, glatt und −</item>
+        <item>Eine Note wie „2–3“ zählt im Schnitt als 2,5 und wird überall als „2–3“ angezeigt</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_0">
         <item>Das große Update: alles aus den Test-Versionen 2.9.1 bis 2.9.13 in einer stabilen Version</item>
         <item>Stunden-Details frei anordnen mit Live-Vorschau: Karten mit dem Finger verschieben, ⅓, ½, ⅔ oder ganz breit machen und in der Größe ändern – ein Standard für alle Fächer plus eigene Anordnung für einzelne Fächer</item>

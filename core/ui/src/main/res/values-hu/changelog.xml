@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_1">
+        <item>Jegyek: ha a tanár csak annyit mond, hogy „kb. 2-3”, most pontosan ezt írhatod be – válaszd ki a jegyet, majd a „2–3” gombot a +, kerek és − mellett</item>
+        <item>Egy „2–3” jegy az átlagban 2,5-nek számít, és mindenhol „2–3”-ként jelenik meg</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_0">
         <item>A nagy frissítés: minden a 2.9.1–2.9.13 tesztverziókból egy stabil verzióban</item>
         <item>Az óra részletei szabadon rendezhetők élő előnézettel: húzd a kártyákat az ujjaddal, legyenek ⅓, ½, ⅔ vagy teljes szélességűek, és változtasd a méretüket – egy alapértelmezett minden tantárgyra, plusz saját elrendezés egyes tantárgyakhoz</item>

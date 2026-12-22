@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_1">
+        <item>Notak: irakasleak «2 eta 3 artean» bakarrik esaten badu, orain hori zehazki idatz dezakezu – aukeratu nota eta gero «2–3» +, zehatza eta − ondoan</item>
+        <item>«2–3» bezalako nota bat 2,5 gisa zenbatzen da batez bestekoan eta leku guztietan «2–3» gisa erakusten da</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_0">
         <item>Eguneratze handia: 2.9.1etik 2.9.13ra arteko proba-bertsioetako guztia bertsio egonkor batean</item>
         <item>Klasearen xehetasunak libreki antolatu zuzeneko aurrebistarekin: arrastatu txartelak hatzarekin, egin ⅓, ½, ⅔ edo zabalera osokoak eta aldatu tamaina – lehenetsi bat ikasgai guztientzat eta antolaketa propioa ikasgai jakinetarako</item>

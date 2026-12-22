@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_1">
+        <item>成绩：如果老师只说“大概 2 到 3 分”，现在可以照实记录——先选分数，再选 +、整分和 − 旁边的“2–3”</item>
+        <item>像“2–3”这样的成绩在平均分中按 2.5 计算，并在所有地方显示为“2–3”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_0">
         <item>重大更新：测试版 2.9.1 至 2.9.13 的全部内容合并为一个稳定版</item>
         <item>通过实时预览自由排列课程详情：用手指拖动卡片，设为 ⅓、½、⅔ 或整行宽并调整大小——所有科目共用一个默认排列，单个科目还可单独排列</item>

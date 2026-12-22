@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_1">
+        <item>Grades: when a teacher only says “something like 2 to 3”, you can now enter exactly that – choose the grade and then “2–3” next to +, plain and −</item>
+        <item>A grade like “2–3” counts as 2.5 in the average and is shown as “2–3” everywhere</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_0">
         <item>The big update: everything from the test versions 2.9.1 to 2.9.13 in one stable version</item>
         <item>Arrange lesson details freely with a live preview: drag cards with your finger, make them ⅓, ½, ⅔ or full width and change their size – one default for all subjects plus your own layout for single subjects</item>

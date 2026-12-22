@@ -75,7 +75,7 @@ im Schulalltag kommen von mir.
 **Schule**
 - Hausaufgaben nach Fälligkeit, zum Abhaken – auch eigene Hausaufgaben eintragen
 - Prüfungen mit Countdown, auch selbst eingetragene
-- Noten pro Fach mit Schnitt, voraussichtlicher Zeugnisnote und Notenrechner („Was brauche ich?“)
+- Noten pro Fach mit Schnitt, voraussichtlicher Zeugnisnote und Notenrechner („Was brauche ich?“); ungefähre Noten wie „2–3“ lassen sich auch eintragen
 - Noten nach Halbjahren getrennt; frühere Halbjahre und Schuljahre bleiben abrufbar
 - Erkennt das Bundesland der Schule und zeigt dessen Feiertage und Zeugnistermin (alle 16 Länder, änderbar)
 - Fehlzeiten mit Summen nach Grund

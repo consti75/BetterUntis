@@ -73,7 +73,7 @@ everyday school life are mine.
 **School**
 - Homework sorted by due date, to tick off – you can add your own homework too
 - Exams with a countdown, including ones you add yourself
-- Grades per subject with average, expected report grade and a grade calculator ("What do I need?")
+- Grades per subject with average, expected report grade and a grade calculator ("What do I need?"); vague grades like "2–3" can be entered too
 - Grades split into half-years; earlier half-years and school years stay available
 - Recognises the German state of your school and shows its public holidays and report day (all 16 states, can be changed)
 - Absences with totals by reason

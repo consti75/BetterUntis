@@ -20,7 +20,7 @@ android {
 		applicationId = "de.consti75.stundenplan"
 		minSdk = 30
 		versionCode = (Date().time / 1000 / 60).toInt()
-		versionName = "3.0.0"
+		versionName = "3.0.1"
 	}
 
 	val keystoreFile = rootProject.file("app/release.keystore")

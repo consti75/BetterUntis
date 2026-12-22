@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_1">
+        <item>Karakterer: sier læreren bare «sånn 2 til 3», kan du nå føre inn akkurat det – velg karakteren og deretter «2–3» ved siden av +, rund og −</item>
+        <item>En karakter som «2–3» teller som 2,5 i snittet og vises som «2–3» overalt</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_0">
         <item>Den store oppdateringen: alt fra testversjonene 2.9.1 til 2.9.13 i én stabil versjon</item>
         <item>Ordne timedetaljene fritt med forhåndsvisning: dra kort med fingeren, gjør dem ⅓, ½, ⅔ eller helt brede og endre størrelsen – én standard for alle fag pluss egen oppstilling for enkeltfag</item>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_1">
+        <item>Notlar: öğretmen sadece “2 ile 3 arası gibi” diyorsa artık tam olarak bunu girebilirsin – notu seç, sonra +, tam ve − yanındaki “2–3”ü seç</item>
+        <item>“2–3” gibi bir not ortalamada 2,5 olarak sayılır ve her yerde “2–3” olarak gösterilir</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_0">
         <item>Büyük güncelleme: 2.9.1 ile 2.9.13 arasındaki test sürümlerindeki her şey tek bir kararlı sürümde</item>
         <item>Ders ayrıntılarını canlı önizlemeyle serbestçe düzenle: kartları parmağınla sürükle, ⅓, ½, ⅔ veya tam genişlikte yap ve boyutlarını değiştir – tüm dersler için bir varsayılan, tek tek dersler için kendi düzenin</item>

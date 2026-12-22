@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_1">
+        <item>Notas: si el profesor solo dice «más o menos entre 2 y 3», ahora puedes anotar exactamente eso: elige la nota y luego «2–3» junto a +, exacta y −</item>
+        <item>Una nota como «2–3» cuenta como 2,5 en la media y se muestra en todas partes como «2–3»</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_0">
         <item>La gran actualización: todo lo de las versiones de prueba 2.9.1 a 2.9.13 en una versión estable</item>
         <item>Ordena libremente los detalles de la clase con vista previa en vivo: arrastra las tarjetas con el dedo, hazlas de ⅓, ½, ⅔ o de ancho completo y cambia su tamaño; una disposición predeterminada para todas las asignaturas y una propia para asignaturas concretas</item>

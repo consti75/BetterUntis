@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_1">
+        <item>Oceny: jeśli nauczyciel mówi tylko „tak 2 do 3”, możesz teraz wpisać dokładnie to – wybierz ocenę, a potem „2–3” obok +, równo i −</item>
+        <item>Ocena taka jak „2–3” liczy się do średniej jako 2,5 i wszędzie jest wyświetlana jako „2–3”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_0">
         <item>Wielka aktualizacja: wszystko z wersji testowych od 2.9.1 do 2.9.13 w jednej stabilnej wersji</item>
         <item>Swobodnie układaj szczegóły lekcji z podglądem na żywo: przeciągaj karty palcem, ustawiaj szerokość ⅓, ½, ⅔ lub całą i zmieniaj ich rozmiar – jeden układ domyślny dla wszystkich przedmiotów i własny układ dla pojedynczych przedmiotów</item>

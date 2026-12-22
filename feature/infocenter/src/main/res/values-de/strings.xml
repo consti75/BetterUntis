@@ -607,4 +607,6 @@
     <string name="feature_infocenter_mega_homework_delete">Hausaufgabe löschen</string>
     <string name="feature_infocenter_mega_homework_delete_text">Diese selbst eingetragene Hausaufgabe löschen?</string>
     <string name="feature_infocenter_mega_homework_empty_own">Keine Hausaufgaben. Mit + kannst du selbst welche eintragen.</string>
+    <string name="feature_infocenter_mega_grade_between">zwischen</string>
+    <string name="feature_infocenter_mega_grade_between_hint">„%1$s“ zählt im Schnitt als %2$s</string>
 </resources>

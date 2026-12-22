@@ -205,4 +205,6 @@
 	<string name="feature_infocenter_mega_homework_delete">Supprimer le devoir</string>
 	<string name="feature_infocenter_mega_homework_delete_text">Supprimer ce devoir que tu as ajouté toi-même ?</string>
 	<string name="feature_infocenter_mega_homework_empty_own">Pas de devoirs. Touche + pour ajouter les tiens.</string>
+	<string name="feature_infocenter_mega_grade_between">entre</string>
+	<string name="feature_infocenter_mega_grade_between_hint">« %1$s » compte comme %2$s dans la moyenne</string>
 </resources>

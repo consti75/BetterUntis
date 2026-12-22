@@ -206,4 +206,6 @@
 	<string name="feature_infocenter_mega_homework_delete">Izbriši zadaću</string>
 	<string name="feature_infocenter_mega_homework_delete_text">Izbrisati ovu zadaću koju si sam/a dodao/la?</string>
 	<string name="feature_infocenter_mega_homework_empty_own">Nema zadaća. Dodirni + za dodavanje vlastitih.</string>
+	<string name="feature_infocenter_mega_grade_between">između</string>
+	<string name="feature_infocenter_mega_grade_between_hint">„%1$s” se u prosjeku računa kao %2$s</string>
 </resources>

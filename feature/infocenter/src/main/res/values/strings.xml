@@ -628,4 +628,6 @@
     <string name="feature_infocenter_mega_homework_delete">Delete homework</string>
     <string name="feature_infocenter_mega_homework_delete_text">Delete this homework you added yourself?</string>
     <string name="feature_infocenter_mega_homework_empty_own">No homework. Tap + to add your own.</string>
+    <string name="feature_infocenter_mega_grade_between">between</string>
+    <string name="feature_infocenter_mega_grade_between_hint">“%1$s” counts as %2$s in the average</string>
 </resources>

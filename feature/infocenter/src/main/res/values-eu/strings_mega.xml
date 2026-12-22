@@ -211,4 +211,6 @@
 	<string name="feature_infocenter_mega_homework_delete">Etxeko lana ezabatu</string>
 	<string name="feature_infocenter_mega_homework_delete_text">Zuk gehitutako etxeko lan hau ezabatu?</string>
 	<string name="feature_infocenter_mega_homework_empty_own">Ez dago etxeko lanik. Ukitu + zureak gehitzeko.</string>
+	<string name="feature_infocenter_mega_grade_between">artean</string>
+	<string name="feature_infocenter_mega_grade_between_hint">«%1$s» %2$s gisa zenbatzen da batez bestekoan</string>
 </resources>

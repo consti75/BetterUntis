@@ -204,4 +204,6 @@
 	<string name="feature_infocenter_mega_homework_delete">删除作业</string>
 	<string name="feature_infocenter_mega_homework_delete_text">删除这项你自己添加的作业？</string>
 	<string name="feature_infocenter_mega_homework_empty_own">没有作业。点按 + 添加你自己的作业。</string>
+	<string name="feature_infocenter_mega_grade_between">之间</string>
+	<string name="feature_infocenter_mega_grade_between_hint">“%1$s”在平均分中按 %2$s 计算</string>
 </resources>

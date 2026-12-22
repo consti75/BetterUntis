@@ -34,7 +34,7 @@ enum class GradeType(val written: Boolean) {
  *
  * @property subject Kurzname des Fachs (wie im Stundenplan)
  * @property subjectLong Langname des Fachs
- * @property value Note als Zahl: 1 = sehr gut … 6 = ungenügend, 2+ = 1.75, 2- = 2.25
+ * @property value Note als Zahl: 1 = sehr gut … 6 = ungenügend, 2+ = 1.75, 2- = 2.25, 2–3 = 2.5
  */
 @Serializable
 data class Grade(

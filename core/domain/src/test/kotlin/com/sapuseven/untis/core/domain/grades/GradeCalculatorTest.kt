@@ -77,6 +77,9 @@ class GradeCalculatorTest {
 		assertEquals("2+", GradeCalculator.format(1.75))
 		assertEquals("2-", GradeCalculator.format(2.25))
 		assertEquals("3", GradeCalculator.format(3.0))
+		// „zwischen 2 und 3“ – zählt als 2,5
+		assertEquals("2–3", GradeCalculator.format(2.5))
+		assertEquals("1–2", GradeCalculator.format(1.5))
 		assertEquals("2,40", GradeCalculator.format(2.4))
 	}
 

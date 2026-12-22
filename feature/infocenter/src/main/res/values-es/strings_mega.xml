@@ -208,4 +208,6 @@
 	<string name="feature_infocenter_mega_homework_delete">Eliminar deberes</string>
 	<string name="feature_infocenter_mega_homework_delete_text">¿Eliminar estos deberes que añadiste tú?</string>
 	<string name="feature_infocenter_mega_homework_empty_own">No hay deberes. Toca + para añadir los tuyos.</string>
+	<string name="feature_infocenter_mega_grade_between">entre</string>
+	<string name="feature_infocenter_mega_grade_between_hint">«%1$s» cuenta como %2$s en la media</string>
 </resources>

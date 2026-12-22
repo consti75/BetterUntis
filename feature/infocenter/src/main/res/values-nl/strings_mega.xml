@@ -211,4 +211,6 @@
 	<string name="feature_infocenter_mega_homework_delete">Huiswerk verwijderen</string>
 	<string name="feature_infocenter_mega_homework_delete_text">Dit zelf toegevoegde huiswerk verwijderen?</string>
 	<string name="feature_infocenter_mega_homework_empty_own">Geen huiswerk. Tik op + om zelf iets toe te voegen.</string>
+	<string name="feature_infocenter_mega_grade_between">tussen</string>
+	<string name="feature_infocenter_mega_grade_between_hint">‘%1$s’ telt in het gemiddelde als %2$s</string>
 </resources>

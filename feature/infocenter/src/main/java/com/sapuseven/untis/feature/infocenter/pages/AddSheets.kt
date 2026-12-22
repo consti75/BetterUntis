@@ -90,6 +90,9 @@ private val ORAL_GRADE_TYPES = listOf(GradeType.ORAL, GradeType.PRESENTATION, Gr
 private val WRITTEN_GRADE_TYPES = listOf(GradeType.WRITTEN)
 private val EXAM_TYPES = listOf(GradeType.WRITTEN, GradeType.SHORT_TEST, GradeType.VOCAB, GradeType.PRESENTATION, GradeType.ORAL, GradeType.OTHER)
 
+/** Tendenz „zwischen zwei Noten“ (z. B. 2–3) */
+private const val BETWEEN = 2
+
 /** Eingabe einer neuen Note (MEGA Untis) */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -108,7 +111,7 @@ fun AddGradeSheet(
 	}
 	var type by rememberSaveable { mutableStateOf(GradeType.ORAL) }
 	var grade by rememberSaveable { mutableIntStateOf(0) }
-	var tendency by rememberSaveable { mutableIntStateOf(0) } // -1 = plus (besser), 0 = glatt, 1 = minus
+	var tendency by rememberSaveable { mutableIntStateOf(0) } // -1 = plus (besser), 0 = glatt, 1 = minus, 2 = zwischen (z. B. 2–3)
 	var date by remember { mutableStateOf(today()) }
 	var note by rememberSaveable { mutableStateOf("") }
 
@@ -158,7 +161,11 @@ fun AddGradeSheet(
 						.clip(RoundedCornerShape(14.dp))
 						.background(if (selected) color else MaterialTheme.colorScheme.surfaceContainerHighest)
 						.border(2.dp, if (selected) color else Color.Transparent, RoundedCornerShape(14.dp))
-						.clickable { grade = n }
+						.clickable {
+							grade = n
+							// „6–7“ gibt es nicht
+							if (n == 6 && tendency == BETWEEN) tendency = 0
+						}
 				) {
 					Text(
 						"$n",
@@ -175,15 +182,35 @@ fun AddGradeSheet(
 				.fillMaxWidth()
 				.padding(top = 8.dp)
 		) {
-			listOf(-1 to "+", 0 to stringResource(R.string.feature_infocenter_mega_grade_plain), 1 to "−").forEachIndexed { index, (value, text) ->
+			// „2–3“: Lehrkräfte sagen oft nur ungefähr, zwischen welchen Noten es liegt – zählt als 2,5
+			val between = if (grade in 1..5) "$grade–${grade + 1}" else stringResource(R.string.feature_infocenter_mega_grade_between)
+			listOf(
+				-1 to "+",
+				0 to stringResource(R.string.feature_infocenter_mega_grade_plain),
+				1 to "−",
+				BETWEEN to between,
+			).forEachIndexed { index, (value, text) ->
 				SegmentedButton(
 					selected = tendency == value,
 					onClick = { tendency = value },
-					shape = SegmentedButtonDefaults.itemShape(index, 3),
+					enabled = value != BETWEEN || grade != 6,
+					shape = SegmentedButtonDefaults.itemShape(index, 4),
 					icon = {},
-					label = { Text(text) }
+					label = { Text(text, maxLines = 1) }
 				)
 			}
+		}
+		androidx.compose.animation.AnimatedVisibility(visible = tendency == BETWEEN && grade in 1..5) {
+			Text(
+				stringResource(
+					R.string.feature_infocenter_mega_grade_between_hint,
+					"$grade–${grade + 1}",
+					GradeCalculator.formatAverage(grade + 0.5).trimEnd('0')
+				),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				modifier = Modifier.padding(top = 6.dp, start = 4.dp)
+			)
 		}
 
 		SectionTitle(stringResource(R.string.feature_infocenter_mega_date))
@@ -199,7 +226,7 @@ fun AddGradeSheet(
 				.padding(top = 12.dp)
 		)
 
-		val value = grade + tendency * 0.25
+		val value = if (tendency == BETWEEN) grade + 0.5 else grade + tendency * 0.25
 		Button(
 			enabled = subject != null && grade > 0,
 			onClick = {

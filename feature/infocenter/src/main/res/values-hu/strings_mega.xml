@@ -200,4 +200,6 @@
 	<string name="feature_infocenter_mega_homework_delete">Házi feladat törlése</string>
 	<string name="feature_infocenter_mega_homework_delete_text">Törlöd ezt a saját magad által felvett házi feladatot?</string>
 	<string name="feature_infocenter_mega_homework_empty_own">Nincs házi feladat. Koppints a + gombra, hogy saját feladatot adj hozzá.</string>
+	<string name="feature_infocenter_mega_grade_between">között</string>
+	<string name="feature_infocenter_mega_grade_between_hint">A(z) „%1$s” az átlagban %2$s-nek számít</string>
 </resources>

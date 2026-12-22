@@ -74,13 +74,15 @@ object GradeCalculator {
 		}
 	}
 
-	/** Note als Text: 1.75 → "2+", 2.25 → "2-", 3.0 → "3", sonst mit Komma */
+	/** Note als Text: 1.75 → "2+", 2.25 → "2-", 3.0 → "3", 2.5 → "2–3" (zwischen), sonst mit Komma */
 	fun format(value: Double): String {
 		val whole = value.roundToInt()
+		val base = floor(value).toInt()
 		return when {
 			abs(value - whole) < 0.001 -> whole.toString()
 			abs(value - (whole - 0.25)) < 0.001 -> "$whole+"
 			abs(value - (whole + 0.25)) < 0.001 -> "$whole-"
+			abs(value - (base + 0.5)) < 0.001 -> "$base–${base + 1}"
 			else -> "%.2f".format(value).replace('.', ',')
 		}
 	}

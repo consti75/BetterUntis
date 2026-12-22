@@ -232,4 +232,6 @@
 	<string name="feature_infocenter_mega_homework_delete">Usuń zadanie domowe</string>
 	<string name="feature_infocenter_mega_homework_delete_text">Usunąć to samodzielnie dodane zadanie domowe?</string>
 	<string name="feature_infocenter_mega_homework_empty_own">Brak zadań domowych. Dotknij +, aby dodać własne.</string>
+	<string name="feature_infocenter_mega_grade_between">pomiędzy</string>
+	<string name="feature_infocenter_mega_grade_between_hint">„%1$s” liczy się do średniej jako %2$s</string>
 </resources>

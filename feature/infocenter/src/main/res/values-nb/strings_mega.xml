@@ -209,4 +209,6 @@
 	<string name="feature_infocenter_mega_homework_delete">Slett lekse</string>
 	<string name="feature_infocenter_mega_homework_delete_text">Slette denne leksen du la inn selv?</string>
 	<string name="feature_infocenter_mega_homework_empty_own">Ingen lekser. Trykk på + for å legge inn egne.</string>
+	<string name="feature_infocenter_mega_grade_between">mellom</string>
+	<string name="feature_infocenter_mega_grade_between_hint">«%1$s» teller som %2$s i snittet</string>
 </resources>

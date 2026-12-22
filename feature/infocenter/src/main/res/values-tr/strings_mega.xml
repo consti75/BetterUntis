@@ -200,4 +200,6 @@
 	<string name="feature_infocenter_mega_homework_delete">Ödevi sil</string>
 	<string name="feature_infocenter_mega_homework_delete_text">Kendi eklediğin bu ödev silinsin mi?</string>
 	<string name="feature_infocenter_mega_homework_empty_own">Ödev yok. Kendi ödevini eklemek için + simgesine dokun.</string>
+	<string name="feature_infocenter_mega_grade_between">arası</string>
+	<string name="feature_infocenter_mega_grade_between_hint">“%1$s” ortalamada %2$s olarak sayılır</string>
 </resources>

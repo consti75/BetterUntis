@@ -27,6 +27,8 @@ android {
 		// ACHTUNG: Nicht mehr ändern, sonst lassen sich Updates nicht mehr über die alte Version installieren.
 		applicationId = "de.consti75.stundenplan"
 		versionCode = generateVersionCode()
+		// Stabile Version für alle: „[stabil]“ in die Commit-Nachricht. Der Commit muss eine Datei
+		// außerhalb von README/docs ändern – sonst startet GitHub keinen Build (auch kein leerer Commit).
 		versionName = "3.0.1"
 		// MEGA Untis: Build-Nummer aus GitHub Actions (für den Update-Vergleich, 0 = selbst gebaut)
 		buildConfigField("int", "CI_BUILD", (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0).toString())

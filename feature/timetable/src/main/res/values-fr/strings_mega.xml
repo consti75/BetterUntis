@@ -210,4 +210,7 @@
 	<string name="feature_timetable_mega_layout_scope_new">Encore comme par défaut – les modifications ne s’appliquent qu’à %1$s</string>
 	<string name="feature_timetable_mega_layout_scope_custom_mark">propre</string>
 	<string name="feature_timetable_mega_layout_use_default">Utiliser par défaut</string>
+	<string name="feature_timetable_mega_homework_none">Aucun devoir saisi</string>
+	<string name="feature_timetable_mega_homework_loading">Chargement des devoirs …</string>
+	<string name="feature_timetable_mega_homework_error">Les devoirs n’ont pas pu être chargés.</string>
 </resources>

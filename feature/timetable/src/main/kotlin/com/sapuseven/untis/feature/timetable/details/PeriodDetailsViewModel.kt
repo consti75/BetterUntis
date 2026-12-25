@@ -172,17 +172,17 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 		}
 	}
 
-	/** MEGA Untis: leere Karten trotzdem zeigen (Standard: ausgeblendet) */
+	/** MEGA Untis: leere Karten zeigen (Standard) oder ausblenden */
 	val detailsShowEmpty: StateFlow<Boolean> = userSettingsDataSource.getSettings()
-		.map { it.detailsShowEmpty }
-		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+		.map { !it.detailsHideEmptyCards }
+		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
 
 	fun saveDetailsLayout(layouts: com.sapuseven.untis.core.ui.mega.DetailsLayouts, showEmpty: Boolean) {
 		viewModelScope.launch {
 			userSettingsDataSource.updateSettings {
 				detailsLayout = layouts.standard.serialize()
 				detailsLayoutSubjects = layouts.serializeSubjects()
-				detailsShowEmpty = showEmpty
+				detailsHideEmptyCards = !showEmpty
 			}
 		}
 	}

@@ -166,10 +166,10 @@ internal fun DetailsLayoutEditor(
 								if (scope != null) scoped.layouts = scoped.layouts.without(scope)
 								else {
 									layout = DetailsLayout()
-									showEmpty = false
+									showEmpty = true
 								}
 							},
-							enabled = if (scope != null) scoped.layouts.hasOwn(scope) else !layout.isDefault() || showEmpty,
+							enabled = if (scope != null) scoped.layouts.hasOwn(scope) else !layout.isDefault() || !showEmpty,
 						) { Text(stringResource(R.string.feature_timetable_mega_layout_reset), maxLines = 1) }
 					},
 				)

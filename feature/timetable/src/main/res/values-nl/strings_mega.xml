@@ -235,4 +235,7 @@
 	<string name="feature_timetable_mega_layout_scope_new">Nog zoals de standaard – wijzigingen gelden alleen voor %1$s</string>
 	<string name="feature_timetable_mega_layout_scope_custom_mark">eigen</string>
 	<string name="feature_timetable_mega_layout_use_default">Standaard gebruiken</string>
+	<string name="feature_timetable_mega_homework_none">Geen huiswerk ingevoerd</string>
+	<string name="feature_timetable_mega_homework_loading">Huiswerk wordt geladen …</string>
+	<string name="feature_timetable_mega_homework_error">Het huiswerk kon niet worden geladen.</string>
 </resources>

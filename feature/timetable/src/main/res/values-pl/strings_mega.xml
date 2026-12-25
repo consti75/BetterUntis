@@ -256,4 +256,7 @@
 	<string name="feature_timetable_mega_layout_scope_new">Na razie jak domyślnie – zmiany dotyczą tylko: %1$s</string>
 	<string name="feature_timetable_mega_layout_scope_custom_mark">własny</string>
 	<string name="feature_timetable_mega_layout_use_default">Użyj domyślnego</string>
+	<string name="feature_timetable_mega_homework_none">Nie wpisano zadania domowego</string>
+	<string name="feature_timetable_mega_homework_loading">Wczytywanie zadania domowego …</string>
+	<string name="feature_timetable_mega_homework_error">Nie udało się wczytać zadania domowego.</string>
 </resources>

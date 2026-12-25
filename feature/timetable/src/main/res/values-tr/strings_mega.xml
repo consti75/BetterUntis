@@ -212,4 +212,7 @@
 	<string name="feature_timetable_mega_layout_scope_new">Henüz varsayılan gibi – değişiklikler yalnızca %1$s için geçerli</string>
 	<string name="feature_timetable_mega_layout_scope_custom_mark">özel</string>
 	<string name="feature_timetable_mega_layout_use_default">Varsayılanı kullan</string>
+	<string name="feature_timetable_mega_homework_none">Girilmiş ödev yok</string>
+	<string name="feature_timetable_mega_homework_loading">Ödevler yükleniyor …</string>
+	<string name="feature_timetable_mega_homework_error">Ödevler yüklenemedi.</string>
 </resources>

@@ -224,4 +224,7 @@
 	<string name="feature_timetable_mega_layout_scope_new">Még az alapértelmezett – a módosítások csak erre vonatkoznak: %1$s</string>
 	<string name="feature_timetable_mega_layout_scope_custom_mark">saját</string>
 	<string name="feature_timetable_mega_layout_use_default">Alapértelmezett</string>
+	<string name="feature_timetable_mega_homework_none">Nincs beírva házi feladat</string>
+	<string name="feature_timetable_mega_homework_loading">Házi feladat betöltése …</string>
+	<string name="feature_timetable_mega_homework_error">A házi feladatot nem sikerült betölteni.</string>
 </resources>

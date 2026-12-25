@@ -218,4 +218,7 @@
 	<string name="feature_timetable_mega_layout_scope_new">仍与默认相同——更改仅适用于 %1$s</string>
 	<string name="feature_timetable_mega_layout_scope_custom_mark">单独</string>
 	<string name="feature_timetable_mega_layout_use_default">使用默认</string>
+	<string name="feature_timetable_mega_homework_none">没有录入作业</string>
+	<string name="feature_timetable_mega_homework_loading">正在加载作业…</string>
+	<string name="feature_timetable_mega_homework_error">无法加载作业。</string>
 </resources>

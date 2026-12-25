@@ -218,4 +218,7 @@
 	<string name="feature_timetable_mega_layout_scope_new">Još kao zadano – promjene vrijede samo za %1$s</string>
 	<string name="feature_timetable_mega_layout_scope_custom_mark">vlastiti</string>
 	<string name="feature_timetable_mega_layout_use_default">Koristi zadano</string>
+	<string name="feature_timetable_mega_homework_none">Nema upisane domaće zadaće</string>
+	<string name="feature_timetable_mega_homework_loading">Učitavanje domaće zadaće …</string>
+	<string name="feature_timetable_mega_homework_error">Domaća zadaća nije se mogla učitati.</string>
 </resources>

@@ -252,7 +252,7 @@ private fun TimetableItemDetailsDialogPage(
 	onSaveNote: (String, com.sapuseven.untis.core.model.notes.NoteReminder) -> Unit = { _, _ -> },
 	onDeleteNote: () -> Unit = {},
 	layout: DetailsLayout? = DetailsLayout(),
-	showEmpty: Boolean = false,
+	showEmpty: Boolean = true,
 	onEditLayout: () -> Unit = {},
 	error: Throwable? = null,
 	onElementClick: (element: Element) -> Unit,

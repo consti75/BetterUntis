@@ -228,4 +228,7 @@
 	<string name="feature_timetable_mega_layout_scope_new">Пока как по умолчанию – изменения применяются только к: %1$s</string>
 	<string name="feature_timetable_mega_layout_scope_custom_mark">своё</string>
 	<string name="feature_timetable_mega_layout_use_default">По умолчанию</string>
+	<string name="feature_timetable_mega_homework_none">Домашнее задание не внесено</string>
+	<string name="feature_timetable_mega_homework_loading">Загрузка домашнего задания …</string>
+	<string name="feature_timetable_mega_homework_error">Не удалось загрузить домашнее задание.</string>
 </resources>

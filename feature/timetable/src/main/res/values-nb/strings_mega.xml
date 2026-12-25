@@ -216,4 +216,7 @@
 	<string name="feature_timetable_mega_layout_scope_new">Fortsatt som standard – endringer gjelder bare for %1$s</string>
 	<string name="feature_timetable_mega_layout_scope_custom_mark">egen</string>
 	<string name="feature_timetable_mega_layout_use_default">Bruk standard</string>
+	<string name="feature_timetable_mega_homework_none">Ingen lekser lagt inn</string>
+	<string name="feature_timetable_mega_homework_loading">Laster inn lekser …</string>
+	<string name="feature_timetable_mega_homework_error">Leksene kunne ikke lastes inn.</string>
 </resources>

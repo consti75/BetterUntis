@@ -631,4 +631,7 @@
     <string name="feature_timetable_mega_layout_scope_new">Noch wie der Standard – Änderungen gelten nur für %1$s</string>
     <string name="feature_timetable_mega_layout_scope_custom_mark">eigene</string>
     <string name="feature_timetable_mega_layout_use_default">Standard nehmen</string>
+    <string name="feature_timetable_mega_homework_none">Keine Hausaufgaben eingetragen</string>
+    <string name="feature_timetable_mega_homework_loading">Hausaufgaben werden geladen …</string>
+    <string name="feature_timetable_mega_homework_error">Hausaufgaben konnten nicht geladen werden.</string>
 </resources>

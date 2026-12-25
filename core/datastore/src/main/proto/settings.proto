@@ -220,10 +220,12 @@ message UserSettings {
   string detailsLayout = 122;
   // nicht mehr genutzt (war: leere Karten ausblenden, Standard aus) – ersetzt durch detailsShowEmpty
   bool detailsHideEmpty = 123;
-  // MEGA Untis: leere Karten in den Stunden-Details trotzdem zeigen (Standard: ausgeblendet)
+  // nicht mehr genutzt (war: leere Karten zeigen, Standard ausgeblendet) – ersetzt durch detailsHideEmptyCards
   bool detailsShowEmpty = 124;
   // MEGA Untis: eigene Anordnung der Stunden-Details je Fach (eine Zeile je Fach: "Kurzname<TAB>Anordnung")
   string detailsLayoutSubjects = 125;
+  // MEGA Untis: leere Karten in den Stunden-Details ausblenden (Standard: sie werden gezeigt)
+  bool detailsHideEmptyCards = 126;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

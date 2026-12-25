@@ -87,7 +87,7 @@ internal fun LessonDetailBlocks(
 					DetailsBlock.TEAMS -> TeamsStandaloneBlock(teams, shownKeys)
 					DetailsBlock.TOPIC -> TopicBlock(details, teams, hideEmpty)
 					DetailsBlock.TEACHER_NOTE -> TeacherNoteBlock(details, teams)
-					DetailsBlock.HOMEWORK -> HomeworkBlock(details, period, teams, onToggleHomework)
+					DetailsBlock.HOMEWORK -> HomeworkBlock(details, period, teams, hideEmpty, onToggleHomework)
 
 					// eigene Notiz zu dieser Stunde (mit Erinnerung); leer nur ein kleiner Knopf
 					DetailsBlock.MY_NOTE -> com.sapuseven.untis.feature.timetable.notes.LessonNoteCard(
@@ -213,7 +213,7 @@ internal fun blockHasContent(
 		DetailsBlock.TEAMS -> teams != null && teams.hits.none { it in shownKeys }
 		DetailsBlock.TOPIC -> !hideEmpty || loaded?.topic != null
 		DetailsBlock.TEACHER_NOTE -> loaded?.notes != null
-		DetailsBlock.HOMEWORK -> !loaded?.homeworks.isNullOrEmpty()
+		DetailsBlock.HOMEWORK -> !hideEmpty || !loaded?.homeworks.isNullOrEmpty()
 		DetailsBlock.MY_NOTE -> true
 		DetailsBlock.LATENESS -> latenessEnabled && lateness != null && !period.isCancelled() &&
 			TeacherLatenessCalculator.activeTeachers(period).isNotEmpty()

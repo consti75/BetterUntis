@@ -61,7 +61,7 @@ class DetailsLayoutEditorViewModel @Inject constructor(
 ) : ViewModel() {
 	/** Gespeicherte Anordnungen + „leere Karten zeigen“ (null = noch nicht geladen) */
 	val saved: StateFlow<Triple<DetailsLayouts, Boolean, Boolean>?> = userSettings.getSettings()
-		.map { Triple(DetailsLayouts.parse(it.detailsLayout, it.detailsLayoutSubjects), it.detailsShowEmpty, it.teacherLatenessEnabled) }
+		.map { Triple(DetailsLayouts.parse(it.detailsLayout, it.detailsLayoutSubjects), !it.detailsHideEmptyCards, it.teacherLatenessEnabled) }
 		.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
 	/** Fächer aus dem eigenen Stundenplan (für „Gilt für“); null = noch nicht geladen */
@@ -74,7 +74,7 @@ class DetailsLayoutEditorViewModel @Inject constructor(
 			userSettings.updateSettings {
 				detailsLayout = layouts.standard.serialize()
 				detailsLayoutSubjects = layouts.serializeSubjects()
-				detailsShowEmpty = showEmpty
+				detailsHideEmptyCards = !showEmpty
 			}
 			then()
 		}

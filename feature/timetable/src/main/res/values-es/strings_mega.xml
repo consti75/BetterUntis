@@ -224,4 +224,7 @@
 	<string name="feature_timetable_mega_layout_scope_new">Aún igual que la predeterminada: los cambios solo se aplican a %1$s</string>
 	<string name="feature_timetable_mega_layout_scope_custom_mark">propia</string>
 	<string name="feature_timetable_mega_layout_use_default">Usar predeterminada</string>
+	<string name="feature_timetable_mega_homework_none">No hay deberes registrados</string>
+	<string name="feature_timetable_mega_homework_loading">Cargando los deberes …</string>
+	<string name="feature_timetable_mega_homework_error">No se pudieron cargar los deberes.</string>
 </resources>

@@ -221,16 +221,17 @@ internal fun TeacherNoteBlock(state: LessonDetailsState?, teams: TeamsPlacement?
 	}
 }
 
-/** Hausaufgaben dieser Stunde (fällig / aufgegeben / weitere) */
+/** Hausaufgaben dieser Stunde (fällig / aufgegeben / weitere); ohne Einträge nur mit [hideEmpty] ausgeblendet */
 @Composable
 internal fun HomeworkBlock(
 	state: LessonDetailsState?,
 	period: Period,
 	teams: TeamsPlacement?,
+	hideEmpty: Boolean = false,
 	onToggleHomework: (LessonHomework) -> Unit,
 ) {
 	val homeworks = (state as? LessonDetailsState.Loaded)?.details?.homeworks.orEmpty()
-	AnimatedVisibility(visible = homeworks.isNotEmpty(), enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
+	AnimatedVisibility(visible = homeworks.isNotEmpty() || !hideEmpty, enter = fadeIn() + expandVertically(), exit = fadeOut() + shrinkVertically()) {
 		val date = period.startDateTime.date
 		val due = homeworks.filter { it.due == date }
 		val given = homeworks.filter { it.due != date && it.assigned == date }
@@ -240,8 +241,9 @@ internal fun HomeworkBlock(
 			SectionCard(
 				icon = painterResource(R.drawable.infocenter_homework),
 				title = stringResource(R.string.feature_timetable_mega_homework),
-				count = homeworks.size,
+				count = homeworks.size.takeIf { it > 0 },
 			) {
+				if (homeworks.isEmpty()) NoHomework(state)
 				var first = true
 				listOf(
 					R.string.feature_timetable_mega_homework_due_here to due,
@@ -272,6 +274,29 @@ internal fun HomeworkBlock(
 			}
 		}
 	}
+}
+
+/** Inhalt der Hausaufgaben-Karte, wenn (noch) nichts eingetragen ist */
+@Composable
+private fun NoHomework(state: LessonDetailsState?) {
+	val loading = state == null || state == LessonDetailsState.Loading
+	Text(
+		stringResource(
+			when {
+				loading -> R.string.feature_timetable_mega_homework_loading
+				state == LessonDetailsState.Error -> R.string.feature_timetable_mega_homework_error
+				else -> R.string.feature_timetable_mega_homework_none
+			}
+		),
+		style = MaterialTheme.typography.bodyMedium,
+		fontStyle = if (state is LessonDetailsState.Loaded) FontStyle.Italic else null,
+		color = MaterialTheme.colorScheme.onSurfaceVariant
+	)
+	if (loading) LinearProgressIndicator(
+		Modifier
+			.padding(top = 10.dp)
+			.fillMaxWidth()
+	)
 }
 
 /**

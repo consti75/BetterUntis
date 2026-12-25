@@ -652,4 +652,7 @@
     <string name="feature_timetable_mega_layout_scope_new">Still like the default – changes only apply to %1$s</string>
     <string name="feature_timetable_mega_layout_scope_custom_mark">own</string>
     <string name="feature_timetable_mega_layout_use_default">Use default</string>
+    <string name="feature_timetable_mega_homework_none">No homework entered</string>
+    <string name="feature_timetable_mega_homework_loading">Loading homework …</string>
+    <string name="feature_timetable_mega_homework_error">Homework could not be loaded.</string>
 </resources>

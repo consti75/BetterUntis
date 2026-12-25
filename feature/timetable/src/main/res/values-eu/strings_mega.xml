@@ -219,4 +219,7 @@
 	<string name="feature_timetable_mega_layout_scope_new">Oraindik lehenetsiaren berdina – aldaketak %1$s ikasgaiari bakarrik aplikatzen zaizkio</string>
 	<string name="feature_timetable_mega_layout_scope_custom_mark">propioa</string>
 	<string name="feature_timetable_mega_layout_use_default">Erabili lehenetsia</string>
+	<string name="feature_timetable_mega_homework_none">Ez dago etxeko lanik sartuta</string>
+	<string name="feature_timetable_mega_homework_loading">Etxeko lanak kargatzen …</string>
+	<string name="feature_timetable_mega_homework_error">Ezin izan dira etxeko lanak kargatu.</string>
 </resources>

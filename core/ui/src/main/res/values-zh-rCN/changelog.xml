@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_2">
+        <item>课程详情：空白卡片重新默认显示，现在也包括“没有录入作业”。你仍可在“排列课程详情”中隐藏它们</item>
+        <item>点按教师、班级或教室：如果学校锁定了该课程表，应用会先询问（不了/是的），而不是直接打开空白页面。有权限时仍会像以前一样立即打开</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_1">
         <item>成绩：如果老师只说“大概 2 到 3 分”，现在可以照实记录——先选分数，再选 +、整分和 − 旁边的“2–3”</item>
         <item>像“2–3”这样的成绩在平均分中按 2.5 计算，并在所有地方显示为“2–3”</item>

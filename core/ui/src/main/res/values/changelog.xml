@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_2">
+        <item>Lesson details: empty cards are shown again by default – now also “No homework entered”. You can still hide them under “Arrange lesson details”</item>
+        <item>Tapping a teacher, class or room: if your school has locked that timetable, the app now asks first (No/Yes) instead of simply opening an empty page. With access it still opens straight away</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_1">
         <item>Grades: when a teacher only says “something like 2 to 3”, you can now enter exactly that – choose the grade and then “2–3” next to +, plain and −</item>
         <item>A grade like “2–3” counts as 2.5 in the average and is shown as “2–3” everywhere</item>

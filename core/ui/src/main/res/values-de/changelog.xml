@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_2">
+        <item>Stunden-Details: Leere Karten werden wieder standardmäßig gezeigt – jetzt auch „Keine Hausaufgaben eingetragen“. Unter „Stunden-Details anordnen“ kannst du sie weiterhin ausblenden</item>
+        <item>Lehrkraft, Klasse oder Raum antippen: Hat deine Schule den Stundenplan gesperrt, fragt die App jetzt erst nach (Nein/Ja), statt einfach eine leere Seite zu öffnen. Mit Zugriff öffnet er sich wie bisher sofort</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_1">
         <item>Noten: Sagt die Lehrkraft nur „so 2 bis 3“, kannst du genau das jetzt eintragen – Note wählen und dann „2–3“ neben +, glatt und −</item>
         <item>Eine Note wie „2–3“ zählt im Schnitt als 2,5 und wird überall als „2–3“ angezeigt</item>

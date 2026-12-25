@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_2">
+        <item>Eskolaren xehetasunak: karta hutsak berriro erakusten dira lehenespenez, orain «Ez dago etxeko lanik sartuta» ere bai. «Klasearen xehetasunak antolatu» atalean ezkutatu ditzakezu oraindik</item>
+        <item>Irakasle, klase edo gela bat sakatzean: zure ikastetxeak ordutegi hori blokeatu badu, aplikazioak lehenik galdetzen du (Ez/Bai), orri huts bat ireki beharrean. Sarbidea baduzu, lehen bezala berehala irekitzen da</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_1">
         <item>Notak: irakasleak «2 eta 3 artean» bakarrik esaten badu, orain hori zehazki idatz dezakezu – aukeratu nota eta gero «2–3» +, zehatza eta − ondoan</item>
         <item>«2–3» bezalako nota bat 2,5 gisa zenbatzen da batez bestekoan eta leku guztietan «2–3» gisa erakusten da</item>

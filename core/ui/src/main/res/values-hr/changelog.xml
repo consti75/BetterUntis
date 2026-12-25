@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_2">
+        <item>Detalji sata: prazne kartice opet se prikazuju prema zadanim postavkama, sada i „Nema upisane domaće zadaće”. I dalje ih možeš sakriti pod „Rasporedi detalje sata”</item>
+        <item>Dodir na nastavnika, razred ili učionicu: ako je tvoja škola zaključala taj raspored, aplikacija sada najprije pita (Ne/Da) umjesto da otvori praznu stranicu. Ako imaš pristup, otvara se odmah kao i dosad</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_1">
         <item>Ocjene: ako nastavnik kaže samo „otprilike 2 do 3”, sada možeš upisati upravo to – odaberi ocjenu, a zatim „2–3” pored +, točno i −</item>
         <item>Ocjena poput „2–3” u prosjeku se računa kao 2,5 i svugdje se prikazuje kao „2–3”</item>

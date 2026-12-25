@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_2">
+        <item>Timedetaljer: tomme kort vises igjen som standard, nå også «Ingen lekser lagt inn». Du kan fortsatt skjule dem under «Ordne timedetaljer»</item>
+        <item>Trykk på lærer, klasse eller rom: Har skolen din sperret timeplanen, spør appen nå først (Nei/Ja) i stedet for å åpne en tom side. Med tilgang åpnes den med en gang som før</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_1">
         <item>Karakterer: sier læreren bare «sånn 2 til 3», kan du nå føre inn akkurat det – velg karakteren og deretter «2–3» ved siden av +, rund og −</item>
         <item>En karakter som «2–3» teller som 2,5 i snittet og vises som «2–3» overalt</item>

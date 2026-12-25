@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_2">
+        <item>Détails du cours : les cartes vides sont de nouveau affichées par défaut, désormais aussi « Aucun devoir saisi ». Tu peux toujours les masquer sous « Organiser les détails du cours »</item>
+        <item>Appui sur un enseignant, une classe ou une salle : si ton établissement a verrouillé cet emploi du temps, l’appli demande d’abord (Non/Oui) au lieu d’ouvrir une page vide. Avec l’accès, il s’ouvre tout de suite comme avant</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_1">
         <item>Notes : si l’enseignant dit seulement « environ 2 à 3 », tu peux maintenant saisir exactement cela – choisis la note puis « 2–3 » à côté de +, pile et −</item>
         <item>Une note comme « 2–3 » compte comme 2,5 dans la moyenne et s’affiche partout comme « 2–3 »</item>

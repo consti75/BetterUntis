@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_2">
+        <item>Lesdetails: lege kaarten worden weer standaard getoond, nu ook ‘Geen huiswerk ingevoerd’. Je kunt ze nog steeds verbergen onder ‘Lesdetails ordenen’</item>
+        <item>Tikken op een docent, klas of lokaal: heeft je school dat rooster geblokkeerd, dan vraagt de app nu eerst (Nee/Ja) in plaats van een lege pagina te openen. Met toegang opent het zoals altijd meteen</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_1">
         <item>Cijfers: zegt de docent alleen ‘ongeveer 2 à 3’, dan kun je nu precies dat invoeren – kies het cijfer en daarna ‘2–3’ naast +, rond en −</item>
         <item>Een cijfer als ‘2–3’ telt in het gemiddelde als 2,5 en wordt overal als ‘2–3’ getoond</item>

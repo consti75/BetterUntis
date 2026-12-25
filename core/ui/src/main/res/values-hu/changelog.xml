@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_2">
+        <item>Óra részletei: az üres kártyák alapból újra látszanak, mostantól a „Nincs beírva házi feladat” is. A(z) „Óra részleteinek elrendezése” alatt továbbra is elrejtheted őket</item>
+        <item>Tanárra, osztályra vagy teremre koppintva: ha az iskolád zárolta azt az órarendet, az alkalmazás előbb rákérdez (Nem/Igen), ahelyett hogy üres oldalt nyitna meg. Ha van hozzáférésed, továbbra is azonnal megnyílik</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_1">
         <item>Jegyek: ha a tanár csak annyit mond, hogy „kb. 2-3”, most pontosan ezt írhatod be – válaszd ki a jegyet, majd a „2–3” gombot a +, kerek és − mellett</item>
         <item>Egy „2–3” jegy az átlagban 2,5-nek számít, és mindenhol „2–3”-ként jelenik meg</item>

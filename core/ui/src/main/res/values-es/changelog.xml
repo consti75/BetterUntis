@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_0_2">
+        <item>Detalles de la clase: las tarjetas vacías vuelven a mostrarse de forma predeterminada, ahora también «No hay deberes registrados». Puedes seguir ocultándolas en «Ordenar detalles de la clase»</item>
+        <item>Al tocar un profesor, una clase o un aula: si tu centro ha bloqueado ese horario, la app pregunta primero (No/Sí) en lugar de abrir una página vacía. Si tienes acceso, se abre al momento como siempre</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_1">
         <item>Notas: si el profesor solo dice «más o menos entre 2 y 3», ahora puedes anotar exactamente eso: elige la nota y luego «2–3» junto a +, exacta y −</item>
         <item>Una nota como «2–3» cuenta como 2,5 en la media y se muestra en todas partes como «2–3»</item>

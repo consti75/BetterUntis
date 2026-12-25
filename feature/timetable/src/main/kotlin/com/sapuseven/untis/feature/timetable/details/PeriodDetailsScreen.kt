@@ -12,19 +12,26 @@ import com.sapuseven.untis.core.ui.mega.megaScreenColor
 import com.sapuseven.untis.core.ui.mega.megaBackdrop
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -39,6 +46,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -49,6 +57,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -60,8 +69,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.sapuseven.untis.core.domain.timetable.TimetableAccess
 import com.sapuseven.untis.core.domain.timetable.classes
 import com.sapuseven.untis.core.domain.timetable.isCancelled
 import com.sapuseven.untis.core.domain.timetable.isExam
@@ -81,6 +92,7 @@ import com.sapuseven.untis.core.ui.common.HorizontalPagerIndicator
 import com.sapuseven.untis.core.ui.functional.None
 import com.sapuseven.untis.core.ui.functional.bottomInsets
 import com.sapuseven.untis.feature.timetable.R
+import kotlinx.coroutines.launch
 import kotlinx.datetime.toJavaLocalDate
 import kotlinx.datetime.toJavaLocalDateTime
 import java.time.format.DateTimeFormatter
@@ -109,6 +121,36 @@ internal fun PeriodDetailsScreen(
 	val mySubjects by viewModel.mySubjects.collectAsStateWithLifecycle()
 	val detailsShowEmpty by viewModel.detailsShowEmpty.collectAsStateWithLifecycle()
 	var showLayoutDialog by rememberSaveable { mutableStateOf(false) }
+
+	// MEGA Untis: gesperrte Stundenpläne (Lehrkraft, Klasse, Raum) nicht einfach leer öffnen, sondern nachfragen
+	val scope = rememberCoroutineScope()
+	var checkingAccess by remember { mutableStateOf(false) }
+	var lockedTimetable by remember { mutableStateOf<Pair<Element, TimetableAccess>?>(null) }
+	val openTimetable: (Element) -> Unit = { element ->
+		if (!checkingAccess) scope.launch {
+			checkingAccess = true
+			val access = try {
+				viewModel.timetableAccess(element)
+			} finally {
+				checkingAccess = false
+			}
+			// inzwischen geschlossen? Dann nichts mehr öffnen
+			if (animatedVisibilityScope.transition.targetState != EnterExitState.Visible) return@launch
+			if (access == TimetableAccess.OPEN) onElementClick(element.id, element.type)
+			else lockedTimetable = element to access
+		}
+	}
+	lockedTimetable?.let { (element, access) ->
+		LockedTimetableDialog(
+			element = element,
+			access = access,
+			onDismiss = { lockedTimetable = null },
+			onOpen = {
+				lockedTimetable = null
+				onElementClick(element.id, element.type)
+			},
+		)
+	}
 	val pagerState = rememberPagerState(uiState.initialPeriod) { uiState.periods.size }
 
 	// MEGA Untis: Stunden-Details anordnen – Vorschau mit der gerade offenen Stunde
@@ -186,6 +228,24 @@ internal fun PeriodDetailsScreen(
 				modifier = Modifier
 					.fillMaxSize()
 			) {
+				// Zugriff auf den angetippten Stundenplan wird geprüft (bei langsamem Internet sichtbar).
+				// Liegt ohne eigene Höhe über den Karten, damit sich nichts verschiebt.
+				Box(
+					Modifier
+						.fillMaxWidth()
+						.height(0.dp)
+						.zIndex(1f)
+				) {
+					androidx.compose.animation.AnimatedVisibility(
+						visible = checkingAccess,
+						enter = fadeIn(tween(150, delayMillis = 250)),
+						exit = fadeOut(tween(100)),
+						modifier = Modifier.wrapContentHeight(Alignment.Top, unbounded = true),
+					) {
+						LinearProgressIndicator(Modifier.fillMaxWidth())
+					}
+				}
+
 				HorizontalPager(
 					state = pagerState,
 					modifier = Modifier
@@ -211,7 +271,7 @@ internal fun PeriodDetailsScreen(
 							onEditLayout = { showLayoutDialog = true },
 							//error = error,
 							//viewModel = viewModel,
-							onElementClick = { onElementClick(it.id, it.type) },
+							onElementClick = openTimetable,
 							/*onAbsenceCheck = { periodData ->
 								absenceCheckViewModel.show(periodItem, periodData, uiState.studentData)
 							}*/

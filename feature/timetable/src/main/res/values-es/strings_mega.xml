@@ -227,4 +227,7 @@
 	<string name="feature_timetable_mega_homework_none">No hay deberes registrados</string>
 	<string name="feature_timetable_mega_homework_loading">Cargando los deberes …</string>
 	<string name="feature_timetable_mega_homework_error">No se pudieron cargar los deberes.</string>
+	<string name="feature_timetable_mega_locked_title">¿Abrir de verdad el horario de %1$s?</string>
+	<string name="feature_timetable_mega_locked_text">Tu centro no ha compartido este horario con tu cuenta, así que probablemente estará vacío.</string>
+	<string name="feature_timetable_mega_locked_text_empty">En este horario no se ve ninguna clase. Probablemente tu centro no lo ha compartido con tu cuenta.</string>
 </resources>

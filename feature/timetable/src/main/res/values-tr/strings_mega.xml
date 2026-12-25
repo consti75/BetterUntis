@@ -215,4 +215,7 @@
 	<string name="feature_timetable_mega_homework_none">Girilmiş ödev yok</string>
 	<string name="feature_timetable_mega_homework_loading">Ödevler yükleniyor …</string>
 	<string name="feature_timetable_mega_homework_error">Ödevler yüklenemedi.</string>
+	<string name="feature_timetable_mega_locked_title">%1$s programı gerçekten açılsın mı?</string>
+	<string name="feature_timetable_mega_locked_text">Okulun bu programı hesabınla paylaşmadı, bu yüzden büyük olasılıkla boş.</string>
+	<string name="feature_timetable_mega_locked_text_empty">Bu programda hiç ders görünmüyor. Büyük olasılıkla okulun onu hesabınla paylaşmadı.</string>
 </resources>

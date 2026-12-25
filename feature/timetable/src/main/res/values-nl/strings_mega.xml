@@ -238,4 +238,7 @@
 	<string name="feature_timetable_mega_homework_none">Geen huiswerk ingevoerd</string>
 	<string name="feature_timetable_mega_homework_loading">Huiswerk wordt geladen …</string>
 	<string name="feature_timetable_mega_homework_error">Het huiswerk kon niet worden geladen.</string>
+	<string name="feature_timetable_mega_locked_title">Rooster van %1$s echt openen?</string>
+	<string name="feature_timetable_mega_locked_text">Je school heeft dit rooster niet met je account gedeeld. Het is daarom waarschijnlijk leeg.</string>
+	<string name="feature_timetable_mega_locked_text_empty">In dit rooster zijn geen lessen te zien. Waarschijnlijk heeft je school het niet met je account gedeeld.</string>
 </resources>

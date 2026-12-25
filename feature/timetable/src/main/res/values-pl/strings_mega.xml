@@ -259,4 +259,7 @@
 	<string name="feature_timetable_mega_homework_none">Nie wpisano zadania domowego</string>
 	<string name="feature_timetable_mega_homework_loading">Wczytywanie zadania domowego …</string>
 	<string name="feature_timetable_mega_homework_error">Nie udało się wczytać zadania domowego.</string>
+	<string name="feature_timetable_mega_locked_title">Na pewno otworzyć plan: %1$s?</string>
+	<string name="feature_timetable_mega_locked_text">Twoja szkoła nie udostępniła tego planu twojemu kontu, więc prawdopodobnie jest pusty.</string>
+	<string name="feature_timetable_mega_locked_text_empty">W tym planie nie widać żadnych lekcji. Prawdopodobnie szkoła nie udostępniła go twojemu kontu.</string>
 </resources>

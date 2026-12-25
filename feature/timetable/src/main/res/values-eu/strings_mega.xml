@@ -222,4 +222,7 @@
 	<string name="feature_timetable_mega_homework_none">Ez dago etxeko lanik sartuta</string>
 	<string name="feature_timetable_mega_homework_loading">Etxeko lanak kargatzen …</string>
 	<string name="feature_timetable_mega_homework_error">Ezin izan dira etxeko lanak kargatu.</string>
+	<string name="feature_timetable_mega_locked_title">Benetan ireki %1$s ordutegia?</string>
+	<string name="feature_timetable_mega_locked_text">Zure ikastetxeak ez du ordutegi hau zure kontuarekin partekatu; beraz, ziurrenik hutsik egongo da.</string>
+	<string name="feature_timetable_mega_locked_text_empty">Ordutegi honetan ez da eskolarik ikusten. Ziurrenik zure ikastetxeak ez du zure kontuarekin partekatu.</string>
 </resources>

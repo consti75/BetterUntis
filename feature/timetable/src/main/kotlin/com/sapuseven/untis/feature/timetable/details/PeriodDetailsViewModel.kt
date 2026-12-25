@@ -5,7 +5,9 @@ import androidx.lifecycle.viewModelScope
 import com.sapuseven.untis.core.domain.cache.FromCache
 import com.sapuseven.untis.core.domain.repository.ElementRepository
 import com.sapuseven.untis.core.domain.repository.UserRepository
+import com.sapuseven.untis.core.domain.timetable.CheckTimetableAccessUseCase
 import com.sapuseven.untis.core.domain.timetable.GetTimetableUseCase
+import com.sapuseven.untis.core.domain.timetable.TimetableAccess
 import com.sapuseven.untis.core.model.timetable.Element
 import com.sapuseven.untis.core.model.timetable.ElementKey
 import com.sapuseven.untis.core.model.timetable.ElementType
@@ -58,6 +60,7 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 	private val noteRepository: com.sapuseven.untis.core.domain.notes.LessonNoteRepository,
 	private val noteReminders: com.sapuseven.untis.core.domain.notes.LessonNoteReminderController,
 	private val getOwnSubjects: com.sapuseven.untis.core.domain.timetable.GetOwnSubjectsUseCase,
+	private val checkTimetableAccess: CheckTimetableAccessUseCase,
 ) : ViewModel() {
 	@AssistedFactory
 	interface Factory {
@@ -112,6 +115,12 @@ class PeriodDetailsViewModel @AssistedInject constructor(
 			loadLessonDetails(merged.filterNotNull())
 		}
 	}
+
+	/** MEGA Untis: Zeigt der Stundenplan dieser Lehrkraft, Klasse oder dieses Raums überhaupt etwas? */
+	suspend fun timetableAccess(element: Element): TimetableAccess =
+		// Stundenplan, aus dem die Details geöffnet wurden: ist offensichtlich zu sehen
+		if (element.id == id && element.type == type) TimetableAccess.OPEN
+		else checkTimetableAccess(userRepository.getActiveUser(), element, page)
 
 	/** MEGA Untis: Lehrstoff + Hausaufgaben für jede Stunde laden */
 	private suspend fun loadLessonDetails(periods: List<Period>) {

@@ -227,4 +227,7 @@
 	<string name="feature_timetable_mega_homework_none">Nincs beírva házi feladat</string>
 	<string name="feature_timetable_mega_homework_loading">Házi feladat betöltése …</string>
 	<string name="feature_timetable_mega_homework_error">A házi feladatot nem sikerült betölteni.</string>
+	<string name="feature_timetable_mega_locked_title">Biztosan megnyitod ezt az órarendet: %1$s?</string>
+	<string name="feature_timetable_mega_locked_text">Az iskolád nem osztotta meg ezt az órarendet a fiókoddal, ezért valószínűleg üres.</string>
+	<string name="feature_timetable_mega_locked_text_empty">Ebben az órarendben nem látszanak órák. Az iskolád valószínűleg nem osztotta meg a fiókoddal.</string>
 </resources>

@@ -221,4 +221,7 @@
 	<string name="feature_timetable_mega_homework_none">Nema upisane domaće zadaće</string>
 	<string name="feature_timetable_mega_homework_loading">Učitavanje domaće zadaće …</string>
 	<string name="feature_timetable_mega_homework_error">Domaća zadaća nije se mogla učitati.</string>
+	<string name="feature_timetable_mega_locked_title">Stvarno otvoriti raspored: %1$s?</string>
+	<string name="feature_timetable_mega_locked_text">Tvoja škola nije podijelila ovaj raspored s tvojim računom pa je vjerojatno prazan.</string>
+	<string name="feature_timetable_mega_locked_text_empty">U ovom se rasporedu ne vidi nijedan sat. Tvoja ga škola vjerojatno nije podijelila s tvojim računom.</string>
 </resources>

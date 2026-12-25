@@ -221,4 +221,7 @@
 	<string name="feature_timetable_mega_homework_none">没有录入作业</string>
 	<string name="feature_timetable_mega_homework_loading">正在加载作业…</string>
 	<string name="feature_timetable_mega_homework_error">无法加载作业。</string>
+	<string name="feature_timetable_mega_locked_title">确定要打开 %1$s 的课程表吗？</string>
+	<string name="feature_timetable_mega_locked_text">你的学校没有把这份课程表开放给你的账号，因此它很可能是空的。</string>
+	<string name="feature_timetable_mega_locked_text_empty">这份课程表中看不到任何课程。很可能是你的学校没有把它开放给你的账号。</string>
 </resources>

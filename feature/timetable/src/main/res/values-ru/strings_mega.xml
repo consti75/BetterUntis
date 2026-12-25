@@ -231,4 +231,7 @@
 	<string name="feature_timetable_mega_homework_none">Домашнее задание не внесено</string>
 	<string name="feature_timetable_mega_homework_loading">Загрузка домашнего задания …</string>
 	<string name="feature_timetable_mega_homework_error">Не удалось загрузить домашнее задание.</string>
+	<string name="feature_timetable_mega_locked_title">Точно открыть расписание: %1$s?</string>
+	<string name="feature_timetable_mega_locked_text">Ваша школа не открыла это расписание для вашей учётной записи, поэтому оно, скорее всего, пустое.</string>
+	<string name="feature_timetable_mega_locked_text_empty">В этом расписании не видно уроков. Скорее всего, школа не открыла его для вашей учётной записи.</string>
 </resources>

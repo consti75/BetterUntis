@@ -1,8 +1,10 @@
 package com.sapuseven.untis.core.data.repository
 
 import com.sapuseven.untis.core.api.mobile.client.jsonrpc.TimetableJsonrpcApi
+import com.sapuseven.untis.core.api.mobile.exception.UntisApiException
 import com.sapuseven.untis.core.api.mobile.model.response.PeriodDataResult
 import com.sapuseven.untis.core.api.mobile.model.response.TimetableResult
+import com.sapuseven.untis.core.api.mobile.model.response.UntisErrorCode
 import com.sapuseven.untis.core.api.rest.model.TimetableEntriesResponse
 import com.sapuseven.untis.core.data.cache.DiskCache
 import com.sapuseven.untis.core.data.mapper.RestTimetableMapper
@@ -143,6 +145,20 @@ class UntisTimetableRepository @Inject constructor(
 				timestamp = result.originTimeStamp?.let(Instant::fromEpochMilliseconds) ?: Clock.System.now()
 			)
 		}
+	}
+
+	override fun isAccessDenied(error: Throwable): Boolean =
+		generateSequence(error) { it.cause }.take(5)
+			.any { (it as? UntisApiException)?.error?.code in ACCESS_DENIED_CODES }
+
+	private companion object {
+		/** Antworten des Servers, wenn das Konto diesen Stundenplan nicht sehen darf */
+		val ACCESS_DENIED_CODES = setOf(
+			UntisErrorCode.NO_RIGHT,
+			UntisErrorCode.LOCKED_ACCESS,
+			UntisErrorCode.INVALID_TIME_TABLE_TYPE,
+			UntisErrorCode.INVALID_ELEMENT_ID,
+		)
 	}
 
 	override suspend fun getPeriodData(user: User, periods: Set<Period>): Result<Map<Long, PeriodDetails>> {

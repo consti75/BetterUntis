@@ -21,6 +21,9 @@ interface TimetableRepository {
 		maxAge: Long? = null,
 	): Flow<Timetable>
 
+	/** Hat der Server das Laden abgelehnt, weil dieses Konto den Stundenplan nicht sehen darf? (MEGA Untis) */
+	fun isAccessDenied(error: Throwable): Boolean = false
+
 	suspend fun getPeriodData(
 		user: User,
 		periods: Set<Period>

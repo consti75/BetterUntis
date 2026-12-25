@@ -219,4 +219,7 @@
 	<string name="feature_timetable_mega_homework_none">Ingen lekser lagt inn</string>
 	<string name="feature_timetable_mega_homework_loading">Laster inn lekser …</string>
 	<string name="feature_timetable_mega_homework_error">Leksene kunne ikke lastes inn.</string>
+	<string name="feature_timetable_mega_locked_title">Vil du virkelig åpne timeplanen til %1$s?</string>
+	<string name="feature_timetable_mega_locked_text">Skolen din har ikke delt denne timeplanen med kontoen din, så den er sannsynligvis tom.</string>
+	<string name="feature_timetable_mega_locked_text_empty">Ingen timer er synlige i denne timeplanen. Skolen din har sannsynligvis ikke delt den med kontoen din.</string>
 </resources>

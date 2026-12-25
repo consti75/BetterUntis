@@ -634,4 +634,7 @@
     <string name="feature_timetable_mega_homework_none">Keine Hausaufgaben eingetragen</string>
     <string name="feature_timetable_mega_homework_loading">Hausaufgaben werden geladen …</string>
     <string name="feature_timetable_mega_homework_error">Hausaufgaben konnten nicht geladen werden.</string>
+    <string name="feature_timetable_mega_locked_title">Stundenplan von %1$s wirklich öffnen?</string>
+    <string name="feature_timetable_mega_locked_text">Deine Schule hat diesen Stundenplan für dein Konto nicht freigegeben. Er ist deshalb wahrscheinlich leer.</string>
+    <string name="feature_timetable_mega_locked_text_empty">In diesem Stundenplan sind keine Stunden zu sehen. Wahrscheinlich hat deine Schule ihn für dein Konto nicht freigegeben.</string>
 </resources>

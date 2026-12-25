@@ -213,4 +213,7 @@
 	<string name="feature_timetable_mega_homework_none">Aucun devoir saisi</string>
 	<string name="feature_timetable_mega_homework_loading">Chargement des devoirs …</string>
 	<string name="feature_timetable_mega_homework_error">Les devoirs n’ont pas pu être chargés.</string>
+	<string name="feature_timetable_mega_locked_title">Vraiment ouvrir l’emploi du temps de %1$s ?</string>
+	<string name="feature_timetable_mega_locked_text">Ton établissement n’a pas partagé cet emploi du temps avec ton compte. Il est donc probablement vide.</string>
+	<string name="feature_timetable_mega_locked_text_empty">Aucun cours n’est visible dans cet emploi du temps. Ton établissement ne l’a probablement pas partagé avec ton compte.</string>
 </resources>

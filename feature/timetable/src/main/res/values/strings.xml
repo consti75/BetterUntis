@@ -655,4 +655,7 @@
     <string name="feature_timetable_mega_homework_none">No homework entered</string>
     <string name="feature_timetable_mega_homework_loading">Loading homework …</string>
     <string name="feature_timetable_mega_homework_error">Homework could not be loaded.</string>
+    <string name="feature_timetable_mega_locked_title">Really open the timetable of %1$s?</string>
+    <string name="feature_timetable_mega_locked_text">Your school has not shared this timetable with your account, so it will probably be empty.</string>
+    <string name="feature_timetable_mega_locked_text_empty">No lessons are visible in this timetable. Your school has probably not shared it with your account.</string>
 </resources>

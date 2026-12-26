@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_1_0">
+        <item>New for the German Oberstufe: at the top of your grades you can switch from grades 1–6 to points 0–15. Everything then runs in points – entering, average, colours, distribution and “What do I need?” – with the matching grade next to it</item>
+        <item>The switch applies per school year: older years stay in grades, a new year keeps your last choice. In points mode each half-year stands on its own, and per subject you choose whether written exams count half or one third</item>
+        <item>“Earlier school years” now opens a clear list of all years. Tap a year to see all grades from back then, with both half-years</item>
+        <item>Fixed: at the start of a new half-year, subjects that already had grades before were missing when you tapped “+”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_2">
         <item>Lesson details: empty cards are shown again by default – now also “No homework entered”. You can still hide them under “Arrange lesson details”</item>
         <item>Tapping a teacher, class or room: if your school has locked that timetable, the app now asks first (No/Yes) instead of simply opening an empty page. With access it still opens straight away</item>

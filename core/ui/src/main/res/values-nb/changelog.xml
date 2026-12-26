@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_1_0">
+        <item>Nytt for den tyske Oberstufe: øverst i karakterene kan du bytte fra karakterer 1–6 til poeng 0–15. Da går alt i poeng – registrering, snitt, farger, fordeling og «Hva trenger jeg?» – med tilsvarende karakter ved siden av</item>
+        <item>Bryteren gjelder per skoleår: tidligere år beholder karakterene, og et nytt år tar med seg det siste valget ditt. Med poeng står hvert halvår for seg selv, og for hvert fag velger du om prøver teller halvparten eller en tredjedel</item>
+        <item>«Tidligere skoleår» åpner nå en oversiktlig liste over alle årene. Trykk på et år for å se alle karakterene fra den gangen, med begge halvårene</item>
+        <item>Rettet: i starten av et nytt halvår manglet fagene som allerede hadde karakterer fra før når du trykket på «+»</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_2">
         <item>Timedetaljer: tomme kort vises igjen som standard, nå også «Ingen lekser lagt inn». Du kan fortsatt skjule dem under «Ordne timedetaljer»</item>
         <item>Trykk på lærer, klasse eller rom: Har skolen din sperret timeplanen, spør appen nå først (Nei/Ja) i stedet for å åpne en tom side. Med tilgang åpnes den med en gang som før</item>

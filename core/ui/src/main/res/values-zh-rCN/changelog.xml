@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_1_0">
+        <item>德国高中阶段（Oberstufe）新功能：在成绩页顶部可从等级 1–6 切换为分数 0–15。之后一切都按分数进行——录入、平均分、颜色、分布和“我需要考多少？”——旁边会显示对应的等级</item>
+        <item>切换按学年生效：以前的学年保持等级制，新学年沿用你上次的选择。分数制下每个学期单独计算，并且可以为每个科目选择笔试占一半还是三分之一</item>
+        <item>“以前的学年”现在会打开一个清晰的学年列表。点按某一学年，即可查看当时两个学期的所有成绩</item>
+        <item>已修复：新学期开始时，点按“+”会缺少之前已有成绩的科目</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_2">
         <item>课程详情：空白卡片重新默认显示，现在也包括“没有录入作业”。你仍可在“排列课程详情”中隐藏它们</item>
         <item>点按教师、班级或教室：如果学校锁定了该课程表，应用会先询问（不了/是的），而不是直接打开空白页面。有权限时仍会像以前一样立即打开</item>

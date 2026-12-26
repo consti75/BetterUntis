@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_1_0">
+        <item>Berria Alemaniako Oberstuferako: noten goialdean 1–6 notetatik 0–15 puntuetara alda dezakezu. Orduan dena puntuekin dabil –sartzea, batez bestekoa, koloreak, banaketa eta «Zer behar dut?»–, dagokion nota ondoan duela</item>
+        <item>Aldaketa ikasturteka aplikatzen da: aurreko urteek notekin jarraitzen dute, eta urte berri batek zure azken aukera mantentzen du. Puntuekin seihileko bakoitza bere aldetik doa, eta irakasgai bakoitzean aukeratzen duzu azterketek erdia ala herena balio duten</item>
+        <item>«Aurreko ikasturteak» botoiak urte guztien zerrenda argia irekitzen du orain. Sakatu urte bat orduko nota guztiak ikusteko, bi seihilekoekin</item>
+        <item>Konponduta: seihileko berri baten hasieran, «+» sakatzean lehendik notak zituzten irakasgaiak falta ziren</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_2">
         <item>Eskolaren xehetasunak: karta hutsak berriro erakusten dira lehenespenez, orain «Ez dago etxeko lanik sartuta» ere bai. «Klasearen xehetasunak antolatu» atalean ezkutatu ditzakezu oraindik</item>
         <item>Irakasle, klase edo gela bat sakatzean: zure ikastetxeak ordutegi hori blokeatu badu, aplikazioak lehenik galdetzen du (Ez/Bai), orri huts bat ireki beharrean. Sarbidea baduzu, lehen bezala berehala irekitzen da</item>

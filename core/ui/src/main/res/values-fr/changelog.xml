@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_1_0">
+        <item>Nouveau pour la « Oberstufe » allemande : en haut des notes, tu peux passer des notes 1–6 aux points 0–15. Tout fonctionne alors en points – saisie, moyenne, couleurs, répartition et « De quoi ai-je besoin ? » – avec la note correspondante à côté</item>
+        <item>Le réglage vaut par année scolaire : les années précédentes restent en notes, une nouvelle année reprend ton dernier choix. En points, chaque semestre compte séparément, et pour chaque matière tu choisis si les contrôles comptent pour moitié ou pour un tiers</item>
+        <item>« Années précédentes » ouvre maintenant une liste claire de toutes les années. Appuie sur une année pour voir toutes les notes d’alors, avec les deux semestres</item>
+        <item>Corrigé : au début d’un nouveau semestre, les matières qui avaient déjà des notes manquaient en appuyant sur « + »</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_2">
         <item>Détails du cours : les cartes vides sont de nouveau affichées par défaut, désormais aussi « Aucun devoir saisi ». Tu peux toujours les masquer sous « Organiser les détails du cours »</item>
         <item>Appui sur un enseignant, une classe ou une salle : si ton établissement a verrouillé cet emploi du temps, l’appli demande d’abord (Non/Oui) au lieu d’ouvrir une page vide. Avec l’accès, il s’ouvre tout de suite comme avant</item>

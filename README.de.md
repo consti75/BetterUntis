@@ -77,6 +77,7 @@ im Schulalltag kommen von mir.
 - Prüfungen mit Countdown, auch selbst eingetragene
 - Noten pro Fach mit Schnitt, voraussichtlicher Zeugnisnote und Notenrechner („Was brauche ich?“); ungefähre Noten wie „2–3“ lassen sich auch eintragen
 - Noten nach Halbjahren getrennt; frühere Halbjahre und Schuljahre bleiben abrufbar
+- Oberstufenmodus mit 0 bis 15 Punkten statt Noten, je Schuljahr umschaltbar
 - Erkennt das Bundesland der Schule und zeigt dessen Feiertage und Zeugnistermin (alle 16 Länder, änderbar)
 - Fehlzeiten mit Summen nach Grund
 - Verspätungen von Lehrkräften erfassen und Statistik zu Ausfällen

@@ -75,6 +75,7 @@ everyday school life are mine.
 - Exams with a countdown, including ones you add yourself
 - Grades per subject with average, expected report grade and a grade calculator ("What do I need?"); vague grades like "2–3" can be entered too
 - Grades split into half-years; earlier half-years and school years stay available
+- Points 0–15 instead of grades for the German Oberstufe, switchable per school year
 - Recognises the German state of your school and shows its public holidays and report day (all 16 states, can be changed)
 - Absences with totals by reason
 - Record teachers' lateness and see statistics on cancelled lessons

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_1_0">
+        <item>Neu für die Oberstufe: Oben bei den Noten kannst du von Noten 1–6 auf Punkte 0–15 umstellen. Dann läuft alles in Punkten – Eintragen, Schnitt, Farben, Verteilung und „Was brauche ich?“ – mit der passenden Note daneben</item>
+        <item>Der Schalter gilt je Schuljahr: Ältere Jahre bleiben bei Noten, ein neues Jahr übernimmt deine letzte Wahl. Mit Punkten steht jedes Halbjahr für sich, und pro Fach stellst du ein, ob Klausuren die Hälfte oder ein Drittel zählen</item>
+        <item>„Frühere Schuljahre“ öffnet jetzt eine übersichtliche Liste aller Jahre. Tippe auf ein Jahr, um alle Noten von damals zu sehen, mit beiden Halbjahren</item>
+        <item>Behoben: Am Anfang eines neuen Halbjahres fehlten beim Tippen auf „+“ die Fächer, die vorher schon Noten hatten</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_2">
         <item>Stunden-Details: Leere Karten werden wieder standardmäßig gezeigt – jetzt auch „Keine Hausaufgaben eingetragen“. Unter „Stunden-Details anordnen“ kannst du sie weiterhin ausblenden</item>
         <item>Lehrkraft, Klasse oder Raum antippen: Hat deine Schule den Stundenplan gesperrt, fragt die App jetzt erst nach (Nein/Ja), statt einfach eine leere Seite zu öffnen. Mit Zugriff öffnet er sich wie bisher sofort</item>

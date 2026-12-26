@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_1_0">
+        <item>Nowość dla niemieckiej Oberstufe: u góry w ocenach możesz przełączyć się z ocen 1–6 na punkty 0–15. Wtedy wszystko działa w punktach – wpisywanie, średnia, kolory, rozkład i „Czego potrzebuję?” – z odpowiednią oceną obok</item>
+        <item>Przełącznik działa dla danego roku szkolnego: wcześniejsze lata pozostają przy ocenach, a nowy rok przejmuje ostatni wybór. Przy punktach każde półrocze liczy się osobno, a dla każdego przedmiotu wybierasz, czy sprawdziany liczą się w połowie, czy w jednej trzeciej</item>
+        <item>„Wcześniejsze lata szkolne” otwiera teraz przejrzystą listę wszystkich lat. Dotknij roku, aby zobaczyć wszystkie ówczesne oceny, z obu półroczy</item>
+        <item>Naprawiono: na początku nowego półrocza po dotknięciu „+” brakowało przedmiotów, które miały już wcześniej oceny</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_2">
         <item>Szczegóły lekcji: puste karty są znów domyślnie widoczne, teraz także „Nie wpisano zadania domowego”. Nadal możesz je ukryć w „Układ szczegółów lekcji”</item>
         <item>Dotknięcie nauczyciela, klasy lub sali: jeśli szkoła zablokowała ten plan, aplikacja najpierw pyta (Nie/Tak), zamiast otwierać pustą stronę. Gdy masz dostęp, plan otwiera się od razu jak dotąd</item>

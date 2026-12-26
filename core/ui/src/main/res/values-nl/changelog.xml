@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_1_0">
+        <item>Nieuw voor de Duitse Oberstufe: bovenaan bij de cijfers kun je van cijfers 1–6 overschakelen op punten 0–15. Dan werkt alles met punten – invoeren, gemiddelde, kleuren, verdeling en ‘Wat heb ik nodig?’ – met het bijbehorende cijfer ernaast</item>
+        <item>De schakelaar geldt per schooljaar: eerdere jaren blijven bij cijfers, een nieuw jaar neemt je laatste keuze over. Met punten staat elk semester op zichzelf, en per vak kies je of toetsen voor de helft of voor een derde tellen</item>
+        <item>‘Eerdere schooljaren’ opent nu een overzichtelijke lijst van alle jaren. Tik op een jaar om alle cijfers van toen te zien, met beide semesters</item>
+        <item>Opgelost: aan het begin van een nieuw semester ontbraken bij ‘+’ de vakken die al eerder cijfers hadden</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_2">
         <item>Lesdetails: lege kaarten worden weer standaard getoond, nu ook ‘Geen huiswerk ingevoerd’. Je kunt ze nog steeds verbergen onder ‘Lesdetails ordenen’</item>
         <item>Tikken op een docent, klas of lokaal: heeft je school dat rooster geblokkeerd, dan vraagt de app nu eerst (Nee/Ja) in plaats van een lege pagina te openen. Met toegang opent het zoals altijd meteen</item>

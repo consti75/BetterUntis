@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_1_0">
+        <item>Novo za njemačku Oberstufe: na vrhu ocjena možeš se prebaciti s ocjena 1–6 na bodove 0–15. Tada sve radi u bodovima – unos, prosjek, boje, raspodjela i „Što mi treba?” – s odgovarajućom ocjenom pokraj</item>
+        <item>Prekidač vrijedi po školskoj godini: ranije godine ostaju na ocjenama, a nova godina preuzima tvoj posljednji odabir. S bodovima se svako polugodište računa zasebno, a za svaki predmet biraš računaju li se ispiti polovinu ili trećinu</item>
+        <item>„Ranije školske godine” sada otvara pregledan popis svih godina. Dodirni godinu da vidiš sve tadašnje ocjene, s oba polugodišta</item>
+        <item>Ispravljeno: na početku novog polugodišta pri dodiru na „+” nedostajali su predmeti koji su već prije imali ocjene</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_2">
         <item>Detalji sata: prazne kartice opet se prikazuju prema zadanim postavkama, sada i „Nema upisane domaće zadaće”. I dalje ih možeš sakriti pod „Rasporedi detalje sata”</item>
         <item>Dodir na nastavnika, razred ili učionicu: ako je tvoja škola zaključala taj raspored, aplikacija sada najprije pita (Ne/Da) umjesto da otvori praznu stranicu. Ako imaš pristup, otvara se odmah kao i dosad</item>

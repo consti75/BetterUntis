@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_1_0">
+        <item>Új a német Oberstuféhoz: a jegyek tetején 1–6-os jegyekről 0–15 pontra válthatsz. Ekkor minden pontokkal működik – beírás, átlag, színek, eloszlás és „Mi kell nekem?” –, mellette a megfelelő jeggyel</item>
+        <item>A kapcsoló tanévenként érvényes: a korábbi évek jegyekkel maradnak, az új tanév az utolsó választásodat veszi át. Pontoknál minden félév külön számít, és tantárgyanként megadhatod, hogy a dolgozatok a felét vagy a harmadát adják</item>
+        <item>A „Korábbi tanévek” most áttekinthető listát nyit meg az összes évről. Koppints egy évre, hogy lásd az akkori összes jegyet, mindkét félévvel</item>
+        <item>Javítva: új félév elején a „+” megérintésekor hiányoztak azok a tantárgyak, amelyekhez korábban már volt jegy</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_0_2">
         <item>Óra részletei: az üres kártyák alapból újra látszanak, mostantól a „Nincs beírva házi feladat” is. A(z) „Óra részleteinek elrendezése” alatt továbbra is elrejtheted őket</item>
         <item>Tanárra, osztályra vagy teremre koppintva: ha az iskolád zárolta azt az órarendet, az alkalmazás előbb rákérdez (Nem/Igen), ahelyett hogy üres oldalt nyitna meg. Ha van hozzáférésed, továbbra is azonnal megnyílik</item>

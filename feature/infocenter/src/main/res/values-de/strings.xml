@@ -582,7 +582,6 @@
     <string name="feature_infocenter_mega_grades_half_1">1. Halbjahr</string>
     <string name="feature_infocenter_mega_grades_half_2">2. Halbjahr</string>
     <string name="feature_infocenter_mega_grades_older">Frühere Schuljahre</string>
-    <string name="feature_infocenter_mega_grades_older_selected">Schuljahr %1$s · %2$s</string>
     <string name="feature_infocenter_mega_grades_back_current">Zurück zu jetzt</string>
     <string name="feature_infocenter_mega_grades_report_day">Halbjahreszeugnis: %s</string>
     <string name="feature_infocenter_mega_grades_period_empty">In diesem Halbjahr noch keine Noten.\nTippe auf +, um eine einzutragen.</string>
@@ -609,4 +608,34 @@
     <string name="feature_infocenter_mega_homework_empty_own">Keine Hausaufgaben. Mit + kannst du selbst welche eintragen.</string>
     <string name="feature_infocenter_mega_grade_between">zwischen</string>
     <string name="feature_infocenter_mega_grade_between_hint">„%1$s“ zählt im Schnitt als %2$s</string>
+    <string name="feature_infocenter_mega_points_scale_notes">Noten 1–6</string>
+    <string name="feature_infocenter_mega_points_scale_points">Punkte 0–15</string>
+    <string name="feature_infocenter_mega_points_switch_title">Auf Punkte umstellen?</string>
+    <string name="feature_infocenter_mega_points_switch_text">Im Schuljahr %1$s rechnet die App dann mit 0 bis 15 Punkten, wie in der Oberstufe. Schon eingetragene Noten werden passend umgerechnet. Andere Schuljahre bleiben, wie sie sind – und du kannst jederzeit zurückschalten.</string>
+    <string name="feature_infocenter_mega_points_switch_ok">Umstellen</string>
+    <string name="feature_infocenter_mega_points_title">Punkte</string>
+    <string name="feature_infocenter_mega_points_as_note">Note %1$s</string>
+    <string name="feature_infocenter_mega_points_save">%1$s speichern</string>
+    <string name="feature_infocenter_mega_points_weight_title">Wie viel zählen Klausuren?</string>
+    <string name="feature_infocenter_mega_points_weight_half">Die Hälfte</string>
+    <string name="feature_infocenter_mega_points_weight_third">Ein Drittel</string>
+    <string name="feature_infocenter_mega_points_weight_half_long">Klausuren zählen die Hälfte</string>
+    <string name="feature_infocenter_mega_points_weight_third_long">Klausuren zählen ein Drittel</string>
+    <string name="feature_infocenter_mega_points_weight_half_chip">Klausuren ½</string>
+    <string name="feature_infocenter_mega_points_weight_third_chip">Klausuren ⅓</string>
+    <string name="feature_infocenter_mega_points_weight_half_for">Meist Leistungskurse, Deutsch, Mathe und Fremdsprachen</string>
+    <string name="feature_infocenter_mega_points_weight_third_for">Meist alle anderen Fächer</string>
+    <string name="feature_infocenter_mega_points_need_target">Wunschpunkte im Zeugnis</string>
+    <string name="feature_infocenter_mega_points_need_always">Sicher! Mit jedem Ergebnis reicht es für %1$s im Zeugnis.</string>
+    <string name="feature_infocenter_mega_points_need_at_least">Für %1$s im Zeugnis brauchst du mindestens %2$s.</string>
+    <string name="feature_infocenter_mega_points_need_at_least_both">Für %1$s im Zeugnis brauchst du beide Male mindestens %2$s.</string>
+    <string name="feature_infocenter_mega_points_need_impossible">Mit einer Note nicht erreichbar: Selbst mit 15 Punkten wäre dein Schnitt %2$s (für %1$s: über %3$s).</string>
+    <string name="feature_infocenter_mega_points_need_impossible_both">Nicht erreichbar: Selbst mit zweimal 15 Punkten wäre dein Schnitt %2$s (für %1$s: über %3$s).</string>
+    <string name="feature_infocenter_mega_points_need_try">Probier aus: Wie viele Punkte bekommst du?</string>
+    <string name="feature_infocenter_mega_grades_school_year">Schuljahr %1$s</string>
+    <string name="feature_infocenter_mega_grades_older_empty">Noch nichts da. Sobald ein neues Schuljahr beginnt, findest du hier alle Noten aus den Jahren davor.</string>
+    <plurals name="feature_infocenter_mega_points_value">
+        <item quantity="one">%1$s Punkt</item>
+        <item quantity="other">%1$s Punkte</item>
+    </plurals>
 </resources>

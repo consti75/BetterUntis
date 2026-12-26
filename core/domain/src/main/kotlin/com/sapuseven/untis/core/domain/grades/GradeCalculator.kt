@@ -49,15 +49,39 @@ object GradeCalculator {
 	fun isMainSubject(book: GradeBook, shortName: String, longName: String): Boolean =
 		book.mainSubjects[shortName] ?: guessMainSubject(shortName, longName)
 
-	fun average(grades: List<Grade>, mainSubject: Boolean): SubjectAverage {
-		val writtenPercent = if (mainSubject) MAIN_WRITTEN_PERCENT else SIDE_WRITTEN_PERCENT
-		val oral = grades.filter { !it.type.written }.map { it.value }.averageOrNull()
-		val written = grades.filter { it.type.written }.map { it.value }.averageOrNull()
+	private val courseSuffix = Regex("[-_ ]*(LK|GK|lk|gk)\\d*$")
+
+	/**
+	 * Oberstufe: Schätzt, ob Klausuren die Hälfte zählen – Leistungskurse („PH-LK1“), Deutsch und Mathe,
+	 * Fremdsprachen (außer als Grundkurs „E-GK“). Alle anderen Fächer: ein Drittel.
+	 */
+	fun guessHalfWritten(shortName: String, longName: String): Boolean {
+		val course = courseSuffix.find(shortName)?.groupValues?.get(1)?.lowercase()
+			?: when {
+				longName.contains("Leistungskurs", ignoreCase = true) || longName.contains(Regex("\\bLK\\d*\\b")) -> "lk"
+				longName.contains("Grundkurs", ignoreCase = true) || longName.contains(Regex("\\bGK\\d*\\b")) -> "gk"
+				else -> null
+			}
+		if (course == "lk") return true
+		val short = shortName.replace(courseSuffix, "")
+		if (course == "gk") {
+			val letters = short.lowercase().takeWhile { it.isLetter() }
+			val long = longName.lowercase()
+			return long.contains("deutsch") || long.contains("mathe") || letters in setOf("d", "de", "deu", "m", "ma", "mat")
+		}
+		return guessMainSubject(short, longName)
+	}
+
+	fun average(grades: List<Grade>, mainSubject: Boolean, scale: GradeScale = GradeScale.NOTES): SubjectAverage {
+		val (writtenWeight, oralWeight) = scale.weights(mainSubject)
+		val oral = grades.filter { !it.type.written }.map(scale::valueOf).averageOrNull()
+		val written = grades.filter { it.type.written }.map(scale::valueOf).averageOrNull()
 		val total = when {
-			oral != null && written != null -> (written * writtenPercent + oral * (100 - writtenPercent)) / 100.0
+			oral != null && written != null -> (written * writtenWeight + oral * oralWeight) / (writtenWeight + oralWeight).toDouble()
 			else -> written ?: oral
 		}
-		return SubjectAverage(oral, written, total, 100 - writtenPercent, writtenPercent)
+		val percent = scale.writtenPercent(mainSubject)
+		return SubjectAverage(oral, written, total, 100 - percent, percent)
 	}
 
 	/**
@@ -94,16 +118,14 @@ object GradeCalculator {
 	val gradeSteps: List<Double> = (4..24).map { it / 4.0 }.filterNot { abs(it % 1.0 - 0.5) < 0.001 }
 
 	/** Gesamtschnitt, wenn noch eine Note [value] der Art „schriftlich“ ([written]) dazukommt */
-	fun averageWith(grades: List<Grade>, mainSubject: Boolean, written: Boolean, value: Double, mix: YearMix? = null): Double {
-		val type = if (written) com.sapuseven.untis.core.model.grades.GradeType.WRITTEN else com.sapuseven.untis.core.model.grades.GradeType.ORAL
-		val extra = Grade(id = -1, subject = "", type = type, value = value, date = kotlinx.datetime.LocalDate(2000, 1, 1))
-		val half = average(grades + extra, mainSubject).total ?: value
+	fun averageWith(grades: List<Grade>, mainSubject: Boolean, written: Boolean, value: Double, mix: YearMix? = null, scale: GradeScale = GradeScale.NOTES): Double {
+		val half = average(grades + extraGrade(written, value, scale), mainSubject, scale).total ?: value
 		return mix?.apply(half) ?: half
 	}
 
 	/** Gesamtschnitt, wenn eine schriftliche Note [writtenValue] und eine mündliche [oralValue] dazukommen */
-	fun averageWithBoth(grades: List<Grade>, mainSubject: Boolean, writtenValue: Double, oralValue: Double, mix: YearMix? = null): Double {
-		val half = average(grades + extraGrade(true, writtenValue) + extraGrade(false, oralValue), mainSubject).total ?: writtenValue
+	fun averageWithBoth(grades: List<Grade>, mainSubject: Boolean, writtenValue: Double, oralValue: Double, mix: YearMix? = null, scale: GradeScale = GradeScale.NOTES): Double {
+		val half = average(grades + extraGrade(true, writtenValue, scale) + extraGrade(false, oralValue, scale), mainSubject, scale).total ?: writtenValue
 		return mix?.apply(half) ?: half
 	}
 
@@ -111,24 +133,28 @@ object GradeCalculator {
 	 * Notenrechner, Fall „Arbeit + mündliche Note zusammen“ (z. B. Klassenarbeit, mit der auch gleich
 	 * die mündliche Note kommt): Welche Note muss in beiden mindestens stehen (beide gleich)?
 	 */
-	fun neededGradeBoth(grades: List<Grade>, mainSubject: Boolean, targetReport: Int, mix: YearMix? = null): NeededGrade {
-		val limit = targetReport + 0.5 - 0.0001
-		val reaching = gradeSteps.filter { averageWithBoth(grades, mainSubject, it, it, mix) <= limit }
-		return when {
-			reaching.isEmpty() -> NeededGrade.Impossible(averageWithBoth(grades, mainSubject, 1.0, 1.0, mix))
-			reaching.max() >= 6.0 -> NeededGrade.Always
-			else -> NeededGrade.AtLeast(reaching.max())
+	fun neededGradeBoth(grades: List<Grade>, mainSubject: Boolean, targetReport: Int, mix: YearMix? = null, scale: GradeScale = GradeScale.NOTES): NeededGrade =
+		needed(scale, targetReport) { averageWithBoth(grades, mainSubject, it, it, mix, scale) }
+
+	/** Schlechtester Wert, mit dem [averageFor] noch für [targetReport] reicht */
+	private fun needed(scale: GradeScale, targetReport: Int, averageFor: (Double) -> Double): NeededGrade {
+		// Genau ,5 entscheidet die Lehrkraft – sicher ist die Wunschnote nur, wenn der Schnitt besser ist
+		val worst = scale.steps.lastOrNull { scale.reaches(averageFor(it), targetReport) }
+		return when (worst) {
+			null -> NeededGrade.Impossible(averageFor(scale.best))
+			scale.worst -> NeededGrade.Always
+			else -> NeededGrade.AtLeast(worst)
 		}
 	}
 
 	/** Welche mündliche Note reicht noch, wenn die schriftliche Note [writtenValue] ist? */
-	fun neededOralWith(grades: List<Grade>, mainSubject: Boolean, writtenValue: Double, targetReport: Int, mix: YearMix? = null): NeededGrade =
-		neededGrade(grades + extraGrade(true, writtenValue), mainSubject, written = false, targetReport = targetReport, mix = mix)
+	fun neededOralWith(grades: List<Grade>, mainSubject: Boolean, writtenValue: Double, targetReport: Int, mix: YearMix? = null, scale: GradeScale = GradeScale.NOTES): NeededGrade =
+		neededGrade(grades + extraGrade(true, writtenValue, scale), mainSubject, written = false, targetReport = targetReport, mix = mix, scale = scale)
 
-	private fun extraGrade(written: Boolean, value: Double) = Grade(
+	private fun extraGrade(written: Boolean, value: Double, scale: GradeScale) = Grade(
 		id = -1, subject = "",
 		type = if (written) com.sapuseven.untis.core.model.grades.GradeType.WRITTEN else com.sapuseven.untis.core.model.grades.GradeType.ORAL,
-		value = value, date = kotlinx.datetime.LocalDate(2000, 1, 1)
+		value = value, date = kotlinx.datetime.LocalDate(2000, 1, 1), points = scale == GradeScale.POINTS
 	)
 
 	/**
@@ -138,16 +164,8 @@ object GradeCalculator {
 	 * @return die schlechteste Note, die noch reicht; [NeededGrade.Always] wenn jede Note reicht,
 	 * [NeededGrade.Impossible] wenn nicht einmal eine 1 reicht
 	 */
-	fun neededGrade(grades: List<Grade>, mainSubject: Boolean, written: Boolean, targetReport: Int, mix: YearMix? = null): NeededGrade {
-		// Genau ,5 entscheidet die Lehrkraft – sicher ist die Wunschnote nur darunter
-		val limit = targetReport + 0.5 - 0.0001
-		val reaching = gradeSteps.filter { averageWith(grades, mainSubject, written, it, mix) <= limit }
-		return when {
-			reaching.isEmpty() -> NeededGrade.Impossible(averageWith(grades, mainSubject, written, 1.0, mix))
-			reaching.max() >= 6.0 -> NeededGrade.Always
-			else -> NeededGrade.AtLeast(reaching.max())
-		}
-	}
+	fun neededGrade(grades: List<Grade>, mainSubject: Boolean, written: Boolean, targetReport: Int, mix: YearMix? = null, scale: GradeScale = GradeScale.NOTES): NeededGrade =
+		needed(scale, targetReport) { averageWith(grades, mainSubject, written, it, mix, scale) }
 
 	private fun List<Double>.averageOrNull(): Double? = if (isEmpty()) null else average()
 }

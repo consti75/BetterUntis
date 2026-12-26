@@ -3,7 +3,12 @@ package com.sapuseven.untis.feature.infocenter
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sapuseven.untis.core.domain.grades.GradeBookRepository
+import com.sapuseven.untis.core.domain.grades.GradeScale
+import com.sapuseven.untis.core.domain.grades.isMain
+import com.sapuseven.untis.core.domain.grades.withMain
+import com.sapuseven.untis.core.domain.grades.withScale
 import com.sapuseven.untis.core.domain.homework.HomeworkReminderController
+import com.sapuseven.untis.core.domain.region.HalfYearPeriod
 import com.sapuseven.untis.core.domain.repository.UserRepository
 import com.sapuseven.untis.core.domain.timetable.GetOwnSubjectsUseCase
 import com.sapuseven.untis.core.model.grades.Grade
@@ -85,18 +90,26 @@ class GradesViewModel @Inject constructor(
 
 	private fun newId() = System.currentTimeMillis()
 
-	fun addGrade(subject: SubjectChoice, mainSubject: Boolean, type: GradeType, value: Double, date: LocalDate, note: String) = edit({ book ->
-		book.copy(
-			grades = book.grades + Grade(newId(), subject.short, subject.long, type, value, date, note.trim()),
-			mainSubjects = book.mainSubjects + (subject.short to mainSubject)
+	fun addGrade(
+		subject: SubjectChoice, mainSubject: Boolean, type: GradeType, value: Double, date: LocalDate, note: String,
+		scale: GradeScale, period: HalfYearPeriod,
+	) = edit({ book ->
+		val points = scale == GradeScale.POINTS
+		val updated = book.copy(
+			grades = book.grades + Grade(newId(), subject.short, subject.long, type, value, date, note.trim(), points)
 		)
+		// Punkte: nur eine geänderte Gewichtung merken, sonst gilt weiter die vom letzten Halbjahr
+		if (points && book.isMain(scale, period, subject.short, subject.long) == mainSubject) updated
+		else updated.withMain(scale, period, subject.short, mainSubject)
 	})
 
 	fun deleteGrade(id: Long) = edit({ book -> book.copy(grades = book.grades.filterNot { it.id == id }) })
 
-	fun setMainSubject(subject: String, mainSubject: Boolean) = edit({ book ->
-		book.copy(mainSubjects = book.mainSubjects + (subject to mainSubject))
-	})
+	fun setMainSubject(subject: String, mainSubject: Boolean, scale: GradeScale, period: HalfYearPeriod) =
+		edit({ it.withMain(scale, period, subject, mainSubject) })
+
+	/** Oberstufenmodus: Noten oder Punkte für ein Schuljahr */
+	fun setScale(schoolYear: Int, scale: GradeScale, currentYear: Int) = edit({ it.withScale(schoolYear, scale, currentYear) })
 
 	fun addExam(subject: SubjectChoice, type: GradeType, date: LocalDate, note: String) = edit({ book ->
 		book.copy(ownExams = book.ownExams + OwnExam(newId(), subject.short, subject.long, type, date, note.trim()))

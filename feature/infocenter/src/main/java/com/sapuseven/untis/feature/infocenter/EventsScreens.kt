@@ -116,6 +116,7 @@ fun ExamsScreen(
 					},
 					onDeleteGrade = { gradesViewModel.deleteGrade(it.id) },
 					onSetMainSubject = gradesViewModel::setMainSubject,
+					onSetScale = gradesViewModel::setScale,
 					halfYear = halfYear,
 					hintSeen = halfYearHintSeen,
 					onHintSeen = gradesViewModel::markHalfYearHintSeen
@@ -150,6 +151,7 @@ fun ExamsScreen(
 		subjects = subjects,
 		book = book ?: GradeBook(),
 		preselected = gradeSubject,
+		halfYear = halfYear,
 		onDismiss = { addGrade = false },
 		onSave = gradesViewModel::addGrade
 	)

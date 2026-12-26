@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.text.TextAutoSize
 import com.sapuseven.untis.core.domain.grades.GradeCalculator
+import com.sapuseven.untis.core.domain.grades.GradeScale
 import com.sapuseven.untis.core.domain.grades.NeededGrade
 import com.sapuseven.untis.core.model.grades.Grade
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
@@ -71,20 +72,25 @@ internal fun GradeNeedDialog(
 	onDismiss: () -> Unit,
 	/** MEGA Untis: im 2. Halbjahr wird das 1. Halbjahr in die Jahresnote eingerechnet */
 	mix: com.sapuseven.untis.core.domain.grades.YearMix? = null,
+	/** Noten oder – im Oberstufenmodus – Punkte */
+	scale: GradeScale = GradeScale.NOTES,
 ) {
-	val current = GradeCalculator.average(grades, mainSubject).total?.let { mix?.apply(it) ?: it }
-	// Vorschlag: eine Note besser als die aktuelle Zeugnisnote
-	val suggested = current?.let { (ceil(it - 0.5).toInt() - 1).coerceIn(1, 5) } ?: 2
+	val points = scale == GradeScale.POINTS
+	val current = GradeCalculator.average(grades, mainSubject, scale).total?.let { mix?.apply(it) ?: it }
+	// Vorschlag: eine Note bzw. ein Punkt besser als im Moment
+	val suggested = if (points) current?.let { (ceil(it - 0.5).toInt() + 1).coerceIn(1, GradeScale.MAX_POINTS) } ?: 11
+	else current?.let { (ceil(it - 0.5).toInt() - 1).coerceIn(1, 5) } ?: 2
 	var target by rememberSaveable { mutableIntStateOf(suggested) }
 	// 0 = schriftlich, 1 = mündlich, 2 = beides (Arbeit + mündliche Note zusammen)
 	var kind by rememberSaveable { mutableIntStateOf(KIND_WRITTEN) }
-	val result = remember(grades, mainSubject, kind, target, mix) {
-		if (kind == KIND_BOTH) GradeCalculator.neededGradeBoth(grades, mainSubject, target, mix)
-		else GradeCalculator.neededGrade(grades, mainSubject, kind == KIND_WRITTEN, target, mix)
+	val result = remember(grades, mainSubject, kind, target, mix, scale) {
+		if (kind == KIND_BOTH) GradeCalculator.neededGradeBoth(grades, mainSubject, target, mix, scale)
+		else GradeCalculator.neededGrade(grades, mainSubject, kind == KIND_WRITTEN, target, mix, scale)
 	}
 	// Zum Ausprobieren: welche Note(n) man bekommen könnte
 	var tryWritten by rememberSaveable { mutableIntStateOf(suggested) }
 	var tryOral by rememberSaveable { mutableIntStateOf(suggested) }
+	val tryRange = if (points) 0..GradeScale.MAX_POINTS else 1..6
 
 	// MEGA Untis: „Ausprobieren“ liegt auf einer eigenen zweiten Seite
 	var tryPage by rememberSaveable { mutableStateOf(false) }
@@ -92,7 +98,7 @@ internal fun GradeNeedDialog(
 		Text(
 			stringResource(
 				R.string.feature_infocenter_mega_need_hint_short,
-				if (mainSubject) GradeCalculator.MAIN_WRITTEN_PERCENT else GradeCalculator.SIDE_WRITTEN_PERCENT
+				scale.writtenPercent(mainSubject)
 			),
 			style = MaterialTheme.typography.bodySmall,
 			color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -170,36 +176,43 @@ internal fun GradeNeedDialog(
 							style = MaterialTheme.typography.bodyMedium
 						)
 
-						Text(stringResource(R.string.feature_infocenter_mega_need_target), style = MaterialTheme.typography.titleSmall)
-						GradePicker(selected = target, range = 1..5, onSelect = { target = it })
+						Text(
+							stringResource(if (points) R.string.feature_infocenter_mega_points_need_target else R.string.feature_infocenter_mega_need_target),
+							style = MaterialTheme.typography.titleSmall
+						)
+						GradePicker(selected = target, range = if (points) 1..GradeScale.MAX_POINTS else 1..5, scale = scale, onSelect = { target = it })
 
 						Text(stringResource(R.string.feature_infocenter_mega_need_next), style = MaterialTheme.typography.titleSmall)
 						kindSelector()
 
-						NeedResult(result, target, both = kind == KIND_BOTH)
+						if (points) PointsNeedResult(result, target, both = kind == KIND_BOTH)
+						else NeedResult(result, target, both = kind == KIND_BOTH)
 
 						// Arbeit + mündlich: andere Kombinationen, die auch reichen
 						if (kind == KIND_BOTH && result !is NeededGrade.Impossible) {
-							BothCombinations(grades, mainSubject, target, mix)
+							BothCombinations(grades, mainSubject, target, mix, scale)
 						}
 						hint()
 					} else {
 						// Ausprobieren: Welche Note(n) bekomme ich – und was heißt das für den Schnitt?
-						Text(stringResource(R.string.feature_infocenter_mega_need_try), style = MaterialTheme.typography.bodyMedium)
+						Text(
+							stringResource(if (points) R.string.feature_infocenter_mega_points_need_try else R.string.feature_infocenter_mega_need_try),
+							style = MaterialTheme.typography.bodyMedium
+						)
 						kindSelector()
 						if (kind == KIND_BOTH) {
 							Text(stringResource(R.string.feature_infocenter_mega_need_written), style = MaterialTheme.typography.labelLarge)
-							GradePicker(selected = tryWritten, range = 1..6, onSelect = { tryWritten = it })
+							GradePicker(selected = tryWritten, range = tryRange, scale = scale, onSelect = { tryWritten = it })
 							Text(stringResource(R.string.feature_infocenter_mega_need_oral), style = MaterialTheme.typography.labelLarge)
-							GradePicker(selected = tryOral, range = 1..6, onSelect = { tryOral = it })
+							GradePicker(selected = tryOral, range = tryRange, scale = scale, onSelect = { tryOral = it })
 						} else {
-							GradePicker(selected = tryWritten, range = 1..6, onSelect = { tryWritten = it })
+							GradePicker(selected = tryWritten, range = tryRange, scale = scale, onSelect = { tryWritten = it })
 						}
 						val tryAverage = if (kind == KIND_BOTH)
-							GradeCalculator.averageWithBoth(grades, mainSubject, tryWritten.toDouble(), tryOral.toDouble(), mix)
+							GradeCalculator.averageWithBoth(grades, mainSubject, tryWritten.toDouble(), tryOral.toDouble(), mix, scale)
 						else
-							GradeCalculator.averageWith(grades, mainSubject, kind == KIND_WRITTEN, tryWritten.toDouble(), mix)
-						TryResult(tryAverage)
+							GradeCalculator.averageWith(grades, mainSubject, kind == KIND_WRITTEN, tryWritten.toDouble(), mix, scale)
+						TryResult(tryAverage, scale)
 						hint()
 					}
 				}
@@ -222,7 +235,11 @@ private const val KIND_BOTH = 2
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun GradePicker(selected: Int, range: IntRange, onSelect: (Int) -> Unit) {
+private fun GradePicker(selected: Int, range: IntRange, scale: GradeScale, onSelect: (Int) -> Unit) {
+	if (scale == GradeScale.POINTS) {
+		PointsSlider(selected, range, onSelect)
+		return
+	}
 	val count = range.count()
 	SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
 		range.forEachIndexed { index, grade ->
@@ -239,8 +256,8 @@ private fun GradePicker(selected: Int, range: IntRange, onSelect: (Int) -> Unit)
 
 /** Neuer Schnitt und Zeugnisnote für die ausprobierte Note */
 @Composable
-private fun TryResult(average: Double) {
-	val color = gradeColor(average)
+private fun TryResult(average: Double, scale: GradeScale) {
+	val color = scale.color(average)
 	Row(
 		verticalAlignment = Alignment.CenterVertically,
 		modifier = Modifier
@@ -261,7 +278,7 @@ private fun TryResult(average: Double) {
 			color = color
 		)
 		Text(
-			stringResource(R.string.feature_infocenter_mega_need_try_report, GradeCalculator.reportGrade(average)),
+			stringResource(R.string.feature_infocenter_mega_need_try_report, scale.report(average)),
 			style = MaterialTheme.typography.bodyMedium,
 			modifier = Modifier.padding(start = 12.dp)
 		)
@@ -270,9 +287,11 @@ private fun TryResult(average: Double) {
 
 /** „Oder zum Beispiel“: für jede mögliche Arbeitsnote die mündliche Note, die noch reicht */
 @Composable
-private fun BothCombinations(grades: List<Grade>, mainSubject: Boolean, target: Int, mix: com.sapuseven.untis.core.domain.grades.YearMix? = null) {
-	val rows = remember(grades, mainSubject, target, mix) {
-		(1..6).map { w -> w to GradeCalculator.neededOralWith(grades, mainSubject, w.toDouble(), target, mix) }
+private fun BothCombinations(grades: List<Grade>, mainSubject: Boolean, target: Int, mix: com.sapuseven.untis.core.domain.grades.YearMix?, scale: GradeScale) {
+	val rows = remember(grades, mainSubject, target, mix, scale) {
+		// Punkte: die glatten Noten 1 bis 6, sonst würde die Liste zu lang
+		(if (scale == GradeScale.POINTS) listOf(14, 11, 8, 5, 2, 0) else (1..6).toList())
+			.map { w -> w to GradeCalculator.neededOralWith(grades, mainSubject, w.toDouble(), target, mix, scale) }
 			.filter { it.second !is NeededGrade.Impossible }
 	}
 	if (rows.size < 2) return
@@ -316,7 +335,7 @@ private fun BothCombinations(grades: List<Grade>, mainSubject: Boolean, target: 
 					.padding(horizontal = 12.dp, vertical = 3.dp)
 			) {
 				Box(contentAlignment = Alignment.Center, modifier = Modifier.weight(1f)) {
-					GradeBadge(written.toString(), gradeColor(written.toDouble()))
+					GradeBadge(written.toString(), scale.color(written.toDouble()))
 				}
 				Text(
 					"→",
@@ -327,7 +346,7 @@ private fun BothCombinations(grades: List<Grade>, mainSubject: Boolean, target: 
 				)
 				Box(contentAlignment = Alignment.Center, modifier = Modifier.weight(1f)) {
 					if (oral is NeededGrade.AtLeast) {
-						GradeBadge(GradeCalculator.format(oral.value), gradeColor(oral.value))
+						GradeBadge(scale.format(oral.value), scale.color(oral.value))
 					} else {
 						Text(
 							stringResource(R.string.feature_infocenter_mega_need_combo_any),
@@ -384,6 +403,39 @@ private fun NeedResult(result: NeededGrade, target: Int, both: Boolean = false) 
 			)
 		)
 	}
+	NeedCard(color, big, text)
+}
+
+/** Dasselbe Ergebnis im Oberstufenmodus: „Für 11 Punkte im Zeugnis brauchst du mindestens 12 Punkte.“ */
+@Composable
+private fun PointsNeedResult(result: NeededGrade, target: Int, both: Boolean) {
+	val wish = pointsText(target.toDouble())
+	when (result) {
+		NeededGrade.Always -> NeedCard(
+			gradeColor(1.0), "✓",
+			stringResource(R.string.feature_infocenter_mega_points_need_always, wish)
+		)
+
+		is NeededGrade.AtLeast -> NeedCard(
+			GradeScale.POINTS.color(result.value), GradeScale.POINTS.format(result.value),
+			stringResource(
+				if (both) R.string.feature_infocenter_mega_points_need_at_least_both else R.string.feature_infocenter_mega_points_need_at_least,
+				wish, pointsText(result.value)
+			)
+		)
+
+		is NeededGrade.Impossible -> NeedCard(
+			gradeColor(6.0), "✗",
+			stringResource(
+				if (both) R.string.feature_infocenter_mega_points_need_impossible_both else R.string.feature_infocenter_mega_points_need_impossible,
+				wish, GradeCalculator.formatAverage(result.bestAverage), GradeCalculator.formatAverage(target - 0.5).trimEnd('0')
+			)
+		)
+	}
+}
+
+@Composable
+private fun NeedCard(color: Color, big: String, text: String) {
 	Row(
 		verticalAlignment = Alignment.CenterVertically,
 		modifier = Modifier

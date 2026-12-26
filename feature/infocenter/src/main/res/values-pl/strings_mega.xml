@@ -207,7 +207,6 @@
 	<string name="feature_infocenter_mega_grades_half_1">1. półrocze</string>
 	<string name="feature_infocenter_mega_grades_half_2">2. półrocze</string>
 	<string name="feature_infocenter_mega_grades_older">Wcześniejsze lata szkolne</string>
-	<string name="feature_infocenter_mega_grades_older_selected">Rok szkolny %1$s · %2$s</string>
 	<string name="feature_infocenter_mega_grades_back_current">Wróć do teraz</string>
 	<string name="feature_infocenter_mega_grades_report_day">Świadectwo półroczne: %s</string>
 	<string name="feature_infocenter_mega_grades_period_empty">W tym półroczu nie ma jeszcze ocen.\nDotknij +, aby dodać.</string>
@@ -234,4 +233,36 @@
 	<string name="feature_infocenter_mega_homework_empty_own">Brak zadań domowych. Dotknij +, aby dodać własne.</string>
 	<string name="feature_infocenter_mega_grade_between">pomiędzy</string>
 	<string name="feature_infocenter_mega_grade_between_hint">„%1$s” liczy się do średniej jako %2$s</string>
+	<string name="feature_infocenter_mega_points_scale_notes">Oceny 1–6</string>
+	<string name="feature_infocenter_mega_points_scale_points">Punkty 0–15</string>
+	<string name="feature_infocenter_mega_points_switch_title">Przełączyć na punkty?</string>
+	<string name="feature_infocenter_mega_points_switch_text">W roku szkolnym %1$s aplikacja będzie wtedy liczyć w punktach od 0 do 15, jak w niemieckiej Oberstufe. Wpisane już oceny zostaną automatycznie przeliczone. Inne lata szkolne pozostaną bez zmian, a wrócić możesz w każdej chwili.</string>
+	<string name="feature_infocenter_mega_points_switch_ok">Przełącz</string>
+	<string name="feature_infocenter_mega_points_title">Punkty</string>
+	<string name="feature_infocenter_mega_points_as_note">ocena %1$s</string>
+	<string name="feature_infocenter_mega_points_save">Zapisz %1$s</string>
+	<string name="feature_infocenter_mega_points_weight_title">Ile liczą się sprawdziany?</string>
+	<string name="feature_infocenter_mega_points_weight_half">Połowę</string>
+	<string name="feature_infocenter_mega_points_weight_third">Jedną trzecią</string>
+	<string name="feature_infocenter_mega_points_weight_half_long">Sprawdziany liczą się w połowie</string>
+	<string name="feature_infocenter_mega_points_weight_third_long">Sprawdziany liczą się w jednej trzeciej</string>
+	<string name="feature_infocenter_mega_points_weight_half_chip">Sprawdziany ½</string>
+	<string name="feature_infocenter_mega_points_weight_third_chip">Sprawdziany ⅓</string>
+	<string name="feature_infocenter_mega_points_weight_half_for">Zwykle kursy rozszerzone, niemiecki, matematyka i języki obce</string>
+	<string name="feature_infocenter_mega_points_weight_third_for">Zwykle wszystkie inne przedmioty</string>
+	<string name="feature_infocenter_mega_points_need_target">Wymarzone punkty na świadectwie</string>
+	<string name="feature_infocenter_mega_points_need_always">Pewne! Z każdym wynikiem będziesz mieć %1$s na świadectwie.</string>
+	<string name="feature_infocenter_mega_points_need_at_least">Aby mieć %1$s na świadectwie, musisz zdobyć co najmniej %2$s.</string>
+	<string name="feature_infocenter_mega_points_need_at_least_both">Aby mieć %1$s na świadectwie, musisz za każdym razem zdobyć co najmniej %2$s.</string>
+	<string name="feature_infocenter_mega_points_need_impossible">Nie da się jedną oceną: nawet z 15 punktami twoja średnia wyniosłaby %2$s (na %1$s: powyżej %3$s).</string>
+	<string name="feature_infocenter_mega_points_need_impossible_both">Nie da się: nawet z dwa razy po 15 punktów twoja średnia wyniosłaby %2$s (na %1$s: powyżej %3$s).</string>
+	<string name="feature_infocenter_mega_points_need_try">Wypróbuj: ile dostaniesz punktów?</string>
+	<string name="feature_infocenter_mega_grades_school_year">Rok szkolny %1$s</string>
+	<string name="feature_infocenter_mega_grades_older_empty">Jeszcze nic tu nie ma. Gdy zacznie się nowy rok szkolny, znajdziesz tu wszystkie oceny z poprzednich lat.</string>
+	<plurals name="feature_infocenter_mega_points_value">
+		<item quantity="one">%1$s punkt</item>
+		<item quantity="few">%1$s punkty</item>
+		<item quantity="many">%1$s punktów</item>
+		<item quantity="other">%1$s punktu</item>
+	</plurals>
 </resources>

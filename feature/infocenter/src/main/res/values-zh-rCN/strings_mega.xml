@@ -179,7 +179,6 @@
 	<string name="feature_infocenter_mega_grades_half_1">上学期</string>
 	<string name="feature_infocenter_mega_grades_half_2">下学期</string>
 	<string name="feature_infocenter_mega_grades_older">以前的学年</string>
-	<string name="feature_infocenter_mega_grades_older_selected">%1$s 学年 · %2$s</string>
 	<string name="feature_infocenter_mega_grades_back_current">回到当前</string>
 	<string name="feature_infocenter_mega_grades_report_day">学期成绩单：%s</string>
 	<string name="feature_infocenter_mega_grades_period_empty">本学期还没有成绩。\n点 + 添加。</string>
@@ -206,4 +205,33 @@
 	<string name="feature_infocenter_mega_homework_empty_own">没有作业。点按 + 添加你自己的作业。</string>
 	<string name="feature_infocenter_mega_grade_between">之间</string>
 	<string name="feature_infocenter_mega_grade_between_hint">“%1$s”在平均分中按 %2$s 计算</string>
+	<string name="feature_infocenter_mega_points_scale_notes">等级 1–6</string>
+	<string name="feature_infocenter_mega_points_scale_points">分数 0–15</string>
+	<string name="feature_infocenter_mega_points_switch_title">切换为分数制？</string>
+	<string name="feature_infocenter_mega_points_switch_text">在 %1$s 学年，应用将改用 0 到 15 分计算，与德国高中阶段（Oberstufe）一致。已录入的成绩会自动换算。其他学年保持不变，你可以随时切换回来。</string>
+	<string name="feature_infocenter_mega_points_switch_ok">切换</string>
+	<string name="feature_infocenter_mega_points_title">分数</string>
+	<string name="feature_infocenter_mega_points_as_note">等级 %1$s</string>
+	<string name="feature_infocenter_mega_points_save">保存 %1$s</string>
+	<string name="feature_infocenter_mega_points_weight_title">笔试占多少？</string>
+	<string name="feature_infocenter_mega_points_weight_half">一半</string>
+	<string name="feature_infocenter_mega_points_weight_third">三分之一</string>
+	<string name="feature_infocenter_mega_points_weight_half_long">笔试占一半</string>
+	<string name="feature_infocenter_mega_points_weight_third_long">笔试占三分之一</string>
+	<string name="feature_infocenter_mega_points_weight_half_chip">笔试 ½</string>
+	<string name="feature_infocenter_mega_points_weight_third_chip">笔试 ⅓</string>
+	<string name="feature_infocenter_mega_points_weight_half_for">通常是高级课程、德语、数学和外语</string>
+	<string name="feature_infocenter_mega_points_weight_third_for">通常是所有其他科目</string>
+	<string name="feature_infocenter_mega_points_need_target">成绩单上的目标分数</string>
+	<string name="feature_infocenter_mega_points_need_always">稳了！无论考多少，成绩单上都能拿到 %1$s。</string>
+	<string name="feature_infocenter_mega_points_need_at_least">要在成绩单上拿到 %1$s，你至少需要 %2$s。</string>
+	<string name="feature_infocenter_mega_points_need_at_least_both">要在成绩单上拿到 %1$s，两次都至少需要 %2$s。</string>
+	<string name="feature_infocenter_mega_points_need_impossible">一次成绩无法达到：即使考 15 分，你的平均分也是 %2$s（要得 %1$s：需高于 %3$s）。</string>
+	<string name="feature_infocenter_mega_points_need_impossible_both">无法达到：即使两次都考 15 分，你的平均分也是 %2$s（要得 %1$s：需高于 %3$s）。</string>
+	<string name="feature_infocenter_mega_points_need_try">试一试：你会得多少分？</string>
+	<string name="feature_infocenter_mega_grades_school_year">%1$s 学年</string>
+	<string name="feature_infocenter_mega_grades_older_empty">暂无内容。新学年开始后，你可以在这里找到往年的所有成绩。</string>
+	<plurals name="feature_infocenter_mega_points_value">
+		<item quantity="other">%1$s 分</item>
+	</plurals>
 </resources>

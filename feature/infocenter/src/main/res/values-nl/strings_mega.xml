@@ -186,7 +186,6 @@
 	<string name="feature_infocenter_mega_grades_half_1">1e semester</string>
 	<string name="feature_infocenter_mega_grades_half_2">2e semester</string>
 	<string name="feature_infocenter_mega_grades_older">Eerdere schooljaren</string>
-	<string name="feature_infocenter_mega_grades_older_selected">Schooljaar %1$s · %2$s</string>
 	<string name="feature_infocenter_mega_grades_back_current">Terug naar nu</string>
 	<string name="feature_infocenter_mega_grades_report_day">Halfjaarrapport: %s</string>
 	<string name="feature_infocenter_mega_grades_period_empty">Nog geen cijfers in dit semester.\nTik op + om er een toe te voegen.</string>
@@ -213,4 +212,34 @@
 	<string name="feature_infocenter_mega_homework_empty_own">Geen huiswerk. Tik op + om zelf iets toe te voegen.</string>
 	<string name="feature_infocenter_mega_grade_between">tussen</string>
 	<string name="feature_infocenter_mega_grade_between_hint">‘%1$s’ telt in het gemiddelde als %2$s</string>
+	<string name="feature_infocenter_mega_points_scale_notes">Cijfers 1–6</string>
+	<string name="feature_infocenter_mega_points_scale_points">Punten 0–15</string>
+	<string name="feature_infocenter_mega_points_switch_title">Overschakelen op punten?</string>
+	<string name="feature_infocenter_mega_points_switch_text">Voor het schooljaar %1$s rekent de app dan met 0 tot 15 punten, zoals in de Duitse Oberstufe. Cijfers die je al hebt ingevoerd, worden automatisch omgerekend. Andere schooljaren blijven zoals ze zijn en je kunt altijd terugschakelen.</string>
+	<string name="feature_infocenter_mega_points_switch_ok">Overschakelen</string>
+	<string name="feature_infocenter_mega_points_title">Punten</string>
+	<string name="feature_infocenter_mega_points_as_note">cijfer %1$s</string>
+	<string name="feature_infocenter_mega_points_save">%1$s opslaan</string>
+	<string name="feature_infocenter_mega_points_weight_title">Hoe zwaar tellen toetsen?</string>
+	<string name="feature_infocenter_mega_points_weight_half">De helft</string>
+	<string name="feature_infocenter_mega_points_weight_third">Een derde</string>
+	<string name="feature_infocenter_mega_points_weight_half_long">Toetsen tellen voor de helft</string>
+	<string name="feature_infocenter_mega_points_weight_third_long">Toetsen tellen voor een derde</string>
+	<string name="feature_infocenter_mega_points_weight_half_chip">Toetsen ½</string>
+	<string name="feature_infocenter_mega_points_weight_third_chip">Toetsen ⅓</string>
+	<string name="feature_infocenter_mega_points_weight_half_for">Meestal verdiepende vakken, Duits, wiskunde en vreemde talen</string>
+	<string name="feature_infocenter_mega_points_weight_third_for">Meestal alle andere vakken</string>
+	<string name="feature_infocenter_mega_points_need_target">Gewenste punten op het rapport</string>
+	<string name="feature_infocenter_mega_points_need_always">Veilig! Met elk resultaat haal je %1$s op het rapport.</string>
+	<string name="feature_infocenter_mega_points_need_at_least">Voor %1$s op het rapport heb je minstens %2$s nodig.</string>
+	<string name="feature_infocenter_mega_points_need_at_least_both">Voor %1$s op het rapport heb je beide keren minstens %2$s nodig.</string>
+	<string name="feature_infocenter_mega_points_need_impossible">Niet haalbaar met één cijfer: zelfs met 15 punten zou je gemiddelde %2$s zijn (voor %1$s: boven %3$s).</string>
+	<string name="feature_infocenter_mega_points_need_impossible_both">Niet haalbaar: zelfs met twee keer 15 punten zou je gemiddelde %2$s zijn (voor %1$s: boven %3$s).</string>
+	<string name="feature_infocenter_mega_points_need_try">Probeer het uit: hoeveel punten krijg je?</string>
+	<string name="feature_infocenter_mega_grades_school_year">Schooljaar %1$s</string>
+	<string name="feature_infocenter_mega_grades_older_empty">Nog niets te zien. Zodra een nieuw schooljaar begint, vind je hier alle cijfers van eerdere jaren.</string>
+	<plurals name="feature_infocenter_mega_points_value">
+		<item quantity="one">%1$s punt</item>
+		<item quantity="other">%1$s punten</item>
+	</plurals>
 </resources>

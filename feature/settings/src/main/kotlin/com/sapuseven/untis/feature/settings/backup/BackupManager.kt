@@ -245,10 +245,10 @@ class BackupManager @Inject constructor(
 		var nextId = (current.grades.maxOfOrNull { it.id } ?: 0L)
 			.coerceAtLeast(current.ownExams.maxOfOrNull { it.id } ?: 0L)
 			.coerceAtLeast(current.ownHomework.maxOfOrNull { it.id } ?: 0L) + 1
-		val gradeKeys = current.grades.map { listOf(it.subject, it.type, it.value, it.date, it.note) }.toSet()
+		val gradeKeys = current.grades.map { listOf(it.subject, it.type, it.value, it.points, it.date, it.note) }.toSet()
 		val examKeys = current.ownExams.map { listOf(it.subject, it.type, it.date, it.note) }.toSet()
 		val newGrades = backup.grades
-			.filter { listOf(it.subject, it.type, it.value, it.date, it.note) !in gradeKeys }
+			.filter { listOf(it.subject, it.type, it.value, it.points, it.date, it.note) !in gradeKeys }
 			.map { it.copy(id = nextId++) }
 		val newExams = backup.ownExams
 			.filter { listOf(it.subject, it.type, it.date, it.note) !in examKeys }
@@ -262,6 +262,10 @@ class BackupManager @Inject constructor(
 			ownExams = current.ownExams + newExams,
 			ownHomework = current.ownHomework + newHomework,
 			mainSubjects = backup.mainSubjects + current.mainSubjects,
+			pointYears = backup.pointYears + current.pointYears,
+			pointWeights = (backup.pointWeights.keys + current.pointWeights.keys).associateWith {
+				backup.pointWeights[it].orEmpty() + current.pointWeights[it].orEmpty()
+			},
 		)
 	}
 

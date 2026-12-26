@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
@@ -61,7 +63,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sapuseven.untis.core.domain.grades.GradeCalculator
+import com.sapuseven.untis.core.domain.grades.GradeScale
 import com.sapuseven.untis.core.domain.grades.SubjectAverage
+import com.sapuseven.untis.core.domain.grades.isMain
+import com.sapuseven.untis.core.domain.grades.scaleOf
 import com.sapuseven.untis.core.model.grades.Grade
 import com.sapuseven.untis.core.model.grades.GradeBook
 import com.sapuseven.untis.core.model.grades.GradeType
@@ -71,6 +76,7 @@ import com.sapuseven.untis.feature.infocenter.R
 import com.sapuseven.untis.feature.infocenter.SubjectChoice
 import kotlinx.datetime.toJavaLocalDate
 import java.time.format.DateTimeFormatter
+import kotlin.math.ceil
 import kotlin.math.roundToInt
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -78,6 +84,7 @@ import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.runtime.mutableIntStateOf
 import com.sapuseven.untis.core.domain.region.HalfYearInfo
 import com.sapuseven.untis.core.domain.region.HalfYearPeriod
+import com.sapuseven.untis.core.domain.region.periodOrGuess
 import com.sapuseven.untis.core.ui.utils.LocalizedDate
 import kotlinx.datetime.Clock
 import kotlinx.datetime.TimeZone
@@ -119,7 +126,8 @@ fun GradesPage(
 	colors: TimetableColors,
 	onAddGrade: (SubjectChoice?) -> Unit,
 	onDeleteGrade: (Grade) -> Unit,
-	onSetMainSubject: (subject: String, main: Boolean) -> Unit,
+	onSetMainSubject: (subject: String, main: Boolean, scale: GradeScale, period: HalfYearPeriod) -> Unit,
+	onSetScale: (schoolYear: Int, scale: GradeScale, currentYear: Int) -> Unit,
 	halfYear: HalfYearInfo? = null,
 	hintSeen: Int? = null,
 	onHintSeen: (Int) -> Unit = {},
@@ -129,27 +137,36 @@ fun GradesPage(
 		return
 	}
 	val bottom = LocalMegaDesign.current.bottomBarSpace + 88.dp
+	val today = remember { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
+	val currentYear = halfYear.periodOrGuess(today).schoolYear
 	if (book.grades.isEmpty()) {
-		Column(
-			horizontalAlignment = Alignment.CenterHorizontally,
-			verticalArrangement = Arrangement.Center,
-			modifier = Modifier
-				.fillMaxSize()
-				.padding(start = 32.dp, end = 32.dp, bottom = bottom)
-		) {
-			Text("📒", style = MaterialTheme.typography.displayMedium)
-			Text(
-				stringResource(R.string.feature_infocenter_mega_grades_empty),
-				textAlign = TextAlign.Center,
-				style = MaterialTheme.typography.bodyLarge,
-				modifier = Modifier.padding(top = 12.dp)
+		Column(Modifier.fillMaxSize()) {
+			ScaleSwitch(
+				book.scaleOf(currentYear), currentYear,
+				onChange = { onSetScale(currentYear, it, currentYear) },
+				modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
 			)
+			Column(
+				horizontalAlignment = Alignment.CenterHorizontally,
+				verticalArrangement = Arrangement.Center,
+				modifier = Modifier
+					.fillMaxWidth()
+					.weight(1f)
+					.padding(start = 32.dp, end = 32.dp, bottom = bottom)
+			) {
+				Text("📒", style = MaterialTheme.typography.displayMedium)
+				Text(
+					stringResource(R.string.feature_infocenter_mega_grades_empty),
+					textAlign = TextAlign.Center,
+					style = MaterialTheme.typography.bodyLarge,
+					modifier = Modifier.padding(top = 12.dp)
+				)
+			}
 		}
 		return
 	}
 
 	// MEGA Untis: Noten nach Halbjahren getrennt
-	val today = remember { Clock.System.todayIn(TimeZone.currentSystemDefault()) }
 	val current = remember(halfYear, today) { halfYear?.periodOf(today) }
 	val periodOfGrade = remember(halfYear, book.grades) {
 		if (halfYear == null) emptyMap() else book.grades.associate { it.id to halfYear.periodOf(it.date) }
@@ -158,28 +175,33 @@ fun GradesPage(
 	val selected = current?.let { cur ->
 		if (selectedKey == 0) cur else HalfYearPeriod(selectedKey / 10, selectedKey % 10)
 	}
-	val olderPeriods = remember(periodOfGrade, current) {
+	// Frühere Schuljahre mit Noten, das neueste zuerst: letztes Halbjahr mit Noten → Anzahl der Noten im ganzen Jahr
+	val olderYears = remember(periodOfGrade, current) {
 		if (current == null) emptyList()
-		else periodOfGrade.values.filter { it.schoolYear < current.schoolYear }.groupingBy { it }.eachCount()
-			.toList().sortedByDescending { it.first }
+		else periodOfGrade.values.filter { it.schoolYear < current.schoolYear }.groupBy { it.schoolYear }
+			.map { (_, periods) -> periods.max() to periods.size }.sortedByDescending { it.first }
 	}
+	// Oberstufenmodus: Noten oder Punkte – je Schuljahr
+	val shownPeriod = selected ?: halfYear.periodOrGuess(today)
+	val scale = book.scaleOf(shownPeriod.schoolYear)
 	val shownGrades = if (selected == null) book.grades else book.grades.filter { periodOfGrade[it.id] == selected }
 	val showHint = current != null && current.half == 2 && hintSeen != current.key &&
 		periodOfGrade.values.any { it == HalfYearPeriod(current.schoolYear, 1) }
 	var showOlder by remember { mutableStateOf(false) }
 
 	// MEGA Untis: im 2. Halbjahr zählt das 1. Halbjahr in die Jahresnote mit (Gewichtung je nach Bundesland/Einstellung)
-	val weighting = halfYear?.weighting
+	// In der Oberstufe steht jedes Halbjahr für sich – da wird nichts verrechnet
+	val weighting = halfYear?.weighting?.takeIf { scale == GradeScale.NOTES }
 	val firstHalfGrades = if (selected != null && selected.half == 2 && weighting != null && weighting.first > 0)
 		book.grades.filter { periodOfGrade[it.id] == HalfYearPeriod(selected.schoolYear, 1) }.groupBy { it.subject }
 	else emptyMap()
 
 	val subjects = shownGrades.groupBy { it.subject }.map { (short, grades) ->
 		val long = grades.lastOrNull { it.subjectLong.isNotBlank() }?.subjectLong.orEmpty()
-		val main = GradeCalculator.isMainSubject(book, short, long)
+		val main = book.isMain(scale, shownPeriod, short, long)
 		val mix = firstHalfGrades[short]?.let { GradeCalculator.average(it, main).total }
 			?.let { com.sapuseven.untis.core.domain.grades.YearMix(it, weighting!!) }
-		SubjectGrades(SubjectChoice(short, long), grades.sortedByDescending { it.date }, main, GradeCalculator.average(grades, main), mix)
+		SubjectGrades(SubjectChoice(short, long), grades.sortedByDescending { it.date }, main, GradeCalculator.average(grades, main, scale), mix, scale)
 	}.sortedBy { it.subject.displayName.lowercase() }
 
 	var expanded by rememberSaveable { mutableStateOf<String?>(null) }
@@ -190,20 +212,21 @@ fun GradesPage(
 		modifier = Modifier.fillMaxSize()
 	) {
 		// MEGA Untis: nur Ein-/Ausblenden animieren, kein verzögertes Nachrutschen beim Auf-/Zuklappen
-		if (halfYear != null && current != null && selected != null) {
-			item(key = "halfyear") {
-				HalfYearSelector(
+		// Ein gemeinsamer Kopf: So bleibt die Liste oben, auch wenn die Halbjahre erst kurz nach den Noten geladen sind
+		item(key = "header") {
+			Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+				if (halfYear != null && current != null && selected != null) HalfYearSelector(
 					info = halfYear,
 					current = current,
 					selected = selected,
-					hasOlder = olderPeriods.isNotEmpty(),
 					onSelect = { selectedKey = if (it == current) 0 else it.key },
 					onShowOlder = { showOlder = true },
 				)
+				ScaleSwitch(scale, shownPeriod.schoolYear, onChange = { onSetScale(shownPeriod.schoolYear, it, currentYear) })
 			}
-			if (showHint) item(key = "halfyear-hint") {
-				HalfYearHintCard(onOk = { onHintSeen(current.key) }, modifier = Modifier.animateItem(placementSpec = null))
-			}
+		}
+		if (current != null && showHint) item(key = "halfyear-hint") {
+			HalfYearHintCard(onOk = { onHintSeen(current.key) }, modifier = Modifier.animateItem(placementSpec = null))
 		}
 		if (shownGrades.isEmpty()) item(key = "period-empty") {
 			Text(
@@ -216,7 +239,7 @@ fun GradesPage(
 					.padding(horizontal = 16.dp, vertical = 32.dp)
 			)
 		}
-		else item(key = "overview") { OverviewCard(subjects, shownGrades.size, Modifier.animateItem(placementSpec = null)) }
+		else item(key = "overview") { OverviewCard(subjects, shownGrades.size, scale, Modifier.animateItem(placementSpec = null)) }
 		items(subjects, key = { "subject-${it.subject.short}" }) { item ->
 			SubjectGradeCard(
 				item = item,
@@ -225,14 +248,14 @@ fun GradesPage(
 				onToggle = { expanded = if (expanded == item.subject.short) null else item.subject.short },
 				onAddGrade = { onAddGrade(item.subject) },
 				onDeleteGrade = onDeleteGrade,
-				onSetMainSubject = { onSetMainSubject(item.subject.short, it) },
+				onSetMainSubject = { onSetMainSubject(item.subject.short, it, scale, shownPeriod) },
 				modifier = Modifier.animateItem(placementSpec = null)
 			)
 		}
 	}
 
-	if (showOlder) OlderPeriodsDialog(
-		periods = olderPeriods,
+	if (showOlder) OlderYearsDialog(
+		years = olderYears,
 		onSelect = {
 			selectedKey = it.key
 			showOlder = false
@@ -241,7 +264,7 @@ fun GradesPage(
 	)
 }
 
-private fun schoolYearLabel(year: Int) = "%d/%02d".format(year, (year + 1) % 100)
+internal fun schoolYearLabel(year: Int) = "%d/%02d".format(year, (year + 1) % 100)
 
 @Composable
 private fun halfLabel(half: Int) = stringResource(
@@ -254,7 +277,6 @@ private fun HalfYearSelector(
 	info: HalfYearInfo,
 	current: HalfYearPeriod,
 	selected: HalfYearPeriod,
-	hasOlder: Boolean,
 	onSelect: (HalfYearPeriod) -> Unit,
 	onShowOlder: () -> Unit,
 ) {
@@ -262,7 +284,7 @@ private fun HalfYearSelector(
 		if (selected.schoolYear != current.schoolYear) {
 			Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
 				Text(
-					stringResource(R.string.feature_infocenter_mega_grades_older_selected, schoolYearLabel(selected.schoolYear), halfLabel(selected.half)),
+					stringResource(R.string.feature_infocenter_mega_grades_school_year, schoolYearLabel(selected.schoolYear)),
 					style = MaterialTheme.typography.titleSmall,
 					fontWeight = FontWeight.SemiBold,
 					color = MaterialTheme.colorScheme.onSurface,
@@ -274,17 +296,16 @@ private fun HalfYearSelector(
 					Text(stringResource(R.string.feature_infocenter_mega_grades_back_current))
 				}
 			}
-		} else {
-			SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-				listOf(1, 2).forEachIndexed { index, half ->
-					val period = HalfYearPeriod(current.schoolYear, half)
-					SegmentedButton(
-						selected = selected == period,
-						onClick = { onSelect(period) },
-						shape = SegmentedButtonDefaults.itemShape(index, 2),
-						label = { Text(halfLabel(half), maxLines = 1, overflow = TextOverflow.Ellipsis) }
-					)
-				}
+		}
+		SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+			listOf(1, 2).forEachIndexed { index, half ->
+				val period = HalfYearPeriod(selected.schoolYear, half)
+				SegmentedButton(
+					selected = selected == period,
+					onClick = { onSelect(period) },
+					shape = SegmentedButtonDefaults.itemShape(index, 2),
+					label = { Text(halfLabel(half), maxLines = 1, overflow = TextOverflow.Ellipsis) }
+				)
 			}
 		}
 		Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
@@ -300,7 +321,7 @@ private fun HalfYearSelector(
 					.weight(1f)
 					.padding(start = 4.dp, top = 6.dp, bottom = 2.dp)
 			)
-			if (hasOlder) TextButton(onClick = onShowOlder) {
+			TextButton(onClick = onShowOlder) {
 				Text(stringResource(R.string.feature_infocenter_mega_grades_older), maxLines = 1)
 			}
 		}
@@ -334,9 +355,10 @@ private fun HalfYearHintCard(onOk: () -> Unit, modifier: Modifier = Modifier) {
 	}
 }
 
+/** Liste der früheren Schuljahre; ein Tipp öffnet das Jahr mit allen Noten von damals */
 @Composable
-private fun OlderPeriodsDialog(
-	periods: List<Pair<HalfYearPeriod, Int>>,
+private fun OlderYearsDialog(
+	years: List<Pair<HalfYearPeriod, Int>>,
 	onSelect: (HalfYearPeriod) -> Unit,
 	onDismiss: () -> Unit,
 ) {
@@ -344,8 +366,9 @@ private fun OlderPeriodsDialog(
 		onDismissRequest = onDismiss,
 		title = { Text(stringResource(R.string.feature_infocenter_mega_grades_older)) },
 		text = {
-			Column {
-				periods.forEach { (period, count) ->
+			if (years.isEmpty()) Text(stringResource(R.string.feature_infocenter_mega_grades_older_empty))
+			else Column(Modifier.verticalScroll(rememberScrollState())) {
+				years.forEach { (period, count) ->
 					Row(
 						verticalAlignment = Alignment.CenterVertically,
 						modifier = Modifier
@@ -354,7 +377,7 @@ private fun OlderPeriodsDialog(
 							.padding(vertical = 12.dp, horizontal = 4.dp)
 					) {
 						Text(
-							"${schoolYearLabel(period.schoolYear)} · ${halfLabel(period.half)}",
+							stringResource(R.string.feature_infocenter_mega_grades_school_year, schoolYearLabel(period.schoolYear)),
 							style = MaterialTheme.typography.bodyLarge,
 							modifier = Modifier.weight(1f)
 						)
@@ -368,7 +391,7 @@ private fun OlderPeriodsDialog(
 			}
 		},
 		confirmButton = {
-			TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
+			TextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_infocenter_mega_need_close)) }
 		}
 	)
 }
@@ -380,13 +403,14 @@ internal data class SubjectGrades(
 	val average: SubjectAverage,
 	/** MEGA Untis: im 2. Halbjahr der Schnitt des 1. Halbjahres und die Gewichtung (für die Jahresnote) */
 	val mix: com.sapuseven.untis.core.domain.grades.YearMix? = null,
+	val scale: GradeScale = GradeScale.NOTES,
 ) {
 	/** Schnitt fürs Zeugnis: im 2. Halbjahr mit dem 1. Halbjahr verrechnet */
 	val reportAverage: Double? get() = average.total?.let { mix?.apply(it) ?: it }
 }
 
 @Composable
-private fun OverviewCard(subjects: List<SubjectGrades>, count: Int, modifier: Modifier = Modifier) {
+private fun OverviewCard(subjects: List<SubjectGrades>, count: Int, scale: GradeScale, modifier: Modifier = Modifier) {
 	val totals = subjects.mapNotNull { it.average.total }
 	val overall = if (totals.isEmpty()) null else totals.average()
 	Card(
@@ -408,11 +432,17 @@ private fun OverviewCard(subjects: List<SubjectGrades>, count: Int, modifier: Mo
 					modifier = Modifier.padding(top = 2.dp)
 				)
 			}
-			Text(
-				overall?.let(GradeCalculator::formatAverage) ?: "–",
-				style = MaterialTheme.typography.displaySmall,
-				fontWeight = FontWeight.Bold
-			)
+			Column(horizontalAlignment = Alignment.End) {
+				Text(
+					overall?.let(GradeCalculator::formatAverage) ?: "–",
+					style = MaterialTheme.typography.displaySmall,
+					fontWeight = FontWeight.Bold
+				)
+				if (scale == GradeScale.POINTS && overall != null) Text(
+					"≈ " + stringResource(R.string.feature_infocenter_mega_points_as_note, GradeCalculator.formatAverage(scale.asNote(overall))),
+					style = MaterialTheme.typography.bodyMedium
+				)
+			}
 		}
 	}
 }
@@ -435,7 +465,7 @@ private fun SubjectGradeCard(
 	var deleting by remember { mutableStateOf<Grade?>(null) }
 	var calculator by remember { mutableStateOf(false) }
 	if (calculator) {
-		GradeNeedDialog(item.subject.displayName, item.grades, item.main, onDismiss = { calculator = false }, mix = item.mix)
+		GradeNeedDialog(item.subject.displayName, item.grades, item.main, onDismiss = { calculator = false }, mix = item.mix, scale = item.scale)
 	}
 
 	Card(
@@ -463,21 +493,28 @@ private fun SubjectGradeCard(
 						modifier = Modifier.weight(1f, fill = false)
 					)
 					SmallChip(
-						stringResource(if (item.main) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject),
+						stringResource(
+							when {
+								item.scale == GradeScale.POINTS && item.main -> R.string.feature_infocenter_mega_points_weight_half_chip
+								item.scale == GradeScale.POINTS -> R.string.feature_infocenter_mega_points_weight_third_chip
+								item.main -> R.string.feature_infocenter_mega_main_subject
+								else -> R.string.feature_infocenter_mega_side_subject
+							}
+						),
 						modifier = Modifier.padding(start = 6.dp)
 					)
 				}
 				Text(
-					stringResource(R.string.feature_infocenter_mega_grades_last_oral, lastOral?.let { GradeCalculator.format(it.value) } ?: "–") +
+					stringResource(R.string.feature_infocenter_mega_grades_last_oral, lastOral?.let { item.scale.format(item.scale.valueOf(it)) } ?: "–") +
 						" · " +
-						stringResource(R.string.feature_infocenter_mega_grades_last_written, lastWritten?.let { GradeCalculator.format(it.value) } ?: "–"),
+						stringResource(R.string.feature_infocenter_mega_grades_last_written, lastWritten?.let { item.scale.format(item.scale.valueOf(it)) } ?: "–"),
 					style = MaterialTheme.typography.bodySmall,
 					color = MaterialTheme.colorScheme.onSurfaceVariant,
 					modifier = Modifier.padding(top = 2.dp)
 				)
 				item.reportAverage?.let {
 					Text(
-						stringResource(R.string.feature_infocenter_mega_grades_report_short, GradeCalculator.reportGrade(it)),
+						stringResource(R.string.feature_infocenter_mega_grades_report_short, item.scale.reportText(it)),
 						style = MaterialTheme.typography.labelMedium,
 						fontWeight = FontWeight.Bold,
 						color = MaterialTheme.colorScheme.primary,
@@ -486,7 +523,7 @@ private fun SubjectGradeCard(
 				}
 			}
 			Spacer(Modifier.width(8.dp))
-			AverageBubble(item.average.total)
+			AverageBubble(item.average.total, item.scale)
 			Icon(
 				Icons.Outlined.KeyboardArrowDown,
 				contentDescription = null,
@@ -502,25 +539,28 @@ private fun SubjectGradeCard(
 			exit = shrinkVertically() + fadeOut()
 		) {
 			Column(Modifier.padding(start = 14.dp, end = 14.dp, bottom = 14.dp)) {
-				MainSubjectDropdown(item.main, onSetMainSubject)
+				MainSubjectDropdown(item.main, onSetMainSubject, item.scale)
 
 				Row(Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 					AverageTile(
 						stringResource(R.string.feature_infocenter_mega_grades_avg_oral),
 						item.average.oral,
+						item.scale,
 						"${item.average.oralWeight} %",
 						Modifier.weight(1f)
 					)
 					AverageTile(
 						stringResource(R.string.feature_infocenter_mega_grades_avg_written),
 						item.average.written,
+						item.scale,
 						"${item.average.writtenWeight} %",
 						Modifier.weight(1f)
 					)
 					AverageTile(
 						stringResource(R.string.feature_infocenter_mega_grades_avg_total),
 						item.average.total,
-						item.average.total?.let { stringResource(R.string.feature_infocenter_mega_grades_report_short, GradeCalculator.reportGrade(it)) },
+						item.scale,
+						item.average.total?.let { stringResource(R.string.feature_infocenter_mega_grades_report_short, item.scale.report(it)) },
 						Modifier.weight(1f),
 						highlight = true
 					)
@@ -534,7 +574,7 @@ private fun SubjectGradeCard(
 					fontWeight = FontWeight.Bold,
 					modifier = Modifier.padding(top = 16.dp, bottom = 6.dp)
 				)
-				Distribution(item.grades)
+				Distribution(item.grades, item.scale)
 
 				Text(
 					stringResource(R.string.feature_infocenter_mega_grades_all),
@@ -544,7 +584,7 @@ private fun SubjectGradeCard(
 				)
 				item.grades.forEachIndexed { index, grade ->
 					if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
-					GradeRow(grade, onDelete = { deleting = grade })
+					GradeRow(grade, item.scale, onDelete = { deleting = grade })
 				}
 
 				TextButton(onClick = onAddGrade, modifier = Modifier.padding(top = 6.dp)) {
@@ -571,10 +611,13 @@ private fun SubjectGradeCard(
 			onDismissRequest = { deleting = null },
 			title = { Text(stringResource(R.string.feature_infocenter_mega_grades_delete_title)) },
 			text = {
-				Text(
+				if (item.scale == GradeScale.POINTS) Text(
+					pointsText(item.scale.valueOf(grade)) + " · " + stringResource(grade.type.gradeLabel())
+				)
+				else Text(
 					stringResource(
 						R.string.feature_infocenter_mega_grades_delete_text,
-						GradeCalculator.format(grade.value),
+						item.scale.format(item.scale.valueOf(grade)),
 						stringResource(grade.type.gradeLabel())
 					)
 				)
@@ -652,8 +695,8 @@ private fun YearGradeCard(mix: com.sapuseven.untis.core.domain.grades.YearMix, s
 }
 
 @Composable
-private fun AverageBubble(total: Double?) {
-	val color = total?.let { gradeColor(it) } ?: MaterialTheme.colorScheme.surfaceVariant
+private fun AverageBubble(total: Double?, scale: GradeScale) {
+	val color = total?.let { scale.color(it) } ?: MaterialTheme.colorScheme.surfaceVariant
 	Box(
 		contentAlignment = Alignment.Center,
 		modifier = Modifier
@@ -671,7 +714,7 @@ private fun AverageBubble(total: Double?) {
 }
 
 @Composable
-private fun AverageTile(label: String, value: Double?, caption: String?, modifier: Modifier = Modifier, highlight: Boolean = false) {
+private fun AverageTile(label: String, value: Double?, scale: GradeScale, caption: String?, modifier: Modifier = Modifier, highlight: Boolean = false) {
 	Surface(
 		shape = RoundedCornerShape(16.dp),
 		color = if (highlight) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHighest,
@@ -683,7 +726,7 @@ private fun AverageTile(label: String, value: Double?, caption: String?, modifie
 				value?.let(GradeCalculator::formatAverage) ?: "–",
 				style = MaterialTheme.typography.titleLarge,
 				fontWeight = FontWeight.Bold,
-				color = value?.let { gradeColor(it) } ?: MaterialTheme.colorScheme.onSurfaceVariant
+				color = value?.let { scale.color(it) } ?: MaterialTheme.colorScheme.onSurfaceVariant
 			)
 			caption?.let {
 				Text(
@@ -698,19 +741,27 @@ private fun AverageTile(label: String, value: Double?, caption: String?, modifie
 	}
 }
 
-/** Wie oft welche Note vorkommt (1 bis 6) */
+/** Wie oft welche Note (1 bis 6) bzw. welche Punktzahl (15 bis 0) vorkommt – links steht immer das beste Ergebnis */
 @Composable
-private fun Distribution(grades: List<Grade>) {
-	val counts = (1..6).associateWith { n -> grades.count { it.value.roundToInt().coerceIn(1, 6) == n } }
+private fun Distribution(grades: List<Grade>, scale: GradeScale) {
+	val points = scale == GradeScale.POINTS
+	val steps = if (points) (GradeScale.MAX_POINTS downTo 0).toList() else (1..6).toList()
+	val counts = steps.associateWith { n ->
+		grades.count {
+			val value = scale.valueOf(it)
+			// Zwischenwerte zählen zum schlechteren Ergebnis: „2–3“ zur 3, „9–10“ zu 9 Punkten
+			if (points) ceil(value - 0.5).toInt() == n else value.roundToInt().coerceIn(1, 6) == n
+		}
+	}
 	val max = (counts.values.maxOrNull() ?: 0).coerceAtLeast(1)
 	Row(
-		horizontalArrangement = Arrangement.spacedBy(8.dp),
+		horizontalArrangement = Arrangement.spacedBy(if (points) 3.dp else 8.dp),
 		verticalAlignment = Alignment.Bottom,
 		modifier = Modifier
 			.fillMaxWidth()
 			.height(96.dp)
 	) {
-		(1..6).forEach { n ->
+		steps.forEach { n ->
 			val count = counts[n] ?: 0
 			val fraction by animateFloatAsState(count.toFloat() / max, label = "distribution")
 			Column(
@@ -726,20 +777,28 @@ private fun Distribution(grades: List<Grade>) {
 						.fillMaxWidth()
 						.height(56.dp * fraction + 3.dp)
 						.background(
-							if (count > 0) gradeColor(n.toDouble()) else MaterialTheme.colorScheme.outlineVariant,
+							if (count > 0) scale.color(n.toDouble()) else MaterialTheme.colorScheme.outlineVariant,
 							RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp)
 						)
 				)
-				Text("$n", style = MaterialTheme.typography.labelMedium, modifier = Modifier.padding(top = 2.dp))
+				Text(
+					"$n",
+					style = if (points) MaterialTheme.typography.labelSmall else MaterialTheme.typography.labelMedium,
+					maxLines = 1,
+					softWrap = false,
+					overflow = TextOverflow.Visible,
+					modifier = Modifier.padding(top = 2.dp)
+				)
 			}
 		}
 	}
 }
 
 @Composable
-private fun GradeRow(grade: Grade, onDelete: () -> Unit) {
+private fun GradeRow(grade: Grade, scale: GradeScale, onDelete: () -> Unit) {
+	val value = scale.valueOf(grade)
 	Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 6.dp)) {
-		val color = gradeColor(grade.value)
+		val color = scale.color(value)
 		Box(
 			contentAlignment = Alignment.Center,
 			modifier = Modifier
@@ -747,7 +806,7 @@ private fun GradeRow(grade: Grade, onDelete: () -> Unit) {
 				.background(color, RoundedCornerShape(10.dp))
 		) {
 			Text(
-				GradeCalculator.format(grade.value),
+				scale.format(value),
 				style = MaterialTheme.typography.titleSmall,
 				fontWeight = FontWeight.Bold,
 				color = if (color.luminance() > 0.5f) Color.Black else Color.White
@@ -758,7 +817,11 @@ private fun GradeRow(grade: Grade, onDelete: () -> Unit) {
 				.weight(1f)
 				.padding(horizontal = 12.dp)
 		) {
-			Text(stringResource(grade.type.gradeLabel()), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+			Text(
+				stringResource(grade.type.gradeLabel()) + if (scale == GradeScale.POINTS) " · " + pointsAsNote(value) else "",
+				style = MaterialTheme.typography.bodyMedium,
+				fontWeight = FontWeight.Medium
+			)
 			Text(
 				grade.date.toJavaLocalDate().format(com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("EEEdMMMyyyy")) + " · " +
 					stringResource(if (grade.type.written) R.string.feature_infocenter_mega_grade_counts_written else R.string.feature_infocenter_mega_grade_counts_oral),

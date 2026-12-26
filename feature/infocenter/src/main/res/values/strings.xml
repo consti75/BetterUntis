@@ -603,7 +603,6 @@
     <string name="feature_infocenter_mega_grades_half_1">1st half-year</string>
     <string name="feature_infocenter_mega_grades_half_2">2nd half-year</string>
     <string name="feature_infocenter_mega_grades_older">Earlier school years</string>
-    <string name="feature_infocenter_mega_grades_older_selected">School year %1$s · %2$s</string>
     <string name="feature_infocenter_mega_grades_back_current">Back to now</string>
     <string name="feature_infocenter_mega_grades_report_day">Half-year report: %s</string>
     <string name="feature_infocenter_mega_grades_period_empty">No grades in this half-year yet.\nTap + to add one.</string>
@@ -630,4 +629,34 @@
     <string name="feature_infocenter_mega_homework_empty_own">No homework. Tap + to add your own.</string>
     <string name="feature_infocenter_mega_grade_between">between</string>
     <string name="feature_infocenter_mega_grade_between_hint">“%1$s” counts as %2$s in the average</string>
+    <string name="feature_infocenter_mega_points_scale_notes">Grades 1–6</string>
+    <string name="feature_infocenter_mega_points_scale_points">Points 0–15</string>
+    <string name="feature_infocenter_mega_points_switch_title">Switch to points?</string>
+    <string name="feature_infocenter_mega_points_switch_text">For the school year %1$s the app will then use 0 to 15 points, as in the German Oberstufe. Grades you have already entered are converted to match. Other school years stay as they are, and you can switch back at any time.</string>
+    <string name="feature_infocenter_mega_points_switch_ok">Switch</string>
+    <string name="feature_infocenter_mega_points_title">Points</string>
+    <string name="feature_infocenter_mega_points_as_note">grade %1$s</string>
+    <string name="feature_infocenter_mega_points_save">Save %1$s</string>
+    <string name="feature_infocenter_mega_points_weight_title">How much do written exams count?</string>
+    <string name="feature_infocenter_mega_points_weight_half">Half</string>
+    <string name="feature_infocenter_mega_points_weight_third">One third</string>
+    <string name="feature_infocenter_mega_points_weight_half_long">Written exams count half</string>
+    <string name="feature_infocenter_mega_points_weight_third_long">Written exams count one third</string>
+    <string name="feature_infocenter_mega_points_weight_half_chip">Exams ½</string>
+    <string name="feature_infocenter_mega_points_weight_third_chip">Exams ⅓</string>
+    <string name="feature_infocenter_mega_points_weight_half_for">Usually advanced courses, German, maths and foreign languages</string>
+    <string name="feature_infocenter_mega_points_weight_third_for">Usually all other subjects</string>
+    <string name="feature_infocenter_mega_points_need_target">Points you want on your report</string>
+    <string name="feature_infocenter_mega_points_need_always">Safe! With any result you will get %1$s on your report.</string>
+    <string name="feature_infocenter_mega_points_need_at_least">For %1$s on your report you need at least %2$s.</string>
+    <string name="feature_infocenter_mega_points_need_at_least_both">For %1$s on your report you need at least %2$s both times.</string>
+    <string name="feature_infocenter_mega_points_need_impossible">Not possible with one grade: even with 15 points your average would be %2$s (for %1$s: above %3$s).</string>
+    <string name="feature_infocenter_mega_points_need_impossible_both">Not possible: even with 15 points twice your average would be %2$s (for %1$s: above %3$s).</string>
+    <string name="feature_infocenter_mega_points_need_try">Try it out: how many points will you get?</string>
+    <string name="feature_infocenter_mega_grades_school_year">School year %1$s</string>
+    <string name="feature_infocenter_mega_grades_older_empty">Nothing here yet. Once a new school year starts, you will find all grades from earlier years here.</string>
+    <plurals name="feature_infocenter_mega_points_value">
+        <item quantity="one">%1$s point</item>
+        <item quantity="other">%1$s points</item>
+    </plurals>
 </resources>

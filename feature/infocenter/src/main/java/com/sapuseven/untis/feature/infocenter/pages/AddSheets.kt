@@ -65,6 +65,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.sapuseven.untis.core.domain.grades.GradeCalculator
+import com.sapuseven.untis.core.domain.grades.GradeScale
+import com.sapuseven.untis.core.domain.grades.isMain
+import com.sapuseven.untis.core.domain.grades.scaleOf
+import com.sapuseven.untis.core.domain.region.HalfYearInfo
+import com.sapuseven.untis.core.domain.region.HalfYearPeriod
+import com.sapuseven.untis.core.domain.region.periodOrGuess
 import com.sapuseven.untis.core.model.grades.GradeBook
 import com.sapuseven.untis.core.model.grades.GradeType
 import com.sapuseven.untis.core.ui.dialogs.DatePickerDialog
@@ -100,19 +106,26 @@ fun AddGradeSheet(
 	subjects: List<SubjectChoice>?,
 	book: GradeBook,
 	preselected: SubjectChoice?,
+	halfYear: HalfYearInfo?,
 	onDismiss: () -> Unit,
-	onSave: (subject: SubjectChoice, main: Boolean, type: GradeType, value: Double, date: LocalDate, note: String) -> Unit,
+	onSave: (subject: SubjectChoice, main: Boolean, type: GradeType, value: Double, date: LocalDate, note: String, scale: GradeScale, period: HalfYearPeriod) -> Unit,
 ) {
+	var date by remember { mutableStateOf(today()) }
+	// Oberstufenmodus: Das Schuljahr des gewählten Datums entscheidet, ob Noten oder Punkte eingetragen werden
+	val period = halfYear.periodOrGuess(date)
+	val scale = book.scaleOf(period.schoolYear)
+	val inPoints = scale == GradeScale.POINTS
 	// MEGA Untis: aus einer Fach-Karte geöffnet → Fach steht fest, keine Fächerliste und kein Haupt/Neben-Umschalter
 	val fixedSubject = preselected != null
 	var subject by remember { mutableStateOf(preselected) }
-	var main by remember(subject) {
-		mutableStateOf(subject?.let { GradeCalculator.isMainSubject(book, it.short, it.long) } ?: false)
+	var main by remember(subject, scale, if (inPoints) period.key else 0) {
+		mutableStateOf(subject?.let { book.isMain(scale, period, it.short, it.long) } ?: false)
 	}
 	var type by rememberSaveable { mutableStateOf(GradeType.ORAL) }
 	var grade by rememberSaveable { mutableIntStateOf(0) }
 	var tendency by rememberSaveable { mutableIntStateOf(0) } // -1 = plus (besser), 0 = glatt, 1 = minus, 2 = zwischen (z. B. 2–3)
-	var date by remember { mutableStateOf(today()) }
+	var points by rememberSaveable { mutableIntStateOf(-1) } // -1 = noch nichts gewählt
+	var pointsBetween by rememberSaveable { mutableStateOf(false) } // zwischen zwei Punktzahlen (z. B. 9–10)
 	var note by rememberSaveable { mutableStateOf("") }
 
 	val title = preselected?.let { stringResource(R.string.feature_infocenter_mega_grade_add_title_for, it.displayName) }
@@ -132,8 +145,8 @@ fun AddGradeSheet(
 		}
 
 		if (subject != null && !fixedSubject) {
-			SectionTitle(stringResource(R.string.feature_infocenter_mega_grade_kind))
-			MainSubjectToggle(main) { main = it }
+			SectionTitle(stringResource(if (inPoints) R.string.feature_infocenter_mega_points_weight_title else R.string.feature_infocenter_mega_grade_kind))
+			MainSubjectToggle(main, scale) { main = it }
 			Text(
 				stringResource(R.string.feature_infocenter_mega_grade_kind_hint),
 				style = MaterialTheme.typography.bodySmall,
@@ -148,70 +161,27 @@ fun AddGradeSheet(
 		TypeGroupLabel(stringResource(R.string.feature_infocenter_mega_grade_group_written))
 		TypePicker(WRITTEN_GRADE_TYPES, type, label = { R.string.feature_infocenter_mega_grade_type_written_exam }) { type = it }
 
-		SectionTitle(stringResource(R.string.feature_infocenter_mega_grade_value))
-		Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-			(1..6).forEach { n ->
-				val selected = grade == n
-				val color = gradeColor(n.toDouble())
-				Box(
-					contentAlignment = Alignment.Center,
-					modifier = Modifier
-						.weight(1f)
-						.aspectRatio(1f)
-						.clip(RoundedCornerShape(14.dp))
-						.background(if (selected) color else MaterialTheme.colorScheme.surfaceContainerHighest)
-						.border(2.dp, if (selected) color else Color.Transparent, RoundedCornerShape(14.dp))
-						.clickable {
-							grade = n
-							// „6–7“ gibt es nicht
-							if (n == 6 && tendency == BETWEEN) tendency = 0
-						}
-				) {
-					Text(
-						"$n",
-						style = MaterialTheme.typography.titleLarge,
-						fontWeight = FontWeight.Bold,
-						color = if (!selected) MaterialTheme.colorScheme.onSurface
-						else if (color.luminance() > 0.5f) Color.Black else Color.White
-					)
-				}
-			}
-		}
-		SingleChoiceSegmentedButtonRow(
-			Modifier
-				.fillMaxWidth()
-				.padding(top = 8.dp)
-		) {
-			// „2–3“: Lehrkräfte sagen oft nur ungefähr, zwischen welchen Noten es liegt – zählt als 2,5
-			val between = if (grade in 1..5) "$grade–${grade + 1}" else stringResource(R.string.feature_infocenter_mega_grade_between)
-			listOf(
-				-1 to "+",
-				0 to stringResource(R.string.feature_infocenter_mega_grade_plain),
-				1 to "−",
-				BETWEEN to between,
-			).forEachIndexed { index, (value, text) ->
-				SegmentedButton(
-					selected = tendency == value,
-					onClick = { tendency = value },
-					enabled = value != BETWEEN || grade != 6,
-					shape = SegmentedButtonDefaults.itemShape(index, 4),
-					icon = {},
-					label = { Text(text, maxLines = 1) }
-				)
-			}
-		}
-		androidx.compose.animation.AnimatedVisibility(visible = tendency == BETWEEN && grade in 1..5) {
-			Text(
-				stringResource(
-					R.string.feature_infocenter_mega_grade_between_hint,
-					"$grade–${grade + 1}",
-					GradeCalculator.formatAverage(grade + 0.5).trimEnd('0')
-				),
-				style = MaterialTheme.typography.bodySmall,
-				color = MaterialTheme.colorScheme.onSurfaceVariant,
-				modifier = Modifier.padding(top = 6.dp, start = 4.dp)
-			)
-		}
+		SectionTitle(stringResource(if (inPoints) R.string.feature_infocenter_mega_points_title else R.string.feature_infocenter_mega_grade_value))
+		if (inPoints) PointsInput(
+			points = points,
+			between = pointsBetween,
+			onPoints = {
+				points = it
+				// „15–16“ gibt es nicht
+				if (it == GradeScale.MAX_POINTS) pointsBetween = false
+			},
+			onBetween = { pointsBetween = it }
+		)
+		else NotesInput(
+			grade = grade,
+			tendency = tendency,
+			onGrade = {
+				grade = it
+				// „6–7“ gibt es nicht
+				if (it == 6 && tendency == BETWEEN) tendency = 0
+			},
+			onTendency = { tendency = it }
+		)
 
 		SectionTitle(stringResource(R.string.feature_infocenter_mega_date))
 		DateButton(date) { date = it }
@@ -226,12 +196,14 @@ fun AddGradeSheet(
 				.padding(top = 12.dp)
 		)
 
-		val value = if (tendency == BETWEEN) grade + 0.5 else grade + tendency * 0.25
+		val entered = if (inPoints) points >= 0 else grade > 0
+		val value = if (inPoints) points + (if (pointsBetween) 0.5 else 0.0)
+		else if (tendency == BETWEEN) grade + 0.5 else grade + tendency * 0.25
 		Button(
-			enabled = subject != null && grade > 0,
+			enabled = subject != null && entered,
 			onClick = {
 				val s = subject ?: return@Button
-				onSave(s, main, type, value, date, note)
+				onSave(s, main, type, value, date, note, scale, period)
 				close()
 			},
 			modifier = Modifier
@@ -240,8 +212,113 @@ fun AddGradeSheet(
 				.height(52.dp)
 		) {
 			Text(
-				if (grade > 0) stringResource(R.string.feature_infocenter_mega_grade_save, GradeCalculator.format(value))
-				else stringResource(R.string.feature_infocenter_mega_save)
+				when {
+					!entered -> stringResource(R.string.feature_infocenter_mega_save)
+					inPoints -> stringResource(R.string.feature_infocenter_mega_points_save, pointsText(value))
+					else -> stringResource(R.string.feature_infocenter_mega_grade_save, GradeCalculator.format(value))
+				}
+			)
+		}
+	}
+}
+
+/** Noten 1 bis 6 mit Tendenz */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ColumnScope.NotesInput(grade: Int, tendency: Int, onGrade: (Int) -> Unit, onTendency: (Int) -> Unit) {
+	Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+		(1..6).forEach { n ->
+			val selected = grade == n
+			val color = gradeColor(n.toDouble())
+			Box(
+				contentAlignment = Alignment.Center,
+				modifier = Modifier
+					.weight(1f)
+					.aspectRatio(1f)
+					.clip(RoundedCornerShape(14.dp))
+					.background(if (selected) color else MaterialTheme.colorScheme.surfaceContainerHighest)
+					.border(2.dp, if (selected) color else Color.Transparent, RoundedCornerShape(14.dp))
+					.clickable { onGrade(n) }
+			) {
+				Text(
+					"$n",
+					style = MaterialTheme.typography.titleLarge,
+					fontWeight = FontWeight.Bold,
+					color = if (!selected) MaterialTheme.colorScheme.onSurface
+					else if (color.luminance() > 0.5f) Color.Black else Color.White
+				)
+			}
+		}
+	}
+	SingleChoiceSegmentedButtonRow(
+		Modifier
+			.fillMaxWidth()
+			.padding(top = 8.dp)
+	) {
+		// „2–3“: Lehrkräfte sagen oft nur ungefähr, zwischen welchen Noten es liegt – zählt als 2,5
+		val between = if (grade in 1..5) "$grade–${grade + 1}" else stringResource(R.string.feature_infocenter_mega_grade_between)
+		listOf(
+			-1 to "+",
+			0 to stringResource(R.string.feature_infocenter_mega_grade_plain),
+			1 to "−",
+			BETWEEN to between,
+		).forEachIndexed { index, (value, text) ->
+			SegmentedButton(
+				selected = tendency == value,
+				onClick = { onTendency(value) },
+				enabled = value != BETWEEN || grade != 6,
+				shape = SegmentedButtonDefaults.itemShape(index, 4),
+				icon = {},
+				label = { Text(text, maxLines = 1) }
+			)
+		}
+	}
+	androidx.compose.animation.AnimatedVisibility(visible = tendency == BETWEEN && grade in 1..5) {
+		Text(
+			stringResource(
+				R.string.feature_infocenter_mega_grade_between_hint,
+				"$grade–${grade + 1}",
+				GradeCalculator.formatAverage(grade + 0.5).trimEnd('0')
+			),
+			style = MaterialTheme.typography.bodySmall,
+			color = MaterialTheme.colorScheme.onSurfaceVariant,
+			modifier = Modifier.padding(top = 6.dp, start = 4.dp)
+		)
+	}
+}
+
+/** Oberstufenmodus: Punkte 15 bis 0; „9–10“ geht auch, wenn die Lehrkraft es nur ungefähr sagt */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun ColumnScope.PointsInput(points: Int, between: Boolean, onPoints: (Int) -> Unit, onBetween: (Boolean) -> Unit) {
+	PointsGrid(points.takeIf { it >= 0 }, onPoints)
+	androidx.compose.animation.AnimatedVisibility(visible = points in 0 until GradeScale.MAX_POINTS) {
+		Column {
+			val range = "$points–${points + 1}"
+			SingleChoiceSegmentedButtonRow(
+				Modifier
+					.fillMaxWidth()
+					.padding(top = 8.dp)
+			) {
+				listOf(false to "$points", true to range).forEachIndexed { index, (value, text) ->
+					SegmentedButton(
+						selected = between == value,
+						onClick = { onBetween(value) },
+						shape = SegmentedButtonDefaults.itemShape(index, 2),
+						icon = {},
+						label = { Text(text, maxLines = 1) }
+					)
+				}
+			}
+			if (between) Text(
+				stringResource(
+					R.string.feature_infocenter_mega_grade_between_hint,
+					range,
+					GradeCalculator.formatAverage(points + 0.5).trimEnd('0')
+				),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				modifier = Modifier.padding(top = 6.dp, start = 4.dp)
 			)
 		}
 	}
@@ -502,7 +579,7 @@ private fun TypePicker(types: List<GradeType>, selected: GradeType, label: (Grad
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun MainSubjectToggle(main: Boolean, onChange: (Boolean) -> Unit) {
+internal fun MainSubjectToggle(main: Boolean, scale: GradeScale, onChange: (Boolean) -> Unit) {
 	// MEGA Untis: schmal und ohne Haken – die Markierung reicht; die Gewichtung steht klein darunter
 	SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().height(40.dp)) {
 		listOf(true, false).forEachIndexed { index, value ->
@@ -511,21 +588,44 @@ internal fun MainSubjectToggle(main: Boolean, onChange: (Boolean) -> Unit) {
 				onClick = { onChange(value) },
 				shape = SegmentedButtonDefaults.itemShape(index, 2),
 				icon = {},
-				label = { Text(stringResource(if (value) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject)) }
+				label = {
+					Text(
+						stringResource(
+							if (scale == GradeScale.POINTS) if (value) R.string.feature_infocenter_mega_points_weight_half else R.string.feature_infocenter_mega_points_weight_third
+							else weightTitle(value, scale)
+						),
+						maxLines = 1
+					)
+				}
 			)
 		}
 	}
 	Text(
-		stringResource(if (main) R.string.feature_infocenter_mega_main_subject_desc else R.string.feature_infocenter_mega_side_subject_desc),
+		stringResource(weightDescription(main, scale)),
 		style = MaterialTheme.typography.bodySmall,
 		color = MaterialTheme.colorScheme.onSurfaceVariant,
 		modifier = Modifier.padding(top = 4.dp)
 	)
 }
 
+/** „Hauptfach / Nebenfach“ bzw. im Oberstufenmodus „Klausuren zählen die Hälfte / ein Drittel“ */
+private fun weightTitle(main: Boolean, scale: GradeScale) = when {
+	scale == GradeScale.POINTS && main -> R.string.feature_infocenter_mega_points_weight_half_long
+	scale == GradeScale.POINTS -> R.string.feature_infocenter_mega_points_weight_third_long
+	main -> R.string.feature_infocenter_mega_main_subject
+	else -> R.string.feature_infocenter_mega_side_subject
+}
+
+private fun weightDescription(main: Boolean, scale: GradeScale) = when {
+	scale == GradeScale.POINTS && main -> R.string.feature_infocenter_mega_points_weight_half_for
+	scale == GradeScale.POINTS -> R.string.feature_infocenter_mega_points_weight_third_for
+	main -> R.string.feature_infocenter_mega_main_subject_desc
+	else -> R.string.feature_infocenter_mega_side_subject_desc
+}
+
 /** Kleines Auswahlmenü „Hauptfach / Nebenfach“ für die Fach-Karte (statt der großen Umschaltfläche) */
 @Composable
-internal fun MainSubjectDropdown(main: Boolean, onChange: (Boolean) -> Unit, modifier: Modifier = Modifier) {
+internal fun MainSubjectDropdown(main: Boolean, onChange: (Boolean) -> Unit, scale: GradeScale, modifier: Modifier = Modifier) {
 	// MEGA Untis: runde Pille wie die übrigen Chips; das Menü als abgerundete (Glas-)Fläche im Stil der Pop-ups
 	var open by remember { mutableStateOf(false) }
 	val arrow by androidx.compose.animation.core.animateFloatAsState(if (open) 180f else 0f, label = "mainSubjectArrow")
@@ -543,12 +643,12 @@ internal fun MainSubjectDropdown(main: Boolean, onChange: (Boolean) -> Unit, mod
 				modifier = Modifier.padding(start = 14.dp, end = 8.dp, top = 7.dp, bottom = 7.dp)
 			) {
 				Text(
-					stringResource(if (main) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject),
+					stringResource(weightTitle(main, scale)),
 					style = MaterialTheme.typography.labelLarge,
 					fontWeight = FontWeight.Bold
 				)
-				Text(
-					"  ·  " + stringResource(if (main) R.string.feature_infocenter_mega_main_subject_desc else R.string.feature_infocenter_mega_side_subject_desc),
+				if (scale == GradeScale.NOTES) Text(
+					"  ·  " + stringResource(weightDescription(main, scale)),
 					style = MaterialTheme.typography.labelMedium,
 					color = MaterialTheme.colorScheme.onSurfaceVariant,
 					maxLines = 1
@@ -599,13 +699,13 @@ internal fun MainSubjectDropdown(main: Boolean, onChange: (Boolean) -> Unit, mod
 						)
 						Column(Modifier.padding(start = 12.dp, end = 8.dp)) {
 							Text(
-								stringResource(if (value) R.string.feature_infocenter_mega_main_subject else R.string.feature_infocenter_mega_side_subject),
+								stringResource(weightTitle(value, scale)),
 								style = MaterialTheme.typography.titleSmall,
 								fontWeight = FontWeight.Bold,
 								color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
 							)
 							Text(
-								stringResource(if (value) R.string.feature_infocenter_mega_main_subject_desc else R.string.feature_infocenter_mega_side_subject_desc),
+								stringResource(weightDescription(value, scale)),
 								style = MaterialTheme.typography.bodySmall,
 								color = MaterialTheme.colorScheme.onSurfaceVariant
 							)

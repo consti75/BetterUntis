@@ -180,7 +180,6 @@
 	<string name="feature_infocenter_mega_grades_half_1">1er semestre</string>
 	<string name="feature_infocenter_mega_grades_half_2">2e semestre</string>
 	<string name="feature_infocenter_mega_grades_older">Années précédentes</string>
-	<string name="feature_infocenter_mega_grades_older_selected">Année %1$s · %2$s</string>
 	<string name="feature_infocenter_mega_grades_back_current">Revenir à maintenant</string>
 	<string name="feature_infocenter_mega_grades_report_day">Bulletin semestriel : %s</string>
 	<string name="feature_infocenter_mega_grades_period_empty">Pas encore de notes ce semestre.\nAppuie sur + pour en ajouter une.</string>
@@ -207,4 +206,34 @@
 	<string name="feature_infocenter_mega_homework_empty_own">Pas de devoirs. Touche + pour ajouter les tiens.</string>
 	<string name="feature_infocenter_mega_grade_between">entre</string>
 	<string name="feature_infocenter_mega_grade_between_hint">« %1$s » compte comme %2$s dans la moyenne</string>
+	<string name="feature_infocenter_mega_points_scale_notes">Notes 1–6</string>
+	<string name="feature_infocenter_mega_points_scale_points">Points 0–15</string>
+	<string name="feature_infocenter_mega_points_switch_title">Passer aux points ?</string>
+	<string name="feature_infocenter_mega_points_switch_text">Pour l’année %1$s, l’application calculera alors avec 0 à 15 points, comme dans la « Oberstufe » allemande. Les notes déjà saisies sont converties automatiquement. Les autres années ne changent pas et tu peux revenir en arrière à tout moment.</string>
+	<string name="feature_infocenter_mega_points_switch_ok">Passer</string>
+	<string name="feature_infocenter_mega_points_title">Points</string>
+	<string name="feature_infocenter_mega_points_as_note">note %1$s</string>
+	<string name="feature_infocenter_mega_points_save">Enregistrer %1$s</string>
+	<string name="feature_infocenter_mega_points_weight_title">Combien comptent les contrôles ?</string>
+	<string name="feature_infocenter_mega_points_weight_half">La moitié</string>
+	<string name="feature_infocenter_mega_points_weight_third">Un tiers</string>
+	<string name="feature_infocenter_mega_points_weight_half_long">Les contrôles comptent pour moitié</string>
+	<string name="feature_infocenter_mega_points_weight_third_long">Les contrôles comptent pour un tiers</string>
+	<string name="feature_infocenter_mega_points_weight_half_chip">Contrôles ½</string>
+	<string name="feature_infocenter_mega_points_weight_third_chip">Contrôles ⅓</string>
+	<string name="feature_infocenter_mega_points_weight_half_for">En général les cours renforcés, l’allemand, les maths et les langues étrangères</string>
+	<string name="feature_infocenter_mega_points_weight_third_for">En général toutes les autres matières</string>
+	<string name="feature_infocenter_mega_points_need_target">Points souhaités au bulletin</string>
+	<string name="feature_infocenter_mega_points_need_always">C’est sûr ! Avec n’importe quel résultat, tu auras %1$s au bulletin.</string>
+	<string name="feature_infocenter_mega_points_need_at_least">Pour avoir %1$s au bulletin, il te faut au moins %2$s.</string>
+	<string name="feature_infocenter_mega_points_need_at_least_both">Pour avoir %1$s au bulletin, il te faut les deux fois au moins %2$s.</string>
+	<string name="feature_infocenter_mega_points_need_impossible">Impossible avec une seule note : même avec 15 points, ta moyenne serait %2$s (pour %1$s : plus de %3$s).</string>
+	<string name="feature_infocenter_mega_points_need_impossible_both">Impossible : même avec deux fois 15 points, ta moyenne serait %2$s (pour %1$s : plus de %3$s).</string>
+	<string name="feature_infocenter_mega_points_need_try">Essaie : combien de points auras-tu ?</string>
+	<string name="feature_infocenter_mega_grades_school_year">Année %1$s</string>
+	<string name="feature_infocenter_mega_grades_older_empty">Rien pour l’instant. Dès qu’une nouvelle année scolaire commence, tu trouveras ici toutes les notes des années précédentes.</string>
+	<plurals name="feature_infocenter_mega_points_value">
+		<item quantity="one">%1$s point</item>
+		<item quantity="other">%1$s points</item>
+	</plurals>
 </resources>

@@ -175,7 +175,6 @@
 	<string name="feature_infocenter_mega_grades_half_1">1. félév</string>
 	<string name="feature_infocenter_mega_grades_half_2">2. félév</string>
 	<string name="feature_infocenter_mega_grades_older">Korábbi tanévek</string>
-	<string name="feature_infocenter_mega_grades_older_selected">%1$s tanév · %2$s</string>
 	<string name="feature_infocenter_mega_grades_back_current">Vissza a mostanihoz</string>
 	<string name="feature_infocenter_mega_grades_report_day">Félévi bizonyítvány: %s</string>
 	<string name="feature_infocenter_mega_grades_period_empty">Ebben a félévben még nincs jegy.\nKoppints a + gombra a hozzáadáshoz.</string>
@@ -202,4 +201,34 @@
 	<string name="feature_infocenter_mega_homework_empty_own">Nincs házi feladat. Koppints a + gombra, hogy saját feladatot adj hozzá.</string>
 	<string name="feature_infocenter_mega_grade_between">között</string>
 	<string name="feature_infocenter_mega_grade_between_hint">A(z) „%1$s” az átlagban %2$s-nek számít</string>
+	<string name="feature_infocenter_mega_points_scale_notes">Jegyek 1–6</string>
+	<string name="feature_infocenter_mega_points_scale_points">Pontok 0–15</string>
+	<string name="feature_infocenter_mega_points_switch_title">Átváltasz pontokra?</string>
+	<string name="feature_infocenter_mega_points_switch_text">A(z) %1$s tanévben az alkalmazás ezután 0–15 ponttal számol, mint a német Oberstufe idején. A már beírt jegyeket automatikusan átszámítja. A többi tanév változatlan marad, és bármikor visszaválthatsz.</string>
+	<string name="feature_infocenter_mega_points_switch_ok">Átváltás</string>
+	<string name="feature_infocenter_mega_points_title">Pontok</string>
+	<string name="feature_infocenter_mega_points_as_note">%1$s jegy</string>
+	<string name="feature_infocenter_mega_points_save">%1$s mentése</string>
+	<string name="feature_infocenter_mega_points_weight_title">Mennyit számítanak a dolgozatok?</string>
+	<string name="feature_infocenter_mega_points_weight_half">A felét</string>
+	<string name="feature_infocenter_mega_points_weight_third">A harmadát</string>
+	<string name="feature_infocenter_mega_points_weight_half_long">A dolgozatok a felét adják</string>
+	<string name="feature_infocenter_mega_points_weight_third_long">A dolgozatok a harmadát adják</string>
+	<string name="feature_infocenter_mega_points_weight_half_chip">Dolgozat ½</string>
+	<string name="feature_infocenter_mega_points_weight_third_chip">Dolgozat ⅓</string>
+	<string name="feature_infocenter_mega_points_weight_half_for">Általában emelt szintű kurzusok, német, matematika és idegen nyelvek</string>
+	<string name="feature_infocenter_mega_points_weight_third_for">Általában az összes többi tantárgy</string>
+	<string name="feature_infocenter_mega_points_need_target">Kívánt pontszám a bizonyítványban</string>
+	<string name="feature_infocenter_mega_points_need_always">Biztos! Bármilyen eredménnyel meglesz a bizonyítványban: %1$s.</string>
+	<string name="feature_infocenter_mega_points_need_at_least">A bizonyítványban ehhez: %1$s – legalább ennyi kell: %2$s.</string>
+	<string name="feature_infocenter_mega_points_need_at_least_both">A bizonyítványban ehhez: %1$s – mindkétszer legalább ennyi kell: %2$s.</string>
+	<string name="feature_infocenter_mega_points_need_impossible">Egy jeggyel nem érhető el: még 15 ponttal is %2$s lenne az átlagod (%1$s: %3$s felett).</string>
+	<string name="feature_infocenter_mega_points_need_impossible_both">Nem érhető el: még kétszer 15 ponttal is %2$s lenne az átlagod (%1$s: %3$s felett).</string>
+	<string name="feature_infocenter_mega_points_need_try">Próbáld ki: hány pontot kapsz?</string>
+	<string name="feature_infocenter_mega_grades_school_year">%1$s tanév</string>
+	<string name="feature_infocenter_mega_grades_older_empty">Még nincs itt semmi. Amint új tanév kezdődik, itt találod a korábbi évek összes jegyét.</string>
+	<plurals name="feature_infocenter_mega_points_value">
+		<item quantity="one">%1$s pont</item>
+		<item quantity="other">%1$s pont</item>
+	</plurals>
 </resources>

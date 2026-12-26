@@ -54,6 +54,10 @@ data class HalfYearInfo(
 	}
 }
 
+/** Halbjahr zu [date]; solange die Schuldaten noch laden, ungefähr nach dem Kalender */
+fun HalfYearInfo?.periodOrGuess(date: LocalDate): HalfYearPeriod = this?.periodOf(date)
+	?: HalfYearPeriod(HalfYearCalendar.schoolYearOf(date), if (date.month.ordinal in 1..6) 2 else 1)
+
 class HalfYearUseCase @Inject constructor(
 	private val region: SchoolRegionRepository,
 	private val holidays: HolidayRepository,

@@ -35,6 +35,8 @@ enum class GradeType(val written: Boolean) {
  * @property subject Kurzname des Fachs (wie im Stundenplan)
  * @property subjectLong Langname des Fachs
  * @property value Note als Zahl: 1 = sehr gut … 6 = ungenügend, 2+ = 1.75, 2- = 2.25, 2–3 = 2.5
+ * (mit [points]: Punkte von 0 bis 15)
+ * @property points `true` = [value] sind Punkte der Oberstufe, `false` = Note 1–6
  */
 @Serializable
 data class Grade(
@@ -45,6 +47,7 @@ data class Grade(
 	val value: Double,
 	val date: LocalDate,
 	val note: String = "",
+	val points: Boolean = false,
 )
 
 /**
@@ -78,6 +81,10 @@ data class OwnHomework(
  *
  * @property mainSubjects Selbst festgelegt: Fach (Kurzname) → Hauptfach ja/nein.
  * Fehlt ein Fach, wird automatisch geschätzt.
+ * @property pointYears Oberstufenmodus: Schuljahr (Jahr des Beginns) → Punkte statt Noten. Fehlt ein Jahr,
+ * gilt die Einstellung des letzten Schuljahres davor.
+ * @property pointWeights Oberstufenmodus: Halbjahr (Schuljahr * 10 + Halbjahr) → Fach (Kurzname) →
+ * Klausuren zählen die Hälfte (`true`) oder ein Drittel (`false`). Fehlt ein Halbjahr, gilt das letzte davor.
  */
 @Serializable
 data class GradeBook(
@@ -85,4 +92,6 @@ data class GradeBook(
 	val mainSubjects: Map<String, Boolean> = emptyMap(),
 	val ownExams: List<OwnExam> = emptyList(),
 	val ownHomework: List<OwnHomework> = emptyList(),
+	val pointYears: Map<Int, Boolean> = emptyMap(),
+	val pointWeights: Map<Int, Map<String, Boolean>> = emptyMap(),
 )

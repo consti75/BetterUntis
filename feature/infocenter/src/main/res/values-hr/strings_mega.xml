@@ -181,7 +181,6 @@
 	<string name="feature_infocenter_mega_grades_half_1">1. polugodište</string>
 	<string name="feature_infocenter_mega_grades_half_2">2. polugodište</string>
 	<string name="feature_infocenter_mega_grades_older">Ranije školske godine</string>
-	<string name="feature_infocenter_mega_grades_older_selected">Školska godina %1$s · %2$s</string>
 	<string name="feature_infocenter_mega_grades_back_current">Natrag na sada</string>
 	<string name="feature_infocenter_mega_grades_report_day">Polugodišnja svjedodžba: %s</string>
 	<string name="feature_infocenter_mega_grades_period_empty">U ovom polugodištu još nema ocjena.\nDodirni + za dodavanje.</string>
@@ -208,4 +207,35 @@
 	<string name="feature_infocenter_mega_homework_empty_own">Nema zadaća. Dodirni + za dodavanje vlastitih.</string>
 	<string name="feature_infocenter_mega_grade_between">između</string>
 	<string name="feature_infocenter_mega_grade_between_hint">„%1$s” se u prosjeku računa kao %2$s</string>
+	<string name="feature_infocenter_mega_points_scale_notes">Ocjene 1–6</string>
+	<string name="feature_infocenter_mega_points_scale_points">Bodovi 0–15</string>
+	<string name="feature_infocenter_mega_points_switch_title">Prebaciti na bodove?</string>
+	<string name="feature_infocenter_mega_points_switch_text">Za školsku godinu %1$s aplikacija će tada računati s 0 do 15 bodova, kao u njemačkoj Oberstufe. Već unesene ocjene automatski se preračunavaju. Ostale školske godine ostaju kakve jesu, a natrag se možeš prebaciti u svakom trenutku.</string>
+	<string name="feature_infocenter_mega_points_switch_ok">Prebaci</string>
+	<string name="feature_infocenter_mega_points_title">Bodovi</string>
+	<string name="feature_infocenter_mega_points_as_note">ocjena %1$s</string>
+	<string name="feature_infocenter_mega_points_save">Spremi %1$s</string>
+	<string name="feature_infocenter_mega_points_weight_title">Koliko se računaju pismeni ispiti?</string>
+	<string name="feature_infocenter_mega_points_weight_half">Polovinu</string>
+	<string name="feature_infocenter_mega_points_weight_third">Trećinu</string>
+	<string name="feature_infocenter_mega_points_weight_half_long">Ispiti se računaju polovinu</string>
+	<string name="feature_infocenter_mega_points_weight_third_long">Ispiti se računaju trećinu</string>
+	<string name="feature_infocenter_mega_points_weight_half_chip">Ispiti ½</string>
+	<string name="feature_infocenter_mega_points_weight_third_chip">Ispiti ⅓</string>
+	<string name="feature_infocenter_mega_points_weight_half_for">Obično napredni tečajevi, njemački, matematika i strani jezici</string>
+	<string name="feature_infocenter_mega_points_weight_third_for">Obično svi ostali predmeti</string>
+	<string name="feature_infocenter_mega_points_need_target">Željeni bodovi u svjedodžbi</string>
+	<string name="feature_infocenter_mega_points_need_always">Sigurno! S bilo kojim rezultatom imat ćeš %1$s u svjedodžbi.</string>
+	<string name="feature_infocenter_mega_points_need_at_least">Za %1$s u svjedodžbi trebaš barem %2$s.</string>
+	<string name="feature_infocenter_mega_points_need_at_least_both">Za %1$s u svjedodžbi trebaš oba puta barem %2$s.</string>
+	<string name="feature_infocenter_mega_points_need_impossible">Nije moguće s jednom ocjenom: čak i s 15 bodova tvoj bi prosjek bio %2$s (za %1$s: iznad %3$s).</string>
+	<string name="feature_infocenter_mega_points_need_impossible_both">Nije moguće: čak i s dva puta 15 bodova tvoj bi prosjek bio %2$s (za %1$s: iznad %3$s).</string>
+	<string name="feature_infocenter_mega_points_need_try">Isprobaj: koliko ćeš bodova dobiti?</string>
+	<string name="feature_infocenter_mega_grades_school_year">Školska godina %1$s</string>
+	<string name="feature_infocenter_mega_grades_older_empty">Još nema ničega. Kad počne nova školska godina, ovdje ćeš pronaći sve ocjene iz prijašnjih godina.</string>
+	<plurals name="feature_infocenter_mega_points_value">
+		<item quantity="one">%1$s bod</item>
+		<item quantity="few">%1$s boda</item>
+		<item quantity="other">%1$s bodova</item>
+	</plurals>
 </resources>

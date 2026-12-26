@@ -183,7 +183,6 @@
 	<string name="feature_infocenter_mega_grades_half_1">1.er semestre</string>
 	<string name="feature_infocenter_mega_grades_half_2">2.º semestre</string>
 	<string name="feature_infocenter_mega_grades_older">Cursos anteriores</string>
-	<string name="feature_infocenter_mega_grades_older_selected">Curso %1$s · %2$s</string>
 	<string name="feature_infocenter_mega_grades_back_current">Volver a ahora</string>
 	<string name="feature_infocenter_mega_grades_report_day">Boletín de evaluación: %s</string>
 	<string name="feature_infocenter_mega_grades_period_empty">Aún no hay notas en este semestre.\nToca + para añadir una.</string>
@@ -210,4 +209,34 @@
 	<string name="feature_infocenter_mega_homework_empty_own">No hay deberes. Toca + para añadir los tuyos.</string>
 	<string name="feature_infocenter_mega_grade_between">entre</string>
 	<string name="feature_infocenter_mega_grade_between_hint">«%1$s» cuenta como %2$s en la media</string>
+	<string name="feature_infocenter_mega_points_scale_notes">Notas 1–6</string>
+	<string name="feature_infocenter_mega_points_scale_points">Puntos 0–15</string>
+	<string name="feature_infocenter_mega_points_switch_title">¿Cambiar a puntos?</string>
+	<string name="feature_infocenter_mega_points_switch_text">En el curso %1$s la app calculará entonces con 0 a 15 puntos, como en la Oberstufe alemana. Las notas que ya has introducido se convierten automáticamente. Los demás cursos se quedan como están y puedes volver atrás cuando quieras.</string>
+	<string name="feature_infocenter_mega_points_switch_ok">Cambiar</string>
+	<string name="feature_infocenter_mega_points_title">Puntos</string>
+	<string name="feature_infocenter_mega_points_as_note">nota %1$s</string>
+	<string name="feature_infocenter_mega_points_save">Guardar %1$s</string>
+	<string name="feature_infocenter_mega_points_weight_title">¿Cuánto cuentan los exámenes?</string>
+	<string name="feature_infocenter_mega_points_weight_half">La mitad</string>
+	<string name="feature_infocenter_mega_points_weight_third">Un tercio</string>
+	<string name="feature_infocenter_mega_points_weight_half_long">Los exámenes cuentan la mitad</string>
+	<string name="feature_infocenter_mega_points_weight_third_long">Los exámenes cuentan un tercio</string>
+	<string name="feature_infocenter_mega_points_weight_half_chip">Exámenes ½</string>
+	<string name="feature_infocenter_mega_points_weight_third_chip">Exámenes ⅓</string>
+	<string name="feature_infocenter_mega_points_weight_half_for">Normalmente cursos avanzados, alemán, matemáticas e idiomas extranjeros</string>
+	<string name="feature_infocenter_mega_points_weight_third_for">Normalmente todas las demás asignaturas</string>
+	<string name="feature_infocenter_mega_points_need_target">Puntos deseados en el boletín</string>
+	<string name="feature_infocenter_mega_points_need_always">¡Asegurado! Con cualquier resultado tendrás %1$s en el boletín.</string>
+	<string name="feature_infocenter_mega_points_need_at_least">Para tener %1$s en el boletín necesitas al menos %2$s.</string>
+	<string name="feature_infocenter_mega_points_need_at_least_both">Para tener %1$s en el boletín necesitas las dos veces al menos %2$s.</string>
+	<string name="feature_infocenter_mega_points_need_impossible">No es posible con una nota: incluso con 15 puntos tu media sería %2$s (para %1$s: más de %3$s).</string>
+	<string name="feature_infocenter_mega_points_need_impossible_both">No es posible: incluso con 15 puntos dos veces tu media sería %2$s (para %1$s: más de %3$s).</string>
+	<string name="feature_infocenter_mega_points_need_try">Pruébalo: ¿cuántos puntos vas a sacar?</string>
+	<string name="feature_infocenter_mega_grades_school_year">Curso %1$s</string>
+	<string name="feature_infocenter_mega_grades_older_empty">Aún no hay nada. Cuando empiece un nuevo curso, aquí encontrarás todas las notas de los cursos anteriores.</string>
+	<plurals name="feature_infocenter_mega_points_value">
+		<item quantity="one">%1$s punto</item>
+		<item quantity="other">%1$s puntos</item>
+	</plurals>
 </resources>

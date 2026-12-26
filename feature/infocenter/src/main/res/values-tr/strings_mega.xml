@@ -175,7 +175,6 @@
 	<string name="feature_infocenter_mega_grades_half_1">1. dönem</string>
 	<string name="feature_infocenter_mega_grades_half_2">2. dönem</string>
 	<string name="feature_infocenter_mega_grades_older">Önceki öğretim yılları</string>
-	<string name="feature_infocenter_mega_grades_older_selected">Öğretim yılı %1$s · %2$s</string>
 	<string name="feature_infocenter_mega_grades_back_current">Şimdiye dön</string>
 	<string name="feature_infocenter_mega_grades_report_day">Dönem karnesi: %s</string>
 	<string name="feature_infocenter_mega_grades_period_empty">Bu dönemde henüz not yok.\nEklemek için + simgesine dokun.</string>
@@ -202,4 +201,34 @@
 	<string name="feature_infocenter_mega_homework_empty_own">Ödev yok. Kendi ödevini eklemek için + simgesine dokun.</string>
 	<string name="feature_infocenter_mega_grade_between">arası</string>
 	<string name="feature_infocenter_mega_grade_between_hint">“%1$s” ortalamada %2$s olarak sayılır</string>
+	<string name="feature_infocenter_mega_points_scale_notes">Notlar 1–6</string>
+	<string name="feature_infocenter_mega_points_scale_points">Puanlar 0–15</string>
+	<string name="feature_infocenter_mega_points_switch_title">Puan sistemine geçilsin mi?</string>
+	<string name="feature_infocenter_mega_points_switch_text">%1$s öğretim yılında uygulama, Almanya’daki Oberstufe’de olduğu gibi 0 ile 15 arası puanla hesaplar. Girdiğin notlar otomatik olarak dönüştürülür. Diğer öğretim yılları olduğu gibi kalır ve istediğin zaman geri dönebilirsin.</string>
+	<string name="feature_infocenter_mega_points_switch_ok">Geç</string>
+	<string name="feature_infocenter_mega_points_title">Puan</string>
+	<string name="feature_infocenter_mega_points_as_note">not %1$s</string>
+	<string name="feature_infocenter_mega_points_save">%1$s kaydet</string>
+	<string name="feature_infocenter_mega_points_weight_title">Yazılı sınavlar ne kadar sayılır?</string>
+	<string name="feature_infocenter_mega_points_weight_half">Yarısı</string>
+	<string name="feature_infocenter_mega_points_weight_third">Üçte biri</string>
+	<string name="feature_infocenter_mega_points_weight_half_long">Sınavlar yarı yarıya sayılır</string>
+	<string name="feature_infocenter_mega_points_weight_third_long">Sınavlar üçte bir sayılır</string>
+	<string name="feature_infocenter_mega_points_weight_half_chip">Sınav ½</string>
+	<string name="feature_infocenter_mega_points_weight_third_chip">Sınav ⅓</string>
+	<string name="feature_infocenter_mega_points_weight_half_for">Genellikle ileri dersler, Almanca, matematik ve yabancı diller</string>
+	<string name="feature_infocenter_mega_points_weight_third_for">Genellikle diğer tüm dersler</string>
+	<string name="feature_infocenter_mega_points_need_target">Karnede istenen puan</string>
+	<string name="feature_infocenter_mega_points_need_always">Kesin! Hangi sonucu alırsan al karnende %1$s olur.</string>
+	<string name="feature_infocenter_mega_points_need_at_least">Karnede %1$s için en az %2$s gerekiyor.</string>
+	<string name="feature_infocenter_mega_points_need_at_least_both">Karnede %1$s için ikisinde de en az %2$s gerekiyor.</string>
+	<string name="feature_infocenter_mega_points_need_impossible">Tek notla mümkün değil: 15 puan alsan bile ortalaman %2$s olur (%1$s için: %3$s üzeri).</string>
+	<string name="feature_infocenter_mega_points_need_impossible_both">Mümkün değil: iki kez 15 puan alsan bile ortalaman %2$s olur (%1$s için: %3$s üzeri).</string>
+	<string name="feature_infocenter_mega_points_need_try">Dene: kaç puan alacaksın?</string>
+	<string name="feature_infocenter_mega_grades_school_year">Öğretim yılı %1$s</string>
+	<string name="feature_infocenter_mega_grades_older_empty">Henüz bir şey yok. Yeni öğretim yılı başladığında önceki yılların tüm notlarını burada bulacaksın.</string>
+	<plurals name="feature_infocenter_mega_points_value">
+		<item quantity="one">%1$s puan</item>
+		<item quantity="other">%1$s puan</item>
+	</plurals>
 </resources>

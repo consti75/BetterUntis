@@ -132,8 +132,11 @@ fun AddGradeSheet(
 		?: stringResource(R.string.feature_infocenter_mega_grade_add_title)
 	SheetFrame(title, onDismiss) { close ->
 		if (!fixedSubject) {
-			// Über „+“: nur Fächer ohne Noten – damit ein Fach nicht aus Versehen doppelt angelegt wird
-			val graded = remember(book) { book.grades.map { it.subject.lowercase() }.toSet() }
+			// Über „+“: nur Fächer ohne Noten in diesem Halbjahr – die anderen haben schon ihre eigene Karte.
+			// Noten aus früheren Halbjahren zählen nicht, sonst fehlten am Anfang eines Halbjahres fast alle Fächer.
+			val graded = remember(book, halfYear, period) {
+				book.grades.filter { halfYear.periodOrGuess(it.date) == period }.map { it.subject.lowercase() }.toSet()
+			}
 			val withoutGrades = subjects?.filter { it.short.lowercase() !in graded }
 			SubjectPicker(withoutGrades, emptyList(), subject) { subject = it }
 			if (graded.isNotEmpty()) Text(

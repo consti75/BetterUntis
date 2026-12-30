@@ -97,7 +97,7 @@ the school. They stay on your phone and are included in the backup.
 - Several profiles, login with password or QR code, demo mode without a WebUntis account
 - Backup to export and import, automatically if you like
 - Updates inside the app or via Obtainium; a "What's new?" list after every update
-- Bottom bar in Liquid Glass with adjustable refraction, tint and highlights (Android 13+)
+- Bottom bar (and, if you like, the whole app) in Liquid Glass with adjustable refraction, tint and highlights (Android 13+)
 - Optional glass look, choosable app icon, light, dark and OLED black
 - 13 languages
 

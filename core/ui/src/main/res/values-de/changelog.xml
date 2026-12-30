@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_3_0">
+        <item>Neu: Liquid Glass in der ganzen App. Plus-Knöpfe, Pop-up-Fenster, Schalter und Auswahlleisten werden zu flüssigem Glas – einschalten unter Design → Glas-Optik (ab Android 13)</item>
+        <item>Das Wechseln in der Leiste unten ist flüssiger: Die Linse gleitet jetzt ohne Sprünge, auch wenn eine Seite zum ersten Mal geöffnet wird</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_1">
         <item>Die Liquid-Glass-Leiste ist jetzt wirklich klar: Text dahinter bleibt in der Mitte scharf und zerfließt nur am gewölbten Rand, statt dass alles verschwimmt</item>
         <item>Die Auswahl ist jetzt eine farblose Linse. Wer sie lieber farbig mag, nimmt den neuen Regler „Farbe der Auswahl“ unter Design → Glas-Optik</item>

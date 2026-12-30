@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_3_0">
+        <item>Új: Liquid Glass az egész alkalmazásban. A hozzáadás gombok, felugró ablakok, kapcsolók és választósávok folyékony üvegből lesznek – bekapcsolás: Téma → Üveghatás (Android 13 vagy újabb)</item>
+        <item>Gördülékenyebb a lapváltás az alsó sávban: a lencse ugrás nélkül siklik, akkor is, ha egy oldal először nyílik meg</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_1">
         <item>A Liquid Glass sáv most már valóban átlátszó: a mögötte lévő szöveg középen éles marad, és csak az ívelt peremen folyik szét, nem homályosodik el minden</item>
         <item>A kijelölés mostantól színtelen lencse. Ha inkább színesen szeretnéd, használd az új „Kijelölés színe” csúszkát a Téma → Üveghatás alatt</item>

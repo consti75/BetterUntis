@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_3_0">
+        <item>Nuevo: Liquid Glass en toda la app. Botones de añadir, ventanas, interruptores y barras de selección pasan a ser de vidrio líquido: actívalo en Tema → Efecto cristal (Android 13 o posterior)</item>
+        <item>Cambiar de página en la barra inferior es más fluido: la lente se desliza sin saltos, también al abrir una página por primera vez</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_1">
         <item>La barra Liquid Glass ahora es realmente transparente: el texto de detrás se ve nítido en el centro y solo se deforma en el borde curvo, en lugar de verse todo borroso</item>
         <item>La selección es ahora una lente incolora. Si la prefieres en color, usa el nuevo control «Color de la selección» en Tema → Efecto cristal</item>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_3_0">
+        <item>Nieuw: Liquid Glass in de hele app. Plusknoppen, pop-ups, schakelaars en keuzebalken worden vloeibaar glas – zet het aan onder Thema → Glaseffect (Android 13 of nieuwer)</item>
+        <item>Wisselen van pagina in de balk onderaan gaat vloeiender: de lens glijdt zonder sprongen, ook als een pagina voor het eerst opent</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_1">
         <item>De Liquid Glass-balk is nu echt helder: tekst erachter blijft in het midden scherp en vervloeit alleen aan de gebogen rand, in plaats van dat alles wazig is</item>
         <item>De selectie is nu een kleurloze lens. Heb je die liever in kleur, gebruik dan de nieuwe schuifregelaar ‘Kleur van de selectie’ onder Thema → Glaseffect</item>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_3_0">
+        <item>Yeni: Tüm uygulamada Liquid Glass. Artı düğmeleri, açılır pencereler, anahtarlar ve seçim çubukları sıvı cama dönüşür – Tema → Cam görünümü altından aç (Android 13 veya üstü)</item>
+        <item>Alttaki çubukta sayfa değiştirmek daha akıcı: mercek, bir sayfa ilk kez açılırken bile sıçramadan kayar</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_1">
         <item>Liquid Glass çubuk artık gerçekten berrak: arkasındaki metin ortada net kalır ve her şey bulanıklaşmak yerine yalnızca kavisli kenarda dağılır</item>
         <item>Seçim artık renksiz bir mercek. Renkli olmasını istersen Tema → Cam görünümü altındaki yeni “Seçim rengi” ayarını kullan</item>

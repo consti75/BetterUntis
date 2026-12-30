@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_3_0">
+        <item>New: Liquid Glass in the whole app. Plus buttons, pop-ups, switches and selection bars become liquid glass – switch it on under Theme → Glass look (Android 13 or newer)</item>
+        <item>Switching pages in the bar at the bottom is smoother: the lens now glides without jumping, even while a page is being opened for the first time</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_1">
         <item>The Liquid Glass bar is now truly clear: text behind it stays sharp in the middle and only melts away at the curved edge, instead of everything being blurred</item>
         <item>The selection is now a colourless lens. If you prefer it in colour, use the new “Selection colour” slider under Theme → Glass look</item>

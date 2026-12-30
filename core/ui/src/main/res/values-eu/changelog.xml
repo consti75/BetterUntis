@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_3_0">
+        <item>Berria: Liquid Glass aplikazio osoan. Gehitzeko botoiak, leihoak, etengailuak eta hautapen-barrak beira likidozkoak dira: aktibatu Pertsonalizazioa → Beira itxura atalean (Android 13 edo berriagoa)</item>
+        <item>Beheko barran orriz aldatzea arinagoa da: lentea jauzirik gabe irristatzen da, orri bat lehen aldiz irekitzean ere bai</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_1">
         <item>Liquid Glass barra benetan gardena da orain: atzeko testua zorrotz ikusten da erdian eta ertz kurbatuan bakarrik urtzen da, dena lausotu beharrean</item>
         <item>Hautapena kolorerik gabeko lente bat da orain. Koloretan nahiago baduzu, erabili «Hautapenaren kolorea» graduatzaile berria Pertsonalizazioa → Beira itxura atalean</item>

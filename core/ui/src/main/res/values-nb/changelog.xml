@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_3_0">
+        <item>Nytt: Liquid Glass i hele appen. Plussknapper, vinduer, brytere og valglinjer blir flytende glass – slå det på under Tilpasning → Glasseffekt (Android 13 eller nyere)</item>
+        <item>Det går jevnere å bytte side i linjen nederst: linsen glir uten hopp, også når en side åpnes for første gang</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_1">
         <item>Liquid Glass-linjen er nå virkelig klar: teksten bak er skarp i midten og flyter bare ut ved den buede kanten, i stedet for at alt er uskarpt</item>
         <item>Valget er nå en fargeløs linse. Vil du heller ha farge, bruker du den nye glidebryteren «Farge på valget» under Tilpasning → Glasseffekt</item>

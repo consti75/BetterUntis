@@ -527,4 +527,6 @@
 	<string name="feature_settings_mega_liquid_gloss_desc">边缘光线的亮度（%）</string>
 	<string name="feature_settings_mega_liquid_drag">滑动切换</string>
 	<string name="feature_settings_mega_liquid_drag_desc">手指沿导航栏滑动，在想要的页面松开</string>
+	<string name="feature_settings_mega_liquid_lens">选中项颜色</string>
+	<string name="feature_settings_mega_liquid_lens_desc">当前页面上透镜的着色程度（0 = 透明玻璃，%）</string>
 </resources>

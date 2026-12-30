@@ -165,8 +165,8 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 				steps = 19,
 				showSeekBarValue = true,
 				settingsDataSource = data,
-				value = { it.megaLiquidBlur.toFloat() },
-				onValueChange = { megaLiquidBlur = it.roundToInt() }
+				value = { it.megaLiquidFrost.toFloat() },
+				onValueChange = { megaLiquidFrost = it.roundToInt() }
 			)
 
 			SliderPreference(
@@ -179,6 +179,18 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 				settingsDataSource = data,
 				value = { it.megaLiquidTint.toFloat() },
 				onValueChange = { megaLiquidTint = it.roundToInt() }
+			)
+
+			SliderPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_liquid_lens)) },
+				summary = { Text(stringResource(R.string.feature_settings_mega_liquid_lens_desc)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_liquid_lens),
+				valueRange = 0f..100f,
+				steps = 19,
+				showSeekBarValue = true,
+				settingsDataSource = data,
+				value = { it.megaLiquidLens.toFloat() },
+				onValueChange = { megaLiquidLens = it.roundToInt() }
 			)
 
 			SliderPreference(
@@ -358,7 +370,8 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 						clearMegaLiquidGlass()
 						clearMegaLiquidRefraction()
 						clearMegaLiquidDispersion()
-						clearMegaLiquidBlur()
+						clearMegaLiquidFrost()
+						clearMegaLiquidLens()
 						clearMegaLiquidTint()
 						clearMegaLiquidGloss()
 						clearMegaLiquidDrag()
@@ -384,17 +397,17 @@ fun SettingsGlassPreview(viewModel: SettingsViewModel) {
 private enum class LiquidPreset(
 	val label: Int, val refraction: Int, val dispersion: Int, val blur: Int, val tint: Int, val gloss: Int,
 ) {
-	BALANCED(R.string.feature_settings_mega_liquid_preset_balanced, 60, 25, 6, 40, 60),
-	CLEAR(R.string.feature_settings_mega_liquid_preset_clear, 80, 40, 2, 15, 80),
-	TINTED(R.string.feature_settings_mega_liquid_preset_tinted, 45, 10, 12, 65, 45);
+	BALANCED(R.string.feature_settings_mega_liquid_preset_balanced, 60, 25, 0, 40, 60),
+	CLEAR(R.string.feature_settings_mega_liquid_preset_clear, 80, 40, 0, 15, 80),
+	TINTED(R.string.feature_settings_mega_liquid_preset_tinted, 45, 10, 4, 65, 45);
 
 	fun matches(s: UserSettings) = s.megaLiquidRefraction == refraction && s.megaLiquidDispersion == dispersion &&
-		s.megaLiquidBlur == blur && s.megaLiquidTint == tint && s.megaLiquidGloss == gloss
+		s.megaLiquidFrost == blur && s.megaLiquidTint == tint && s.megaLiquidGloss == gloss
 
 	fun applyTo(s: UserSettings.Builder) {
 		s.megaLiquidRefraction = refraction
 		s.megaLiquidDispersion = dispersion
-		s.megaLiquidBlur = blur
+		s.megaLiquidFrost = blur
 		s.megaLiquidTint = tint
 		s.megaLiquidGloss = gloss
 	}

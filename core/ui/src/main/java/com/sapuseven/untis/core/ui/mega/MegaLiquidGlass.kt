@@ -2,6 +2,7 @@ package com.sapuseven.untis.core.ui.mega
 
 import android.graphics.RenderEffect
 import android.graphics.RuntimeShader
+import android.graphics.Shader
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
@@ -18,7 +19,7 @@ import androidx.compose.ui.unit.dp
  * MEGA Untis: „Liquid Glass“ für die schwebende Leiste.
  *
  * Das Glas ist gewölbt: Am Rand wird der Inhalt dahinter gebrochen (mit leichtem Farbsaum), Licht liegt auf der
- * Kante, und die Auswahl ist eine Linse, die wie ein Tropfen von Knopf zu Knopf gleitet. Das Aussehen orientiert
+ * Kante, und die Auswahl ist eine klare Linse, die wie ein Tropfen von Knopf zu Knopf gleitet. Das Aussehen orientiert
  * sich am Liquid-Glass-Patch von Morphe (https://github.com/MorpheApp/morphe-patches); der Code ist eigenständig.
  *
  * Braucht Android 13 (AGSL-Shader). Darunter, im Energiesparmodus und ohne Glas-Unschärfe bleibt das bisherige Glas.
@@ -32,8 +33,11 @@ data class MegaLiquid(
 	val refraction: Float = 0.6f,
 	/** Farbsaum an den gebrochenen Kanten */
 	val dispersion: Float = 0.25f,
-	val blur: Dp = 6.dp,
+	/** Milchigkeit; 0 = ganz klares Glas, der Inhalt dahinter bleibt scharf */
+	val blur: Dp = 0.dp,
 	val tint: Float = 0.4f,
+	/** Wie stark die Auswahl eingefärbt ist (0 = farblose Linse) */
+	val lensColor: Float = 0f,
 	/** Lichtkanten und Glanz */
 	val gloss: Float = 0.6f,
 	/** Finger auf der Leiste ziehen, um die Seite zu wechseln */
@@ -67,7 +71,7 @@ float bulge(float d, float width) {
 }
 """
 
-/** Glasfläche der Leiste samt Auswahl-Linse; „content“ ist der (leicht verschwommene) Inhalt dahinter */
+/** Glasfläche der Leiste samt Auswahl-Linse; „content“ ist der Inhalt dahinter */
 internal const val AGSL_GLASS = "uniform shader content;" + """
 uniform float2 size;
 uniform float px;
@@ -85,11 +89,10 @@ uniform float4 lensColor;
 float2 inside(float2 p) { return clamp(p, float2(1.0), size - 1.0); }
 
 float3 light(float3 col, float d, float2 n, float amount) {
-	float edge = smoothstep(-1.6 * px, -0.2 * px, d);
+	float edge = smoothstep(-2.2 * px, -0.3 * px, d);
 	float spec = pow(abs(dot(n, normalize(float2(-0.5, -0.86)))), 2.0);
-	col *= 1.0 - (1.0 - dark) * 0.16 * edge * amount;
-	col += edge * amount * (0.18 + 0.72 * spec);
-	col += bulge(d, 9.0 * px) * max(n.y, 0.0) * 0.16 * amount;
+	col *= 1.0 - (1.0 - dark) * 0.10 * smoothstep(-5.0 * px, 0.0, d) * amount;
+	col += edge * amount * (0.12 + 0.45 * spec);
 	return col;
 }
 
@@ -99,33 +102,34 @@ half4 main(float2 p) {
 	float d = sdBox(p, bar, rad);
 	if (d > 1.0) return half4(0.0);
 	float2 n = boxNormal(p, bar, rad);
-	float2 q = p - n * refraction * 26.0 * px * bulge(d, 18.0 * px);
 
+	// Die Linse ist ein eigenes Stück Glas: Unter ihr zählt nur ihre Wölbung
 	float lensRad = (lens.w - lens.y) * 0.5;
 	float ld = lensOn > 0.0 ? sdBox(p, lens, lensRad) : 1000.0;
+	float mask = clamp(0.5 - ld, 0.0, 1.0);
 	float2 ln = float2(0.0, 1.0);
+	float2 off = -n * refraction * 46.0 * px * bulge(d, 20.0 * px);
 	if (ld < 0.0) {
 		ln = boxNormal(p, lens, lensRad);
 		float2 c = (lens.xy + lens.zw) * 0.5;
-		q = c + (q - c) * (1.0 - 0.12 * lift);
-		q -= ln * refraction * (10.0 + 10.0 * lift) * px * bulge(ld, 12.0 * px);
+		off = off * 0.35 - (p - c) * 0.12 * lift;
+		off -= ln * refraction * (34.0 + 10.0 * lift) * px * bulge(ld, 15.0 * px);
 	}
 
-	float2 off = q - p;
-	float k = dispersion * 0.35;
+	float k = dispersion * 0.2;
 	float3 col = float3(
 		content.eval(inside(p + off * (1.0 + k))).r,
-		content.eval(inside(q)).g,
+		content.eval(inside(p + off)).g,
 		content.eval(inside(p + off * (1.0 - k))).b
 	);
 	float lum = dot(col, float3(0.2126, 0.7152, 0.0722));
-	col = clamp(mix(float3(lum), col, 1.25), 0.0, 1.0);
-	col = mix(col, tintColor.rgb, tint);
-	float mask = clamp(0.5 - ld, 0.0, 1.0);
+	col = clamp(mix(float3(lum), col, 1.12), 0.0, 1.0);
+	// Schleier über der Leiste; die Auswahl ist eine klare Stelle darin
+	col = mix(col, tintColor.rgb, tint * mix(1.0, 0.25, mask));
 	col = mix(col, lensColor.rgb, mask * lensColor.a);
-	col += gloss * 0.07 * (1.0 - p.y / size.y);
 	col = light(col, d, n, gloss);
-	if (ld < 0.0) col = light(col, ld, ln, gloss * (0.6 + 0.4 * lift));
+	if (ld < 0.0) col = light(col, ld, ln, gloss * (0.7 + 0.3 * lift));
+	else col *= 1.0 - 0.10 * gloss * (1.0 - smoothstep(0.0, 5.0 * px, ld));
 
 	float a = clamp(0.5 - d, 0.0, 1.0);
 	return half4(half3(clamp(col, 0.0, 1.0) * a), half(a));
@@ -171,7 +175,11 @@ internal class MegaLiquidShaders {
 		setFloatUniform("lensOn", if (lensRect == null) 0f else 1f)
 		setFloatUniform("lift", lift)
 		setFloatUniform("lensColor", lensColor.red, lensColor.green, lensColor.blue, lensColor.alpha)
-		RenderEffect.createRuntimeShaderEffect(this, "content").asComposeRenderEffect()
+		val shader = RenderEffect.createRuntimeShaderEffect(this, "content")
+		val frost = liquid.blur.value * density
+		// Milchigkeit 0: gar nicht weichzeichnen, sonst wäre das Glas nur verschwommen statt klar
+		if (frost <= 0f) shader.asComposeRenderEffect()
+		else RenderEffect.createChainEffect(shader, RenderEffect.createBlurEffect(frost, frost, Shader.TileMode.CLAMP)).asComposeRenderEffect()
 	}
 
 	fun lensEffect(density: Float, liquid: MegaLiquid, lensRect: Rect, lift: Float) = lens.run {

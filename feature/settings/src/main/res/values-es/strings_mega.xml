@@ -540,4 +540,6 @@
 	<string name="feature_settings_mega_liquid_gloss_desc">Intensidad de la luz en los bordes (en %)</string>
 	<string name="feature_settings_mega_liquid_drag">Deslizar para cambiar</string>
 	<string name="feature_settings_mega_liquid_drag_desc">Desliza el dedo por la barra y suéltalo en la página que quieras</string>
+	<string name="feature_settings_mega_liquid_lens">Color de la selección</string>
+	<string name="feature_settings_mega_liquid_lens_desc">Cuánto color tiene la lente de la página abierta (0 = vidrio transparente, en %)</string>
 </resources>

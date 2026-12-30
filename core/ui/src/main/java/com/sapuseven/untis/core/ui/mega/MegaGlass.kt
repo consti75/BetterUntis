@@ -57,6 +57,13 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.layout.positionOnScreen
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.geometry.isSpecified
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.runtime.derivedStateOf
@@ -329,7 +336,7 @@ fun MegaPill(items: List<MegaPillItem>, modifier: Modifier = Modifier, showLabel
 	Box(
 		modifier = modifier
 			.height(MegaGlassDefaults.BarHeight)
-			.then(if (liquid) Modifier.shadow(10.dp, shape, clip = false) else Modifier)
+			.then(if (liquid) Modifier.shadow(5.dp, shape, clip = false) else Modifier)
 	) {
 		val lens = if (liquid) rememberLens(slots[shownIndex], dragX) else null
 		if (liquid) LiquidBackground(shaders!!, haze!!, lens!!, Modifier.matchParentSize())
@@ -448,21 +455,31 @@ private fun LiquidBackground(shaders: MegaLiquidShaders, haze: HazeState, lens: 
 	val design = LocalMegaDesign.current
 	val scheme = MaterialTheme.colorScheme
 	val dark = MegaGlassDefaults.isDark()
-	val tint = if (design.glassTint) scheme.primaryContainer else scheme.surfaceContainer
-	val lensColor = scheme.primaryContainer.copy(alpha = 0.55f)
+	val tint = when {
+		design.glassTint -> scheme.primaryContainer
+		dark -> scheme.surfaceContainer
+		else -> Color.White
+	}
+	val lensColor = scheme.primaryContainer.copy(alpha = design.liquid.lensColor)
+	val background = scheme.background
+	var position by remember { mutableStateOf(Offset.Unspecified) }
 	Box(
 		modifier
+			.onGloballyPositioned { position = it.positionOnScreen() }
 			.graphicsLayer {
+				clip = true
 				if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU && size.width > 0f)
 					renderEffect = shaders.glassEffect(size, density, design.liquid, dark, tint, lens.rect(density), lens.lift.value, lensColor)
 			}
-			.hazeEffect(haze) {
-				backgroundColor = scheme.background
-				tints = emptyList()
-				// 0 dp mag nicht jedes Handy
-				blurRadius = design.liquid.blur.coerceAtLeast(1.dp)
-				noiseFactor = 0f
-				inputScale = HazeInputScale.Auto
+			// Den mitgezeichneten Inhalt selbst hinlegen: hazeEffect zeichnet ihn immer weich und oft verkleinert
+			.drawBehind {
+				drawRect(background)
+				if (!position.isSpecified) return@drawBehind
+				haze.areas.sortedBy { it.zIndex }.forEach { area ->
+					val layer = area.contentLayer?.takeUnless { it.isReleased } ?: return@forEach
+					val offset = area.positionOnScreen.takeIf { it.isSpecified } ?: return@forEach
+					translate(offset.x - position.x, offset.y - position.y) { drawLayer(layer) }
+				}
 			}
 	)
 }
@@ -496,7 +513,13 @@ private fun RowScope.PillAction(
 ) {
 	val contentColor by animateColorAsState(
 		// Durch das klare Glas scheint mehr durch – darum die kräftigere Schriftfarbe
-		if (liquid && !active) MaterialTheme.colorScheme.onSurface else MegaGlassDefaults.contentColor(active),
+		when {
+			!liquid -> MegaGlassDefaults.contentColor(active)
+			!active -> MaterialTheme.colorScheme.onSurface
+			// Ohne Farbe in der Linse zeigt das Symbol selbst, was ausgewählt ist
+			LocalMegaDesign.current.liquid.lensColor < 0.4f -> MaterialTheme.colorScheme.primary
+			else -> MegaGlassDefaults.contentColor(true)
+		},
 		label = "pillContent"
 	)
 	val interactionSource = remember { MutableInteractionSource() }

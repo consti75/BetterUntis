@@ -946,4 +946,6 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_liquid_gloss_desc">Helligkeit des Lichts auf den Kanten (in %)</string>
     <string name="feature_settings_mega_liquid_drag">Durch Ziehen wechseln</string>
     <string name="feature_settings_mega_liquid_drag_desc">Finger über die Leiste ziehen und bei der gewünschten Seite loslassen</string>
+    <string name="feature_settings_mega_liquid_lens">Farbe der Auswahl</string>
+    <string name="feature_settings_mega_liquid_lens_desc">Wie stark die Linse auf der offenen Seite eingefärbt ist (0 = klares Glas, in %)</string>
 </resources>

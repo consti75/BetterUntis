@@ -231,10 +231,12 @@ message UserSettings {
   bool megaLiquidGlass = 127 [default = true];
   int32 megaLiquidRefraction = 128 [default = 60];
   int32 megaLiquidDispersion = 129 [default = 25];
-  int32 megaLiquidBlur = 130 [default = 6];
+  int32 megaLiquidBlur = 130 [default = 6, deprecated = true]; // nur 3.2.0 (Test), ersetzt durch megaLiquidFrost
   int32 megaLiquidTint = 131 [default = 40];
   int32 megaLiquidGloss = 132 [default = 60];
   bool megaLiquidDrag = 133 [default = true];
+  int32 megaLiquidFrost = 134 [default = 0];
+  int32 megaLiquidLens = 135 [default = 0];
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

@@ -573,4 +573,6 @@
 	<string name="feature_settings_mega_liquid_gloss_desc">Az éleken lévő fény erőssége (%)</string>
 	<string name="feature_settings_mega_liquid_drag">Váltás húzással</string>
 	<string name="feature_settings_mega_liquid_drag_desc">Húzd végig az ujjad a sávon, és engedd el a kívánt oldalnál</string>
+	<string name="feature_settings_mega_liquid_lens">Kijelölés színe</string>
+	<string name="feature_settings_mega_liquid_lens_desc">Mennyire színes a lencse a megnyitott oldalon (0 = átlátszó üveg, %)</string>
 </resources>

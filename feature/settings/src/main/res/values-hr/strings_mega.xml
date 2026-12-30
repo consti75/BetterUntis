@@ -510,4 +510,6 @@
 	<string name="feature_settings_mega_liquid_gloss_desc">Svjetlina svjetla na rubovima (u %)</string>
 	<string name="feature_settings_mega_liquid_drag">Povuci za promjenu</string>
 	<string name="feature_settings_mega_liquid_drag_desc">Povuci prstom po traci i pusti na željenoj stranici</string>
+	<string name="feature_settings_mega_liquid_lens">Boja odabira</string>
+	<string name="feature_settings_mega_liquid_lens_desc">Koliko je obojena leća na otvorenoj stranici (0 = prozirno staklo, u %)</string>
 </resources>

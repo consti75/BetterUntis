@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.LocalUnderHeader
+import com.sapuseven.untis.core.ui.mega.underHeader
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import com.sapuseven.untis.core.ui.mega.megaCardBorder
@@ -133,9 +135,9 @@ fun HomeworkList(
 
 	var deleting by remember { mutableStateOf<OwnHomework?>(null) }
 	LazyColumn(
-		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = bottom),
+		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp + LocalUnderHeader.current, bottom = bottom),
 		verticalArrangement = Arrangement.spacedBy(10.dp),
-		modifier = Modifier.fillMaxSize()
+		modifier = Modifier.fillMaxSize().underHeader()
 	) {
 		if (error != null) item(key = "error") { InfoCenterError(error) }
 		// Erledigte rutschen innerhalb ihres Tages nach unten
@@ -293,9 +295,9 @@ fun ExamList(
 
 	var deleting by remember { mutableStateOf<OwnExam?>(null) }
 	LazyColumn(
-		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = bottom),
+		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp + LocalUnderHeader.current, bottom = bottom),
 		verticalArrangement = Arrangement.spacedBy(10.dp),
-		modifier = Modifier.fillMaxSize()
+		modifier = Modifier.fillMaxSize().underHeader()
 	) {
 		if (error != null) item(key = "error") { InfoCenterError(error) }
 		items(entries, key = { it.key }) { entry ->
@@ -359,11 +361,11 @@ private fun <T> EventList(
 				} else {
 					LazyColumn(
 						contentPadding = PaddingValues(
-							start = 16.dp, end = 16.dp, top = 8.dp,
+							start = 16.dp, end = 16.dp, top = 8.dp + LocalUnderHeader.current,
 							bottom = 8.dp + com.sapuseven.untis.core.ui.mega.LocalMegaDesign.current.bottomBarSpace
 						),
 						verticalArrangement = Arrangement.spacedBy(10.dp),
-						modifier = Modifier.fillMaxSize()
+						modifier = Modifier.fillMaxSize().underHeader()
 					) { content(list) }
 				}
 			},

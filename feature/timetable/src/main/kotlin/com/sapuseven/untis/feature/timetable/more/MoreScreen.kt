@@ -1,5 +1,10 @@
 package com.sapuseven.untis.feature.timetable.more
 
+import androidx.compose.foundation.layout.add
+import com.sapuseven.untis.core.ui.mega.scrollEdge
+import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
+import com.sapuseven.untis.core.ui.mega.pageBackdrop
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.megaSoftFill
 import com.sapuseven.untis.core.ui.mega.megaSeasonCap
 import com.sapuseven.untis.core.ui.mega.megaSeasonOrnaments
@@ -38,7 +43,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -94,6 +98,8 @@ internal fun MoreScreen(
 	var showReport by remember { mutableStateOf(false) }
 	var statistics by remember { mutableStateOf(false) }
 	val scroll = rememberScrollState()
+	// Liquid Glass: Beim Scrollen löst sich der Inhalt unter der Statusleiste weich auf
+	val edge = rememberPageBackdrop()
 
 	// MEGA Untis: „Mehr“ unten erneut angetippt → alle Untermenüs schließen und nach oben springen
 	val reselected = com.sapuseven.untis.core.ui.mega.LocalMegaBarState.current.moreReselected
@@ -125,6 +131,7 @@ internal fun MoreScreen(
 		Column(
 			modifier = Modifier
 				.fillMaxSize()
+				.pageBackdrop(edge)
 				.verticalScroll(scroll)
 				.padding(horizontal = 16.dp)
 		) {
@@ -237,6 +244,7 @@ internal fun MoreScreen(
 			Spacer(Modifier.height(LocalMegaDesign.current.bottomBarSpace + 8.dp))
 			Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
 		}
+		if (edge != null && scroll.value > 0) Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars.add(WindowInsets(top = 20.dp))).scrollEdge(edge))
 	}
 	}
 
@@ -288,12 +296,12 @@ internal fun MoreScreen(
 			text = { Text(stringResource(R.string.feature_timetable_delete_bookmark_dialog_message)) },
 			onDismissRequest = { viewModel.dismissBookmarkDeleteDialog() },
 			confirmButton = {
-				TextButton(onClick = { viewModel.onBookmarkRemove(bookmark) }) {
+				MegaTextButton(onClick = { viewModel.onBookmarkRemove(bookmark) }) {
 					Text(stringResource(R.string.feature_timetable_delete))
 				}
 			},
 			dismissButton = {
-				TextButton(onClick = { viewModel.dismissBookmarkDeleteDialog() }) {
+				MegaTextButton(onClick = { viewModel.dismissBookmarkDeleteDialog() }) {
 					Text(stringResource(R.string.feature_timetable_cancel))
 				}
 			}

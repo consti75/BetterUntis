@@ -1,5 +1,10 @@
 package com.sapuseven.untis.navigation
 
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import com.sapuseven.untis.core.ui.mega.scrollEdge
+import com.sapuseven.untis.core.ui.mega.liquidAll
+import com.sapuseven.untis.core.ui.mega.BarShrinkConnection
 import com.sapuseven.untis.core.ui.mega.LocalAppBackdrop
 import androidx.activity.compose.BackHandler
 import androidx.activity.OnBackPressedDispatcher
@@ -137,6 +142,11 @@ fun AppNavHost(
 
 	val megaBarState = remember { MegaBarState() }
 	val hazeState = rememberHazeState()
+	// Liquid Glass in der ganzen App: Die Leiste macht beim Runterscrollen Platz
+	val density = LocalDensity.current
+	val shrinkOnScroll = remember(megaBarState, density) { BarShrinkConnection(megaBarState, with(density) { 28.dp.toPx() }) }
+	shrinkOnScroll.enabled = megaDesign.liquidAll && megaDesign.liquid.shrink
+	LaunchedEffect(shrinkOnScroll.enabled) { if (!shrinkOnScroll.enabled) megaBarState.shrunk = false }
 	// Unschärfe 0 = aus (wie der Schalter „Glas-Unschärfe“)
 	val blur = (megaDesign.glassBlur && megaDesign.glassBlurRadius > 0.dp) || megaDesign.liquidActive
 
@@ -149,7 +159,7 @@ fun AppNavHost(
 		CompositionLocalProvider(LocalMegaDesign provides megaDesign, LocalMegaBarState provides megaBarState, LocalAppBackdrop provides if (blur) hazeState else null) {
 			SharedTransitionLayout(
 				// Nur mit Glas-Unschärfe wird der Inhalt für die Leiste mitgezeichnet
-				modifier = if (blur) Modifier.hazeSource(hazeState) else Modifier
+				modifier = (if (blur) Modifier.hazeSource(hazeState) else Modifier).nestedScroll(shrinkOnScroll)
 			) {
 				NavHost(
 					navController = navController,
@@ -276,6 +286,9 @@ fun AppNavHost(
 				else -> destination.megaTab()
 			}
 
+			// Andere Seite: Leiste wieder in voller Größe
+			LaunchedEffect(currentTab) { megaBarState.shrunk = false }
+
 			AnimatedVisibility(
 				visible = currentTab != null && !megaBarState.overlayOpen,
 				enter = slideInVertically { it } + fadeIn(),
@@ -283,10 +296,14 @@ fun AppNavHost(
 				modifier = Modifier.align(Alignment.BottomCenter)
 			) {
 				CompositionLocalProvider(LocalGlassHaze provides if (blur) hazeState else null) {
+					Box {
+					if (megaDesign.liquidAll) Box(Modifier.matchParentSize().scrollEdge(hazeState, top = false))
 					MegaBottomBar(
+						shrunk = megaBarState.shrunk,
 						showLabels = megaDesign.barLabels,
 						currentTab = currentTab,
 						onTabClick = { tab ->
+							megaBarState.shrunk = false
 							// „Mehr“ erneut angetippt, während „Mehr“ offen ist → zurück zur Hauptseite von „Mehr“
 							if (tab == MegaTab.MORE && currentTab == MegaTab.MORE) megaBarState.moreReselected++
 							// „Stundenplan“ erneut angetippt → zurück zur aktuellen Woche
@@ -294,6 +311,7 @@ fun AppNavHost(
 							navController.selectMegaTab(tab, backStackEntry, overlayTabState)
 						}
 					)
+					}
 				}
 			}
 		}
@@ -303,6 +321,7 @@ fun AppNavHost(
 @Composable
 private fun MegaBottomBar(
 	currentTab: MegaTab?,
+	shrunk: Boolean,
 	showLabels: Boolean,
 	onTabClick: (MegaTab) -> Unit,
 ) {
@@ -311,6 +330,7 @@ private fun MegaBottomBar(
 	val absences = FeatureRoute.absencesRoute()
 
 	MegaPillBar(
+		shrunk = shrunk,
 		items = listOf(
 			MegaPillItem(
 				icon = rememberVectorPainter(Icons.Outlined.DateRange),

@@ -1,5 +1,12 @@
 package com.sapuseven.untis.feature.timetable.details
 
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.offset
+import com.sapuseven.untis.core.ui.mega.LocalUnderHeader
+import com.sapuseven.untis.core.ui.mega.MegaScaffold
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.MegaTextField
 import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import androidx.compose.runtime.key
@@ -52,7 +59,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -179,7 +185,7 @@ internal fun PeriodDetailsScreen(
 	// MEGA Untis: mit „Glas-Optik überall“ liegen die Listeneinträge durchsichtig auf dem Farbverlauf
 	// (vorher deckende helle Streifen bei Lehrkraft/Klasse/Raum)
 	com.sapuseven.untis.core.ui.mega.MegaGlassSurfaces {
-	Scaffold(
+	MegaScaffold(
 		// MEGA Untis: „Glas-Optik überall“ – deckender Farbverlauf (die Details liegen über dem Stundenplan)
 		containerColor = megaScreenColor(),
 		contentColor = MaterialTheme.colorScheme.onBackground,
@@ -221,7 +227,13 @@ internal fun PeriodDetailsScreen(
 		Surface(
 			modifier = Modifier
 				.fillMaxSize()
-				.padding(paddingValues),
+				// Liquid Glass: Die Karten laufen unter der Kopfzeile durch
+				.padding(
+					start = paddingValues.calculateStartPadding(LocalLayoutDirection.current),
+					end = paddingValues.calculateEndPadding(LocalLayoutDirection.current),
+					bottom = paddingValues.calculateBottomPadding(),
+					top = if (LocalUnderHeader.current > 0.dp) 0.dp else paddingValues.calculateTopPadding()
+				),
 			color = megaScreenColor(),
 			contentColor = MaterialTheme.colorScheme.onBackground,
 		) {
@@ -236,6 +248,7 @@ internal fun PeriodDetailsScreen(
 					Modifier
 						.fillMaxWidth()
 						.height(0.dp)
+						.offset(y = LocalUnderHeader.current)
 						.zIndex(1f)
 				) {
 					androidx.compose.animation.AnimatedVisibility(
@@ -366,6 +379,7 @@ private fun TimetableItemDetailsDialogPage(
 		modifier = Modifier
 			.fillMaxSize()
 			.verticalScroll(rememberScrollState())
+			.padding(top = LocalUnderHeader.current)
 			.bottomInsets()
 	) {
 		Icon(
@@ -598,7 +612,7 @@ private fun TimetableItemDetailsDialogPage(
 				title = { Text(stringResource(id = R.string.feature_timetable_error)) },
 				text = { Text(error) },
 				confirmButton = {
-					TextButton(
+					MegaTextButton(
 						onClick = { errorDialog = null }
 					) {
 						Text(stringResource(id = R.string.feature_timetable_ok))
@@ -793,7 +807,7 @@ fun LessonTopicDialog(
 		},
 		onDismissRequest = onDismiss,
 		confirmButton = {
-			TextButton(
+			MegaTextButton(
 				enabled = !uiState.loading,
 				onClick = {
 					onConfirm(text)
@@ -802,7 +816,7 @@ fun LessonTopicDialog(
 			}
 		},
 		dismissButton = {
-			TextButton(
+			MegaTextButton(
 				enabled = !uiState.loading,
 				onClick = onDismiss
 			) {

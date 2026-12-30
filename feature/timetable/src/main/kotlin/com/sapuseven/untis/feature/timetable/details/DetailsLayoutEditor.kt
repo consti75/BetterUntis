@@ -1,5 +1,11 @@
 package com.sapuseven.untis.feature.timetable.details
 
+import com.sapuseven.untis.core.ui.mega.MegaBarTextButton
+import com.sapuseven.untis.core.ui.mega.MegaScaffold
+import com.sapuseven.untis.core.ui.mega.MegaFilterChip
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
+import com.sapuseven.untis.core.ui.mega.MegaOutlinedButton
+import com.sapuseven.untis.core.ui.mega.MegaButton
 import androidx.compose.runtime.CompositionLocalProvider
 import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
 import com.sapuseven.untis.core.ui.mega.pageBackdrop
@@ -16,7 +22,6 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
@@ -58,17 +63,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -151,7 +152,7 @@ internal fun DetailsLayoutEditor(
 	val gapPx = with(LocalDensity.current) { BlockGap.toPx() }
 
 	MegaGlassPage {
-		Scaffold(
+		MegaScaffold(
 			containerColor = megaScreenColor(),
 			contentColor = MaterialTheme.colorScheme.onBackground,
 			topBar = {
@@ -164,7 +165,7 @@ internal fun DetailsLayoutEditor(
 						}
 					},
 					actions = {
-						TextButton(
+						MegaBarTextButton(
 							onClick = {
 								// Fach: wieder den Standard nehmen; Standard: Werkszustand
 								if (scope != null) scoped.layouts = scoped.layouts.without(scope)
@@ -355,7 +356,7 @@ internal fun DetailsLayoutEditor(
 						) {
 							items(layout.order, key = { it.name }) { block ->
 								val hidden = block in layout.hidden
-								FilterChip(
+								MegaFilterChip(
 									selected = block == selected,
 									onClick = { selected = block },
 									label = {
@@ -399,7 +400,7 @@ internal fun DetailsLayoutEditor(
 						) {
 							Text(stringResource(R.string.feature_timetable_mega_layout_width), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
 							DetailsLayout.WIDTHS.forEach { width ->
-								FilterChip(
+								MegaFilterChip(
 									selected = layout.widthOf(selected) == width,
 									onClick = { layout = layout.withWidth(selected, width) },
 									enabled = shown,
@@ -461,8 +462,8 @@ internal fun DetailsLayoutEditor(
 								.fillMaxWidth()
 								.padding(start = 16.dp, end = 16.dp, top = 4.dp)
 						) {
-							OutlinedButton(onClick = onCancel) { Text(stringResource(CoreR.string.core_ui_mega_details_layout_cancel)) }
-							Button(onClick = { onSave(scoped.layouts, showEmpty) }) { Text(stringResource(CoreR.string.core_ui_mega_details_layout_save)) }
+							MegaOutlinedButton(onClick = onCancel) { Text(stringResource(CoreR.string.core_ui_mega_details_layout_cancel)) }
+							MegaButton(onClick = { onSave(scoped.layouts, showEmpty) }) { Text(stringResource(CoreR.string.core_ui_mega_details_layout_save)) }
 						}
 					}
 				}
@@ -598,7 +599,7 @@ private fun ScopeRow(
 				modifier = Modifier.padding(end = 12.dp)
 			)
 			Box(Modifier.weight(1f)) {
-				OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) {
+				MegaOutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) {
 					Text(
 						if (scope == null) allLabel else name.orEmpty(),
 						maxLines = 1,
@@ -649,7 +650,7 @@ private fun ScopeRow(
 				modifier = Modifier.weight(1f)
 			)
 			if (scope != null && layouts.hasOwn(scope)) {
-				TextButton(onClick = { onUseDefault(scope) }) {
+				MegaTextButton(onClick = { onUseDefault(scope) }) {
 					Text(stringResource(R.string.feature_timetable_mega_layout_use_default), maxLines = 1)
 				}
 			}

@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.LocalUnderHeader
+import com.sapuseven.untis.core.ui.mega.underHeader
 import com.sapuseven.untis.core.ui.mega.megaCardBorder
 import com.sapuseven.untis.core.ui.mega.megaCardColors
 import androidx.compose.foundation.background
@@ -105,11 +107,11 @@ fun AbsenceList(state: Result<List<AbsenceEntry>>?) {
 			val month = com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("LLLLyyyy")
 			LazyColumn(
 				contentPadding = PaddingValues(
-					start = 16.dp, end = 16.dp, top = 8.dp,
+					start = 16.dp, end = 16.dp, top = 8.dp + LocalUnderHeader.current,
 					bottom = 8.dp + com.sapuseven.untis.core.ui.mega.LocalMegaDesign.current.bottomBarSpace
 				),
 				verticalArrangement = Arrangement.spacedBy(10.dp),
-				modifier = Modifier.fillMaxSize()
+				modifier = Modifier.fillMaxSize().underHeader()
 			) {
 				item(key = "summary") { AbsenceSummary(absences) }
 				item(key = "totals") { AbsenceReasonTotals(absences) }

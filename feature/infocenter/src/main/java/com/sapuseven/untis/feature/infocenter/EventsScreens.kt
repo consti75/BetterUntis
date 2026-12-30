@@ -1,7 +1,8 @@
 package com.sapuseven.untis.feature.infocenter
 
+import com.sapuseven.untis.core.ui.mega.liquidTouch
+import com.sapuseven.untis.core.ui.mega.MegaScaffold
 import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
-import com.sapuseven.untis.core.ui.mega.pageBackdrop
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.ScaffoldDefaults
 import dev.chrisbanes.haze.HazeState
@@ -68,7 +69,6 @@ import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -97,15 +97,20 @@ fun ExamsScreen(
 	var addGrade by rememberSaveable { mutableStateOf(false) }
 	var gradeSubject by remember { mutableStateOf<SubjectChoice?>(null) }
 
-	EventsScaffold(stringResource(R.string.feature_infocenter_mega_exams_title), onBackClick, content = {
+	// Liquid Glass: Der Umschalter gehört zur schwebenden Kopfzeile, die Listen laufen darunter durch
+	val switcherInHeader = LocalMegaDesign.current.liquidAll
+	EventsScaffold(stringResource(R.string.feature_infocenter_mega_exams_title), onBackClick, header = {
+		if (switcherInHeader) PageSwitcher(page) { page = it }
+	}, content = {
 		Column(Modifier.fillMaxSize()) {
-			PageSwitcher(page) { page = it }
+			if (!switcherInHeader) PageSwitcher(page) { page = it }
 			AnimatedContent(
 				targetState = page,
 				transitionSpec = {
 					val direction = if (targetState > initialState) 1 else -1
+					// ohne Größen-Animation: sie würde die Listen unter der Kopfzeile kurz abschneiden
 					(slideInHorizontally { it / 4 * direction } + fadeIn()) togetherWith
-						(slideOutHorizontally { -it / 4 * direction } + fadeOut())
+						(slideOutHorizontally { -it / 4 * direction } + fadeOut()) using null
 				},
 				label = "examsGradesPage",
 				modifier = Modifier.weight(1f)
@@ -176,7 +181,8 @@ private fun PageSwitcher(page: Int, onChange: (Int) -> Unit) {
 		MegaSegmentedRow(
 			Modifier
 				.padding(horizontal = 16.dp, vertical = 4.dp)
-				.fillMaxWidth()
+				.fillMaxWidth(),
+			inHeader = true
 		) {
 			labels.forEachIndexed { index, label ->
 				MegaSegment(selected = page == index, onClick = { onChange(index) }, shape = CircleShape, icon = {}) {
@@ -230,7 +236,7 @@ private fun AddButton(contentDescription: String, onClick: () -> Unit, backdrop:
 		contentAlignment = Alignment.Center,
 		modifier = modifier
 			.size(64.dp)
-			.pressScale(interaction)
+			.let { if (backdrop != null) it.liquidTouch(CircleShape, 1.1f) else it.pressScale(interaction) }
 			.let {
 				it.liquidButtonOrNull(backdrop) ?: it
 					.shadow(10.dp, CircleShape, ambientColor = MaterialTheme.colorScheme.primary, spotColor = MaterialTheme.colorScheme.primary)
@@ -300,25 +306,28 @@ fun AbsencesScreen(viewModel: InfoCenterViewModel = hiltViewModel(), onBackClick
 private fun EventsScaffold(
 	title: String,
 	onBackClick: () -> Unit,
+	header: @Composable () -> Unit = {},
 	floating: @Composable BoxScope.(backdrop: HazeState?) -> Unit = {},
 	content: @Composable BoxScope.() -> Unit,
 ) {
 	// Eigene Aufnahme nur dieser Seite (ohne den Knopf), die der Knopf aus Glas bricht
 	val backdrop = rememberPageBackdrop()
 	Box(Modifier.fillMaxSize()) {
-		Scaffold(
+		MegaScaffold(
 			// MEGA Untis: „Glas-Optik überall“ – Farbverlauf hinter der Seite (deckend, liegt über dem Stundenplan)
-			modifier = Modifier
-				.pageBackdrop(backdrop)
-				.megaBackdrop(),
+			modifier = Modifier.megaBackdrop(),
+			backdrop = backdrop,
 			containerColor = megaScreenColor(),
 			contentColor = MaterialTheme.colorScheme.onBackground,
 			topBar = {
-				CenterAlignedTopAppBar(
-					modifier = Modifier.megaSeasonTopDecor(MegaDecorStyle.LIGHTS),
-					title = { Text(title) },
-					colors = megaTopBarColors(TopAppBarDefaults.centerAlignedTopAppBarColors()),
-				)
+				Column {
+					CenterAlignedTopAppBar(
+						modifier = Modifier.megaSeasonTopDecor(MegaDecorStyle.LIGHTS),
+						title = { Text(title) },
+						colors = megaTopBarColors(TopAppBarDefaults.centerAlignedTopAppBarColors()),
+					)
+					header()
+				}
 			}
 		) { padding ->
 			Box(Modifier.padding(padding).fillMaxSize()) { content() }

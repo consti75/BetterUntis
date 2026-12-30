@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.LocalUnderHeader
+import com.sapuseven.untis.core.ui.mega.underHeader
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
 import com.sapuseven.untis.core.ui.mega.MegaSegment
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
@@ -46,7 +49,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -207,9 +209,9 @@ fun GradesPage(
 	var expanded by rememberSaveable { mutableStateOf<String?>(null) }
 
 	LazyColumn(
-		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = bottom),
+		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp + LocalUnderHeader.current, bottom = bottom),
 		verticalArrangement = Arrangement.spacedBy(10.dp),
-		modifier = Modifier.fillMaxSize()
+		modifier = Modifier.fillMaxSize().underHeader()
 	) {
 		// MEGA Untis: nur Ein-/Ausblenden animieren, kein verzögertes Nachrutschen beim Auf-/Zuklappen
 		// Ein gemeinsamer Kopf: So bleibt die Liste oben, auch wenn die Halbjahre erst kurz nach den Noten geladen sind
@@ -292,7 +294,7 @@ private fun HalfYearSelector(
 						.weight(1f)
 						.padding(start = 4.dp)
 				)
-				TextButton(onClick = { onSelect(current) }) {
+				MegaTextButton(onClick = { onSelect(current) }) {
 					Text(stringResource(R.string.feature_infocenter_mega_grades_back_current))
 				}
 			}
@@ -321,7 +323,7 @@ private fun HalfYearSelector(
 					.weight(1f)
 					.padding(start = 4.dp, top = 6.dp, bottom = 2.dp)
 			)
-			TextButton(onClick = onShowOlder) {
+			MegaTextButton(onClick = onShowOlder) {
 				Text(stringResource(R.string.feature_infocenter_mega_grades_older), maxLines = 1)
 			}
 		}
@@ -348,7 +350,7 @@ private fun HalfYearHintCard(onOk: () -> Unit, modifier: Modifier = Modifier) {
 				color = MaterialTheme.colorScheme.onTertiaryContainer,
 				modifier = Modifier.padding(top = 4.dp, end = 8.dp)
 			)
-			TextButton(onClick = onOk, modifier = Modifier.align(Alignment.End)) {
+			MegaTextButton(onClick = onOk, modifier = Modifier.align(Alignment.End)) {
 				Text(stringResource(R.string.feature_infocenter_mega_grades_new_half_ok))
 			}
 		}
@@ -391,7 +393,7 @@ private fun OlderYearsDialog(
 			}
 		},
 		confirmButton = {
-			TextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_infocenter_mega_need_close)) }
+			MegaTextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_infocenter_mega_need_close)) }
 		}
 	)
 }
@@ -587,7 +589,7 @@ private fun SubjectGradeCard(
 					GradeRow(grade, item.scale, onDelete = { deleting = grade })
 				}
 
-				TextButton(onClick = onAddGrade, modifier = Modifier.padding(top = 6.dp)) {
+				MegaTextButton(onClick = onAddGrade, modifier = Modifier.padding(top = 6.dp)) {
 					Icon(Icons.Outlined.Add, contentDescription = null, modifier = Modifier.size(18.dp))
 					Text(
 						stringResource(R.string.feature_infocenter_mega_grades_add_for, item.subject.displayName),
@@ -595,7 +597,7 @@ private fun SubjectGradeCard(
 					)
 				}
 				// MEGA Untis: Notenrechner „Was brauche ich?“
-				TextButton(onClick = { calculator = true }) {
+				MegaTextButton(onClick = { calculator = true }) {
 					Text("🎯")
 					Text(
 						stringResource(R.string.feature_infocenter_mega_need_button),
@@ -623,13 +625,13 @@ private fun SubjectGradeCard(
 				)
 			},
 			confirmButton = {
-				TextButton(onClick = {
+				MegaTextButton(onClick = {
 					onDeleteGrade(grade)
 					deleting = null
 				}) { Text(stringResource(R.string.feature_infocenter_mega_delete)) }
 			},
 			dismissButton = {
-				TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.feature_infocenter_mega_cancel)) }
+				MegaTextButton(onClick = { deleting = null }) { Text(stringResource(R.string.feature_infocenter_mega_cancel)) }
 			}
 		)
 	}

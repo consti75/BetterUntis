@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.infocenter
 
+import com.sapuseven.untis.core.ui.mega.MegaScaffold
 import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
 import com.sapuseven.untis.core.ui.mega.pageBackdrop
 import com.sapuseven.untis.core.ui.mega.MegaFloatingButton
@@ -30,7 +31,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -79,9 +79,10 @@ fun InfoCenterScreen(
 		currentRoute?.destination?.route == route::class.qualifiedName
 
 	val backdrop = rememberPageBackdrop()
-	Scaffold(
+	MegaScaffold(
 		// MEGA Untis: „Glas-Optik überall“ – Farbverlauf hinter der Seite
 		modifier = Modifier.megaBackdrop(),
+		backdrop = backdrop,
 		containerColor = megaScreenColor(),
 		contentColor = MaterialTheme.colorScheme.onBackground,
 		topBar = {
@@ -100,7 +101,7 @@ fun InfoCenterScreen(
 				}
 			}, actions = {
 				if (isCurrentRoute(InfoCenterRoute.Absences)) {
-					IconButton(
+					MegaBarIconButton(
 						onClick = { absenceFilterDialog = true }) {
 						Icon(
 							painter = painterResource(id = R.drawable.feature_infocenter_filter),
@@ -173,7 +174,7 @@ fun InfoCenterScreen(
 		NavHost(
 			navController = bottomNavController,
 			startDestination = InfoCenterRoute.Messages,
-			modifier = Modifier.pageBackdrop(backdrop).padding(innerPadding)
+			modifier = Modifier.padding(innerPadding)
 		) {
 			infoCenterPages(onReply = {
 				replyTarget = it

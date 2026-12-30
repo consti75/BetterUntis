@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.timetable
 
+import com.sapuseven.untis.core.ui.mega.liquidTouch
+import com.sapuseven.untis.core.ui.mega.MegaButton
 import com.sapuseven.untis.core.ui.mega.megaSeasonHat
 import com.sapuseven.untis.core.ui.mega.megaSeasonGarland
 import com.sapuseven.untis.core.ui.mega.MegaGlassDefaults
@@ -348,7 +350,7 @@ internal fun TimetableScreen(
 										.padding(horizontal = 32.dp)
 								)
 
-								Button(
+								MegaButton(
 									onClick = viewModel.onAnonymousSettingsClick,
 									modifier = Modifier
 										.padding(top = 16.dp)
@@ -497,6 +499,7 @@ private fun MegaTimetableTopBar(
 				modifier = Modifier
 					.padding(horizontal = 4.dp)
 					.pressScale(interaction)
+					.liquidTouch(CircleShape)
 					.glassCard(CircleShape, selected = true, panel = true)
 					.clickable(interaction, ripple(), onClick = onToday)
 					.padding(horizontal = 16.dp, vertical = 8.dp)

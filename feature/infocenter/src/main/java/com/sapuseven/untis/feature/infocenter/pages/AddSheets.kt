@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.MegaFilterChip
+import com.sapuseven.untis.core.ui.mega.MegaOutlinedButton
+import com.sapuseven.untis.core.ui.mega.MegaButton
 import com.sapuseven.untis.core.ui.mega.megaSoftFill
 import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
 import com.sapuseven.untis.core.ui.mega.pageBackdrop
@@ -39,13 +42,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.DateRange
 import androidx.compose.material3.BottomSheetDefaults
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -209,10 +209,10 @@ fun AddGradeSheet(
 		val entered = if (inPoints) points >= 0 else grade > 0
 		val value = if (inPoints) points + (if (pointsBetween) 0.5 else 0.0)
 		else if (tendency == BETWEEN) grade + 0.5 else grade + tendency * 0.25
-		Button(
+		MegaButton(
 			enabled = subject != null && entered,
 			onClick = {
-				val s = subject ?: return@Button
+				val s = subject ?: return@MegaButton
 				onSave(s, main, type, value, date, note, scale, period)
 				close()
 			},
@@ -371,10 +371,10 @@ fun AddExamSheet(
 				.padding(top = 12.dp)
 		)
 
-		Button(
+		MegaButton(
 			enabled = subject != null,
 			onClick = {
-				val s = subject ?: return@Button
+				val s = subject ?: return@MegaButton
 				onSave(s, type, date, note)
 				close()
 			},
@@ -419,10 +419,10 @@ fun AddHomeworkSheet(
 				.padding(top = 12.dp)
 		)
 
-		Button(
+		MegaButton(
 			enabled = subject != null && text.isNotBlank(),
 			onClick = {
-				val s = subject ?: return@Button
+				val s = subject ?: return@MegaButton
 				onSave(s, due, text)
 				close()
 			},
@@ -465,7 +465,9 @@ private fun SheetFrame(title: String, onDismiss: () -> Unit, content: @Composabl
 		val glassModifier = if (glass) {
 			val design = LocalMegaDesign.current
 			val blur = rememberDialogBlurBehind(radius = if (design.glassBlur && !(design.liquidAll && LocalAppBackdrop.current != null)) design.glassBlurRadius else 0.dp, dim = 0f)
-			Modifier.megaDialogGlass(BottomSheetDefaults.ExpandedShape, blur, openBottom = true)
+			// Liquid Glass: Das Fenster schwebt mit Abstand zum Rand, wie unter iOS 26
+			if (design.liquidAll) Modifier.padding(8.dp).megaDialogGlass(RoundedCornerShape(38.dp), blur, corner = 38.dp)
+			else Modifier.megaDialogGlass(BottomSheetDefaults.ExpandedShape, blur, openBottom = true)
 		} else Modifier
 		val sheetBackdrop = rememberPageBackdrop()
 		androidx.compose.runtime.CompositionLocalProvider(LocalMenuBackdrop provides sheetBackdrop) {
@@ -545,7 +547,7 @@ private fun SubjectPicker(
 	)
 	FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 		options.forEach { option ->
-			FilterChip(
+			MegaFilterChip(
 				selected = !custom && selected?.short == option.short,
 				onClick = {
 					custom = false
@@ -554,7 +556,7 @@ private fun SubjectPicker(
 				label = { Text(option.displayName) }
 			)
 		}
-		FilterChip(
+		MegaFilterChip(
 			selected = custom,
 			onClick = {
 				custom = true
@@ -582,7 +584,7 @@ private fun SubjectPicker(
 private fun TypePicker(types: List<GradeType>, selected: GradeType, label: (GradeType) -> Int, onSelect: (GradeType) -> Unit) {
 	FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
 		types.forEach { type ->
-			FilterChip(
+			MegaFilterChip(
 				selected = type == selected,
 				onClick = { onSelect(type) },
 				label = { Text(stringResource(label(type))) }
@@ -732,7 +734,7 @@ internal fun MainSubjectDropdown(main: Boolean, onChange: (Boolean) -> Unit, sca
 @Composable
 private fun DateButton(date: LocalDate, onChange: (LocalDate) -> Unit) {
 	var picker by remember { mutableStateOf(false) }
-	OutlinedButton(onClick = { picker = true }) {
+	MegaOutlinedButton(onClick = { picker = true }) {
 		Icon(Icons.Outlined.DateRange, contentDescription = null, modifier = Modifier.size(18.dp))
 		Spacer(Modifier.size(8.dp))
 		Text(date.toJavaLocalDate().format(com.sapuseven.untis.core.ui.utils.LocalizedDate.formatter("EEEEdMMMMyyyy")))

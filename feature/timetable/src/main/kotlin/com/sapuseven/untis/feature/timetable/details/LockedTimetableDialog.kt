@@ -1,11 +1,11 @@
 package com.sapuseven.untis.feature.timetable.details
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -40,7 +40,7 @@ internal fun LockedTimetableDialog(
 				)
 			)
 		},
-		dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_timetable_no)) } },
-		confirmButton = { TextButton(onClick = onOpen) { Text(stringResource(R.string.feature_timetable_yes)) } },
+		dismissButton = { MegaTextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_timetable_no)) } },
+		confirmButton = { MegaTextButton(onClick = onOpen) { Text(stringResource(R.string.feature_timetable_yes)) } },
 	)
 }

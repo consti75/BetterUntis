@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.timetable.user
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import android.graphics.Bitmap
@@ -15,7 +16,6 @@ import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -54,10 +54,10 @@ internal fun ProfileQrDialog(user: User, onDismiss: () -> Unit) {
 			title = { Text(stringResource(R.string.feature_timetable_mega_qr_warning_title)) },
 			text = { Text(stringResource(R.string.feature_timetable_mega_qr_warning_text)) },
 			confirmButton = {
-				TextButton(onClick = { confirmed = true }) { Text(stringResource(R.string.feature_timetable_mega_qr_warning_confirm)) }
+				MegaTextButton(onClick = { confirmed = true }) { Text(stringResource(R.string.feature_timetable_mega_qr_warning_confirm)) }
 			},
 			dismissButton = {
-				TextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_timetable_mega_qr_cancel)) }
+				MegaTextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_timetable_mega_qr_cancel)) }
 			}
 		)
 		return
@@ -106,7 +106,7 @@ internal fun ProfileQrDialog(user: User, onDismiss: () -> Unit) {
 			}
 		},
 		confirmButton = {
-			TextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_timetable_mega_qr_close)) }
+			MegaTextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_timetable_mega_qr_close)) }
 		}
 	)
 }

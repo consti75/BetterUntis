@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.timetable.lateness
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
+import com.sapuseven.untis.core.ui.mega.MegaOutlinedButton
+import com.sapuseven.untis.core.ui.mega.MegaTonalButton
+import com.sapuseven.untis.core.ui.mega.MegaButton
 import com.sapuseven.untis.core.ui.mega.MegaSwitch
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
@@ -22,16 +26,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -115,7 +115,7 @@ internal fun TeacherLatenessCard(
 					recorded != null -> RecordedRow(recorded.minutesLate, onSave, onRemove)
 
 					minutesNow != null -> Column {
-						Button(onClick = { onSave(minutesNow) }, modifier = Modifier.fillMaxWidth()) {
+						MegaButton(onClick = { onSave(minutesNow) }, modifier = Modifier.fillMaxWidth()) {
 							Text(stringResource(R.string.feature_timetable_mega_lateness_arrived_now))
 						}
 						Text(
@@ -141,7 +141,7 @@ internal fun TeacherLatenessCard(
 
 				AskSwitch(checked = askAll || teachers.any { it.id in data.askTeachers }, askAll = askAll, onAsk = onAsk)
 
-				TextButton(onClick = { showAll = true }, modifier = Modifier.align(Alignment.End)) {
+				MegaTextButton(onClick = { showAll = true }, modifier = Modifier.align(Alignment.End)) {
 					Text(stringResource(R.string.feature_timetable_mega_lateness_show_all))
 				}
 			}
@@ -226,9 +226,9 @@ private fun ManualEntry(initial: Int, onSave: (Int) -> Unit) {
 			)
 			FilledTonalIconButton(onClick = { minutes = (minutes + 1).coerceAtMost(TeacherLatenessCalculator.MAX_MINUTES) }) { Text("+") }
 			Spacer(Modifier.weight(1f))
-			Button(onClick = { onSave(minutes) }) { Text(stringResource(R.string.feature_timetable_mega_lateness_save)) }
+			MegaButton(onClick = { onSave(minutes) }) { Text(stringResource(R.string.feature_timetable_mega_lateness_save)) }
 		}
-		OutlinedButton(onClick = { onSave(0) }, modifier = Modifier.padding(top = 4.dp)) {
+		MegaOutlinedButton(onClick = { onSave(0) }, modifier = Modifier.padding(top = 4.dp)) {
 			Text(stringResource(R.string.feature_timetable_mega_lateness_was_on_time))
 		}
 	}
@@ -309,7 +309,7 @@ internal fun TeacherLatenessOverviewDialog(
 			}
 		},
 		confirmButton = {
-			TextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_timetable_mega_lateness_close)) }
+			MegaTextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_timetable_mega_lateness_close)) }
 		}
 	)
 
@@ -319,13 +319,13 @@ internal fun TeacherLatenessOverviewDialog(
 			title = { Text(stringResource(R.string.feature_timetable_mega_lateness_delete_title, s.teacherName)) },
 			text = { Text(stringResource(R.string.feature_timetable_mega_lateness_delete_desc)) },
 			confirmButton = {
-				FilledTonalButton(onClick = {
+				MegaTonalButton(onClick = {
 					viewModel.removeTeacher(s.teacherId)
 					deleting = null
 				}) { Text(stringResource(R.string.feature_timetable_mega_lateness_delete)) }
 			},
 			dismissButton = {
-				TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.feature_timetable_cancel)) }
+				MegaTextButton(onClick = { deleting = null }) { Text(stringResource(R.string.feature_timetable_cancel)) }
 			}
 		)
 	}

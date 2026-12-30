@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.infocenter.pages.messages
 
+import com.sapuseven.untis.core.ui.mega.MegaTonalButton
 import com.sapuseven.untis.core.ui.mega.megaScreenColor
 import com.sapuseven.untis.core.ui.mega.megaBackdrop
 import com.sapuseven.untis.core.ui.mega.megaCardBorder
@@ -28,7 +29,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -201,7 +201,7 @@ internal fun SharedTransitionScope.MessageDetailsCard(
 										horizontalArrangement = Arrangement.spacedBy(12.dp)
 									) {
 										if (canReply) {
-											FilledTonalButton(
+											MegaTonalButton(
 												modifier = Modifier.weight(1f),
 												onClick = { onReply() }
 											) {
@@ -211,7 +211,7 @@ internal fun SharedTransitionScope.MessageDetailsCard(
 										if (canDelete) {
 											var showDeleteConfirmation by remember { mutableStateOf(false) }
 
-											FilledTonalButton(
+											MegaTonalButton(
 												modifier = Modifier.weight(1f),
 												colors = if (showDeleteConfirmation)
 													ButtonDefaults.filledTonalButtonColors(

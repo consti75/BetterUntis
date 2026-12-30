@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
 import com.sapuseven.untis.core.ui.mega.MegaSegment
 import androidx.compose.foundation.background
@@ -20,7 +21,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -219,12 +219,12 @@ internal fun GradeNeedDialog(
 			}
 		},
 		dismissButton = {
-			TextButton(onClick = { tryPage = !tryPage }) {
+			MegaTextButton(onClick = { tryPage = !tryPage }) {
 				Text(stringResource(if (tryPage) R.string.feature_infocenter_mega_need_back else R.string.feature_infocenter_mega_need_try_open))
 			}
 		},
 		confirmButton = {
-			TextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_infocenter_mega_need_close)) }
+			MegaTextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_infocenter_mega_need_close)) }
 		}
 	)
 }

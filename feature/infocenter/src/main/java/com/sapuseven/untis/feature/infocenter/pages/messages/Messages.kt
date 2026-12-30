@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.infocenter.pages.messages
 
+import androidx.compose.foundation.layout.PaddingValues
+import com.sapuseven.untis.core.ui.mega.LocalUnderHeader
+import com.sapuseven.untis.core.ui.mega.underHeader
 import com.sapuseven.untis.core.ui.mega.megaCardBorder
 import com.sapuseven.untis.core.ui.mega.megaCardColors
 import androidx.activity.compose.BackHandler
@@ -64,14 +67,15 @@ fun InfoCenterMessages(
 			targetState = uiState,
 			label = "InfoCenter Messages Content",
 			transitionSpec = {
-				fadeIn() togetherWith fadeOut()
+				fadeIn() togetherWith fadeOut() using null
 			}
 		) { state ->
 			when (state) {
 				MessagesUiState.Loading -> {
 					LazyColumn(
 						horizontalAlignment = Alignment.CenterHorizontally,
-						modifier = Modifier.fillMaxSize()
+						contentPadding = PaddingValues(top = LocalUnderHeader.current),
+						modifier = Modifier.fillMaxSize().underHeader()
 					) {
 						item { MailboxChips(showSent) { viewModel.showSent.value = it } }
 						items(3) { CardLoading() }
@@ -81,7 +85,8 @@ fun InfoCenterMessages(
 				is MessagesUiState.Success -> {
 					LazyColumn(
 						horizontalAlignment = Alignment.CenterHorizontally,
-						modifier = Modifier.fillMaxSize()
+						contentPadding = PaddingValues(top = LocalUnderHeader.current),
+						modifier = Modifier.fillMaxSize().underHeader()
 					) {
 						item { MailboxChips(showSent) { viewModel.showSent.value = it } }
 

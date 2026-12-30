@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.timetable.notes
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
+import com.sapuseven.untis.core.ui.mega.MegaTonalButton
 import com.sapuseven.untis.core.ui.mega.MegaTextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,12 +14,10 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -76,7 +76,7 @@ internal fun LessonNoteCard(
 				style = MaterialTheme.typography.bodyMedium,
 				color = MaterialTheme.colorScheme.onSurfaceVariant
 			)
-			FilledTonalButton(onClick = { editing = true }, modifier = Modifier.padding(top = 8.dp)) {
+			MegaTonalButton(onClick = { editing = true }, modifier = Modifier.padding(top = 8.dp)) {
 				Icon(Icons.Outlined.Add, null, Modifier.size(18.dp))
 				Text(stringResource(R.string.feature_timetable_mega_note_add), Modifier.padding(start = 6.dp))
 			}
@@ -89,11 +89,11 @@ internal fun LessonNoteCard(
 				modifier = Modifier.padding(top = 6.dp)
 			)
 			Row(Modifier.padding(top = 4.dp)) {
-				TextButton(onClick = { editing = true }) {
+				MegaTextButton(onClick = { editing = true }) {
 					Icon(Icons.Outlined.Edit, null, Modifier.size(18.dp))
 					Text(stringResource(R.string.feature_timetable_mega_note_edit), Modifier.padding(start = 6.dp))
 				}
-				TextButton(onClick = onDelete) { Text(stringResource(R.string.feature_timetable_mega_note_delete)) }
+				MegaTextButton(onClick = onDelete) { Text(stringResource(R.string.feature_timetable_mega_note_delete)) }
 			}
 		}
 	} }
@@ -178,12 +178,12 @@ private fun LessonNoteDialog(
 			}
 		},
 		confirmButton = {
-			TextButton(onClick = { onSave(text.trim(), reminder) }, enabled = text.isNotBlank()) {
+			MegaTextButton(onClick = { onSave(text.trim(), reminder) }, enabled = text.isNotBlank()) {
 				Text(stringResource(R.string.feature_timetable_mega_note_save))
 			}
 		},
 		dismissButton = {
-			TextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_timetable_mega_note_cancel)) }
+			MegaTextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_timetable_mega_note_cancel)) }
 		}
 	)
 }

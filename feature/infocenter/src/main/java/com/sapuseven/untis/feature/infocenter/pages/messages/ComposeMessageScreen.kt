@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.infocenter.pages.messages
 
+import com.sapuseven.untis.core.ui.mega.MegaScaffold
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
+import com.sapuseven.untis.core.ui.mega.MegaButton
 import com.sapuseven.untis.core.ui.mega.megaSoftFill
 import com.sapuseven.untis.core.ui.mega.MegaTextField
 import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
@@ -61,16 +64,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -115,7 +115,7 @@ fun ComposeMessageScreen(
 			.background(MaterialTheme.colorScheme.background)
 	) {
 	MegaGlassPage {
-		Scaffold(
+		MegaScaffold(
 			containerColor = megaScreenColor(),
 			contentColor = MaterialTheme.colorScheme.onBackground,
 			topBar = {
@@ -147,7 +147,7 @@ fun ComposeMessageScreen(
 							if (viewModel.sendState == ComposeMessageViewModel.SendState.Sending) {
 								CircularProgressIndicator(Modifier.padding(12.dp).size(24.dp), strokeWidth = 2.dp)
 							} else {
-								IconButton(onClick = viewModel::send, enabled = viewModel.canSend) {
+								MegaBarIconButton(onClick = viewModel::send, enabled = viewModel.canSend) {
 									Icon(
 										Icons.AutoMirrored.Outlined.Send,
 										contentDescription = stringResource(R.string.feature_infocenter_mega_compose_send)
@@ -165,7 +165,7 @@ fun ComposeMessageScreen(
 					exit = slideOutVertically { it } + fadeOut()
 				) {
 					Box(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp)) {
-						Button(
+						MegaButton(
 							onClick = { viewModel.writing = true },
 							enabled = viewModel.selected.isNotEmpty(),
 							shape = RoundedCornerShape(50),
@@ -216,7 +216,7 @@ private fun PickPage(viewModel: ComposeMessageViewModel) {
 			horizontalAlignment = Alignment.CenterHorizontally
 		) {
 			Text(state.message, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyLarge)
-			TextButton(onClick = viewModel::loadRecipients) { Text(stringResource(R.string.feature_infocenter_mega_compose_retry)) }
+			MegaTextButton(onClick = viewModel::loadRecipients) { Text(stringResource(R.string.feature_infocenter_mega_compose_retry)) }
 		}
 
 		is ComposeMessageViewModel.RecipientsState.Success -> {
@@ -338,7 +338,7 @@ private fun WritePage(viewModel: ComposeMessageViewModel, canChangeRecipients: B
 				)
 			}
 			if (canChangeRecipients) {
-				TextButton(onClick = { viewModel.writing = false }) {
+				MegaTextButton(onClick = { viewModel.writing = false }) {
 					Text(stringResource(R.string.feature_infocenter_mega_compose_change))
 				}
 			}
@@ -375,7 +375,7 @@ private fun WritePage(viewModel: ComposeMessageViewModel, canChangeRecipients: B
 			}
 		}
 
-		Button(
+		MegaButton(
 			onClick = viewModel::send,
 			enabled = viewModel.canSend,
 			shape = RoundedCornerShape(50),

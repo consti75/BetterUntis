@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.roomfinder
 
+import androidx.compose.foundation.layout.PaddingValues
+import com.sapuseven.untis.core.ui.mega.LocalUnderHeader
+import com.sapuseven.untis.core.ui.mega.underHeader
+import com.sapuseven.untis.core.ui.mega.MegaScaffold
 import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
 import com.sapuseven.untis.core.ui.mega.pageBackdrop
 import com.sapuseven.untis.core.ui.mega.MegaFloatingButton
@@ -40,7 +44,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -85,7 +88,8 @@ fun RoomFinderScreen(
 
 	val backdrop = rememberPageBackdrop()
 	com.sapuseven.untis.core.ui.mega.MegaGlassPage {
-	Scaffold(
+	MegaScaffold(
+		backdrop = backdrop,
 		containerColor = com.sapuseven.untis.core.ui.mega.megaScreenColor(),
 		contentColor = MaterialTheme.colorScheme.onBackground,
 		topBar = {
@@ -140,7 +144,6 @@ fun RoomFinderScreen(
 		Box(
 			contentAlignment = Alignment.Center,
 			modifier = Modifier
-				.pageBackdrop(backdrop)
 				.padding(innerPadding)
 				.fillMaxSize()
 		) {
@@ -148,7 +151,8 @@ fun RoomFinderScreen(
 				is RoomFinderUiState.Loading -> {}
 				is RoomFinderUiState.Success -> with(uiState as RoomFinderUiState.Success) {
 					LazyColumn(
-						Modifier.fillMaxSize()
+						modifier = Modifier.fillMaxSize().underHeader(),
+						contentPadding = PaddingValues(top = LocalUnderHeader.current)
 					) {
 						items(roomList, key = { it.room.elementId }) {
 							RoomListItem(

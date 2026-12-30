@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.MegaSlider
 import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
 import com.sapuseven.untis.core.ui.mega.MegaSegment
@@ -20,7 +21,6 @@ import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -108,13 +108,13 @@ internal fun ScaleSwitch(scale: GradeScale, schoolYear: Int, onChange: (GradeSca
 		title = { Text(stringResource(R.string.feature_infocenter_mega_points_switch_title)) },
 		text = { Text(stringResource(R.string.feature_infocenter_mega_points_switch_text, schoolYearLabel(schoolYear))) },
 		confirmButton = {
-			TextButton(onClick = {
+			MegaTextButton(onClick = {
 				confirm = false
 				onChange(GradeScale.POINTS)
 			}) { Text(stringResource(R.string.feature_infocenter_mega_points_switch_ok)) }
 		},
 		dismissButton = {
-			TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.feature_infocenter_mega_cancel)) }
+			MegaTextButton(onClick = { confirm = false }) { Text(stringResource(R.string.feature_infocenter_mega_cancel)) }
 		}
 	)
 }

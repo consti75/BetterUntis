@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.timetable.statistics
 
+import com.sapuseven.untis.core.ui.mega.LocalUnderHeader
+import com.sapuseven.untis.core.ui.mega.underHeader
+import com.sapuseven.untis.core.ui.mega.MegaScaffold
 import com.sapuseven.untis.core.ui.mega.megaSoftFill
 import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
@@ -35,7 +38,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -99,7 +101,7 @@ internal fun StatisticsScreen(
 			.background(MaterialTheme.colorScheme.background)
 	) {
 		MegaGlassPage {
-			Scaffold(
+			MegaScaffold(
 				containerColor = megaScreenColor(),
 				contentColor = MaterialTheme.colorScheme.onBackground,
 				topBar = {
@@ -135,9 +137,9 @@ internal fun StatisticsContent(
 	val onOrder: (TeacherOrder) -> Unit = { order = it }
 	val bottom = LocalMegaDesign.current.bottomBarSpace + 16.dp
 	LazyColumn(
-		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = bottom),
+		contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp + LocalUnderHeader.current, bottom = bottom),
 		verticalArrangement = Arrangement.spacedBy(12.dp),
-		modifier = modifier.fillMaxSize()
+		modifier = modifier.fillMaxSize().underHeader()
 	) {
 		item(key = "range") {
 			MegaSegmentedRow(Modifier.fillMaxWidth()) {

@@ -241,6 +241,8 @@ message UserSettings {
   bool megaLiquidEverywhere = 136;
   // Liquid Glass auch beim Energiesparen anzeigen
   bool megaLiquidPowerSave = 137 [default = true];
+  // Schwebende Leiste beim Runterscrollen verkleinern (Liquid Glass in der ganzen App)
+  bool megaLiquidShrink = 138 [default = true];
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

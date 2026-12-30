@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.mega
 
+import androidx.compose.ui.layout.layout
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
@@ -145,6 +146,9 @@ class MegaBarState {
 	/** Eine Seite der Leiste (Hausaufgaben, Prüfungen, …) liegt über dem Stundenplan. */
 	var pageOverlay by mutableStateOf(false)
 
+	/** Beim Runterscrollen ist die Leiste klein (siehe [BarShrinkConnection]) */
+	var shrunk by mutableStateOf(false)
+
 	/**
 	 * Zählt hoch, wenn „Mehr“ unten erneut angetippt wird, während „Mehr“ schon offen ist:
 	 * Die Mehr-Seite schließt dann alle Untermenüs und springt nach oben (MEGA Untis).
@@ -287,19 +291,22 @@ fun MegaPillBar(
 	items: List<MegaPillItem>,
 	modifier: Modifier = Modifier,
 	showLabels: Boolean = LocalMegaDesign.current.barLabels,
+	shrunk: Boolean = false,
 ) {
+	val compact by animateFloatAsState(if (shrunk) 1f else 0f, spring(dampingRatio = 0.75f, stiffness = 380f), label = "pillCompact")
 	Box(
 		modifier = modifier
 			.fillMaxWidth()
 			.windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-			.padding(start = 16.dp, end = 16.dp, bottom = MegaGlassDefaults.BarBottomMargin),
+			.padding(horizontal = 16.dp + 40.dp * compact.coerceIn(0f, 1f)).padding(bottom = MegaGlassDefaults.BarBottomMargin),
 		contentAlignment = Alignment.Center
 	) {
 		MegaPill(
 			items = items,
 			showLabels = showLabels,
+			compact = compact.coerceIn(0f, 1f),
 			modifier = Modifier
-				.widthIn(max = MegaGlassDefaults.BarInset * 2 + MegaGlassDefaults.SlotMaxWidth * items.size)
+				.widthIn(max = MegaGlassDefaults.BarInset * 2 + MegaGlassDefaults.SlotMaxWidth * items.size * (1f - 0.25f * compact.coerceIn(0f, 1f)))
 				.fillMaxWidth()
 				// Festtags-Optik: Zweige an den Ecken der Leiste
 				.megaSeasonSprig()
@@ -308,9 +315,19 @@ fun MegaPillBar(
 	}
 }
 
-/** Die Leiste selbst, ohne Abstände zum Bildschirmrand (auch für die Vorschau in den Einstellungen) */
+/**
+ * Die Leiste selbst, ohne Abstände zum Bildschirmrand (auch für die Vorschau in den Einstellungen).
+ * [compact]: 0 = normal, 1 = beim Scrollen geschrumpft (flacher, ohne Beschriftung)
+ */
 @Composable
-fun MegaPill(items: List<MegaPillItem>, modifier: Modifier = Modifier, showLabels: Boolean = LocalMegaDesign.current.barLabels) {
+fun MegaPill(
+	items: List<MegaPillItem>,
+	modifier: Modifier = Modifier,
+	showLabels: Boolean = LocalMegaDesign.current.barLabels,
+	compact: Float = 0f,
+) {
+	val barHeight = MegaGlassDefaults.BarHeight - 14.dp * compact
+	val actionHeight = MegaGlassDefaults.ActionHeight - 12.dp * compact
 	val shape = CircleShape
 	val design = LocalMegaDesign.current
 	val haze = LocalGlassHaze.current
@@ -334,11 +351,12 @@ fun MegaPill(items: List<MegaPillItem>, modifier: Modifier = Modifier, showLabel
 
 	Box(
 		modifier = modifier
-			.height(MegaGlassDefaults.BarHeight)
+			.height(barHeight)
+			.liquidTouch(shape, 1.025f, followDrag = true)
 			.then(if (liquid) Modifier.shadow(5.dp, shape, clip = false) else Modifier)
 	) {
 		val lens = if (liquid) rememberLensMotion(slots[shownIndex], dragX) else null
-		if (liquid) LiquidBackground(shaders!!, haze!!, lens!!, Modifier.matchParentSize())
+		if (liquid) LiquidBackground(shaders!!, haze!!, lens!!, barHeight, actionHeight, Modifier.matchParentSize())
 		else Box(
 			Modifier
 				.matchParentSize()
@@ -352,7 +370,7 @@ fun MegaPill(items: List<MegaPillItem>, modifier: Modifier = Modifier, showLabel
 					if (liquid) Modifier.graphicsLayer {
 						// Nur solange sich die Linse bewegt – in Ruhe bleiben Symbole und Schrift ganz scharf
 						val lift = lens!!.lift
-						val rect = lens.rect(density.density)
+						val rect = lens.rect(density.density, barHeight, actionHeight)
 						renderEffect = if (lift > 0.01f && rect != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU)
 							shaders!!.lensEffect(density.density, design.liquid, rect, lift)
 						else null
@@ -396,6 +414,8 @@ fun MegaPill(items: List<MegaPillItem>, modifier: Modifier = Modifier, showLabel
 						liquid = liquid,
 						weight = weights[index],
 						showLabel = showLabels,
+						height = actionHeight,
+						compact = compact,
 						modifier = Modifier.onPlaced { coordinates ->
 							val left = coordinates.positionInParent().x.roundToInt()
 							slots[index] = left until left + coordinates.size.width
@@ -408,21 +428,21 @@ fun MegaPill(items: List<MegaPillItem>, modifier: Modifier = Modifier, showLabel
 }
 
 /** Lage der Auswahl-Linse in der Leiste */
-private fun LensMotion.rect(density: Float): Rect? {
+private fun LensMotion.rect(density: Float, barHeight: Dp, actionHeight: Dp): Rect? {
 	if (!placed || right <= left) return null
 	val inset = MegaGlassDefaults.BarInset.value * density
 	val grow = 3f * density * lift
-	val top = (MegaGlassDefaults.BarHeight - MegaGlassDefaults.ActionHeight).value / 2 * density
+	val top = (barHeight - actionHeight).value / 2 * density
 	return Rect(
 		inset + left - grow,
 		top - grow,
 		inset + right + grow,
-		top + MegaGlassDefaults.ActionHeight.value * density + grow,
+		top + actionHeight.value * density + grow,
 	)
 }
 
 @Composable
-private fun LiquidBackground(shaders: MegaLiquidShaders, haze: HazeState, lens: LensMotion, modifier: Modifier) {
+private fun LiquidBackground(shaders: MegaLiquidShaders, haze: HazeState, lens: LensMotion, barHeight: Dp, actionHeight: Dp, modifier: Modifier) {
 	val design = LocalMegaDesign.current
 	val scheme = MaterialTheme.colorScheme
 	val dark = MegaGlassDefaults.isDark()
@@ -440,7 +460,7 @@ private fun LiquidBackground(shaders: MegaLiquidShaders, haze: HazeState, lens: 
 			.graphicsLayer {
 				clip = true
 				if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU && size.width > 0f)
-					renderEffect = shaders.glassEffect(size, density, design.liquid, dark, tint, lens.rect(density), lens.lift, lensColor)
+					renderEffect = shaders.glassEffect(size, density, design.liquid, dark, tint, lens.rect(density, barHeight, actionHeight), lens.lift, lensColor)
 			}
 			// Den mitgezeichneten Inhalt selbst hinlegen: hazeEffect zeichnet ihn immer weich und oft verkleinert
 			.drawBehind {
@@ -475,6 +495,8 @@ private fun RowScope.PillAction(
 	liquid: Boolean,
 	weight: Float,
 	showLabel: Boolean,
+	height: Dp,
+	compact: Float,
 	modifier: Modifier = Modifier,
 ) {
 	val contentColor by animateColorAsState(
@@ -494,7 +516,7 @@ private fun RowScope.PillAction(
 	Column(
 		modifier = modifier
 			.weight(weight)
-			.height(MegaGlassDefaults.ActionHeight)
+			.height(height)
 			.pressScale(interactionSource)
 			.clip(CircleShape)
 			.clickable(
@@ -515,7 +537,7 @@ private fun RowScope.PillAction(
 			// ohne Beschriftung liest die Bedienungshilfe den Namen am Symbol vor
 			contentDescription = if (showLabel) null else item.label,
 			tint = contentColor,
-			modifier = Modifier.size(if (showLabel) 22.dp else 28.dp)
+			modifier = Modifier.size(if (showLabel) 22.dp + 3.dp * compact else 28.dp - 3.dp * compact)
 		)
 		if (showLabel) {
 			val style = MaterialTheme.typography.labelSmall
@@ -530,7 +552,14 @@ private fun RowScope.PillAction(
 					maxFontSize = style.fontSize,
 					stepSize = 0.5.sp
 				),
-				modifier = Modifier.padding(horizontal = MegaGlassDefaults.LabelPadding)
+				modifier = Modifier
+					// beim Schrumpfen der Leiste verschwindet die Beschriftung samt ihrer Höhe
+					.graphicsLayer { alpha = (1f - compact * 1.6f).coerceIn(0f, 1f) }
+					.layout { measurable, constraints ->
+						val placeable = measurable.measure(constraints)
+						layout(placeable.width, (placeable.height * (1f - compact)).roundToInt()) { placeable.place(0, 0) }
+					}
+					.padding(horizontal = MegaGlassDefaults.LabelPadding)
 			)
 		}
 	}

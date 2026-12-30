@@ -1,5 +1,8 @@
 package com.sapuseven.untis.core.ui.onboarding
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
+import com.sapuseven.untis.core.ui.mega.MegaTonalButton
+import com.sapuseven.untis.core.ui.mega.MegaButton
 import android.content.Context
 import androidx.annotation.ArrayRes
 import androidx.annotation.StringRes
@@ -22,12 +25,9 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -130,7 +130,7 @@ fun OnboardingContent(
 			.safeDrawingPadding()
 	) {
 		Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), horizontalArrangement = Arrangement.End) {
-			if (!last) TextButton(onClick = onDismiss) { Text(stringResource(R.string.core_ui_onboarding_skip)) }
+			if (!last) MegaTextButton(onClick = onDismiss) { Text(stringResource(R.string.core_ui_onboarding_skip)) }
 			else Spacer(Modifier.height(48.dp))
 		}
 
@@ -151,11 +151,11 @@ fun OnboardingContent(
 			verticalAlignment = Alignment.CenterVertically
 		) {
 			if (pagerState.currentPage > 0) {
-				TextButton(onClick = { scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) } }) {
+				MegaTextButton(onClick = { scope.launch { pagerState.animateScrollToPage(pagerState.currentPage - 1) } }) {
 					Text(stringResource(R.string.core_ui_onboarding_back))
 				}
 			} else Spacer(Modifier.size(1.dp))
-			Button(onClick = {
+			MegaButton(onClick = {
 				if (last) onDismiss()
 				else scope.launch { pagerState.animateScrollToPage(pagerState.currentPage + 1) }
 			}) {
@@ -222,7 +222,7 @@ private fun PageContent(page: OnboardingPage, onEnableNews: (() -> Unit)?, newsE
 		}
 		if (page.newsButton && onEnableNews != null) {
 			Spacer(Modifier.height(20.dp))
-			FilledTonalButton(onClick = onEnableNews, enabled = !newsEnabled) {
+			MegaTonalButton(onClick = onEnableNews, enabled = !newsEnabled) {
 				Text(
 					stringResource(
 						if (newsEnabled) R.string.core_ui_onboarding_news_enabled else R.string.core_ui_onboarding_news_enable

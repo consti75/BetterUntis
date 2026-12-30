@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.dialogs
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,7 +11,6 @@ import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.surfaceColorAtElevation
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
@@ -75,7 +75,7 @@ fun DatePickerDialog(
 						.fillMaxWidth()
 						.padding(horizontal = 24.dp, vertical = 16.dp)
 				) {
-					TextButton(
+					MegaTextButton(
 						onClick = { onDateSelected(LocalDate.now()) }
 					) {
 						Text(text = stringResource(id = R.string.all_dialog_datepicker_button_today))
@@ -84,14 +84,14 @@ fun DatePickerDialog(
 					Row(
 						horizontalArrangement = Arrangement.spacedBy(8.dp)
 					) {
-						TextButton(
+						MegaTextButton(
 							modifier = Modifier,
 							onClick = onDismiss
 						) {
 							Text(text = stringResource(id = R.string.all_cancel))
 						}
 
-						TextButton(
+						MegaTextButton(
 							modifier = Modifier,
 							onClick = { onDateSelected(selectedDay.value) }
 						) {

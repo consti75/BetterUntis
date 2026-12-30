@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.update
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import android.util.Log
@@ -13,7 +14,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -200,40 +200,40 @@ private fun UpdateDialogContent(
 		},
 		confirmButton = {
 			when (current) {
-				is UpdateState.Available -> TextButton(onClick = { download(current.info) }) {
+				is UpdateState.Available -> MegaTextButton(onClick = { download(current.info) }) {
 					Text(stringResource(R.string.core_ui_update_now))
 				}
 
-				is UpdateState.DownloadFailed -> TextButton(onClick = { download(current.info) }) {
+				is UpdateState.DownloadFailed -> MegaTextButton(onClick = { download(current.info) }) {
 					Text(stringResource(R.string.core_ui_update_retry))
 				}
 
-				is UpdateState.Ready -> TextButton(onClick = { install(current.info, current.file) }) {
+				is UpdateState.Ready -> MegaTextButton(onClick = { install(current.info, current.file) }) {
 					Text(stringResource(R.string.core_ui_update_install))
 				}
 
 				UpdateState.Checking, is UpdateState.Downloading -> Unit
-				else -> TextButton(onClick = { close() }) { Text(stringResource(R.string.core_ui_button_ok)) }
+				else -> MegaTextButton(onClick = { close() }) { Text(stringResource(R.string.core_ui_button_ok)) }
 			}
 		},
 		dismissButton = {
 			when (current) {
 				is UpdateState.Available -> Column(horizontalAlignment = androidx.compose.ui.Alignment.End) {
-					TextButton(onClick = { onSkip(current.info); close() }) {
+					MegaTextButton(onClick = { onSkip(current.info); close() }) {
 						Text(stringResource(R.string.core_ui_update_skip))
 					}
-					TextButton(onClick = { close() }) { Text(stringResource(R.string.core_ui_update_later)) }
+					MegaTextButton(onClick = { close() }) { Text(stringResource(R.string.core_ui_update_later)) }
 				}
 
-				is UpdateState.Downloading, UpdateState.Checking -> TextButton(onClick = { close() }) {
+				is UpdateState.Downloading, UpdateState.Checking -> MegaTextButton(onClick = { close() }) {
 					Text(stringResource(R.string.core_ui_button_cancel))
 				}
 
-				is UpdateState.DownloadFailed -> TextButton(onClick = { AppUpdater.openReleasePage(context, current.info); close() }) {
+				is UpdateState.DownloadFailed -> MegaTextButton(onClick = { AppUpdater.openReleasePage(context, current.info); close() }) {
 					Text(stringResource(R.string.core_ui_update_open_page))
 				}
 
-				is UpdateState.Ready -> TextButton(onClick = { close() }) { Text(stringResource(R.string.core_ui_update_later)) }
+				is UpdateState.Ready -> MegaTextButton(onClick = { close() }) { Text(stringResource(R.string.core_ui_update_later)) }
 				else -> Unit
 			}
 		}

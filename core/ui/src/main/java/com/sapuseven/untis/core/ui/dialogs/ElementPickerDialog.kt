@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.dialogs
 
+import com.sapuseven.untis.core.ui.mega.MegaScaffold
 import com.sapuseven.untis.core.ui.mega.liquidAll
 import com.sapuseven.untis.core.ui.mega.MegaTextField
 import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
@@ -41,7 +42,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.ProvideTextStyle
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -114,7 +114,7 @@ fun ElementPickerDialogFullscreen(
 			.background(MaterialTheme.colorScheme.background)
 	) {
 		MegaGlassPage {
-			Scaffold(
+			MegaScaffold(
 				containerColor = megaScreenColor(),
 				contentColor = MaterialTheme.colorScheme.onBackground,
 				topBar = {
@@ -129,7 +129,7 @@ fun ElementPickerDialogFullscreen(
 						actions = {
 							additionalActions()
 							if (multiSelect) {
-								IconButton(
+								MegaBarIconButton(
 									onClick = {
 										onMultiSelect(selection.toList())
 										onDismiss(true)

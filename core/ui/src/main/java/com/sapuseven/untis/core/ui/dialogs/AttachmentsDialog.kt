@@ -1,6 +1,7 @@
 package com.sapuseven.untis.core.ui.dialogs
 
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,7 +19,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -78,7 +78,7 @@ fun AttachmentsDialog(
 					}
 				}
 
-				TextButton(
+				MegaTextButton(
 					modifier = Modifier
 						.align(Alignment.End)
 						.padding(top = 16.dp, bottom = 24.dp)

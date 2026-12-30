@@ -48,6 +48,7 @@ fun megaDesignOf(settings: UserSettings?): MegaDesign {
 			gloss = settings.megaLiquidGloss.coerceIn(0, 100) / 100f,
 			everywhere = settings.megaLiquidEverywhere,
 			inPowerSave = settings.megaLiquidPowerSave,
+			shrink = settings.megaLiquidShrink,
 			drag = settings.megaLiquidDrag,
 		),
 	)

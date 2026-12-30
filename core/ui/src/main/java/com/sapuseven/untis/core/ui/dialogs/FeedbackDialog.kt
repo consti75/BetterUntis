@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.dialogs
 
+import com.sapuseven.untis.core.ui.mega.MegaButton
 import com.sapuseven.untis.core.ui.mega.MegaTextField
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
@@ -126,7 +127,7 @@ fun FeedbackDialog(
 						.bottomInsets()
 
 				) {
-					Button(
+					MegaButton(
 						enabled = feedbackText.isNotBlank(),
 						onClick = { sendFeedback(screenshotState) }
 					) {

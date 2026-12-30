@@ -44,6 +44,8 @@ data class MegaLiquid(
 	val everywhere: Boolean = false,
 	/** Auch beim Energiesparen anzeigen */
 	val inPowerSave: Boolean = true,
+	/** Leiste beim Runterscrollen verkleinern (nur mit [everywhere]) */
+	val shrink: Boolean = true,
 	/** Finger auf der Leiste ziehen, um die Seite zu wechseln */
 	val drag: Boolean = true,
 )

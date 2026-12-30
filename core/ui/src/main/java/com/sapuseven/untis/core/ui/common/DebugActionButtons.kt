@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.common
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import android.content.ClipData
@@ -15,7 +16,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -56,7 +56,7 @@ internal fun DebugInfoAction(
 			title = title,
 			text = content,
 			confirmButton = {
-				TextButton(
+				MegaTextButton(
 					onClick = { showInfoDialog = false }) {
 					Text(stringResource(R.string.core_ui_button_ok))
 				}
@@ -139,7 +139,7 @@ private inline fun <reified T> RawText(item: T, encode: Boolean = true) {
 			text = itemText,
 			modifier = Modifier.horizontalScroll(rememberScrollState())
 		)
-		TextButton(
+		MegaTextButton(
 			onClick = {
 				scope.launch {
 					clipboard.setClipEntry(

@@ -1,11 +1,11 @@
 package com.sapuseven.untis.core.ui.ai
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -39,8 +39,8 @@ fun AiHintDialog(onEnable: () -> Unit, onDecline: () -> Unit) {
 				)
 			}
 		},
-		confirmButton = { TextButton(onClick = onEnable) { Text(stringResource(R.string.core_ui_ai_hint_enable)) } },
-		dismissButton = { TextButton(onClick = onDecline) { Text(stringResource(R.string.core_ui_ai_hint_decline)) } },
+		confirmButton = { MegaTextButton(onClick = onEnable) { Text(stringResource(R.string.core_ui_ai_hint_enable)) } },
+		dismissButton = { MegaTextButton(onClick = onDecline) { Text(stringResource(R.string.core_ui_ai_hint_decline)) } },
 	)
 }
 

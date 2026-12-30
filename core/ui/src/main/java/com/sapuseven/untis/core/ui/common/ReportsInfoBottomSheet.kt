@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.common
 
+import com.sapuseven.untis.core.ui.mega.MegaButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SheetState
 import androidx.compose.runtime.Composable
@@ -102,7 +103,7 @@ fun ReportsInfoBottomSheet(
                         .fillMaxWidth()
                         .padding(16.dp)
 				) {
-					Button(
+					MegaButton(
 						enabled = saveEnabled,
 						onClick = {
 							saveEnabled = false

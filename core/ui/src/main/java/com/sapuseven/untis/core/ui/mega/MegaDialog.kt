@@ -1,5 +1,7 @@
 package com.sapuseven.untis.core.ui.mega
 
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.shape.RoundedCornerShape
 import android.os.Build
 import android.view.WindowManager
 import androidx.compose.foundation.background
@@ -48,24 +50,28 @@ import androidx.compose.ui.window.DialogWindowProvider
  * (https://github.com/MorpheApp/morphe-patches, GPLv3).
  */
 
+/** Ecken von Fenstern aus Liquid Glass: runder, passend zu den Kapsel-Knöpfen darin */
+private val LiquidCorner = 34.dp
+
 /** Wie stark Pop-up-Fenster in der Designfarbe getönt sind (neutrales Liquid Glass: gar nicht) */
 @Composable
 private fun megaDialogTint(dark: Boolean) = if (LocalMegaDesign.current.neutral) 0f else if (dark) 0.1f else 0.07f
 
 /** Glas-Hintergrund eines Pop-up-Fensters; `blur` = der Bildschirm dahinter ist unscharf */
 @Composable
-fun Modifier.megaDialogGlass(shape: Shape, blur: Boolean, openBottom: Boolean = false): Modifier {
+fun Modifier.megaDialogGlass(shape: Shape, blur: Boolean, openBottom: Boolean = false, corner: Dp = 28.dp): Modifier {
 	val scheme = MaterialTheme.colorScheme
 	val dark = MegaGlassDefaults.isDark()
 	// Liquid Glass in der ganzen App: gewölbte Scheibe, der Rand bricht die Seite dahinter
 	liquidSurfaceOrNull(
 		backdrop = LocalAppBackdrop.current,
 		shape = shape,
-		corner = 28.dp,
+		corner = corner,
 		tint = lerp(if (dark) scheme.surfaceContainerHigh.copy(alpha = 1f) else Color.White, scheme.primaryContainer, 0.12f),
 		minTint = 0.72f,
 		minFrost = 10.dp,
 		openBottom = openBottom,
+		opensWithScale = true,
 	)?.let { return it }
 	val design = LocalMegaDesign.current
 	// Grundton: Dialogfarbe leicht in Designfarbe getönt; mit Unschärfe dahinter durchsichtiger
@@ -159,7 +165,8 @@ fun MegaAlertDialog(
 		Box(
 			Modifier
 				.widthIn(min = 280.dp, max = 560.dp)
-				.megaDialogGlass(shape, blur)
+				.liquidPop()
+				.megaDialogGlass(if (design.liquidAll) RoundedCornerShape(LiquidCorner) else shape, blur, corner = if (design.liquidAll) LiquidCorner else 28.dp)
 		) {
 			Column(Modifier.padding(24.dp)) {
 				icon?.let {
@@ -173,7 +180,7 @@ fun MegaAlertDialog(
 				}
 				title?.let {
 					CompositionLocalProvider(LocalContentColor provides titleContentColor) {
-						ProvideTextStyle(MaterialTheme.typography.headlineSmall) {
+						ProvideTextStyle(MaterialTheme.typography.headlineSmall.let { if (design.liquidAll) it.copy(fontWeight = FontWeight.Bold) else it }) {
 							Box(
 								Modifier
 									.padding(bottom = 16.dp)
@@ -198,10 +205,11 @@ fun MegaAlertDialog(
 					ProvideTextStyle(MaterialTheme.typography.labelLarge) {
 						FlowRow(
 							horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+							verticalArrangement = Arrangement.spacedBy(if (design.liquidAll) 8.dp else 0.dp),
 							modifier = Modifier.fillMaxWidth()
 						) {
-							dismissButton?.invoke()
-							confirmButton()
+							CompositionLocalProvider(LocalDialogButton provides false) { dismissButton?.invoke() }
+							CompositionLocalProvider(LocalDialogButton provides true) { confirmButton() }
 						}
 					}
 				}
@@ -228,7 +236,7 @@ fun MegaDialogSurface(
 	}
 	val design = LocalMegaDesign.current
 	val blur = rememberDialogBlurBehind(radius = if (design.glassBlur && !(design.liquidAll && LocalAppBackdrop.current != null)) design.glassBlurRadius else 0.dp)
-	Box(modifier.megaDialogGlass(shape, blur)) {
+	Box(modifier.liquidPop().megaDialogGlass(if (design.liquidAll) RoundedCornerShape(LiquidCorner) else shape, blur, corner = if (design.liquidAll) LiquidCorner else 28.dp)) {
 		CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) { content() }
 	}
 }

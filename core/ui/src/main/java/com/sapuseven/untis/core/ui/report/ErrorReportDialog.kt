@@ -1,12 +1,13 @@
 package com.sapuseven.untis.core.ui.report
 
+import com.sapuseven.untis.core.ui.mega.MegaFilterChip
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.MegaTextField
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
-import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.core.net.toUri
@@ -20,7 +21,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -89,8 +89,8 @@ fun ErrorReportDialog(
 			) {
 				Text(stringResource(if (afterCrash) R.string.core_ui_report_crash_text else R.string.core_ui_report_text_dev))
 				if (!afterCrash) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-					FilterChip(selected = !idea, onClick = { idea = false }, label = { Text(stringResource(R.string.core_ui_report_kind_bug)) })
-					FilterChip(selected = idea, onClick = { idea = true }, label = { Text(stringResource(R.string.core_ui_report_kind_idea)) })
+					MegaFilterChip(selected = !idea, onClick = { idea = false }, label = { Text(stringResource(R.string.core_ui_report_kind_bug)) })
+					MegaFilterChip(selected = idea, onClick = { idea = true }, label = { Text(stringResource(R.string.core_ui_report_kind_idea)) })
 				}
 				MegaTextField(
 					value = description,
@@ -112,14 +112,14 @@ fun ErrorReportDialog(
 					Text(stringResource(R.string.core_ui_report_include_technical), style = MaterialTheme.typography.bodyMedium)
 				}
 				Row(verticalAlignment = Alignment.CenterVertically) {
-					TextButton(onClick = { picker.launch("image/*") }) {
+					MegaTextButton(onClick = { picker.launch("image/*") }) {
 						Text(stringResource(if (attachment == null) R.string.core_ui_report_attach else R.string.core_ui_report_attached))
 					}
-					if (attachment != null) TextButton(onClick = { attachment = null }) {
+					if (attachment != null) MegaTextButton(onClick = { attachment = null }) {
 						Text(stringResource(R.string.core_ui_report_attach_remove))
 					}
 				}
-				TextButton(onClick = { showReport = !showReport }) {
+				MegaTextButton(onClick = { showReport = !showReport }) {
 					Text(stringResource(if (showReport) R.string.core_ui_report_hide else R.string.core_ui_report_show))
 				}
 				if (showReport) Text(
@@ -133,18 +133,18 @@ fun ErrorReportDialog(
 					style = MaterialTheme.typography.bodySmall,
 					color = MaterialTheme.colorScheme.onSurfaceVariant
 				)
-				TextButton(onClick = { send(viaEmail = false) }, enabled = !sending) {
+				MegaTextButton(onClick = { send(viaEmail = false) }, enabled = !sending) {
 					Text(stringResource(R.string.core_ui_report_share_other))
 				}
 			}
 		},
 		confirmButton = {
-			TextButton(onClick = { send(viaEmail = true) }, enabled = !sending) {
+			MegaTextButton(onClick = { send(viaEmail = true) }, enabled = !sending) {
 				Text(stringResource(R.string.core_ui_report_send_developer))
 			}
 		},
 		dismissButton = {
-			TextButton(onClick = {
+			MegaTextButton(onClick = {
 				if (afterCrash) ErrorReport.markCrashSeen(context)
 				onDismiss()
 			}) {

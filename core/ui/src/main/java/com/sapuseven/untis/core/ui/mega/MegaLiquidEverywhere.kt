@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.mega
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.layout.LayoutCoordinates
 import dev.chrisbanes.haze.rememberHazeState
@@ -182,16 +183,21 @@ fun MegaBarIconButton(onClick: () -> Unit, modifier: Modifier = Modifier, enable
 		return
 	}
 	val interaction = remember { MutableInteractionSource() }
-	Box(modifier.size(48.dp), contentAlignment = Alignment.Center) {
-		Box(
-			Modifier
-				.pressScale(interaction, 0.9f)
-				.size(42.dp)
-				.shadow(3.dp, CircleShape, clip = false)
-				.glassPearl(CircleShape),
-		)
+	Box(modifier.size(52.dp).liquidTouch(CircleShape, 1.12f, enabled), contentAlignment = Alignment.Center) {
+		Box(Modifier.size(44.dp).then(Modifier.headerGlassOrNull(null) ?: Modifier.shadow(3.dp, CircleShape, clip = false).glassPearl(CircleShape)))
 		IconButton(onClick = onClick, enabled = enabled, interactionSource = interaction, content = content)
 	}
+}
+
+/** Echtes Glas für Knöpfe in der Kopfzeile, unter der der Inhalt durchläuft; `null` = keine schwebende Kopfzeile */
+@Composable
+internal fun Modifier.headerGlassOrNull(corner: Dp?): Modifier? {
+	val scheme = MaterialTheme.colorScheme
+	val dark = MegaGlassDefaults.isDark()
+	val shape = if (corner == null) CircleShape else RoundedCornerShape(corner)
+	val tint = if (dark) lerp(scheme.background.copy(alpha = 1f), Color.White, 0.2f) else Color.White
+	return Modifier.liquidSurfaceOrNull(LocalHeaderBackdrop.current, shape, corner, tint, minTint = 0.45f, minFrost = 2.dp)
+		?.let { this.shadow(4.dp, shape, clip = false).then(it) }
 }
 
 /** Gezeichnete Glasfläche ohne Brechung: für kleine Teile, hinter denen nur der Hintergrund liegt */
@@ -282,7 +288,7 @@ class MegaSegmentScope internal constructor(
 /** Auswahlleiste (statt `SingleChoiceSegmentedButtonRow`): mit Liquid Glass gleitet eine Glaslinse zur Auswahl */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MegaSegmentedRow(modifier: Modifier = Modifier, content: @Composable MegaSegmentScope.() -> Unit) {
+fun MegaSegmentedRow(modifier: Modifier = Modifier, inHeader: Boolean = false, content: @Composable MegaSegmentScope.() -> Unit) {
 	if (!LocalMegaDesign.current.liquidAll) {
 		SingleChoiceSegmentedButtonRow(modifier) { MegaSegmentScope(this, this) {}.content() }
 		return
@@ -297,6 +303,8 @@ fun MegaSegmentedRow(modifier: Modifier = Modifier, content: @Composable MegaSeg
 		verticalAlignment = Alignment.CenterVertically,
 		modifier = modifier
 			.defaultMinSize(minHeight = 40.dp)
+			// In der Kopfzeile läuft der Inhalt darunter durch: die Bahn ist dann selbst brechendes Glas
+			.let { if (inHeader) it.headerGlassOrNull(null) ?: it else it }
 			.drawBehind {
 				drawRoundRect(track, cornerRadius = CornerRadius(size.height / 2))
 				if (motion.placed) {
@@ -408,7 +416,7 @@ fun MegaFloatingButton(
 	content: @Composable RowScope.() -> Unit,
 ) {
 	val interaction = remember { MutableInteractionSource() }
-	val glass = Modifier.pressScale(interaction).liquidButtonOrNull(backdrop) ?: return fallback()
+	val glass = Modifier.liquidTouch(CircleShape, 1.1f).liquidButtonOrNull(backdrop) ?: return fallback()
 	Row(
 		verticalAlignment = Alignment.CenterVertically,
 		horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),

@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.dialogs
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 /*TODO @OptIn(ExperimentalMaterial3Api::class)
@@ -124,7 +125,7 @@ fun ProfileManagementDialog(
 					)
 				},
 				confirmButton = {
-					TextButton(
+					MegaTextButton(
 						onClick = {
 							scope.launch {
 								userRepository.deleteUser(user)
@@ -135,7 +136,7 @@ fun ProfileManagementDialog(
 					}
 				},
 				dismissButton = {
-					TextButton(
+					MegaTextButton(
 						onClick = {
 							deleteDialog = null
 						}) {

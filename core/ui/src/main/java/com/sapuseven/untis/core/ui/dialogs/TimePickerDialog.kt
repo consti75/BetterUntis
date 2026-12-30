@@ -17,6 +17,7 @@
 
 package com.sapuseven.untis.core.ui.dialogs
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,7 +28,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -80,13 +80,13 @@ fun TimePickerDialog(
 						.fillMaxWidth()
 						.padding(horizontal = 24.dp, vertical = 16.dp)
 				) {
-					TextButton(
+					MegaTextButton(
 						onClick = onDismiss
 					) {
 						Text(text = stringResource(id = R.string.all_cancel))
 					}
 
-					TextButton(
+					MegaTextButton(
 						onClick = { onTimeSelected(LocalTime.of(timePickerState.hour, timePickerState.minute)) }
 					) {
 						Text(text = stringResource(id = R.string.all_ok))

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_2">
+        <item>Timeplanen er jevn igjen: De nye glasseffektene fra 3.5.1 er fjernet der. «Mer» og den reparerte linjen blir som de er</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_1">
         <item>Rettet: Med Liquid Glass vingler ikke valget i linjen nederst lenger når linjen krymper eller vokser ved rulling</item>
         <item>Timeplanen er nå også av glass: timene er fliser av farget glass, ukedagene ligger på en glasstripe, og timekolonnen svever, så ukene glir under den når du sveiper</item>

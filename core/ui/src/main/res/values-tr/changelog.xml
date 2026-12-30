@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_2">
+        <item>Ders programı yeniden akıcı: 3.5.1 ile gelen yeni cam efektleri oradan kaldırıldı. “Daha fazla” ve onarılan çubuk olduğu gibi kalıyor</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_1">
         <item>Düzeltildi: Liquid Glass açıkken, çubuk kaydırma sırasında küçülüp büyüdüğünde alttaki seçim artık sallanmıyor</item>
         <item>Ders programı da artık camdan: dersler renkli cam karolar, günler cam bir şeridin üzerinde, saat sütunu ise havada duruyor; kaydırınca haftalar altından geçiyor</item>

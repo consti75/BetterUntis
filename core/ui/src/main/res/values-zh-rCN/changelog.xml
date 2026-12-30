@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_2">
+        <item>课程表恢复流畅：已移除 3.5.1 在课程表中新增的玻璃效果。“更多”页面和修复后的底栏保持不变</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_1">
         <item>已修复：使用 Liquid Glass 时，底栏在滚动中缩小或放大，选中标记不再晃动</item>
         <item>课程表现在也是玻璃质感：课程是彩色玻璃块，星期位于玻璃条上，节次栏悬浮显示，左右滑动时各周会从其下方滑过</item>

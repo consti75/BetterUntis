@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_2">
+        <item>Der Stundenplan läuft wieder flüssig: Die neuen Glas-Effekte aus 3.5.1 sind dort wieder entfernt. „Mehr“ und die reparierte Leiste bleiben, wie sie sind</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_1">
         <item>Behoben: Mit Liquid Glass wackelt die Auswahl in der Leiste unten nicht mehr, wenn die Leiste beim Scrollen schrumpft oder wächst</item>
         <item>Der Stundenplan ist jetzt auch aus Glas: Stunden sind Kacheln aus farbigem Glas, die Wochentage liegen auf einem Glasstreifen, und die Stunden-Spalte schwebt, sodass die Wochen beim Wischen darunter durchgleiten</item>

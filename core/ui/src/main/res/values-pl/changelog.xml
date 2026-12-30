@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_2">
+        <item>Plan lekcji znów działa płynnie: nowe efekty szkła z wersji 3.5.1 zostały tam usunięte. „Więcej” i naprawiony pasek pozostają bez zmian</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_1">
         <item>Naprawiono: z Liquid Glass zaznaczenie na dolnym pasku nie chwieje się już, gdy pasek zmniejsza się lub rośnie podczas przewijania</item>
         <item>Plan lekcji też jest teraz ze szkła: lekcje to kafelki z kolorowego szkła, dni tygodnia leżą na szklanym pasku, a kolumna godzin się unosi, więc tygodnie przesuwają się pod nią</item>

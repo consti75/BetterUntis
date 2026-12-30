@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_2">
+        <item>Az órarend ismét gördülékeny: a 3.5.1 új üveghatásai onnan kikerültek. A „Továbbiak” és a javított sáv változatlan marad</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_1">
         <item>Javítva: Liquid Glass mellett az alsó sáv kijelölése már nem ugrál, amikor a sáv görgetéskor összemegy vagy megnő</item>
         <item>Az órarend is üvegből van: az órák színes üveglapok, a napok üvegsávon vannak, az óraszámok oszlopa pedig lebeg, így lapozáskor a hetek alatta csúsznak el</item>

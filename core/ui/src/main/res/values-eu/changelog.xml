@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_2">
+        <item>Ordutegia arin dabil berriro: 3.5.1 bertsioko beira-efektu berriak kendu dira bertatik. «Gehiago» eta konpondutako barra dauden bezala geratzen dira</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_1">
         <item>Konponduta: Liquid Glass-ekin, beheko barrako hautapena ez da gehiago dardaratzen barra korritzean txikitu edo hazten denean</item>
         <item>Ordutegia ere beirazkoa da orain: eskolak kolorezko beirazko fitxak dira, asteko egunak beirazko zerrenda batean daude eta orduen zutabeak flotatzen du; asteak azpitik pasatzen dira hatza irristatzean</item>

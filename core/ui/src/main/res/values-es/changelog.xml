@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_2">
+        <item>El horario vuelve a ir fluido: allí se han quitado los nuevos efectos de cristal de la 3.5.1. «Más» y la barra reparada se quedan como están</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_1">
         <item>Corregido: con Liquid Glass, la selección de la barra inferior ya no se tambalea cuando la barra se reduce o crece al desplazarse</item>
         <item>El horario también es de cristal: las clases son fichas de cristal de color, los días están sobre una franja de cristal y la columna de horas flota, así que las semanas pasan por debajo al deslizar</item>

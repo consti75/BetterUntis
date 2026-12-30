@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_2">
+        <item>L’emploi du temps est de nouveau fluide : les nouveaux effets de verre de la 3.5.1 y ont été retirés. « Plus » et la barre réparée restent tels quels</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_1">
         <item>Corrigé : avec Liquid Glass, la sélection dans la barre du bas ne tremble plus quand la barre rétrécit ou grandit au défilement</item>
         <item>L’emploi du temps est aussi en verre : les cours sont des tuiles de verre coloré, les jours reposent sur une bande de verre et la colonne des heures flotte, les semaines glissent dessous</item>

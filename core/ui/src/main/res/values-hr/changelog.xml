@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_2">
+        <item>Raspored opet radi glatko: novi stakleni efekti iz 3.5.1 ondje su uklonjeni. „Više” i popravljena traka ostaju kakvi jesu</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_1">
         <item>Ispravljeno: uz Liquid Glass odabir u donjoj traci više se ne ljulja kad se traka pri pomicanju smanjuje ili raste</item>
         <item>Raspored je sada također od stakla: sati su pločice od obojenog stakla, dani su na staklenoj traci, a stupac sa satima lebdi pa tjedni pri povlačenju klize ispod njega</item>

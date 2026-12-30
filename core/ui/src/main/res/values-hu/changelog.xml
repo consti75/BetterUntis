@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_1">
+        <item>A Liquid Glass az egész alkalmazásban mostantól egyszerű fehér, sötét módban fekete, és nem veszi fel a témád árnyalatát. Csak a kapcsolók, a hivatkozások és az aktuális kijelölés tartja meg a kiemelőszínedet</item>
+        <item>A két üvegbeállítás most egyértelműen elkülönül: „Liquid Glass az egész alkalmazásban” a tiszta üveghez, „Színes üveg mindenhol” a témád árnyalatú üvegéhez. Egyszerre csak az egyik lehet bekapcsolva</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_0">
         <item>A Liquid Glass már energiatakarékosság közben is működik. Sok telefon ilyenkor sötét módra vált, ezért tűnt úgy, hogy az üveg ott hibás. Kikapcsolható: Téma → Üveghatás</item>
         <item>Liquid Glass az egész alkalmazásban: a menük, csúszkák és szövegmezők is üvegből vannak</item>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_1">
+        <item>Liquid Glass in the whole app is now plain white, or black in dark mode, instead of taking on the tone of your theme. Only switches, links and the current selection keep your accent colour</item>
+        <item>The two glass settings are now clearly separate: “Liquid Glass in the whole app” for clear glass, “Coloured glass everywhere” for glass in your theme’s tone. Only one of them is on at a time</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_0">
         <item>Liquid Glass now also works while power is being saved. Many phones switch to dark mode then, so it looked as if the glass was broken in dark mode. You can turn this off under Theme → Glass look</item>
         <item>Liquid Glass in the whole app: menus, sliders and text fields are now made of glass too</item>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_1">
+        <item>整个应用使用 Liquid Glass 时，现在为纯白色，深色模式下为黑色，不再带有主题色调。只有开关、链接和当前选中项保留强调色</item>
+        <item>两个玻璃设置现在区分清楚：“整个应用使用 Liquid Glass”为通透玻璃，“全局彩色玻璃”为主题色调的玻璃。同一时间只会开启其中一个</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_0">
         <item>Liquid Glass 现在在省电时也能使用。许多手机省电时会切换到深色模式，因此看起来像是玻璃效果在深色模式下失效。可在“自定义 → 玻璃效果”中关闭</item>
         <item>整个应用使用 Liquid Glass：菜单、滑块和文本框现在也是玻璃质感</item>

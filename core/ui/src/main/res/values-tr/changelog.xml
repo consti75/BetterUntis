@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_1">
+        <item>Tüm uygulamada Liquid Glass artık temanın tonunu almak yerine sade beyaz, koyu modda ise siyah. Yalnızca anahtarlar, bağlantılar ve geçerli seçim vurgu rengini korur</item>
+        <item>İki cam ayarı artık net biçimde ayrı: berrak cam için “Tüm uygulamada Liquid Glass”, temanın tonundaki cam için “Her yerde renkli cam”. Aynı anda yalnızca biri açık olur</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_0">
         <item>Liquid Glass artık pil tasarrufunda da çalışıyor. Birçok telefon o sırada koyu moda geçtiği için cam orada bozuk gibi görünüyordu. Tema → Cam görünümü altından kapatılabilir</item>
         <item>Tüm uygulamada Liquid Glass: menüler, kaydırıcılar ve metin alanları da artık camdan</item>

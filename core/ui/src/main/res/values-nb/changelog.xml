@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_1">
+        <item>Liquid Glass i hele appen er nå helt hvitt, eller svart i mørk modus, i stedet for å ta fargetonen fra temaet ditt. Bare brytere, lenker og det valgte elementet beholder aksentfargen din</item>
+        <item>De to glassinnstillingene er nå tydelig atskilt: «Liquid Glass i hele appen» for klart glass, «Farget glass overalt» for glass i temaets fargetone. Bare én av dem er på om gangen</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_0">
         <item>Liquid Glass virker nå også ved strømsparing. Mange telefoner bytter da til mørk modus, så det så ut som om glasset var ødelagt der. Kan slås av under Tilpasning → Glasseffekt</item>
         <item>Liquid Glass i hele appen: menyer, glidebrytere og tekstfelt er nå også av glass</item>

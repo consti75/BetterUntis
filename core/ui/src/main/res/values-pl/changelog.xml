@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_1">
+        <item>Liquid Glass w całej aplikacji jest teraz białe, a w trybie ciemnym czarne, zamiast przejmować odcień motywu. Tylko przełączniki, linki i bieżący wybór zachowują kolor akcentu</item>
+        <item>Oba ustawienia szkła są teraz wyraźnie rozdzielone: „Liquid Glass w całej aplikacji” to szkło przezroczyste, „Kolorowe szkło wszędzie” to szkło w odcieniu motywu. Włączone jest zawsze tylko jedno z nich</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_0">
         <item>Liquid Glass działa teraz także przy oszczędzaniu baterii. Wiele telefonów przełącza się wtedy na tryb ciemny, dlatego szkło wydawało się w nim zepsute. Można to wyłączyć w Motyw → Efekt szkła</item>
         <item>Liquid Glass w całej aplikacji: menu, suwaki i pola tekstowe też są teraz ze szkła</item>

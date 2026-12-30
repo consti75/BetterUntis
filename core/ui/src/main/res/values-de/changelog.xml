@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_1">
+        <item>Liquid Glass in der ganzen App ist jetzt schlicht weiß bzw. im Dunkelmodus schwarz, statt den Farbton deines Designs anzunehmen. Nur Schalter, Links und die aktuelle Auswahl behalten deine Akzentfarbe</item>
+        <item>Die beiden Glas-Einstellungen sind jetzt klar getrennt: „Liquid Glass in der ganzen App“ für klares Glas, „Farbiges Glas überall“ für Glas im Farbton deines Designs. Es ist immer nur eine davon an</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_0">
         <item>Liquid Glass funktioniert jetzt auch beim Energiesparen. Viele Handys schalten dann auf dunkel um, deshalb wirkte das Glas im Dunkelmodus kaputt. Abschaltbar unter Design → Glas-Optik</item>
         <item>Liquid Glass in der ganzen App: Auch Aufklappmenüs, Schieberegler und Textfelder sind jetzt aus Glas</item>

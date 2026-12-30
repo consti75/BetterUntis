@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_1">
+        <item>Aplikazio osoko Liquid Glass orain zuria da, edo beltza modu ilunean, zure gaiaren tonua hartu beharrean. Etengailuek, estekek eta uneko hautapenak bakarrik gordetzen dute zure azentu-kolorea</item>
+        <item>Beiraren bi ezarpenak argi bereizita daude orain: «Liquid Glass aplikazio osoan» beira gardenerako eta «Kolorezko beira aplikazio osoan» zure gaiaren tonuko beirarako. Bakarra egon daiteke aktibo aldi berean</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_0">
         <item>Liquid Glass-ek orain bateria aurreztean ere funtzionatzen du. Mugikor askok modu iluna jartzen dute orduan, eta horregatik zirudien beira hor hondatuta zegoela. Pertsonalizazioa → Beira itxura atalean desaktiba daiteke</item>
         <item>Liquid Glass aplikazio osoan: menuak, graduatzaileak eta testu-eremuak ere beirazkoak dira orain</item>

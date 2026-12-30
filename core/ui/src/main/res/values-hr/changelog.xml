@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_1">
+        <item>Liquid Glass u cijeloj aplikaciji sada je bijel, ili crn u tamnom načinu, umjesto da preuzme ton tvoje teme. Samo prekidači, poveznice i trenutačni odabir zadržavaju tvoju boju isticanja</item>
+        <item>Dvije postavke stakla sada su jasno odvojene: „Liquid Glass u cijeloj aplikaciji” za prozirno staklo, „Staklo u boji posvuda” za staklo u tonu tvoje teme. Uvijek je uključena samo jedna</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_0">
         <item>Liquid Glass sada radi i pri štednji baterije. Mnogi mobiteli tada prelaze na tamni način, pa se činilo da staklo u njemu ne radi. Može se isključiti pod Tema → Stakleni izgled</item>
         <item>Liquid Glass u cijeloj aplikaciji: izbornici, klizači i tekstna polja sada su također od stakla</item>

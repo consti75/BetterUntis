@@ -1,8 +1,5 @@
 package com.sapuseven.untis.feature.timetable.weekview
 
-import com.sapuseven.untis.core.ui.mega.liquidRim
-import com.sapuseven.untis.core.ui.mega.liquidAll
-import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
@@ -202,10 +199,6 @@ fun <T> WeekViewEvent(
 	val timeState = LocalWeekViewTime.current
 	val eventStyle = LocalWeekViewEventStyle.current
 	val outerPadding = eventStyle.padding.dp
-	// Liquid Glass in der ganzen App: Stunden sind Kacheln aus farbigem Glas mit runden Ecken
-	val liquid = LocalMegaDesign.current.liquidAll
-	val corner = if (liquid) maxOf(eventStyle.cornerRadius, LIQUID_CORNER).dp else eventStyle.cornerRadius.dp
-	val tile = RoundedCornerShape(corner)
 
 	val color = event.eventStyle.color()
 	val pastColor = event.eventStyle.pastColor()
@@ -239,14 +232,14 @@ fun <T> WeekViewEvent(
 			.padding(outerPadding)
 			.then(modifier)
 			// MEGA Untis: Schneehaube (Weihnachten) bzw. Konfetti (Silvester) auf jeder Stunde
-			.then(if (isFullDayEvent) Modifier else Modifier.megaSeasonCap(corner))
+			.then(if (isFullDayEvent) Modifier else Modifier.megaSeasonCap(eventStyle.cornerRadius.dp))
 	) {
 	Box(
 		modifier = Modifier
 			.matchParentSize()
 			// eigene Zeichen-Ebene je Stunde: Bild und Ferien-Bilder werden nur einmal gezeichnet
 			.graphicsLayer()
-			.clip(tile)
+			.clip(RoundedCornerShape(eventStyle.cornerRadius.dp))
 			.drawBehind {
 				if (!isFullDayEvent) {
 					val currentTime = currentTime ?: timeState?.value
@@ -271,7 +264,6 @@ fun <T> WeekViewEvent(
 					}
 				}
 			}
-			.then(if (liquid) Modifier.liquidRim(tile, onColor = true) else Modifier)
 			.drawWithCache {
 				if (!isFullDayEvent) return@drawWithCache onDrawWithContent { drawContent() }
 				// Ferien: Name nur einmal vermessen (nicht bei jedem Bild), danach nur noch zeichnen
@@ -378,7 +370,7 @@ fun <T> WeekViewEvent(
 				}
 				.drawBehind {
 					val strokeWidth = (if (h == LessonHighlight.NOW) 3.dp else 2.dp).toPx()
-					val radius = (corner.toPx() - strokeWidth / 2).coerceAtLeast(0f)
+					val radius = (eventStyle.cornerRadius.dp.toPx() - strokeWidth / 2).coerceAtLeast(0f)
 					drawRoundRect(
 						color = accent,
 						topLeft = Offset(strokeWidth / 2, strokeWidth / 2),
@@ -396,9 +388,6 @@ fun <T> WeekViewEvent(
 	}
 	}
 }
-
-/** Mindest-Rundung der Stunden mit Liquid Glass in der ganzen App */
-private const val LIQUID_CORNER = 11
 
 /** leichter Schleier oben und unten (relativ zur Größe, daher nur einmal angelegt) */
 private val IMAGE_SCRIM = Brush.verticalGradient(

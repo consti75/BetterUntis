@@ -1,9 +1,5 @@
 package com.sapuseven.untis.feature.timetable.mega
 
-import androidx.compose.ui.graphics.Brush
-import com.sapuseven.untis.core.ui.mega.liquidTouch
-import com.sapuseven.untis.core.ui.mega.liquidAll
-import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
 import com.sapuseven.untis.core.ui.mega.megaSoftFill
 import com.sapuseven.untis.core.ui.mega.megaSeasonBow
 import com.sapuseven.untis.core.ui.mega.megaSeasonCap
@@ -260,18 +256,14 @@ private fun GlanceCard(
 	onClick: (() -> Unit)?,
 	badge: String? = null,
 ) {
-	val liquid = LocalMegaDesign.current.liquidAll
-	val shape = RoundedCornerShape(if (liquid) 20.dp else 16.dp)
+	val shape = RoundedCornerShape(16.dp)
 	val interaction = remember { MutableInteractionSource() }
 	Box(
 		modifier = Modifier
 			.fillMaxWidth()
 			.fillMaxHeight()
-			.then(if (onClick != null && !liquid) Modifier.pressScale(interaction, 0.97f) else Modifier)
-			.then(if (liquid && onClick != null) Modifier.liquidTouch(shape, 1.04f) else Modifier)
-			.glassCard(shape, selected = highlighted, panel = true)
-			// Liquid Glass: Die Fachfarbe leuchtet vom Streifen aus ins Glas hinein
-			.then(if (liquid) Modifier.background(Brush.horizontalGradient(0f to accent.copy(alpha = 0.3f), 0.6f to accent.copy(alpha = 0f))) else Modifier)
+			.then(if (onClick != null) Modifier.pressScale(interaction, 0.97f) else Modifier)
+			.glassCard(shape, selected = highlighted, panel = true, flat = true)
 			.then(if (onClick != null) Modifier.clickable(interaction, ripple(), onClick = onClick) else Modifier)
 	) {
 		Row(Modifier.padding(start = 8.dp, end = 10.dp, top = 8.dp, bottom = if (progress != null) 10.dp else 8.dp)) {

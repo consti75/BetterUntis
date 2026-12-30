@@ -1,6 +1,5 @@
 package com.sapuseven.untis.feature.timetable
 
-import com.sapuseven.untis.core.ui.mega.liquidAll
 import com.sapuseven.untis.core.ui.mega.liquidTouch
 import com.sapuseven.untis.core.ui.mega.MegaButton
 import com.sapuseven.untis.core.ui.mega.megaSeasonHat
@@ -450,8 +449,7 @@ private fun MegaTimetableTopBar(
 		modifier = Modifier
 			.fillMaxWidth()
 			// mit „Glas-Optik überall“ Milchglas mit heller Unterkante über dem Farbverlauf
-			// (Liquid Glass: ohne Balken, die Glas-Teile schweben direkt auf der Seite)
-			.then(if (LocalMegaDesign.current.liquidAll) Modifier else Modifier.megaGlassBar(MaterialTheme.colorScheme.surfaceContainer))
+			.megaGlassBar(MaterialTheme.colorScheme.surfaceContainer)
 			.statusBarsPadding()
 			.animateContentSize()
 	) {
@@ -502,7 +500,7 @@ private fun MegaTimetableTopBar(
 					.padding(horizontal = 4.dp)
 					.pressScale(interaction)
 					.liquidTouch(CircleShape)
-					.glassCard(CircleShape, selected = true, panel = true)
+					.glassCard(CircleShape, selected = true, panel = true, flat = true)
 					.clickable(interaction, ripple(), onClick = onToday)
 					.padding(horizontal = 16.dp, vertical = 8.dp)
 			)

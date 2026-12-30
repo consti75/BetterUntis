@@ -1,6 +1,5 @@
 package com.sapuseven.untis.core.ui.common
 
-import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.padding
@@ -50,7 +49,7 @@ fun UserSelectorAction(
 
 	// Box als Anker: Das Menü öffnet sich direkt unter dem Knopf (nicht am Rand der Zeile)
 	Box {
-	MegaBarIconButton(onClick = { expanded = true }, modifier = Modifier.testTag("action_users")) {
+	IconButton(onClick = { expanded = true }, modifier = Modifier.testTag("action_users")) {
 		Icon(
 			imageVector = Icons.Outlined.AccountCircle,
 			contentDescription = stringResource(id = R.string.core_ui_profiles_show)

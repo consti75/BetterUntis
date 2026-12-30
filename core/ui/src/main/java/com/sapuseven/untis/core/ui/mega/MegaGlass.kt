@@ -240,10 +240,11 @@ fun Modifier.glassFill(
  *
  * [panel] = große Fläche auf dem Seitenhintergrund: Mit „Glas-Optik überall“ bleibt sie durchscheinend,
  * damit der Farbverlauf dahinter durchschimmert. Knöpfe über anderem Inhalt bleiben deckend.
+ * [flat] = immer die einfache Fläche ohne Schatten und gewölbten Rand (Stundenplan: muss flüssig bleiben).
  */
 @Composable
-fun Modifier.glassCard(shape: Shape, selected: Boolean = false, panel: Boolean = false): Modifier {
-	if (LocalMegaDesign.current.liquidAll) return liquidCard(shape, selected)
+fun Modifier.glassCard(shape: Shape, selected: Boolean = false, panel: Boolean = false, flat: Boolean = false): Modifier {
+	if (LocalMegaDesign.current.liquidAll && !flat) return liquidCard(shape, selected)
 	if (LocalMegaDesign.current.glassEverywhere) {
 		val dark = MegaGlassDefaults.isDark()
 		// Milchglas: oben etwas heller als unten, dazu eine leuchtende Kante
@@ -251,7 +252,7 @@ fun Modifier.glassCard(shape: Shape, selected: Boolean = false, panel: Boolean =
 		else SolidColor(MegaFrost.fill(selected, dark).compositeOver(MaterialTheme.colorScheme.background))
 		return this
 			.background(fill, shape)
-			.border(MegaGlassDefaults.EdgeWidth, MegaFrost.edgeBrush(selected, dark), shape)
+			.border(MegaGlassDefaults.EdgeWidth, if (LocalMegaDesign.current.liquidAll && !selected) liquidEdge(dark) else MegaFrost.edgeBrush(selected, dark), shape)
 			.clip(shape)
 	}
 	val color = MegaGlassDefaults.containerColor(selected).compositeOver(MaterialTheme.colorScheme.background)

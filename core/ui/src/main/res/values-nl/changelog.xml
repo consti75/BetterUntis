@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_1">
+        <item>Opgelost: met Liquid Glass wiebelt de selectie in de balk onderaan niet meer als de balk bij het scrollen krimpt of groeit</item>
+        <item>Het rooster is nu ook van glas: lessen zijn tegels van gekleurd glas, de weekdagen liggen op een glazen strook en de urenkolom zweeft, zodat de weken er bij het vegen onderdoor glijden</item>
+        <item>‘Meer’ met Liquid Glass: je profiel blijft als echt glas bovenaan staan en de pagina loopt eronderdoor. Kaarten hebben overal een gebogen glasrand, een fijne kleurrand en een zachte schaduw</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_0">
         <item>Liquid Glass in de hele app gaat nu veel verder: pagina’s lopen onder de kop door en lossen daar zacht op, en de ronde knoppen erin breken wat erachter langskomt</item>
         <item>Glas reageert nu op je vinger: het licht op, geeft mee en veert terug. Knoppen en chips zijn glazen capsules, pop-ups springen open en invoervensters zweven</item>

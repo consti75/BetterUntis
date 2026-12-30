@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_1">
+        <item>Fixed: with Liquid Glass, the selection in the bottom bar no longer wobbles when the bar shrinks or grows while scrolling</item>
+        <item>The timetable is now glass too: lessons are tiles of coloured glass, the weekdays sit on a glass strip and the hour column floats, so weeks slide beneath it when you swipe</item>
+        <item>“More” with Liquid Glass: your profile stays at the top as real glass and the page runs beneath it. Cards everywhere have a curved glass edge, a fine colour fringe and a soft shadow</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_0">
         <item>Liquid Glass in the whole app goes much further: pages now scroll beneath the header and melt away softly there, and the round buttons in it bend what passes behind them</item>
         <item>Glass now reacts to your finger: it lights up, gives way and springs back. Buttons and chips are glass capsules, pop-ups spring open and input windows float</item>

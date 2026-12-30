@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_1">
+        <item>Ispravljeno: uz Liquid Glass odabir u donjoj traci više se ne ljulja kad se traka pri pomicanju smanjuje ili raste</item>
+        <item>Raspored je sada također od stakla: sati su pločice od obojenog stakla, dani su na staklenoj traci, a stupac sa satima lebdi pa tjedni pri povlačenju klize ispod njega</item>
+        <item>„Više” uz Liquid Glass: tvoj profil ostaje na vrhu kao pravo staklo, a stranica prolazi ispod njega. Kartice posvuda imaju zaobljen stakleni rub, tanak obojeni obrub i meku sjenu</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_0">
         <item>Liquid Glass u cijeloj aplikaciji sada ide puno dalje: stranice prolaze ispod zaglavlja i ondje se meko rastapaju, a okrugli gumbi u njemu lome ono što prolazi iza njih</item>
         <item>Staklo sada reagira na tvoj prst: zasvijetli, popusti i odskoči natrag. Gumbi i čipovi su staklene kapsule, skočni prozori iskaču, a prozori za unos lebde</item>

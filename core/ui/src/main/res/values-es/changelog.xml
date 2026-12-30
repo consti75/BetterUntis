@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_1">
+        <item>Corregido: con Liquid Glass, la selección de la barra inferior ya no se tambalea cuando la barra se reduce o crece al desplazarse</item>
+        <item>El horario también es de cristal: las clases son fichas de cristal de color, los días están sobre una franja de cristal y la columna de horas flota, así que las semanas pasan por debajo al deslizar</item>
+        <item>«Más» con Liquid Glass: tu perfil se queda arriba como cristal real y la página pasa por debajo. Las tarjetas tienen un borde de cristal curvado, un fino halo de color y una sombra suave</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_0">
         <item>Liquid Glass en toda la app va mucho más lejos: las páginas pasan por debajo de la cabecera y se desvanecen suavemente, y sus botones redondos refractan lo que pasa por detrás</item>
         <item>El cristal reacciona a tu dedo: se ilumina, cede y rebota. Los botones y chips son cápsulas de cristal, las ventanas emergentes saltan y las ventanas de entrada flotan</item>

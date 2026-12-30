@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_1">
+        <item>已修复：使用 Liquid Glass 时，底栏在滚动中缩小或放大，选中标记不再晃动</item>
+        <item>课程表现在也是玻璃质感：课程是彩色玻璃块，星期位于玻璃条上，节次栏悬浮显示，左右滑动时各周会从其下方滑过</item>
+        <item>使用 Liquid Glass 的“更多”页面：你的个人资料以真实玻璃效果停留在顶部，页面从其下方滚过。所有卡片都有弧形玻璃边缘、细微彩边和柔和阴影</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_0">
         <item>整个应用使用 Liquid Glass 的效果大幅增强：页面会从标题栏下方滚过并柔和消散，标题栏中的圆形按钮会折射其后经过的内容</item>
         <item>玻璃现在会响应手指：发光、形变并回弹。按钮和标签变为玻璃胶囊，弹出窗口会弹跳展开，输入窗口悬浮显示</item>

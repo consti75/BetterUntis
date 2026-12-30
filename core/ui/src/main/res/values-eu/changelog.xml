@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_1">
+        <item>Konponduta: Liquid Glass-ekin, beheko barrako hautapena ez da gehiago dardaratzen barra korritzean txikitu edo hazten denean</item>
+        <item>Ordutegia ere beirazkoa da orain: eskolak kolorezko beirazko fitxak dira, asteko egunak beirazko zerrenda batean daude eta orduen zutabeak flotatzen du; asteak azpitik pasatzen dira hatza irristatzean</item>
+        <item>«Gehiago» Liquid Glass-ekin: zure profila goian geratzen da benetako beira gisa eta orria azpitik pasatzen da. Txartelek beirazko ertz kurbatua, kolore-ertz fina eta itzal leuna dituzte</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_0">
         <item>Aplikazio osoko Liquid Glass askoz urrunago doa: orriak goiburuaren azpitik pasatzen dira eta han leunki desagertzen dira, eta botoi biribilek atzean pasatzen dena errefraktatzen dute</item>
         <item>Beirak zure hatzari erantzuten dio: argitu, amore eman eta atzera egiten du. Botoiak eta txipak beirazko kapsulak dira, leiho gainerakorrak salto eginez irekitzen dira eta sarrera-leihoek flotatzen dute</item>

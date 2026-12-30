@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_1">
+        <item>Corrigé : avec Liquid Glass, la sélection dans la barre du bas ne tremble plus quand la barre rétrécit ou grandit au défilement</item>
+        <item>L’emploi du temps est aussi en verre : les cours sont des tuiles de verre coloré, les jours reposent sur une bande de verre et la colonne des heures flotte, les semaines glissent dessous</item>
+        <item>« Plus » avec Liquid Glass : ton profil reste en haut comme du vrai verre et la page défile dessous. Les cartes ont partout un bord de verre bombé, un fin liseré coloré et une ombre douce</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_0">
         <item>Liquid Glass dans toute l’app va beaucoup plus loin : les pages défilent sous l’en-tête et s’y estompent en douceur, et ses boutons ronds réfractent ce qui passe derrière</item>
         <item>Le verre réagit à ton doigt : il s’illumine, cède et rebondit. Boutons et puces sont des capsules de verre, les fenêtres jaillissent et les fenêtres de saisie flottent</item>

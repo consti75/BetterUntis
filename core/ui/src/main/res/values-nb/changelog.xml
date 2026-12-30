@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_1">
+        <item>Rettet: Med Liquid Glass vingler ikke valget i linjen nederst lenger når linjen krymper eller vokser ved rulling</item>
+        <item>Timeplanen er nå også av glass: timene er fliser av farget glass, ukedagene ligger på en glasstripe, og timekolonnen svever, så ukene glir under den når du sveiper</item>
+        <item>«Mer» med Liquid Glass: Profilen din blir stående øverst som ekte glass, og siden ruller under den. Kort har overalt en buet glasskant, en fin fargekant og en myk skygge</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_0">
         <item>Liquid Glass i hele appen går nå mye lenger: sidene ruller under toppen og løser seg mykt opp der, og de runde knappene bryter det som passerer bak dem</item>
         <item>Glasset reagerer nå på fingeren din: det lyser opp, gir etter og fjærer tilbake. Knapper og brikker er glasskapsler, vinduer spretter opp og inndatavinduer svever</item>

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_1">
+        <item>Behoben: Mit Liquid Glass wackelt die Auswahl in der Leiste unten nicht mehr, wenn die Leiste beim Scrollen schrumpft oder wächst</item>
+        <item>Der Stundenplan ist jetzt auch aus Glas: Stunden sind Kacheln aus farbigem Glas, die Wochentage liegen auf einem Glasstreifen, und die Stunden-Spalte schwebt, sodass die Wochen beim Wischen darunter durchgleiten</item>
+        <item>„Mehr“ mit Liquid Glass: Dein Profil bleibt als echtes Glas oben stehen, und die Seite läuft darunter durch. Karten haben überall einen gewölbten Glasrand, einen feinen Farbsaum und einen weichen Schatten</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_0">
         <item>Liquid Glass in der ganzen App geht jetzt viel weiter: Seiten laufen unter der Kopfzeile durch und lösen sich dort weich auf, und die runden Knöpfe darin brechen, was hinter ihnen vorbeizieht</item>
         <item>Das Glas reagiert jetzt auf deinen Finger: Es leuchtet auf, gibt nach und federt zurück. Knöpfe und Chips sind Glaskapseln, Pop-up-Fenster springen auf und Eingabefenster schweben</item>

@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_1">
+        <item>Düzeltildi: Liquid Glass açıkken, çubuk kaydırma sırasında küçülüp büyüdüğünde alttaki seçim artık sallanmıyor</item>
+        <item>Ders programı da artık camdan: dersler renkli cam karolar, günler cam bir şeridin üzerinde, saat sütunu ise havada duruyor; kaydırınca haftalar altından geçiyor</item>
+        <item>Liquid Glass ile “Daha fazla”: profilin gerçek cam olarak üstte kalıyor, sayfa altından kayıyor. Kartların her yerde kavisli cam kenarı, ince renk saçağı ve yumuşak gölgesi var</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_0">
         <item>Tüm uygulamada Liquid Glass artık çok daha ileri gidiyor: sayfalar başlığın altından kayıp orada yumuşakça eriyor, başlıktaki yuvarlak düğmeler de arkalarından geçeni kırıyor</item>
         <item>Cam artık parmağına tepki veriyor: parlıyor, esniyor ve geri yaylanıyor. Düğmeler ve çipler cam kapsüller, pencereler fırlayarak açılıyor, giriş pencereleri havada duruyor</item>

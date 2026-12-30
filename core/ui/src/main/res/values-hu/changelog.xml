@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_1">
+        <item>Javítva: Liquid Glass mellett az alsó sáv kijelölése már nem ugrál, amikor a sáv görgetéskor összemegy vagy megnő</item>
+        <item>Az órarend is üvegből van: az órák színes üveglapok, a napok üvegsávon vannak, az óraszámok oszlopa pedig lebeg, így lapozáskor a hetek alatta csúsznak el</item>
+        <item>„Továbbiak” Liquid Glass mellett: a profilod valódi üvegként fent marad, az oldal alatta fut. A kártyáknak mindenhol domború üvegszélük, finom színszegélyük és lágy árnyékuk van</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_0">
         <item>A Liquid Glass az egész alkalmazásban most sokkal messzebb megy: az oldalak a fejléc alatt futnak át, és ott lágyan elolvadnak, a kerek gombok pedig megtörik a mögöttük elhaladó tartalmat</item>
         <item>Az üveg most reagál az ujjadra: felfénylik, enged és visszarugózik. A gombok és címkék üvegkapszulák, a felugró ablakok kipattannak, a beviteli ablakok pedig lebegnek</item>

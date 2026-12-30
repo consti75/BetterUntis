@@ -8,6 +8,7 @@ import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -55,6 +56,11 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionInParent
@@ -107,6 +113,8 @@ data class MegaDesign(
 	val glassTint: Boolean = false,
 	/** Energiesparmodus (bzw. niedriger Akku): weniger Effekte, kürzere Übergänge (siehe MegaPowerSave.kt) */
 	val reducedEffects: Boolean = false,
+	/** „Liquid Glass“ der schwebenden Leiste (siehe MegaLiquidGlass.kt) */
+	val liquid: MegaLiquid = MegaLiquid(),
 ) {
 	/** Platz über der Navigationsleiste des Systems, den die schwebende Leiste belegt. */
 	val bottomBarSpace get() = MegaGlassDefaults.BarHeight + MegaGlassDefaults.BarBottomMargin + 8.dp
@@ -281,51 +289,182 @@ fun MegaPillBar(
 			.padding(start = 16.dp, end = 16.dp, bottom = MegaGlassDefaults.BarBottomMargin),
 		contentAlignment = Alignment.Center
 	) {
-		val shape = CircleShape
-		Box(
+		MegaPill(
+			items = items,
+			showLabels = showLabels,
 			modifier = Modifier
 				.widthIn(max = MegaGlassDefaults.BarInset * 2 + MegaGlassDefaults.SlotMaxWidth * items.size)
 				.fillMaxWidth()
-				.height(MegaGlassDefaults.BarHeight)
 				// Festtags-Optik: Zweige an den Ecken der Leiste
 				.megaSeasonSprig()
 				.megaSeasonSprig(atEnd = true)
+		)
+	}
+}
+
+/** Die Leiste selbst, ohne Abstände zum Bildschirmrand (auch für die Vorschau in den Einstellungen) */
+@Composable
+fun MegaPill(items: List<MegaPillItem>, modifier: Modifier = Modifier, showLabels: Boolean = LocalMegaDesign.current.barLabels) {
+	val shape = CircleShape
+	val design = LocalMegaDesign.current
+	val haze = LocalGlassHaze.current
+	val shaders = rememberLiquidShaders(design.liquidActive && haze != null)
+	val liquid = shaders != null && haze != null
+	val density = LocalDensity.current
+	val haptics = LocalHapticFeedback.current
+
+	// Wo jeder Knopf liegt, damit die Auswahl dorthin gleiten kann
+	val slots = remember { mutableStateMapOf<Int, IntRange>() }
+	val selectedIndex = items.indexOfFirst { it.selected }
+
+	// Finger auf der Leiste: Die Auswahl folgt ihm, beim Loslassen öffnet sich die Seite darunter
+	var dragX by remember { mutableStateOf<Float?>(null) }
+	val currentItems by rememberUpdatedState(items)
+	fun slotAt(x: Float): Int? = slots.entries
+		.filter { it.key in currentItems.indices }
+		.minByOrNull { kotlin.math.abs((it.value.first + it.value.last) / 2f - x) }?.key
+	val activeIndex by remember { derivedStateOf { dragX?.let(::slotAt) } }
+	val shownIndex = activeIndex ?: selectedIndex
+
+	Box(
+		modifier = modifier
+			.height(MegaGlassDefaults.BarHeight)
+			.then(if (liquid) Modifier.shadow(10.dp, shape, clip = false) else Modifier)
+	) {
+		val lens = if (liquid) rememberLens(slots[shownIndex], dragX) else null
+		if (liquid) LiquidBackground(shaders!!, haze!!, lens!!, Modifier.matchParentSize())
+		else Box(
+			Modifier
+				.matchParentSize()
 				.glassFill(MegaGlassDefaults.containerColor(), shape)
 				.border(MegaGlassDefaults.EdgeWidth, MegaGlassDefaults.borderBrush(), shape)
-		) {
-			BoxWithConstraints(
-				modifier = Modifier
-					.fillMaxSize()
-					.padding(horizontal = MegaGlassDefaults.BarInset)
-			) {
-				// Wo jeder Knopf liegt, damit die Auswahl dorthin gleiten kann
-				val slots = remember { mutableStateMapOf<Int, IntRange>() }
-				val weights = if (showLabels) pillLabelWeights(items.map { it.label }, maxWidth) else items.map { 1f }
-
-				SelectionIndicator(
-					span = slots[items.indexOfFirst { it.selected }],
-					modifier = Modifier.align(AbsoluteAlignment.CenterLeft)
+		)
+		BoxWithConstraints(
+			modifier = Modifier
+				.fillMaxSize()
+				.then(
+					if (liquid) Modifier.graphicsLayer {
+						// Nur solange sich die Linse bewegt – in Ruhe bleiben Symbole und Schrift ganz scharf
+						val lift = lens!!.lift.value
+						val rect = lens.rect(density.density)
+						renderEffect = if (lift > 0.01f && rect != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU)
+							shaders!!.lensEffect(density.density, design.liquid, rect, lift)
+						else null
+					} else Modifier
 				)
+				.padding(horizontal = MegaGlassDefaults.BarInset)
+				.then(
+					if (liquid && design.liquid.drag) Modifier.pointerInput(Unit) {
+						detectHorizontalDragGestures(
+							onDragStart = { dragX = it.x },
+							onDragCancel = { dragX = null },
+							onDragEnd = {
+								val item = dragX?.let(::slotAt)?.let(currentItems::getOrNull)
+								dragX = null
+								if (item != null && !item.selected) item.onClick()
+							},
+						) { change, _ ->
+							change.consume()
+							val before = dragX?.let(::slotAt)
+							dragX = change.position.x.coerceIn(0f, size.width.toFloat())
+							if (before != null && dragX?.let(::slotAt) != before) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+						}
+					} else Modifier
+				)
+		) {
+			val weights = if (showLabels) pillLabelWeights(items.map { it.label }, maxWidth) else items.map { 1f }
 
-				Row(
-					modifier = Modifier.fillMaxSize(),
-					verticalAlignment = Alignment.CenterVertically
-				) {
-					items.forEachIndexed { index, item ->
-						PillAction(
-							item = item,
-							weight = weights[index],
-							showLabel = showLabels,
-							modifier = Modifier.onPlaced { coordinates ->
-								val left = coordinates.positionInParent().x.roundToInt()
-								slots[index] = left until left + coordinates.size.width
-							}
-						)
-					}
+			if (!liquid) SelectionIndicator(
+				span = slots[selectedIndex],
+				modifier = Modifier.align(AbsoluteAlignment.CenterLeft)
+			)
+
+			Row(
+				modifier = Modifier.fillMaxSize(),
+				verticalAlignment = Alignment.CenterVertically
+			) {
+				items.forEachIndexed { index, item ->
+					PillAction(
+						item = item,
+						active = index == shownIndex,
+						liquid = liquid,
+						weight = weights[index],
+						showLabel = showLabels,
+						modifier = Modifier.onPlaced { coordinates ->
+							val left = coordinates.positionInParent().x.roundToInt()
+							slots[index] = left until left + coordinates.size.width
+						}
+					)
 				}
 			}
 		}
 	}
+}
+
+/** Lage der Auswahl-Linse in der Leiste; [lift] = 1, solange sie gezogen wird oder unterwegs ist */
+private class PillLens(
+	private val left: androidx.compose.runtime.State<Float>,
+	private val right: androidx.compose.runtime.State<Float>,
+	val lift: androidx.compose.runtime.State<Float>,
+	private val visible: Boolean,
+) {
+	fun rect(density: Float): Rect? {
+		if (!visible || right.value <= left.value) return null
+		val inset = MegaGlassDefaults.BarInset.value * density
+		val grow = 3f * density * lift.value
+		val top = (MegaGlassDefaults.BarHeight - MegaGlassDefaults.ActionHeight).value / 2 * density
+		return Rect(
+			inset + left.value - grow,
+			top - grow,
+			inset + right.value + grow,
+			top + MegaGlassDefaults.ActionHeight.value * density + grow,
+		)
+	}
+}
+
+/** Zwei Federn: Die vordere Kante eilt voraus, die hintere zieht nach – so streckt sich die Linse wie ein Tropfen. */
+@Composable
+private fun rememberLens(span: IntRange?, dragX: Float?): PillLens {
+	val width = ((span?.last ?: -1) + 1 - (span?.first ?: 0)).toFloat()
+	val targetLeft = if (dragX != null) dragX - width / 2 else (span?.first ?: 0).toFloat()
+	val last = remember { floatArrayOf(targetLeft) }
+	val toRight = remember(targetLeft) { (targetLeft >= last[0]).also { last[0] = targetLeft } }
+	fun edge(front: Boolean) = spring<Float>(dampingRatio = 0.78f, stiffness = if (dragX != null) 900f else if (front) 460f else 220f)
+	// Bis die Knöpfe ihren Platz haben, ist die Linse unsichtbar und springt dann direkt an ihren Platz
+	val placed = remember(span == null) { span != null }
+	val left = remember(placed) { androidx.compose.animation.core.Animatable(targetLeft) }
+	val right = remember(placed) { androidx.compose.animation.core.Animatable(targetLeft + width) }
+	androidx.compose.runtime.LaunchedEffect(left, targetLeft) { left.animateTo(targetLeft, edge(front = !toRight)) }
+	androidx.compose.runtime.LaunchedEffect(right, targetLeft + width) { right.animateTo(targetLeft + width, edge(front = toRight)) }
+	val moving by remember(left, right) {
+		derivedStateOf { kotlin.math.abs(left.value - left.targetValue) > 8f || kotlin.math.abs(right.value - right.targetValue) > 8f }
+	}
+	val lift = animateFloatAsState(if (dragX != null || moving) 1f else 0f, spring(dampingRatio = 0.9f, stiffness = 380f), label = "pillLensLift")
+	return remember(left, right, lift, placed) { PillLens(left.asState(), right.asState(), lift, placed) }
+}
+
+@Composable
+private fun LiquidBackground(shaders: MegaLiquidShaders, haze: HazeState, lens: PillLens, modifier: Modifier) {
+	val design = LocalMegaDesign.current
+	val scheme = MaterialTheme.colorScheme
+	val dark = MegaGlassDefaults.isDark()
+	val tint = if (design.glassTint) scheme.primaryContainer else scheme.surfaceContainer
+	val lensColor = scheme.primaryContainer.copy(alpha = 0.55f)
+	Box(
+		modifier
+			.graphicsLayer {
+				if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU && size.width > 0f)
+					renderEffect = shaders.glassEffect(size, density, design.liquid, dark, tint, lens.rect(density), lens.lift.value, lensColor)
+			}
+			.hazeEffect(haze) {
+				backgroundColor = scheme.background
+				tints = emptyList()
+				// 0 dp mag nicht jedes Handy
+				blurRadius = design.liquid.blur.coerceAtLeast(1.dp)
+				noiseFactor = 0f
+				inputScale = HazeInputScale.Auto
+			}
+	)
 }
 
 @Composable
@@ -349,11 +488,17 @@ private fun SelectionIndicator(span: IntRange?, modifier: Modifier = Modifier) {
 @Composable
 private fun RowScope.PillAction(
 	item: MegaPillItem,
+	active: Boolean,
+	liquid: Boolean,
 	weight: Float,
 	showLabel: Boolean,
 	modifier: Modifier = Modifier,
 ) {
-	val contentColor by animateColorAsState(MegaGlassDefaults.contentColor(item.selected), label = "pillContent")
+	val contentColor by animateColorAsState(
+		// Durch das klare Glas scheint mehr durch – darum die kräftigere Schriftfarbe
+		if (liquid && !active) MaterialTheme.colorScheme.onSurface else MegaGlassDefaults.contentColor(active),
+		label = "pillContent"
+	)
 	val interactionSource = remember { MutableInteractionSource() }
 	val haptics = LocalHapticFeedback.current
 

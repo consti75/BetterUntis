@@ -553,4 +553,24 @@
 	<string name="feature_settings_mega_ai_category_search">Beállítások keresése</string>
 	<string name="feature_settings_mega_ai_search">Okos beállításkeresés</string>
 	<string name="feature_settings_mega_ai_search_desc">Más szavakkal is megtalálja a beállításokat – pl. a „legyen csendben a telefon” megtalálja az órai némítást. „Legjobb találatok” néven jelennek meg</string>
+	<string name="feature_settings_mega_liquid_group">Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass">Liquid Glass sáv</string>
+	<string name="feature_settings_mega_liquid_glass_desc">Domború üveg, amely megtöri a mögötte lévő tartalmat, fényes élekkel és gombról gombra sikló lencsével</string>
+	<string name="feature_settings_mega_liquid_unsupported">Android 13 vagy újabb kell hozzá – ezen a telefonon marad a korábbi üveg</string>
+	<string name="feature_settings_mega_liquid_needs_blur">Csak bekapcsolt üveghomályosítással (fent) működik</string>
+	<string name="feature_settings_mega_liquid_preset_balanced">Kiegyensúlyozott</string>
+	<string name="feature_settings_mega_liquid_preset_clear">Tiszta</string>
+	<string name="feature_settings_mega_liquid_preset_tinted">Színezett</string>
+	<string name="feature_settings_mega_liquid_refraction">Fénytörés</string>
+	<string name="feature_settings_mega_liquid_refraction_desc">Mennyire hajlítja meg a perem a mögötte lévő tartalmat (%)</string>
+	<string name="feature_settings_mega_liquid_dispersion">Színes szegély</string>
+	<string name="feature_settings_mega_liquid_dispersion_desc">Szivárványos csillogás az ívelt széleken (%)</string>
+	<string name="feature_settings_mega_liquid_blur">Tejüveg-hatás</string>
+	<string name="feature_settings_mega_liquid_blur_desc">Mennyire homályos a sáv mögötti tartalom (dp)</string>
+	<string name="feature_settings_mega_liquid_tint">Árnyalás</string>
+	<string name="feature_settings_mega_liquid_tint_desc">Az erősebb árnyalással jobban látszanak az ikonok, a gyengébbel tisztább az üveg (%)</string>
+	<string name="feature_settings_mega_liquid_gloss">Csillogás</string>
+	<string name="feature_settings_mega_liquid_gloss_desc">Az éleken lévő fény erőssége (%)</string>
+	<string name="feature_settings_mega_liquid_drag">Váltás húzással</string>
+	<string name="feature_settings_mega_liquid_drag_desc">Húzd végig az ujjad a sávon, és engedd el a kívánt oldalnál</string>
 </resources>

@@ -943,4 +943,24 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_ai_category_search">Settings search</string>
     <string name="feature_settings_mega_ai_search">Smart settings search</string>
     <string name="feature_settings_mega_ai_search_desc">Also finds settings when you use other words – e.g. “phone should be quiet” finds muting during lessons. Shown as “Best matches”</string>
+    <string name="feature_settings_mega_liquid_group">Liquid Glass</string>
+    <string name="feature_settings_mega_liquid_glass">Liquid Glass bar</string>
+    <string name="feature_settings_mega_liquid_glass_desc">Curved glass that bends what is behind it, with highlights and a lens that glides from button to button</string>
+    <string name="feature_settings_mega_liquid_unsupported">Needs Android 13 or newer – this phone keeps the previous glass</string>
+    <string name="feature_settings_mega_liquid_needs_blur">Only works when glass blur (above) is on</string>
+    <string name="feature_settings_mega_liquid_preset_balanced">Balanced</string>
+    <string name="feature_settings_mega_liquid_preset_clear">Clear</string>
+    <string name="feature_settings_mega_liquid_preset_tinted">Tinted</string>
+    <string name="feature_settings_mega_liquid_refraction">Refraction</string>
+    <string name="feature_settings_mega_liquid_refraction_desc">How strongly the edge bends what is behind it (in %)</string>
+    <string name="feature_settings_mega_liquid_dispersion">Colour fringe</string>
+    <string name="feature_settings_mega_liquid_dispersion_desc">Rainbow shimmer on the bent edges (in %)</string>
+    <string name="feature_settings_mega_liquid_blur">Frosting</string>
+    <string name="feature_settings_mega_liquid_blur_desc">How blurred the content behind the bar looks (in dp)</string>
+    <string name="feature_settings_mega_liquid_tint">Tint</string>
+    <string name="feature_settings_mega_liquid_tint_desc">More tint makes the icons easier to read, less makes the glass clearer (in %)</string>
+    <string name="feature_settings_mega_liquid_gloss">Highlights</string>
+    <string name="feature_settings_mega_liquid_gloss_desc">Brightness of the light on the edges (in %)</string>
+    <string name="feature_settings_mega_liquid_drag">Slide to switch</string>
+    <string name="feature_settings_mega_liquid_drag_desc">Slide your finger along the bar and let go on the page you want</string>
 </resources>

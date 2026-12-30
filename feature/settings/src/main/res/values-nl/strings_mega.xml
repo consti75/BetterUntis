@@ -556,4 +556,24 @@
 	<string name="feature_settings_mega_ai_category_search">Instellingen zoeken</string>
 	<string name="feature_settings_mega_ai_search">Slim instellingen zoeken</string>
 	<string name="feature_settings_mega_ai_search_desc">Vindt instellingen ook met andere woorden – bijv. ‘telefoon moet stil zijn’ vindt het dempen tijdens de les. Ze verschijnen als ‘Beste resultaten’</string>
+	<string name="feature_settings_mega_liquid_group">Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass">Balk van Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass_desc">Gebogen glas dat de inhoud erachter breekt, met lichtranden en een lens die van knop naar knop glijdt</string>
+	<string name="feature_settings_mega_liquid_unsupported">Vereist Android 13 of nieuwer – deze telefoon houdt het vorige glas</string>
+	<string name="feature_settings_mega_liquid_needs_blur">Werkt alleen als de glasvervaging (hierboven) aan staat</string>
+	<string name="feature_settings_mega_liquid_preset_balanced">Gebalanceerd</string>
+	<string name="feature_settings_mega_liquid_preset_clear">Helder</string>
+	<string name="feature_settings_mega_liquid_preset_tinted">Getint</string>
+	<string name="feature_settings_mega_liquid_refraction">Lichtbreking</string>
+	<string name="feature_settings_mega_liquid_refraction_desc">Hoe sterk de rand de inhoud erachter buigt (in %)</string>
+	<string name="feature_settings_mega_liquid_dispersion">Kleurrand</string>
+	<string name="feature_settings_mega_liquid_dispersion_desc">Regenboogglans aan de gebogen randen (in %)</string>
+	<string name="feature_settings_mega_liquid_blur">Matheid</string>
+	<string name="feature_settings_mega_liquid_blur_desc">Hoe wazig de inhoud achter de balk is (in dp)</string>
+	<string name="feature_settings_mega_liquid_tint">Tint</string>
+	<string name="feature_settings_mega_liquid_tint_desc">Meer tint maakt de pictogrammen leesbaarder, minder maakt het glas helderder (in %)</string>
+	<string name="feature_settings_mega_liquid_gloss">Glans</string>
+	<string name="feature_settings_mega_liquid_gloss_desc">Helderheid van het licht op de randen (in %)</string>
+	<string name="feature_settings_mega_liquid_drag">Schuiven om te wisselen</string>
+	<string name="feature_settings_mega_liquid_drag_desc">Schuif je vinger over de balk en laat los bij de gewenste pagina</string>
 </resources>

@@ -926,4 +926,24 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_ai_category_search">Einstellungssuche</string>
     <string name="feature_settings_mega_ai_search">Schlaue Einstellungssuche</string>
     <string name="feature_settings_mega_ai_search_desc">Findet Einstellungen auch mit anderen Worten – z. B. findet „Handy soll leise sein“ das Stummschalten im Unterricht. Erscheinen als „Beste Treffer“</string>
+    <string name="feature_settings_mega_liquid_group">Liquid Glass</string>
+    <string name="feature_settings_mega_liquid_glass">Leiste aus Liquid Glass</string>
+    <string name="feature_settings_mega_liquid_glass_desc">Gewölbtes Glas, das den Inhalt dahinter bricht, mit Lichtkanten und einer Linse, die von Knopf zu Knopf gleitet</string>
+    <string name="feature_settings_mega_liquid_unsupported">Braucht Android 13 oder neuer – auf diesem Handy bleibt das bisherige Glas</string>
+    <string name="feature_settings_mega_liquid_needs_blur">Wirkt nur, wenn die Glas-Unschärfe (oben) an ist</string>
+    <string name="feature_settings_mega_liquid_preset_balanced">Ausgewogen</string>
+    <string name="feature_settings_mega_liquid_preset_clear">Klar</string>
+    <string name="feature_settings_mega_liquid_preset_tinted">Getönt</string>
+    <string name="feature_settings_mega_liquid_refraction">Lichtbrechung</string>
+    <string name="feature_settings_mega_liquid_refraction_desc">Wie stark der Rand den Inhalt dahinter verbiegt (in %)</string>
+    <string name="feature_settings_mega_liquid_dispersion">Farbsaum</string>
+    <string name="feature_settings_mega_liquid_dispersion_desc">Regenbogen-Schimmer an den gebogenen Kanten (in %)</string>
+    <string name="feature_settings_mega_liquid_blur">Milchigkeit</string>
+    <string name="feature_settings_mega_liquid_blur_desc">Wie verschwommen der Inhalt hinter der Leiste aussieht (in dp)</string>
+    <string name="feature_settings_mega_liquid_tint">Tönung</string>
+    <string name="feature_settings_mega_liquid_tint_desc">Mehr Tönung macht die Symbole besser lesbar, weniger macht das Glas klarer (in %)</string>
+    <string name="feature_settings_mega_liquid_gloss">Glanz</string>
+    <string name="feature_settings_mega_liquid_gloss_desc">Helligkeit des Lichts auf den Kanten (in %)</string>
+    <string name="feature_settings_mega_liquid_drag">Durch Ziehen wechseln</string>
+    <string name="feature_settings_mega_liquid_drag_desc">Finger über die Leiste ziehen und bei der gewünschten Seite loslassen</string>
 </resources>

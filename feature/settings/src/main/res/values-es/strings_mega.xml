@@ -520,4 +520,24 @@
 	<string name="feature_settings_mega_ai_category_search">Búsqueda de ajustes</string>
 	<string name="feature_settings_mega_ai_search">Búsqueda inteligente de ajustes</string>
 	<string name="feature_settings_mega_ai_search_desc">Encuentra ajustes aunque uses otras palabras: p. ej. «el móvil debe estar en silencio» encuentra el silencio durante las clases. Aparecen como «Mejores resultados»</string>
+	<string name="feature_settings_mega_liquid_group">Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass">Barra de Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass_desc">Vidrio curvo que refracta lo que hay detrás, con reflejos y una lente que se desliza de botón en botón</string>
+	<string name="feature_settings_mega_liquid_unsupported">Requiere Android 13 o posterior; este móvil conserva el vidrio anterior</string>
+	<string name="feature_settings_mega_liquid_needs_blur">Solo funciona con el desenfoque del vidrio (arriba) activado</string>
+	<string name="feature_settings_mega_liquid_preset_balanced">Equilibrado</string>
+	<string name="feature_settings_mega_liquid_preset_clear">Claro</string>
+	<string name="feature_settings_mega_liquid_preset_tinted">Tintado</string>
+	<string name="feature_settings_mega_liquid_refraction">Refracción</string>
+	<string name="feature_settings_mega_liquid_refraction_desc">Cuánto deforma el borde lo que hay detrás (en %)</string>
+	<string name="feature_settings_mega_liquid_dispersion">Halo de color</string>
+	<string name="feature_settings_mega_liquid_dispersion_desc">Brillo arcoíris en los bordes curvos (en %)</string>
+	<string name="feature_settings_mega_liquid_blur">Esmerilado</string>
+	<string name="feature_settings_mega_liquid_blur_desc">Lo borroso que se ve el contenido tras la barra (en dp)</string>
+	<string name="feature_settings_mega_liquid_tint">Tinte</string>
+	<string name="feature_settings_mega_liquid_tint_desc">Más tinte facilita leer los iconos; menos hace el vidrio más claro (en %)</string>
+	<string name="feature_settings_mega_liquid_gloss">Brillo</string>
+	<string name="feature_settings_mega_liquid_gloss_desc">Intensidad de la luz en los bordes (en %)</string>
+	<string name="feature_settings_mega_liquid_drag">Deslizar para cambiar</string>
+	<string name="feature_settings_mega_liquid_drag_desc">Desliza el dedo por la barra y suéltalo en la página que quieras</string>
 </resources>

@@ -499,4 +499,24 @@
 	<string name="feature_settings_mega_ai_category_search">Ayarlarda arama</string>
 	<string name="feature_settings_mega_ai_search">Akıllı ayar araması</string>
 	<string name="feature_settings_mega_ai_search_desc">Başka kelimelerle de ayarları bulur – ör. “telefon sessiz olsun” derste sessize almayı bulur. “En iyi sonuçlar” olarak görünür</string>
+	<string name="feature_settings_mega_liquid_group">Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass">Liquid Glass çubuk</string>
+	<string name="feature_settings_mega_liquid_glass_desc">Arkasındaki içeriği kıran kavisli cam; parlak kenarlar ve düğmeden düğmeye kayan bir mercekle</string>
+	<string name="feature_settings_mega_liquid_unsupported">Android 13 veya üstü gerekir; bu telefonda önceki cam kalır</string>
+	<string name="feature_settings_mega_liquid_needs_blur">Yalnızca cam bulanıklığı (yukarıda) açıkken çalışır</string>
+	<string name="feature_settings_mega_liquid_preset_balanced">Dengeli</string>
+	<string name="feature_settings_mega_liquid_preset_clear">Berrak</string>
+	<string name="feature_settings_mega_liquid_preset_tinted">Renkli</string>
+	<string name="feature_settings_mega_liquid_refraction">Kırılma</string>
+	<string name="feature_settings_mega_liquid_refraction_desc">Kenarın arkadaki içeriği ne kadar büktüğü (%)</string>
+	<string name="feature_settings_mega_liquid_dispersion">Renk saçağı</string>
+	<string name="feature_settings_mega_liquid_dispersion_desc">Kavisli kenarlarda gökkuşağı parıltısı (%)</string>
+	<string name="feature_settings_mega_liquid_blur">Buzlanma</string>
+	<string name="feature_settings_mega_liquid_blur_desc">Çubuğun arkasındaki içeriğin bulanıklığı (dp)</string>
+	<string name="feature_settings_mega_liquid_tint">Ton</string>
+	<string name="feature_settings_mega_liquid_tint_desc">Fazlası simgeleri okunaklı, azı camı daha berrak yapar (%)</string>
+	<string name="feature_settings_mega_liquid_gloss">Parlaklık</string>
+	<string name="feature_settings_mega_liquid_gloss_desc">Kenarlardaki ışığın parlaklığı (%)</string>
+	<string name="feature_settings_mega_liquid_drag">Kaydırarak geçiş</string>
+	<string name="feature_settings_mega_liquid_drag_desc">Parmağını çubukta kaydır ve istediğin sayfada bırak</string>
 </resources>

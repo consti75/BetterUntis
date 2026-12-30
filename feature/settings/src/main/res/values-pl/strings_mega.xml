@@ -563,4 +563,24 @@
 	<string name="feature_settings_mega_ai_category_search">Wyszukiwanie ustawień</string>
 	<string name="feature_settings_mega_ai_search">Inteligentne wyszukiwanie ustawień</string>
 	<string name="feature_settings_mega_ai_search_desc">Znajduje ustawienia także przy innych słowach – np. „telefon ma być cicho” znajdzie wyciszanie na lekcjach. Pojawiają się jako „Najlepsze wyniki”</string>
+	<string name="feature_settings_mega_liquid_group">Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass">Pasek z Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass_desc">Wypukłe szkło, które załamuje to, co za nim, z odblaskami i soczewką przesuwającą się między przyciskami</string>
+	<string name="feature_settings_mega_liquid_unsupported">Wymaga Androida 13 lub nowszego – na tym telefonie zostaje dotychczasowe szkło</string>
+	<string name="feature_settings_mega_liquid_needs_blur">Działa tylko przy włączonym rozmyciu szkła (powyżej)</string>
+	<string name="feature_settings_mega_liquid_preset_balanced">Wyważone</string>
+	<string name="feature_settings_mega_liquid_preset_clear">Przejrzyste</string>
+	<string name="feature_settings_mega_liquid_preset_tinted">Przyciemnione</string>
+	<string name="feature_settings_mega_liquid_refraction">Załamanie światła</string>
+	<string name="feature_settings_mega_liquid_refraction_desc">Jak mocno krawędź zagina to, co za nią (w %)</string>
+	<string name="feature_settings_mega_liquid_dispersion">Kolorowa obwódka</string>
+	<string name="feature_settings_mega_liquid_dispersion_desc">Tęczowy połysk na zakrzywionych krawędziach (w %)</string>
+	<string name="feature_settings_mega_liquid_blur">Zmrożenie</string>
+	<string name="feature_settings_mega_liquid_blur_desc">Jak rozmyta jest treść za paskiem (w dp)</string>
+	<string name="feature_settings_mega_liquid_tint">Przyciemnienie</string>
+	<string name="feature_settings_mega_liquid_tint_desc">Mocniejsze poprawia czytelność ikon, słabsze daje czystsze szkło (w %)</string>
+	<string name="feature_settings_mega_liquid_gloss">Połysk</string>
+	<string name="feature_settings_mega_liquid_gloss_desc">Jasność światła na krawędziach (w %)</string>
+	<string name="feature_settings_mega_liquid_drag">Przeciągnij, aby zmienić</string>
+	<string name="feature_settings_mega_liquid_drag_desc">Przesuń palcem po pasku i puść na wybranej stronie</string>
 </resources>

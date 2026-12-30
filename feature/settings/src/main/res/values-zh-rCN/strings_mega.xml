@@ -507,4 +507,24 @@
 	<string name="feature_settings_mega_ai_category_search">设置搜索</string>
 	<string name="feature_settings_mega_ai_search">智能设置搜索</string>
 	<string name="feature_settings_mega_ai_search_desc">换种说法也能找到设置——例如“手机要静音”会找到上课时自动静音。以“最佳匹配”显示</string>
+	<string name="feature_settings_mega_liquid_group">Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass">Liquid Glass 导航栏</string>
+	<string name="feature_settings_mega_liquid_glass_desc">弧形玻璃会折射后方内容，带有高光边缘和在按钮之间滑动的透镜</string>
+	<string name="feature_settings_mega_liquid_unsupported">需要 Android 13 或更高版本——此手机将保留原来的玻璃效果</string>
+	<string name="feature_settings_mega_liquid_needs_blur">仅在开启玻璃模糊（上方）时生效</string>
+	<string name="feature_settings_mega_liquid_preset_balanced">均衡</string>
+	<string name="feature_settings_mega_liquid_preset_clear">清透</string>
+	<string name="feature_settings_mega_liquid_preset_tinted">着色</string>
+	<string name="feature_settings_mega_liquid_refraction">折射</string>
+	<string name="feature_settings_mega_liquid_refraction_desc">边缘弯曲后方内容的程度（%）</string>
+	<string name="feature_settings_mega_liquid_dispersion">色散</string>
+	<string name="feature_settings_mega_liquid_dispersion_desc">弯曲边缘的彩虹光泽（%）</string>
+	<string name="feature_settings_mega_liquid_blur">磨砂程度</string>
+	<string name="feature_settings_mega_liquid_blur_desc">导航栏后方内容的模糊程度（dp）</string>
+	<string name="feature_settings_mega_liquid_tint">着色强度</string>
+	<string name="feature_settings_mega_liquid_tint_desc">越高图标越清晰，越低玻璃越通透（%）</string>
+	<string name="feature_settings_mega_liquid_gloss">高光</string>
+	<string name="feature_settings_mega_liquid_gloss_desc">边缘光线的亮度（%）</string>
+	<string name="feature_settings_mega_liquid_drag">滑动切换</string>
+	<string name="feature_settings_mega_liquid_drag_desc">手指沿导航栏滑动，在想要的页面松开</string>
 </resources>

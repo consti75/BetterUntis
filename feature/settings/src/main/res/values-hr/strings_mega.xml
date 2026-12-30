@@ -490,4 +490,24 @@
 	<string name="feature_settings_mega_ai_category_search">Pretraživanje postavki</string>
 	<string name="feature_settings_mega_ai_search">Pametno pretraživanje postavki</string>
 	<string name="feature_settings_mega_ai_search_desc">Pronalazi postavke i kad koristiš druge riječi – npr. „mobitel treba biti tih” pronalazi utišavanje tijekom nastave. Prikazuju se kao „Najbolji rezultati”</string>
+	<string name="feature_settings_mega_liquid_group">Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass">Traka od Liquid Glassa</string>
+	<string name="feature_settings_mega_liquid_glass_desc">Zaobljeno staklo koje lomi sadržaj iza sebe, s odsjajima i lećom koja klizi od gumba do gumba</string>
+	<string name="feature_settings_mega_liquid_unsupported">Potreban je Android 13 ili noviji – na ovom mobitelu ostaje dosadašnje staklo</string>
+	<string name="feature_settings_mega_liquid_needs_blur">Radi samo kad je zamućenje stakla (gore) uključeno</string>
+	<string name="feature_settings_mega_liquid_preset_balanced">Uravnoteženo</string>
+	<string name="feature_settings_mega_liquid_preset_clear">Prozirno</string>
+	<string name="feature_settings_mega_liquid_preset_tinted">Tonirano</string>
+	<string name="feature_settings_mega_liquid_refraction">Lom svjetlosti</string>
+	<string name="feature_settings_mega_liquid_refraction_desc">Koliko rub savija sadržaj iza sebe (u %)</string>
+	<string name="feature_settings_mega_liquid_dispersion">Obojeni rub</string>
+	<string name="feature_settings_mega_liquid_dispersion_desc">Dugin sjaj na savijenim rubovima (u %)</string>
+	<string name="feature_settings_mega_liquid_blur">Mliječnost</string>
+	<string name="feature_settings_mega_liquid_blur_desc">Koliko je sadržaj iza trake zamućen (u dp)</string>
+	<string name="feature_settings_mega_liquid_tint">Toniranje</string>
+	<string name="feature_settings_mega_liquid_tint_desc">Više toniranja čini ikone čitljivijima, manje čini staklo prozirnijim (u %)</string>
+	<string name="feature_settings_mega_liquid_gloss">Sjaj</string>
+	<string name="feature_settings_mega_liquid_gloss_desc">Svjetlina svjetla na rubovima (u %)</string>
+	<string name="feature_settings_mega_liquid_drag">Povuci za promjenu</string>
+	<string name="feature_settings_mega_liquid_drag_desc">Povuci prstom po traci i pusti na željenoj stranici</string>
 </resources>

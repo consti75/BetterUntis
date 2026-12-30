@@ -60,6 +60,7 @@ import com.sapuseven.untis.core.datastore.model.PeriodTransition
 import com.sapuseven.untis.core.domain.navigation.FeatureRoute
 import com.sapuseven.untis.core.model.timetable.ElementType
 import com.sapuseven.untis.core.ui.mega.LocalGlassHaze
+import com.sapuseven.untis.core.ui.mega.liquidActive
 import com.sapuseven.untis.core.ui.mega.LocalMegaBarState
 import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
 import com.sapuseven.untis.core.ui.mega.MegaBarState
@@ -136,7 +137,7 @@ fun AppNavHost(
 	val megaBarState = remember { MegaBarState() }
 	val hazeState = rememberHazeState()
 	// Unschärfe 0 = aus (wie der Schalter „Glas-Unschärfe“)
-	val blur = megaDesign.glassBlur && megaDesign.glassBlurRadius > 0.dp
+	val blur = (megaDesign.glassBlur && megaDesign.glassBlurRadius > 0.dp) || megaDesign.liquidActive
 
 	// Neues Design: Seite der Leiste, die gerade über dem Stundenplan liegt (null = Stundenplan selbst)
 	val overlayTabState = rememberSaveable { mutableStateOf<MegaTab?>(null) }

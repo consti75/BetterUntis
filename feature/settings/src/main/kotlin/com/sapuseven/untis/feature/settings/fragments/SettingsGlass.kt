@@ -2,7 +2,6 @@ package com.sapuseven.untis.feature.settings.fragments
 
 import android.widget.Toast
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,14 +10,15 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -41,11 +41,14 @@ import com.sapuseven.compose.protostore.ui.preferences.SliderPreference
 import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
 import com.sapuseven.untis.core.datastore.model.GlassColorMode
 import com.sapuseven.untis.core.datastore.model.UserSettings
+import com.sapuseven.untis.core.ui.mega.LocalGlassHaze
 import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
+import com.sapuseven.untis.core.ui.mega.MegaPill
+import com.sapuseven.untis.core.ui.mega.MegaPillItem
+import com.sapuseven.untis.core.ui.mega.liquidActive
+import com.sapuseven.untis.core.ui.mega.megaLiquidSupported
 import com.sapuseven.untis.core.ui.mega.MegaGlassColorDefaults
-import com.sapuseven.untis.core.ui.mega.MegaGlassDefaults
 import com.sapuseven.untis.core.ui.mega.glassCard
-import com.sapuseven.untis.core.ui.mega.glassFill
 import com.sapuseven.untis.core.ui.mega.megaBackdrop
 import com.sapuseven.untis.core.ui.mega.megaDesignOf
 import com.sapuseven.untis.core.ui.timetable.SubjectPalettes
@@ -92,6 +95,113 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 			onValueChange = { megaGlassBlur = it }
 		)
 
+	}
+
+	// Liquid Glass der schwebenden Leiste: braucht Android 13 und die Glas-Unschärfe
+	PreferenceGroup(stringResource(R.string.feature_settings_mega_liquid_group)) {
+		val available = megaLiquidSupported && settings?.megaGlassBlur != false
+		SwitchPreference(
+			title = { Text(stringResource(R.string.feature_settings_mega_liquid_glass)) },
+			modifier = Modifier.searchTarget(R.string.feature_settings_mega_liquid_glass),
+			summary = {
+				Text(
+					stringResource(
+						when {
+							!megaLiquidSupported -> R.string.feature_settings_mega_liquid_unsupported
+							settings?.megaGlassBlur == false -> R.string.feature_settings_mega_liquid_needs_blur
+							else -> R.string.feature_settings_mega_liquid_glass_desc
+						}
+					)
+				)
+			},
+			settingsDataSource = data,
+			value = { it.megaLiquidGlass },
+			onValueChange = { megaLiquidGlass = it }
+		)
+		if (available && settings?.megaLiquidGlass != false) {
+			Row(
+				horizontalArrangement = Arrangement.spacedBy(8.dp),
+				modifier = Modifier
+					.fillMaxWidth()
+					.padding(horizontal = 16.dp, vertical = 4.dp)
+			) {
+				LiquidPreset.entries.forEach { preset ->
+					FilterChip(
+						selected = settings?.let(preset::matches) == true,
+						onClick = { scope.launch { data.updateSettings { preset.applyTo(this) } } },
+						label = { Text(stringResource(preset.label), maxLines = 1) }
+					)
+				}
+			}
+			SliderPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_liquid_refraction)) },
+				summary = { Text(stringResource(R.string.feature_settings_mega_liquid_refraction_desc)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_liquid_refraction),
+				valueRange = 0f..100f,
+				steps = 19,
+				showSeekBarValue = true,
+				settingsDataSource = data,
+				value = { it.megaLiquidRefraction.toFloat() },
+				onValueChange = { megaLiquidRefraction = it.roundToInt() }
+			)
+
+			SliderPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_liquid_dispersion)) },
+				summary = { Text(stringResource(R.string.feature_settings_mega_liquid_dispersion_desc)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_liquid_dispersion),
+				valueRange = 0f..100f,
+				steps = 19,
+				showSeekBarValue = true,
+				settingsDataSource = data,
+				value = { it.megaLiquidDispersion.toFloat() },
+				onValueChange = { megaLiquidDispersion = it.roundToInt() }
+			)
+
+			SliderPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_liquid_blur)) },
+				summary = { Text(stringResource(R.string.feature_settings_mega_liquid_blur_desc)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_liquid_blur),
+				valueRange = 0f..20f,
+				steps = 19,
+				showSeekBarValue = true,
+				settingsDataSource = data,
+				value = { it.megaLiquidBlur.toFloat() },
+				onValueChange = { megaLiquidBlur = it.roundToInt() }
+			)
+
+			SliderPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_liquid_tint)) },
+				summary = { Text(stringResource(R.string.feature_settings_mega_liquid_tint_desc)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_liquid_tint),
+				valueRange = 0f..80f,
+				steps = 15,
+				showSeekBarValue = true,
+				settingsDataSource = data,
+				value = { it.megaLiquidTint.toFloat() },
+				onValueChange = { megaLiquidTint = it.roundToInt() }
+			)
+
+			SliderPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_liquid_gloss)) },
+				summary = { Text(stringResource(R.string.feature_settings_mega_liquid_gloss_desc)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_liquid_gloss),
+				valueRange = 0f..100f,
+				steps = 19,
+				showSeekBarValue = true,
+				settingsDataSource = data,
+				value = { it.megaLiquidGloss.toFloat() },
+				onValueChange = { megaLiquidGloss = it.roundToInt() }
+			)
+
+			SwitchPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_liquid_drag)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_liquid_drag),
+				summary = { Text(stringResource(R.string.feature_settings_mega_liquid_drag_desc)) },
+				settingsDataSource = data,
+				value = { it.megaLiquidDrag },
+				onValueChange = { megaLiquidDrag = it }
+			)
+		}
 	}
 
 	// Energiesparmodus: weniger Effekte (Glas-Unschärfe aus, kürzere Übergänge)
@@ -245,6 +355,13 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 						clearMegaGlassRim()
 						clearMegaGlassColorStrength()
 						clearMegaGlassTint()
+						clearMegaLiquidGlass()
+						clearMegaLiquidRefraction()
+						clearMegaLiquidDispersion()
+						clearMegaLiquidBlur()
+						clearMegaLiquidTint()
+						clearMegaLiquidGloss()
+						clearMegaLiquidDrag()
 					}
 					Toast.makeText(context, R.string.feature_settings_mega_glass_reset_done, Toast.LENGTH_SHORT).show()
 				}
@@ -261,6 +378,26 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 fun SettingsGlassPreview(viewModel: SettingsViewModel) {
 	val settings by viewModel.userSettingsDataSource.getSettings().collectAsState(initial = null)
 	GlassPreview(settings)
+}
+
+/** Fertige Mischungen für das Liquid Glass */
+private enum class LiquidPreset(
+	val label: Int, val refraction: Int, val dispersion: Int, val blur: Int, val tint: Int, val gloss: Int,
+) {
+	BALANCED(R.string.feature_settings_mega_liquid_preset_balanced, 60, 25, 6, 40, 60),
+	CLEAR(R.string.feature_settings_mega_liquid_preset_clear, 80, 40, 2, 15, 80),
+	TINTED(R.string.feature_settings_mega_liquid_preset_tinted, 45, 10, 12, 65, 45);
+
+	fun matches(s: UserSettings) = s.megaLiquidRefraction == refraction && s.megaLiquidDispersion == dispersion &&
+		s.megaLiquidBlur == blur && s.megaLiquidTint == tint && s.megaLiquidGloss == gloss
+
+	fun applyTo(s: UserSettings.Builder) {
+		s.megaLiquidRefraction = refraction
+		s.megaLiquidDispersion = dispersion
+		s.megaLiquidBlur = blur
+		s.megaLiquidTint = tint
+		s.megaLiquidGloss = gloss
+	}
 }
 
 private fun Int.withDefault(has: Boolean, default: Int) = if (has) this else default
@@ -327,38 +464,19 @@ private fun GlassPreview(settings: UserSettings?) {
 					)
 				}
 			}
-			// Schwebende Leiste wie unten in der App
-			Row(
-				horizontalArrangement = Arrangement.SpaceEvenly,
-				verticalAlignment = Alignment.CenterVertically,
-				modifier = Modifier
-					.align(Alignment.BottomCenter)
-					.padding(horizontal = 28.dp, vertical = 14.dp)
-					.fillMaxWidth()
-					.height(48.dp)
-					.glassFill(MegaGlassDefaults.containerColor(), CircleShape, haze = if (design.glassBlur) haze else null)
-					.border(MegaGlassDefaults.EdgeWidth, MegaGlassDefaults.borderBrush(), CircleShape)
-			) {
-				listOf(R.drawable.settings_timetable, R.drawable.settings_teacher_lateness, R.drawable.settings_timetable_format_paint).forEachIndexed { i, icon ->
-					Box(
-						contentAlignment = Alignment.Center,
-						modifier = Modifier
-							.height(36.dp)
-							.then(
-								if (i == 0) Modifier
-									.background(MegaGlassDefaults.containerColor(selected = true), CircleShape)
-									.border(MegaGlassDefaults.EdgeWidth, MegaGlassDefaults.borderBrush(selected = true), CircleShape)
-								else Modifier
-							)
-							.padding(horizontal = 18.dp)
-					) {
-						Icon(
-							painterResource(icon),
-							contentDescription = null,
-							tint = MegaGlassDefaults.contentColor(i == 0)
-						)
-					}
-				}
+			// Dieselbe Leiste wie unten in der App – zum Antippen und Ziehen
+			var selected by remember { mutableIntStateOf(0) }
+			CompositionLocalProvider(LocalGlassHaze provides if (design.glassBlur && (design.liquidActive || design.glassBlurRadius > 0.dp)) haze else null) {
+				MegaPill(
+					items = listOf(R.drawable.settings_timetable, R.drawable.settings_teacher_lateness, R.drawable.settings_timetable_format_paint).mapIndexed { i, icon ->
+						MegaPillItem(painterResource(icon), "", selected == i) { selected = i }
+					},
+					showLabels = false,
+					modifier = Modifier
+						.align(Alignment.BottomCenter)
+						.padding(horizontal = 28.dp, vertical = 10.dp)
+						.fillMaxWidth()
+				)
 			}
 		}
 	}

@@ -29,6 +29,15 @@ fun megaDesignOf(settings: UserSettings?): MegaDesign {
 		glassRim = settings.megaGlassRim.coerceIn(0, 100) / 100f,
 		glassColorStrength = settings.megaGlassColorStrength.coerceIn(0, 200) / 100f,
 		glassTint = settings.megaGlassTint,
+		liquid = MegaLiquid(
+			enabled = settings.megaLiquidGlass,
+			refraction = settings.megaLiquidRefraction.coerceIn(0, 100) / 100f,
+			dispersion = settings.megaLiquidDispersion.coerceIn(0, 100) / 100f,
+			blur = settings.megaLiquidBlur.coerceIn(0, 20).dp,
+			tint = settings.megaLiquidTint.coerceIn(0, 80) / 100f,
+			gloss = settings.megaLiquidGloss.coerceIn(0, 100) / 100f,
+			drag = settings.megaLiquidDrag,
+		),
 	)
 }
 

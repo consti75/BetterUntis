@@ -511,4 +511,24 @@
 	<string name="feature_settings_mega_ai_category_search">Ezarpenen bilaketa</string>
 	<string name="feature_settings_mega_ai_search">Ezarpenen bilaketa adimenduna</string>
 	<string name="feature_settings_mega_ai_search_desc">Ezarpenak beste hitz batzuekin ere aurkitzen ditu – adib. «mugikorrak isilik egon behar du» bilaketak klaseetako isilaraztea aurkitzen du. «Emaitza onenak» gisa agertzen dira</string>
+	<string name="feature_settings_mega_liquid_group">Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass">Liquid Glass barra</string>
+	<string name="feature_settings_mega_liquid_glass_desc">Beira kurbatua, atzekoa errefraktatzen duena, distirekin eta botoitik botoira irristatzen den lente batekin</string>
+	<string name="feature_settings_mega_liquid_unsupported">Android 13 edo berriagoa behar du; telefono honek lehengo beira mantentzen du</string>
+	<string name="feature_settings_mega_liquid_needs_blur">Beiraren lausotzea (goian) aktibatuta dagoenean bakarrik dabil</string>
+	<string name="feature_settings_mega_liquid_preset_balanced">Orekatua</string>
+	<string name="feature_settings_mega_liquid_preset_clear">Garbia</string>
+	<string name="feature_settings_mega_liquid_preset_tinted">Tindatua</string>
+	<string name="feature_settings_mega_liquid_refraction">Errefrakzioa</string>
+	<string name="feature_settings_mega_liquid_refraction_desc">Ertzak atzekoa zenbat okertzen duen (%)</string>
+	<string name="feature_settings_mega_liquid_dispersion">Kolore-ertza</string>
+	<string name="feature_settings_mega_liquid_dispersion_desc">Ortzadar-distira ertz kurbatuetan (%)</string>
+	<string name="feature_settings_mega_liquid_blur">Izoztea</string>
+	<string name="feature_settings_mega_liquid_blur_desc">Barraren atzeko edukia zenbat lausotzen den (dp)</string>
+	<string name="feature_settings_mega_liquid_tint">Tindua</string>
+	<string name="feature_settings_mega_liquid_tint_desc">Tindu gehiagorekin ikonoak hobeto irakurtzen dira; gutxiagorekin beira garbiagoa da (%)</string>
+	<string name="feature_settings_mega_liquid_gloss">Distira</string>
+	<string name="feature_settings_mega_liquid_gloss_desc">Ertzetako argiaren distira (%)</string>
+	<string name="feature_settings_mega_liquid_drag">Irristatu aldatzeko</string>
+	<string name="feature_settings_mega_liquid_drag_desc">Irristatu hatza barran zehar eta askatu nahi duzun orrian</string>
 </resources>

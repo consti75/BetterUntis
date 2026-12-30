@@ -505,4 +505,24 @@
 	<string name="feature_settings_mega_ai_category_search">Поиск настроек</string>
 	<string name="feature_settings_mega_ai_search">Умный поиск настроек</string>
 	<string name="feature_settings_mega_ai_search_desc">Находит настройки и по другим словам — например, «телефон должен молчать» найдёт беззвучный режим на уроках. Показываются как «Лучшие совпадения»</string>
+	<string name="feature_settings_mega_liquid_group">Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass">Панель из Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass_desc">Выпуклое стекло, преломляющее то, что за ним, с бликами и линзой, скользящей от кнопки к кнопке</string>
+	<string name="feature_settings_mega_liquid_unsupported">Нужен Android 13 или новее – на этом телефоне останется прежнее стекло</string>
+	<string name="feature_settings_mega_liquid_needs_blur">Работает только при включённом размытии стекла (выше)</string>
+	<string name="feature_settings_mega_liquid_preset_balanced">Сбалансир.</string>
+	<string name="feature_settings_mega_liquid_preset_clear">Прозрачное</string>
+	<string name="feature_settings_mega_liquid_preset_tinted">Тонир.</string>
+	<string name="feature_settings_mega_liquid_refraction">Преломление</string>
+	<string name="feature_settings_mega_liquid_refraction_desc">Насколько край искажает то, что за ним (в %)</string>
+	<string name="feature_settings_mega_liquid_dispersion">Цветная кайма</string>
+	<string name="feature_settings_mega_liquid_dispersion_desc">Радужный отблеск на изогнутых краях (в %)</string>
+	<string name="feature_settings_mega_liquid_blur">Матовость</string>
+	<string name="feature_settings_mega_liquid_blur_desc">Насколько размыто содержимое за панелью (в dp)</string>
+	<string name="feature_settings_mega_liquid_tint">Тонировка</string>
+	<string name="feature_settings_mega_liquid_tint_desc">Чем сильнее, тем лучше видны значки; чем слабее, тем прозрачнее стекло (в %)</string>
+	<string name="feature_settings_mega_liquid_gloss">Блики</string>
+	<string name="feature_settings_mega_liquid_gloss_desc">Яркость света на краях (в %)</string>
+	<string name="feature_settings_mega_liquid_drag">Переключение перетаскиванием</string>
+	<string name="feature_settings_mega_liquid_drag_desc">Проведите пальцем по панели и отпустите на нужной странице</string>
 </resources>

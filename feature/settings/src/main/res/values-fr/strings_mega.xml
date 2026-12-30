@@ -500,4 +500,24 @@
 	<string name="feature_settings_mega_ai_category_search">Recherche dans les réglages</string>
 	<string name="feature_settings_mega_ai_search">Recherche intelligente des réglages</string>
 	<string name="feature_settings_mega_ai_search_desc">Trouve les réglages même avec d’autres mots – p. ex. « le téléphone doit être silencieux » trouve le mode silencieux pendant les cours. Ils apparaissent comme « Meilleurs résultats »</string>
+	<string name="feature_settings_mega_liquid_group">Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass">Barre en Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_glass_desc">Verre bombé qui déforme ce qui se trouve derrière, avec des reflets et une lentille qui glisse d’un bouton à l’autre</string>
+	<string name="feature_settings_mega_liquid_unsupported">Nécessite Android 13 ou plus récent – ce téléphone garde le verre précédent</string>
+	<string name="feature_settings_mega_liquid_needs_blur">Fonctionne seulement si le flou du verre (ci-dessus) est activé</string>
+	<string name="feature_settings_mega_liquid_preset_balanced">Équilibré</string>
+	<string name="feature_settings_mega_liquid_preset_clear">Clair</string>
+	<string name="feature_settings_mega_liquid_preset_tinted">Teinté</string>
+	<string name="feature_settings_mega_liquid_refraction">Réfraction</string>
+	<string name="feature_settings_mega_liquid_refraction_desc">À quel point le bord déforme ce qui est derrière (en %)</string>
+	<string name="feature_settings_mega_liquid_dispersion">Frange colorée</string>
+	<string name="feature_settings_mega_liquid_dispersion_desc">Reflet arc-en-ciel sur les bords courbés (en %)</string>
+	<string name="feature_settings_mega_liquid_blur">Givré</string>
+	<string name="feature_settings_mega_liquid_blur_desc">À quel point le contenu derrière la barre est flou (en dp)</string>
+	<string name="feature_settings_mega_liquid_tint">Teinte</string>
+	<string name="feature_settings_mega_liquid_tint_desc">Plus de teinte rend les icônes plus lisibles, moins rend le verre plus clair (en %)</string>
+	<string name="feature_settings_mega_liquid_gloss">Reflets</string>
+	<string name="feature_settings_mega_liquid_gloss_desc">Intensité de la lumière sur les bords (en %)</string>
+	<string name="feature_settings_mega_liquid_drag">Glisser pour changer</string>
+	<string name="feature_settings_mega_liquid_drag_desc">Fais glisser ton doigt sur la barre et relâche sur la page voulue</string>
 </resources>

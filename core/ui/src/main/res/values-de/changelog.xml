@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_1">
+        <item>Die Liquid-Glass-Leiste ist jetzt wirklich klar: Text dahinter bleibt in der Mitte scharf und zerfließt nur am gewölbten Rand, statt dass alles verschwimmt</item>
+        <item>Die Auswahl ist jetzt eine farblose Linse. Wer sie lieber farbig mag, nimmt den neuen Regler „Farbe der Auswahl“ unter Design → Glas-Optik</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_0">
         <item>Neu: Die Leiste unten ist jetzt echtes Liquid Glass – sie bricht den Inhalt dahinter, fängt das Licht ein, und die Auswahl gleitet wie ein Wassertropfen. Du kannst auch mit dem Finger über die Leiste ziehen (ab Android 13)</item>
         <item>Unter Design → Glas-Optik gibt es drei fertige Stile und Regler für Lichtbrechung, Farbsaum, Milchigkeit, Tönung und Glanz, mit Live-Vorschau. Auch das bisherige Glas lässt sich dort wieder einstellen</item>

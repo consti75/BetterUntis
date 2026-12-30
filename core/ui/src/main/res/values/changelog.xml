@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_1">
+        <item>The Liquid Glass bar is now truly clear: text behind it stays sharp in the middle and only melts away at the curved edge, instead of everything being blurred</item>
+        <item>The selection is now a colourless lens. If you prefer it in colour, use the new “Selection colour” slider under Theme → Glass look</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_0">
         <item>New: the bar at the bottom is now real Liquid Glass – it bends what is behind it, catches the light, and the selection glides like a drop of water. You can also slide your finger along the bar (Android 13 or newer)</item>
         <item>Under Theme → Glass look there are three ready-made styles plus sliders for refraction, colour fringe, frosting, tint and highlights, with a live preview. You can switch back to the previous glass there too</item>

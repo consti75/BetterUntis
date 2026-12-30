@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_1">
+        <item>Pasek Liquid Glass jest teraz naprawdę przejrzysty: tekst za nim pozostaje ostry pośrodku i rozpływa się tylko na zakrzywionej krawędzi, zamiast być cały rozmyty</item>
+        <item>Zaznaczenie to teraz bezbarwna soczewka. Jeśli wolisz kolorową, użyj nowego suwaka „Kolor zaznaczenia” w Motyw → Efekt szkła</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_0">
         <item>Nowość: dolny pasek to teraz prawdziwe Liquid Glass – załamuje to, co za nim, łapie światło, a wybór przesuwa się jak kropla wody. Możesz też przesuwać palcem po pasku (Android 13 lub nowszy)</item>
         <item>W Motyw → Efekt szkła znajdziesz trzy gotowe style oraz suwaki załamania światła, kolorowej obwódki, zmrożenia, przyciemnienia i połysku, z podglądem na żywo. Tam też wrócisz do poprzedniego szkła</item>

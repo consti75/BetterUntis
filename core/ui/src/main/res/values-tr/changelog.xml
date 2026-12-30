@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_1">
+        <item>Liquid Glass çubuk artık gerçekten berrak: arkasındaki metin ortada net kalır ve her şey bulanıklaşmak yerine yalnızca kavisli kenarda dağılır</item>
+        <item>Seçim artık renksiz bir mercek. Renkli olmasını istersen Tema → Cam görünümü altındaki yeni “Seçim rengi” ayarını kullan</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_0">
         <item>Yeni: alttaki çubuk artık gerçek Liquid Glass – arkasındakini kırar, ışığı yakalar ve seçim bir su damlası gibi kayar. Parmağını çubuk boyunca da kaydırabilirsin (Android 13 veya üstü)</item>
         <item>Tema → Cam görünümü altında üç hazır stil ile kırılma, renk saçağı, buzlanma, ton ve parlaklık ayarları canlı önizlemeyle bulunur. Önceki cama da oradan dönebilirsin</item>

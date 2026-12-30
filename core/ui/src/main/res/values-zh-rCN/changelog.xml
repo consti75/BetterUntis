@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_1">
+        <item>Liquid Glass 导航栏现在真正清透：后方文字在中间保持清晰，仅在弧形边缘处融化变形，而不是整体模糊</item>
+        <item>选中项现在是无色透镜。如果更喜欢彩色，可在“自定义 → 玻璃效果”中使用新的“选中项颜色”滑块</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_0">
         <item>新功能：底部导航栏现在是真正的 Liquid Glass——折射后方内容、捕捉光线，选中项如水滴般滑动。你也可以用手指沿导航栏滑动（Android 13 或更高版本）</item>
         <item>在“自定义 → 玻璃效果”中有三种现成风格，以及折射、色散、磨砂程度、着色强度和高光的滑块，并带实时预览。也可以在那里切换回原来的玻璃</item>

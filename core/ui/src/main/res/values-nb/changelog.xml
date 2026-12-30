@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_1">
+        <item>Liquid Glass-linjen er nå virkelig klar: teksten bak er skarp i midten og flyter bare ut ved den buede kanten, i stedet for at alt er uskarpt</item>
+        <item>Valget er nå en fargeløs linse. Vil du heller ha farge, bruker du den nye glidebryteren «Farge på valget» under Tilpasning → Glasseffekt</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_0">
         <item>Nytt: linjen nederst er nå ekte Liquid Glass – den bryter det som ligger bak, fanger lyset, og valget glir som en vanndråpe. Du kan også dra fingeren langs linjen (Android 13 eller nyere)</item>
         <item>Under Tilpasning → Glasseffekt finner du tre ferdige stiler og glidebrytere for lysbrytning, fargekant, frosting, toning og glans, med direkte forhåndsvisning. Der kan du også gå tilbake til det forrige glasset</item>

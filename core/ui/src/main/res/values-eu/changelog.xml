@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_1">
+        <item>Liquid Glass barra benetan gardena da orain: atzeko testua zorrotz ikusten da erdian eta ertz kurbatuan bakarrik urtzen da, dena lausotu beharrean</item>
+        <item>Hautapena kolorerik gabeko lente bat da orain. Koloretan nahiago baduzu, erabili «Hautapenaren kolorea» graduatzaile berria Pertsonalizazioa → Beira itxura atalean</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_0">
         <item>Berria: beheko barra benetako Liquid Glass da orain: atzekoa errefraktatzen du, argia hartzen du eta hautapena ur tanta baten moduan irristatzen da. Hatza barran zehar ere irrista dezakezu (Android 13 edo berriagoa)</item>
         <item>Pertsonalizazioa → Beira itxura atalean hiru estilo prest daude, eta errefrakzio, kolore-ertz, izozte, tindu eta distirarako graduatzaileak, zuzeneko aurrebistarekin. Lehengo beirara ere itzul zaitezke han</item>

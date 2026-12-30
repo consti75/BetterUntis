@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_1">
+        <item>La barra Liquid Glass ahora es realmente transparente: el texto de detrás se ve nítido en el centro y solo se deforma en el borde curvo, en lugar de verse todo borroso</item>
+        <item>La selección es ahora una lente incolora. Si la prefieres en color, usa el nuevo control «Color de la selección» en Tema → Efecto cristal</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_0">
         <item>Nuevo: la barra inferior es ahora auténtico Liquid Glass: refracta lo que hay detrás, capta la luz y la selección se desliza como una gota de agua. También puedes deslizar el dedo por la barra (Android 13 o posterior)</item>
         <item>En Tema → Efecto cristal hay tres estilos listos y controles para refracción, halo de color, esmerilado, tinte y brillo, con vista previa en directo. Ahí también puedes volver al cristal anterior</item>

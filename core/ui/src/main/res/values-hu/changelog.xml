@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_1">
+        <item>A Liquid Glass sáv most már valóban átlátszó: a mögötte lévő szöveg középen éles marad, és csak az ívelt peremen folyik szét, nem homályosodik el minden</item>
+        <item>A kijelölés mostantól színtelen lencse. Ha inkább színesen szeretnéd, használd az új „Kijelölés színe” csúszkát a Téma → Üveghatás alatt</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_0">
         <item>Új: az alsó sáv mostantól igazi Liquid Glass – megtöri a mögötte lévő tartalmat, megcsillan rajta a fény, a kijelölés pedig vízcseppként siklik. Az ujjadat is végighúzhatod a sávon (Android 13 vagy újabb)</item>
         <item>A Téma → Üveghatás alatt három kész stílus és csúszkák találhatók a fénytöréshez, színes szegélyhez, tejüveg-hatáshoz, árnyaláshoz és csillogáshoz, élő előnézettel. Ott a korábbi üvegre is visszaválthatsz</item>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_1">
+        <item>La barre Liquid Glass est maintenant vraiment transparente : le texte derrière reste net au centre et ne se déforme que sur le bord courbé, au lieu d’être entièrement flou</item>
+        <item>La sélection est maintenant une lentille incolore. Si tu la préfères en couleur, utilise le nouveau curseur « Couleur de la sélection » sous Personnalisation → Effet verre</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_0">
         <item>Nouveau : la barre du bas est désormais en vrai Liquid Glass – elle déforme ce qui est derrière, capte la lumière, et la sélection glisse comme une goutte d’eau. Tu peux aussi faire glisser ton doigt sur la barre (Android 13 ou plus récent)</item>
         <item>Sous Personnalisation → Effet verre, tu trouves trois styles prêts à l’emploi et des curseurs pour la réfraction, la frange colorée, le givré, la teinte et les reflets, avec aperçu en direct. Tu peux aussi y revenir au verre précédent</item>

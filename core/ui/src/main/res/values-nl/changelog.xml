@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_1">
+        <item>De Liquid Glass-balk is nu echt helder: tekst erachter blijft in het midden scherp en vervloeit alleen aan de gebogen rand, in plaats van dat alles wazig is</item>
+        <item>De selectie is nu een kleurloze lens. Heb je die liever in kleur, gebruik dan de nieuwe schuifregelaar ‘Kleur van de selectie’ onder Thema → Glaseffect</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_0">
         <item>Nieuw: de balk onderaan is nu echt Liquid Glass – hij breekt wat erachter zit, vangt het licht en de selectie glijdt als een waterdruppel. Je kunt ook met je vinger over de balk schuiven (Android 13 of nieuwer)</item>
         <item>Onder Thema → Glaseffect vind je drie kant-en-klare stijlen en schuifregelaars voor lichtbreking, kleurrand, matheid, tint en glans, met live voorbeeld. Je kunt daar ook terug naar het vorige glas</item>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_1">
+        <item>Traka Liquid Glass sada je doista prozirna: tekst iza nje ostaje oštar u sredini i razlijeva se samo na zaobljenom rubu, umjesto da sve bude mutno</item>
+        <item>Odabir je sada bezbojna leća. Ako je radije želiš u boji, koristi novi klizač „Boja odabira” pod Tema → Stakleni izgled</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_2_0">
         <item>Novo: traka na dnu sada je pravi Liquid Glass – lomi sadržaj iza sebe, hvata svjetlost, a odabir klizi poput kapi vode. Možeš i povući prstom po traci (Android 13 ili noviji)</item>
         <item>Pod Tema → Stakleni izgled nalaze se tri gotova stila i klizači za lom svjetlosti, obojeni rub, mliječnost, toniranje i sjaj, s pregledom uživo. Ondje se možeš vratiti i na dosadašnje staklo</item>

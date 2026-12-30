@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_0">
+        <item>Nieuw: de balk onderaan is nu echt Liquid Glass – hij breekt wat erachter zit, vangt het licht en de selectie glijdt als een waterdruppel. Je kunt ook met je vinger over de balk schuiven (Android 13 of nieuwer)</item>
+        <item>Onder Thema → Glaseffect vind je drie kant-en-klare stijlen en schuifregelaars voor lichtbreking, kleurrand, matheid, tint en glans, met live voorbeeld. Je kunt daar ook terug naar het vorige glas</item>
+        <item>Naar een andere week geveegd? Tik onderaan nog eens op ‘Rooster’ om meteen terug te gaan naar de huidige</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_1_0">
         <item>Nieuw voor de Duitse Oberstufe: bovenaan bij de cijfers kun je van cijfers 1–6 overschakelen op punten 0–15. Dan werkt alles met punten – invoeren, gemiddelde, kleuren, verdeling en ‘Wat heb ik nodig?’ – met het bijbehorende cijfer ernaast</item>
         <item>De schakelaar geldt per schooljaar: eerdere jaren blijven bij cijfers, een nieuw jaar neemt je laatste keuze over. Met punten staat elk semester op zichzelf, en per vak kies je of toetsen voor de helft of voor een derde tellen</item>

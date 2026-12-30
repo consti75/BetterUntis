@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_0">
+        <item>Új: az alsó sáv mostantól igazi Liquid Glass – megtöri a mögötte lévő tartalmat, megcsillan rajta a fény, a kijelölés pedig vízcseppként siklik. Az ujjadat is végighúzhatod a sávon (Android 13 vagy újabb)</item>
+        <item>A Téma → Üveghatás alatt három kész stílus és csúszkák találhatók a fénytöréshez, színes szegélyhez, tejüveg-hatáshoz, árnyaláshoz és csillogáshoz, élő előnézettel. Ott a korábbi üvegre is visszaválthatsz</item>
+        <item>Másik hétre lapoztál? Koppints lent újra az „Órarend” gombra, és rögtön visszajutsz az aktuálisra</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_1_0">
         <item>Új a német Oberstuféhoz: a jegyek tetején 1–6-os jegyekről 0–15 pontra válthatsz. Ekkor minden pontokkal működik – beírás, átlag, színek, eloszlás és „Mi kell nekem?” –, mellette a megfelelő jeggyel</item>
         <item>A kapcsoló tanévenként érvényes: a korábbi évek jegyekkel maradnak, az új tanév az utolsó választásodat veszi át. Pontoknál minden félév külön számít, és tantárgyanként megadhatod, hogy a dolgozatok a felét vagy a harmadát adják</item>

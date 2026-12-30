@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_0">
+        <item>Novo: traka na dnu sada je pravi Liquid Glass – lomi sadržaj iza sebe, hvata svjetlost, a odabir klizi poput kapi vode. Možeš i povući prstom po traci (Android 13 ili noviji)</item>
+        <item>Pod Tema → Stakleni izgled nalaze se tri gotova stila i klizači za lom svjetlosti, obojeni rub, mliječnost, toniranje i sjaj, s pregledom uživo. Ondje se možeš vratiti i na dosadašnje staklo</item>
+        <item>Prelistano na drugi tjedan? Ponovno dodirni „Raspored” na dnu i odmah se vraćaš na trenutačni</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_1_0">
         <item>Novo za njemačku Oberstufe: na vrhu ocjena možeš se prebaciti s ocjena 1–6 na bodove 0–15. Tada sve radi u bodovima – unos, prosjek, boje, raspodjela i „Što mi treba?” – s odgovarajućom ocjenom pokraj</item>
         <item>Prekidač vrijedi po školskoj godini: ranije godine ostaju na ocjenama, a nova godina preuzima tvoj posljednji odabir. S bodovima se svako polugodište računa zasebno, a za svaki predmet biraš računaju li se ispiti polovinu ili trećinu</item>

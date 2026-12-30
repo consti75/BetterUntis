@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_0">
+        <item>Yeni: alttaki çubuk artık gerçek Liquid Glass – arkasındakini kırar, ışığı yakalar ve seçim bir su damlası gibi kayar. Parmağını çubuk boyunca da kaydırabilirsin (Android 13 veya üstü)</item>
+        <item>Tema → Cam görünümü altında üç hazır stil ile kırılma, renk saçağı, buzlanma, ton ve parlaklık ayarları canlı önizlemeyle bulunur. Önceki cama da oradan dönebilirsin</item>
+        <item>Başka bir haftaya mı kaydırdın? Doğrudan güncel haftaya dönmek için alttaki “Ders programı”na tekrar dokun</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_1_0">
         <item>Alman Oberstufe için yeni: notların üst kısmında 1–6 notlardan 0–15 puana geçebilirsin. O zaman her şey puanla çalışır – giriş, ortalama, renkler, dağılım ve “Neye ihtiyacım var?” – yanında karşılık gelen notla</item>
         <item>Ayar öğretim yılına göre geçerlidir: önceki yıllar notlarla kalır, yeni yıl son seçimini devralır. Puanlarda her dönem ayrı sayılır ve her ders için sınavların yarı yarıya mı yoksa üçte bir mi sayılacağını seçersin</item>

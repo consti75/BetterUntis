@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_0">
+        <item>New: the bar at the bottom is now real Liquid Glass – it bends what is behind it, catches the light, and the selection glides like a drop of water. You can also slide your finger along the bar (Android 13 or newer)</item>
+        <item>Under Theme → Glass look there are three ready-made styles plus sliders for refraction, colour fringe, frosting, tint and highlights, with a live preview. You can switch back to the previous glass there too</item>
+        <item>Swiped to another week? Tap “Timetable” at the bottom again to go straight back to the current one</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_1_0">
         <item>New for the German Oberstufe: at the top of your grades you can switch from grades 1–6 to points 0–15. Everything then runs in points – entering, average, colours, distribution and “What do I need?” – with the matching grade next to it</item>
         <item>The switch applies per school year: older years stay in grades, a new year keeps your last choice. In points mode each half-year stands on its own, and per subject you choose whether written exams count half or one third</item>

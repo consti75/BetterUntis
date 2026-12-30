@@ -99,6 +99,7 @@ werden nicht an die Schule geschickt. Sie bleiben auf deinem Handy und sind in d
 - Mehrere Profile, Anmeldung per Passwort oder QR-Code, Demo-Modus ohne WebUntis-Zugang
 - Sicherung zum Exportieren und Importieren, auf Wunsch automatisch
 - Updates direkt in der App oder über Obtainium; nach jedem Update eine Liste „Was ist neu?“
+- Leiste unten in Liquid Glass mit einstellbarer Lichtbrechung, Tönung und Glanz (ab Android 13)
 - Optionale Glas-Optik, wählbares App-Symbol, hell, dunkel und OLED-Schwarz
 - 13 Sprachen
 

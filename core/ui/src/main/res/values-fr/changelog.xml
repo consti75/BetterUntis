@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_0">
+        <item>Nouveau : la barre du bas est désormais en vrai Liquid Glass – elle déforme ce qui est derrière, capte la lumière, et la sélection glisse comme une goutte d’eau. Tu peux aussi faire glisser ton doigt sur la barre (Android 13 ou plus récent)</item>
+        <item>Sous Personnalisation → Effet verre, tu trouves trois styles prêts à l’emploi et des curseurs pour la réfraction, la frange colorée, le givré, la teinte et les reflets, avec aperçu en direct. Tu peux aussi y revenir au verre précédent</item>
+        <item>Tu as glissé vers une autre semaine ? Appuie de nouveau sur « Emploi du temps » en bas pour revenir directement à la semaine actuelle</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_1_0">
         <item>Nouveau pour la « Oberstufe » allemande : en haut des notes, tu peux passer des notes 1–6 aux points 0–15. Tout fonctionne alors en points – saisie, moyenne, couleurs, répartition et « De quoi ai-je besoin ? » – avec la note correspondante à côté</item>
         <item>Le réglage vaut par année scolaire : les années précédentes restent en notes, une nouvelle année reprend ton dernier choix. En points, chaque semestre compte séparément, et pour chaque matière tu choisis si les contrôles comptent pour moitié ou pour un tiers</item>

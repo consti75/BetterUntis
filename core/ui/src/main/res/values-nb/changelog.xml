@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_0">
+        <item>Nytt: linjen nederst er nå ekte Liquid Glass – den bryter det som ligger bak, fanger lyset, og valget glir som en vanndråpe. Du kan også dra fingeren langs linjen (Android 13 eller nyere)</item>
+        <item>Under Tilpasning → Glasseffekt finner du tre ferdige stiler og glidebrytere for lysbrytning, fargekant, frosting, toning og glans, med direkte forhåndsvisning. Der kan du også gå tilbake til det forrige glasset</item>
+        <item>Sveipet til en annen uke? Trykk på «Timeplan» nederst en gang til for å gå rett tilbake til den gjeldende</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_1_0">
         <item>Nytt for den tyske Oberstufe: øverst i karakterene kan du bytte fra karakterer 1–6 til poeng 0–15. Da går alt i poeng – registrering, snitt, farger, fordeling og «Hva trenger jeg?» – med tilsvarende karakter ved siden av</item>
         <item>Bryteren gjelder per skoleår: tidligere år beholder karakterene, og et nytt år tar med seg det siste valget ditt. Med poeng står hvert halvår for seg selv, og for hvert fag velger du om prøver teller halvparten eller en tredjedel</item>

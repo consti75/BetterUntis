@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_0">
+        <item>Nuevo: la barra inferior es ahora auténtico Liquid Glass: refracta lo que hay detrás, capta la luz y la selección se desliza como una gota de agua. También puedes deslizar el dedo por la barra (Android 13 o posterior)</item>
+        <item>En Tema → Efecto cristal hay tres estilos listos y controles para refracción, halo de color, esmerilado, tinte y brillo, con vista previa en directo. Ahí también puedes volver al cristal anterior</item>
+        <item>¿Has pasado a otra semana? Toca otra vez «Horario» abajo para volver directamente a la actual</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_1_0">
         <item>Nuevo para la Oberstufe alemana: arriba, en las notas, puedes cambiar de notas 1–6 a puntos 0–15. Entonces todo funciona con puntos –introducir, media, colores, distribución y «¿Qué necesito?»–, con la nota correspondiente al lado</item>
         <item>El cambio vale por curso: los cursos anteriores siguen con notas y un curso nuevo conserva tu última elección. Con puntos, cada semestre cuenta por separado, y en cada asignatura eliges si los exámenes cuentan la mitad o un tercio</item>

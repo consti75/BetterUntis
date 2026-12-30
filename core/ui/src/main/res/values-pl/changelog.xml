@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_0">
+        <item>Nowość: dolny pasek to teraz prawdziwe Liquid Glass – załamuje to, co za nim, łapie światło, a wybór przesuwa się jak kropla wody. Możesz też przesuwać palcem po pasku (Android 13 lub nowszy)</item>
+        <item>W Motyw → Efekt szkła znajdziesz trzy gotowe style oraz suwaki załamania światła, kolorowej obwódki, zmrożenia, przyciemnienia i połysku, z podglądem na żywo. Tam też wrócisz do poprzedniego szkła</item>
+        <item>Przesunięto na inny tydzień? Dotknij ponownie „Plan lekcji” na dole, aby od razu wrócić do bieżącego</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_1_0">
         <item>Nowość dla niemieckiej Oberstufe: u góry w ocenach możesz przełączyć się z ocen 1–6 na punkty 0–15. Wtedy wszystko działa w punktach – wpisywanie, średnia, kolory, rozkład i „Czego potrzebuję?” – z odpowiednią oceną obok</item>
         <item>Przełącznik działa dla danego roku szkolnego: wcześniejsze lata pozostają przy ocenach, a nowy rok przejmuje ostatni wybór. Przy punktach każde półrocze liczy się osobno, a dla każdego przedmiotu wybierasz, czy sprawdziany liczą się w połowie, czy w jednej trzeciej</item>

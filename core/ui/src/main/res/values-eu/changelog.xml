@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_0">
+        <item>Berria: beheko barra benetako Liquid Glass da orain: atzekoa errefraktatzen du, argia hartzen du eta hautapena ur tanta baten moduan irristatzen da. Hatza barran zehar ere irrista dezakezu (Android 13 edo berriagoa)</item>
+        <item>Pertsonalizazioa → Beira itxura atalean hiru estilo prest daude, eta errefrakzio, kolore-ertz, izozte, tindu eta distirarako graduatzaileak, zuzeneko aurrebistarekin. Lehengo beirara ere itzul zaitezke han</item>
+        <item>Beste aste batera pasatu zara? Sakatu berriro behean «Ordutegia» uneko astera zuzenean itzultzeko</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_1_0">
         <item>Berria Alemaniako Oberstuferako: noten goialdean 1–6 notetatik 0–15 puntuetara alda dezakezu. Orduan dena puntuekin dabil –sartzea, batez bestekoa, koloreak, banaketa eta «Zer behar dut?»–, dagokion nota ondoan duela</item>
         <item>Aldaketa ikasturteka aplikatzen da: aurreko urteek notekin jarraitzen dute, eta urte berri batek zure azken aukera mantentzen du. Puntuekin seihileko bakoitza bere aldetik doa, eta irakasgai bakoitzean aukeratzen duzu azterketek erdia ala herena balio duten</item>

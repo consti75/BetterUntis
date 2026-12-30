@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_2_0">
+        <item>Neu: Die Leiste unten ist jetzt echtes Liquid Glass – sie bricht den Inhalt dahinter, fängt das Licht ein, und die Auswahl gleitet wie ein Wassertropfen. Du kannst auch mit dem Finger über die Leiste ziehen (ab Android 13)</item>
+        <item>Unter Design → Glas-Optik gibt es drei fertige Stile und Regler für Lichtbrechung, Farbsaum, Milchigkeit, Tönung und Glanz, mit Live-Vorschau. Auch das bisherige Glas lässt sich dort wieder einstellen</item>
+        <item>Auf eine andere Woche gewischt? Tippe unten noch einmal auf „Stundenplan“, und es geht direkt zurück zur aktuellen</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_1_0">
         <item>Neu für die Oberstufe: Oben bei den Noten kannst du von Noten 1–6 auf Punkte 0–15 umstellen. Dann läuft alles in Punkten – Eintragen, Schnitt, Farben, Verteilung und „Was brauche ich?“ – mit der passenden Note daneben</item>
         <item>Der Schalter gilt je Schuljahr: Ältere Jahre bleiben bei Noten, ein neues Jahr übernimmt deine letzte Wahl. Mit Punkten steht jedes Halbjahr für sich, und pro Fach stellst du ein, ob Klausuren die Hälfte oder ein Drittel zählen</item>

@@ -1,5 +1,19 @@
 package com.sapuseven.untis.feature.timetable.more
 
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.scrollable
+import kotlin.math.roundToInt
+import dev.chrisbanes.haze.HazeState
+import com.sapuseven.untis.core.ui.mega.liquidPanel
+import com.sapuseven.untis.core.ui.mega.liquidTouch
+import com.sapuseven.untis.core.ui.mega.liquidAll
 import androidx.compose.foundation.layout.add
 import com.sapuseven.untis.core.ui.mega.scrollEdge
 import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
@@ -100,6 +114,10 @@ internal fun MoreScreen(
 	val scroll = rememberScrollState()
 	// Liquid Glass: Beim Scrollen löst sich der Inhalt unter der Statusleiste weich auf
 	val edge = rememberPageBackdrop()
+	// Die Profil-Karte ist dann echtes Glas: Sie bleibt oben hängen, die Seite läuft darunter durch
+	val density = LocalDensity.current
+	var profileY by remember { mutableIntStateOf(0) }
+	var profileHeight by remember { mutableIntStateOf(with(density) { 84.dp.roundToPx() }) }
 
 	// MEGA Untis: „Mehr“ unten erneut angetippt → alle Untermenüs schließen und nach oben springen
 	val reselected = com.sapuseven.untis.core.ui.mega.LocalMegaBarState.current.moreReselected
@@ -155,7 +173,13 @@ internal fun MoreScreen(
 			)
 
 			// Profil
-			user?.let { u ->
+			if (edge != null) Spacer(
+				Modifier
+					.fillMaxWidth()
+					.height(if (user == null) 0.dp else with(density) { profileHeight.toDp() })
+					.onPlaced { profileY = it.positionInParent().y.roundToInt() }
+			)
+			else user?.let { u ->
 				ProfileCard(
 					name = u.displayName.ifBlank { u.name },
 					school = u.school.displayName,
@@ -244,7 +268,25 @@ internal fun MoreScreen(
 			Spacer(Modifier.height(LocalMegaDesign.current.bottomBarSpace + 8.dp))
 			Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
 		}
-		if (edge != null && scroll.value > 0) Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars.add(WindowInsets(top = 20.dp))).scrollEdge(edge))
+		if (edge != null && scroll.value > 0) Box(Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars.add(WindowInsets(top = 44.dp))).scrollEdge(edge))
+		if (edge != null) user?.let { u ->
+			val stop = WindowInsets.statusBars.getTop(density) + with(density) { 6.dp.roundToPx() }
+			Box(
+				Modifier
+					.offset { IntOffset(0, maxOf(profileY - scroll.value, stop)) }
+					// auch auf der Karte lässt sich die Seite scrollen
+					.scrollable(scroll, Orientation.Vertical, reverseDirection = true)
+					.onSizeChanged { profileHeight = it.height }
+					.padding(horizontal = 16.dp)
+			) {
+				ProfileCard(
+					name = u.displayName.ifBlank { u.name },
+					school = u.school.displayName,
+					onClick = onUserListClick,
+					backdrop = edge
+				)
+			}
+		}
 	}
 	}
 
@@ -320,16 +362,16 @@ private fun elementIcon(type: ElementType?): Int = when (type) {
 }
 
 @Composable
-private fun ProfileCard(name: String, school: String, onClick: () -> Unit) {
+private fun ProfileCard(name: String, school: String, onClick: () -> Unit, backdrop: HazeState? = null) {
 	val shape = RoundedCornerShape(28.dp)
 	val interaction = remember { MutableInteractionSource() }
 	Row(
 		verticalAlignment = Alignment.CenterVertically,
 		modifier = Modifier
 			.fillMaxWidth()
-			.pressScale(interaction, 0.98f)
+			.then(if (backdrop != null) Modifier.liquidTouch(shape, 1.03f) else Modifier.pressScale(interaction, 0.98f))
 			.megaSeasonCap(28.dp)
-			.glassCard(shape, selected = true, panel = true)
+			.then(if (backdrop != null) Modifier.liquidPanel(backdrop, 28.dp) else Modifier.glassCard(shape, selected = true, panel = true))
 			.clickable(interaction, ripple(), onClick = onClick)
 			.padding(16.dp)
 	) {
@@ -456,8 +498,11 @@ private fun IconBadge(icon: Painter) {
 		contentAlignment = Alignment.Center,
 		modifier = Modifier
 			.size(40.dp)
-			.clip(RoundedCornerShape(12.dp))
-			.background(megaSoftFill(0.14f))
+			.then(
+				// Liquid Glass: kleine Glasperle
+				if (LocalMegaDesign.current.liquidAll) Modifier.glassCard(CircleShape)
+				else Modifier.clip(RoundedCornerShape(12.dp)).background(megaSoftFill(0.14f))
+			)
 	) {
 		Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
 	}
@@ -468,7 +513,7 @@ private fun GlassTile(tile: Tile, modifier: Modifier = Modifier) {
 	val interaction = remember { MutableInteractionSource() }
 	Column(
 		modifier = modifier
-			.pressScale(interaction)
+			.then(if (LocalMegaDesign.current.liquidAll) Modifier.liquidTouch(RoundedCornerShape(24.dp), 1.05f) else Modifier.pressScale(interaction))
 			.glassCard(RoundedCornerShape(24.dp), panel = true)
 			.clickable(interaction, ripple(), onClick = tile.onClick)
 			.padding(16.dp)

@@ -2,6 +2,16 @@
 
 package com.sapuseven.untis.feature.timetable.weekview
 
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.foundation.layout.PaddingValues
+import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
+import com.sapuseven.untis.core.ui.mega.pageBackdrop
+import com.sapuseven.untis.core.ui.mega.liquidRim
+import com.sapuseven.untis.core.ui.mega.liquidPanel
+import com.sapuseven.untis.core.ui.mega.liquidAll
+import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
+import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
+import com.sapuseven.untis.core.ui.mega.LocalHeaderBackdrop
 import com.sapuseven.untis.core.ui.mega.megaSoftFill
 import com.sapuseven.untis.core.ui.mega.megaScreenColor
 import com.sapuseven.untis.core.ui.mega.glassCard
@@ -144,9 +154,16 @@ fun WeekViewHeaderDay(
 		modifier = Modifier
 			.padding(2.dp)
 			.clip(RoundedCornerShape(if (modern) 14.dp else 4.dp))
-			.conditional(modern && isToday) {
-				background(megaSoftFill(0.14f))
-			}
+			.then(
+				when {
+					!modern || !isToday -> Modifier
+					// heutiger Tag als Linse in der Akzentfarbe
+					LocalMegaDesign.current.liquidAll -> Modifier
+						.background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f))
+						.liquidRim(RoundedCornerShape(14.dp))
+					else -> Modifier.background(megaSoftFill(0.14f))
+				}
+			)
 			.ifNotNull(onClick) {
 				clickable { it(day) }
 			}
@@ -271,6 +288,8 @@ fun WeekViewSidebarLabelModern(
 	val shape = RoundedCornerShape(12.dp)
 	val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
 	val glass = com.sapuseven.untis.core.ui.mega.megaGlassEverywhere()
+	// Liquid Glass: Die ganze Spalte ist schon eine Glas-Kapsel, nur die laufende Stunde liegt als Linse darauf
+	val liquid = LocalMegaDesign.current.liquidAll
 	val showTimes = height >= MODERN_LABEL_TIMES_MIN_HEIGHT
 	val timeStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, lineHeight = 12.sp)
 
@@ -282,7 +301,8 @@ fun WeekViewSidebarLabelModern(
 			.padding(start = 4.dp, end = 2.dp, top = 2.dp, bottom = 2.dp)
 			.then(
 				// MEGA Untis: mit „Glas-Optik überall“ kleine Milchglas-Kästchen mit Lichtkante
-				if (glass) Modifier.glassCard(shape, selected = isNow, panel = true)
+				if (liquid && !isNow) Modifier
+				else if (glass) Modifier.glassCard(shape, selected = isNow, panel = true)
 				else Modifier
 					.background(
 						if (isNow) MaterialTheme.colorScheme.primaryContainer
@@ -971,7 +991,10 @@ fun <T> WeekView(
 
 	with(sharedTransitionScope) {
 		// MEGA Untis: mit „Glas-Optik überall“ durchsichtig, der Farbverlauf der Seite scheint durch
-		Row(modifier = modifier.background(megaScreenColor(MaterialTheme.colorScheme.surfaceContainer))) {
+		// Liquid Glass in der ganzen App: Die Stunden-Spalte schwebt als Glas über dem Plan. Beim Wischen
+		// gleiten die Wochen darunter durch und werden vom Glas gebrochen.
+		val backdrop = rememberPageBackdrop().takeIf { modernStyle }
+		val sideColumn: @Composable () -> Unit = {
 			Column {
 				Box(
 					contentAlignment = Alignment.Center,
@@ -979,7 +1002,15 @@ fun <T> WeekView(
 						.width(with(LocalDensity.current) { sidebarWidth.toDp() })
 						.height(with(LocalDensity.current) { headerHeight.toDp() })
 				) {
-					IconButton(
+					if (backdrop != null) CompositionLocalProvider(LocalHeaderBackdrop provides backdrop) {
+						MegaBarIconButton(onClick = { datePickerDialog = true }) {
+							Icon(
+								imageVector = Icons.Outlined.DateRange,
+								contentDescription = stringResource(R.string.feature_timetable_weekview_open_datepicker),
+								tint = MaterialTheme.colorScheme.primary
+							)
+						}
+					} else IconButton(
 						onClick = {
 							datePickerDialog = true
 						},
@@ -995,6 +1026,14 @@ fun <T> WeekView(
 					}
 				}
 
+				Box {
+				// Glas-Kapsel hinter den Stunden; sie endet über der schwebenden Leiste
+				if (backdrop != null) Box(
+					Modifier
+						.matchParentSize()
+						.padding(start = 3.dp, end = 2.dp, top = 2.dp, bottom = endTimeOffset)
+						.liquidPanel(backdrop, 18.dp, minTint = 0.5f)
+				)
 				WeekViewSidebar(
 					startTime = startTimeWithOffset,
 					endTime = endTimeWithOffset,
@@ -1007,11 +1046,18 @@ fun <T> WeekView(
 							if (it.size.width > 0)
 								sidebarWidth = it.size.width
 						}
+						.then(
+							if (backdrop != null) Modifier.drawWithContent {
+								clipRect(bottom = size.height - endTimeOffset.toPx()) { this@drawWithContent.drawContent() }
+							} else Modifier
+						)
 						.verticalScroll(verticalScrollState)
 						.padding(bottom = endTimeOffset)
 				)
+				}
 			}
-
+		}
+		val weeks: @Composable () -> Unit = {
 			LaunchedEffect(pagerState) {
 				snapshotFlow { pagerState.currentPage - startPage }.collect { page ->
 					currentOnPageChange(page)
@@ -1036,7 +1082,16 @@ fun <T> WeekView(
 				LocalHomeworkBadgeColor provides colorScheme.homeworkBadgeColor,
 			) {
 				// Nachbarwochen vorbereiten, damit das Wischen flüssig bleibt
-				HorizontalPager(state = pagerState, beyondViewportPageCount = 1) { index ->
+				// Mit Glas-Spalte reicht der Plan bis zum linken Rand. Der Abstand zwischen den Wochen ist genau so
+				// breit wie die Spalte: in Ruhe liegt nichts darunter, nur beim Wischen zieht der Plan durch.
+				val side = if (backdrop != null) with(density) { sidebarWidth.toDp() } else 0.dp
+				HorizontalPager(
+					state = pagerState,
+					beyondViewportPageCount = 1,
+					contentPadding = PaddingValues(start = side),
+					pageSpacing = if (backdrop != null) side + 4.dp else 0.dp,
+					modifier = Modifier.pageBackdrop(backdrop)
+				) { index ->
 					val pageOffset = index - startPage
 					val visibleStartDate =
 						weekLogicService.currentWeekStartDate().plusWeeks(pageOffset.toLong()) // 1 = Monday, 7 = Sunday
@@ -1049,6 +1104,12 @@ fun <T> WeekView(
 							modern = modernStyle,
 							modifier = Modifier
 								.onGloballyPositioned { headerHeight = it.size.height }
+								.then(
+									// Wochentage auf einer eigenen Glas-Kapsel
+									if (backdrop != null) Modifier.padding(start = 2.dp, end = 4.dp, top = 4.dp, bottom = 4.dp)
+										.glassCard(RoundedCornerShape(18.dp), panel = true)
+									else Modifier
+								)
 						)
 
 						if (hourList.isNotEmpty()) {
@@ -1183,6 +1244,14 @@ fun <T> WeekView(
 					}
 				}
 			}
+		}
+		val background = modifier.background(megaScreenColor(MaterialTheme.colorScheme.surfaceContainer))
+		if (backdrop != null) Box(background) {
+			weeks()
+			sideColumn()
+		} else Row(background) {
+			sideColumn()
+			weeks()
 		}
 	}
 

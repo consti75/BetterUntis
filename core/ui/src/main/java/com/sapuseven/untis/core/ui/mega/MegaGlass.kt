@@ -243,6 +243,7 @@ fun Modifier.glassFill(
  */
 @Composable
 fun Modifier.glassCard(shape: Shape, selected: Boolean = false, panel: Boolean = false): Modifier {
+	if (LocalMegaDesign.current.liquidAll) return liquidCard(shape, selected)
 	if (LocalMegaDesign.current.glassEverywhere) {
 		val dark = MegaGlassDefaults.isDark()
 		// Milchglas: oben etwas heller als unten, dazu eine leuchtende Kante
@@ -250,7 +251,7 @@ fun Modifier.glassCard(shape: Shape, selected: Boolean = false, panel: Boolean =
 		else SolidColor(MegaFrost.fill(selected, dark).compositeOver(MaterialTheme.colorScheme.background))
 		return this
 			.background(fill, shape)
-			.border(MegaGlassDefaults.EdgeWidth, if (LocalMegaDesign.current.liquidAll && !selected) liquidEdge(dark) else MegaFrost.edgeBrush(selected, dark), shape)
+			.border(MegaGlassDefaults.EdgeWidth, MegaFrost.edgeBrush(selected, dark), shape)
 			.clip(shape)
 	}
 	val color = MegaGlassDefaults.containerColor(selected).compositeOver(MaterialTheme.colorScheme.background)
@@ -336,13 +337,15 @@ fun MegaPill(
 	val density = LocalDensity.current
 	val haptics = LocalHapticFeedback.current
 
-	// Wo jeder Knopf liegt, damit die Auswahl dorthin gleiten kann
+	// Wo jeder Knopf liegt, damit die Auswahl dorthin gleiten kann. In Tausendsteln der Leistenbreite: Ändert die
+	// Leiste nur ihre Größe (Scrollen), bleibt der Wert gleich und die Auswahl wächst ohne eigene Bewegung mit.
 	val slots = remember { mutableStateMapOf<Int, IntRange>() }
 	val selectedIndex = items.indexOfFirst { it.selected }
 
 	// Finger auf der Leiste: Die Auswahl folgt ihm, beim Loslassen öffnet sich die Seite darunter
 	var dragX by remember { mutableStateOf<Float?>(null) }
 	val currentItems by rememberUpdatedState(items)
+	/** x und Ergebnis von [slots] in Tausendsteln der Breite */
 	fun slotAt(x: Float): Int? = slots.entries
 		.filter { it.key in currentItems.indices }
 		.minByOrNull { kotlin.math.abs((it.value.first + it.value.last) / 2f - x) }?.key
@@ -370,7 +373,7 @@ fun MegaPill(
 					if (liquid) Modifier.graphicsLayer {
 						// Nur solange sich die Linse bewegt – in Ruhe bleiben Symbole und Schrift ganz scharf
 						val lift = lens!!.lift
-						val rect = lens.rect(density.density, barHeight, actionHeight)
+						val rect = lens.rect(density.density, size.width, barHeight, actionHeight)
 						renderEffect = if (lift > 0.01f && rect != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU)
 							shaders!!.lensEffect(density.density, design.liquid, rect, lift)
 						else null
@@ -380,7 +383,7 @@ fun MegaPill(
 				.then(
 					if (liquid && design.liquid.drag) Modifier.pointerInput(Unit) {
 						detectHorizontalDragGestures(
-							onDragStart = { dragX = it.x },
+							onDragStart = { dragX = (it.x / size.width * SLOT_UNITS).coerceIn(0f, SLOT_UNITS) },
 							onDragCancel = { dragX = null },
 							onDragEnd = {
 								val item = dragX?.let(::slotAt)?.let(currentItems::getOrNull)
@@ -390,16 +393,20 @@ fun MegaPill(
 						) { change, _ ->
 							change.consume()
 							val before = dragX?.let(::slotAt)
-							dragX = change.position.x.coerceIn(0f, size.width.toFloat())
+							dragX = (change.position.x / size.width * SLOT_UNITS).coerceIn(0f, SLOT_UNITS)
 							if (before != null && dragX?.let(::slotAt) != before) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
 						}
 					} else Modifier
 				)
 		) {
-			val weights = if (showLabels) pillLabelWeights(items.map { it.label }, maxWidth) else items.map { 1f }
+			// Die Aufteilung der vollen Leiste gilt auch geschrumpft, sonst würden sich die Knöpfe gegeneinander verschieben
+			val fullWidth = remember { mutableStateOf(maxWidth) }
+			if (compact == 0f) fullWidth.value = maxWidth
+			val weights = if (showLabels) pillLabelWeights(items.map { it.label }, fullWidth.value) else items.map { 1f }
+			val rowWidth = constraints.maxWidth
 
 			if (!liquid) SelectionIndicator(
-				span = slots[selectedIndex],
+				span = slots[selectedIndex]?.let { (it.first * rowWidth / SLOT_UNITS).roundToInt() until ((it.last + 1) * rowWidth / SLOT_UNITS).roundToInt() },
 				modifier = Modifier.align(AbsoluteAlignment.CenterLeft)
 			)
 
@@ -417,8 +424,14 @@ fun MegaPill(
 						height = actionHeight,
 						compact = compact,
 						modifier = Modifier.onPlaced { coordinates ->
-							val left = coordinates.positionInParent().x.roundToInt()
-							slots[index] = left until left + coordinates.size.width
+							val width = coordinates.parentLayoutCoordinates?.size?.width?.toFloat() ?: return@onPlaced
+							if (width < 1f) return@onPlaced
+							val left = coordinates.positionInParent().x / width * SLOT_UNITS
+							val right = left + coordinates.size.width / width * SLOT_UNITS
+							// Rundungen beim Schrumpfen (ein halber Bildpunkt) sind keine neue Lage
+							val old = slots[index]
+							if (old == null || kotlin.math.abs(old.first - left) > 3f || kotlin.math.abs(old.last + 1 - right) > 3f)
+								slots[index] = left.roundToInt() until right.roundToInt()
 						}
 					)
 				}
@@ -427,16 +440,20 @@ fun MegaPill(
 	}
 }
 
-/** Lage der Auswahl-Linse in der Leiste */
-private fun LensMotion.rect(density: Float, barHeight: Dp, actionHeight: Dp): Rect? {
+/** Feine Einteilung der Leistenbreite, in der die Lage der Knöpfe gemerkt wird */
+private const val SLOT_UNITS = 1000f
+
+/** Lage der Auswahl-Linse in der Leiste mit der Gesamtbreite [barWidth] (genau in diesem Bild) */
+private fun LensMotion.rect(density: Float, barWidth: Float, barHeight: Dp, actionHeight: Dp): Rect? {
 	if (!placed || right <= left) return null
 	val inset = MegaGlassDefaults.BarInset.value * density
+	val unit = (barWidth - inset * 2) / SLOT_UNITS
 	val grow = 3f * density * lift
 	val top = (barHeight - actionHeight).value / 2 * density
 	return Rect(
-		inset + left - grow,
+		inset + left * unit - grow,
 		top - grow,
-		inset + right + grow,
+		inset + right * unit + grow,
 		top + actionHeight.value * density + grow,
 	)
 }
@@ -460,7 +477,7 @@ private fun LiquidBackground(shaders: MegaLiquidShaders, haze: HazeState, lens: 
 			.graphicsLayer {
 				clip = true
 				if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU && size.width > 0f)
-					renderEffect = shaders.glassEffect(size, density, design.liquid, dark, tint, lens.rect(density, barHeight, actionHeight), lens.lift, lensColor)
+					renderEffect = shaders.glassEffect(size, density, design.liquid, dark, tint, lens.rect(density, size.width, barHeight, actionHeight), lens.lift, lensColor)
 			}
 			// Den mitgezeichneten Inhalt selbst hinlegen: hazeEffect zeichnet ihn immer weich und oft verkleinert
 			.drawBehind {

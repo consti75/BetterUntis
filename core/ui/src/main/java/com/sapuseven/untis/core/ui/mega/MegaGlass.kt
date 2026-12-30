@@ -57,11 +57,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.isSpecified
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.graphics.layer.drawLayer
-import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Rect
@@ -338,7 +338,7 @@ fun MegaPill(items: List<MegaPillItem>, modifier: Modifier = Modifier, showLabel
 			.height(MegaGlassDefaults.BarHeight)
 			.then(if (liquid) Modifier.shadow(5.dp, shape, clip = false) else Modifier)
 	) {
-		val lens = if (liquid) rememberLens(slots[shownIndex], dragX) else null
+		val lens = if (liquid) rememberLensMotion(slots[shownIndex], dragX) else null
 		if (liquid) LiquidBackground(shaders!!, haze!!, lens!!, Modifier.matchParentSize())
 		else Box(
 			Modifier
@@ -352,7 +352,7 @@ fun MegaPill(items: List<MegaPillItem>, modifier: Modifier = Modifier, showLabel
 				.then(
 					if (liquid) Modifier.graphicsLayer {
 						// Nur solange sich die Linse bewegt – in Ruhe bleiben Symbole und Schrift ganz scharf
-						val lift = lens!!.lift.value
+						val lift = lens!!.lift
 						val rect = lens.rect(density.density)
 						renderEffect = if (lift > 0.01f && rect != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU)
 							shaders!!.lensEffect(density.density, design.liquid, rect, lift)
@@ -408,50 +408,22 @@ fun MegaPill(items: List<MegaPillItem>, modifier: Modifier = Modifier, showLabel
 	}
 }
 
-/** Lage der Auswahl-Linse in der Leiste; [lift] = 1, solange sie gezogen wird oder unterwegs ist */
-private class PillLens(
-	private val left: androidx.compose.runtime.State<Float>,
-	private val right: androidx.compose.runtime.State<Float>,
-	val lift: androidx.compose.runtime.State<Float>,
-	private val visible: Boolean,
-) {
-	fun rect(density: Float): Rect? {
-		if (!visible || right.value <= left.value) return null
-		val inset = MegaGlassDefaults.BarInset.value * density
-		val grow = 3f * density * lift.value
-		val top = (MegaGlassDefaults.BarHeight - MegaGlassDefaults.ActionHeight).value / 2 * density
-		return Rect(
-			inset + left.value - grow,
-			top - grow,
-			inset + right.value + grow,
-			top + MegaGlassDefaults.ActionHeight.value * density + grow,
-		)
-	}
-}
-
-/** Zwei Federn: Die vordere Kante eilt voraus, die hintere zieht nach – so streckt sich die Linse wie ein Tropfen. */
-@Composable
-private fun rememberLens(span: IntRange?, dragX: Float?): PillLens {
-	val width = ((span?.last ?: -1) + 1 - (span?.first ?: 0)).toFloat()
-	val targetLeft = if (dragX != null) dragX - width / 2 else (span?.first ?: 0).toFloat()
-	val last = remember { floatArrayOf(targetLeft) }
-	val toRight = remember(targetLeft) { (targetLeft >= last[0]).also { last[0] = targetLeft } }
-	fun edge(front: Boolean) = spring<Float>(dampingRatio = 0.78f, stiffness = if (dragX != null) 900f else if (front) 460f else 220f)
-	// Bis die Knöpfe ihren Platz haben, ist die Linse unsichtbar und springt dann direkt an ihren Platz
-	val placed = remember(span == null) { span != null }
-	val left = remember(placed) { androidx.compose.animation.core.Animatable(targetLeft) }
-	val right = remember(placed) { androidx.compose.animation.core.Animatable(targetLeft + width) }
-	androidx.compose.runtime.LaunchedEffect(left, targetLeft) { left.animateTo(targetLeft, edge(front = !toRight)) }
-	androidx.compose.runtime.LaunchedEffect(right, targetLeft + width) { right.animateTo(targetLeft + width, edge(front = toRight)) }
-	val moving by remember(left, right) {
-		derivedStateOf { kotlin.math.abs(left.value - left.targetValue) > 8f || kotlin.math.abs(right.value - right.targetValue) > 8f }
-	}
-	val lift = animateFloatAsState(if (dragX != null || moving) 1f else 0f, spring(dampingRatio = 0.9f, stiffness = 380f), label = "pillLensLift")
-	return remember(left, right, lift, placed) { PillLens(left.asState(), right.asState(), lift, placed) }
+/** Lage der Auswahl-Linse in der Leiste */
+private fun LensMotion.rect(density: Float): Rect? {
+	if (!placed || right <= left) return null
+	val inset = MegaGlassDefaults.BarInset.value * density
+	val grow = 3f * density * lift
+	val top = (MegaGlassDefaults.BarHeight - MegaGlassDefaults.ActionHeight).value / 2 * density
+	return Rect(
+		inset + left - grow,
+		top - grow,
+		inset + right + grow,
+		top + MegaGlassDefaults.ActionHeight.value * density + grow,
+	)
 }
 
 @Composable
-private fun LiquidBackground(shaders: MegaLiquidShaders, haze: HazeState, lens: PillLens, modifier: Modifier) {
+private fun LiquidBackground(shaders: MegaLiquidShaders, haze: HazeState, lens: LensMotion, modifier: Modifier) {
 	val design = LocalMegaDesign.current
 	val scheme = MaterialTheme.colorScheme
 	val dark = MegaGlassDefaults.isDark()
@@ -469,7 +441,7 @@ private fun LiquidBackground(shaders: MegaLiquidShaders, haze: HazeState, lens: 
 			.graphicsLayer {
 				clip = true
 				if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU && size.width > 0f)
-					renderEffect = shaders.glassEffect(size, density, design.liquid, dark, tint, lens.rect(density), lens.lift.value, lensColor)
+					renderEffect = shaders.glassEffect(size, density, design.liquid, dark, tint, lens.rect(density), lens.lift, lensColor)
 			}
 			// Den mitgezeichneten Inhalt selbst hinlegen: hazeEffect zeichnet ihn immer weich und oft verkleinert
 			.drawBehind {

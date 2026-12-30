@@ -374,8 +374,19 @@ private fun MegaTabOverlay(
 	BackHandler(enabled = tab != null, onBack = onClose)
 
 	val visited = remember { mutableStateListOf<MegaTab>() }
-	val page = tab?.takeIf { it != MegaTab.TIMETABLE }
-	if (page != null && page !in visited) visited += page
+	val target = tab?.takeIf { it != MegaTab.TIMETABLE }
+	// Zum ersten Mal geöffnet: Der Aufbau der Seite hält kurz alles an. Darum gleitet erst die Linse in der
+	// Leiste hinüber, und die alte Seite bleibt so lange stehen – so ruckelt nichts sichtbar.
+	var page by remember { mutableStateOf(target) }
+	if (target == null || target in visited) page = target
+	else if (visited.isEmpty() && page == target) visited += target
+	LaunchedEffect(target) {
+		if (target != null && target !in visited) {
+			delay(FIRST_OPEN_DELAY_MILLIS)
+			visited += target
+			page = target
+		}
+	}
 	LaunchedEffect(Unit) {
 		delay(PREWARM_DELAY_MILLIS)
 		if (MegaTab.MORE !in visited) visited.add(0, MegaTab.MORE)
@@ -446,6 +457,9 @@ private fun MegaTabOverlay(
 
 /** So lange nach dem Start wird „Mehr“ still vorbereitet (der Stundenplan hat Vorrang) */
 private const val PREWARM_DELAY_MILLIS = 2_500L
+
+/** So lange darf die Linse gleiten, bevor eine Seite zum ersten Mal aufgebaut wird */
+private const val FIRST_OPEN_DELAY_MILLIS = 260L
 
 /**
  * Wechselt zu einem Knopf der schwebenden Leiste. Liegt der Stundenplan oben, wird die Seite nur als

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_0">
+        <item>Liquid Glass artık pil tasarrufunda da çalışıyor. Birçok telefon o sırada koyu moda geçtiği için cam orada bozuk gibi görünüyordu. Tema → Cam görünümü altından kapatılabilir</item>
+        <item>Tüm uygulamada Liquid Glass: menüler, kaydırıcılar ve metin alanları da artık camdan</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_3_0">
         <item>Yeni: Tüm uygulamada Liquid Glass. Artı düğmeleri, açılır pencereler, anahtarlar ve seçim çubukları sıvı cama dönüşür – Tema → Cam görünümü altından aç (Android 13 veya üstü)</item>
         <item>Alttaki çubukta sayfa değiştirmek daha akıcı: mercek, bir sayfa ilk kez açılırken bile sıçramadan kayar</item>

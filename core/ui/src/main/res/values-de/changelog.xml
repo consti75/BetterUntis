@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_0">
+        <item>Liquid Glass funktioniert jetzt auch beim Energiesparen. Viele Handys schalten dann auf dunkel um, deshalb wirkte das Glas im Dunkelmodus kaputt. Abschaltbar unter Design → Glas-Optik</item>
+        <item>Liquid Glass in der ganzen App: Auch Aufklappmenüs, Schieberegler und Textfelder sind jetzt aus Glas</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_3_0">
         <item>Neu: Liquid Glass in der ganzen App. Plus-Knöpfe, Pop-up-Fenster, Schalter und Auswahlleisten werden zu flüssigem Glas – einschalten unter Design → Glas-Optik (ab Android 13)</item>
         <item>Das Wechseln in der Leiste unten ist flüssiger: Die Linse gleitet jetzt ohne Sprünge, auch wenn eine Seite zum ersten Mal geöffnet wird</item>

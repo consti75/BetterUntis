@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_0">
+        <item>Liquid Glass virker nå også ved strømsparing. Mange telefoner bytter da til mørk modus, så det så ut som om glasset var ødelagt der. Kan slås av under Tilpasning → Glasseffekt</item>
+        <item>Liquid Glass i hele appen: menyer, glidebrytere og tekstfelt er nå også av glass</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_3_0">
         <item>Nytt: Liquid Glass i hele appen. Plussknapper, vinduer, brytere og valglinjer blir flytende glass – slå det på under Tilpasning → Glasseffekt (Android 13 eller nyere)</item>
         <item>Det går jevnere å bytte side i linjen nederst: linsen glir uten hopp, også når en side åpnes for første gang</item>

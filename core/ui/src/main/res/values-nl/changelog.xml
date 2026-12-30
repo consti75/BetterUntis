@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_0">
+        <item>Liquid Glass werkt nu ook bij batterijbesparing. Veel telefoons schakelen dan over op de donkere modus, waardoor het glas daar kapot leek. Uit te zetten onder Thema → Glaseffect</item>
+        <item>Liquid Glass in de hele app: ook menu’s, schuifregelaars en tekstvelden zijn nu van glas</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_3_0">
         <item>Nieuw: Liquid Glass in de hele app. Plusknoppen, pop-ups, schakelaars en keuzebalken worden vloeibaar glas – zet het aan onder Thema → Glaseffect (Android 13 of nieuwer)</item>
         <item>Wisselen van pagina in de balk onderaan gaat vloeiender: de lens glijdt zonder sprongen, ook als een pagina voor het eerst opent</item>

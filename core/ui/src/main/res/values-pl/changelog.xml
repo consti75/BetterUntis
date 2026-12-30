@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_0">
+        <item>Liquid Glass działa teraz także przy oszczędzaniu baterii. Wiele telefonów przełącza się wtedy na tryb ciemny, dlatego szkło wydawało się w nim zepsute. Można to wyłączyć w Motyw → Efekt szkła</item>
+        <item>Liquid Glass w całej aplikacji: menu, suwaki i pola tekstowe też są teraz ze szkła</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_3_0">
         <item>Nowość: Liquid Glass w całej aplikacji. Przyciski dodawania, okna, przełączniki i paski wyboru stają się płynnym szkłem – włącz w Motyw → Efekt szkła (Android 13 lub nowszy)</item>
         <item>Przełączanie stron na dolnym pasku jest płynniejsze: soczewka przesuwa się bez przeskoków, także przy pierwszym otwarciu strony</item>

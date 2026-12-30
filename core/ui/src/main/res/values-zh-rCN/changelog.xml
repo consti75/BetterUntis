@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_0">
+        <item>Liquid Glass 现在在省电时也能使用。许多手机省电时会切换到深色模式，因此看起来像是玻璃效果在深色模式下失效。可在“自定义 → 玻璃效果”中关闭</item>
+        <item>整个应用使用 Liquid Glass：菜单、滑块和文本框现在也是玻璃质感</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_3_0">
         <item>新功能：整个应用使用 Liquid Glass。添加按钮、弹出窗口、开关和选择栏都会变成液态玻璃——在“自定义 → 玻璃效果”中开启（Android 13 或更高版本）</item>
         <item>底部导航栏切换页面更流畅：透镜滑动不再跳动，首次打开页面时也是如此</item>

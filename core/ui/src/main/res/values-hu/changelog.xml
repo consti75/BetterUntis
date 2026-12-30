@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_0">
+        <item>A Liquid Glass már energiatakarékosság közben is működik. Sok telefon ilyenkor sötét módra vált, ezért tűnt úgy, hogy az üveg ott hibás. Kikapcsolható: Téma → Üveghatás</item>
+        <item>Liquid Glass az egész alkalmazásban: a menük, csúszkák és szövegmezők is üvegből vannak</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_3_0">
         <item>Új: Liquid Glass az egész alkalmazásban. A hozzáadás gombok, felugró ablakok, kapcsolók és választósávok folyékony üvegből lesznek – bekapcsolás: Téma → Üveghatás (Android 13 vagy újabb)</item>
         <item>Gördülékenyebb a lapváltás az alsó sávban: a lencse ugrás nélkül siklik, akkor is, ha egy oldal először nyílik meg</item>

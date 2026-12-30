@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_0">
+        <item>Liquid Glass fonctionne désormais aussi en économie de batterie. Beaucoup de téléphones passent alors en mode sombre, d’où l’impression que le verre y était cassé. Désactivable sous Personnalisation → Effet verre</item>
+        <item>Liquid Glass dans toute l’app : les menus, curseurs et champs de texte sont maintenant aussi en verre</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_3_0">
         <item>Nouveau : Liquid Glass dans toute l’app. Boutons d’ajout, fenêtres, interrupteurs et barres de sélection deviennent du verre liquide – à activer sous Personnalisation → Effet verre (Android 13 ou plus récent)</item>
         <item>Changer de page dans la barre du bas est plus fluide : la lentille glisse sans à-coups, même à la première ouverture d’une page</item>

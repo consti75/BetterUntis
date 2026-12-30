@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_0">
+        <item>Liquid Glass sada radi i pri štednji baterije. Mnogi mobiteli tada prelaze na tamni način, pa se činilo da staklo u njemu ne radi. Može se isključiti pod Tema → Stakleni izgled</item>
+        <item>Liquid Glass u cijeloj aplikaciji: izbornici, klizači i tekstna polja sada su također od stakla</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_3_0">
         <item>Novo: Liquid Glass u cijeloj aplikaciji. Gumbi za dodavanje, skočni prozori, prekidači i trake za odabir postaju tekuće staklo – uključi pod Tema → Stakleni izgled (Android 13 ili noviji)</item>
         <item>Prebacivanje stranica u donjoj traci je glađe: leća klizi bez skokova, i kad se stranica otvara prvi put</item>

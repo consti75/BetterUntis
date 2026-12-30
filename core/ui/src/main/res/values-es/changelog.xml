@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_0">
+        <item>Liquid Glass ahora también funciona al ahorrar batería. Muchos móviles pasan entonces al modo oscuro, por eso parecía que el cristal fallaba en él. Se puede desactivar en Tema → Efecto cristal</item>
+        <item>Liquid Glass en toda la app: los menús, controles deslizantes y campos de texto ahora también son de cristal</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_3_0">
         <item>Nuevo: Liquid Glass en toda la app. Botones de añadir, ventanas, interruptores y barras de selección pasan a ser de vidrio líquido: actívalo en Tema → Efecto cristal (Android 13 o posterior)</item>
         <item>Cambiar de página en la barra inferior es más fluido: la lente se desliza sin saltos, también al abrir una página por primera vez</item>

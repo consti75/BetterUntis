@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_4_0">
+        <item>Liquid Glass now also works while power is being saved. Many phones switch to dark mode then, so it looked as if the glass was broken in dark mode. You can turn this off under Theme → Glass look</item>
+        <item>Liquid Glass in the whole app: menus, sliders and text fields are now made of glass too</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_3_0">
         <item>New: Liquid Glass in the whole app. Plus buttons, pop-ups, switches and selection bars become liquid glass – switch it on under Theme → Glass look (Android 13 or newer)</item>
         <item>Switching pages in the bar at the bottom is smoother: the lens now glides without jumping, even while a page is being opened for the first time</item>

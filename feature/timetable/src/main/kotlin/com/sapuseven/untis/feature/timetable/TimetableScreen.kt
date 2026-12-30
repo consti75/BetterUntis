@@ -120,6 +120,16 @@ internal fun TimetableScreen(
 	val megaBarState = LocalMegaBarState.current
 	val detailsOpen = detailsRequest != null
 	LaunchedEffect(detailsOpen) { megaBarState.overlayOpen = detailsOpen }
+
+	// Unten erneut auf „Stundenplan“ getippt: zur aktuellen Woche (nicht beim bloßen Zurückkommen auf diese Seite)
+	val reselected = megaBarState.timetableReselected
+	var handledReselect by remember { mutableIntStateOf(reselected) }
+	LaunchedEffect(reselected) {
+		if (reselected != handledReselect) {
+			handledReselect = reselected
+			todayRequest++
+		}
+	}
 	DisposableEffect(Unit) { onDispose { megaBarState.overlayOpen = false } }
 
 	Box(Modifier.fillMaxSize()) {

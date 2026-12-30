@@ -287,6 +287,8 @@ fun AppNavHost(
 						onTabClick = { tab ->
 							// „Mehr“ erneut angetippt, während „Mehr“ offen ist → zurück zur Hauptseite von „Mehr“
 							if (tab == MegaTab.MORE && currentTab == MegaTab.MORE) megaBarState.moreReselected++
+							// „Stundenplan“ erneut angetippt → zurück zur aktuellen Woche
+							if (tab == MegaTab.TIMETABLE && currentTab == MegaTab.TIMETABLE) megaBarState.timetableReselected++
 							navController.selectMegaTab(tab, backStackEntry, overlayTabState)
 						}
 					)

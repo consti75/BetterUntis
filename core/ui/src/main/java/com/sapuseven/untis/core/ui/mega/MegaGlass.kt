@@ -136,6 +136,9 @@ class MegaBarState {
 	 * Die Mehr-Seite schließt dann alle Untermenüs und springt nach oben (MEGA Untis).
 	 */
 	var moreReselected by mutableStateOf(0)
+
+	/** Zählt hoch, wenn „Stundenplan“ angetippt wird, während er schon offen ist: zurück zur aktuellen Woche */
+	var timetableReselected by mutableStateOf(0)
 }
 
 val LocalMegaBarState = staticCompositionLocalOf { MegaBarState() }

@@ -118,7 +118,6 @@
 		<item>Egne farger</item>
 		<item>Nøytral (ingen farger)</item>
 	</string-array>
-	<string name="feature_settings_mega_glass_everywhere">Glasseffekt overalt (eksperimentell)</string>
 	<string name="feature_settings_mega_glass_everywhere_desc">Glasseffekt i hele appen: matte glasskort med lys kant på sterke fargeskjær i tonen til temaet ditt</string>
 	<string name="feature_settings_mega_glass_group_colors">Farger bak glasset</string>
 	<string name="feature_settings_mega_glass_group_general">Generelt</string>
@@ -537,5 +536,7 @@
 	<string name="feature_settings_mega_liquid_power_save">Liquid Glass også ved strømsparing</string>
 	<string name="feature_settings_mega_liquid_power_save_desc">Av: glasset tar pause mens strøm spares. Mange telefoner bytter da også til mørk modus</string>
 	<string name="feature_settings_mega_liquid_paused">Satt på pause fordi strøm spares. Du kan endre dette lenger ned under strømsparing</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">Knapper, vinduer, menyer, brytere, glidebrytere og tekstfelt blir også flytende glass, og kort får glasseffekt. Bruker litt mer batteri</string>
+	<string name="feature_settings_mega_glass_everywhere">Farget glass overalt (eksperimentell)</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Hele appen blir til klart, flytende glass: helt hvitt, eller svart i mørk modus, uten fargetonen fra temaet ditt. Erstatter det fargede glasset og bruker litt mer batteri</string>
+	<string name="feature_settings_mega_glass_colors_neutral">Har ingen virkning nå: Liquid Glass i hele appen er hvitt eller svart. Slå på «%1$s» for farger</string>
 </resources>

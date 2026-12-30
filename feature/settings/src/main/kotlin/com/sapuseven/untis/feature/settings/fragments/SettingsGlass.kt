@@ -46,6 +46,7 @@ import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
 import com.sapuseven.untis.core.ui.mega.MegaPill
 import com.sapuseven.untis.core.ui.mega.MegaPillItem
 import com.sapuseven.untis.core.ui.mega.liquidActive
+import com.sapuseven.untis.core.ui.mega.liquidEverywhereOn
 import com.sapuseven.untis.core.ui.mega.megaLiquidSupported
 import com.sapuseven.untis.core.ui.mega.MegaGlassColorDefaults
 import com.sapuseven.untis.core.ui.mega.glassCard
@@ -73,6 +74,8 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 	val standardLabel = stringResource(R.string.feature_settings_mega_standard)
 	val context = LocalContext.current
 	val scope = rememberCoroutineScope()
+	// Liquid Glass in der ganzen App: weißes/schwarzes Glas statt des farbigen
+	val neutral = liquidEverywhereOn(settings)
 	val colorMode = settings?.megaGlassColorMode ?: GlassColorMode.GLASS_COLOR_THEME
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_glass_group_general)) {
@@ -82,8 +85,12 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_everywhere),
 			summary = { Text(stringResource(R.string.feature_settings_mega_glass_everywhere_desc)) },
 			settingsDataSource = data,
-			value = { it.megaGlassEverywhere },
-			onValueChange = { megaGlassEverywhere = it }
+			// Farbiges Glas oder Liquid Glass: es gilt immer nur eines von beiden
+			value = { it.megaGlassEverywhere && !liquidEverywhereOn(it) },
+			onValueChange = {
+				megaGlassEverywhere = it
+				if (it) megaLiquidEverywhere = false
+			}
 		)
 
 		SwitchPreference(
@@ -127,7 +134,10 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 				summary = { Text(stringResource(R.string.feature_settings_mega_liquid_everywhere_desc)) },
 				settingsDataSource = data,
 				value = { it.megaLiquidEverywhere },
-				onValueChange = { megaLiquidEverywhere = it }
+				onValueChange = {
+					megaLiquidEverywhere = it
+					if (it) megaGlassEverywhere = false
+				}
 			)
 			Row(
 				horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -191,17 +201,19 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 				onValueChange = { megaLiquidTint = it.roundToInt() }
 			)
 
-			SliderPreference(
-				title = { Text(stringResource(R.string.feature_settings_mega_liquid_lens)) },
-				summary = { Text(stringResource(R.string.feature_settings_mega_liquid_lens_desc)) },
-				modifier = Modifier.searchTarget(R.string.feature_settings_mega_liquid_lens),
-				valueRange = 0f..100f,
-				steps = 19,
-				showSeekBarValue = true,
-				settingsDataSource = data,
-				value = { it.megaLiquidLens.toFloat() },
-				onValueChange = { megaLiquidLens = it.roundToInt() }
-			)
+			if (!neutral) {
+				SliderPreference(
+					title = { Text(stringResource(R.string.feature_settings_mega_liquid_lens)) },
+					summary = { Text(stringResource(R.string.feature_settings_mega_liquid_lens_desc)) },
+					modifier = Modifier.searchTarget(R.string.feature_settings_mega_liquid_lens),
+					valueRange = 0f..100f,
+					steps = 19,
+					showSeekBarValue = true,
+					settingsDataSource = data,
+					value = { it.megaLiquidLens.toFloat() },
+					onValueChange = { megaLiquidLens = it.roundToInt() }
+				)
+			}
 
 			SliderPreference(
 				title = { Text(stringResource(R.string.feature_settings_mega_liquid_gloss)) },
@@ -262,6 +274,23 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 	}
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_glass_group_colors)) {
+		// Liquid Glass in der ganzen App ist neutral – die Farben hätten keine Wirkung
+		if (neutral) {
+			Preference(
+				title = { Text(stringResource(R.string.feature_settings_mega_glass_colors)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_colors),
+				summary = {
+					Text(
+						stringResource(
+							R.string.feature_settings_mega_glass_colors_neutral,
+							stringResource(R.string.feature_settings_mega_glass_everywhere)
+						)
+					)
+				},
+			)
+			return@PreferenceGroup
+		}
+
 		ListPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_glass_colors)) },
 			modifier = Modifier.searchTarget(R.string.feature_settings_mega_glass_colors),
@@ -328,7 +357,6 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 			value = { it.megaGlassTint },
 			onValueChange = { megaGlassTint = it }
 		)
-
 	}
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_glass_group_glass)) {

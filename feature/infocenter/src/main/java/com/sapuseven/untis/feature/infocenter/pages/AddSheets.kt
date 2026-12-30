@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.megaSoftFill
 import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
 import com.sapuseven.untis.core.ui.mega.pageBackdrop
 import com.sapuseven.untis.core.ui.mega.LocalMenuBackdrop
@@ -643,7 +644,7 @@ internal fun MainSubjectDropdown(main: Boolean, onChange: (Boolean) -> Unit, sca
 	var open by remember { mutableStateOf(false) }
 	val arrow by androidx.compose.animation.core.animateFloatAsState(if (open) 180f else 0f, label = "mainSubjectArrow")
 	val glass = com.sapuseven.untis.core.ui.mega.megaGlassEverywhere()
-	val pillColor = if (glass) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else MaterialTheme.colorScheme.secondaryContainer
+	val pillColor = if (glass) megaSoftFill(0.14f) else MaterialTheme.colorScheme.secondaryContainer
 	Box(modifier) {
 		androidx.compose.material3.Surface(
 			onClick = { open = true },
@@ -695,7 +696,7 @@ internal fun MainSubjectDropdown(main: Boolean, onChange: (Boolean) -> Unit, sca
 						verticalAlignment = Alignment.CenterVertically,
 						modifier = Modifier
 							.clip(RoundedCornerShape(16.dp))
-							.background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.16f) else Color.Transparent)
+							.background(if (selected) megaSoftFill(0.16f) else Color.Transparent)
 							.clickable {
 								open = false
 								if (!selected) onChange(value)

@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.infocenter.pages.messages
 
+import com.sapuseven.untis.core.ui.mega.megaSoftFill
 import com.sapuseven.untis.core.ui.mega.MegaTextField
 import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import androidx.compose.runtime.getValue
@@ -249,7 +250,7 @@ private fun RecipientRow(person: MessageRecipient, selected: Boolean, onClick: (
 	// MEGA Untis: Karte wie die Kacheln der Stundenplan-Auswahl; Auswahl = hervorgehobene Karte + runder Haken
 	val shape = RoundedCornerShape(20.dp)
 	val scheme = MaterialTheme.colorScheme
-	val badge by animateColorAsState(if (selected) scheme.primary else scheme.primary.copy(alpha = 0.18f), label = "recipientBadge")
+	val badge by animateColorAsState(if (selected) scheme.primary else megaSoftFill(0.18f), label = "recipientBadge")
 	Row(
 		verticalAlignment = Alignment.CenterVertically,
 		modifier = Modifier
@@ -283,7 +284,7 @@ private fun RecipientRow(person: MessageRecipient, selected: Boolean, onClick: (
 			if (person.tags.isNotEmpty()) {
 				FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.padding(top = 4.dp)) {
 					person.tags.forEach { tag ->
-						Surface(shape = RoundedCornerShape(50), color = scheme.primary.copy(alpha = 0.14f), contentColor = scheme.onSurface) {
+						Surface(shape = RoundedCornerShape(50), color = megaSoftFill(0.14f), contentColor = scheme.onSurface) {
 							Text(
 								tag,
 								style = MaterialTheme.typography.labelMedium,

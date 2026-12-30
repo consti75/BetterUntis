@@ -118,7 +118,6 @@
 		<item>Свои цвета</item>
 		<item>Нейтрально (без цветов)</item>
 	</string-array>
-	<string name="feature_settings_mega_glass_everywhere">Эффект стекла везде (экспериментально)</string>
 	<string name="feature_settings_mega_glass_everywhere_desc">Эффект стекла во всём приложении: карточки из матового стекла со светящимся краем на ярких цветовых бликах в тоне вашей темы</string>
 	<string name="feature_settings_mega_glass_group_colors">Цвета за стеклом</string>
 	<string name="feature_settings_mega_glass_group_general">Общие</string>
@@ -531,5 +530,7 @@
 	<string name="feature_settings_mega_liquid_power_save">Liquid Glass и при энергосбережении</string>
 	<string name="feature_settings_mega_liquid_power_save_desc">Выкл.: стекло приостанавливается во время энергосбережения. Многие телефоны при этом включают и тёмную тему</string>
 	<string name="feature_settings_mega_liquid_paused">Приостановлено из-за энергосбережения. Изменить это можно ниже, в разделе энергосбережения</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">Кнопки, окна, меню, переключатели, ползунки и текстовые поля тоже становятся жидким стеклом, а карточки получают эффект стекла. Расходует немного больше заряда</string>
+	<string name="feature_settings_mega_glass_everywhere">Цветное стекло везде (экспериментально)</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Всё приложение становится прозрачным жидким стеклом: белым, а в тёмной теме чёрным, без оттенка вашей темы. Заменяет цветное стекло и расходует немного больше заряда</string>
+	<string name="feature_settings_mega_glass_colors_neutral">Сейчас не действует: Liquid Glass во всём приложении белый или чёрный. Для цветов включите «%1$s»</string>
 </resources>

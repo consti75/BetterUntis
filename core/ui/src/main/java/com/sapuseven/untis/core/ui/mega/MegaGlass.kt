@@ -115,6 +115,8 @@ data class MegaDesign(
 	val glassColorStrength: Float = 1f,
 	/** Glas in der Designfarbe tönen statt weiß/rauchgrau */
 	val glassTint: Boolean = false,
+	/** Liquid Glass in der ganzen App: weißes bzw. schwarzes Glas ohne Designfarbe (siehe [liquidEverywhereOn]) */
+	val neutral: Boolean = false,
 	/** Energiesparmodus (bzw. niedriger Akku): weniger Effekte, kürzere Übergänge (siehe MegaPowerSave.kt) */
 	val reducedEffects: Boolean = false,
 	/** „Liquid Glass“ der schwebenden Leiste (siehe MegaLiquidGlass.kt) */

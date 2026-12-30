@@ -118,7 +118,6 @@
 		<item>Vlastite boje</item>
 		<item>Neutralno (bez boja)</item>
 	</string-array>
-	<string name="feature_settings_mega_glass_everywhere">Stakleni izgled posvuda (eksperimentalno)</string>
 	<string name="feature_settings_mega_glass_everywhere_desc">Stakleni izgled u cijeloj aplikaciji: kartice od matiranog stakla sa svijetlim rubom na živim sjajevima boja u tonu tvoje teme</string>
 	<string name="feature_settings_mega_glass_group_colors">Boje iza stakla</string>
 	<string name="feature_settings_mega_glass_group_general">Općenito</string>
@@ -516,5 +515,7 @@
 	<string name="feature_settings_mega_liquid_power_save">Liquid Glass i pri štednji baterije</string>
 	<string name="feature_settings_mega_liquid_power_save_desc">Isključeno: staklo se pauzira dok se štedi baterija. Mnogi mobiteli tada prelaze i na tamni način</string>
 	<string name="feature_settings_mega_liquid_paused">Pauzirano jer se štedi baterija. To možeš promijeniti niže, kod štednje baterije</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">I gumbi, skočni prozori, izbornici, prekidači, klizači i tekstna polja postaju tekuće staklo, a kartice dobivaju stakleni izgled. Troši malo više baterije</string>
+	<string name="feature_settings_mega_glass_everywhere">Staklo u boji posvuda (eksperimentalno)</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Cijela aplikacija postaje prozirno tekuće staklo: bijelo ili, u tamnom načinu, crno, bez tona tvoje teme. Zamjenjuje staklo u boji i troši malo više baterije</string>
+	<string name="feature_settings_mega_glass_colors_neutral">Trenutačno bez učinka: Liquid Glass u cijeloj aplikaciji je bijel ili crn. Za boje uključi „%1$s”</string>
 </resources>

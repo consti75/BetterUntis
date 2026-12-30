@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.timetable.more
 
+import com.sapuseven.untis.core.ui.mega.megaSoftFill
 import com.sapuseven.untis.core.ui.mega.megaSeasonCap
 import com.sapuseven.untis.core.ui.mega.megaSeasonOrnaments
 import androidx.compose.ui.layout.layout
@@ -448,7 +449,7 @@ private fun IconBadge(icon: Painter) {
 		modifier = Modifier
 			.size(40.dp)
 			.clip(RoundedCornerShape(12.dp))
-			.background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
+			.background(megaSoftFill(0.14f))
 	) {
 		Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(22.dp))
 	}

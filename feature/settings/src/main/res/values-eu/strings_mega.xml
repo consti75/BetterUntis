@@ -118,7 +118,6 @@
 		<item>Kolore propioak</item>
 		<item>Neutroa (kolorerik gabe)</item>
 	</string-array>
-	<string name="feature_settings_mega_glass_everywhere">Beira itxura aplikazio osoan (esperimentala)</string>
 	<string name="feature_settings_mega_glass_everywhere_desc">Beira itxura aplikazio osoan: beira lausoko txartelak argi-ertz batekin, zure gaiaren tonuko kolore-distira biziren gainean</string>
 	<string name="feature_settings_mega_glass_group_colors">Beiraren atzeko koloreak</string>
 	<string name="feature_settings_mega_glass_group_general">Orokorra</string>
@@ -537,5 +536,7 @@
 	<string name="feature_settings_mega_liquid_power_save">Liquid Glass bateria aurreztean ere</string>
 	<string name="feature_settings_mega_liquid_power_save_desc">Desaktibatuta: beira pausatu egiten da bateria aurrezten den bitartean. Mugikor askok modu iluna ere jartzen dute orduan</string>
 	<string name="feature_settings_mega_liquid_paused">Pausatuta, bateria aurrezten ari delako. Beherago alda dezakezu, bateria aurreztearen atalean</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">Botoiak, leihoak, menuak, etengailuak, graduatzaileak eta testu-eremuak ere beira likidozkoak dira, eta txartelek beira itxura dute. Bateria pixka bat gehiago erabiltzen du</string>
+	<string name="feature_settings_mega_glass_everywhere">Kolorezko beira aplikazio osoan (esperimentala)</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Aplikazio osoa beira likido garden bihurtzen da: zuria edo, modu ilunean, beltza, zure gaiaren tonurik gabe. Kolorezko beira ordezten du eta bateria pixka bat gehiago erabiltzen du</string>
+	<string name="feature_settings_mega_glass_colors_neutral">Orain eraginik gabe: aplikazio osoko Liquid Glass zuria edo beltza da. Koloreak nahi badituzu, aktibatu «%1$s»</string>
 </resources>

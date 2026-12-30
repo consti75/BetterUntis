@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.timetable.mega
 
+import com.sapuseven.untis.core.ui.mega.megaSoftFill
 import com.sapuseven.untis.core.ui.mega.megaSeasonBow
 import com.sapuseven.untis.core.ui.mega.megaSeasonCap
 import kotlinx.datetime.plus
@@ -325,7 +326,7 @@ private fun GlanceCard(
 				.align(androidx.compose.ui.Alignment.BottomStart)
 				.fillMaxWidth()
 				.height(3.dp)
-				.background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f))
+				.background(megaSoftFill(0.15f))
 		) {
 			Box(
 				Modifier

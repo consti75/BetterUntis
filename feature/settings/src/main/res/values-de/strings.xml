@@ -730,7 +730,7 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
         <item quantity="one">%d Lehrkraft ausgewählt</item>
         <item quantity="other">%d Lehrkräfte ausgewählt</item>
     </plurals>
-    <string name="feature_settings_mega_glass_everywhere">Glas-Optik überall (experimentell)</string>
+    <string name="feature_settings_mega_glass_everywhere">Farbiges Glas überall (experimentell)</string>
     <string name="feature_settings_mega_glass_everywhere_desc">Glas-Optik in der ganzen App: Milchglas-Karten mit Lichtkante auf kräftigen Farbflecken im Farbton deines Designs</string>
     <string name="feature_settings_mega_category_glass">Glas-Optik</string>
     <string name="feature_settings_mega_glass_preview_title">Glas-Vorschau</string>
@@ -952,5 +952,6 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_liquid_power_save">Liquid Glass auch beim Energiesparen</string>
     <string name="feature_settings_mega_liquid_power_save_desc">Aus: Das Glas pausiert, solange Energie gespart wird. Viele Handys schalten dann auch auf dunkel um</string>
     <string name="feature_settings_mega_liquid_paused">Pausiert, weil gerade Energie gespart wird. Ändern kannst du das weiter unten bei „Energiesparen“</string>
-    <string name="feature_settings_mega_liquid_everywhere_desc">Auch Knöpfe, Pop-up-Fenster, Menüs, Schalter, Schieberegler und Textfelder werden zu flüssigem Glas, Karten bekommen die Glas-Optik. Braucht etwas mehr Akku</string>
+    <string name="feature_settings_mega_liquid_everywhere_desc">Die ganze App wird zu klarem, flüssigem Glas: schlicht weiß bzw. im Dunkelmodus schwarz, ohne den Farbton deines Designs. Ersetzt das farbige Glas und braucht etwas mehr Akku</string>
+    <string name="feature_settings_mega_glass_colors_neutral">Gerade ohne Wirkung: Liquid Glass in der ganzen App ist schlicht weiß bzw. schwarz. Für Farben schalte „%1$s“ ein</string>
 </resources>

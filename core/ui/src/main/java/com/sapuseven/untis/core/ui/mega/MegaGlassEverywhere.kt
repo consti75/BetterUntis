@@ -44,6 +44,12 @@ import androidx.compose.ui.unit.dp
 @ReadOnlyComposable
 fun megaGlassEverywhere(): Boolean = LocalMegaDesign.current.glassEverywhere
 
+/** Zarte Fläche hinter Symbolen und Hervorhebungen: in der Akzentfarbe, bei neutralem Liquid Glass grau */
+@Composable
+@ReadOnlyComposable
+fun megaSoftFill(alpha: Float): Color =
+	(if (LocalMegaDesign.current.neutral) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.primary).copy(alpha = alpha)
+
 /**
  * Seitenhintergrund mit sanftem Farbverlauf (deckend). Ohne „Glas-Optik überall“ passiert nichts.
  * Dazu gehört [megaScreenColor] für den Scaffold, damit der Verlauf sichtbar wird.

@@ -8,12 +8,20 @@ import com.sapuseven.untis.core.ui.timetable.SubjectPalettes
 import com.sapuseven.untis.core.ui.timetable.TimetableColorDefaults
 
 /**
+ * „Liquid Glass in der ganzen App“ ist eingeschaltet und auf diesem Handy möglich: Das Glas ist dann neutral
+ * weiß/schwarz. Gilt auch, während es beim Energiesparen pausiert – sonst würden die Farben springen.
+ */
+fun liquidEverywhereOn(settings: UserSettings?): Boolean =
+	settings != null && settings.megaLiquidGlass && settings.megaLiquidEverywhere && settings.megaGlassBlur && megaLiquidSupported
+
+/**
  * Design-Einstellungen eines Profils → [MegaDesign] (MEGA Untis).
  * Ohne Einstellungen (z. B. beim Start) gelten die Standardwerte.
  */
 fun megaDesignOf(settings: UserSettings?): MegaDesign {
 	if (settings == null) return MegaDesign()
-	val mode = settings.megaGlassColorModeValue.takeIf { it in MegaGlassColors.THEME..MegaGlassColors.PLAIN } ?: MegaGlassColors.THEME
+	val neutral = liquidEverywhereOn(settings)
+	val mode = if (neutral) MegaGlassColors.PLAIN else settings.megaGlassColorModeValue.takeIf { it in MegaGlassColors.THEME..MegaGlassColors.PLAIN } ?: MegaGlassColors.THEME
 	return MegaDesign(
 		glassBlur = settings.megaGlassBlur,
 		barLabels = settings.megaBarLabels,
@@ -28,14 +36,15 @@ fun megaDesignOf(settings: UserSettings?): MegaDesign {
 		glassBlurRadius = settings.megaGlassBlurRadius.coerceIn(0, 60).dp,
 		glassRim = settings.megaGlassRim.coerceIn(0, 100) / 100f,
 		glassColorStrength = settings.megaGlassColorStrength.coerceIn(0, 200) / 100f,
-		glassTint = settings.megaGlassTint,
+		glassTint = settings.megaGlassTint && !neutral,
+		neutral = neutral,
 		liquid = MegaLiquid(
 			enabled = settings.megaLiquidGlass,
 			refraction = settings.megaLiquidRefraction.coerceIn(0, 100) / 100f,
 			dispersion = settings.megaLiquidDispersion.coerceIn(0, 100) / 100f,
 			blur = settings.megaLiquidFrost.coerceIn(0, 20).dp,
 			tint = settings.megaLiquidTint.coerceIn(0, 80) / 100f,
-			lensColor = settings.megaLiquidLens.coerceIn(0, 100) / 100f,
+			lensColor = if (neutral) 0f else settings.megaLiquidLens.coerceIn(0, 100) / 100f,
 			gloss = settings.megaLiquidGloss.coerceIn(0, 100) / 100f,
 			everywhere = settings.megaLiquidEverywhere,
 			inPowerSave = settings.megaLiquidPowerSave,

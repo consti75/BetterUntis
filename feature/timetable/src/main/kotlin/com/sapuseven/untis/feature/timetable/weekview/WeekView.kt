@@ -2,6 +2,7 @@
 
 package com.sapuseven.untis.feature.timetable.weekview
 
+import com.sapuseven.untis.core.ui.mega.megaSoftFill
 import com.sapuseven.untis.core.ui.mega.megaScreenColor
 import com.sapuseven.untis.core.ui.mega.glassCard
 import com.sapuseven.untis.core.ui.mega.LocalMegaSeason
@@ -144,7 +145,7 @@ fun WeekViewHeaderDay(
 			.padding(2.dp)
 			.clip(RoundedCornerShape(if (modern) 14.dp else 4.dp))
 			.conditional(modern && isToday) {
-				background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
+				background(megaSoftFill(0.14f))
 			}
 			.ifNotNull(onClick) {
 				clickable { it(day) }
@@ -983,7 +984,7 @@ fun <T> WeekView(
 							datePickerDialog = true
 						},
 						colors = if (modernStyle) IconButtonDefaults.iconButtonColors(
-							containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f),
+							containerColor = megaSoftFill(0.14f),
 							contentColor = MaterialTheme.colorScheme.primary
 						) else IconButtonDefaults.iconButtonColors()
 					) {

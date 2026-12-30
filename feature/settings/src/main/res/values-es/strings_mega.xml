@@ -118,7 +118,6 @@
 		<item>Colores propios</item>
 		<item>Neutro (sin colores)</item>
 	</string-array>
-	<string name="feature_settings_mega_glass_everywhere">Efecto cristal en toda la app (experimental)</string>
 	<string name="feature_settings_mega_glass_everywhere_desc">Efecto cristal en toda la app: tarjetas de cristal esmerilado con un borde de luz sobre brillos de color intensos en el tono de tu tema</string>
 	<string name="feature_settings_mega_glass_group_colors">Colores detrás del cristal</string>
 	<string name="feature_settings_mega_glass_group_general">General</string>
@@ -546,5 +545,7 @@
 	<string name="feature_settings_mega_liquid_power_save">Liquid Glass también al ahorrar batería</string>
 	<string name="feature_settings_mega_liquid_power_save_desc">Desactivado: el cristal se pausa mientras se ahorra batería. Muchos móviles pasan entonces también al modo oscuro</string>
 	<string name="feature_settings_mega_liquid_paused">En pausa porque se está ahorrando batería. Puedes cambiarlo más abajo, en el ahorro de batería</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">Los botones, ventanas, menús, interruptores, controles deslizantes y campos de texto también son de vidrio líquido y las tarjetas tienen efecto cristal. Gasta algo más de batería</string>
+	<string name="feature_settings_mega_glass_everywhere">Cristal de color en toda la app (experimental)</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Toda la app se convierte en vidrio líquido transparente: blanco o, en modo oscuro, negro, sin el tono de tu tema. Sustituye al cristal de color y gasta algo más de batería</string>
+	<string name="feature_settings_mega_glass_colors_neutral">Ahora sin efecto: Liquid Glass en toda la app es blanco o negro. Para tener colores, activa «%1$s»</string>
 </resources>

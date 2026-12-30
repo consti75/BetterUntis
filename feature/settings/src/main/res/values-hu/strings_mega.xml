@@ -118,7 +118,6 @@
 		<item>Saját színek</item>
 		<item>Semleges (színek nélkül)</item>
 	</string-array>
-	<string name="feature_settings_mega_glass_everywhere">Üveghatás mindenhol (kísérleti)</string>
 	<string name="feature_settings_mega_glass_everywhere_desc">Üveghatás az egész alkalmazásban: matt üveg kártyák fényes széllel, élénk színfényeken a témád árnyalatában</string>
 	<string name="feature_settings_mega_glass_group_colors">Színek az üveg mögött</string>
 	<string name="feature_settings_mega_glass_group_general">Általános</string>
@@ -579,5 +578,7 @@
 	<string name="feature_settings_mega_liquid_power_save">Liquid Glass energiatakarékosság közben is</string>
 	<string name="feature_settings_mega_liquid_power_save_desc">Kikapcsolva: az üveg szünetel az energiatakarékosság alatt. Sok telefon ilyenkor sötét módra is vált</string>
 	<string name="feature_settings_mega_liquid_paused">Szünetel, mert épp energiatakarékosság van. Lejjebb, az energiatakarékosságnál módosíthatod</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">A gombok, felugró ablakok, menük, kapcsolók, csúszkák és szövegmezők is folyékony üvegből lesznek, a kártyák pedig üveghatást kapnak. Kicsit több akkumulátort használ</string>
+	<string name="feature_settings_mega_glass_everywhere">Színes üveg mindenhol (kísérleti)</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Az egész alkalmazás tiszta, folyékony üveggé válik: egyszerű fehér, sötét módban fekete, a témád árnyalata nélkül. A színes üveget váltja fel, és kicsit több akkumulátort használ</string>
+	<string name="feature_settings_mega_glass_colors_neutral">Most nincs hatása: a Liquid Glass az egész alkalmazásban fehér vagy fekete. Színekhez kapcsold be ezt: „%1$s”</string>
 </resources>

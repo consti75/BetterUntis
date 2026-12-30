@@ -192,7 +192,9 @@ enum class StylingPage(@StringRes val title: Int, @DrawableRes val icon: Int) {
 
 	@Composable
 	fun summary(settings: UserSettings?): String = when (this) {
-		GLASS -> if (settings?.megaGlassEverywhere == true) stringResource(
+		GLASS -> if (com.sapuseven.untis.core.ui.mega.liquidEverywhereOn(settings)) stringResource(
+			R.string.feature_settings_mega_page_glass_on, stringResource(R.string.feature_settings_mega_liquid_group)
+		) else if (settings?.megaGlassEverywhere == true) stringResource(
 			R.string.feature_settings_mega_page_glass_on,
 			stringArrayResource(R.array.feature_settings_mega_glass_colors_entries)
 				.getOrElse(settings.megaGlassColorModeValue.coerceIn(0, 4)) { "" }

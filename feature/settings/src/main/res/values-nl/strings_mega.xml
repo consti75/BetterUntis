@@ -118,7 +118,6 @@
 		<item>Eigen kleuren</item>
 		<item>Neutraal (geen kleuren)</item>
 	</string-array>
-	<string name="feature_settings_mega_glass_everywhere">Glaseffect overal (experimenteel)</string>
 	<string name="feature_settings_mega_glass_everywhere_desc">Glaseffect in de hele app: matglazen kaarten met een lichtrand op levendige kleurgloed in de tint van je thema</string>
 	<string name="feature_settings_mega_glass_group_colors">Kleuren achter het glas</string>
 	<string name="feature_settings_mega_glass_group_general">Algemeen</string>
@@ -582,5 +581,7 @@
 	<string name="feature_settings_mega_liquid_power_save">Liquid Glass ook bij batterijbesparing</string>
 	<string name="feature_settings_mega_liquid_power_save_desc">Uit: het glas pauzeert zolang batterij wordt bespaard. Veel telefoons schakelen dan ook over op de donkere modus</string>
 	<string name="feature_settings_mega_liquid_paused">Gepauzeerd omdat er batterij wordt bespaard. Je kunt dit hieronder bij batterijbesparing wijzigen</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">Ook knoppen, pop-ups, menu’s, schakelaars, schuifregelaars en tekstvelden worden vloeibaar glas en kaarten krijgen het glaseffect. Verbruikt iets meer batterij</string>
+	<string name="feature_settings_mega_glass_everywhere">Gekleurd glas overal (experimenteel)</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">De hele app wordt helder vloeibaar glas: gewoon wit, of zwart in de donkere modus, zonder de tint van je thema. Vervangt het gekleurde glas en verbruikt iets meer batterij</string>
+	<string name="feature_settings_mega_glass_colors_neutral">Nu zonder effect: Liquid Glass in de hele app is wit of zwart. Zet voor kleuren ‘%1$s’ aan</string>
 </resources>

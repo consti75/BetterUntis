@@ -118,7 +118,6 @@
 		<item>Couleurs perso</item>
 		<item>Neutre (sans couleurs)</item>
 	</string-array>
-	<string name="feature_settings_mega_glass_everywhere">Effet verre partout (expérimental)</string>
 	<string name="feature_settings_mega_glass_everywhere_desc">Effet verre dans toute l’app : cartes en verre dépoli avec un bord lumineux sur des halos de couleurs vives dans le ton de ton thème</string>
 	<string name="feature_settings_mega_glass_group_colors">Couleurs derrière le verre</string>
 	<string name="feature_settings_mega_glass_group_general">Général</string>
@@ -526,5 +525,7 @@
 	<string name="feature_settings_mega_liquid_power_save">Liquid Glass aussi en économie de batterie</string>
 	<string name="feature_settings_mega_liquid_power_save_desc">Désactivé : le verre est en pause pendant l’économie de batterie. Beaucoup de téléphones passent alors aussi en mode sombre</string>
 	<string name="feature_settings_mega_liquid_paused">En pause, car la batterie est économisée. Tu peux changer cela plus bas, dans l’économie de batterie</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">Les boutons, fenêtres, menus, interrupteurs, curseurs et champs de texte deviennent aussi du verre liquide, et les cartes prennent l’effet verre. Consomme un peu plus de batterie</string>
+	<string name="feature_settings_mega_glass_everywhere">Verre coloré partout (expérimental)</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Toute l’app devient du verre liquide transparent : blanc, ou noir en mode sombre, sans la teinte de ton thème. Remplace le verre coloré et consomme un peu plus de batterie</string>
+	<string name="feature_settings_mega_glass_colors_neutral">Sans effet pour l’instant : Liquid Glass dans toute l’app est blanc ou noir. Pour des couleurs, active « %1$s »</string>
 </resources>

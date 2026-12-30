@@ -33,6 +33,45 @@ fun generateColorScheme(
 		this
 }
 
+/**
+ * Für „Liquid Glass in der ganzen App“: Hintergrund, Karten, Text und Auswahlflächen ohne Farbstich
+ * (hell: Weiß/Hellgrau, dunkel: Schwarz/Dunkelgrau). Nur die Akzentfarbe (Schalter, Links, Symbole der
+ * Auswahl) und Fehlerfarben bleiben, damit Bedienelemente erkennbar sind.
+ */
+fun ColorScheme.withNeutralSurfaces(dark: Boolean): ColorScheme {
+	fun pick(light: Long, darkColor: Long) = Color(if (dark) darkColor else light)
+	val background = pick(0xFFF2F2F7, 0xFF000000)
+	val text = pick(0xFF000000, 0xFFFFFFFF)
+	val textSoft = pick(0xFF55555B, 0xFFAEAEB2)
+	val container = pick(0xFFDCDCE1, 0xFF48484A)
+	return copy(
+		background = background,
+		onBackground = text,
+		surface = background,
+		onSurface = text,
+		surfaceVariant = pick(0xFFE5E5EA, 0xFF2C2C2E),
+		onSurfaceVariant = textSoft,
+		surfaceTint = text,
+		inverseSurface = pick(0xFF2C2C2E, 0xFFE5E5EA),
+		inverseOnSurface = pick(0xFFFFFFFF, 0xFF000000),
+		primaryContainer = container,
+		onPrimaryContainer = text,
+		secondaryContainer = container,
+		onSecondaryContainer = text,
+		tertiaryContainer = container,
+		onTertiaryContainer = text,
+		outline = pick(0xFF7C7C80, 0xFF8E8E93),
+		outlineVariant = pick(0xFFC6C6C8, 0xFF3A3A3C),
+		surfaceBright = pick(0xFFFFFFFF, 0xFF3A3A3C),
+		surfaceDim = pick(0xFFDCDCE1, 0xFF000000),
+		surfaceContainerLowest = pick(0xFFFFFFFF, 0xFF000000),
+		surfaceContainerLow = pick(0xFFFFFFFF, 0xFF141416),
+		surfaceContainer = pick(0xFFFFFFFF, 0xFF1C1C1E),
+		surfaceContainerHigh = pick(0xFFFFFFFF, 0xFF2C2C2E),
+		surfaceContainerHighest = pick(0xFFE9E9EE, 0xFF3A3A3C),
+	)
+}
+
 fun Scheme.toColorScheme(): ColorScheme =
 	ColorScheme(
 		primary = Color(primary),

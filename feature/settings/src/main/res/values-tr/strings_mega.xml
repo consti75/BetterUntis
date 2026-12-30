@@ -118,7 +118,6 @@
 		<item>Kendi renklerim</item>
 		<item>Sade (renksiz)</item>
 	</string-array>
-	<string name="feature_settings_mega_glass_everywhere">Her yerde cam görünümü (deneysel)</string>
 	<string name="feature_settings_mega_glass_everywhere_desc">Tüm uygulamada cam görünümü: temanın tonunda canlı renk parıltıları üzerinde ışıklı kenarlı buzlu cam kartlar</string>
 	<string name="feature_settings_mega_glass_group_colors">Camın arkasındaki renkler</string>
 	<string name="feature_settings_mega_glass_group_general">Genel</string>
@@ -525,5 +524,7 @@
 	<string name="feature_settings_mega_liquid_power_save">Pil tasarrufunda da Liquid Glass</string>
 	<string name="feature_settings_mega_liquid_power_save_desc">Kapalı: pil tasarrufu sırasında cam duraklatılır. Birçok telefon o sırada koyu moda da geçer</string>
 	<string name="feature_settings_mega_liquid_paused">Pil tasarrufu yapıldığı için duraklatıldı. Bunu aşağıda, pil tasarrufu bölümünde değiştirebilirsin</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">Düğmeler, açılır pencereler, menüler, anahtarlar, kaydırıcılar ve metin alanları da sıvı cam olur, kartlar cam görünümü alır. Biraz daha fazla pil kullanır</string>
+	<string name="feature_settings_mega_glass_everywhere">Her yerde renkli cam (deneysel)</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Tüm uygulama berrak sıvı cama dönüşür: temanın tonu olmadan sade beyaz, koyu modda siyah. Renkli camın yerini alır ve biraz daha fazla pil kullanır</string>
+	<string name="feature_settings_mega_glass_colors_neutral">Şu anda etkisiz: Tüm uygulamada Liquid Glass beyaz veya siyahtır. Renkler için “%1$s” ayarını aç</string>
 </resources>

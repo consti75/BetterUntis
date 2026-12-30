@@ -12,6 +12,8 @@ fun AppTheme(
 	darkTheme: Boolean = isSystemInDarkTheme(),
 	darkThemeOled: Boolean = false,
 	themeColor: Color? = null,
+	/** Liquid Glass in der ganzen App: Flächen neutral weiß/schwarz statt in der Designfarbe */
+	neutralSurfaces: Boolean = false,
 	content: @Composable () -> Unit
 ) {
 	val colorScheme = generateColorScheme(
@@ -20,7 +22,7 @@ fun AppTheme(
 		themeColor = themeColor ?: materialColors[0],
 		darkTheme = darkTheme,
 		darkThemeOled = darkThemeOled
-	)
+	).let { if (neutralSurfaces) it.withNeutralSurfaces(darkTheme) else it }
 
 	MaterialTheme(
 		colorScheme = colorScheme,

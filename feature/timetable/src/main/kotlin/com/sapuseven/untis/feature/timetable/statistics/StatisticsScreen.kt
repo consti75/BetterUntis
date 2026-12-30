@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.timetable.statistics
 
+import com.sapuseven.untis.core.ui.mega.megaSoftFill
 import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
 import com.sapuseven.untis.core.ui.mega.MegaSegment
@@ -300,7 +301,7 @@ private fun StackedBar(total: Int, cancelled: Int, substituted: Int, absent: Int
 			.fillMaxWidth()
 			.height(height.dp)
 			.clip(CircleShape)
-			.background(MaterialTheme.colorScheme.primary.copy(alpha = 0.18f))
+			.background(megaSoftFill(0.18f))
 	) {
 		if (total <= 0) return@Row
 		listOf(cancelled to CancelledColor, substituted to SubstitutedColor, absent to AbsentColor).forEach { (value, color) ->

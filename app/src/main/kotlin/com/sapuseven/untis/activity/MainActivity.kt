@@ -164,6 +164,7 @@ class MainActivity : ComponentActivity() {
 					darkTheme = themeSettings.darkTheme,
 					darkThemeOled = themeSettings.darkThemeOled,
 					themeColor = themeSettings.themeColor,
+					neutralSurfaces = com.sapuseven.untis.core.ui.mega.liquidEverywhereOn((uiState as? MainActivityUiState.Success)?.userSettings),
 				) {
 					androidx.compose.runtime.CompositionLocalProvider(com.sapuseven.untis.core.ui.mega.LocalMegaSeason provides season) {
 					MainApp(

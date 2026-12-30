@@ -165,8 +165,11 @@ internal fun DrawScope.drawBackdrop(backdrop: HazeState, position: Offset) {
 fun Modifier.liquidButtonOrNull(backdrop: HazeState?): Modifier? {
 	val dark = MegaGlassDefaults.isDark()
 	val scheme = MaterialTheme.colorScheme
-	// leicht in der Designfarbe, damit der Knopf als Knopf erkennbar bleibt
-	val tint = lerp(if (dark) scheme.surfaceContainer else Color.White, scheme.primaryContainer, 0.7f)
+	// leicht abgesetzt, damit der Knopf als Knopf erkennbar bleibt; hell und neutral: reines Weiß
+	val tint = lerp(
+		if (dark) scheme.surfaceContainer else Color.White, scheme.primaryContainer,
+		if (LocalMegaDesign.current.neutral && !dark) 0f else 0.7f
+	)
 	return Modifier.liquidSurfaceOrNull(backdrop, CircleShape, null, tint, minTint = 0.35f)
 		?.let { this.shadow(6.dp, CircleShape, clip = false).then(it) }
 }

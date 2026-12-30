@@ -48,6 +48,10 @@ import androidx.compose.ui.window.DialogWindowProvider
  * (https://github.com/MorpheApp/morphe-patches, GPLv3).
  */
 
+/** Wie stark Pop-up-Fenster in der Designfarbe getönt sind (neutrales Liquid Glass: gar nicht) */
+@Composable
+private fun megaDialogTint(dark: Boolean) = if (LocalMegaDesign.current.neutral) 0f else if (dark) 0.1f else 0.07f
+
 /** Glas-Hintergrund eines Pop-up-Fensters; `blur` = der Bildschirm dahinter ist unscharf */
 @Composable
 fun Modifier.megaDialogGlass(shape: Shape, blur: Boolean, openBottom: Boolean = false): Modifier {
@@ -65,7 +69,7 @@ fun Modifier.megaDialogGlass(shape: Shape, blur: Boolean, openBottom: Boolean = 
 	)?.let { return it }
 	val design = LocalMegaDesign.current
 	// Grundton: Dialogfarbe leicht in Designfarbe getönt; mit Unschärfe dahinter durchsichtiger
-	val tint = lerp(scheme.surfaceContainerHigh.copy(alpha = 1f), scheme.primary, if (dark) 0.1f else 0.07f)
+	val tint = lerp(scheme.surfaceContainerHigh.copy(alpha = 1f), scheme.primary, megaDialogTint(dark))
 	val opacity = design.glassOpacity.coerceIn(0f, 1f)
 	val alpha = if (blur) (0.62f + opacity * 0.3f).coerceIn(0.6f, 0.95f) else 0.97f
 	val top = lerp(tint, Color.White, if (dark) 0.06f else 0.35f).copy(alpha = alpha)
@@ -82,7 +86,7 @@ fun megaDialogContainerColor(): Color {
 	val scheme = MaterialTheme.colorScheme
 	if (!megaGlassEverywhere()) return scheme.surfaceContainerHigh
 	val dark = MegaGlassDefaults.isDark()
-	return lerp(scheme.surfaceContainerHigh.copy(alpha = 1f), scheme.primary, if (dark) 0.1f else 0.07f)
+	return lerp(scheme.surfaceContainerHigh.copy(alpha = 1f), scheme.primary, megaDialogTint(dark))
 		.compositeOver(scheme.background.copy(alpha = 1f))
 }
 

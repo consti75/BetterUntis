@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaSlider
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -46,7 +47,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.graphics.toArgb
 import com.sapuseven.compose.protostore.ui.utils.colorpicker.ColorPicker
-import androidx.compose.material3.Slider
 import kotlin.math.roundToInt
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -231,7 +231,7 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 					color = MaterialTheme.colorScheme.primary,
 					modifier = Modifier.padding(top = 16.dp)
 				)
-				Slider(
+				MegaSlider(
 					value = opacity,
 					onValueChange = { opacity = it },
 					valueRange = 0.2f..1f,

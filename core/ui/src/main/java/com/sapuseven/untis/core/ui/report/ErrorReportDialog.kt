@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.report
 
+import com.sapuseven.untis.core.ui.mega.MegaTextField
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -18,7 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -92,7 +92,7 @@ fun ErrorReportDialog(
 					FilterChip(selected = !idea, onClick = { idea = false }, label = { Text(stringResource(R.string.core_ui_report_kind_bug)) })
 					FilterChip(selected = idea, onClick = { idea = true }, label = { Text(stringResource(R.string.core_ui_report_kind_idea)) })
 				}
-				OutlinedTextField(
+				MegaTextField(
 					value = description,
 					onValueChange = { description = it },
 					label = { Text(stringResource(if (idea) R.string.core_ui_report_description_idea else R.string.core_ui_report_description)) },

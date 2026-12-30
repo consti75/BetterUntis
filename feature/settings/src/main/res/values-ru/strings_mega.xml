@@ -528,5 +528,8 @@
 	<string name="feature_settings_mega_liquid_lens">Цвет выделения</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Насколько окрашена линза на открытой странице (0 = прозрачное стекло, в %)</string>
 	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass во всём приложении</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">Кнопки добавления, окна, переключатели и панели выбора тоже становятся жидким стеклом, а карточки получают эффект стекла. Расходует немного больше заряда</string>
+	<string name="feature_settings_mega_liquid_power_save">Liquid Glass и при энергосбережении</string>
+	<string name="feature_settings_mega_liquid_power_save_desc">Выкл.: стекло приостанавливается во время энергосбережения. Многие телефоны при этом включают и тёмную тему</string>
+	<string name="feature_settings_mega_liquid_paused">Приостановлено из-за энергосбережения. Изменить это можно ниже, в разделе энергосбережения</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Кнопки, окна, меню, переключатели, ползунки и текстовые поля тоже становятся жидким стеклом, а карточки получают эффект стекла. Расходует немного больше заряда</string>
 </resources>

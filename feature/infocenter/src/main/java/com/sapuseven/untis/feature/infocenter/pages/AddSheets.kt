@@ -1,5 +1,10 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
+import com.sapuseven.untis.core.ui.mega.pageBackdrop
+import com.sapuseven.untis.core.ui.mega.LocalMenuBackdrop
+import com.sapuseven.untis.core.ui.mega.MegaDropdownMenu
+import com.sapuseven.untis.core.ui.mega.MegaTextField
 import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
 import com.sapuseven.untis.core.ui.mega.MegaSegment
 import com.sapuseven.untis.core.ui.mega.liquidAll
@@ -40,7 +45,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -191,7 +195,7 @@ fun AddGradeSheet(
 		SectionTitle(stringResource(R.string.feature_infocenter_mega_date))
 		DateButton(date) { date = it }
 
-		OutlinedTextField(
+		MegaTextField(
 			value = note,
 			onValueChange = { note = it },
 			label = { Text(stringResource(R.string.feature_infocenter_mega_note)) },
@@ -357,7 +361,7 @@ fun AddExamSheet(
 		SectionTitle(stringResource(R.string.feature_infocenter_mega_date))
 		DateButton(date) { date = it }
 
-		OutlinedTextField(
+		MegaTextField(
 			value = note,
 			onValueChange = { note = it },
 			label = { Text(stringResource(R.string.feature_infocenter_mega_exam_note)) },
@@ -404,7 +408,7 @@ fun AddHomeworkSheet(
 		SectionTitle(stringResource(R.string.feature_infocenter_mega_homework_due))
 		DateButton(due) { due = it }
 
-		OutlinedTextField(
+		MegaTextField(
 			value = text,
 			onValueChange = { text = it },
 			label = { Text(stringResource(R.string.feature_infocenter_mega_homework_text)) },
@@ -462,8 +466,11 @@ private fun SheetFrame(title: String, onDismiss: () -> Unit, content: @Composabl
 			val blur = rememberDialogBlurBehind(radius = if (design.glassBlur && !(design.liquidAll && LocalAppBackdrop.current != null)) design.glassBlurRadius else 0.dp, dim = 0f)
 			Modifier.megaDialogGlass(BottomSheetDefaults.ExpandedShape, blur, openBottom = true)
 		} else Modifier
+		val sheetBackdrop = rememberPageBackdrop()
+		androidx.compose.runtime.CompositionLocalProvider(LocalMenuBackdrop provides sheetBackdrop) {
 		Column(
 			glassModifier
+				.pageBackdrop(sheetBackdrop)
 				.fillMaxWidth()
 				.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Bottom))
 		) {
@@ -484,6 +491,7 @@ private fun SheetFrame(title: String, onDismiss: () -> Unit, content: @Composabl
 				)
 				content(close)
 			}
+		}
 		}
 	}
 }
@@ -554,7 +562,7 @@ private fun SubjectPicker(
 			label = { Text(stringResource(R.string.feature_infocenter_mega_grade_subject_other)) }
 		)
 	}
-	if (custom) OutlinedTextField(
+	if (custom) MegaTextField(
 		value = customName,
 		onValueChange = {
 			customName = it
@@ -668,16 +676,14 @@ internal fun MainSubjectDropdown(main: Boolean, onChange: (Boolean) -> Unit, sca
 				)
 			}
 		}
-		androidx.compose.material3.DropdownMenu(
+		MegaDropdownMenu(
 			expanded = open,
 			onDismissRequest = { open = false },
 			offset = androidx.compose.ui.unit.DpOffset(0.dp, 6.dp),
 			shape = RoundedCornerShape(22.dp),
 			containerColor = if (glass) com.sapuseven.untis.core.ui.mega.megaDialogContainerColor() else MaterialTheme.colorScheme.surfaceContainerHighest,
 			border = com.sapuseven.untis.core.ui.mega.megaCardBorder()
-				?: androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)),
-			shadowElevation = 10.dp,
-			tonalElevation = 0.dp
+				?: androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
 		) {
 			Column(
 				verticalArrangement = Arrangement.spacedBy(4.dp),

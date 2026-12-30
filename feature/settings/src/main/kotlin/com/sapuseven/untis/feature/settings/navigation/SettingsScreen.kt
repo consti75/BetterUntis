@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.navigation
 
+import com.sapuseven.untis.core.ui.mega.MegaTextField
 import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import com.sapuseven.untis.core.ui.mega.MegaDecorStyle
 import com.sapuseven.untis.core.ui.mega.megaSeasonTopDecor
@@ -15,7 +16,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ListItem
 import androidx.compose.material.icons.outlined.Search
@@ -88,7 +88,7 @@ fun SettingsScreen(
 				.fillMaxSize()
 		) {
 			// MEGA Untis: Einstellungen durchsuchen
-			OutlinedTextField(
+			MegaTextField(
 				value = query,
 				onValueChange = { query = it },
 				singleLine = true,

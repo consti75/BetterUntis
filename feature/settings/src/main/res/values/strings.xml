@@ -966,5 +966,8 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_liquid_lens">Selection colour</string>
     <string name="feature_settings_mega_liquid_lens_desc">How strongly the lens on the open page is coloured (0 = clear glass, in %)</string>
     <string name="feature_settings_mega_liquid_everywhere">Liquid Glass in the whole app</string>
-    <string name="feature_settings_mega_liquid_everywhere_desc">Plus buttons, pop-ups, switches and selection bars become liquid glass too, and cards get the glass look. Uses a little more battery</string>
+    <string name="feature_settings_mega_liquid_power_save">Liquid Glass while saving power</string>
+    <string name="feature_settings_mega_liquid_power_save_desc">Off: the glass pauses while power is being saved. Many phones also switch to dark mode then</string>
+    <string name="feature_settings_mega_liquid_paused">Paused because power is being saved. You can change this below under battery saving</string>
+    <string name="feature_settings_mega_liquid_everywhere_desc">Buttons, pop-ups, menus, switches, sliders and text fields become liquid glass too, and cards get the glass look. Uses a little more battery</string>
 </resources>

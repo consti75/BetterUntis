@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.login
 
+import com.sapuseven.untis.core.ui.mega.MegaTextField
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.animation.AnimatedVisibility
@@ -22,7 +23,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -182,7 +182,7 @@ private fun SchoolSearchInput(
 	onValueChange: (String) -> Unit,
 	modifier: Modifier = Modifier
 ) {
-	OutlinedTextField(
+	MegaTextField(
 		value = value,
 		onValueChange = onValueChange,
 		singleLine = true,

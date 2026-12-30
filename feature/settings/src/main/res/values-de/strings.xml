@@ -949,5 +949,8 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_liquid_lens">Farbe der Auswahl</string>
     <string name="feature_settings_mega_liquid_lens_desc">Wie stark die Linse auf der offenen Seite eingefärbt ist (0 = klares Glas, in %)</string>
     <string name="feature_settings_mega_liquid_everywhere">Liquid Glass in der ganzen App</string>
-    <string name="feature_settings_mega_liquid_everywhere_desc">Auch Plus-Knöpfe, Pop-up-Fenster, Schalter und Auswahlleisten werden zu flüssigem Glas, Karten bekommen die Glas-Optik. Braucht etwas mehr Akku</string>
+    <string name="feature_settings_mega_liquid_power_save">Liquid Glass auch beim Energiesparen</string>
+    <string name="feature_settings_mega_liquid_power_save_desc">Aus: Das Glas pausiert, solange Energie gespart wird. Viele Handys schalten dann auch auf dunkel um</string>
+    <string name="feature_settings_mega_liquid_paused">Pausiert, weil gerade Energie gespart wird. Ändern kannst du das weiter unten bei „Energiesparen“</string>
+    <string name="feature_settings_mega_liquid_everywhere_desc">Auch Knöpfe, Pop-up-Fenster, Menüs, Schalter, Schieberegler und Textfelder werden zu flüssigem Glas, Karten bekommen die Glas-Optik. Braucht etwas mehr Akku</string>
 </resources>

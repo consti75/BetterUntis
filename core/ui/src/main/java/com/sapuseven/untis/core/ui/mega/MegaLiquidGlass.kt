@@ -42,6 +42,8 @@ data class MegaLiquid(
 	val gloss: Float = 0.6f,
 	/** Nicht nur in der Leiste, sondern in der ganzen App (siehe MegaLiquidEverywhere.kt) */
 	val everywhere: Boolean = false,
+	/** Auch beim Energiesparen anzeigen */
+	val inPowerSave: Boolean = true,
 	/** Finger auf der Leiste ziehen, um die Seite zu wechseln */
 	val drag: Boolean = true,
 )

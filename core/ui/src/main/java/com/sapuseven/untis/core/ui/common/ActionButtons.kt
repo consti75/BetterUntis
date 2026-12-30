@@ -1,5 +1,11 @@
 package com.sapuseven.untis.core.ui.common
 
+import androidx.compose.ui.unit.dp
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.foundation.layout.padding
+import com.sapuseven.untis.core.ui.mega.MegaDropdownMenu
+import com.sapuseven.untis.core.ui.mega.liquidAll
+import com.sapuseven.untis.core.ui.mega.LocalMegaDesign
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
@@ -50,7 +56,34 @@ fun UserSelectorAction(
 		)
 	}
 
-	DropdownMenuPopup(expanded = expanded, onDismissRequest = { expanded = false }) {
+	if (LocalMegaDesign.current.liquidAll) {
+		// Liquid Glass: eine Glasscheibe statt der farbigen Gruppen
+		MegaDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+			users.forEach { user ->
+				DropdownMenuItem(
+					text = { Text(user.displayName) },
+					trailingIcon = if (currentSelection?.id == user.id) {
+						{ Icon(Icons.Outlined.Check, contentDescription = null) }
+					} else null,
+					onClick = {
+						expanded = false
+						onSelectionChange(user)
+					}
+				)
+			}
+			if (showProfileActions) {
+				HorizontalDivider(Modifier.padding(horizontal = 14.dp, vertical = 4.dp))
+				DropdownMenuItem(
+					text = { Text(stringResource(id = R.string.core_ui_userlist)) },
+					leadingIcon = { Icon(Icons.Outlined.Edit, contentDescription = null) },
+					onClick = {
+						expanded = false
+						onActionEdit()
+					}
+				)
+			}
+		}
+	} else DropdownMenuPopup(expanded = expanded, onDismissRequest = { expanded = false }) {
 		val groupInteractionSource = remember { MutableInteractionSource() }
 		val extraActionCount = if (showProfileActions) 1 else 0
 		val groupCount = 1 + extraActionCount.coerceAtMost(1)

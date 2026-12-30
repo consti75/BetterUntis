@@ -1,5 +1,7 @@
 package com.sapuseven.untis.core.ui.dialogs
 
+import com.sapuseven.untis.core.ui.mega.liquidAll
+import com.sapuseven.untis.core.ui.mega.MegaTextField
 import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.togetherWith
@@ -37,7 +39,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Scaffold
@@ -265,7 +266,7 @@ private fun PickerSearchField(
 ) {
 	val glass = megaGlassEverywhere()
 	val shape = RoundedCornerShape(28.dp)
-	OutlinedTextField(
+	MegaTextField(
 		value = value,
 		onValueChange = onValueChange,
 		singleLine = true,
@@ -299,7 +300,7 @@ private fun PickerSearchField(
 		),
 		modifier = modifier
 			.fillMaxWidth()
-			.then(if (glass) Modifier.glassCard(shape, panel = true) else Modifier)
+			.then(if (glass && !LocalMegaDesign.current.liquidAll) Modifier.glassCard(shape, panel = true) else Modifier)
 	)
 }
 

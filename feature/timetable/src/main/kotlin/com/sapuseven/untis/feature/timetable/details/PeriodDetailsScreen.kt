@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.timetable.details
 
+import com.sapuseven.untis.core.ui.mega.MegaTextField
 import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
@@ -768,7 +769,7 @@ fun LessonTopicDialog(
 			Column(
 				modifier = Modifier.fillMaxWidth()
 			) {
-				OutlinedTextField(
+				MegaTextField(
 					value = text,
 					onValueChange = onTextChanged,
 					isError = uiState.error != null,

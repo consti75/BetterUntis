@@ -576,5 +576,8 @@
 	<string name="feature_settings_mega_liquid_lens">Kijelölés színe</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Mennyire színes a lencse a megnyitott oldalon (0 = átlátszó üveg, %)</string>
 	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass az egész alkalmazásban</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">A hozzáadás gombok, felugró ablakok, kapcsolók és választósávok is folyékony üvegből lesznek, a kártyák pedig üveghatást kapnak. Kicsit több akkumulátort használ</string>
+	<string name="feature_settings_mega_liquid_power_save">Liquid Glass energiatakarékosság közben is</string>
+	<string name="feature_settings_mega_liquid_power_save_desc">Kikapcsolva: az üveg szünetel az energiatakarékosság alatt. Sok telefon ilyenkor sötét módra is vált</string>
+	<string name="feature_settings_mega_liquid_paused">Szünetel, mert épp energiatakarékosság van. Lejjebb, az energiatakarékosságnál módosíthatod</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">A gombok, felugró ablakok, menük, kapcsolók, csúszkák és szövegmezők is folyékony üvegből lesznek, a kártyák pedig üveghatást kapnak. Kicsit több akkumulátort használ</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.timetable.notes
 
+import com.sapuseven.untis.core.ui.mega.MegaTextField
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,7 +15,6 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -136,7 +136,7 @@ private fun LessonNoteDialog(
 		title = { Text(stringResource(if (note == null) R.string.feature_timetable_mega_note_add else R.string.feature_timetable_mega_note_edit)) },
 		text = {
 			Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-				OutlinedTextField(
+				MegaTextField(
 					value = text,
 					onValueChange = { text = it.take(1000) },
 					placeholder = { Text(stringResource(R.string.feature_timetable_mega_note_hint)) },

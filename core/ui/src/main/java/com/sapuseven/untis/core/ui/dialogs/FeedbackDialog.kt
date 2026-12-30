@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.dialogs
 
+import com.sapuseven.untis.core.ui.mega.MegaTextField
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 
@@ -97,7 +98,7 @@ fun FeedbackDialog(
 						.padding(horizontal = 16.dp)
 				)
 
-				OutlinedTextField(
+				MegaTextField(
 					value = feedbackText,
 					onValueChange = { feedbackText = it },
 					label = { Text("Your feedback") },

@@ -534,5 +534,8 @@
 	<string name="feature_settings_mega_liquid_lens">Farge på valget</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Hvor sterkt linsen på den åpne siden er farget (0 = klart glass, i %)</string>
 	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass i hele appen</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">Plussknapper, vinduer, brytere og valglinjer blir også flytende glass, og kort får glasseffekt. Bruker litt mer batteri</string>
+	<string name="feature_settings_mega_liquid_power_save">Liquid Glass også ved strømsparing</string>
+	<string name="feature_settings_mega_liquid_power_save_desc">Av: glasset tar pause mens strøm spares. Mange telefoner bytter da også til mørk modus</string>
+	<string name="feature_settings_mega_liquid_paused">Satt på pause fordi strøm spares. Du kan endre dette lenger ned under strømsparing</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Knapper, vinduer, menyer, brytere, glidebrytere og tekstfelt blir også flytende glass, og kort får glasseffekt. Bruker litt mer batteri</string>
 </resources>

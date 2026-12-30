@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaSlider
+import com.sapuseven.untis.core.ui.mega.MegaTextField
 import androidx.compose.material.icons.outlined.Search
 import android.text.format.Formatter
 import androidx.compose.foundation.clickable
@@ -20,9 +22,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -314,7 +314,7 @@ private fun ThresholdSlider(value: Float, onChange: (Float) -> Unit) {
 			color = MaterialTheme.colorScheme.onSurfaceVariant
 		)
 		// Rechts = empfindlicher (niedrigere Schwelle)
-		Slider(
+		MegaSlider(
 			value = MAX_THRESHOLD + MIN_THRESHOLD - current,
 			onValueChange = { current = ((MAX_THRESHOLD + MIN_THRESHOLD - it) * 20).let(Math::round) / 20f },
 			onValueChangeFinished = { onChange(current) },
@@ -338,7 +338,7 @@ private fun TeamsTestDialog(viewModel: SettingsViewModel, threshold: Float, onDi
 		title = { Text(stringResource(R.string.feature_settings_mega_ai_test)) },
 		text = {
 			Column(Modifier.verticalScroll(rememberScrollState())) {
-				OutlinedTextField(
+				MegaTextField(
 					value = text,
 					onValueChange = { text = it },
 					placeholder = { Text(stringResource(R.string.feature_settings_mega_ai_test_input)) },
@@ -472,7 +472,7 @@ private fun TeamsChannelsGroup(viewModel: SettingsViewModel, channels: Map<Strin
 						}
 					}
 					Spacer(Modifier.height(12.dp))
-					OutlinedTextField(
+					MegaTextField(
 						value = input,
 						onValueChange = { input = it },
 						label = { Text(stringResource(R.string.feature_settings_mega_ai_channel_input)) },

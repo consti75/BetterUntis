@@ -1,5 +1,7 @@
 package com.sapuseven.untis.core.ui.mega
 
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.layout.LayoutCoordinates
 import dev.chrisbanes.haze.rememberHazeState
 import dev.chrisbanes.haze.hazeSource
 import androidx.compose.foundation.layout.Arrangement
@@ -96,6 +98,7 @@ val LocalAppBackdrop = staticCompositionLocalOf<HazeState?> { null }
  * @param corner Eckenradius; `null` = Kapsel/Kreis
  * @param minTint,minFrost Mindestwerte, damit Text auf großen Fenstern lesbar bleibt
  * @param openBottom die Unterkante liegt außerhalb des Bildschirms (Fenster von unten)
+ * @param opensWithScale wächst beim Öffnen (Menü): die Lage auf dem Bildschirm so lange nachführen
  * @return `null`, wenn hier kein Liquid Glass möglich ist
  */
 @Composable
@@ -107,6 +110,7 @@ internal fun Modifier.liquidSurfaceOrNull(
 	minTint: Float = 0f,
 	minFrost: Dp = 0.dp,
 	openBottom: Boolean = false,
+	opensWithScale: Boolean = false,
 ): Modifier? {
 	val design = LocalMegaDesign.current
 	val shaders = rememberLiquidShaders(design.liquidAll && backdrop != null)
@@ -118,8 +122,18 @@ internal fun Modifier.liquidSurfaceOrNull(
 	val background = MaterialTheme.colorScheme.background.copy(alpha = 1f)
 	val layer = rememberGraphicsLayer()
 	var position by remember { mutableStateOf(Offset.Unspecified) }
+	val coordinates = remember { arrayOfNulls<LayoutCoordinates>(1) }
+	if (opensWithScale) LaunchedEffect(Unit) {
+		repeat(40) {
+			withFrameNanos { }
+			coordinates[0]?.takeIf { it.isAttached }?.let { position = it.positionOnScreen() }
+		}
+	}
 	return this
-		.onGloballyPositioned { position = it.positionOnScreen() }
+		.onGloballyPositioned {
+			coordinates[0] = it
+			position = it.positionOnScreen()
+		}
 		.clip(shape)
 		.drawBehind {
 			layer.record {

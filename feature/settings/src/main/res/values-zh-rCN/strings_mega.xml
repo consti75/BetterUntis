@@ -530,5 +530,8 @@
 	<string name="feature_settings_mega_liquid_lens">选中项颜色</string>
 	<string name="feature_settings_mega_liquid_lens_desc">当前页面上透镜的着色程度（0 = 透明玻璃，%）</string>
 	<string name="feature_settings_mega_liquid_everywhere">整个应用使用 Liquid Glass</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">添加按钮、弹出窗口、开关和选择栏也会变成液态玻璃，卡片则呈现玻璃效果。耗电会略有增加</string>
+	<string name="feature_settings_mega_liquid_power_save">省电时也使用 Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_power_save_desc">关闭：省电期间玻璃效果会暂停。许多手机此时也会切换到深色模式</string>
+	<string name="feature_settings_mega_liquid_paused">因正在省电而暂停。可在下方的省电部分更改</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">按钮、弹出窗口、菜单、开关、滑块和文本框也会变成液态玻璃，卡片则呈现玻璃效果。耗电会略有增加</string>
 </resources>

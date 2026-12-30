@@ -1,5 +1,11 @@
 package com.sapuseven.untis.feature.timetable.details
 
+import androidx.compose.runtime.CompositionLocalProvider
+import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
+import com.sapuseven.untis.core.ui.mega.pageBackdrop
+import com.sapuseven.untis.core.ui.mega.LocalMenuBackdrop
+import com.sapuseven.untis.core.ui.mega.MegaDropdownMenu
+import com.sapuseven.untis.core.ui.mega.MegaSlider
 import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import com.sapuseven.untis.core.ui.mega.MegaSwitch
 import androidx.compose.animation.animateColorAsState
@@ -63,7 +69,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -92,7 +97,6 @@ import com.sapuseven.untis.core.ui.mega.DetailsLayout
 import com.sapuseven.untis.core.ui.mega.DetailsLayouts
 import com.sapuseven.untis.core.model.timetable.Element
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.ui.text.style.TextOverflow
 import kotlin.reflect.KProperty
@@ -419,7 +423,7 @@ internal fun DetailsLayoutEditor(
 							modifier = Modifier.padding(start = 20.dp, end = 20.dp)
 						) {
 							Text(stringResource(R.string.feature_timetable_mega_layout_size), style = MaterialTheme.typography.bodyLarge)
-							Slider(
+							MegaSlider(
 								value = size.toFloat(),
 								onValueChange = { layout = layout.withSize(selected, (it / 5f).roundToInt() * 5) },
 								valueRange = DetailsLayout.MIN_SIZE.toFloat()..DetailsLayout.MAX_SIZE.toFloat(),
@@ -603,7 +607,7 @@ private fun ScopeRow(
 					)
 					Icon(Icons.Filled.ArrowDropDown, null)
 				}
-				DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+				MegaDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
 					DropdownMenuItem(
 						text = { Text(allLabel, fontWeight = if (scope == null) FontWeight.Bold else null) },
 						onClick = {
@@ -675,21 +679,27 @@ internal fun DetailsLayoutEditorDialog(
 		onDismissRequest = onDismiss,
 		properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
 	) {
-		DetailsLayoutEditor(
-			initial = initial,
-			initialSubject = initialSubject,
-			subjects = subjects,
-			initialShowEmpty = initialShowEmpty,
-			period = period,
-			details = details,
-			note = note,
-			lateness = lateness,
-			latenessEnabled = latenessEnabled,
-			onCancel = onDismiss,
-			onSave = { layouts, showEmpty ->
-				onSave(layouts, showEmpty)
-				onDismiss()
+		// Eigenes Fenster: Das Menü darin zeigt durchs Glas den Editor, nicht die Seite unter dem Fenster
+		val backdrop = rememberPageBackdrop()
+		CompositionLocalProvider(LocalMenuBackdrop provides backdrop) {
+			Box(Modifier.pageBackdrop(backdrop)) {
+				DetailsLayoutEditor(
+					initial = initial,
+					initialSubject = initialSubject,
+					subjects = subjects,
+					initialShowEmpty = initialShowEmpty,
+					period = period,
+					details = details,
+					note = note,
+					lateness = lateness,
+					latenessEnabled = latenessEnabled,
+					onCancel = onDismiss,
+					onSave = { layouts, showEmpty ->
+						onSave(layouts, showEmpty)
+						onDismiss()
+					}
+				)
 			}
-		)
+		}
 	}
 }

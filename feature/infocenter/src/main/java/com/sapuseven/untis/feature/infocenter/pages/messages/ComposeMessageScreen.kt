@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.infocenter.pages.messages
 
+import com.sapuseven.untis.core.ui.mega.MegaTextField
 import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import androidx.compose.runtime.getValue
 import androidx.compose.animation.animateColorAsState
@@ -65,7 +66,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -343,7 +343,7 @@ private fun WritePage(viewModel: ComposeMessageViewModel, canChangeRecipients: B
 			}
 		}
 
-		OutlinedTextField(
+		MegaTextField(
 			value = viewModel.subject,
 			onValueChange = { viewModel.subject = it; viewModel.clearError() },
 			label = { Text(stringResource(R.string.feature_infocenter_mega_compose_subject)) },
@@ -353,7 +353,7 @@ private fun WritePage(viewModel: ComposeMessageViewModel, canChangeRecipients: B
 			keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
 			modifier = Modifier.fillMaxWidth()
 		)
-		OutlinedTextField(
+		MegaTextField(
 			value = viewModel.content,
 			onValueChange = { viewModel.content = it; viewModel.clearError() },
 			label = { Text(stringResource(R.string.feature_infocenter_mega_compose_content)) },

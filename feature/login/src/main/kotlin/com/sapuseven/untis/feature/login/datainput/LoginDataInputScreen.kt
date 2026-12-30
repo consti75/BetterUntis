@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.login.datainput
 
+import com.sapuseven.untis.core.ui.mega.MegaTextField
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import androidx.compose.ui.text.font.FontWeight
@@ -49,7 +50,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -452,7 +452,7 @@ private fun InputField(
 			.padding(horizontal = 16.dp, vertical = 8.dp)
 			.bringIntoViewRequester(bringIntoViewRequester)
 	) {
-		OutlinedTextField(
+		MegaTextField(
 			value = value,
 			onValueChange = onValueChange,
 			singleLine = true,

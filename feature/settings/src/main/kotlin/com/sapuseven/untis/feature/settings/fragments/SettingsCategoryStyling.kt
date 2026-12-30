@@ -47,7 +47,7 @@ import androidx.compose.ui.unit.sp
 import com.sapuseven.compose.protostore.ui.preferences.ColorPreference
 import com.sapuseven.compose.protostore.ui.preferences.ConfirmDialogPreference
 import com.sapuseven.untis.feature.settings.preference.ListPreference
-import com.sapuseven.compose.protostore.ui.preferences.NumericInputPreference
+import com.sapuseven.untis.core.ui.mega.NumericInputPreference
 import com.sapuseven.compose.protostore.ui.preferences.Preference
 import com.sapuseven.untis.feature.settings.preference.PreferenceGroup
 import com.sapuseven.untis.core.ui.mega.SwitchPreference

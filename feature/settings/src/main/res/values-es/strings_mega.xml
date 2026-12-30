@@ -543,5 +543,8 @@
 	<string name="feature_settings_mega_liquid_lens">Color de la selección</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Cuánto color tiene la lente de la página abierta (0 = vidrio transparente, en %)</string>
 	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass en toda la app</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">Los botones de añadir, las ventanas, los interruptores y las barras de selección también son de vidrio líquido y las tarjetas tienen efecto cristal. Gasta algo más de batería</string>
+	<string name="feature_settings_mega_liquid_power_save">Liquid Glass también al ahorrar batería</string>
+	<string name="feature_settings_mega_liquid_power_save_desc">Desactivado: el cristal se pausa mientras se ahorra batería. Muchos móviles pasan entonces también al modo oscuro</string>
+	<string name="feature_settings_mega_liquid_paused">En pausa porque se está ahorrando batería. Puedes cambiarlo más abajo, en el ahorro de batería</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Los botones, ventanas, menús, interruptores, controles deslizantes y campos de texto también son de vidrio líquido y las tarjetas tienen efecto cristal. Gasta algo más de batería</string>
 </resources>

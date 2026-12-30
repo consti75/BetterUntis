@@ -522,5 +522,8 @@
 	<string name="feature_settings_mega_liquid_lens">Seçim rengi</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Açık sayfadaki merceğin renk yoğunluğu (0 = şeffaf cam, %)</string>
 	<string name="feature_settings_mega_liquid_everywhere">Tüm uygulamada Liquid Glass</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">Artı düğmeleri, açılır pencereler, anahtarlar ve seçim çubukları da sıvı cam olur, kartlar cam görünümü alır. Biraz daha fazla pil kullanır</string>
+	<string name="feature_settings_mega_liquid_power_save">Pil tasarrufunda da Liquid Glass</string>
+	<string name="feature_settings_mega_liquid_power_save_desc">Kapalı: pil tasarrufu sırasında cam duraklatılır. Birçok telefon o sırada koyu moda da geçer</string>
+	<string name="feature_settings_mega_liquid_paused">Pil tasarrufu yapıldığı için duraklatıldı. Bunu aşağıda, pil tasarrufu bölümünde değiştirebilirsin</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Düğmeler, açılır pencereler, menüler, anahtarlar, kaydırıcılar ve metin alanları da sıvı cam olur, kartlar cam görünümü alır. Biraz daha fazla pil kullanır</string>
 </resources>

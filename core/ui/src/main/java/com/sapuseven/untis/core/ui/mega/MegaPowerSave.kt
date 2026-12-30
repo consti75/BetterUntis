@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.mega
 
+import androidx.compose.ui.unit.dp
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -74,9 +75,16 @@ fun rememberMegaReducedEffects(settings: UserSettings?): Boolean {
 	return reduceInPowerSave && (powerSave || (lowBattery && batteryLow))
 }
 
-/** Weniger Effekte: keine Glas-Unschärfe, kürzere Übergänge. */
-fun MegaDesign.withReducedEffects(reduce: Boolean): MegaDesign =
-	if (reduce) copy(glassBlur = false, reducedEffects = true) else this
+/**
+ * Weniger Effekte: keine Glas-Unschärfe, kürzere Übergänge.
+ * Liquid Glass bleibt an, außer es ist fürs Energiesparen abgewählt ([MegaLiquid.inPowerSave]) – viele Handys
+ * schalten beim Energiesparen auf dunkel um, und das Glas wirkte dann „im Dunkelmodus kaputt“.
+ */
+fun MegaDesign.withReducedEffects(reduce: Boolean): MegaDesign = when {
+	!reduce -> this
+	liquidActive && liquid.inPowerSave -> copy(glassBlurRadius = 0.dp, reducedEffects = true)
+	else -> copy(glassBlur = false, reducedEffects = true)
+}
 
 private fun isPowerSaveMode(context: Context): Boolean =
 	(context.getSystemService(Context.POWER_SERVICE) as? PowerManager)?.isPowerSaveMode == true

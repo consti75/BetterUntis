@@ -239,6 +239,8 @@ message UserSettings {
   int32 megaLiquidLens = 135 [default = 0];
   // Liquid Glass in der ganzen App (Knöpfe, Fenster, Schalter)
   bool megaLiquidEverywhere = 136;
+  // Liquid Glass auch beim Energiesparen anzeigen
+  bool megaLiquidPowerSave = 137 [default = true];
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

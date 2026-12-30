@@ -38,6 +38,7 @@ fun megaDesignOf(settings: UserSettings?): MegaDesign {
 			lensColor = settings.megaLiquidLens.coerceIn(0, 100) / 100f,
 			gloss = settings.megaLiquidGloss.coerceIn(0, 100) / 100f,
 			everywhere = settings.megaLiquidEverywhere,
+			inPowerSave = settings.megaLiquidPowerSave,
 			drag = settings.megaLiquidDrag,
 		),
 	)

@@ -37,7 +37,7 @@ import com.sapuseven.compose.protostore.ui.preferences.ColorPreference
 import com.sapuseven.untis.feature.settings.preference.ListPreference
 import com.sapuseven.compose.protostore.ui.preferences.Preference
 import com.sapuseven.untis.feature.settings.preference.PreferenceGroup
-import com.sapuseven.compose.protostore.ui.preferences.SliderPreference
+import com.sapuseven.untis.core.ui.mega.SliderPreference
 import com.sapuseven.untis.core.ui.mega.SwitchPreference
 import com.sapuseven.untis.core.datastore.model.GlassColorMode
 import com.sapuseven.untis.core.datastore.model.UserSettings
@@ -109,6 +109,8 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 						when {
 							!megaLiquidSupported -> R.string.feature_settings_mega_liquid_unsupported
 							settings?.megaGlassBlur == false -> R.string.feature_settings_mega_liquid_needs_blur
+							settings?.megaLiquidGlass != false && settings?.megaLiquidPowerSave == false &&
+								LocalMegaDesign.current.reducedEffects -> R.string.feature_settings_mega_liquid_paused
 							else -> R.string.feature_settings_mega_liquid_glass_desc
 						}
 					)
@@ -245,6 +247,17 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 				value = { it.megaPowerSaveLowBattery },
 				onValueChange = { megaPowerSaveLowBattery = it }
 			)
+
+			if (megaLiquidSupported && settings?.megaGlassBlur != false && settings?.megaLiquidGlass != false) {
+				SwitchPreference(
+					title = { Text(stringResource(R.string.feature_settings_mega_liquid_power_save)) },
+					modifier = Modifier.searchTarget(R.string.feature_settings_mega_liquid_power_save),
+					summary = { Text(stringResource(R.string.feature_settings_mega_liquid_power_save_desc)) },
+					settingsDataSource = data,
+					value = { it.megaLiquidPowerSave },
+					onValueChange = { megaLiquidPowerSave = it }
+				)
+			}
 		}
 	}
 
@@ -379,6 +392,7 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 						clearMegaLiquidRefraction()
 						clearMegaLiquidDispersion()
 						clearMegaLiquidEverywhere()
+						clearMegaLiquidPowerSave()
 						clearMegaLiquidFrost()
 						clearMegaLiquidLens()
 						clearMegaLiquidTint()

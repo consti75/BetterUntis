@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.MegaSlider
 import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
 import com.sapuseven.untis.core.ui.mega.MegaSegment
 import androidx.compose.foundation.background
@@ -18,7 +19,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -181,7 +181,7 @@ internal fun PointsSlider(selected: Int, range: IntRange, onSelect: (Int) -> Uni
 				Text("+", style = MaterialTheme.typography.titleLarge)
 			}
 		}
-		Slider(
+		MegaSlider(
 			value = selected.toFloat(),
 			onValueChange = { value -> value.roundToInt().let { if (it != selected) onSelect(it) } },
 			valueRange = range.first.toFloat()..range.last.toFloat(),

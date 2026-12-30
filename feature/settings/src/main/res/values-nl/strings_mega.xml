@@ -579,5 +579,8 @@
 	<string name="feature_settings_mega_liquid_lens">Kleur van de selectie</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Hoe sterk de lens op de geopende pagina gekleurd is (0 = helder glas, in %)</string>
 	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass in de hele app</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">Ook plusknoppen, pop-ups, schakelaars en keuzebalken worden vloeibaar glas en kaarten krijgen het glaseffect. Verbruikt iets meer batterij</string>
+	<string name="feature_settings_mega_liquid_power_save">Liquid Glass ook bij batterijbesparing</string>
+	<string name="feature_settings_mega_liquid_power_save_desc">Uit: het glas pauzeert zolang batterij wordt bespaard. Veel telefoons schakelen dan ook over op de donkere modus</string>
+	<string name="feature_settings_mega_liquid_paused">Gepauzeerd omdat er batterij wordt bespaard. Je kunt dit hieronder bij batterijbesparing wijzigen</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Ook knoppen, pop-ups, menu’s, schakelaars, schuifregelaars en tekstvelden worden vloeibaar glas en kaarten krijgen het glaseffect. Verbruikt iets meer batterij</string>
 </resources>

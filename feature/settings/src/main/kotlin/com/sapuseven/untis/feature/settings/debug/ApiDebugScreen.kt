@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.debug
 
+import com.sapuseven.untis.core.ui.mega.MegaTextField
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -31,7 +32,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -89,11 +89,11 @@ fun ApiDebugScreen(onBack: () -> Unit) {
 			}
 			item {
 				Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-					OutlinedTextField(
+					MegaTextField(
 						value = state.start, onValueChange = viewModel::onStartChange,
 						label = { Text("Von") }, singleLine = true, modifier = Modifier.weight(1f)
 					)
-					OutlinedTextField(
+					MegaTextField(
 						value = state.end, onValueChange = viewModel::onEndChange,
 						label = { Text("Bis") }, singleLine = true, modifier = Modifier.weight(1f)
 					)
@@ -101,13 +101,13 @@ fun ApiDebugScreen(onBack: () -> Unit) {
 			}
 			item {
 				Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-					OutlinedTextField(
+					MegaTextField(
 						value = state.studentId, onValueChange = viewModel::onStudentIdChange,
 						label = { Text("studentId") }, placeholder = { Text("automatisch") },
 						singleLine = true, modifier = Modifier.weight(1f),
 						keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
 					)
-					OutlinedTextField(
+					MegaTextField(
 						value = state.format, onValueChange = viewModel::onFormatChange,
 						label = { Text("format") }, placeholder = { Text("weglassen") },
 						singleLine = true, modifier = Modifier.weight(1f)

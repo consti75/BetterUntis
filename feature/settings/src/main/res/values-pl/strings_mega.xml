@@ -586,5 +586,8 @@
 	<string name="feature_settings_mega_liquid_lens">Kolor zaznaczenia</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Jak mocno zabarwiona jest soczewka na otwartej stronie (0 = przezroczyste szkło, w %)</string>
 	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass w całej aplikacji</string>
-	<string name="feature_settings_mega_liquid_everywhere_desc">Przyciski dodawania, okna, przełączniki i paski wyboru też stają się płynnym szkłem, a karty dostają efekt szkła. Zużywa nieco więcej baterii</string>
+	<string name="feature_settings_mega_liquid_power_save">Liquid Glass także przy oszczędzaniu baterii</string>
+	<string name="feature_settings_mega_liquid_power_save_desc">Wyłączone: szkło jest wstrzymane podczas oszczędzania baterii. Wiele telefonów przełącza się wtedy także na tryb ciemny</string>
+	<string name="feature_settings_mega_liquid_paused">Wstrzymane, ponieważ trwa oszczędzanie baterii. Możesz to zmienić niżej, w sekcji oszczędzania baterii</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Przyciski, okna, menu, przełączniki, suwaki i pola tekstowe też stają się płynnym szkłem, a karty dostają efekt szkła. Zużywa nieco więcej baterii</string>
 </resources>

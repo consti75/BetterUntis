@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
+import com.sapuseven.untis.core.ui.mega.MegaOutlinedButton
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import com.sapuseven.untis.feature.settings.search.searchTarget
@@ -18,10 +20,8 @@ import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -217,18 +217,18 @@ private fun AddReminderDialog(title: Int, sameDayOption: Int, onDismiss: () -> U
 					style = MaterialTheme.typography.labelLarge,
 					modifier = Modifier.padding(top = 12.dp)
 				)
-				OutlinedButton(onClick = { timePicker = true }, modifier = Modifier.padding(top = 4.dp)) {
+				MegaOutlinedButton(onClick = { timePicker = true }, modifier = Modifier.padding(top = 4.dp)) {
 					Text("%02d:%02d".format(minute / 60, minute % 60), style = MaterialTheme.typography.titleMedium)
 				}
 			}
 		},
 		confirmButton = {
-			TextButton(onClick = { onAdd(ReminderTime(days, minute)) }) {
+			MegaTextButton(onClick = { onAdd(ReminderTime(days, minute)) }) {
 				Text(stringResource(R.string.feature_settings_mega_homework_add_confirm))
 			}
 		},
 		dismissButton = {
-			TextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_settings_mega_homework_cancel)) }
+			MegaTextButton(onClick = onDismiss) { Text(stringResource(R.string.feature_settings_mega_homework_cancel)) }
 		}
 	)
 

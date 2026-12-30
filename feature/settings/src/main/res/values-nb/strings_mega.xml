@@ -539,4 +539,7 @@
 	<string name="feature_settings_mega_glass_everywhere">Farget glass overalt (eksperimentell)</string>
 	<string name="feature_settings_mega_liquid_everywhere_desc">Hele appen blir til klart, flytende glass: helt hvitt, eller svart i mørk modus, uten fargetonen fra temaet ditt. Erstatter det fargede glasset og bruker litt mer batteri</string>
 	<string name="feature_settings_mega_glass_colors_neutral">Har ingen virkning nå: Liquid Glass i hele appen er hvitt eller svart. Slå på «%1$s» for farger</string>
+	<string name="feature_settings_mega_liquid_preset_extreme">Ekstrem</string>
+	<string name="feature_settings_mega_liquid_shrink">Gjør linjen mindre ved rulling</string>
+	<string name="feature_settings_mega_liquid_shrink_desc">Linjen nederst gir plass når du ruller ned, og kommer tilbake når du ruller opp</string>
 </resources>

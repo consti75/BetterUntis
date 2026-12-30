@@ -548,4 +548,7 @@
 	<string name="feature_settings_mega_glass_everywhere">Cristal de color en toda la app (experimental)</string>
 	<string name="feature_settings_mega_liquid_everywhere_desc">Toda la app se convierte en vidrio líquido transparente: blanco o, en modo oscuro, negro, sin el tono de tu tema. Sustituye al cristal de color y gasta algo más de batería</string>
 	<string name="feature_settings_mega_glass_colors_neutral">Ahora sin efecto: Liquid Glass en toda la app es blanco o negro. Para tener colores, activa «%1$s»</string>
+	<string name="feature_settings_mega_liquid_preset_extreme">Extremo</string>
+	<string name="feature_settings_mega_liquid_shrink">Reducir la barra al desplazarse</string>
+	<string name="feature_settings_mega_liquid_shrink_desc">La barra inferior deja sitio al bajar y vuelve al subir</string>
 </resources>

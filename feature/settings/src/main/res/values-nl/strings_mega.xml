@@ -584,4 +584,7 @@
 	<string name="feature_settings_mega_glass_everywhere">Gekleurd glas overal (experimenteel)</string>
 	<string name="feature_settings_mega_liquid_everywhere_desc">De hele app wordt helder vloeibaar glas: gewoon wit, of zwart in de donkere modus, zonder de tint van je thema. Vervangt het gekleurde glas en verbruikt iets meer batterij</string>
 	<string name="feature_settings_mega_glass_colors_neutral">Nu zonder effect: Liquid Glass in de hele app is wit of zwart. Zet voor kleuren ‘%1$s’ aan</string>
+	<string name="feature_settings_mega_liquid_preset_extreme">Extreem</string>
+	<string name="feature_settings_mega_liquid_shrink">Balk verkleinen bij scrollen</string>
+	<string name="feature_settings_mega_liquid_shrink_desc">De balk onderaan maakt ruimte als je omlaag scrolt en komt terug als je omhoog scrolt</string>
 </resources>

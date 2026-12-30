@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.horizontalScroll
+import com.sapuseven.untis.core.ui.mega.MegaFilterChip
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -11,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -143,10 +145,11 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 				horizontalArrangement = Arrangement.spacedBy(8.dp),
 				modifier = Modifier
 					.fillMaxWidth()
+					.horizontalScroll(rememberScrollState())
 					.padding(horizontal = 16.dp, vertical = 4.dp)
 			) {
 				LiquidPreset.entries.forEach { preset ->
-					FilterChip(
+					MegaFilterChip(
 						selected = settings?.let(preset::matches) == true,
 						onClick = { scope.launch { data.updateSettings { preset.applyTo(this) } } },
 						label = { Text(stringResource(preset.label), maxLines = 1) }
@@ -225,6 +228,16 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 				settingsDataSource = data,
 				value = { it.megaLiquidGloss.toFloat() },
 				onValueChange = { megaLiquidGloss = it.roundToInt() }
+			)
+
+			// Nur sinnvoll, wenn die ganze App aus Liquid Glass ist
+			if (neutral) SwitchPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_liquid_shrink)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_liquid_shrink),
+				summary = { Text(stringResource(R.string.feature_settings_mega_liquid_shrink_desc)) },
+				settingsDataSource = data,
+				value = { it.megaLiquidShrink },
+				onValueChange = { megaLiquidShrink = it }
 			)
 
 			SwitchPreference(
@@ -426,6 +439,7 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 						clearMegaLiquidTint()
 						clearMegaLiquidGloss()
 						clearMegaLiquidDrag()
+						clearMegaLiquidShrink()
 					}
 					Toast.makeText(context, R.string.feature_settings_mega_glass_reset_done, Toast.LENGTH_SHORT).show()
 				}
@@ -449,6 +463,7 @@ private enum class LiquidPreset(
 	val label: Int, val refraction: Int, val dispersion: Int, val blur: Int, val tint: Int, val gloss: Int,
 ) {
 	BALANCED(R.string.feature_settings_mega_liquid_preset_balanced, 60, 25, 0, 40, 60),
+	EXTREME(R.string.feature_settings_mega_liquid_preset_extreme, 100, 60, 0, 12, 100),
 	CLEAR(R.string.feature_settings_mega_liquid_preset_clear, 80, 40, 0, 15, 80),
 	TINTED(R.string.feature_settings_mega_liquid_preset_tinted, 45, 10, 4, 65, 45);
 

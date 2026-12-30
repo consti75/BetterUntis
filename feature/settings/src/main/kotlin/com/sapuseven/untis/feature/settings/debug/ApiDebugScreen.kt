@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.settings.debug
 
+import com.sapuseven.untis.core.ui.mega.MegaOutlinedButton
+import com.sapuseven.untis.core.ui.mega.MegaButton
 import com.sapuseven.untis.core.ui.mega.MegaTextField
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -23,7 +25,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -31,7 +32,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -116,18 +116,18 @@ fun ApiDebugScreen(onBack: () -> Unit) {
 			}
 			item {
 				Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-					Button(onClick = viewModel::run, enabled = !state.running) {
+					MegaButton(onClick = viewModel::run, enabled = !state.running) {
 						if (state.running) {
 							CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
 						} else {
 							Text("Laden")
 						}
 					}
-					OutlinedButton(
+					MegaOutlinedButton(
 						onClick = { copyToClipboard(context, viewModel.report()) },
 						enabled = state.steps.isNotEmpty()
 					) { Text("Kopieren") }
-					OutlinedButton(
+					MegaOutlinedButton(
 						onClick = { share(context, viewModel.report()) },
 						enabled = state.steps.isNotEmpty()
 					) { Text("Teilen") }
@@ -163,7 +163,7 @@ private fun StepCard(step: DiagnosticStep) {
 				)
 			}
 			if (step.body.length >= 3000) {
-				OutlinedButton(onClick = { expanded = !expanded }) {
+				MegaOutlinedButton(onClick = { expanded = !expanded }) {
 					Text(if (expanded) "Weniger anzeigen" else "Alles anzeigen (${step.body.length} Zeichen)")
 				}
 			}

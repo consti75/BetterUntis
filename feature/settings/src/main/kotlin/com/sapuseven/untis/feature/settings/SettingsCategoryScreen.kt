@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.settings
 
+import androidx.compose.ui.unit.dp
+import com.sapuseven.untis.core.ui.mega.LocalUnderHeader
+import com.sapuseven.untis.core.ui.mega.underHeader
+import com.sapuseven.untis.core.ui.mega.MegaScaffold
 import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import com.sapuseven.untis.core.ui.mega.MegaDecorStyle
 import com.sapuseven.untis.core.ui.mega.megaSeasonTopDecor
@@ -20,7 +24,6 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -47,7 +50,7 @@ fun SettingsCategoryScreen(
 	val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
 	com.sapuseven.untis.core.ui.mega.MegaGlassPage {
-	Scaffold(
+	MegaScaffold(
 		containerColor = com.sapuseven.untis.core.ui.mega.megaScreenColor(),
 		contentColor = MaterialTheme.colorScheme.onBackground,
 		modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -83,7 +86,10 @@ fun SettingsCategoryScreen(
 			Column(
 				modifier = Modifier
 					.weight(1f)
+					// mit Vorschau darüber bleibt die Liste unter der Vorschau
+					.then(if (header == null) Modifier.underHeader() else Modifier)
 					.verticalScroll(rememberScrollState())
+					.padding(top = if (header == null) LocalUnderHeader.current else 0.dp)
 					.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
 			) {
 				content(viewModel)

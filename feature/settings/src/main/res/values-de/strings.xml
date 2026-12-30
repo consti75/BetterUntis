@@ -954,4 +954,7 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_liquid_paused">Pausiert, weil gerade Energie gespart wird. Ändern kannst du das weiter unten bei „Energiesparen“</string>
     <string name="feature_settings_mega_liquid_everywhere_desc">Die ganze App wird zu klarem, flüssigem Glas: schlicht weiß bzw. im Dunkelmodus schwarz, ohne den Farbton deines Designs. Ersetzt das farbige Glas und braucht etwas mehr Akku</string>
     <string name="feature_settings_mega_glass_colors_neutral">Gerade ohne Wirkung: Liquid Glass in der ganzen App ist schlicht weiß bzw. schwarz. Für Farben schalte „%1$s“ ein</string>
+    <string name="feature_settings_mega_liquid_preset_extreme">Extrem</string>
+    <string name="feature_settings_mega_liquid_shrink">Leiste beim Scrollen verkleinern</string>
+    <string name="feature_settings_mega_liquid_shrink_desc">Die Leiste unten macht beim Runterscrollen Platz und kommt beim Hochscrollen zurück</string>
 </resources>

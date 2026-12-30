@@ -581,4 +581,7 @@
 	<string name="feature_settings_mega_glass_everywhere">Színes üveg mindenhol (kísérleti)</string>
 	<string name="feature_settings_mega_liquid_everywhere_desc">Az egész alkalmazás tiszta, folyékony üveggé válik: egyszerű fehér, sötét módban fekete, a témád árnyalata nélkül. A színes üveget váltja fel, és kicsit több akkumulátort használ</string>
 	<string name="feature_settings_mega_glass_colors_neutral">Most nincs hatása: a Liquid Glass az egész alkalmazásban fehér vagy fekete. Színekhez kapcsold be ezt: „%1$s”</string>
+	<string name="feature_settings_mega_liquid_preset_extreme">Extrém</string>
+	<string name="feature_settings_mega_liquid_shrink">Sáv kicsinyítése görgetéskor</string>
+	<string name="feature_settings_mega_liquid_shrink_desc">Az alsó sáv lefelé görgetéskor helyet ad, felfelé görgetéskor visszatér</string>
 </resources>

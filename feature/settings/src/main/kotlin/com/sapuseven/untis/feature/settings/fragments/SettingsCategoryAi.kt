@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
+import com.sapuseven.untis.core.ui.mega.MegaOutlinedButton
+import com.sapuseven.untis.core.ui.mega.MegaButton
 import com.sapuseven.untis.core.ui.mega.MegaSlider
 import com.sapuseven.untis.core.ui.mega.MegaTextField
 import androidx.compose.material.icons.outlined.Search
@@ -15,16 +18,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -273,20 +273,20 @@ internal fun ModelCard(
 		) {
 			when (state) {
 				is ModelState.Downloading, ModelState.Verifying ->
-					OutlinedButton(onClick = onCancel, enabled = state is ModelState.Downloading) {
+					MegaOutlinedButton(onClick = onCancel, enabled = state is ModelState.Downloading) {
 						Text(stringResource(R.string.feature_settings_mega_ai_cancel))
 					}
 
-				is ModelState.Ready -> OutlinedButton(onClick = onDelete) {
+				is ModelState.Ready -> MegaOutlinedButton(onClick = onDelete) {
 					Text(stringResource(R.string.feature_settings_mega_ai_delete, size(state.bytes)))
 				}
 
 				is ModelState.Missing, is ModelState.Failed -> {
 					val partial = (state as? ModelState.Missing)?.partialBytes ?: (state as? ModelState.Failed)?.partialBytes ?: 0L
-					Button(onClick = onDownload, enabled = model.available) {
+					MegaButton(onClick = onDownload, enabled = model.available) {
 						Text(stringResource(if (partial > 0) R.string.feature_settings_mega_ai_resume else R.string.feature_settings_mega_ai_download))
 					}
-					if (partial > 0) TextButton(onClick = onDelete) {
+					if (partial > 0) MegaTextButton(onClick = onDelete) {
 						Text(stringResource(R.string.feature_settings_mega_ai_channel_remove))
 					}
 				}
@@ -376,7 +376,7 @@ private fun TeamsTestDialog(viewModel: SettingsViewModel, threshold: Float, onDi
 			}
 		},
 		confirmButton = {
-			TextButton(
+			MegaTextButton(
 				enabled = text.isNotBlank() && !working,
 				onClick = {
 					working = true
@@ -391,7 +391,7 @@ private fun TeamsTestDialog(viewModel: SettingsViewModel, threshold: Float, onDi
 			) { Text(stringResource(R.string.feature_settings_mega_ai_test_run)) }
 		},
 		dismissButton = {
-			TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
+			MegaTextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
 		}
 	)
 }
@@ -484,13 +484,13 @@ private fun TeamsChannelsGroup(viewModel: SettingsViewModel, channels: Map<Strin
 						maxLines = 3
 					)
 					Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-						TextButton(onClick = { clipboard.getText()?.text?.let { input = it } }) {
+						MegaTextButton(onClick = { clipboard.getText()?.text?.let { input = it } }) {
 							Text(stringResource(R.string.feature_settings_mega_ai_channel_paste))
 						}
-						if (normalized != null) TextButton(onClick = { TeamsChannels.open(context, normalized) }) {
+						if (normalized != null) MegaTextButton(onClick = { TeamsChannels.open(context, normalized) }) {
 							Text(stringResource(R.string.feature_settings_mega_ai_channel_open))
 						}
-						if (channels[short] != null) TextButton(onClick = {
+						if (channels[short] != null) MegaTextButton(onClick = {
 							scope.launch { viewModel.setTeamsChannel(short, null) }
 							editing = null
 						}) {
@@ -500,7 +500,7 @@ private fun TeamsChannelsGroup(viewModel: SettingsViewModel, channels: Map<Strin
 				}
 			},
 			confirmButton = {
-				TextButton(
+				MegaTextButton(
 					enabled = input.isBlank() || normalized != null,
 					onClick = {
 						scope.launch {
@@ -512,7 +512,7 @@ private fun TeamsChannelsGroup(viewModel: SettingsViewModel, channels: Map<Strin
 				) { Text(stringResource(R.string.feature_settings_mega_ai_save)) }
 			},
 			dismissButton = {
-				TextButton(onClick = { editing = null }) { Text(stringResource(android.R.string.cancel)) }
+				MegaTextButton(onClick = { editing = null }) { Text(stringResource(android.R.string.cancel)) }
 			}
 		)
 	}

@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
+import com.sapuseven.untis.core.ui.mega.MegaOutlinedButton
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import android.content.Intent
@@ -29,9 +31,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -153,7 +153,7 @@ internal fun AppIconDialog(onDismiss: () -> Unit) {
 
 				HorizontalDivider()
 
-				OutlinedButton(
+				MegaOutlinedButton(
 					onClick = { pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
 					modifier = Modifier.fillMaxWidth()
 				) {
@@ -167,7 +167,7 @@ internal fun AppIconDialog(onDismiss: () -> Unit) {
 
 				customMessage?.let { message ->
 					Text(stringResource(message), style = MaterialTheme.typography.bodyMedium)
-					TextButton(onClick = {
+					MegaTextButton(onClick = {
 						context.startActivity(
 							Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
 								.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -179,7 +179,7 @@ internal fun AppIconDialog(onDismiss: () -> Unit) {
 			}
 		},
 		confirmButton = {
-			TextButton(onClick = onDismiss) { Text(stringResource(R.string.core_ui_app_icon_close)) }
+			MegaTextButton(onClick = onDismiss) { Text(stringResource(R.string.core_ui_app_icon_close)) }
 		}
 	)
 }

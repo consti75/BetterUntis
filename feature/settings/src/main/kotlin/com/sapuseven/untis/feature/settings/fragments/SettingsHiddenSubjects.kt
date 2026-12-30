@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import androidx.compose.foundation.layout.Arrangement
@@ -17,7 +18,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -98,10 +98,10 @@ private fun HiddenSubjectsDialog(viewModel: SettingsViewModel, initial: Set<Stri
 					Text(stringResource(R.string.feature_settings_mega_hidden_subjects_empty))
 				} else {
 					Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-						TextButton(onClick = { selection = subjects.map { it.first }.toSet() }) {
+						MegaTextButton(onClick = { selection = subjects.map { it.first }.toSet() }) {
 							Text(stringResource(R.string.feature_settings_mega_select_all))
 						}
-						TextButton(onClick = { selection = emptySet() }) {
+						MegaTextButton(onClick = { selection = emptySet() }) {
 							Text(stringResource(R.string.feature_settings_mega_select_none))
 						}
 					}
@@ -129,13 +129,13 @@ private fun HiddenSubjectsDialog(viewModel: SettingsViewModel, initial: Set<Stri
 			}
 		},
 		confirmButton = {
-			TextButton(onClick = {
+			MegaTextButton(onClick = {
 				scope.launch { viewModel.setHiddenSubjects(selection) }
 				onDismiss()
 			}) { Text(stringResource(android.R.string.ok)) }
 		},
 		dismissButton = {
-			TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
+			MegaTextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
 		}
 	)
 }

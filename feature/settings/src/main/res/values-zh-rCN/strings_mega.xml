@@ -535,4 +535,7 @@
 	<string name="feature_settings_mega_glass_everywhere">全局彩色玻璃（实验性）</string>
 	<string name="feature_settings_mega_liquid_everywhere_desc">整个应用变为通透的液态玻璃：纯白色，深色模式下为黑色，不带主题色调。会取代彩色玻璃，耗电略有增加</string>
 	<string name="feature_settings_mega_glass_colors_neutral">当前不生效：整个应用使用 Liquid Glass 时为纯白或黑色。如需颜色，请开启“%1$s”</string>
+	<string name="feature_settings_mega_liquid_preset_extreme">极致</string>
+	<string name="feature_settings_mega_liquid_shrink">滚动时缩小底栏</string>
+	<string name="feature_settings_mega_liquid_shrink_desc">向下滚动时底栏会让出空间，向上滚动时恢复</string>
 </resources>

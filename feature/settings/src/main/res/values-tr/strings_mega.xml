@@ -527,4 +527,7 @@
 	<string name="feature_settings_mega_glass_everywhere">Her yerde renkli cam (deneysel)</string>
 	<string name="feature_settings_mega_liquid_everywhere_desc">Tüm uygulama berrak sıvı cama dönüşür: temanın tonu olmadan sade beyaz, koyu modda siyah. Renkli camın yerini alır ve biraz daha fazla pil kullanır</string>
 	<string name="feature_settings_mega_glass_colors_neutral">Şu anda etkisiz: Tüm uygulamada Liquid Glass beyaz veya siyahtır. Renkler için “%1$s” ayarını aç</string>
+	<string name="feature_settings_mega_liquid_preset_extreme">Aşırı</string>
+	<string name="feature_settings_mega_liquid_shrink">Kaydırırken çubuğu küçült</string>
+	<string name="feature_settings_mega_liquid_shrink_desc">Alttaki çubuk aşağı kaydırınca yer açar, yukarı kaydırınca geri gelir</string>
 </resources>

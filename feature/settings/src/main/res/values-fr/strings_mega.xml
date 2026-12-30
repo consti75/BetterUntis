@@ -528,4 +528,7 @@
 	<string name="feature_settings_mega_glass_everywhere">Verre coloré partout (expérimental)</string>
 	<string name="feature_settings_mega_liquid_everywhere_desc">Toute l’app devient du verre liquide transparent : blanc, ou noir en mode sombre, sans la teinte de ton thème. Remplace le verre coloré et consomme un peu plus de batterie</string>
 	<string name="feature_settings_mega_glass_colors_neutral">Sans effet pour l’instant : Liquid Glass dans toute l’app est blanc ou noir. Pour des couleurs, active « %1$s »</string>
+	<string name="feature_settings_mega_liquid_preset_extreme">Extrême</string>
+	<string name="feature_settings_mega_liquid_shrink">Réduire la barre au défilement</string>
+	<string name="feature_settings_mega_liquid_shrink_desc">La barre du bas laisse de la place quand tu descends et revient quand tu remontes</string>
 </resources>

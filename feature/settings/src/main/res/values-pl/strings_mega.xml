@@ -591,4 +591,7 @@
 	<string name="feature_settings_mega_glass_everywhere">Kolorowe szkło wszędzie (eksperymentalne)</string>
 	<string name="feature_settings_mega_liquid_everywhere_desc">Cała aplikacja staje się przezroczystym płynnym szkłem: białym, a w trybie ciemnym czarnym, bez odcienia motywu. Zastępuje kolorowe szkło i zużywa nieco więcej baterii</string>
 	<string name="feature_settings_mega_glass_colors_neutral">Teraz bez efektu: Liquid Glass w całej aplikacji jest białe lub czarne. Aby mieć kolory, włącz „%1$s”</string>
+	<string name="feature_settings_mega_liquid_preset_extreme">Ekstremalne</string>
+	<string name="feature_settings_mega_liquid_shrink">Zmniejszaj pasek podczas przewijania</string>
+	<string name="feature_settings_mega_liquid_shrink_desc">Dolny pasek robi miejsce podczas przewijania w dół i wraca przy przewijaniu w górę</string>
 </resources>

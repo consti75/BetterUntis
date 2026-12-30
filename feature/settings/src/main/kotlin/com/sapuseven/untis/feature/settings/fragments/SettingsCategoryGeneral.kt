@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import com.sapuseven.untis.feature.settings.search.searchTarget
@@ -14,7 +15,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.TextButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -285,7 +285,7 @@ private fun AppLanguagePreference() {
 				}
 			},
 			confirmButton = {
-				TextButton(onClick = { showDialog = false }) {
+				MegaTextButton(onClick = { showDialog = false }) {
 					Text(stringResource(android.R.string.cancel))
 				}
 			}

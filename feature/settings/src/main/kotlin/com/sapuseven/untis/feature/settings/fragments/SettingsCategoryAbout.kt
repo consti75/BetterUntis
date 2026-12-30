@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import com.sapuseven.untis.feature.settings.search.searchTarget
@@ -10,7 +11,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -294,7 +294,8 @@ fun SettingsCategoryAbout(navController: NavController, viewModel: com.sapuseven
 						modifier = Modifier
 							.fillMaxWidth()
 					) {
-						TextButton(
+						MegaTextButton(
+							prominent = false,
 							onClick = {
 								uriHandler.openUri(URL_GITHUB_PRIVACY_POLICY)
 							}
@@ -305,7 +306,8 @@ fun SettingsCategoryAbout(navController: NavController, viewModel: com.sapuseven
 						Row(
 							horizontalArrangement = Arrangement.spacedBy(8.dp)
 						) {
-							TextButton(
+							MegaTextButton(
+								prominent = false,
 								onClick = {
 									externalSourceDialog.value = false
 								}
@@ -313,7 +315,7 @@ fun SettingsCategoryAbout(navController: NavController, viewModel: com.sapuseven
 								Text(text = stringResource(id = com.sapuseven.untis.core.ui.R.string.all_cancel))
 							}
 
-							TextButton(
+							MegaTextButton(
 								onClick = {
 									externalSourceDialog.value = false
 									navController.navigate(SettingsRoute.About.Contributors)

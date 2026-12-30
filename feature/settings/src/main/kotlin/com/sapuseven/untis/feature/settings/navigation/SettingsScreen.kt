@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.navigation
 
+import com.sapuseven.untis.core.ui.mega.MegaScaffold
 import com.sapuseven.untis.core.ui.mega.MegaTextField
 import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import com.sapuseven.untis.core.ui.mega.MegaDecorStyle
@@ -36,7 +37,6 @@ import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -54,7 +54,7 @@ fun SettingsScreen(
 	onNavigate: (route: Any) -> Unit,
 ) {
 	com.sapuseven.untis.core.ui.mega.MegaGlassPage {
-	Scaffold(
+	MegaScaffold(
 		containerColor = com.sapuseven.untis.core.ui.mega.megaScreenColor(),
 		contentColor = MaterialTheme.colorScheme.onBackground,
 		topBar = {

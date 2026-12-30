@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.preference
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -11,7 +12,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -102,7 +102,7 @@ fun <Model : MessageLite, ModelBuilder : MessageLite.Builder> ListPreference(
 				}
 			},
 			confirmButton = {
-				TextButton(onClick = { dialogValue = null }) {
+				MegaTextButton(onClick = { dialogValue = null }) {
 					Text(stringResource(R.string.feature_settings_mega_dialog_cancel))
 				}
 			}

@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
+import com.sapuseven.untis.core.ui.mega.MegaOutlinedButton
+import com.sapuseven.untis.core.ui.mega.MegaTonalButton
 import com.sapuseven.untis.core.ui.mega.MegaSlider
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
@@ -13,8 +16,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
@@ -33,7 +34,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.material3.LinearProgressIndicator
@@ -146,7 +146,7 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 	}
 
 	if (own.isNotEmpty()) {
-		TextButton(
+		MegaTextButton(
 			onClick = { showAll = !showAll },
 			modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
 		) {
@@ -210,7 +210,7 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 					Spacer(Modifier.height(8.dp))
 				}
 				Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-					FilledTonalButton(onClick = {
+					MegaTonalButton(onClick = {
 						pickingFor = shortName
 						editing = null
 						imagePicker.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
@@ -218,7 +218,7 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 						Text(stringResource(if (image != null) R.string.feature_settings_mega_subject_image_change else R.string.feature_settings_mega_subject_image_pick))
 					}
 					if (image != null) {
-						OutlinedButton(onClick = { viewModel.removeSubjectImage(shortName) }) {
+						MegaOutlinedButton(onClick = { viewModel.removeSubjectImage(shortName) }) {
 							Text(stringResource(R.string.feature_settings_mega_subject_image_remove))
 						}
 					}
@@ -295,7 +295,7 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 				}
 
 				// Freie Wahl aus dem ganzen Farbspektrum (mit Farbcode)
-				OutlinedButton(
+				MegaOutlinedButton(
 					onClick = { customColorFor = shortName },
 					modifier = Modifier.padding(top = 12.dp)
 				) {
@@ -304,13 +304,13 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 				}
 			},
 			confirmButton = {
-				TextButton(onClick = {
+				MegaTextButton(onClick = {
 					viewModel.setSubjectColor(shortName, null)
 					editing = null
 				}) { Text(stringResource(R.string.feature_settings_mega_subject_auto)) }
 			},
 			dismissButton = {
-				TextButton(onClick = { editing = null }) {
+				MegaTextButton(onClick = { editing = null }) {
 					Text(stringResource(R.string.feature_settings_mega_cancel))
 				}
 			}
@@ -336,14 +336,14 @@ fun SettingsSubjectColors(viewModel: SettingsViewModel) {
 				}
 			},
 			confirmButton = {
-				TextButton(onClick = {
+				MegaTextButton(onClick = {
 					viewModel.setSubjectColor(shortName, picked.toArgb())
 					customColorFor = null
 					editing = null
 				}) { Text(stringResource(R.string.feature_settings_mega_subject_apply)) }
 			},
 			dismissButton = {
-				TextButton(onClick = { customColorFor = null }) {
+				MegaTextButton(onClick = { customColorFor = null }) {
 					Text(stringResource(R.string.feature_settings_mega_cancel))
 				}
 			}

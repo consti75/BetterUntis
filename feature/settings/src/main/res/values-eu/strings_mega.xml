@@ -539,4 +539,7 @@
 	<string name="feature_settings_mega_glass_everywhere">Kolorezko beira aplikazio osoan (esperimentala)</string>
 	<string name="feature_settings_mega_liquid_everywhere_desc">Aplikazio osoa beira likido garden bihurtzen da: zuria edo, modu ilunean, beltza, zure gaiaren tonurik gabe. Kolorezko beira ordezten du eta bateria pixka bat gehiago erabiltzen du</string>
 	<string name="feature_settings_mega_glass_colors_neutral">Orain eraginik gabe: aplikazio osoko Liquid Glass zuria edo beltza da. Koloreak nahi badituzu, aktibatu «%1$s»</string>
+	<string name="feature_settings_mega_liquid_preset_extreme">Muturrekoa</string>
+	<string name="feature_settings_mega_liquid_shrink">Txikitu barra korritzean</string>
+	<string name="feature_settings_mega_liquid_shrink_desc">Beheko barrak lekua uzten du beherantz korritzean, eta itzuli egiten da gorantz korritzean</string>
 </resources>

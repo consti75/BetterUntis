@@ -518,4 +518,7 @@
 	<string name="feature_settings_mega_glass_everywhere">Staklo u boji posvuda (eksperimentalno)</string>
 	<string name="feature_settings_mega_liquid_everywhere_desc">Cijela aplikacija postaje prozirno tekuće staklo: bijelo ili, u tamnom načinu, crno, bez tona tvoje teme. Zamjenjuje staklo u boji i troši malo više baterije</string>
 	<string name="feature_settings_mega_glass_colors_neutral">Trenutačno bez učinka: Liquid Glass u cijeloj aplikaciji je bijel ili crn. Za boje uključi „%1$s”</string>
+	<string name="feature_settings_mega_liquid_preset_extreme">Ekstremno</string>
+	<string name="feature_settings_mega_liquid_shrink">Smanji traku pri pomicanju</string>
+	<string name="feature_settings_mega_liquid_shrink_desc">Donja traka oslobađa mjesto kad se pomičeš prema dolje i vraća se kad ideš prema gore</string>
 </resources>

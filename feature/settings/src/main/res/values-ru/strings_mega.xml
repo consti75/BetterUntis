@@ -533,4 +533,7 @@
 	<string name="feature_settings_mega_glass_everywhere">Цветное стекло везде (экспериментально)</string>
 	<string name="feature_settings_mega_liquid_everywhere_desc">Всё приложение становится прозрачным жидким стеклом: белым, а в тёмной теме чёрным, без оттенка вашей темы. Заменяет цветное стекло и расходует немного больше заряда</string>
 	<string name="feature_settings_mega_glass_colors_neutral">Сейчас не действует: Liquid Glass во всём приложении белый или чёрный. Для цветов включите «%1$s»</string>
+	<string name="feature_settings_mega_liquid_preset_extreme">Максимум</string>
+	<string name="feature_settings_mega_liquid_shrink">Уменьшать панель при прокрутке</string>
+	<string name="feature_settings_mega_liquid_shrink_desc">Нижняя панель освобождает место при прокрутке вниз и возвращается при прокрутке вверх</string>
 </resources>

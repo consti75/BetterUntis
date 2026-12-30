@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import android.content.Intent
@@ -17,7 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -269,12 +269,12 @@ private fun BackupPreviewDialog(preview: BackupPreview, onDismiss: () -> Unit, o
 		},
 		confirmButton = {
 			if (canImport) {
-				TextButton(onClick = { onImport(true) }) { Text(stringResource(R.string.feature_settings_mega_backup_replace)) }
-				TextButton(onClick = { onImport(false) }) { Text(stringResource(R.string.feature_settings_mega_backup_merge)) }
+				MegaTextButton(onClick = { onImport(true) }, prominent = false) { Text(stringResource(R.string.feature_settings_mega_backup_replace)) }
+				MegaTextButton(onClick = { onImport(false) }) { Text(stringResource(R.string.feature_settings_mega_backup_merge)) }
 			}
 		},
 		dismissButton = {
-			TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
+			MegaTextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) }
 		}
 	)
 }

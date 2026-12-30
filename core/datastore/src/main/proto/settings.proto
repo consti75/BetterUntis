@@ -237,6 +237,8 @@ message UserSettings {
   bool megaLiquidDrag = 133 [default = true];
   int32 megaLiquidFrost = 134 [default = 0];
   int32 megaLiquidLens = 135 [default = 0];
+  // Liquid Glass in der ganzen App (Knöpfe, Fenster, Schalter)
+  bool megaLiquidEverywhere = 136;
 }
 
 // Eine Erinnerung: [daysBefore] Tage vor dem Fälligkeitstag um [minuteOfDay] (Minuten nach Mitternacht)

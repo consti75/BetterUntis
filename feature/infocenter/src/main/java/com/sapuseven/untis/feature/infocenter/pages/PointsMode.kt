@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
+import com.sapuseven.untis.core.ui.mega.MegaSegment
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -15,9 +17,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -73,13 +73,13 @@ internal fun GradeScale.reportText(total: Double): String = when (this) {
 @Composable
 internal fun ScaleSwitch(scale: GradeScale, schoolYear: Int, onChange: (GradeScale) -> Unit, modifier: Modifier = Modifier) {
 	var confirm by remember { mutableStateOf(false) }
-	SingleChoiceSegmentedButtonRow(
+	MegaSegmentedRow(
 		modifier
 			.fillMaxWidth()
 			.height(40.dp)
 	) {
 		GradeScale.entries.forEachIndexed { index, value ->
-			SegmentedButton(
+			MegaSegment(
 				selected = scale == value,
 				onClick = {
 					when {

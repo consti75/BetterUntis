@@ -542,4 +542,6 @@
 	<string name="feature_settings_mega_liquid_drag_desc">Desliza el dedo por la barra y suéltalo en la página que quieras</string>
 	<string name="feature_settings_mega_liquid_lens">Color de la selección</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Cuánto color tiene la lente de la página abierta (0 = vidrio transparente, en %)</string>
+	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass en toda la app</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Los botones de añadir, las ventanas, los interruptores y las barras de selección también son de vidrio líquido y las tarjetas tienen efecto cristal. Gasta algo más de batería</string>
 </resources>

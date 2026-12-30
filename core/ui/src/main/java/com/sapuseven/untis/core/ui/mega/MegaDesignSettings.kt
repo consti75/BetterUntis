@@ -17,7 +17,7 @@ fun megaDesignOf(settings: UserSettings?): MegaDesign {
 	return MegaDesign(
 		glassBlur = settings.megaGlassBlur,
 		barLabels = settings.megaBarLabels,
-		glassEverywhere = settings.megaGlassEverywhere,
+		glassEverywhere = settings.megaGlassEverywhere || (settings.megaLiquidGlass && settings.megaLiquidEverywhere),
 		glassColorMode = mode,
 		glassColors = when (mode) {
 			MegaGlassColors.CUSTOM -> customGlassColors(settings)
@@ -37,6 +37,7 @@ fun megaDesignOf(settings: UserSettings?): MegaDesign {
 			tint = settings.megaLiquidTint.coerceIn(0, 80) / 100f,
 			lensColor = settings.megaLiquidLens.coerceIn(0, 100) / 100f,
 			gloss = settings.megaLiquidGloss.coerceIn(0, 100) / 100f,
+			everywhere = settings.megaLiquidEverywhere,
 			drag = settings.megaLiquidDrag,
 		),
 	)

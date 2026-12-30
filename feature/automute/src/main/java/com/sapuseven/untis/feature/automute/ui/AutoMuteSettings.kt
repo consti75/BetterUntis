@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sapuseven.compose.protostore.ui.preferences.SliderPreference
-import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
+import com.sapuseven.untis.core.ui.mega.SwitchPreference
 import com.sapuseven.compose.protostore.ui.utils.LocalListItemColors
 import com.sapuseven.untis.core.ui.functional.None
 import com.sapuseven.untis.feature.automute.R

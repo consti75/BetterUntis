@@ -533,4 +533,6 @@
 	<string name="feature_settings_mega_liquid_drag_desc">Irristatu hatza barran zehar eta askatu nahi duzun orrian</string>
 	<string name="feature_settings_mega_liquid_lens">Hautapenaren kolorea</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Irekita dagoen orriaren lenteak zenbat kolore duen (0 = beira gardena, %)</string>
+	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass aplikazio osoan</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Gehitzeko botoiak, leihoak, etengailuak eta hautapen-barrak ere beira likidozkoak dira, eta txartelek beira itxura dute. Bateria pixka bat gehiago erabiltzen du</string>
 </resources>

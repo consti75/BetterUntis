@@ -533,4 +533,6 @@
 	<string name="feature_settings_mega_liquid_drag_desc">Dra fingeren langs linjen og slipp på siden du vil ha</string>
 	<string name="feature_settings_mega_liquid_lens">Farge på valget</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Hvor sterkt linsen på den åpne siden er farget (0 = klart glass, i %)</string>
+	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass i hele appen</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Plussknapper, vinduer, brytere og valglinjer blir også flytende glass, og kort får glasseffekt. Bruker litt mer batteri</string>
 </resources>

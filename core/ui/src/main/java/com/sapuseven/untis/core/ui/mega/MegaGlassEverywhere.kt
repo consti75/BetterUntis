@@ -260,7 +260,11 @@ fun megaCardColors(default: CardColors = CardDefaults.cardColors(), selected: Bo
 @Composable
 fun megaCardBorder(selected: Boolean = false): BorderStroke? =
 	if (!megaGlassEverywhere()) null
-	else BorderStroke(MegaGlassDefaults.EdgeWidth, MegaFrost.edgeBrush(selected, MegaGlassDefaults.isDark()))
+	else BorderStroke(
+		MegaGlassDefaults.EdgeWidth,
+		if (LocalMegaDesign.current.liquidAll && !selected) liquidEdge(MegaGlassDefaults.isDark())
+		else MegaFrost.edgeBrush(selected, MegaGlassDefaults.isDark())
+	)
 
 /**
  * Für Listen-Seiten (Einstellungen): Listeneinträge und Kopfzeile werden durchsichtig,

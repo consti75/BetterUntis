@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.dialogs
 
+import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
@@ -120,7 +121,7 @@ fun ElementPickerDialogFullscreen(
 						colors = megaTopBarColors(TopAppBarDefaults.topAppBarColors()),
 						title = title,
 						navigationIcon = {
-							IconButton(onClick = { onDismiss(false) }) {
+							MegaBarIconButton(onClick = { onDismiss(false) }) {
 								Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.core_ui_picker_close))
 							}
 						},

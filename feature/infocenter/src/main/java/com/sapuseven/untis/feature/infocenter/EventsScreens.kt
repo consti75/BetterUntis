@@ -1,5 +1,14 @@
 package com.sapuseven.untis.feature.infocenter
 
+import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
+import com.sapuseven.untis.core.ui.mega.pageBackdrop
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.ScaffoldDefaults
+import dev.chrisbanes.haze.HazeState
+import com.sapuseven.untis.core.ui.mega.liquidButtonOrNull
+import com.sapuseven.untis.core.ui.mega.liquidAll
+import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
+import com.sapuseven.untis.core.ui.mega.MegaSegment
 import com.sapuseven.untis.core.ui.mega.MegaDecorStyle
 import com.sapuseven.untis.core.ui.mega.megaSeasonTopDecor
 import com.sapuseven.untis.core.ui.mega.megaTopBarColors
@@ -88,7 +97,7 @@ fun ExamsScreen(
 	var addGrade by rememberSaveable { mutableStateOf(false) }
 	var gradeSubject by remember { mutableStateOf<SubjectChoice?>(null) }
 
-	EventsScaffold(stringResource(R.string.feature_infocenter_mega_exams_title), onBackClick) {
+	EventsScaffold(stringResource(R.string.feature_infocenter_mega_exams_title), onBackClick, content = {
 		Column(Modifier.fillMaxSize()) {
 			PageSwitcher(page) { page = it }
 			AnimatedContent(
@@ -123,7 +132,9 @@ fun ExamsScreen(
 				)
 			}
 		}
+	}, floating = { backdrop ->
 		AddButton(
+			backdrop = backdrop,
 			contentDescription = stringResource(
 				if (page == 0) R.string.feature_infocenter_mega_exam_add_title else R.string.feature_infocenter_mega_grade_add_title
 			),
@@ -138,7 +149,7 @@ fun ExamsScreen(
 				.align(Alignment.BottomEnd)
 				.padding(end = 20.dp, bottom = 20.dp + LocalMegaDesign.current.bottomBarSpace)
 		)
-	}
+	})
 
 	if (addExam) AddExamSheet(
 		subjects = subjects,
@@ -161,6 +172,20 @@ fun ExamsScreen(
 @Composable
 private fun PageSwitcher(page: Int, onChange: (Int) -> Unit) {
 	val labels = listOf(R.string.feature_infocenter_mega_tab_exams, R.string.feature_infocenter_mega_tab_grades)
+	if (LocalMegaDesign.current.liquidAll) {
+		MegaSegmentedRow(
+			Modifier
+				.padding(horizontal = 16.dp, vertical = 4.dp)
+				.fillMaxWidth()
+		) {
+			labels.forEachIndexed { index, label ->
+				MegaSegment(selected = page == index, onClick = { onChange(index) }, shape = CircleShape, icon = {}) {
+					Text(stringResource(label), maxLines = 1)
+				}
+			}
+		}
+		return
+	}
 	Row(
 		modifier = Modifier
 			.padding(horizontal = 16.dp, vertical = 4.dp)
@@ -199,15 +224,18 @@ private fun PageSwitcher(page: Int, onChange: (Int) -> Unit) {
 
 /** Runder Plus-Knopf, im neuen Design aus Glas */
 @Composable
-private fun AddButton(contentDescription: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+private fun AddButton(contentDescription: String, onClick: () -> Unit, backdrop: HazeState?, modifier: Modifier = Modifier) {
 	val interaction = remember { MutableInteractionSource() }
 	Box(
 		contentAlignment = Alignment.Center,
 		modifier = modifier
 			.size(64.dp)
 			.pressScale(interaction)
-			.shadow(10.dp, CircleShape, ambientColor = MaterialTheme.colorScheme.primary, spotColor = MaterialTheme.colorScheme.primary)
-			.glassCard(CircleShape, selected = true)
+			.let {
+				it.liquidButtonOrNull(backdrop) ?: it
+					.shadow(10.dp, CircleShape, ambientColor = MaterialTheme.colorScheme.primary, spotColor = MaterialTheme.colorScheme.primary)
+					.glassCard(CircleShape, selected = true)
+			}
 			.clickable(interaction, ripple(), onClick = onClick)
 	) {
 		Icon(
@@ -231,7 +259,7 @@ fun HomeworkScreen(
 	val book by gradesViewModel.book.collectAsStateWithLifecycle()
 	val subjects by gradesViewModel.subjects.collectAsStateWithLifecycle()
 	var addHomework by rememberSaveable { mutableStateOf(false) }
-	EventsScaffold(stringResource(R.string.feature_infocenter_homework), onBackClick) {
+	EventsScaffold(stringResource(R.string.feature_infocenter_homework), onBackClick, content = {
 		HomeworkList(
 			state, colors,
 			onToggleDone = { viewModel.setHomeworkCompleted(it.id, !it.completed) },
@@ -239,14 +267,16 @@ fun HomeworkScreen(
 			onToggleOwn = { gradesViewModel.setHomeworkDone(it.id, !it.done) },
 			onDeleteOwn = { gradesViewModel.deleteHomework(it.id) }
 		)
+	}, floating = { backdrop ->
 		AddButton(
+			backdrop = backdrop,
 			contentDescription = stringResource(R.string.feature_infocenter_mega_homework_add_title),
 			onClick = { addHomework = true },
 			modifier = Modifier
 				.align(Alignment.BottomEnd)
 				.padding(end = 20.dp, bottom = 20.dp + LocalMegaDesign.current.bottomBarSpace)
 		)
-	}
+	})
 	if (addHomework) AddHomeworkSheet(
 		subjects = subjects,
 		known = book?.ownHomework.orEmpty().map { SubjectChoice(it.subject, it.subjectLong) } +
@@ -267,20 +297,32 @@ fun AbsencesScreen(viewModel: InfoCenterViewModel = hiltViewModel(), onBackClick
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun EventsScaffold(title: String, onBackClick: () -> Unit, content: @Composable BoxScope.() -> Unit) {
-	Scaffold(
-		// MEGA Untis: „Glas-Optik überall“ – Farbverlauf hinter der Seite (deckend, liegt über dem Stundenplan)
-		modifier = Modifier.megaBackdrop(),
-		containerColor = megaScreenColor(),
-		contentColor = MaterialTheme.colorScheme.onBackground,
-		topBar = {
-			CenterAlignedTopAppBar(
-				modifier = Modifier.megaSeasonTopDecor(MegaDecorStyle.LIGHTS),
-				title = { Text(title) },
-				colors = megaTopBarColors(TopAppBarDefaults.centerAlignedTopAppBarColors()),
-			)
+private fun EventsScaffold(
+	title: String,
+	onBackClick: () -> Unit,
+	floating: @Composable BoxScope.(backdrop: HazeState?) -> Unit = {},
+	content: @Composable BoxScope.() -> Unit,
+) {
+	// Eigene Aufnahme nur dieser Seite (ohne den Knopf), die der Knopf aus Glas bricht
+	val backdrop = rememberPageBackdrop()
+	Box(Modifier.fillMaxSize()) {
+		Scaffold(
+			// MEGA Untis: „Glas-Optik überall“ – Farbverlauf hinter der Seite (deckend, liegt über dem Stundenplan)
+			modifier = Modifier
+				.pageBackdrop(backdrop)
+				.megaBackdrop(),
+			containerColor = megaScreenColor(),
+			contentColor = MaterialTheme.colorScheme.onBackground,
+			topBar = {
+				CenterAlignedTopAppBar(
+					modifier = Modifier.megaSeasonTopDecor(MegaDecorStyle.LIGHTS),
+					title = { Text(title) },
+					colors = megaTopBarColors(TopAppBarDefaults.centerAlignedTopAppBarColors()),
+				)
+			}
+		) { padding ->
+			Box(Modifier.padding(padding).fillMaxSize()) { content() }
 		}
-	) { padding ->
-		Box(Modifier.padding(padding).fillMaxSize()) { content() }
+		Box(Modifier.fillMaxSize().windowInsetsPadding(ScaffoldDefaults.contentWindowInsets)) { floating(backdrop) }
 	}
 }

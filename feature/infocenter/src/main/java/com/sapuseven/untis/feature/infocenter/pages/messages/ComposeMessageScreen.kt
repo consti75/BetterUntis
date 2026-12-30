@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.infocenter.pages.messages
 
+import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import androidx.compose.runtime.getValue
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.scaleIn
@@ -131,11 +132,11 @@ fun ComposeMessageScreen(
 					},
 					navigationIcon = {
 						if (viewModel.writing && reply == null) {
-							IconButton(onClick = { viewModel.writing = false }) {
+							MegaBarIconButton(onClick = { viewModel.writing = false }) {
 								Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = null)
 							}
 						} else {
-							IconButton(onClick = onClose) {
+							MegaBarIconButton(onClick = onClose) {
 								Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.feature_infocenter_mega_compose_cancel))
 							}
 						}

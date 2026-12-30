@@ -50,7 +50,7 @@ import com.sapuseven.untis.feature.settings.preference.ListPreference
 import com.sapuseven.compose.protostore.ui.preferences.NumericInputPreference
 import com.sapuseven.compose.protostore.ui.preferences.Preference
 import com.sapuseven.untis.feature.settings.preference.PreferenceGroup
-import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
+import com.sapuseven.untis.core.ui.mega.SwitchPreference
 import com.sapuseven.untis.core.datastore.model.DarkTheme
 import com.sapuseven.untis.core.datastore.model.PeriodTransition
 import com.sapuseven.untis.core.datastore.model.RegularColorMode

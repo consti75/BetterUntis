@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -29,7 +30,7 @@ fun SettingsCategoryAboutContributors(navController: NavController) {
 					Text(stringResource(id = R.string.feature_settings_preference_info_contributors))
 				},
 				navigationIcon = {
-					IconButton(onClick = { navController.navigateUp() }) {
+					MegaBarIconButton(onClick = { navController.navigateUp() }) {
 						Icon(
 							imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
 							contentDescription = stringResource(id = R.string.all_back)

@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
+import com.sapuseven.untis.core.ui.mega.MegaSegment
+import com.sapuseven.untis.core.ui.mega.liquidAll
+import com.sapuseven.untis.core.ui.mega.LocalAppBackdrop
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -37,9 +41,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -253,7 +255,7 @@ private fun ColumnScope.NotesInput(grade: Int, tendency: Int, onGrade: (Int) -> 
 			}
 		}
 	}
-	SingleChoiceSegmentedButtonRow(
+	MegaSegmentedRow(
 		Modifier
 			.fillMaxWidth()
 			.padding(top = 8.dp)
@@ -266,7 +268,7 @@ private fun ColumnScope.NotesInput(grade: Int, tendency: Int, onGrade: (Int) -> 
 			1 to "−",
 			BETWEEN to between,
 		).forEachIndexed { index, (value, text) ->
-			SegmentedButton(
+			MegaSegment(
 				selected = tendency == value,
 				onClick = { onTendency(value) },
 				enabled = value != BETWEEN || grade != 6,
@@ -298,13 +300,13 @@ private fun ColumnScope.PointsInput(points: Int, between: Boolean, onPoints: (In
 	androidx.compose.animation.AnimatedVisibility(visible = points in 0 until GradeScale.MAX_POINTS) {
 		Column {
 			val range = "$points–${points + 1}"
-			SingleChoiceSegmentedButtonRow(
+			MegaSegmentedRow(
 				Modifier
 					.fillMaxWidth()
 					.padding(top = 8.dp)
 			) {
 				listOf(false to "$points", true to range).forEachIndexed { index, (value, text) ->
-					SegmentedButton(
+					MegaSegment(
 						selected = between == value,
 						onClick = { onBetween(value) },
 						shape = SegmentedButtonDefaults.itemShape(index, 2),
@@ -457,8 +459,8 @@ private fun SheetFrame(title: String, onDismiss: () -> Unit, content: @Composabl
 	) {
 		val glassModifier = if (glass) {
 			val design = LocalMegaDesign.current
-			val blur = rememberDialogBlurBehind(radius = if (design.glassBlur) design.glassBlurRadius else 0.dp, dim = 0f)
-			Modifier.megaDialogGlass(BottomSheetDefaults.ExpandedShape, blur)
+			val blur = rememberDialogBlurBehind(radius = if (design.glassBlur && !(design.liquidAll && LocalAppBackdrop.current != null)) design.glassBlurRadius else 0.dp, dim = 0f)
+			Modifier.megaDialogGlass(BottomSheetDefaults.ExpandedShape, blur, openBottom = true)
 		} else Modifier
 		Column(
 			glassModifier
@@ -584,9 +586,9 @@ private fun TypePicker(types: List<GradeType>, selected: GradeType, label: (Grad
 @Composable
 internal fun MainSubjectToggle(main: Boolean, scale: GradeScale, onChange: (Boolean) -> Unit) {
 	// MEGA Untis: schmal und ohne Haken – die Markierung reicht; die Gewichtung steht klein darunter
-	SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().height(40.dp)) {
+	MegaSegmentedRow(Modifier.fillMaxWidth().height(40.dp)) {
 		listOf(true, false).forEachIndexed { index, value ->
-			SegmentedButton(
+			MegaSegment(
 				selected = main == value,
 				onClick = { onChange(value) },
 				shape = SegmentedButtonDefaults.itemShape(index, 2),

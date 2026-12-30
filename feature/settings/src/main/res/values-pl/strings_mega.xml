@@ -585,4 +585,6 @@
 	<string name="feature_settings_mega_liquid_drag_desc">Przesuń palcem po pasku i puść na wybranej stronie</string>
 	<string name="feature_settings_mega_liquid_lens">Kolor zaznaczenia</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Jak mocno zabarwiona jest soczewka na otwartej stronie (0 = przezroczyste szkło, w %)</string>
+	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass w całej aplikacji</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Przyciski dodawania, okna, przełączniki i paski wyboru też stają się płynnym szkłem, a karty dostają efekt szkła. Zużywa nieco więcej baterii</string>
 </resources>

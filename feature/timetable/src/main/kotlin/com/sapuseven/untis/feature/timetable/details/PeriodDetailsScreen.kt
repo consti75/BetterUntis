@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.timetable.details
 
+import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import com.sapuseven.untis.core.ui.mega.DetailsBlock
@@ -191,7 +192,7 @@ internal fun PeriodDetailsScreen(
 					)
 				},
 				navigationIcon = {
-					IconButton(onClick = {
+					MegaBarIconButton(onClick = {
 						/*if (absenceCheckUiState.visible)
 							absenceCheckViewModel.hide()
 						else*/

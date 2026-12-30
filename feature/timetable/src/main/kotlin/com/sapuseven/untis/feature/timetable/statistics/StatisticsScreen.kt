@@ -1,5 +1,8 @@
 package com.sapuseven.untis.feature.timetable.statistics
 
+import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
+import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
+import com.sapuseven.untis.core.ui.mega.MegaSegment
 import com.sapuseven.untis.core.ui.mega.MegaDecorStyle
 import com.sapuseven.untis.core.ui.mega.megaSeasonTopDecor
 import androidx.activity.compose.BackHandler
@@ -29,13 +32,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -107,7 +107,7 @@ internal fun StatisticsScreen(
 						colors = megaTopBarColors(TopAppBarDefaults.topAppBarColors()),
 						title = { Text(stringResource(R.string.feature_timetable_mega_stats_title)) },
 						navigationIcon = {
-							IconButton(onClick = onDismiss) {
+							MegaBarIconButton(onClick = onDismiss) {
 								Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.feature_timetable_mega_stats_back))
 							}
 						}
@@ -139,10 +139,10 @@ internal fun StatisticsContent(
 		modifier = modifier.fillMaxSize()
 	) {
 		item(key = "range") {
-			SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+			MegaSegmentedRow(Modifier.fillMaxWidth()) {
 				val ranges = StatisticsRange.entries
 				ranges.forEachIndexed { index, r ->
-					SegmentedButton(
+					MegaSegment(
 						selected = range == r,
 						onClick = { onRange(r) },
 						shape = SegmentedButtonDefaults.itemShape(index, ranges.size),
@@ -320,10 +320,10 @@ private fun StackedBar(total: Int, cancelled: Int, substituted: Int, absent: Int
 @Composable
 private fun OrderPicker(order: TeacherOrder, onOrder: (TeacherOrder) -> Unit, sameOrder: Boolean = false) {
 	Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-		SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+		MegaSegmentedRow(Modifier.fillMaxWidth()) {
 			val orders = TeacherOrder.entries
 			orders.forEachIndexed { index, o ->
-				SegmentedButton(
+				MegaSegment(
 					selected = order == o,
 					onClick = { onOrder(o) },
 					shape = SegmentedButtonDefaults.itemShape(index, orders.size),

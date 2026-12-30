@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.infocenter
 
+import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
+import com.sapuseven.untis.core.ui.mega.pageBackdrop
+import com.sapuseven.untis.core.ui.mega.MegaFloatingButton
+import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import com.sapuseven.untis.core.ui.mega.MegaDecorStyle
 import com.sapuseven.untis.core.ui.mega.megaSeasonTopDecor
 import androidx.compose.material3.MaterialTheme
@@ -74,6 +78,7 @@ fun InfoCenterScreen(
 	fun <T : Any> isCurrentRoute(route: T) =
 		currentRoute?.destination?.route == route::class.qualifiedName
 
+	val backdrop = rememberPageBackdrop()
 	Scaffold(
 		// MEGA Untis: „Glas-Optik überall“ – Farbverlauf hinter der Seite
 		modifier = Modifier.megaBackdrop(),
@@ -87,7 +92,7 @@ fun InfoCenterScreen(
 					else -> R.string.feature_infocenter_page_messagesofday
 				}))
 			}, navigationIcon = {
-				IconButton(onClick = { onBackClick() }) {
+				MegaBarIconButton(onClick = { onBackClick() }) {
 					Icon(
 						imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
 						contentDescription = stringResource(id = com.sapuseven.untis.core.ui.R.string.all_back)
@@ -140,16 +145,27 @@ fun InfoCenterScreen(
 		},
 		floatingActionButton = {
 			if (isCurrentRoute(InfoCenterRoute.Messages)) {
-				ExtendedFloatingActionButton(
-					onClick = {
-						replyTarget = null
-						composeSession++
-						composeOpen = true
-					},
-					icon = { Icon(Icons.Outlined.Edit, contentDescription = null) },
-					text = { Text(stringResource(R.string.feature_infocenter_mega_compose_new)) },
-					modifier = Modifier.navigationBarsPadding()
-				)
+				val compose = {
+					replyTarget = null
+					composeSession++
+					composeOpen = true
+				}
+				MegaFloatingButton(
+					backdrop = backdrop,
+					onClick = compose,
+					modifier = Modifier.navigationBarsPadding(),
+					fallback = {
+						ExtendedFloatingActionButton(
+							onClick = compose,
+							icon = { Icon(Icons.Outlined.Edit, contentDescription = null) },
+							text = { Text(stringResource(R.string.feature_infocenter_mega_compose_new)) },
+							modifier = Modifier.navigationBarsPadding()
+						)
+					}
+				) {
+					Icon(Icons.Outlined.Edit, contentDescription = null)
+					Text(stringResource(R.string.feature_infocenter_mega_compose_new))
+				}
 			}
 		},
 		contentWindowInsets = WindowInsets.None
@@ -157,7 +173,7 @@ fun InfoCenterScreen(
 		NavHost(
 			navController = bottomNavController,
 			startDestination = InfoCenterRoute.Messages,
-			modifier = Modifier.padding(innerPadding)
+			modifier = Modifier.pageBackdrop(backdrop).padding(innerPadding)
 		) {
 			infoCenterPages(onReply = {
 				replyTarget = it

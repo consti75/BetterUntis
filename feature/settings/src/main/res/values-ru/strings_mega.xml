@@ -527,4 +527,6 @@
 	<string name="feature_settings_mega_liquid_drag_desc">Проведите пальцем по панели и отпустите на нужной странице</string>
 	<string name="feature_settings_mega_liquid_lens">Цвет выделения</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Насколько окрашена линза на открытой странице (0 = прозрачное стекло, в %)</string>
+	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass во всём приложении</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Кнопки добавления, окна, переключатели и панели выбора тоже становятся жидким стеклом, а карточки получают эффект стекла. Расходует немного больше заряда</string>
 </resources>

@@ -32,7 +32,7 @@ import com.sapuseven.untis.feature.settings.preference.ListPreference
 import com.sapuseven.compose.protostore.ui.preferences.Preference
 import com.sapuseven.untis.feature.settings.preference.PreferenceGroup
 import com.sapuseven.compose.protostore.ui.preferences.RangeInputPreference
-import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
+import com.sapuseven.untis.core.ui.mega.SwitchPreference
 import com.sapuseven.untis.feature.settings.R
 import com.sapuseven.untis.feature.settings.SettingsViewModel
 import com.sapuseven.untis.feature.settings.preference.ElementPickerPreference

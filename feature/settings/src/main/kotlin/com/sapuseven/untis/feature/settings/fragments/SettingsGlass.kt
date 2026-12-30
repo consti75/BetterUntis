@@ -38,7 +38,7 @@ import com.sapuseven.untis.feature.settings.preference.ListPreference
 import com.sapuseven.compose.protostore.ui.preferences.Preference
 import com.sapuseven.untis.feature.settings.preference.PreferenceGroup
 import com.sapuseven.compose.protostore.ui.preferences.SliderPreference
-import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
+import com.sapuseven.untis.core.ui.mega.SwitchPreference
 import com.sapuseven.untis.core.datastore.model.GlassColorMode
 import com.sapuseven.untis.core.datastore.model.UserSettings
 import com.sapuseven.untis.core.ui.mega.LocalGlassHaze
@@ -119,6 +119,14 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 			onValueChange = { megaLiquidGlass = it }
 		)
 		if (available && settings?.megaLiquidGlass != false) {
+			SwitchPreference(
+				title = { Text(stringResource(R.string.feature_settings_mega_liquid_everywhere)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_liquid_everywhere),
+				summary = { Text(stringResource(R.string.feature_settings_mega_liquid_everywhere_desc)) },
+				settingsDataSource = data,
+				value = { it.megaLiquidEverywhere },
+				onValueChange = { megaLiquidEverywhere = it }
+			)
 			Row(
 				horizontalArrangement = Arrangement.spacedBy(8.dp),
 				modifier = Modifier
@@ -370,6 +378,7 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 						clearMegaLiquidGlass()
 						clearMegaLiquidRefraction()
 						clearMegaLiquidDispersion()
+						clearMegaLiquidEverywhere()
 						clearMegaLiquidFrost()
 						clearMegaLiquidLens()
 						clearMegaLiquidTint()

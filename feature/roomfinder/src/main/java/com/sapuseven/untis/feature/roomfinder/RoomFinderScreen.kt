@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.roomfinder
 
+import com.sapuseven.untis.core.ui.mega.rememberPageBackdrop
+import com.sapuseven.untis.core.ui.mega.pageBackdrop
+import com.sapuseven.untis.core.ui.mega.MegaFloatingButton
+import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import com.sapuseven.untis.core.ui.mega.MegaDecorStyle
 import com.sapuseven.untis.core.ui.mega.megaSeasonTopDecor
 import androidx.compose.animation.AnimatedVisibility
@@ -79,6 +83,7 @@ fun RoomFinderScreen(
 
 	var showElementPicker by rememberSaveable { mutableStateOf(false) }
 
+	val backdrop = rememberPageBackdrop()
 	com.sapuseven.untis.core.ui.mega.MegaGlassPage {
 	Scaffold(
 		containerColor = com.sapuseven.untis.core.ui.mega.megaScreenColor(),
@@ -91,7 +96,7 @@ fun RoomFinderScreen(
 					Text(stringResource(id = R.string.feature_roomfinder_title))
 				},
 				navigationIcon = {
-					IconButton(onClick = { onBackClick() }) {
+					MegaBarIconButton(onClick = { onBackClick() }) {
 						Icon(
 							imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
 							contentDescription = stringResource(id = com.sapuseven.untis.core.ui.R.string.all_back)
@@ -101,9 +106,20 @@ fun RoomFinderScreen(
 			)
 		},
 		floatingActionButton = {
-			FloatingActionButton(
-				containerColor = MaterialTheme.colorScheme.primary,
-				onClick = { showElementPicker = true }) {
+			MegaFloatingButton(
+				backdrop = backdrop,
+				onClick = { showElementPicker = true },
+				fallback = {
+					FloatingActionButton(
+						containerColor = MaterialTheme.colorScheme.primary,
+						onClick = { showElementPicker = true }) {
+						Icon(
+							imageVector = Icons.Outlined.Add,
+							contentDescription = stringResource(id = com.sapuseven.untis.core.ui.R.string.all_add)
+						)
+					}
+				}
+			) {
 				Icon(
 					imageVector = Icons.Outlined.Add,
 					contentDescription = stringResource(id = com.sapuseven.untis.core.ui.R.string.all_add)
@@ -124,6 +140,7 @@ fun RoomFinderScreen(
 		Box(
 			contentAlignment = Alignment.Center,
 			modifier = Modifier
+				.pageBackdrop(backdrop)
 				.padding(innerPadding)
 				.fillMaxSize()
 		) {

@@ -50,9 +50,19 @@ import androidx.compose.ui.window.DialogWindowProvider
 
 /** Glas-Hintergrund eines Pop-up-Fensters; `blur` = der Bildschirm dahinter ist unscharf */
 @Composable
-fun Modifier.megaDialogGlass(shape: Shape, blur: Boolean): Modifier {
+fun Modifier.megaDialogGlass(shape: Shape, blur: Boolean, openBottom: Boolean = false): Modifier {
 	val scheme = MaterialTheme.colorScheme
 	val dark = MegaGlassDefaults.isDark()
+	// Liquid Glass in der ganzen App: gewölbte Scheibe, der Rand bricht die Seite dahinter
+	liquidSurfaceOrNull(
+		backdrop = LocalAppBackdrop.current,
+		shape = shape,
+		corner = 28.dp,
+		tint = lerp(if (dark) scheme.surfaceContainerHigh.copy(alpha = 1f) else Color.White, scheme.primaryContainer, 0.12f),
+		minTint = 0.72f,
+		minFrost = 10.dp,
+		openBottom = openBottom,
+	)?.let { return it }
 	val design = LocalMegaDesign.current
 	// Grundton: Dialogfarbe leicht in Designfarbe getönt; mit Unschärfe dahinter durchsichtiger
 	val tint = lerp(scheme.surfaceContainerHigh.copy(alpha = 1f), scheme.primary, if (dark) 0.1f else 0.07f)
@@ -141,7 +151,7 @@ fun MegaAlertDialog(
 
 	BasicAlertDialog(onDismissRequest = onDismissRequest, modifier = modifier, properties = properties) {
 		val design = LocalMegaDesign.current
-		val blur = rememberDialogBlurBehind(radius = if (design.glassBlur) design.glassBlurRadius else 0.dp)
+		val blur = rememberDialogBlurBehind(radius = if (design.glassBlur && !(design.liquidAll && LocalAppBackdrop.current != null)) design.glassBlurRadius else 0.dp)
 		Box(
 			Modifier
 				.widthIn(min = 280.dp, max = 560.dp)
@@ -213,7 +223,7 @@ fun MegaDialogSurface(
 		return
 	}
 	val design = LocalMegaDesign.current
-	val blur = rememberDialogBlurBehind(radius = if (design.glassBlur) design.glassBlurRadius else 0.dp)
+	val blur = rememberDialogBlurBehind(radius = if (design.glassBlur && !(design.liquidAll && LocalAppBackdrop.current != null)) design.glassBlurRadius else 0.dp)
 	Box(modifier.megaDialogGlass(shape, blur)) {
 		CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface) { content() }
 	}

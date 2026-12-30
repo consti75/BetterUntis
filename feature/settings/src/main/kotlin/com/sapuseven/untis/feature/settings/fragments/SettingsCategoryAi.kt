@@ -41,7 +41,7 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
+import com.sapuseven.untis.core.ui.mega.SwitchPreference
 import com.sapuseven.untis.core.ai.AiModel
 import com.sapuseven.untis.core.ai.AiSupport
 import com.sapuseven.untis.core.ai.DownloadError

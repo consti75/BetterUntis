@@ -1,5 +1,6 @@
 package com.sapuseven.untis.feature.settings.navigation
 
+import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import com.sapuseven.untis.core.ui.mega.MegaDecorStyle
 import com.sapuseven.untis.core.ui.mega.megaSeasonTopDecor
 import com.sapuseven.untis.feature.settings.search.searchSettings
@@ -64,7 +65,7 @@ fun SettingsScreen(
 					Text(stringResource(id = R.string.feature_settings_activity_title_settings))
 				},
 				navigationIcon = {
-					IconButton(onClick = onBackPressed) {
+					MegaBarIconButton(onClick = onBackPressed) {
 						Icon(
 							imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
 							contentDescription = stringResource(id = com.sapuseven.untis.core.ui.R.string.all_back)

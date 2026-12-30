@@ -522,4 +522,6 @@
 	<string name="feature_settings_mega_liquid_drag_desc">Fais glisser ton doigt sur la barre et relâche sur la page voulue</string>
 	<string name="feature_settings_mega_liquid_lens">Couleur de la sélection</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Intensité de la couleur de la lentille sur la page ouverte (0 = verre transparent, en %)</string>
+	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass dans toute l’app</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Les boutons d’ajout, fenêtres, interrupteurs et barres de sélection deviennent aussi du verre liquide, et les cartes prennent l’effet verre. Consomme un peu plus de batterie</string>
 </resources>

@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
+import com.sapuseven.untis.core.ui.mega.MegaSegment
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,9 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -122,9 +122,9 @@ internal fun GradeNeedDialog(
 			R.string.feature_infocenter_mega_need_oral,
 			R.string.feature_infocenter_mega_need_both,
 		)
-		SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+		MegaSegmentedRow(Modifier.fillMaxWidth()) {
 			kinds.forEachIndexed { index, label ->
-				SegmentedButton(
+				MegaSegment(
 					selected = kind == index,
 					onClick = { kind = index },
 					shape = SegmentedButtonDefaults.itemShape(index, kinds.size),
@@ -241,9 +241,9 @@ private fun GradePicker(selected: Int, range: IntRange, scale: GradeScale, onSel
 		return
 	}
 	val count = range.count()
-	SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+	MegaSegmentedRow(Modifier.fillMaxWidth()) {
 		range.forEachIndexed { index, grade ->
-			SegmentedButton(
+			MegaSegment(
 				selected = selected == grade,
 				onClick = { onSelect(grade) },
 				shape = SegmentedButtonDefaults.itemShape(index, count),

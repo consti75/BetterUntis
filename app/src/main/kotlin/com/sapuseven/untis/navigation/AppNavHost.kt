@@ -1,5 +1,6 @@
 package com.sapuseven.untis.navigation
 
+import com.sapuseven.untis.core.ui.mega.LocalAppBackdrop
 import androidx.activity.compose.BackHandler
 import androidx.activity.OnBackPressedDispatcher
 import androidx.activity.OnBackPressedDispatcherOwner
@@ -145,7 +146,7 @@ fun AppNavHost(
 	LaunchedEffect(overlayTab) { megaBarState.pageOverlay = overlayTab != null }
 
 	Box(modifier.fillMaxSize()) {
-		CompositionLocalProvider(LocalMegaDesign provides megaDesign, LocalMegaBarState provides megaBarState) {
+		CompositionLocalProvider(LocalMegaDesign provides megaDesign, LocalMegaBarState provides megaBarState, LocalAppBackdrop provides if (blur) hazeState else null) {
 			SharedTransitionLayout(
 				// Nur mit Glas-Unschärfe wird der Inhalt für die Leiste mitgezeichnet
 				modifier = if (blur) Modifier.hazeSource(hazeState) else Modifier

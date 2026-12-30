@@ -512,4 +512,6 @@
 	<string name="feature_settings_mega_liquid_drag_desc">Povuci prstom po traci i pusti na željenoj stranici</string>
 	<string name="feature_settings_mega_liquid_lens">Boja odabira</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Koliko je obojena leća na otvorenoj stranici (0 = prozirno staklo, u %)</string>
+	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass u cijeloj aplikaciji</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">I gumbi za dodavanje, skočni prozori, prekidači i trake za odabir postaju tekuće staklo, a kartice dobivaju stakleni izgled. Troši malo više baterije</string>
 </resources>

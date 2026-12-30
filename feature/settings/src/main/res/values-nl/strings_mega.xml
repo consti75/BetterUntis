@@ -578,4 +578,6 @@
 	<string name="feature_settings_mega_liquid_drag_desc">Schuif je vinger over de balk en laat los bij de gewenste pagina</string>
 	<string name="feature_settings_mega_liquid_lens">Kleur van de selectie</string>
 	<string name="feature_settings_mega_liquid_lens_desc">Hoe sterk de lens op de geopende pagina gekleurd is (0 = helder glas, in %)</string>
+	<string name="feature_settings_mega_liquid_everywhere">Liquid Glass in de hele app</string>
+	<string name="feature_settings_mega_liquid_everywhere_desc">Ook plusknoppen, pop-ups, schakelaars en keuzebalken worden vloeibaar glas en kaarten krijgen het glaseffect. Verbruikt iets meer batterij</string>
 </resources>

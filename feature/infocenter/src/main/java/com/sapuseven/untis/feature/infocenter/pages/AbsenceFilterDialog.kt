@@ -1,5 +1,6 @@
 /*package com.sapuseven.untis.ui.pages.infocenter.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,7 +12,6 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,7 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import com.sapuseven.compose.protostore.ui.preferences.ListPreference
-import com.sapuseven.compose.protostore.ui.preferences.SwitchPreference
+import com.sapuseven.untis.core.ui.mega.SwitchPreference
 import com.sapuseven.untis.R
 import com.sapuseven.untis.data.repository.UserSettingsRepository
 import com.sapuseven.untis.data.settings.model.AbsencesTimeRange
@@ -50,7 +50,7 @@ fun AbsenceFilterDialog(
 			CenterAlignedTopAppBar(
 				title = { Text(text = stringResource(id = R.string.infocenter_absences_filter)) },
 				navigationIcon = {
-					IconButton(onClick = {
+					MegaBarIconButton(onClick = {
 						dismiss()
 					}) {
 						Icon(

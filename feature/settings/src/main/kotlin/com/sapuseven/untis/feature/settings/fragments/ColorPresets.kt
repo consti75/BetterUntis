@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.settings.fragments
 
+import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
+import com.sapuseven.untis.core.ui.mega.MegaSegment
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -48,9 +50,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -315,7 +315,7 @@ internal fun ColorPresetRow(settings: UserSettings?, modifier: Modifier = Modifi
 			modifier = Modifier.padding(horizontal = 16.dp)
 		)
 
-		SingleChoiceSegmentedButtonRow(
+		MegaSegmentedRow(
 			modifier = Modifier
 				.fillMaxWidth()
 				.padding(horizontal = 16.dp, vertical = 8.dp)
@@ -325,7 +325,7 @@ internal fun ColorPresetRow(settings: UserSettings?, modifier: Modifier = Modifi
 				R.string.feature_settings_mega_presets_tab_uniform,
 				R.string.feature_settings_mega_presets_tab_transparent,
 			).forEachIndexed { index, label ->
-				SegmentedButton(
+				MegaSegment(
 					selected = tab == index,
 					onClick = { tab = index },
 					shape = SegmentedButtonDefaults.itemShape(index, 3),

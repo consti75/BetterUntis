@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.infocenter.pages
 
+import com.sapuseven.untis.core.ui.mega.MegaSegmentedRow
+import com.sapuseven.untis.core.ui.mega.MegaSegment
 import com.sapuseven.untis.core.ui.mega.MegaAlertDialog
 
 import com.sapuseven.untis.core.ui.mega.megaCardBorder
@@ -78,9 +80,7 @@ import kotlinx.datetime.toJavaLocalDate
 import java.time.format.DateTimeFormatter
 import kotlin.math.ceil
 import kotlin.math.roundToInt
-import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.runtime.mutableIntStateOf
 import com.sapuseven.untis.core.domain.region.HalfYearInfo
 import com.sapuseven.untis.core.domain.region.HalfYearPeriod
@@ -297,10 +297,10 @@ private fun HalfYearSelector(
 				}
 			}
 		}
-		SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+		MegaSegmentedRow(Modifier.fillMaxWidth()) {
 			listOf(1, 2).forEachIndexed { index, half ->
 				val period = HalfYearPeriod(selected.schoolYear, half)
-				SegmentedButton(
+				MegaSegment(
 					selected = selected == period,
 					onClick = { onSelect(period) },
 					shape = SegmentedButtonDefaults.itemShape(index, 2),

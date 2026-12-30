@@ -965,4 +965,6 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_liquid_drag_desc">Slide your finger along the bar and let go on the page you want</string>
     <string name="feature_settings_mega_liquid_lens">Selection colour</string>
     <string name="feature_settings_mega_liquid_lens_desc">How strongly the lens on the open page is coloured (0 = clear glass, in %)</string>
+    <string name="feature_settings_mega_liquid_everywhere">Liquid Glass in the whole app</string>
+    <string name="feature_settings_mega_liquid_everywhere_desc">Plus buttons, pop-ups, switches and selection bars become liquid glass too, and cards get the glass look. Uses a little more battery</string>
 </resources>

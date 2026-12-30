@@ -40,6 +40,8 @@ data class MegaLiquid(
 	val lensColor: Float = 0f,
 	/** Lichtkanten und Glanz */
 	val gloss: Float = 0.6f,
+	/** Nicht nur in der Leiste, sondern in der ganzen App (siehe MegaLiquidEverywhere.kt) */
+	val everywhere: Boolean = false,
 	/** Finger auf der Leiste ziehen, um die Seite zu wechseln */
 	val drag: Boolean = true,
 )
@@ -74,6 +76,8 @@ float bulge(float d, float width) {
 /** Glasfläche der Leiste samt Auswahl-Linse; „content“ ist der Inhalt dahinter */
 internal const val AGSL_GLASS = "uniform shader content;" + """
 uniform float2 size;
+uniform float radius;
+uniform float extend;
 uniform float px;
 uniform float refraction;
 uniform float dispersion;
@@ -97,8 +101,10 @@ float3 light(float3 col, float d, float2 n, float amount) {
 }
 
 half4 main(float2 p) {
-	float4 bar = float4(0.0, 0.0, size);
-	float rad = size.y * 0.5;
+	float4 bar = float4(0.0, 0.0, size.x, size.y + extend);
+	float rad = radius;
+	// Kleine runde Teile: schmalerer Rand, sonst wäre alles nur Rand
+	float ring = min(20.0 * px, rad * 0.65);
 	float d = sdBox(p, bar, rad);
 	if (d > 1.0) return half4(0.0);
 	float2 n = boxNormal(p, bar, rad);
@@ -108,7 +114,7 @@ half4 main(float2 p) {
 	float ld = lensOn > 0.0 ? sdBox(p, lens, lensRad) : 1000.0;
 	float mask = clamp(0.5 - ld, 0.0, 1.0);
 	float2 ln = float2(0.0, 1.0);
-	float2 off = -n * refraction * 46.0 * px * bulge(d, 20.0 * px);
+	float2 off = -n * refraction * 2.3 * ring * bulge(d, ring);
 	if (ld < 0.0) {
 		ln = boxNormal(p, lens, lensRad);
 		float2 c = (lens.xy + lens.zw) * 0.5;
@@ -162,8 +168,12 @@ internal class MegaLiquidShaders {
 
 	fun glassEffect(
 		size: Size, density: Float, liquid: MegaLiquid, dark: Boolean, tint: Color, lensRect: Rect?, lift: Float, lensColor: Color,
+		corner: Float? = null, openBottom: Boolean = false,
 	) = glass.run {
+		val radius = minOf(corner ?: Float.MAX_VALUE, size.width / 2, size.height / 2)
 		setFloatUniform("size", size.width, size.height)
+		setFloatUniform("radius", radius)
+		setFloatUniform("extend", if (openBottom) radius * 2 else 0f)
 		setFloatUniform("px", density)
 		setFloatUniform("refraction", liquid.refraction)
 		setFloatUniform("dispersion", liquid.dispersion)

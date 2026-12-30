@@ -1,5 +1,7 @@
 package com.sapuseven.untis.feature.timetable.details
 
+import com.sapuseven.untis.core.ui.mega.MegaBarIconButton
+import com.sapuseven.untis.core.ui.mega.MegaSwitch
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -58,13 +60,11 @@ import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -155,7 +155,7 @@ internal fun DetailsLayoutEditor(
 					colors = megaTopBarColors(TopAppBarDefaults.centerAlignedTopAppBarColors()),
 					title = { Text(stringResource(CoreR.string.core_ui_mega_details_layout_title)) },
 					navigationIcon = {
-						IconButton(onClick = onCancel) {
+						MegaBarIconButton(onClick = onCancel) {
 							Icon(Icons.Outlined.Close, stringResource(CoreR.string.core_ui_mega_details_layout_cancel))
 						}
 					},
@@ -384,7 +384,7 @@ internal fun DetailsLayoutEditor(
 								Icon(Icons.Filled.KeyboardArrowDown, stringResource(CoreR.string.core_ui_mega_details_layout_down))
 							}
 							Spacer(Modifier.width(8.dp))
-							Switch(checked = shown, onCheckedChange = { layout = layout.toggle(selected) })
+							MegaSwitch(checked = shown, onCheckedChange = { layout = layout.toggle(selected) })
 						}
 
 						// Breite: ein Drittel, halb, zwei Drittel, ganz
@@ -448,7 +448,7 @@ internal fun DetailsLayoutEditor(
 									color = MaterialTheme.colorScheme.onSurfaceVariant
 								)
 							}
-							Switch(checked = !showEmpty, onCheckedChange = { showEmpty = !it })
+							MegaSwitch(checked = !showEmpty, onCheckedChange = { showEmpty = !it })
 						}
 
 						Row(

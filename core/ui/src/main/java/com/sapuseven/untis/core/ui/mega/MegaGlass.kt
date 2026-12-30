@@ -57,9 +57,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.isSpecified
-import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.geometry.Offset
@@ -247,7 +244,7 @@ fun Modifier.glassCard(shape: Shape, selected: Boolean = false, panel: Boolean =
 		else SolidColor(MegaFrost.fill(selected, dark).compositeOver(MaterialTheme.colorScheme.background))
 		return this
 			.background(fill, shape)
-			.border(MegaGlassDefaults.EdgeWidth, MegaFrost.edgeBrush(selected, dark), shape)
+			.border(MegaGlassDefaults.EdgeWidth, if (LocalMegaDesign.current.liquidAll && !selected) liquidEdge(dark) else MegaFrost.edgeBrush(selected, dark), shape)
 			.clip(shape)
 	}
 	val color = MegaGlassDefaults.containerColor(selected).compositeOver(MaterialTheme.colorScheme.background)
@@ -446,12 +443,7 @@ private fun LiquidBackground(shaders: MegaLiquidShaders, haze: HazeState, lens: 
 			// Den mitgezeichneten Inhalt selbst hinlegen: hazeEffect zeichnet ihn immer weich und oft verkleinert
 			.drawBehind {
 				drawRect(background)
-				if (!position.isSpecified) return@drawBehind
-				haze.areas.sortedBy { it.zIndex }.forEach { area ->
-					val layer = area.contentLayer?.takeUnless { it.isReleased } ?: return@forEach
-					val offset = area.positionOnScreen.takeIf { it.isSpecified } ?: return@forEach
-					translate(offset.x - position.x, offset.y - position.y) { drawLayer(layer) }
-				}
+				drawBackdrop(haze, position)
 			}
 	)
 }

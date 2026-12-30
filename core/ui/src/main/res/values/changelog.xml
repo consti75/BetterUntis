@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_0">
+        <item>Liquid Glass in the whole app goes much further: pages now scroll beneath the header and melt away softly there, and the round buttons in it bend what passes behind them</item>
+        <item>Glass now reacts to your finger: it lights up, gives way and springs back. Buttons and chips are glass capsules, pop-ups spring open and input windows float</item>
+        <item>The bar at the bottom shrinks when you scroll down and grows again when you scroll up (can be turned off under Theme → Glass look). New glass style there: “Extreme”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_1">
         <item>Liquid Glass in the whole app is now plain white, or black in dark mode, instead of taking on the tone of your theme. Only switches, links and the current selection keep your accent colour</item>
         <item>The two glass settings are now clearly separate: “Liquid Glass in the whole app” for clear glass, “Coloured glass everywhere” for glass in your theme’s tone. Only one of them is on at a time</item>

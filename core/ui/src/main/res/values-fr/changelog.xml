@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_0">
+        <item>Liquid Glass dans toute l’app va beaucoup plus loin : les pages défilent sous l’en-tête et s’y estompent en douceur, et ses boutons ronds réfractent ce qui passe derrière</item>
+        <item>Le verre réagit à ton doigt : il s’illumine, cède et rebondit. Boutons et puces sont des capsules de verre, les fenêtres jaillissent et les fenêtres de saisie flottent</item>
+        <item>La barre du bas rétrécit quand tu descends et regrandit quand tu remontes (désactivable sous Personnalisation → Effet verre). Nouveau style de verre : « Extrême »</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_1">
         <item>Liquid Glass dans toute l’app est désormais blanc, ou noir en mode sombre, au lieu de prendre la teinte de ton thème. Seuls les interrupteurs, les liens et la sélection actuelle gardent ta couleur d’accent</item>
         <item>Les deux réglages du verre sont maintenant bien distincts : « Liquid Glass dans toute l’app » pour du verre transparent, « Verre coloré partout » pour du verre à la teinte de ton thème. Un seul est actif à la fois</item>

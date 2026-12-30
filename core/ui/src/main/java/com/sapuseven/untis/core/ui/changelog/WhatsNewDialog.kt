@@ -1,5 +1,6 @@
 package com.sapuseven.untis.core.ui.changelog
 
+import com.sapuseven.untis.core.ui.mega.MegaTextButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,7 +10,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringArrayResource
@@ -51,7 +51,7 @@ fun WhatsNewDialog(
 			}
 		},
 		confirmButton = {
-			TextButton(onClick = onDismiss) {
+			MegaTextButton(onClick = onDismiss) {
 				Text(stringResource(if (afterUpdate) R.string.core_ui_whats_new_ok else R.string.core_ui_button_ok))
 			}
 		}

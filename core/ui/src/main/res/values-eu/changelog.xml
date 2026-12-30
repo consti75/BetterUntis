@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_0">
+        <item>Aplikazio osoko Liquid Glass askoz urrunago doa: orriak goiburuaren azpitik pasatzen dira eta han leunki desagertzen dira, eta botoi biribilek atzean pasatzen dena errefraktatzen dute</item>
+        <item>Beirak zure hatzari erantzuten dio: argitu, amore eman eta atzera egiten du. Botoiak eta txipak beirazko kapsulak dira, leiho gainerakorrak salto eginez irekitzen dira eta sarrera-leihoek flotatzen dute</item>
+        <item>Beheko barra txikitu egiten da beherantz korritzean eta berriro hazten da gorantz korritzean (Pertsonalizazioa → Beira itxura atalean desaktiba daiteke). Beira-estilo berria han: «Muturrekoa»</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_1">
         <item>Aplikazio osoko Liquid Glass orain zuria da, edo beltza modu ilunean, zure gaiaren tonua hartu beharrean. Etengailuek, estekek eta uneko hautapenak bakarrik gordetzen dute zure azentu-kolorea</item>
         <item>Beiraren bi ezarpenak argi bereizita daude orain: «Liquid Glass aplikazio osoan» beira gardenerako eta «Kolorezko beira aplikazio osoan» zure gaiaren tonuko beirarako. Bakarra egon daiteke aktibo aldi berean</item>

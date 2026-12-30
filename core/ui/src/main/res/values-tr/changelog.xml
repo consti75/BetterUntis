@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_0">
+        <item>Tüm uygulamada Liquid Glass artık çok daha ileri gidiyor: sayfalar başlığın altından kayıp orada yumuşakça eriyor, başlıktaki yuvarlak düğmeler de arkalarından geçeni kırıyor</item>
+        <item>Cam artık parmağına tepki veriyor: parlıyor, esniyor ve geri yaylanıyor. Düğmeler ve çipler cam kapsüller, pencereler fırlayarak açılıyor, giriş pencereleri havada duruyor</item>
+        <item>Alttaki çubuk aşağı kaydırınca küçülüyor, yukarı kaydırınca yeniden büyüyor (Tema → Cam görünümü altından kapatılabilir). Oradaki yeni cam stili: “Aşırı”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_1">
         <item>Tüm uygulamada Liquid Glass artık temanın tonunu almak yerine sade beyaz, koyu modda ise siyah. Yalnızca anahtarlar, bağlantılar ve geçerli seçim vurgu rengini korur</item>
         <item>İki cam ayarı artık net biçimde ayrı: berrak cam için “Tüm uygulamada Liquid Glass”, temanın tonundaki cam için “Her yerde renkli cam”. Aynı anda yalnızca biri açık olur</item>

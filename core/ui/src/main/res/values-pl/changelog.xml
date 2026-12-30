@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_0">
+        <item>Liquid Glass w całej aplikacji idzie teraz dużo dalej: strony przewijają się pod nagłówkiem i miękko się tam rozpływają, a okrągłe przyciski załamują to, co za nimi przepływa</item>
+        <item>Szkło reaguje teraz na palec: rozświetla się, ugina i sprężynuje z powrotem. Przyciski i etykiety to szklane kapsułki, okna wyskakują, a okna wprowadzania się unoszą</item>
+        <item>Dolny pasek zmniejsza się podczas przewijania w dół i rośnie przy przewijaniu w górę (można to wyłączyć w Motyw → Efekt szkła). Nowy styl szkła: „Ekstremalne”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_1">
         <item>Liquid Glass w całej aplikacji jest teraz białe, a w trybie ciemnym czarne, zamiast przejmować odcień motywu. Tylko przełączniki, linki i bieżący wybór zachowują kolor akcentu</item>
         <item>Oba ustawienia szkła są teraz wyraźnie rozdzielone: „Liquid Glass w całej aplikacji” to szkło przezroczyste, „Kolorowe szkło wszędzie” to szkło w odcieniu motywu. Włączone jest zawsze tylko jedno z nich</item>

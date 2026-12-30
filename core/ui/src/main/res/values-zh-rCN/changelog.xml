@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_0">
+        <item>整个应用使用 Liquid Glass 的效果大幅增强：页面会从标题栏下方滚过并柔和消散，标题栏中的圆形按钮会折射其后经过的内容</item>
+        <item>玻璃现在会响应手指：发光、形变并回弹。按钮和标签变为玻璃胶囊，弹出窗口会弹跳展开，输入窗口悬浮显示</item>
+        <item>底栏在向下滚动时缩小，向上滚动时恢复（可在“自定义 → 玻璃效果”中关闭）。那里还新增了玻璃样式“极致”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_1">
         <item>整个应用使用 Liquid Glass 时，现在为纯白色，深色模式下为黑色，不再带有主题色调。只有开关、链接和当前选中项保留强调色</item>
         <item>两个玻璃设置现在区分清楚：“整个应用使用 Liquid Glass”为通透玻璃，“全局彩色玻璃”为主题色调的玻璃。同一时间只会开启其中一个</item>

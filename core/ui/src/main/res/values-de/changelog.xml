@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_0">
+        <item>Liquid Glass in der ganzen App geht jetzt viel weiter: Seiten laufen unter der Kopfzeile durch und lösen sich dort weich auf, und die runden Knöpfe darin brechen, was hinter ihnen vorbeizieht</item>
+        <item>Das Glas reagiert jetzt auf deinen Finger: Es leuchtet auf, gibt nach und federt zurück. Knöpfe und Chips sind Glaskapseln, Pop-up-Fenster springen auf und Eingabefenster schweben</item>
+        <item>Die Leiste unten schrumpft beim Runterscrollen und wächst beim Hochscrollen wieder (abschaltbar unter Design → Glas-Optik). Neuer Glas-Stil dort: „Extrem“</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_1">
         <item>Liquid Glass in der ganzen App ist jetzt schlicht weiß bzw. im Dunkelmodus schwarz, statt den Farbton deines Designs anzunehmen. Nur Schalter, Links und die aktuelle Auswahl behalten deine Akzentfarbe</item>
         <item>Die beiden Glas-Einstellungen sind jetzt klar getrennt: „Liquid Glass in der ganzen App“ für klares Glas, „Farbiges Glas überall“ für Glas im Farbton deines Designs. Es ist immer nur eine davon an</item>

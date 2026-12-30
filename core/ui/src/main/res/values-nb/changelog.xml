@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_0">
+        <item>Liquid Glass i hele appen går nå mye lenger: sidene ruller under toppen og løser seg mykt opp der, og de runde knappene bryter det som passerer bak dem</item>
+        <item>Glasset reagerer nå på fingeren din: det lyser opp, gir etter og fjærer tilbake. Knapper og brikker er glasskapsler, vinduer spretter opp og inndatavinduer svever</item>
+        <item>Linjen nederst krymper når du ruller ned, og vokser igjen når du ruller opp (kan slås av under Tilpasning → Glasseffekt). Ny glasstil der: «Ekstrem»</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_1">
         <item>Liquid Glass i hele appen er nå helt hvitt, eller svart i mørk modus, i stedet for å ta fargetonen fra temaet ditt. Bare brytere, lenker og det valgte elementet beholder aksentfargen din</item>
         <item>De to glassinnstillingene er nå tydelig atskilt: «Liquid Glass i hele appen» for klart glass, «Farget glass overalt» for glass i temaets fargetone. Bare én av dem er på om gangen</item>

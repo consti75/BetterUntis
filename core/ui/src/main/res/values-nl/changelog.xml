@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_0">
+        <item>Liquid Glass in de hele app gaat nu veel verder: pagina’s lopen onder de kop door en lossen daar zacht op, en de ronde knoppen erin breken wat erachter langskomt</item>
+        <item>Glas reageert nu op je vinger: het licht op, geeft mee en veert terug. Knoppen en chips zijn glazen capsules, pop-ups springen open en invoervensters zweven</item>
+        <item>De balk onderaan krimpt als je omlaag scrolt en groeit weer als je omhoog scrolt (uit te zetten onder Thema → Glaseffect). Nieuwe glasstijl daar: ‘Extreem’</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_1">
         <item>Liquid Glass in de hele app is nu gewoon wit, of zwart in de donkere modus, in plaats van de tint van je thema over te nemen. Alleen schakelaars, links en de huidige selectie houden je accentkleur</item>
         <item>De twee glasinstellingen zijn nu duidelijk gescheiden: ‘Liquid Glass in de hele app’ voor helder glas, ‘Gekleurd glas overal’ voor glas in de tint van je thema. Er staat er altijd maar één aan</item>

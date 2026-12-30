@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_0">
+        <item>Liquid Glass u cijeloj aplikaciji sada ide puno dalje: stranice prolaze ispod zaglavlja i ondje se meko rastapaju, a okrugli gumbi u njemu lome ono što prolazi iza njih</item>
+        <item>Staklo sada reagira na tvoj prst: zasvijetli, popusti i odskoči natrag. Gumbi i čipovi su staklene kapsule, skočni prozori iskaču, a prozori za unos lebde</item>
+        <item>Donja traka smanjuje se pri pomicanju prema dolje i opet raste prema gore (može se isključiti pod Tema → Stakleni izgled). Novi stil stakla ondje: „Ekstremno”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_1">
         <item>Liquid Glass u cijeloj aplikaciji sada je bijel, ili crn u tamnom načinu, umjesto da preuzme ton tvoje teme. Samo prekidači, poveznice i trenutačni odabir zadržavaju tvoju boju isticanja</item>
         <item>Dvije postavke stakla sada su jasno odvojene: „Liquid Glass u cijeloj aplikaciji” za prozirno staklo, „Staklo u boji posvuda” za staklo u tonu tvoje teme. Uvijek je uključena samo jedna</item>

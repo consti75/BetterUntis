@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_0">
+        <item>Liquid Glass en toda la app va mucho más lejos: las páginas pasan por debajo de la cabecera y se desvanecen suavemente, y sus botones redondos refractan lo que pasa por detrás</item>
+        <item>El cristal reacciona a tu dedo: se ilumina, cede y rebota. Los botones y chips son cápsulas de cristal, las ventanas emergentes saltan y las ventanas de entrada flotan</item>
+        <item>La barra inferior se reduce al bajar y vuelve a crecer al subir (se puede desactivar en Tema → Efecto cristal). Nuevo estilo de cristal allí: «Extremo»</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_4_1">
         <item>Liquid Glass en toda la app ahora es blanco, o negro en modo oscuro, en vez de tomar el tono de tu tema. Solo los interruptores, los enlaces y la selección actual conservan tu color de acento</item>
         <item>Los dos ajustes de cristal están ahora bien separados: «Liquid Glass en toda la app» para vidrio transparente y «Cristal de color en toda la app» para cristal con el tono de tu tema. Solo uno está activo a la vez</item>

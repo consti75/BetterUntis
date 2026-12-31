@@ -44,14 +44,14 @@ class GetTimetableUseCase @Inject constructor(
 			),
 			fromCache
 		).map { timetable ->
-			val projected = runCatching { projectionFor(user, element, page, timetable) }.getOrDefault(emptyList())
+			val projected = runCatching { projectionFor(user, element, page, timetable, fromCache) }.getOrDefault(emptyList())
 			// TODO: Filter according to hideCancelled
 			timetable.copy(periods = mergeTimetablePeriods(timetable.periods + projected, user.timeGrid.days))
 		}
 	}
 
 	/** Vorschau-Stunden für Tage, die Untis noch nicht freigibt (siehe [TimetableProjection]) */
-	private suspend fun projectionFor(user: User, element: Element, page: Int, timetable: Timetable): List<Period> {
+	private suspend fun projectionFor(user: User, element: Element, page: Int, timetable: Timetable, fromCache: FromCache): List<Period> {
 		val today = Clock.System.todayIn(TimeZone.currentSystemDefault())
 		if (timetable.endDate <= today) return emptyList()
 
@@ -67,7 +67,8 @@ class GetTimetableUseCase @Inject constructor(
 				timetableRepository.getTimetable(
 					user,
 					TimetableRepository.TimetableParams(element.id, element.type, start, end),
-					FromCache.IF_HAVE
+					// „nur Gespeichertes“ gilt auch hier, sonst würde doch aufs Internet gewartet
+					if (fromCache == FromCache.ONLY) FromCache.ONLY else FromCache.IF_HAVE
 				).firstOrNull()?.periods
 			}.getOrNull().orEmpty()
 		}

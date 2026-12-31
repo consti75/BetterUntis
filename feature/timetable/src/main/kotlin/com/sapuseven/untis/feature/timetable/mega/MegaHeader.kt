@@ -84,6 +84,11 @@ fun computeLessonGlance(pages: Map<Int, List<WeekViewEvent<Period>>>, now: Local
 	val lessons = pages.flatMap { (page, events) ->
 		events.filter { it.data != null && !it.cancelled && it.end > now }.map { LessonGlanceItem(it, page) }
 	}
+	return lessonGlance(lessons, now)
+}
+
+/** Laufende und nächste Stunde aus [lessons] (nur noch nicht vergangene, ohne Ausfälle) */
+internal fun lessonGlance(lessons: List<LessonGlanceItem>, now: LocalDateTime): LessonGlance? {
 	if (lessons.isEmpty()) return null
 	val current = lessons.filter { it.event.start <= now }.minByOrNull { it.event.start }
 	val next = lessons.filter { it.event.start > now }.minByOrNull { it.event.start }
@@ -157,7 +162,6 @@ private fun GlanceSlot(
 @Composable
 private fun LessonCard(item: LessonGlanceItem, isNow: Boolean, now: LocalDateTime, onClick: () -> Unit) {
 	val event = item.event
-	val period = event.data
 	val locale = (androidx.core.os.ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: java.util.Locale.getDefault())
 	val time = remember(locale) { DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT).withLocale(locale) }
 	val label = if (isNow) {
@@ -172,8 +176,7 @@ private fun LessonCard(item: LessonGlanceItem, isNow: Boolean, now: LocalDateTim
 		}
 		stringResource(R.string.feature_timetable_mega_next) + " · " + day
 	}
-	val title = period?.subjects?.joinToString(", ") { s -> s.longName.ifBlank { s.shortName } }
-		?.takeIf { it.isNotBlank() } ?: event.title.toString()
+	val title = glanceTitle(event)
 	val details = listOf(event.bottom.toString(), event.top.toString()).filter { it.isNotBlank() }.joinToString(" · ")
 	val progress = if (isNow) {
 		val zone = TimeZone.currentSystemDefault()
@@ -202,6 +205,11 @@ private fun LessonCard(item: LessonGlanceItem, isNow: Boolean, now: LocalDateTim
 		badge = badge,
 	)
 }
+
+/** Name des Fachs, möglichst ausgeschrieben */
+internal fun glanceTitle(event: WeekViewEvent<Period>): String =
+	event.data?.subjects?.joinToString(", ") { s -> s.longName.ifBlank { s.shortName } }
+		?.takeIf { it.isNotBlank() } ?: event.title.toString()
 
 /** Ganze Minuten von [from] bis [to] (aufgerundet, damit „noch 1 Min“ bis zum Schluss stehen bleibt) */
 internal fun minutesBetween(from: LocalDateTime, to: LocalDateTime): Int {

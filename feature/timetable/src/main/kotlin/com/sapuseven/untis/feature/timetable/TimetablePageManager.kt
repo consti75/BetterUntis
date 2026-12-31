@@ -1,5 +1,9 @@
 package com.sapuseven.untis.feature.timetable
 
+import kotlinx.coroutines.flow.firstOrNull
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
 import android.util.Log
 import com.sapuseven.untis.core.domain.cache.FromCache
 import com.sapuseven.untis.core.domain.timetable.GetTimetableUseCase
@@ -60,6 +64,9 @@ class TimetablePageManager(
 		pagerState.update { it.copy(isLoading = false) }
 	}
 
+	/** Wochen, die in dieser Sitzung schon richtig geladen (nicht nur aus dem Speicher gezeigt) wurden */
+	private val refreshed = java.util.Collections.synchronizedSet(mutableSetOf<Int>())
+
 	/** Wochen, die gerade geladen werden (damit schnelles Wischen nichts doppelt lädt) */
 	private val inFlight = java.util.Collections.synchronizedSet(mutableSetOf<Int>())
 
@@ -70,27 +77,55 @@ class TimetablePageManager(
 	 */
 	suspend fun preloadPages(page: Int, element: Element, radius: Int = PRELOAD_RADIUS) {
 		suspend fun loadOnce(target: Int) {
-			if (target in pagerState.value.events.keys || !inFlight.add(target)) return
+			if (target in refreshed || !inFlight.add(target)) return
 			try {
 				loadPage(target, element, FromCache.CACHED_THEN_LOAD)
+				if (target in pagerState.value.events.keys) refreshed.add(target)
 			} finally {
 				inFlight.remove(target)
 			}
 		}
 
-		// Nur für die sichtbare Woche den Lade-Balken zeigen
-		if (page !in pagerState.value.events.keys) {
-			pagerState.update { it.copy(isLoading = true, error = null) }
-			loadOnce(page)
-			pagerState.update { it.copy(isLoading = false) }
-		}
-
 		coroutineScope {
+			// Gespeicherte Wochen sofort zeigen, ohne auf das Internet zu warten
+			launch { showCached((page..page + radius).toList(), element) }
+
+			// Nur für die sichtbare Woche den Lade-Balken zeigen
+			if (page !in refreshed) {
+				pagerState.update { it.copy(isLoading = true, error = null) }
+				loadOnce(page)
+				pagerState.update { it.copy(isLoading = false) }
+			}
+
 			for (distance in 1..radius) {
 				listOf(page + distance, page - distance)
 					.map { target -> async { loadOnce(target) } }
 					.awaitAll()
 			}
+		}
+	}
+
+	/** Zeigt [pages] so, wie sie zuletzt auf dem Handy gespeichert wurden (alle auf einmal, damit nichts mehrfach neu aufbaut) */
+	private suspend fun showCached(pages: List<Int>, element: Element) {
+		val missing = pages.filter { it !in pagerState.value.events.keys }
+		if (missing.isEmpty()) return
+		val cached = withContext(Dispatchers.Default) {
+			missing.map { page ->
+				async {
+					getTimetable(user, element, page, FromCache.ONLY)
+						.catch { } // noch nie geladen
+						.firstOrNull()
+						?.let { timetable -> page to (timetable.timestamp to timetable.periods.map { timetableMapper.mapPeriodToWeekViewEvent(it, element.type) }) }
+				}
+			}.awaitAll().filterNotNull()
+		}
+		pagerState.update { state ->
+			// inzwischen frisch geladene Wochen nicht überschreiben
+			val new = cached.filter { (page, _) -> page !in state.events.keys }
+			state.copy(
+				lastRefresh = state.lastRefresh + new.map { (page, value) -> page to value.first },
+				events = state.events + new.map { (page, value) -> page to value.second },
+			)
 		}
 	}
 

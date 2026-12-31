@@ -126,6 +126,8 @@ sealed class EventStyle(
 	@Composable
 	fun color() = colorForScheme(MaterialTheme.colorScheme)
 
+	fun colorIn(scheme: ColorScheme) = colorForScheme(scheme)
+
 	companion object {
 		/**
 		 * Schwarz oder Weiß, je nachdem, was auf [color] besser lesbar ist.

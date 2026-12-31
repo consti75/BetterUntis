@@ -1,5 +1,12 @@
 package com.sapuseven.untis.feature.timetable
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.ui.platform.LocalContext
+import com.sapuseven.untis.feature.timetable.mega.chooseGlance
+import com.sapuseven.untis.feature.timetable.mega.GLANCE_WEEKS
+import com.sapuseven.untis.feature.timetable.mega.GlanceMemory
 import com.sapuseven.untis.core.ui.mega.liquidTouch
 import com.sapuseven.untis.core.ui.mega.MegaButton
 import com.sapuseven.untis.core.ui.mega.megaSeasonHat
@@ -116,6 +123,9 @@ internal fun TimetableScreen(
 	val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 	val megaDesign = LocalMegaDesign.current
 	var todayRequest by remember { mutableIntStateOf(0) }
+	val context = LocalContext.current
+	val ownTimetable = viewModel.elementId == null
+	val rememberedGlance = remember(ownTimetable) { if (ownTimetable) GlanceMemory.read(context) else null }
 
 	// Stunden-Details als Ebene über dem Stundenplan (der Plan bleibt darunter bestehen)
 	var detailsRequest by remember { mutableStateOf<PeriodDetailsRequest?>(null) }
@@ -147,12 +157,31 @@ internal fun TimetableScreen(
 					// Kästchen „Jetzt“/„Nächste“ (im Testmodus mit der simulierten Uhrzeit)
 					val showGlance = uiState.highlightCurrent && uiState.highlightStyle != 2
 					val events = uiState.pagerState.events
-					val glance = remember(events, nowLocal, showGlance, uiState.highlightDemo) {
+					val glance = remember(events, nowLocal, showGlance, uiState.highlightDemo, uiState.user?.id) {
 						if (!showGlance) null
 						else {
 							val glanceNow = if (uiState.highlightDemo)
 								demoHighlightTime(events.values.flatten(), nowLocal) ?: nowLocal else nowLocal
-							computeLessonGlance(events, glanceNow)?.let { it to glanceNow }
+							val live = computeLessonGlance(events, glanceNow)
+							// Beim Öffnen der App: gemerkte Stunden zeigen, bis der Plan geladen ist
+							val remembered = rememberedGlance
+								?.takeIf { !uiState.highlightDemo && (uiState.user == null || uiState.user?.id == it.userId) }
+								?.glanceAt(glanceNow)
+							chooseGlance(live, events.keys, remembered)?.let { it to glanceNow }
+						}
+					}
+					// Nächste Stunden für das nächste Öffnen merken, wenn alles geladen ist
+					val scheme = MaterialTheme.colorScheme
+					LaunchedEffect(events, uiState.user?.id, showGlance, scheme) {
+						val userId = uiState.user?.id ?: return@LaunchedEffect
+						if (!ownTimetable) return@LaunchedEffect
+						delay(1500)
+						if (showGlance && !(0..GLANCE_WEEKS).all { it in events.keys }) return@LaunchedEffect
+						withContext(Dispatchers.IO) {
+							GlanceMemory.write(
+								context,
+								if (showGlance) GlanceMemory.of(userId, events.filterKeys { it in 0..GLANCE_WEEKS }, nowLocal, scheme) else null
+							)
 						}
 					}
 					val holiday = remember(uiState.holidays, nowLocal.date, uiState.holidayCountdown) {

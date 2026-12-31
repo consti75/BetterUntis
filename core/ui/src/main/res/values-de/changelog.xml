@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_2">
+        <item>Die Liquid-Glass-Leiste unten ist nach dem Update jetzt bei allen automatisch an. Ausschalten geht nur in den Einstellungen unter „Glas-Optik“</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_1">
         <item>Die Leiste unten ist jetzt immer aus Liquid Glass, auch beim alten Design. Die Auswahl nach dem Update gilt nur noch für den Rest der App</item>
     </string-array>

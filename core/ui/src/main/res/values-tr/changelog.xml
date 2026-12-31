@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_2">
+        <item>Alttaki Liquid Glass çubuğu artık güncellemeden sonra herkeste otomatik olarak açık. Yalnızca ayarlarda “Cam görünümü” altından kapatılabilir</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_1">
         <item>Alttaki çubuk artık eski tasarımda da her zaman Liquid Glass. Güncellemeden sonraki seçim yalnızca uygulamanın geri kalanı için geçerli</item>
     </string-array>

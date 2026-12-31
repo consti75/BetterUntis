@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_2">
+        <item>Dolny pasek Liquid Glass jest teraz po aktualizacji automatycznie włączony u wszystkich. Można go wyłączyć tylko w ustawieniach: „Efekt szkła”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_1">
         <item>Dolny pasek jest teraz zawsze w stylu Liquid Glass, także przy starym wyglądzie. Wybór po aktualizacji dotyczy tylko reszty aplikacji</item>
     </string-array>

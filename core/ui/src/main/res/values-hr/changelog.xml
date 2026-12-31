@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_2">
+        <item>Donja traka Liquid Glass sada se nakon ažuriranja automatski uključuje svima. Može se isključiti samo u postavkama pod „Stakleni izgled”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_1">
         <item>Donja traka sada je uvijek u dizajnu Liquid Glass, i uz stari dizajn. Izbor nakon ažuriranja vrijedi samo za ostatak aplikacije</item>
     </string-array>

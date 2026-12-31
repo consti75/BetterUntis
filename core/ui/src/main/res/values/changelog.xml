@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_2">
+        <item>The Liquid Glass bar at the bottom is now switched on automatically for everyone after the update. It can only be turned off in the settings under “Glass look”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_1">
         <item>The bar at the bottom is now always Liquid Glass, even with the old design. The choice after the update only applies to the rest of the app</item>
     </string-array>

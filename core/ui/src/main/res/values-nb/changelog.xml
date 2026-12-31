@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_2">
+        <item>Liquid Glass-linjen nederst er nå slått på automatisk for alle etter oppdateringen. Den kan bare slås av i innstillingene under «Glasseffekt»</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_1">
         <item>Linjen nederst er nå alltid i Liquid Glass, også med det gamle designet. Valget etter oppdateringen gjelder bare resten av appen</item>
     </string-array>

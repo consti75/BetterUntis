@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_2">
+        <item>Нижняя панель Liquid Glass теперь автоматически включена у всех после обновления. Отключить её можно только в настройках: «Эффект стекла»</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_1">
         <item>Панель внизу теперь всегда в стиле Liquid Glass, даже со старым дизайном. Выбор после обновления касается только остальной части приложения</item>
     </string-array>

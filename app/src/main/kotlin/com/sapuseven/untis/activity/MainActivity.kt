@@ -235,12 +235,15 @@ class MainActivity : ComponentActivity() {
 					androidx.compose.runtime.LaunchedEffect(alreadyLiquid) {
 						if (alreadyLiquid) userSettingsDataSource.updateSettings { megaDesignAsked = true }
 					}
-					val repairBar = designSettings != null && com.sapuseven.untis.core.ui.design.DesignChoice.needsBarRepair(designSettings)
-					androidx.compose.runtime.LaunchedEffect(repairBar) {
-						if (repairBar) userSettingsDataSource.updateSettings { com.sapuseven.untis.core.ui.design.DesignChoice.repairBar(this) }
+					// Liquid-Glass-Leiste bei allen einmal einschalten; ausschalten geht nur in den Einstellungen
+					val switchOnBar = designSettings != null && com.sapuseven.untis.core.ui.design.DesignChoice.needsLiquidBar(designSettings)
+					androidx.compose.runtime.LaunchedEffect(switchOnBar, designSettings?.megaDesignBefore) {
+						if (switchOnBar) userSettingsDataSource.updateSettings { com.sapuseven.untis.core.ui.design.DesignChoice.switchOnLiquidBar(this) }
 					}
 					val designChoiceVisible = designSettings != null && !freshInstall && !onboardingVisible &&
 						(!pendingCrash || !reportingEnabled) && com.sapuseven.untis.core.ui.design.DesignChoice.pending(designSettings)
+					// Andere Fenster warten, damit sie nicht kurz vor der Design-Auswahl aufblitzen
+					val designFirst = designChoiceVisible || switchOnBar
 					if (designChoiceVisible && designSettings != null) {
 						val choose: ((com.sapuseven.untis.core.datastore.model.UserSettings) -> com.sapuseven.untis.core.datastore.model.UserSettings) -> Unit = { transform ->
 							lifecycleScope.launch {
@@ -264,7 +267,7 @@ class MainActivity : ComponentActivity() {
 					var whatsNew by remember {
 						mutableStateOf(com.sapuseven.untis.core.ui.changelog.Changelog.pendingAfterUpdate(this@MainActivity))
 					}
-					if (whatsNew.isNotEmpty() && (!pendingCrash || !reportingEnabled) && !onboardingVisible && !designChoiceVisible) {
+					if (whatsNew.isNotEmpty() && (!pendingCrash || !reportingEnabled) && !onboardingVisible && !designFirst) {
 						com.sapuseven.untis.core.ui.changelog.WhatsNewDialog(
 							entries = whatsNew,
 							afterUpdate = true,
@@ -281,7 +284,7 @@ class MainActivity : ComponentActivity() {
 						update = checkForUpdateOnStart()
 					}
 					update?.let { info ->
-						if ((!pendingCrash || !reportingEnabled) && whatsNew.isEmpty() && !onboardingVisible && !designChoiceVisible) {
+						if ((!pendingCrash || !reportingEnabled) && whatsNew.isEmpty() && !onboardingVisible && !designFirst) {
 							com.sapuseven.untis.core.ui.update.AppUpdateDialog(
 								info = info,
 								onDismiss = { update = null },
@@ -295,7 +298,7 @@ class MainActivity : ComponentActivity() {
 					val aiHintState by remember { globalSettings.getSettings().map { if (it.aiEnabled) 2 else it.aiHint } }
 						.collectAsStateWithLifecycle(initialValue = -1)
 					val onboardingThisStart = remember { com.sapuseven.untis.core.ui.onboarding.Onboarding.pending(this@MainActivity) }
-					if (aiHintState == 0 && successState != null && !onboardingThisStart && !onboardingVisible && !designChoiceVisible &&
+					if (aiHintState == 0 && successState != null && !onboardingThisStart && !onboardingVisible && !designFirst &&
 						whatsNew.isEmpty() && update == null && (!pendingCrash || !reportingEnabled) &&
 						com.sapuseven.untis.core.ai.AiSupport.isSupported
 					) {

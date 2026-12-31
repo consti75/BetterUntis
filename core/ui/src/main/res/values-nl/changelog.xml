@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_2">
+        <item>De Liquid Glass-balk onderaan staat na de update nu bij iedereen automatisch aan. Uitzetten kan alleen in de instellingen onder ‘Glaseffect’</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_1">
         <item>De balk onderaan is nu altijd van Liquid Glass, ook bij het oude ontwerp. De keuze na de update geldt alleen nog voor de rest van de app</item>
     </string-array>

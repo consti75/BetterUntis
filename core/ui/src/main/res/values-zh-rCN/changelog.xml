@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_2">
+        <item>更新后，底部的 Liquid Glass 导航栏现在会为所有人自动开启。只能在设置的“玻璃效果”中关闭</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_1">
         <item>底部导航栏现在始终使用 Liquid Glass，旧设计也不例外。更新后的选择只影响应用的其余部分</item>
     </string-array>

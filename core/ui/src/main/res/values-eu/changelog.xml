@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_2">
+        <item>Beheko Liquid Glass barra automatikoki aktibatzen da orain guztientzat eguneratu ondoren. Ezarpenetan bakarrik desaktiba daiteke: «Beira itxura»</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_1">
         <item>Beheko barra beti Liquid Glass da orain, diseinu zaharrarekin ere bai. Eguneratu ondorengo aukerak aplikazioaren gainerakoari bakarrik eragiten dio</item>
     </string-array>

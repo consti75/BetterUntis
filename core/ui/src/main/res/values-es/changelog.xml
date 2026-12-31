@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_3">
+        <item>Los recuadros «Ahora» y «Después» sobre el horario aparecen nada más abrir la app. Las semanas guardadas también se muestran sin esperar a internet</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_2">
         <item>El horario vuelve a ir fluido: allí se han quitado los nuevos efectos de cristal de la 3.5.1. «Más» y la barra reparada se quedan como están</item>
     </string-array>

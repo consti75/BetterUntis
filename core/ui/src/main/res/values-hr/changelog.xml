@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_3">
+        <item>Okviri „Sada” i „Sljedeće” iznad rasporeda vidljivi su čim otvoriš aplikaciju. Spremljeni tjedni također se prikazuju bez čekanja interneta</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_2">
         <item>Raspored opet radi glatko: novi stakleni efekti iz 3.5.1 ondje su uklonjeni. „Više” i popravljena traka ostaju kakvi jesu</item>
     </string-array>

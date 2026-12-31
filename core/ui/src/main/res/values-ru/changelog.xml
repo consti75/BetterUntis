@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_3">
+        <item>Блоки «Сейчас» и «Далее» над расписанием видны сразу при открытии приложения. Сохранённые недели тоже показываются без ожидания интернета</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_2">
         <item>Расписание снова работает плавно: новые стеклянные эффекты из 3.5.1 там убраны. «Ещё» и исправленная панель остаются без изменений</item>
     </string-array>

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_3">
+        <item>De vakjes ‘Nu’ en ‘Straks’ boven het rooster staan er meteen als je de app opent. Opgeslagen weken verschijnen ook zonder op internet te wachten</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_2">
         <item>Het rooster loopt weer soepel: de nieuwe glaseffecten uit 3.5.1 zijn daar verwijderd. ‘Meer’ en de gerepareerde balk blijven zoals ze zijn</item>
     </string-array>

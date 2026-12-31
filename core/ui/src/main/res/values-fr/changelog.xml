@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_3">
+        <item>Les cases « Maintenant » et « Ensuite » au-dessus de l’emploi du temps sont là dès l’ouverture de l’app. Les semaines enregistrées s’affichent aussi sans attendre Internet</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_2">
         <item>L’emploi du temps est de nouveau fluide : les nouveaux effets de verre de la 3.5.1 y ont été retirés. « Plus » et la barre réparée restent tels quels</item>
     </string-array>

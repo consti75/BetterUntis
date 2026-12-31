@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_3">
+        <item>The “Now” and “Next” boxes above the timetable are there as soon as you open the app. Saved weeks also show without waiting for the internet</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_2">
         <item>The timetable is smooth again: the new glass effects from 3.5.1 have been removed there. “More” and the repaired bar stay as they are</item>
     </string-array>

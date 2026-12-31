@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_3">
+        <item>打开应用时，课程表上方的“现在”和“接下来”方框会立即显示。已保存的周次也无需等待网络即可显示</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_2">
         <item>课程表恢复流畅：已移除 3.5.1 在课程表中新增的玻璃效果。“更多”页面和修复后的底栏保持不变</item>
     </string-array>

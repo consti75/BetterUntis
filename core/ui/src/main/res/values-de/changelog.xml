@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_3">
+        <item>Die Kästchen „Jetzt“ und „Nächste“ über dem Stundenplan sind beim Öffnen der App sofort da. Gespeicherte Wochen erscheinen außerdem, ohne auf das Internet zu warten</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_2">
         <item>Der Stundenplan läuft wieder flüssig: Die neuen Glas-Effekte aus 3.5.1 sind dort wieder entfernt. „Mehr“ und die reparierte Leiste bleiben, wie sie sind</item>
     </string-array>

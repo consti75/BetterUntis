@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_5_3">
+        <item>Az órarend feletti „Most” és „Következő” mezők az alkalmazás megnyitásakor azonnal megjelennek. Az elmentett hetek is látszanak, internetre várás nélkül</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_2">
         <item>Az órarend ismét gördülékeny: a 3.5.1 új üveghatásai onnan kikerültek. A „Továbbiak” és a javított sáv változatlan marad</item>
     </string-array>

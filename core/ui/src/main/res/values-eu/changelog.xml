@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_0">
+        <item>Eguneratu ondoren, leiho batean Liquid Glass edo diseinu zaharra aukera dezakezu, uki daitekeen aurrebista batekin. Edozein unetan alda dezakezu ezarpenetan: «Beira itxura»</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_3">
         <item>Ordutegiaren gaineko «Orain» eta «Hurrengoa» laukiak aplikazioa ireki bezain laster agertzen dira. Gordetako asteak ere Interneten zain egon gabe erakusten dira</item>
     </string-array>

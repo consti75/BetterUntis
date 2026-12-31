@@ -551,4 +551,6 @@
 	<string name="feature_settings_mega_liquid_preset_extreme">Extremo</string>
 	<string name="feature_settings_mega_liquid_shrink">Reducir la barra al desplazarse</string>
 	<string name="feature_settings_mega_liquid_shrink_desc">La barra inferior deja sitio al bajar y vuelve al subir</string>
+	<string name="feature_settings_mega_design_choice">Elegir diseño</string>
+	<string name="feature_settings_mega_design_choice_desc">Liquid Glass o el diseño anterior, con vista previa</string>
 </resources>

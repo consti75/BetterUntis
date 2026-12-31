@@ -226,4 +226,19 @@
 	<string name="core_ui_mega_details_block_teacher">Nauczyciel</string>
 	<string name="core_ui_mega_details_block_class">Klasa</string>
 	<string name="core_ui_mega_details_block_room">Sala</string>
+	<string name="core_ui_design_title">Nowy wygląd: Liquid Glass</string>
+	<string name="core_ui_design_text">Porównaj oba wyglądy. Możesz dotknąć paska na dole podglądu.</string>
+	<string name="core_ui_design_liquid">Liquid Glass</string>
+	<string name="core_ui_design_old">Stary wygląd</string>
+	<string name="core_ui_design_try">Wypróbuj Liquid Glass</string>
+	<string name="core_ui_design_keep">Zostaw stary wygląd</string>
+	<string name="core_ui_design_later">Możesz to zmienić w każdej chwili: %1$s</string>
+	<string name="core_ui_design_subject_1">Matematyka</string>
+	<string name="core_ui_design_subject_2">Plastyka</string>
+	<string name="core_ui_design_subject_3">Biologia</string>
+	<string name="core_ui_design_homework">Książka s. %1$d, zad. %2$d</string>
+	<string name="core_ui_design_now">TERAZ</string>
+	<string name="core_ui_design_next">DALEJ</string>
+	<string name="core_ui_design_timetable">Plan lekcji</string>
+	<string name="core_ui_design_more">Więcej</string>
 </resources>

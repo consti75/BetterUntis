@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_0">
+        <item>A frissítés után egy ablakban választhatsz a Liquid Glass és a régi megjelenés között, megérinthető előnézettel. Bármikor átállíthatod a beállításokban: „Üveghatás”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_3">
         <item>Az órarend feletti „Most” és „Következő” mezők az alkalmazás megnyitásakor azonnal megjelennek. Az elmentett hetek is látszanak, internetre várás nélkül</item>
     </string-array>

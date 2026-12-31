@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_0">
+        <item>Nach dem Update kannst du in einem Fenster zwischen Liquid Glass und dem alten Design wählen, mit einer Vorschau zum Antippen. Umstellen geht jederzeit in den Einstellungen unter „Glas-Optik“</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_3">
         <item>Die Kästchen „Jetzt“ und „Nächste“ über dem Stundenplan sind beim Öffnen der App sofort da. Gespeicherte Wochen erscheinen außerdem, ohne auf das Internet zu warten</item>
     </string-array>

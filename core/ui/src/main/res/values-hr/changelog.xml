@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_0">
+        <item>Nakon ažuriranja u prozoru možeš birati između dizajna Liquid Glass i starog dizajna, uz pregled koji možeš dodirivati. Promjena je uvijek moguća u postavkama pod „Stakleni izgled”</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_3">
         <item>Okviri „Sada” i „Sljedeće” iznad rasporeda vidljivi su čim otvoriš aplikaciju. Spremljeni tjedni također se prikazuju bez čekanja interneta</item>
     </string-array>

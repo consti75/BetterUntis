@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_0">
+        <item>Güncellemeden sonra açılan pencerede, dokunulabilir bir önizlemeyle Liquid Glass ile eski tasarım arasında seçim yapabilirsin. İstediğin zaman ayarlarda “Cam görünümü” altından değiştirebilirsin</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_3">
         <item>Ders programının üstündeki “Şimdi” ve “Sonra” kutuları uygulamayı açar açmaz görünüyor. Kayıtlı haftalar da internet beklenmeden gösteriliyor</item>
     </string-array>

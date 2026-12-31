@@ -202,4 +202,19 @@
 	<string name="core_ui_mega_details_block_teacher">Profesor</string>
 	<string name="core_ui_mega_details_block_class">Clase</string>
 	<string name="core_ui_mega_details_block_room">Aula</string>
+	<string name="core_ui_design_title">Nuevo diseño: Liquid Glass</string>
+	<string name="core_ui_design_text">Compara los dos diseños. Puedes tocar la barra inferior de la vista previa.</string>
+	<string name="core_ui_design_liquid">Liquid Glass</string>
+	<string name="core_ui_design_old">Diseño anterior</string>
+	<string name="core_ui_design_try">Probar Liquid Glass</string>
+	<string name="core_ui_design_keep">Mantener el diseño anterior</string>
+	<string name="core_ui_design_later">Puedes cambiarlo cuando quieras: %1$s</string>
+	<string name="core_ui_design_subject_1">Matemáticas</string>
+	<string name="core_ui_design_subject_2">Arte</string>
+	<string name="core_ui_design_subject_3">Biología</string>
+	<string name="core_ui_design_homework">Libro pág. %1$d, n.º %2$d</string>
+	<string name="core_ui_design_now">AHORA</string>
+	<string name="core_ui_design_next">DESPUÉS</string>
+	<string name="core_ui_design_timetable">Horario</string>
+	<string name="core_ui_design_more">Más</string>
 </resources>

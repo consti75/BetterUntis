@@ -536,4 +536,6 @@
 	<string name="feature_settings_mega_liquid_preset_extreme">Максимум</string>
 	<string name="feature_settings_mega_liquid_shrink">Уменьшать панель при прокрутке</string>
 	<string name="feature_settings_mega_liquid_shrink_desc">Нижняя панель освобождает место при прокрутке вниз и возвращается при прокрутке вверх</string>
+	<string name="feature_settings_mega_design_choice">Выбрать дизайн</string>
+	<string name="feature_settings_mega_design_choice_desc">Liquid Glass или старый дизайн, с предпросмотром</string>
 </resources>

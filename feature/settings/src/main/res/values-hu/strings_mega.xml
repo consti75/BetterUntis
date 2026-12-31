@@ -584,4 +584,6 @@
 	<string name="feature_settings_mega_liquid_preset_extreme">Extrém</string>
 	<string name="feature_settings_mega_liquid_shrink">Sáv kicsinyítése görgetéskor</string>
 	<string name="feature_settings_mega_liquid_shrink_desc">Az alsó sáv lefelé görgetéskor helyet ad, felfelé görgetéskor visszatér</string>
+	<string name="feature_settings_mega_design_choice">Megjelenés kiválasztása</string>
+	<string name="feature_settings_mega_design_choice_desc">Liquid Glass vagy a régi megjelenés, előnézettel</string>
 </resources>

@@ -210,4 +210,19 @@
 	<string name="core_ui_mega_details_block_teacher">Irakaslea</string>
 	<string name="core_ui_mega_details_block_class">Taldea</string>
 	<string name="core_ui_mega_details_block_room">Gela</string>
+	<string name="core_ui_design_title">Diseinu berria: Liquid Glass</string>
+	<string name="core_ui_design_text">Konparatu bi diseinuak. Aurrebistaren beheko barra uki dezakezu.</string>
+	<string name="core_ui_design_liquid">Liquid Glass</string>
+	<string name="core_ui_design_old">Diseinu zaharra</string>
+	<string name="core_ui_design_try">Probatu Liquid Glass</string>
+	<string name="core_ui_design_keep">Mantendu diseinu zaharra</string>
+	<string name="core_ui_design_later">Edozein unetan alda dezakezu: %1$s</string>
+	<string name="core_ui_design_subject_1">Matematika</string>
+	<string name="core_ui_design_subject_2">Artea</string>
+	<string name="core_ui_design_subject_3">Biologia</string>
+	<string name="core_ui_design_homework">Liburua %1$d. or., %2$d. ariketa</string>
+	<string name="core_ui_design_now">ORAIN</string>
+	<string name="core_ui_design_next">HURRENGOA</string>
+	<string name="core_ui_design_timetable">Ordutegia</string>
+	<string name="core_ui_design_more">Gehiago</string>
 </resources>

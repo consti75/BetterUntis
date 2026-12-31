@@ -227,11 +227,43 @@ class MainActivity : ComponentActivity() {
 					}
 					val onboardingVisible = onboarding && successState != null
 
+					// MEGA Untis: nach einem Update einmal je Profil: Liquid Glass testen oder altes Design behalten?
+					// (vor „Was ist neu?“, weil danach die zuletzt gesehene Version überschrieben ist)
+					val beforeLiquid = remember { com.sapuseven.untis.core.ui.design.DesignChoice.updatedFromBeforeLiquid(this@MainActivity) }
+					val freshInstall = remember { com.sapuseven.untis.core.ui.design.DesignChoice.freshInstall(this@MainActivity) }
+					val designSettings = successState?.userSettings
+					// Wer Liquid Glass schon eingeschaltet hat, wird auch nach dem Ausschalten nicht mehr gefragt
+					val alreadyLiquid = designSettings != null && designSettings.megaLiquidEverywhere && !designSettings.megaDesignAsked
+					androidx.compose.runtime.LaunchedEffect(alreadyLiquid) {
+						if (alreadyLiquid) userSettingsDataSource.updateSettings { megaDesignAsked = true }
+					}
+					val designChoiceVisible = designSettings != null && !freshInstall && !onboardingVisible &&
+						(!pendingCrash || !reportingEnabled) && com.sapuseven.untis.core.ui.design.DesignChoice.pending(designSettings)
+					if (designChoiceVisible && designSettings != null) {
+						val choose: ((com.sapuseven.untis.core.datastore.model.UserSettings) -> com.sapuseven.untis.core.datastore.model.UserSettings) -> Unit = { transform ->
+							lifecycleScope.launch {
+								userSettingsDataSource.updateSettings {
+									val chosen = transform(build())
+									clear()
+									mergeFrom(chosen)
+								}
+							}
+						}
+						com.sapuseven.untis.core.ui.design.DesignChoiceDialog(
+							settings = designSettings,
+							beforeLiquid = beforeLiquid,
+							settingsPath = com.sapuseven.untis.feature.settings.fragments.glassSettingsPath(),
+							onChoose = choose,
+							// Zurück-Taste: nichts Neues aufdrängen
+							onDismiss = { choose { com.sapuseven.untis.core.ui.design.DesignChoice.old(it, beforeLiquid) } },
+						)
+					}
+
 					// MEGA Untis: nach einem Update einmal „Was ist neu?“ mit allen Versionen seit der zuletzt gesehenen
 					var whatsNew by remember {
 						mutableStateOf(com.sapuseven.untis.core.ui.changelog.Changelog.pendingAfterUpdate(this@MainActivity))
 					}
-					if (whatsNew.isNotEmpty() && (!pendingCrash || !reportingEnabled) && !onboardingVisible) {
+					if (whatsNew.isNotEmpty() && (!pendingCrash || !reportingEnabled) && !onboardingVisible && !designChoiceVisible) {
 						com.sapuseven.untis.core.ui.changelog.WhatsNewDialog(
 							entries = whatsNew,
 							afterUpdate = true,
@@ -248,7 +280,7 @@ class MainActivity : ComponentActivity() {
 						update = checkForUpdateOnStart()
 					}
 					update?.let { info ->
-						if ((!pendingCrash || !reportingEnabled) && whatsNew.isEmpty() && !onboardingVisible) {
+						if ((!pendingCrash || !reportingEnabled) && whatsNew.isEmpty() && !onboardingVisible && !designChoiceVisible) {
 							com.sapuseven.untis.core.ui.update.AppUpdateDialog(
 								info = info,
 								onDismiss = { update = null },
@@ -262,7 +294,7 @@ class MainActivity : ComponentActivity() {
 					val aiHintState by remember { globalSettings.getSettings().map { if (it.aiEnabled) 2 else it.aiHint } }
 						.collectAsStateWithLifecycle(initialValue = -1)
 					val onboardingThisStart = remember { com.sapuseven.untis.core.ui.onboarding.Onboarding.pending(this@MainActivity) }
-					if (aiHintState == 0 && successState != null && !onboardingThisStart && !onboardingVisible &&
+					if (aiHintState == 0 && successState != null && !onboardingThisStart && !onboardingVisible && !designChoiceVisible &&
 						whatsNew.isEmpty() && update == null && (!pendingCrash || !reportingEnabled) &&
 						com.sapuseven.untis.core.ai.AiSupport.isSupported
 					) {

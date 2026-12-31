@@ -198,4 +198,19 @@
 	<string name="core_ui_mega_details_block_teacher">Учитель</string>
 	<string name="core_ui_mega_details_block_class">Класс</string>
 	<string name="core_ui_mega_details_block_room">Кабинет</string>
+	<string name="core_ui_design_title">Новый дизайн: Liquid Glass</string>
+	<string name="core_ui_design_text">Сравни оба варианта. Панель внизу предпросмотра можно нажимать.</string>
+	<string name="core_ui_design_liquid">Liquid Glass</string>
+	<string name="core_ui_design_old">Старый дизайн</string>
+	<string name="core_ui_design_try">Попробовать Liquid Glass</string>
+	<string name="core_ui_design_keep">Оставить старый дизайн</string>
+	<string name="core_ui_design_later">Это можно изменить в любой момент: %1$s</string>
+	<string name="core_ui_design_subject_1">Математика</string>
+	<string name="core_ui_design_subject_2">Рисование</string>
+	<string name="core_ui_design_subject_3">Биология</string>
+	<string name="core_ui_design_homework">Учебник, с. %1$d, № %2$d</string>
+	<string name="core_ui_design_now">СЕЙЧАС</string>
+	<string name="core_ui_design_next">ДАЛЕЕ</string>
+	<string name="core_ui_design_timetable">Расписание</string>
+	<string name="core_ui_design_more">Ещё</string>
 </resources>

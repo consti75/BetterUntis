@@ -235,4 +235,19 @@
 	<string name="core_ui_mega_details_block_teacher">Docent</string>
 	<string name="core_ui_mega_details_block_class">Klas</string>
 	<string name="core_ui_mega_details_block_room">Lokaal</string>
+	<string name="core_ui_design_title">Nieuw ontwerp: Liquid Glass</string>
+	<string name="core_ui_design_text">Vergelijk beide ontwerpen. Je kunt op de balk onder in het voorbeeld tikken.</string>
+	<string name="core_ui_design_liquid">Liquid Glass</string>
+	<string name="core_ui_design_old">Oud ontwerp</string>
+	<string name="core_ui_design_try">Liquid Glass proberen</string>
+	<string name="core_ui_design_keep">Oud ontwerp behouden</string>
+	<string name="core_ui_design_later">Je kunt dit altijd weer wijzigen: %1$s</string>
+	<string name="core_ui_design_subject_1">Wiskunde</string>
+	<string name="core_ui_design_subject_2">Tekenen</string>
+	<string name="core_ui_design_subject_3">Biologie</string>
+	<string name="core_ui_design_homework">Boek blz. %1$d, nr. %2$d</string>
+	<string name="core_ui_design_now">NU</string>
+	<string name="core_ui_design_next">STRAKS</string>
+	<string name="core_ui_design_timetable">Rooster</string>
+	<string name="core_ui_design_more">Meer</string>
 </resources>

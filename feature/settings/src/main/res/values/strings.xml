@@ -974,4 +974,6 @@ Replace: the data of these profiles is replaced by the backup.</string>
     <string name="feature_settings_mega_liquid_preset_extreme">Extreme</string>
     <string name="feature_settings_mega_liquid_shrink">Shrink bar when scrolling</string>
     <string name="feature_settings_mega_liquid_shrink_desc">The bar at the bottom makes room when you scroll down and comes back when you scroll up</string>
+    <string name="feature_settings_mega_design_choice">Choose design</string>
+    <string name="feature_settings_mega_design_choice_desc">Liquid Glass or the old design, with preview</string>
 </resources>

@@ -521,4 +521,6 @@
 	<string name="feature_settings_mega_liquid_preset_extreme">Ekstremno</string>
 	<string name="feature_settings_mega_liquid_shrink">Smanji traku pri pomicanju</string>
 	<string name="feature_settings_mega_liquid_shrink_desc">Donja traka oslobađa mjesto kad se pomičeš prema dolje i vraća se kad ideš prema gore</string>
+	<string name="feature_settings_mega_design_choice">Odaberi dizajn</string>
+	<string name="feature_settings_mega_design_choice_desc">Liquid Glass ili stari dizajn, s pregledom</string>
 </resources>

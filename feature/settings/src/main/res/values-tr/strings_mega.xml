@@ -530,4 +530,6 @@
 	<string name="feature_settings_mega_liquid_preset_extreme">Aşırı</string>
 	<string name="feature_settings_mega_liquid_shrink">Kaydırırken çubuğu küçült</string>
 	<string name="feature_settings_mega_liquid_shrink_desc">Alttaki çubuk aşağı kaydırınca yer açar, yukarı kaydırınca geri gelir</string>
+	<string name="feature_settings_mega_design_choice">Tasarım seç</string>
+	<string name="feature_settings_mega_design_choice_desc">Önizlemeli: Liquid Glass veya eski tasarım</string>
 </resources>

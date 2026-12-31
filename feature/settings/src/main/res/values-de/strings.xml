@@ -957,4 +957,6 @@ Ersetzen: die Daten dieser Profile werden durch die Sicherung ersetzt.</string>
     <string name="feature_settings_mega_liquid_preset_extreme">Extrem</string>
     <string name="feature_settings_mega_liquid_shrink">Leiste beim Scrollen verkleinern</string>
     <string name="feature_settings_mega_liquid_shrink_desc">Die Leiste unten macht beim Runterscrollen Platz und kommt beim Hochscrollen zurück</string>
+    <string name="feature_settings_mega_design_choice">Design auswählen</string>
+    <string name="feature_settings_mega_design_choice_desc">Liquid Glass oder altes Design, mit Vorschau</string>
 </resources>

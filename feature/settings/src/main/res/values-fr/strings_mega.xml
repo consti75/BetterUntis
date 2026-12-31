@@ -531,4 +531,6 @@
 	<string name="feature_settings_mega_liquid_preset_extreme">Extrême</string>
 	<string name="feature_settings_mega_liquid_shrink">Réduire la barre au défilement</string>
 	<string name="feature_settings_mega_liquid_shrink_desc">La barre du bas laisse de la place quand tu descends et revient quand tu remontes</string>
+	<string name="feature_settings_mega_design_choice">Choisir le design</string>
+	<string name="feature_settings_mega_design_choice_desc">Liquid Glass ou l’ancien design, avec aperçu</string>
 </resources>

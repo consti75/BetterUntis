@@ -627,4 +627,19 @@
     <string name="core_ui_mega_details_block_teacher">Teacher</string>
     <string name="core_ui_mega_details_block_class">Class</string>
     <string name="core_ui_mega_details_block_room">Room</string>
+    <string name="core_ui_design_title">New design: Liquid Glass</string>
+    <string name="core_ui_design_text">Compare both designs. You can tap the bar at the bottom of the preview.</string>
+    <string name="core_ui_design_liquid">Liquid Glass</string>
+    <string name="core_ui_design_old">Old design</string>
+    <string name="core_ui_design_try">Try Liquid Glass</string>
+    <string name="core_ui_design_keep">Keep old design</string>
+    <string name="core_ui_design_later">You can change this at any time: %1$s</string>
+    <string name="core_ui_design_subject_1">Maths</string>
+    <string name="core_ui_design_subject_2">Art</string>
+    <string name="core_ui_design_subject_3">Biology</string>
+    <string name="core_ui_design_homework">Book p. %1$d, no. %2$d</string>
+    <string name="core_ui_design_now">NOW</string>
+    <string name="core_ui_design_next">NEXT</string>
+    <string name="core_ui_design_timetable">Timetable</string>
+    <string name="core_ui_design_more">More</string>
 </resources>

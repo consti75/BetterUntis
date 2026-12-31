@@ -587,4 +587,6 @@
 	<string name="feature_settings_mega_liquid_preset_extreme">Extreem</string>
 	<string name="feature_settings_mega_liquid_shrink">Balk verkleinen bij scrollen</string>
 	<string name="feature_settings_mega_liquid_shrink_desc">De balk onderaan maakt ruimte als je omlaag scrolt en komt terug als je omhoog scrolt</string>
+	<string name="feature_settings_mega_design_choice">Ontwerp kiezen</string>
+	<string name="feature_settings_mega_design_choice_desc">Liquid Glass of het oude ontwerp, met voorbeeld</string>
 </resources>

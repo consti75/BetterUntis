@@ -542,4 +542,6 @@
 	<string name="feature_settings_mega_liquid_preset_extreme">Muturrekoa</string>
 	<string name="feature_settings_mega_liquid_shrink">Txikitu barra korritzean</string>
 	<string name="feature_settings_mega_liquid_shrink_desc">Beheko barrak lekua uzten du beherantz korritzean, eta itzuli egiten da gorantz korritzean</string>
+	<string name="feature_settings_mega_design_choice">Aukeratu diseinua</string>
+	<string name="feature_settings_mega_design_choice_desc">Liquid Glass edo diseinu zaharra, aurrebistarekin</string>
 </resources>

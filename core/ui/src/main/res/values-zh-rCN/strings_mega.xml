@@ -210,4 +210,19 @@
 	<string name="core_ui_mega_details_block_teacher">教师</string>
 	<string name="core_ui_mega_details_block_class">班级</string>
 	<string name="core_ui_mega_details_block_room">教室</string>
+	<string name="core_ui_design_title">新设计：Liquid Glass</string>
+	<string name="core_ui_design_text">比较两种设计。你可以点按预览底部的导航栏。</string>
+	<string name="core_ui_design_liquid">Liquid Glass</string>
+	<string name="core_ui_design_old">旧设计</string>
+	<string name="core_ui_design_try">试用 Liquid Glass</string>
+	<string name="core_ui_design_keep">保留旧设计</string>
+	<string name="core_ui_design_later">你可以随时更改：%1$s</string>
+	<string name="core_ui_design_subject_1">数学</string>
+	<string name="core_ui_design_subject_2">美术</string>
+	<string name="core_ui_design_subject_3">生物</string>
+	<string name="core_ui_design_homework">课本第 %1$d 页，第 %2$d 题</string>
+	<string name="core_ui_design_now">现在</string>
+	<string name="core_ui_design_next">接下来</string>
+	<string name="core_ui_design_timetable">课程表</string>
+	<string name="core_ui_design_more">更多</string>
 </resources>

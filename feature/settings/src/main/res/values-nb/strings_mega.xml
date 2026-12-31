@@ -542,4 +542,6 @@
 	<string name="feature_settings_mega_liquid_preset_extreme">Ekstrem</string>
 	<string name="feature_settings_mega_liquid_shrink">Gjør linjen mindre ved rulling</string>
 	<string name="feature_settings_mega_liquid_shrink_desc">Linjen nederst gir plass når du ruller ned, og kommer tilbake når du ruller opp</string>
+	<string name="feature_settings_mega_design_choice">Velg design</string>
+	<string name="feature_settings_mega_design_choice_desc">Liquid Glass eller det gamle designet, med forhåndsvisning</string>
 </resources>

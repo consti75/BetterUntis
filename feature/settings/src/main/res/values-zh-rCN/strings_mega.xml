@@ -538,4 +538,6 @@
 	<string name="feature_settings_mega_liquid_preset_extreme">极致</string>
 	<string name="feature_settings_mega_liquid_shrink">滚动时缩小底栏</string>
 	<string name="feature_settings_mega_liquid_shrink_desc">向下滚动时底栏会让出空间，向上滚动时恢复</string>
+	<string name="feature_settings_mega_design_choice">选择设计</string>
+	<string name="feature_settings_mega_design_choice_desc">Liquid Glass 或旧设计，带预览</string>
 </resources>

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_0">
+        <item>Après la mise à jour, une fenêtre te laisse choisir entre Liquid Glass et l’ancien design, avec un aperçu interactif. Tu peux changer à tout moment dans les paramètres, sous « Effet verre »</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_5_3">
         <item>Les cases « Maintenant » et « Ensuite » au-dessus de l’emploi du temps sont là dès l’ouverture de l’app. Les semaines enregistrées s’affichent aussi sans attendre Internet</item>
     </string-array>

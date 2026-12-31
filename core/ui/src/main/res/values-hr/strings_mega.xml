@@ -196,4 +196,19 @@
 	<string name="core_ui_mega_details_block_teacher">Nastavnik</string>
 	<string name="core_ui_mega_details_block_class">Razred</string>
 	<string name="core_ui_mega_details_block_room">Učionica</string>
+	<string name="core_ui_design_title">Novi dizajn: Liquid Glass</string>
+	<string name="core_ui_design_text">Usporedi oba dizajna. Možeš dodirnuti traku na dnu pregleda.</string>
+	<string name="core_ui_design_liquid">Liquid Glass</string>
+	<string name="core_ui_design_old">Stari dizajn</string>
+	<string name="core_ui_design_try">Isprobaj Liquid Glass</string>
+	<string name="core_ui_design_keep">Zadrži stari dizajn</string>
+	<string name="core_ui_design_later">To možeš promijeniti u svakom trenutku: %1$s</string>
+	<string name="core_ui_design_subject_1">Matematika</string>
+	<string name="core_ui_design_subject_2">Likovni</string>
+	<string name="core_ui_design_subject_3">Biologija</string>
+	<string name="core_ui_design_homework">Knjiga str. %1$d, br. %2$d</string>
+	<string name="core_ui_design_now">SADA</string>
+	<string name="core_ui_design_next">SLJEDEĆE</string>
+	<string name="core_ui_design_timetable">Raspored</string>
+	<string name="core_ui_design_more">Više</string>
 </resources>

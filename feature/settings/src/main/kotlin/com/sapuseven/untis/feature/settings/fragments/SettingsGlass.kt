@@ -57,6 +57,8 @@ import com.sapuseven.untis.core.ui.mega.megaDesignOf
 import com.sapuseven.untis.core.ui.timetable.SubjectPalettes
 import com.sapuseven.untis.feature.settings.R
 import com.sapuseven.untis.feature.settings.SettingsViewModel
+import com.sapuseven.untis.core.ui.design.DesignChoiceDialog
+import androidx.compose.runtime.mutableStateOf
 import com.sapuseven.untis.feature.settings.search.searchTarget
 import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.rememberHazeState
@@ -81,6 +83,34 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 	val colorMode = settings?.megaGlassColorMode ?: GlassColorMode.GLASS_COLOR_THEME
 
 	PreferenceGroup(stringResource(R.string.feature_settings_mega_glass_group_general)) {
+		// Die Auswahl, die nach dem Update einmal erscheint, noch einmal öffnen
+		if (megaLiquidSupported) {
+			var choosing by remember { mutableStateOf(false) }
+			Preference(
+				title = { Text(stringResource(R.string.feature_settings_mega_design_choice)) },
+				modifier = Modifier.searchTarget(R.string.feature_settings_mega_design_choice),
+				summary = { Text(stringResource(R.string.feature_settings_mega_design_choice_desc)) },
+				onClick = { choosing = true }
+			)
+			val current = settings
+			if (choosing && current != null) DesignChoiceDialog(
+				settings = current,
+				beforeLiquid = false,
+				settingsPath = glassSettingsPath(),
+				onChoose = { transform ->
+					choosing = false
+					scope.launch {
+						data.updateSettings {
+							val chosen = transform(build())
+							clear()
+							mergeFrom(chosen)
+						}
+					}
+				},
+				onDismiss = { choosing = false }
+			)
+		}
+
 		// Experimentell: Glas-Optik der Leiste in der ganzen App
 		SwitchPreference(
 			title = { Text(stringResource(R.string.feature_settings_mega_glass_everywhere)) },
@@ -560,3 +590,11 @@ private fun GlassPreview(settings: UserSettings?) {
 		}
 	}
 }
+
+/** „Einstellungen → Design → Glas-Optik“ in der Sprache der App */
+@Composable
+fun glassSettingsPath(): String = listOf(
+	R.string.feature_settings_activity_title_settings,
+	R.string.feature_settings_preferences_styling,
+	R.string.feature_settings_mega_category_glass,
+).map { stringResource(it) }.joinToString(" → ")

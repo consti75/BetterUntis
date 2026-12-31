@@ -48,7 +48,6 @@ import com.sapuseven.untis.core.ui.theme.AppThemeVariant
  * Fenster zur Auswahl des Designs mit einer Vorschau zum Antippen. Das ganze Fenster zeigt sich im gerade
  * angesehenen Design; übernommen wird erst beim Tippen auf einen der beiden Knöpfe.
  *
- * @param beforeLiquid siehe [DesignChoice.old]
  * @param settingsPath wo man es später umstellt („Einstellungen → …“)
  * @param onChoose Umwandlung der Einstellungen des Profils
  * @param onDismiss Zurück-Taste ohne Auswahl
@@ -56,14 +55,13 @@ import com.sapuseven.untis.core.ui.theme.AppThemeVariant
 @Composable
 fun DesignChoiceDialog(
 	settings: UserSettings,
-	beforeLiquid: Boolean,
 	settingsPath: String,
 	onChoose: (transform: (UserSettings) -> UserSettings) -> Unit,
 	onDismiss: () -> Unit,
 ) {
 	// Vom Öffnen festgehalten, damit sich die Vorschau beim Speichern nicht noch einmal ändert
 	val initial = remember { settings }
-	val old = remember { DesignChoice.old(initial, beforeLiquid) }
+	val old = remember { DesignChoice.old(initial) }
 	val liquid = remember { DesignChoice.liquid(initial, old) }
 	var showLiquid by rememberSaveable { mutableStateOf(true) }
 	val shown = if (showLiquid) liquid else old
@@ -83,8 +81,8 @@ fun DesignChoiceDialog(
 							val buttons = @Composable {
 								Buttons(
 									settingsPath = settingsPath,
-									onLiquid = { onChoose { DesignChoice.liquid(it, DesignChoice.old(it, beforeLiquid)) } },
-									onOld = { onChoose { DesignChoice.old(it, beforeLiquid) } },
+									onLiquid = { onChoose { DesignChoice.liquid(it, DesignChoice.old(it)) } },
+									onOld = { onChoose { DesignChoice.old(it) } },
 								)
 							}
 							// Querformat und sehr niedrige Bildschirme: Vorschau links, Text und Knöpfe rechts

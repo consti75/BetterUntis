@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_1">
+        <item>Dolny pasek jest teraz zawsze w stylu Liquid Glass, także przy starym wyglądzie. Wybór po aktualizacji dotyczy tylko reszty aplikacji</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_0">
         <item>Po aktualizacji w oknie możesz wybrać Liquid Glass albo stary wygląd, z podglądem, którego można dotykać. Zmienisz to w każdej chwili w ustawieniach: „Efekt szkła”</item>
     </string-array>

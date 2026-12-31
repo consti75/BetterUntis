@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_1">
+        <item>Donja traka sada je uvijek u dizajnu Liquid Glass, i uz stari dizajn. Izbor nakon ažuriranja vrijedi samo za ostatak aplikacije</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_0">
         <item>Nakon ažuriranja u prozoru možeš birati između dizajna Liquid Glass i starog dizajna, uz pregled koji možeš dodirivati. Promjena je uvijek moguća u postavkama pod „Stakleni izgled”</item>
     </string-array>

@@ -15,39 +15,46 @@ internal class DesignChoiceTest {
 		assertTrue(DesignChoice.pending(before, supported = true))
 		assertFalse(DesignChoice.pending(before, supported = false))
 		assertFalse(DesignChoice.pending(settings { megaLiquidEverywhere = true }, supported = true))
-		assertFalse(DesignChoice.pending(DesignChoice.old(before, true), supported = true))
+		assertFalse(DesignChoice.pending(DesignChoice.old(before), supported = true))
 		assertFalse(DesignChoice.pending(DesignChoice.liquid(before, before), supported = true))
 	}
 
 	@Test
-	fun keepOld_fromStable_removesLiquidBar() {
-		val old = DesignChoice.old(settings { megaGlassEverywhere = true }, beforeLiquid = true)
-		assertFalse(old.megaLiquidGlass)
-		assertTrue(old.megaGlassEverywhere)
-	}
-
-	@Test
-	fun keepOld_fromTestVersion_changesNothingVisible() {
-		val before = settings { megaLiquidGlass = true; megaGlassOpacity = 70 }
-		assertEquals(before.toBuilder().setMegaDesignAsked(true).build(), DesignChoice.old(before, beforeLiquid = false))
+	fun keepOld_changesNothingVisibleAndKeepsLiquidBar() {
+		val before = settings { megaGlassEverywhere = true; megaGlassOpacity = 70 }
+		val old = DesignChoice.old(before)
+		assertTrue(old.megaLiquidGlass)
+		assertEquals(before, old.toBuilder().clearMegaDesignAsked().clearMegaDesignBefore().clearMegaLiquidEverywhere().build())
 	}
 
 	@Test
 	fun tryLiquidAndBack_restoresExactlyTheOldDesign() {
-		val before = settings { megaGlassEverywhere = true; megaGlassBlur = false }
-		val old = DesignChoice.old(before, beforeLiquid = true)
-		val liquid = DesignChoice.liquid(before, old)
+		val before = settings { megaGlassEverywhere = true; megaGlassBlur = false; megaLiquidGlass = false }
+		val liquid = DesignChoice.liquid(before, DesignChoice.old(before))
 		assertTrue(liquid.megaLiquidGlass && liquid.megaLiquidEverywhere && liquid.megaGlassBlur)
 		assertFalse(liquid.megaGlassEverywhere)
 
-		val back = DesignChoice.old(liquid, beforeLiquid = false)
+		val back = DesignChoice.old(liquid)
 		assertFalse(back.megaLiquidGlass || back.megaLiquidEverywhere || back.megaGlassBlur)
 		assertTrue(back.megaGlassEverywhere)
 	}
 
 	@Test
-	fun backWithoutSavedDesign_turnsLiquidOff() {
-		val back = DesignChoice.old(settings { megaLiquidEverywhere = true }, beforeLiquid = false)
-		assertFalse(back.megaLiquidGlass || back.megaLiquidEverywhere)
+	fun backWithoutSavedDesign_keepsLiquidBar() {
+		val back = DesignChoice.old(settings { megaLiquidEverywhere = true })
+		assertTrue(back.megaLiquidGlass)
+		assertFalse(back.megaLiquidEverywhere)
+	}
+
+	@Test
+	fun barSwitchedOffBy360_comesBackOnlyOnce() {
+		val from360 = settings { megaDesignAsked = true; megaLiquidGlass = false }
+		assertTrue(DesignChoice.needsBarRepair(from360))
+		val repaired = from360.toBuilder().also(DesignChoice::repairBar).build()
+		assertTrue(repaired.megaLiquidGlass)
+		// danach selbst ausgeschaltet: bleibt aus
+		assertFalse(DesignChoice.needsBarRepair(repaired.toBuilder().setMegaLiquidGlass(false).build()))
+		assertFalse(DesignChoice.needsBarRepair(settings()))
+		assertFalse(DesignChoice.needsBarRepair(DesignChoice.old(settings { megaLiquidGlass = false })))
 	}
 }

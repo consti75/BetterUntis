@@ -228,14 +228,16 @@ class MainActivity : ComponentActivity() {
 					val onboardingVisible = onboarding && successState != null
 
 					// MEGA Untis: nach einem Update einmal je Profil: Liquid Glass testen oder altes Design behalten?
-					// (vor „Was ist neu?“, weil danach die zuletzt gesehene Version überschrieben ist)
-					val beforeLiquid = remember { com.sapuseven.untis.core.ui.design.DesignChoice.updatedFromBeforeLiquid(this@MainActivity) }
 					val freshInstall = remember { com.sapuseven.untis.core.ui.design.DesignChoice.freshInstall(this@MainActivity) }
 					val designSettings = successState?.userSettings
 					// Wer Liquid Glass schon eingeschaltet hat, wird auch nach dem Ausschalten nicht mehr gefragt
 					val alreadyLiquid = designSettings != null && designSettings.megaLiquidEverywhere && !designSettings.megaDesignAsked
 					androidx.compose.runtime.LaunchedEffect(alreadyLiquid) {
 						if (alreadyLiquid) userSettingsDataSource.updateSettings { megaDesignAsked = true }
+					}
+					val repairBar = designSettings != null && com.sapuseven.untis.core.ui.design.DesignChoice.needsBarRepair(designSettings)
+					androidx.compose.runtime.LaunchedEffect(repairBar) {
+						if (repairBar) userSettingsDataSource.updateSettings { com.sapuseven.untis.core.ui.design.DesignChoice.repairBar(this) }
 					}
 					val designChoiceVisible = designSettings != null && !freshInstall && !onboardingVisible &&
 						(!pendingCrash || !reportingEnabled) && com.sapuseven.untis.core.ui.design.DesignChoice.pending(designSettings)
@@ -251,11 +253,10 @@ class MainActivity : ComponentActivity() {
 						}
 						com.sapuseven.untis.core.ui.design.DesignChoiceDialog(
 							settings = designSettings,
-							beforeLiquid = beforeLiquid,
 							settingsPath = com.sapuseven.untis.feature.settings.fragments.glassSettingsPath(),
 							onChoose = choose,
 							// Zurück-Taste: nichts Neues aufdrängen
-							onDismiss = { choose { com.sapuseven.untis.core.ui.design.DesignChoice.old(it, beforeLiquid) } },
+							onDismiss = { choose { com.sapuseven.untis.core.ui.design.DesignChoice.old(it) } },
 						)
 					}
 

@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_1">
+        <item>底部导航栏现在始终使用 Liquid Glass，旧设计也不例外。更新后的选择只影响应用的其余部分</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_0">
         <item>更新后会弹出窗口，让你在 Liquid Glass 和旧设计之间选择，并提供可点按的预览。你可以随时在设置的“玻璃效果”中更改</item>
     </string-array>

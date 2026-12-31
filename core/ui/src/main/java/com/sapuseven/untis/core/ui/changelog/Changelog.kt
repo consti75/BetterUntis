@@ -17,6 +17,7 @@ data class ChangelogEntry(val version: String, @ArrayRes val items: Int)
  */
 object Changelog {
 	val entries: List<ChangelogEntry> = listOf(
+		ChangelogEntry("3.6.1", R.array.core_ui_changelog_3_6_1),
 		ChangelogEntry("3.6.0", R.array.core_ui_changelog_3_6_0),
 		ChangelogEntry("3.5.3", R.array.core_ui_changelog_3_5_3),
 		ChangelogEntry("3.5.2", R.array.core_ui_changelog_3_5_2),
@@ -116,13 +117,6 @@ object Changelog {
 		context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
 			putString(KEY_LAST_SEEN, AppUpdater.currentVersion(context))
 		}
-	}
-
-	/** War die zuletzt gesehene Version älter als [version]? Gilt nur, bis [markSeen] die neue merkt. */
-	internal fun lastSeenBefore(context: Context, version: String): Boolean {
-		val seen = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_LAST_SEEN, null)
-			?.let { UpdateVersion.versionOf(it) } ?: return true
-		return UpdateVersion.versionOf(version)?.let { UpdateVersion.compare(seen, it) < 0 } ?: false
 	}
 
 	internal fun isFreshInstall(context: Context): Boolean = runCatching {

@@ -15,13 +15,13 @@ object DesignChoice {
 	private const val PREFS = "mega_design_choice"
 	private const val KEY_FRESH = "fresh_install"
 
-	/** Erste Version, in der die Leiste unten von selbst aus Liquid Glass war */
-	private const val FIRST_LIQUID_VERSION = "3.2.0"
-
 	private const val SAVED = 1
 	private const val BAR = 2
 	private const val BLUR = 4
 	private const val GLASS_EVERYWHERE = 8
+
+	/** Gespeichert ab 3.6.1: Das alte Design lässt die Liquid-Glass-Leiste an */
+	private const val BAR_KEPT = 16
 
 	/** Wer die App ganz neu installiert, hat kein altes Design: dann nie ungefragt zeigen */
 	fun freshInstall(context: Context): Boolean {
@@ -30,16 +30,13 @@ object DesignChoice {
 		return prefs.getBoolean(KEY_FRESH, false)
 	}
 
-	/** Vor diesem Update gab es noch kein Liquid Glass – muss vor „Was ist neu?“ gefragt werden */
-	fun updatedFromBeforeLiquid(context: Context): Boolean = Changelog.lastSeenBefore(context, FIRST_LIQUID_VERSION)
-
 	/** Soll das Fenster für dieses Profil erscheinen? */
 	fun pending(settings: UserSettings, supported: Boolean = megaLiquidSupported): Boolean =
 		supported && !settings.megaDesignAsked && !settings.megaLiquidEverywhere
 
 	/** Einstellungen mit Liquid Glass in der ganzen App; das bisherige Design wird für später gemerkt */
 	fun liquid(settings: UserSettings, old: UserSettings): UserSettings = settings.toBuilder().apply {
-		megaDesignBefore = SAVED or
+		megaDesignBefore = SAVED or BAR_KEPT or
 			(if (old.megaLiquidGlass) BAR else 0) or
 			(if (old.megaGlassBlur) BLUR else 0) or
 			(if (old.megaGlassEverywhere) GLASS_EVERYWHERE else 0)
@@ -51,21 +48,29 @@ object DesignChoice {
 	}.build()
 
 	/**
-	 * Einstellungen mit dem alten Design: das gemerkte, sonst das jetzige ohne Liquid Glass.
-	 * [beforeLiquid]: Das Profil kennt Liquid Glass noch gar nicht, auch die Leiste soll also bleiben wie früher.
+	 * Einstellungen mit dem alten Design: das gemerkte, sonst das jetzige ohne Liquid Glass in der ganzen App.
+	 * Die Leiste unten bleibt dabei aus Liquid Glass, außer man hat sie selbst ausgeschaltet.
 	 */
-	fun old(settings: UserSettings, beforeLiquid: Boolean): UserSettings = settings.toBuilder().apply {
+	fun old(settings: UserSettings): UserSettings = settings.toBuilder().apply {
 		val saved = settings.megaDesignBefore
-		if (settings.megaLiquidEverywhere) {
-			if (saved and SAVED != 0) {
-				megaLiquidGlass = saved and BAR != 0
-				megaGlassBlur = saved and BLUR != 0
-				megaGlassEverywhere = saved and GLASS_EVERYWHERE != 0
-			} else megaLiquidGlass = false
-			megaLiquidEverywhere = false
-		} else if (beforeLiquid) megaLiquidGlass = false
+		if (settings.megaLiquidEverywhere && saved and SAVED != 0) {
+			megaLiquidGlass = saved and BAR != 0 || saved and BAR_KEPT == 0
+			megaGlassBlur = saved and BLUR != 0
+			megaGlassEverywhere = saved and GLASS_EVERYWHERE != 0
+		}
+		megaLiquidEverywhere = false
+		megaDesignBefore = saved or BAR_KEPT
 		megaDesignAsked = true
 	}.build()
+
+	/** 3.6.0 (Test) hat mit dem alten Design auch die Liquid-Glass-Leiste ausgeschaltet: einmal wieder einschalten */
+	fun needsBarRepair(settings: UserSettings): Boolean =
+		settings.megaDesignAsked && settings.megaDesignBefore and BAR_KEPT == 0
+
+	fun repairBar(settings: UserSettings.Builder) {
+		settings.megaLiquidGlass = true
+		settings.megaDesignBefore = (settings.megaDesignBefore or BAR_KEPT).let { if (it and SAVED != 0) it or BAR else it }
+	}
 
 	/** Welches von beiden ist gerade an? */
 	fun isLiquid(settings: UserSettings): Boolean = liquidEverywhereOn(settings)

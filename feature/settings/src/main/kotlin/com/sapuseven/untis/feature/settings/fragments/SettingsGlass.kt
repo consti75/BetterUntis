@@ -95,7 +95,6 @@ fun SettingsGlass(viewModel: SettingsViewModel) {
 			val current = settings
 			if (choosing && current != null) DesignChoiceDialog(
 				settings = current,
-				beforeLiquid = false,
 				settingsPath = glassSettingsPath(),
 				onChoose = { transform ->
 					choosing = false

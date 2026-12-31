@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- MEGA Untis: eingebauter Versionsverlauf („Was ist neu?“) -->
 <resources>
+    <string-array name="core_ui_changelog_3_6_1">
+        <item>Az alsó sáv mostantól mindig Liquid Glass, a régi megjelenésnél is. A frissítés utáni választás csak az alkalmazás többi részére vonatkozik</item>
+    </string-array>
     <string-array name="core_ui_changelog_3_6_0">
         <item>A frissítés után egy ablakban választhatsz a Liquid Glass és a régi megjelenés között, megérinthető előnézettel. Bármikor átállíthatod a beállításokban: „Üveghatás”</item>
     </string-array>

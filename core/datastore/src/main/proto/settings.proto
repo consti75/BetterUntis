@@ -243,7 +243,8 @@ message UserSettings {
   bool megaLiquidPowerSave = 137 [default = true];
   // Schwebende Leiste beim Runterscrollen verkleinern (Liquid Glass in der ganzen App)
   bool megaLiquidShrink = 138 [default = true];
-  // Design vor „Liquid Glass testen“ (Bits: 1 = gemerkt, 2 = Glas-Leiste, 4 = Unschärfe, 8 = farbiges Glas überall)
+  // Design vor „Liquid Glass testen“ (Bits: 1 = gemerkt, 2 = Glas-Leiste, 4 = Unschärfe, 8 = farbiges Glas überall,
+  // 16 = Leiste bleibt auch beim alten Design aus Liquid Glass, ab 3.6.1)
   uint32 megaDesignBefore = 139;
   // Auswahl „Liquid Glass oder altes Design“ wurde schon beantwortet
   bool megaDesignAsked = 140;
